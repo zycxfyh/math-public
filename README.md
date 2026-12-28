@@ -28,3 +28,7 @@ included.
 ## Second result
 
 - [The non-cancelling intersections height boundary](preprints/nci-height-boundary/README.md): original height ≤3 positive theorem and separately verified height-four counterexample formalization (known mathematical refutation). [Height three](lean/nci-height3/) · [Height four](lean/nci-height4/).
+
+## Third result
+
+- [Abelian Cayley extrema for Erdős #934](preprints/erdos934-abelian/README.md): exact edge maxima 42 (degree ≤4) and 114 (degree ≤6), two isomorphism classes per degree in the restricted family.

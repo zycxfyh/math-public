@@ -1,0 +1,72 @@
+import Erdos934Cert.D6_C46_Base
+import Erdos934Cert.D6_C46_Proof1
+import Erdos934Cert.D6_C46_Proof2
+import Erdos934Cert.D6_C46_Proof3
+import Erdos934Cert.D6_C46_Proof4
+import Erdos934Cert.D6_C46_Proof5
+/- UNCOMPILED group aggregate. Covers ALL leading codes including empty shards. -/
+namespace Erdos934.AbelianSix.ProofData.D6_C46
+set_option maxRecDepth 12000 in
+set_option maxHeartbeats 8000000 in
+theorem rejected_all (a : Fin 46) : ∀ b c : Fin 46, Norm3 decode key a b c → (a,b,c) ∉ W → ¬ Covers (SignedK (decode ∘ tuple3 a b c)) := by
+  fin_cases a
+  · exact checkedShard3 decode key W 0 [] (by rfl) (by decide)
+  · exact rejected_1
+  · exact rejected_2
+  · exact rejected_3
+  · exact rejected_4
+  · exact rejected_5
+  · exact rejected_6
+  · exact rejected_7
+  · exact rejected_8
+  · exact rejected_9
+  · exact rejected_10
+  · exact rejected_11
+  · exact rejected_12
+  · exact rejected_13
+  · exact rejected_14
+  · exact rejected_15
+  · exact rejected_16
+  · exact rejected_17
+  · exact rejected_18
+  · exact rejected_19
+  · exact rejected_20
+  · exact checkedShard3 decode key W 21 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 22 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 23 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 24 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 25 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 26 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 27 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 28 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 29 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 30 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 31 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 32 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 33 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 34 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 35 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 36 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 37 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 38 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 39 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 40 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 41 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 42 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 43 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 44 [] (by rfl) (by decide)
+  · exact checkedShard3 decode key W 45 [] (by rfl) (by decide)
+theorem normalize_cover (g : Fin 3 → G) (hg : DistinctPairs g)
+    (hc : Covers (SignedK g)) : ∃ a b c, (a,b,c) ∈ W ∧ Norm3 decode key a b c ∧ SignedK (decode ∘ tuple3 a b c) = SignedK g := by
+  obtain ⟨a,b,c,hn,hs⟩ := normalize3 decode key g hg decode_key decode_surj
+  refine ⟨a,b,c,?_,hn,hs⟩
+  by_contra h
+  exact rejected_all a b c hn h (by rw [hs]; exact hc)
+
+theorem no_cover (g : Fin 3 → G) (hg : DistinctPairs g) (hc : Covers (SignedK g)) : False := by
+  obtain ⟨a,b,c,hm,_,_⟩ := normalize_cover g hg hc
+  simpa [W] using hm
+
+
+
+end Erdos934.AbelianSix.ProofData.D6_C46

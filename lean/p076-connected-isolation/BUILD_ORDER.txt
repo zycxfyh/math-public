@@ -8,3 +8,16 @@ OptimizedFamily.lean
 LargeConnectivity.lean
 Examples.lean
 AuditIsolation.lean
+ExactCutCounting.lean
+ExactConnectivityLower.lean
+ExactConnectivityUpper.lean
+ExactControls.lean
+ExactIndependentAudit.lean
+VariableParameterOptimum.lean
+UniformActualOptimum.lean
+VariableGraph.lean
+VariableIsolationVertex.lean
+VariableEdgeLower.lean
+VariableEdgeUpper.lean
+VariableActualOptimum.lean
+VariableIndependentAudit.lean

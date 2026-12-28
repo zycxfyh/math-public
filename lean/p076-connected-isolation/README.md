@@ -10,7 +10,7 @@ bash replay.sh
 ```
 
 The script verifies source digests and the exact Mathlib revision and
-compiles the ten native symbolic-proof sources in recorded order,
+compiles all 23 native symbolic-proof sources (ten original, five uniform, eight heterogeneous) in recorded order,
 including the independent audit. No finite graph search or external
 computation is needed. Fresh public-checkout replay has not yet been
 performed. See [verification](VERIFICATION.md).

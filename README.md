@@ -71,7 +71,7 @@ included.
 
 ## Thirteenth result
 
-- [Higher-connectivity clique-isolation families](preprints/p076-connected-isolation/README.md): exact total isolation and connectivity in explicit graph families of unbounded order.
+- [Higher-connectivity clique-isolation families](preprints/p076-connected-isolation/README.md): exact native vertex and edge connectivity formulas and total isolation in explicit uniform/heterogeneous families of unbounded order; exact attained order saving q−1 inside the specified family comparison.
 
 ## Fourteenth result
 

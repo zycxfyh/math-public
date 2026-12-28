@@ -69,3 +69,54 @@ vertex/edge connectivity and exact mathematical controls.
 [replay](../../lean/p076-connected-isolation/README.md) and
 [verification](../../lean/p076-connected-isolation/VERIFICATION.md)
 (Lean 4.38.0-rc2, source version 2026-12-28).
+
+
+## Exact parameter formulas and heterogeneous optimization
+
+The native exact theorem now covers every uniform family with q≥2
+and positive connector count t, support count s, and private clique
+size k. Its order is q(t+s+k), its total k-clique isolation is 2q,
+and the actual edge and vertex thresholds are exactly
+
+    lambda = min(ts, k+s-1, qt-1+s, t(qt-t)),
+    kappa = min(t,s).
+
+This is an equivalence for the native graph deletion predicates, not
+only a sufficient inequality.
+
+For a heterogeneous family, let q≥2, connector and support counts
+t_i,s_i positive, private sizes k_i≥r≥1, and T=sum_i t_i.
+The order is sum_i(t_i+s_i+k_i), total r-clique isolation is 2q,
+and the exact formulas are
+
+    lambda = min_i min(t_i*s_i, k_i+s_i-1, T-1+s_i, t_i*(T-t_i)),
+    kappa = min_i min(t_i,s_i).
+
+For q,m≥2 and edge threshold l=(q-1)m^2+1, restricting to positive
+connectors/supports and private sizes at least three, the formal
+minima of the orders of actual edge-qualified graphs in the two
+explicit families are
+
+    heterogeneous: q(l+m+1)+1,
+    uniform:       q(l+m+2).
+
+In particular, heterogeneity saves exactly q−1 vertices. The
+heterogeneous attaining graph takes q−1 connector groups of size m
+and one of size m+1, with s_i=l−2 and k_i=3. Its actual edge and vertex
+connectivities are l and m and its total 3-clique isolation is 2q.
+For q=m=2 the respective least orders are 17 and 18; the 17-vertex
+graph has edge connectivity 5 (not 6), vertex connectivity 2 (not 3),
+and isolation 4. These are exact optima within the stated explicit
+families; the original problem's universal sharp upper bound on all
+graphs is not established.
+
+- [Exact uniform native theorem](../../lean/p076-connected-isolation/ExactIndependentAudit.lean)
+- [Native heterogeneous formulas and attaining minimum](../../lean/p076-connected-isolation/VariableActualOptimum.lean)
+- [Native uniform minimum](../../lean/p076-connected-isolation/UniformActualOptimum.lean)
+- [Two actual least orders and q−1 saving](../../lean/p076-connected-isolation/VariableIndependentAudit.lean)
+- [Updated 23-module replay](../../lean/p076-connected-isolation/README.md)
+  and [verification](../../lean/p076-connected-isolation/VERIFICATION.md).
+
+The ten previous proof sources are unchanged, with five new uniform
+and eight new heterogeneous/optimization source modules under the
+same pinned Lean 4.38.0-rc2 and Mathlib revision.

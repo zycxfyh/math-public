@@ -123,3 +123,7 @@ General n,d and the separate unrestricted conjecture remain open.
 - [16 normalized, 480 global](../../lean/p073-ulam-n5/n6/UlamSixGlobalCount.lean)
 - [120 per class](../../lean/p073-ulam-n5/n6/AuditUlamSixExact.lean)
 - [Replay and exact qualification](../../lean/p073-ulam-n5/n6/README.md).
+
+## Updated technical preprint (v0.2)
+
+[Version 0.2, 29 December 2026](v0.2/VERSION.md) combines the existing five-symbol and new six-symbol classifications -- [five-page AMS PDF](v0.2/paper.pdf), [LaTeX](v0.2/paper.tex), [alternate Typst](v0.2/paper.typ), [references](v0.2/references.bib). The earlier [v0.1](v0.1/VERSION.md) remains unchanged.

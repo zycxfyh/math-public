@@ -43,7 +43,7 @@ included.
 
 ## Sixth result
 
-- [Localization of finitely generated IMM modules](preprints/p028-imm-localization/README.md): explicit negative answer to original Problem 9.2, even over a Boolean coefficient ring.
+- [Localization of finitely generated IMM modules](preprints/p028-imm-localization/README.md): explicit negative answer to original Problem 9.2, even over a Boolean coefficient ring; arbitrary finite rank d≥2 with exact endomorphism localization codimension d²−1.
 
 ## Seventh result
 

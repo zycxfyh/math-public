@@ -39,3 +39,32 @@ Native import axiom output:
 ```
 Fresh public replay and a separate external proof checker have not been
 run for this exact source closure.
+
+## Arbitrary finite generator rank increment
+
+The original six modules remain byte-identical. Five further modules
+were accepted under the same Lean 4.35.0 / Mathlib 56a0058 pin,
+including an independent native import (exit 0, 3.411 s; nine
+standard-only axiom reports, five controls). The full eleven-module
+order is now in BUILD_ORDER.txt. The final proof reaches the original
+arbitrary field and every finite rank d >= 2 construction, actual
+native localization of its endomorphism module, exact minimal free
+generator rank and scalar endomorphism comparison of codimension d²−1.
+
+- Exact source archive SHA-256: `9d0e8cad88b40d467931d2aac628ec55d8feb1d45abcad06eb7eef190b5479cd`.
+- Full qualification archive SHA-256: `3e9579e7f1cc28098fffcd7a7b2552ae81f91699740e8bcc613728e668c3ad8d`.
+- Qualification receipt SHA-256: `4d6fd7cb4c5f85cb646b83d694d18eb54752ed324a19c07c226c35659d3406e4`.
+- Current eleven-source manifest SHA-256: `21d8831a20a97f2b5bea39500ec4d18cacfb2ddd345447709a6a44ea47001cd1`.
+- Independent increment audit SHA-256: `7a26bc669c869d7c1f3a318a537ede5d47ab15f295a631e7b70882869e774eaf`.
+
+```text
+'IMM28.GeneralRank.original_problem_9_2_arbitrary_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IMM28.GeneralRank.native_end_localization_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IMM28.GeneralRank.exact_free_generator_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IMM28.GeneralRank.at_most_d_not_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IMM28.GeneralRank.IndependentAudit.omit_sum_not_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IMM28.GeneralRank.IndependentAudit.rank_one_all_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IMM28.GeneralRank.IndependentAudit.no_deficit_rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IMM28.GeneralRank.IndependentAudit.binary_rank3_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IMM28.GeneralRank.IndependentAudit.binary_rank4_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

@@ -4,3 +4,8 @@ IMM28Localization.lean
 IMM28Extra.lean
 IMM28Final.lean
 IMM28IndependentAudit.lean
+IMM28HyperplaneRigidity.lean
+IMM28GeneralQuotient.lean
+IMM28GeneralLocalization.lean
+IMM28EndLocalization.lean
+AuditIMM28General.lean

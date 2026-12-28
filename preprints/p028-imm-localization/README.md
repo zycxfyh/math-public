@@ -60,7 +60,7 @@ localization, finite generation, absence of finite presentation,
 faithfulness, and failure of the localized property.
 
 Exact Lean 4.35.0 and Mathlib
-56a005855ea17e0b0958f73ec801ae140b0a1679; six accepted modules.
+56a005855ea17e0b0958f73ec801ae140b0a1679; six original plus five incremental accepted modules.
 The [verification digest](../../lean/p028-imm-localization/VERIFICATION.md)
 records the actual independent import.
 
@@ -68,3 +68,42 @@ records the actual independent import.
 (cd lean/p028-imm-localization && lake update && lake exe cache get)
 bash lean/p028-imm-localization/replay.sh
 ```
+
+## Arbitrary finite rank and the endomorphism comparison
+
+For every field k and integer d ≥ 2 the preceding construction
+extends to an explicit faithfully acting R-module with exactly d
+minimal free generators. Let E = k^d. In R^d impose pointwise kernel
+relations repeating the kernels of the d coordinate covectors and
+the sum covector. Their common intersection is zero, so every
+relation has finite support. The quotient is finitely generated,
+faithful, not finitely presented, and IMM.
+
+A tail matrix that preserves the d coordinate hyperplanes is
+diagonal. Preservation of the sum-form kernel forces equality of
+all its diagonal entries. The induced scalar on each pointwise
+one-dimensional quotient eventually has this common value. Tail
+localization sends R to k and the quotient to E, which is not IMM.
+The least rank of a surjecting free R-module is d.
+
+Moreover the original endomorphism module is canonically identified
+with R by scalar multiplication; its actual localized module is k.
+The canonical comparison to End_k(E) is the scalar embedding
+k → End_k(E), proved to commute with the actual localization map
+and to be its unique extension on endomorphisms. For d ≥ 2 this
+comparison is not surjective, with image of codimension d²−1.
+
+The d+1 hyperplanes are sharp for this scalar-rigidity mechanism:
+any indexed family of at most d covectors, even including zero or
+repeated covectors, has a preserving nonscalar linear map in
+dimension d ≥ 2. This assertion is about the hyperplane mechanism,
+not a universal lower bound on all IMM constructions.
+
+- [Arbitrary-rank negative answer and minimal generators](../../lean/p028-imm-localization/IMM28GeneralLocalization.lean)
+- [Actual native endomorphism localization/comparison](../../lean/p028-imm-localization/IMM28EndLocalization.lean)
+- [Hyperplane rigidity and sharpness](../../lean/p028-imm-localization/IMM28HyperplaneRigidity.lean)
+- [Independent incremental audit](../../lean/p028-imm-localization/AuditIMM28General.lean)
+
+The original Problem 9.2 counterexample and Boolean specialization
+above are retained. Replay uses the same pinned toolchain and the
+extended eleven-module build order.

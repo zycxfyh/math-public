@@ -188,3 +188,50 @@ Four additional exact-source modules, all accepted natively under the same pin; 
 ```
 
 Exact least orders and connectivity apply to the specified heterogeneous graph family only, for q >= 2, r >= 2, l >= 2r-2. Fresh public-checkout replay and external checker qualification remain unperformed.
+
+## Low-edge and fixed-total exact minima
+
+Five additional exact source modules accepted natively; 27 predecessor objects hash-verified and reused. Three actual diagnostic failures retained; successful compiler time 20.044 s, peak RSS 986.81 MiB. The actual two local optimum formulas, many-block attainment gate, small fixed-total balanced equality, and fixed-total strict imbalance counterexample are within the explicit family only.
+
+- Full verified archive SHA-256 `1395a3218a6b8c78cd74e21555c13961322c4dc3c77ef8223a03c59e80c5c14f`.
+- Native receipt SHA-256 `da91adcb13c9cb22c859f605acf67496f1510c423e1ae7f8a8fdda2471ce2370`; archive manifest SHA-256 `7f6f4c893d7326ee580a9e5e0caca63896ddb80f33ba088a99ab221fbfa9cc3c`.
+- Independent native audit log SHA-256 `1fe090fbc45dc0baba0cd89f2f8b1d30ca3c4ffe6c6adcf10e1898430c9f8437`.
+- Exact five-source increment SHA-256 `00d09de8db8b62ddb5601b5ad2b2eee382c9c1400f9404408d18d110936a1021`.
+- Combined 32-source manifest SHA-256 `0cbc71dffcb8e45c1338a7bd3d13adcbd283aae637a882c21df0364446c2cd97`.
+- 31 actual standard-axiom reports (including rechecks); independent final import reports 15 declarations.
+
+```text
+'BlockIsolation.Variable.fixed_support_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.fixed_support_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.local_pair_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.local_order_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.local_actual_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.local_actual_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.abundant_blocks_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.ceil_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.small_balanced_support_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.balanced_fixed_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.small_fixed_total_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.fixed_counter_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.fixed_total_6_least17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.balanced_total_6_least18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.fixed_total_balance_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.global_counter_parameters_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.local_pair_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.fixed_support_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.fixed_support_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.local_actual_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.abundant_blocks_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.fixed_total_nonempty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.small_fixed_balanced_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.fixed_total_under4_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.fixed_total_4_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.fixed_total_5_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.fixed_counter_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.fixed_total_balance_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.global_counter_parameters_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.abundant_low_example24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.abundant_active_floor_example340' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The many-block construction guarantees edge threshold at least l, not always exactly l. Fixed-total imbalance at q=2,r=4,l=4,T=6 (least 17 vs balanced 18) is not a failure of global balancing: global least order 16 is attained at T=4. No unrestricted sharp upper bound or all-low-edge closed formula is established. Fresh public-checkout replay and external checker remain unperformed.

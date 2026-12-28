@@ -25,3 +25,8 @@ BalancedConnectorCapacity.lean
 GeneralVariableOptimum.lean
 GeneralVariableControls.lean
 GeneralVariableIndependentAudit.lean
+LocalHyperbolaOptimum.lean
+AbundantBlockMinimum.lean
+FixedTotalSmallEdge.lean
+FixedTotalBalanceCounter.lean
+LowEdgeIndependentAudit.lean

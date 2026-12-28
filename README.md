@@ -71,7 +71,7 @@ included.
 
 ## Thirteenth result
 
-- [Higher-connectivity clique-isolation families](preprints/p076-connected-isolation/README.md): exact native vertex and edge connectivity formulas and total isolation in explicit uniform/heterogeneous families of unbounded order; exact attained order saving q−1 inside the specified family comparison, and exact general large-edge-threshold order within the heterogeneous family.
+- [Higher-connectivity clique-isolation families](preprints/p076-connected-isolation/README.md): exact native vertex and edge connectivity formulas and total isolation in explicit uniform/heterogeneous families of unbounded order; exact attained order saving q−1 inside the specified family comparison, and exact general large-edge-threshold order within the heterogeneous family; exact low-edge local and fixed-total results, with a strict fixed-total imbalance counterexample.
 
 ## Fourteenth result
 

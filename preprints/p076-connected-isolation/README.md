@@ -142,3 +142,21 @@ For q=3,r=2,l=2 the native least order is 15, and order 14 is excluded. The proo
 - [Combined 27-module replay](../../lean/p076-connected-isolation/README.md) and [verification](../../lean/p076-connected-isolation/VERIFICATION.md).
 
 The technical preprint v0.1 predates this extension and retains its original scope. The expanded [version 0.2](v0.2/VERSION.md) covers the general large-edge-threshold theorem: [seven-page AMS PDF](v0.2/paper.pdf), [LaTeX](v0.2/paper.tex), [alternate Typst](v0.2/paper.typ), [references](v0.2/references.bib).
+
+## Low-edge parameter minima and fixed-total balancing
+
+At fixed feasible connector total T and positive local connector size t, the exact minimum support/private size is
+
+    r + max(1, l+1-r, l+1-T, ceil(l/t)).
+
+For the constrained positive pair xy>=l, y>=d=max(1,l+1-r), let p0 be the least balanced two-part sum from connectorMinimum(2,l). The least x+y is p=p0 if d<=ceil(p0/2), otherwise p=d+ceil(l/d).
+
+For q,r,l>=2, let a,b be the canonical attaining local connector/support pair. If l<=q*a-1+b and l<=a(q*a-a), the exact graph-family minimum is q(r+p), with a native attaining graph of isolation 2q, vertex threshold min(a,b), and edge threshold at least l (not necessarily exactly l). The gate always holds for q>=l+1; the lower bound holds without the gate. Native controls are q=3,r=5,l=2 (order 24) and q=17,r=10,l=16 (order 340).
+
+At fixed T, a graph family is feasible exactly when q<=T and l<=floor(T/q)*(T-floor(T/q)). At l=2 or 3 the exact unrestricted and balanced minima agree, both T+qr+max(qD,q(l+1)-T), D=max(1,l+1-r,l+1-T). At q=2,r=4,l=4,T=6 the exact fixed-total minimum is 17 and the balanced minimum is 18; the witness has connectors (2,4), supports (2,1), privates (4,4), edge connectivity 4, vertex connectivity 1, and isolation 4. At T<4 there is no feasible graph, at T=4 both minima equal 16, at T=5 both equal 17. The unrestricted-over-T global minimum for these parameters is 16, so this does not show a global balancing failure.
+
+- [Local exact minima](../../lean/p076-connected-isolation/LocalHyperbolaOptimum.lean) and [many-block gate](../../lean/p076-connected-isolation/AbundantBlockMinimum.lean)
+- [Fixed-total small thresholds](../../lean/p076-connected-isolation/FixedTotalSmallEdge.lean) and [strict fixed-total counterexample](../../lean/p076-connected-isolation/FixedTotalBalanceCounter.lean)
+- [Independent final native audit](../../lean/p076-connected-isolation/LowEdgeIndependentAudit.lean), [32-module replay](../../lean/p076-connected-isolation/README.md) and [verification](../../lean/p076-connected-isolation/VERIFICATION.md).
+
+Version 0.2 of the paper predates this extension and retains its original documented scope. Neither the general low-edge family minimum without the gate nor universal Problem 4.2 is claimed.

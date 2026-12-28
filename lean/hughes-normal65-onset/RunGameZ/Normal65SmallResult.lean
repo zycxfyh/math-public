@@ -1,0 +1,3 @@
+module
+public import RunGameZ.Normal65SmallPResult
+public import RunGameZ.Normal65SmallNWResult

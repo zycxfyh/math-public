@@ -1,0 +1,29 @@
+module
+public import RunGameZ.SharpOnset.Witness
+import Mathlib.Tactic
+
+@[expose] public section
+namespace RunGameZ.SharpOnset
+def openingWitnesses : List ℕ := [2064,166899746833,213003536402,251926677523,288165464084,322994964501,350576707606,379299301399,399968831512,420302817305,432516630554,446408165403,452984834076,462111639581,467346130974,471238445087,472580622368,473721473057,474728106018,475667630115,476540045348,477345351717,478083549222,478754637863,479358617640,479895488553,480365250602,480767903787,481103448108,481371883565,481573210158,481707427887,481774536752,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617,481841645617]
+def openingWitness (s : ℕ) : ℕ := (openingWitnesses[s - 21]?).getD 0
+
+set_option maxRecDepth 4000 in
+set_option maxHeartbeats 2000000 in
+theorem openingValid (s : ℕ) (hlo : 21 ≤ s) (hhi : s ≤ 90) :
+    checkSFReply 6 5 pRoot [((0, 0), s)] (openingWitness s) = true := by
+  interval_cases s <;> rfl
+
+theorem normal_6_5_fin_ge_21 (n : ℕ) (hn : 21 ≤ n) :
+    NormalWin 6 5 ([] : List (Fin n)) := by
+  have hm : MatchesSharpFin 6 5 ([] : List (Fin n)) [((0, 0), min n (capSF 6 5 0 0))] :=
+    matchesSharpFin_nil_fin (by omega) (by omega) (by omega)
+  rw [capSF_6_5_zero_zero] at hm
+  have hlo : 21 ≤ min n 90 := by omega
+  have hhi : min n 90 ≤ 90 := by omega
+  exact pOnlySF_win (α := Fin n) (by omega) (by omega)
+    (by simp [Fintype.card_fin]; omega) validRoot
+    List.nodup_nil hm (openingValid (min n 90) hlo hhi)
+
+#print axioms normal_6_5_fin_ge_21
+
+end RunGameZ.SharpOnset

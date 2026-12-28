@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Mathematics research public proof portfolio
+  description: Exact finite-deck normal-six-five sharp onset, verified native Lean kernel at original dependency pin.
+  authors:
+  - AI-assisted research agents
+  license: No blanket redistribution license; see NOTICE.md for upstream Apache-2.0 terms.
+repository:
+  role: substantive-development
+sources:
+- title: "A Card Game That Changes on the Integers: Monotonic Sequence Games on N and Z"
+  authors:
+  - Tyler B. Hughes
+  id: https://hexagonmath.org/pdf/2612.05663v1
+  location: "Section 6 question (2), finite-deck least eventual onset; prior cap 90."
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Monotonic sequence games
+  authors:
+  - Michael H. Albert
+  - R. E. L. Aldred
+  - M. D. Atkinson
+  - C. A. Handley
+  - D. A. Holton
+  - D. J. McCaughan
+  - Bruce E. Sagan
+  id: https://arxiv.org/abs/math/0602630
+  location: "Monotonic sequence games, earlier theory"
+  relationship: background
+  author_endorsement: not-contacted
+related_formalizations:
+- id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
+  relationship: builds-on
+classification:
+  arxiv:
+  - math.CO
+automation:
+  methods:
+  - method: agent
+    tool_setup: "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, author's original RunGameZ pin, 445 exact native proof-extension sources."
+  notes: "Prior 384 kernel proof-leaf checks, 250756 child checks and independent original import; fresh public replay and human peer review pending."
+status:
+  scope: "Exact finite-deck normal (6,5) eventual onset 19. Size 18 draw, wins at 19 and 20, all n≥21. Other questions and priority not claimed."
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: RunGameZ.SharpOnset.eventualFirstWin_iff
+    file: hughes-normal65-onset/RunGameZ/SharpOnsetFinal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RunGameZ.SharpOnset.sharp_onset_19
+    file: hughes-normal65-onset/RunGameZ/SharpOnsetFinal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: exact_original_statement
+    file: hughes-normal65-onset/IndependentAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: exact_original_draw18
+    file: hughes-normal65-onset/IndependentAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RunGameZ.SharpOnset.normal_6_5_fin_ge_21
+    file: hughes-normal65-onset/RunGameZ/SharpOnset/Opening.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+review:
+  status: agent-reviewed
+  notes: Native kernel and prior independent direct-statement import, with no human peer-review or priority claim.

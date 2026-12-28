@@ -1,0 +1,23 @@
+# Mathematics research — public proofs
+
+An incremental public record of AI-assisted mathematical research.
+Each entry contains its exact statement, source attribution, pinned Lean
+proof and evidence from the actual verification. Release does not imply
+academic priority, peer review, or independent human authorship.
+
+[Contents and prior work](CONTENTS.md) · [Formalization metadata](lean/formalization.yaml) ·
+[Attribution and licensing](NOTICE.md)
+
+## First result
+
+- [Sharp onset for the normal (6,5) monotonic sequence game](preprints/hughes-normal65-onset/README.md):
+  the least eventual winning threshold on finite decks is 19, and size 18
+  is a draw. [Lean proof](lean/hughes-normal65-onset/RunGameZ/SharpOnsetFinal.lean)
+  and [independent original-statement consumer](lean/hughes-normal65-onset/IndependentAudit.lean).
+
+The proofs were previously accepted by the native Lean kernel on the
+exact specified dependency revisions. To replay this result, use its
+individual reproducibility instructions. A fresh replay in this public
+checkout has not yet been performed. No compiled objects, private
+logs, model transcripts, upstream library trees or raw paper files are
+included.

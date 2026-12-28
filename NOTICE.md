@@ -1,0 +1,24 @@
+# Attribution and licensing
+
+The organizational layout takes cues from [OpenAI/math](https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15)
+(Apache-2.0); neither its code nor its manuscripts or traces are redistributed.
+
+The normal (6,5) development uses Tyler B. Hughes's
+[RunGameZ](https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279)
+under Apache-2.0. The upstream repository is fetched separately at the
+specified revision and is not vendored. The new
+[Normal65SmallAdapter.lean](lean/hughes-normal65-onset/RunGameZ/Normal65SmallAdapter.lean)
+adapts the original finite three-valued certificate layout: the file
+retains the original copyright notice, and the adaptation changes the
+normal-play terminal/exhaustion guards and proves their corresponding
+soundness. The applicable original notices and the
+[Apache-2.0 license text](licenses/Apache-2.0.txt) remain in effect.
+The copy of the license is byte-identical to the pinned upstream LICENSE.
+Mathlib and Lean are separately fetched public dependencies; their
+respective license and notice terms apply.
+
+The newly authored AI-assisted proof sources and notes are publicly
+viewable here for mathematical review. No blanket redistribution
+license is granted for independently authored material by this notice.
+This does not limit permissions that already apply to the upstream
+Apache-2.0 material. Cited papers are linked, not reproduced.

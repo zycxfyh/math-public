@@ -44,3 +44,7 @@ included.
 ## Sixth result
 
 - [Localization of finitely generated IMM modules](preprints/p028-imm-localization/README.md): explicit negative answer to original Problem 9.2, even over a Boolean coefficient ring.
+
+## Seventh result
+
+- [Nonnegative quadratic plenary maps](preprints/p033-positive-quadratic/README.md): sharp degree bound, graph criterion and exact principal rank for the explicit chain family.

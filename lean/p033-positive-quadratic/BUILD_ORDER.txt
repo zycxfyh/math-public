@@ -1,0 +1,15 @@
+DegreeRecurrence.lean
+PolynomialBridge.lean
+RationalBridge.lean
+BaricBridge.lean
+SharpFamily.lean
+GraphCriterion.lean
+PlenaryRelation.lean
+MonicTrain.lean
+Controls.lean
+SignedControl.lean
+AuditP033.lean
+PrincipalRank.lean
+OriginalTrainEquivalence.lean
+OriginalTrainAnswer.lean
+AuditRank.lean

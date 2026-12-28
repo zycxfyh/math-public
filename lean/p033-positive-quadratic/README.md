@@ -1,0 +1,16 @@
+# Replay
+
+Pinned Lean 4.38.0-rc2 and Mathlib b7808c32e98265187e4a9da8ff7380cebbf94efc.
+From this directory, initialize the declared Lake dependency and obtain
+the official cache:
+
+```sh
+lake update
+lake exe cache get
+bash replay.sh
+```
+
+The replay checks SHA256SUMS and the Mathlib revision, then follows the
+original single-process BUILD_ORDER.txt, including both independent
+audit imports. A fresh checkout replay has not yet been run. See
+[verification](VERIFICATION.md) for the original native results.

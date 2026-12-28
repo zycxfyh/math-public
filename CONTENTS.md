@@ -8,6 +8,7 @@
 | [Zelinsky’s nine-prime cases](preprints/zelinsky-nine-prime/README.md) | Exact no-3 theorem and three-pair necessary reduction; remaining pairs unresolved | [Base](lean/zelinsky-nine-prime/BaseResult.lean) · [Tail](lean/zelinsky-nine-prime/TailResult.lean) |
 | [Weaver Q5.1 and one-dimensional Q5.2](preprints/p031-faithful-trace/README.md) | Faithful trace equals conductor; HS quotient maximum iff finite normalization, otherwise unbounded | [Q5.1](lean/p031-faithful-trace/OriginalWeaver.lean) · [Q5.2](lean/p031-faithful-trace/Q52HSMultiplicity.lean) |
 | [IMM localization, Problem 9.2](preprints/p028-imm-localization/README.md) | Finitely generated faithful non-finitely-presented IMM module with non-IMM localization | [Original theorem](lean/p028-imm-localization/IMM28Final.lean) |
+| [Nonnegative quadratic plenary maps](preprints/p033-positive-quadratic/README.md) | Sharp dimension bound, monic train criterion and exact chain-family rank; nonnegative fixed-basis rational coordinates | [Original theorem](lean/p033-positive-quadratic/OriginalTrainAnswer.lean) |
 
 The [source catalogue](lean/formalization.yaml) records the precise
 declarations, dependency pin and historical verification status.

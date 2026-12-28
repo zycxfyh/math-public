@@ -1,0 +1,60 @@
+import SignedControl
+import MonicTrain
+#check PositiveQuadratic.Support.bounded_iff_feasible
+#print axioms PositiveQuadratic.Support.bounded_iff_feasible
+#check PositiveQuadratic.Support.bounded_degree_sharp_upper
+#print axioms PositiveQuadratic.Support.bounded_degree_sharp_upper
+#check PositiveQuadratic.Support.bounded_iff_noQuadraticCycle
+#print axioms PositiveQuadratic.Support.bounded_iff_noQuadraticCycle
+#check PositiveQuadratic.System.totalDegree_coordinates
+#print axioms PositiveQuadratic.System.totalDegree_coordinates
+#check PositiveQuadratic.System.coordinates_subst
+#print axioms PositiveQuadratic.System.coordinates_subst
+#check PositiveQuadratic.System.rational_degree
+#print axioms PositiveQuadratic.System.rational_degree
+#check PositiveQuadratic.System.rational_bounded_degree
+#print axioms PositiveQuadratic.System.rational_bounded_degree
+#check PositiveQuadratic.System.rational_bounded_iff_noQuadraticCycle
+#print axioms PositiveQuadratic.System.rational_bounded_iff_noQuadraticCycle
+#check PositiveQuadratic.System.baricMul_comm
+#print axioms PositiveQuadratic.System.baricMul_comm
+#check PositiveQuadratic.System.baricMul_add_left
+#print axioms PositiveQuadratic.System.baricMul_add_left
+#check PositiveQuadratic.System.baricMul_smul_left
+#print axioms PositiveQuadratic.System.baricMul_smul_left
+#check PositiveQuadratic.System.baricMul_add_right
+#print axioms PositiveQuadratic.System.baricMul_add_right
+#check PositiveQuadratic.System.baricMul_smul_right
+#print axioms PositiveQuadratic.System.baricMul_smul_right
+#check PositiveQuadratic.System.weight_mul
+#print axioms PositiveQuadratic.System.weight_mul
+#check PositiveQuadratic.System.weight_one_idempotent
+#print axioms PositiveQuadratic.System.weight_one_idempotent
+#check PositiveQuadratic.System.square_weight_one
+#print axioms PositiveQuadratic.System.square_weight_one
+#check PositiveQuadratic.System.plenary_eq_coordinates
+#print axioms PositiveQuadratic.System.plenary_eq_coordinates
+#check PositiveQuadratic.System.plenary_relation_of_bounded
+#print axioms PositiveQuadratic.System.plenary_relation_of_bounded
+#check PositiveQuadratic.System.monic_train_identity_of_bounded
+#print axioms PositiveQuadratic.System.monic_train_identity_of_bounded
+#check PositiveQuadratic.System.monic_train_identity_of_noQuadraticCycle
+#print axioms PositiveQuadratic.System.monic_train_identity_of_noQuadraticCycle
+#check PositiveQuadratic.chain_degree_formula
+#print axioms PositiveQuadratic.chain_degree_formula
+#check PositiveQuadratic.chain_bound_and_sharp
+#print axioms PositiveQuadratic.chain_bound_and_sharp
+#check PositiveQuadratic.chain_plenary_identity
+#print axioms PositiveQuadratic.chain_plenary_identity
+#check PositiveQuadratic.chain_principal_identity
+#print axioms PositiveQuadratic.chain_principal_identity
+#check PositiveQuadratic.square_cycle
+#print axioms PositiveQuadratic.square_cycle
+#check PositiveQuadratic.square_unbounded
+#print axioms PositiveQuadratic.square_unbounded
+#check PositiveQuadratic.square_exact_growth
+#print axioms PositiveQuadratic.square_exact_growth
+#check PositiveQuadratic.signed_iterate_formula
+#print axioms PositiveQuadratic.signed_iterate_formula
+#check PositiveQuadratic.signed_shear_degree_bound
+#print axioms PositiveQuadratic.signed_shear_degree_bound

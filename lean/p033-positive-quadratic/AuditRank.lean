@@ -1,0 +1,23 @@
+import OriginalTrainAnswer
+#check PositiveQuadratic.chain_principal_twos
+#print axioms PositiveQuadratic.chain_principal_twos
+#check PositiveQuadratic.chain_principal_rank_lower
+#print axioms PositiveQuadratic.chain_principal_rank_lower
+#check PositiveQuadratic.chain_principal_rank_exact
+#print axioms PositiveQuadratic.chain_principal_rank_exact
+#check PositiveQuadratic.System.plenary_shift
+#print axioms PositiveQuadratic.System.plenary_shift
+#check PositiveQuadratic.System.polynomial_relation_shift
+#print axioms PositiveQuadratic.System.polynomial_relation_shift
+#check PositiveQuadratic.System.bounded_of_monic_train_identity
+#print axioms PositiveQuadratic.System.bounded_of_monic_train_identity
+#check PositiveQuadratic.System.monic_train_iff_noQuadraticCycle
+#print axioms PositiveQuadratic.System.monic_train_iff_noQuadraticCycle
+#check PositiveQuadratic.System.monic_train_sharp_degree_bound
+#print axioms PositiveQuadratic.System.monic_train_sharp_degree_bound
+#check PositiveQuadratic.original_9_3_nonnegative
+#print axioms PositiveQuadratic.original_9_3_nonnegative
+#check PositiveQuadratic.sharp_with_exact_principal_rank
+#print axioms PositiveQuadratic.sharp_with_exact_principal_rank
+#check PositiveQuadratic.square_no_monic_train
+#print axioms PositiveQuadratic.square_no_monic_train

@@ -113,6 +113,14 @@ sources:
   location: "Proposition 4.19, prior lower inclusion"
   relationship: background
   author_endorsement: not-contacted
+- title: Image Multiplication Modules over Commutative Rings
+  authors:
+  - Violeta Leoreanu-Fotea
+  - Erisa Cumpăratu
+  id: https://arxiv.org/abs/2612.40528v1
+  location: "Theorem 4.6 and Section 9 Problem 9.2"
+  relationship: adapts
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -128,10 +136,10 @@ classification:
 automation:
   methods:
   - method: agent
-    tool_setup: "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, original RunGameZ pin for 445 Hughes proof sources; NCI3 17 core-only and NCI4 11 Mathlib modules; Erdos934 169 native graph/certificate modules; Zelinsky 30 native base and tail modules. Weaver 20 modules under Lean 4.38.0-rc2, Mathlib b7808c32e98265187e4a9da8ff7380cebbf94efc."
-  notes: "Hughes: prior 384 kernel proof-leaf checks, 250756 child checks and independent original import. NCI3: independent native audit plus nanoda and con-ron selected original theorems and controls; NCI4: independent native audit, 20 axiom reports, no external checker. Erdos934 26 critical groups, 33112 exact rejection rows, 17 selected axiom checks and three controls. Zelinsky base and tail audited 8 and 16 declarations, respectively. Weaver 19 Q5.1 and 31 Q5.2 native audit reports; 2 and 5 controls. Fresh public replay pending."
+    tool_setup: "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, original RunGameZ pin for 445 Hughes proof sources; NCI3 17 core-only and NCI4 11 Mathlib modules; Erdos934 169 native graph/certificate modules; Zelinsky 30 native base and tail modules. Weaver 20 modules under Lean 4.38.0-rc2, Mathlib b7808c32e98265187e4a9da8ff7380cebbf94efc. IMM localization 6 modules under Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679."
+  notes: "Hughes: prior 384 kernel proof-leaf checks, 250756 child checks and independent original import. NCI3: independent native audit plus nanoda and con-ron selected original theorems and controls; NCI4: independent native audit, 20 axiom reports, no external checker. Erdos934 26 critical groups, 33112 exact rejection rows, 17 selected axiom checks and three controls. Zelinsky base and tail audited 8 and 16 declarations, respectively. Weaver 19 Q5.1 and 31 Q5.2 native audit reports; 2 and 5 controls. IMM localization six modules and 21 native audit reports. Fresh public replay pending."
 status:
-  scope: "Hughes exact finite-deck onset 19 and draw18; NCI original arbitrary ambient finite nontrivial family height ≤3 left-linear theorem and independent proof of known exact-height-four counterexample for arbitrary binary trees. Unrestricted NCI refuted in prior work; fixed polarity not covered. Erdos934 restricted abelian Cayley maxima 42 and 114, each two classes; general graph extrema unresolved. Zelinsky nine-factor strict inequality when 3 absent; necessary first pairs (3,5) or (3,7)/(3,11) with support gap 3 only for the latter two; remaining pairs open. Weaver original Q5.1 faithful trace equals normalization conductor in dimension one; exact Q5.2 dimension-one HS quotient maximum iff finite normalization, otherwise unbounded; higher dimensions outside scope."
+  scope: "Hughes exact finite-deck onset 19 and draw18; NCI original arbitrary ambient finite nontrivial family height ≤3 left-linear theorem and independent proof of known exact-height-four counterexample for arbitrary binary trees. Unrestricted NCI refuted in prior work; fixed polarity not covered. Erdos934 restricted abelian Cayley maxima 42 and 114, each two classes; general graph extrema unresolved. Zelinsky nine-factor strict inequality when 3 absent; necessary first pairs (3,5) or (3,7)/(3,11) with support gap 3 only for the latter two; remaining pairs open. Weaver original Q5.1 faithful trace equals normalization conductor in dimension one; exact Q5.2 dimension-one HS quotient maximum iff finite normalization, otherwise unbounded; higher dimensions outside scope. IMM original Problem 9.2 negative: finitely generated faithful non-finitely-presented IMM before localization, not IMM after; any field and Boolean specialization."
   axioms:
   - propext
   - Classical.choice
@@ -314,6 +322,34 @@ status:
     - Quot.sound
   - declaration: WeaverTrace.quotientHS_eq_actual_module_quotient
     file: p031-faithful-trace/Q52OriginalBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: IMM28.original_problem_9_2_negative
+    file: p028-imm-localization/IMM28Final.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: IMM28.boolean_ring_counterexample
+    file: p028-imm-localization/IMM28Final.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: IMM28.M_not_finitely_presented
+    file: p028-imm-localization/IMM28Final.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: IMM28.M_faithful
+    file: p028-imm-localization/IMM28Final.lean
     sorry_count: 0
     axioms:
     - propext

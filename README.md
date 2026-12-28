@@ -40,3 +40,7 @@ included.
 ## Fifth result
 
 - [Faithful trace and normalization conductor](preprints/p031-faithful-trace/README.md): original Weaver Q5.1 equality and exact dimension-one Q5.2 maximum dichotomy.
+
+## Sixth result
+
+- [Localization of finitely generated IMM modules](preprints/p028-imm-localization/README.md): explicit negative answer to original Problem 9.2, even over a Boolean coefficient ring.

@@ -30,3 +30,5 @@ The Erdős #934 development uses native Mathlib graph and finite-abelian-group d
 The nine-prime Zelinsky development cites Joshua Zelinsky and Mittal–Newton, including the pinned prior formalization. The latter repository has no explicit license identified; it is linked, not vendored. The new proof sources use native Lean and Mathlib definitions.
 
 The faithful-trace development cites Matthew Weaver, Faber, and Pérez–R.G. for the original question and established trace-conductor results. It implements the original statements with separately authored native Mathlib proofs; no paper or external library source is copied.
+
+The IMM localization development references the original definitions and Problem 9.2 of Leoreanu-Fotea and Cumpăratu. The native source is independently authored; the paper is linked, not republished. No external proof source is vendored.

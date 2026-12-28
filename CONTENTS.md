@@ -7,6 +7,7 @@
 | [Abelian Cayley extrema for Erdős #934](preprints/erdos934-abelian/README.md) | Exact restricted maxima 42 and 114, two graph-isomorphism classes each | [Degree four](lean/erdos934-abelian/proof/AbelianFourMainCandidate.lean) · [Degree six](lean/erdos934-abelian/proof/AbelianSixMainCandidate.lean) |
 | [Zelinsky’s nine-prime cases](preprints/zelinsky-nine-prime/README.md) | Exact no-3 theorem and three-pair necessary reduction; remaining pairs unresolved | [Base](lean/zelinsky-nine-prime/BaseResult.lean) · [Tail](lean/zelinsky-nine-prime/TailResult.lean) |
 | [Weaver Q5.1 and one-dimensional Q5.2](preprints/p031-faithful-trace/README.md) | Faithful trace equals conductor; HS quotient maximum iff finite normalization, otherwise unbounded | [Q5.1](lean/p031-faithful-trace/OriginalWeaver.lean) · [Q5.2](lean/p031-faithful-trace/Q52HSMultiplicity.lean) |
+| [IMM localization, Problem 9.2](preprints/p028-imm-localization/README.md) | Finitely generated faithful non-finitely-presented IMM module with non-IMM localization | [Original theorem](lean/p028-imm-localization/IMM28Final.lean) |
 
 The [source catalogue](lean/formalization.yaml) records the precise
 declarations, dependency pin and historical verification status.

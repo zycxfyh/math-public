@@ -24,18 +24,25 @@ not an assumed finite order bound.
 
 ## Four deletion requirements
 
-For t=4, every graph of order at most eight under these matching
+For t=4, every graph of order at most ten under these matching
 and edge-minimality assumptions satisfies h(G)<=4, even without
 a nonbipartiteness assumption. Repeated or empty deletion sets are
 allowed. An explicit nonbipartite graph on thirteen vertices has
-h(G)>4. Together with the elementary parity distinction, the possible
-minimum orders are 9, 11 or 13. Neither 9 nor 11 is resolved here;
-the thirteen-vertex graph is an existence upper bound, not a minimum.
+h(G)>4. For even order every deletion set must be empty by matching
+parity; edge-minimality then leaves a matching, so h(G)=0. Consequently
+the possible minimum counterexample orders are 11 or 13; order 11
+remains unresolved and 13 is not claimed minimal.
 
 The small-order proofs use native matching semantics and finite
 structural reductions. In the four-test extension through eight,
 alternating paths in the matchings lead to a finite classification
-of forced-edge configurations, with exact checked local path families.
+of forced-edge configurations, with exact checked local path families. The through-ten extension checks 382 finite certificate blocks, 102
+row-data and row-proof pairs and three profiles (67,390 checked reasons).
+The graph relabeling, matching completeness, edge-minimal union
+reduction and orbit/fast-certificate semantics are native Lean proofs,
+not trusted from generation. The old unsuccessful SAT search supplies
+no premise. The final native theorem covers arbitrary finite vertex
+types and actual Mathlib matching subgraphs.
 
 ## Prior work
 
@@ -52,6 +59,7 @@ basis catalogue, and scoped four-test upper/lower order bounds.
 - [Native minimum-seven matching theorem](../../lean/lovasz-deletion-matchings/LovaszMatching.lean)
 - [Original rooted basis classification](../../lean/lovasz-deletion-matchings/LovaszBasisOriginalOrder.lean)
 - [Order-thirteen existence](../../lean/lovasz-deletion-matchings/LovaszFourSmallAudit.lean)
-- [Exclusion through eight](../../lean/lovasz-deletion-matchings/LovaszFourSevenAudit.lean)
+- [Exclusion through eight](../../lean/lovasz-deletion-matchings/LovaszFourSevenAudit.lean) (earlier result)
+- [Original exclusion through ten and independent native audit](../../lean/lovasz-deletion-matchings/LovaszFourNineUnionNativeAudit.lean)
 - [Replay](../../lean/lovasz-deletion-matchings/README.md) and [verification](../../lean/lovasz-deletion-matchings/VERIFICATION.md)
   (Lean 4.35.0, source version 2026-12-28).

@@ -55,7 +55,7 @@ included.
 
 ## Ninth result
 
-- [Vertex-deletion perfect matchings](preprints/lovasz-deletion-matchings/README.md): exact minimum seven for three tests, complete three-root basis classification, and four tests exclude through eight with existence at thirteen.
+- [Vertex-deletion perfect matchings](preprints/lovasz-deletion-matchings/README.md): exact minimum seven for three tests, complete three-root basis classification, and four tests exclude through ten with existence at thirteen (minimum 11 or 13).
 
 ## Tenth result
 

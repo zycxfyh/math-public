@@ -1,0 +1,8 @@
+import LovaszFourNineUnionRowP0K21
+namespace LovaszMin.FourNineUnionCertificate
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 5000000 in
+theorem n9BlockP0K21B3 : fastBlock 33 21 [79,80,81,82,83,84,85,86,87,88,89,90,91,92,93] n9RowP0K21=true := by
+  rfl
+#print axioms n9BlockP0K21B3
+end LovaszMin.FourNineUnionCertificate

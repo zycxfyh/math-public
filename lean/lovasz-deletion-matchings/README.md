@@ -12,8 +12,13 @@ bash replay.sh
 The source manifest and recorded build order contain the shared
 33-module minimum-seven development, the 13-module basis catalogue,
 the five-module order-thirteen/four-deletion development and eleven
-further modules proving exclusion through eight. Shared proof
-dependencies are included once. The driver checks the exact Mathlib
+further modules proving exclusion through eight. The extension through
+ten has a verified 701-module dependency closure, sharing 58 files
+with the existing project; the public combined order retains four
+prior-only independent audits and has 705 unique modules. Of the 643
+new public source paths, 40 are previously qualified prerequisite
+modules and 603 are the newly verified proof-closure modules. Shared
+proof dependencies are included once. The driver checks the exact Mathlib
 pin and source digests, then compiles the native modules with a
 single Lean process per module. The earlier qualification used
 separately compiled base objects; this driver requalifies those

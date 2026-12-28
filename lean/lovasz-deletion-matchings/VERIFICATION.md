@@ -91,3 +91,38 @@ The native receipt binds the original module sources and object digests.
 Independent checker coverage applies only to the stated selected
 basis closure, not the minimum-seven or four-test results. Fresh
 public-checkout replay is pending.
+
+## Four-test exclusion through ten by native finite union certificates
+
+- Exact full native proof closure 701 source/object pairs; 98 previously qualified prerequisite modules and 603 new proof closure modules. The 62 historical public modules are unchanged; 58 of them are shared with this closure, so 643 source paths are newly public (603 new proofs plus 40 earlier qualified prerequisites). The combined project has 705 unique Lean modules.
+- Native 382/382 certificate blocks, 102 row-data modules and 102 row proofs, three profile assemblies, 67,390 explicit checked reasons and the original finite graph bridge. Terminal independent native import exit 0, 2.435 s. Two actual negative controls are checked. Previous SAT experiment remained UNKNOWN; no external proof oracle, new SAT call, native_decide or second kernel was used.
+- Actual successful shard compilation 4250.659 s; peak shard RSS 3905864 KiB; separate semantic qualification 102.172 s. Actual 521 axiom reports (rechecks included), all standard axioms or subsets.
+- Source-only qualified archive SHA-256 `6a8c8f31d5a29ca972af79fbe706079988b1d3b4c3fc71bb3638faf9aab29986`; manifest SHA-256 `5fff27e8a03a9f03e2a238fa58ca33d6d1c078388ac622d335412b9889563cf4`.
+- Full verification archive SHA-256 `173b32a3aae7e484f25cda9901f0ff66e3b0a535cd58d9584dff66e02752cfb9`; qualification receipt SHA-256 `eb170d009a2d859ad48a1049e0d6ec0f4dc40e996571074db863920f85d4e595`.
+- Final compiled source SHA-256 `0f0390c74f4082a249699b971f36c748a446043f70920f816e56f9d41dd1d71d`; compiled object SHA-256 `10a43fd534d15313f5b14188d581bc0fdf6f9dac8f1c3cae3e0398a47ec56d82`; terminal import log SHA-256 `8461c59c94c51d00cc4480b4fe11931eaa7a41fd0149081fd9a26c89c620ecaf`.
+- Actual semantic receipt SHA-256 `efb8872b69ab833fe4874247ae4e1986d47106a66a0bbaa5d87d00fd47909cee`; shard ledger SHA-256 `0edd232fb87218580a113d8643b7b4d0358a6ac94762373d6d04f9a373a74c9f`; source plan SHA-256 `eeec8f3bf44ef0692667032bc4312d7696db3c04c21d453cf28eab13c2fc4e70`.
+- Private native artifact resume qualification receipt SHA-256 `d8a8989f7c6dda901e8294a7fcf072b6ef53bc3f86ec0c184eb3df283e89d1b0` (1402 source/object files; restore and no-compiler reuse verified; not a fresh replay).
+- Combined 705-module public source manifest SHA-256 `dbc4f72520b180ebfa3b030696533f4f0a6fc99d973c36f6327103dd624dbe19`.
+
+Terminal actual original matching signature and axiom checks (Lean 4.35.0 prints `choice` for the standard classical axiom):
+
+```text
+LovaszMin.FourNineUnionNativeAudit.original_t4_excludes_through_ten_by_union.{u_1} {V : Type u_1} [Fintype V]
+  (G : SimpleGraph V) (Z : Fin 4 → Finset V) (hn : Fintype.card V ≤ 10) (hZ : ∀ (i : Fin 4), (Z i).card ≤ 1)
+  (ha : ∀ (i : Fin 4), ∃ M, M.verts = (↑(Z i))ᶜ ∧ M.IsMatching)
+  (hm : ∀ (a b : V), G.Adj a b → ∃ i, ¬∃ M, M.verts = (↑(Z i))ᶜ ∧ M.IsMatching) : {v | 3 ≤ G.degree v}.card ≤ 4
+LovaszMin.FourQualification.original_t4_exists_thirteen :
+  ∃ G Z,
+    (∀ (i : Fin 4), (Z i).card ≤ 1) ∧
+      (∀ (i : Fin 4), ∃ M, M.verts = (↑(Z i))ᶜ ∧ M.IsMatching) ∧
+        (∀ (a b : Fin 13), G.Adj a b → ∃ i, ¬∃ M, M.verts = (↑(Z i))ᶜ ∧ M.IsMatching) ∧
+          ¬NativeBipartite G ∧ 4 < {v | 3 ≤ G.degree v}.card
+'LovaszMin.FourNineUnionNativeAudit.original_t4_excludes_through_ten_by_union' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+'LovaszMin.FourQualification.original_t4_exists_thirteen' depends on axioms: [propext, choice, Quot.sound]
+'LovaszMin.FourNineUnionNativeAudit.reject_identical_alternative' depends on axioms: [propext]
+'LovaszMin.FourNineUnionNativeAudit.reject_loop_fourth_witness' depends on axioms: [propext]
+```
+
+The new statement is stronger than the nonbipartite restriction: every finite simple graph of order at most ten, any four deletion sets of size at most one (including repetition and emptiness), native complement perfect matchings and edge-minimality satisfy at most four degree-at-least-three vertices. The retained earlier thirteen-vertex nonbipartite witness violates that count. At even order each deletion set must be empty by matching parity, so edge-minimality leaves only a matching; with the exclusion through ten, the possible minimum counterexample orders are 11 or 13. The order-eleven case and classification of larger counterexamples remain unresolved. The formerly conjectured unrestricted bound is already known false. Fresh public-checkout replay has not been performed.

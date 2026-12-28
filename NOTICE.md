@@ -22,3 +22,5 @@ viewable here for mathematical review. No blanket redistribution
 license is granted for independently authored material by this notice.
 This does not limit permissions that already apply to the upstream
 Apache-2.0 material. Cited papers are linked, not reproduced.
+
+The NCI proofs are separately authored AI-assisted Lean formalizations of mathematical definitions and prior research by Amarilli, Monet, Suciu and Wilhelm (linked in the research note). No paper text, external proof repository or Mathlib source is vendored. The height-three source uses Lean core; height four uses the pinned public Mathlib dependency. No additional redistribution license is granted for newly authored work.

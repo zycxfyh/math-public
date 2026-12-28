@@ -21,3 +21,7 @@ individual reproducibility instructions. A fresh replay in this public
 checkout has not yet been performed. No compiled objects, private
 logs, model transcripts, upstream library trees or raw paper files are
 included.
+
+## Second result
+
+- [The non-cancelling intersections height boundary](preprints/nci-height-boundary/README.md): original height ≤3 positive theorem and separately verified height-four counterexample formalization (known mathematical refutation). [Height three](lean/nci-height3/) · [Height four](lean/nci-height4/).

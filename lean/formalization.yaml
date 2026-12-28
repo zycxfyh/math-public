@@ -2,7 +2,7 @@
 version: v0.4
 project:
   name: Mathematics research public proof portfolio
-  description: Exact finite-deck normal-six-five sharp onset, verified native Lean kernel at original dependency pin.
+  description: Exact finite-deck normal-six-five sharp onset and the non-cancelling intersections height boundary, native Lean kernel at original pins.
   authors:
   - AI-assisted research agents
   license: No blanket redistribution license; see NOTICE.md for upstream Apache-2.0 terms.
@@ -29,6 +29,29 @@ sources:
   location: "Monotonic sequence games, earlier theory"
   relationship: background
   author_endorsement: not-contacted
+- title: The Non-Cancelling Intersections Conjecture
+  authors:
+  - Antoine Amarilli
+  - Mikaël Monet
+  - Dan Suciu
+  id: https://arxiv.org/abs/2401.16210v1
+  location: "Sections 2, 3, 7; original intersection lattice and da-tree definitions"
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: The Non-Cancelling-Intersections Conjecture Fails for Left-Linear Trees
+  authors:
+  - Hermann Wilhelm
+  id: https://arxiv.org/abs/2608.19414v1
+  location: "Section 3; exact toggle semantics and prior left-linear failure"
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Refutation of the Non-Cancelling Intersections Conjecture
+  authors:
+  - Hermann Wilhelm
+  id: https://arxiv.org/abs/2608.27416v2
+  location: "Section 2, prior height-four ordinary binary da-tree counterexample"
+  relationship: adapts
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -38,10 +61,10 @@ classification:
 automation:
   methods:
   - method: agent
-    tool_setup: "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, author's original RunGameZ pin, 445 exact native proof-extension sources."
-  notes: "Prior 384 kernel proof-leaf checks, 250756 child checks and independent original import; fresh public replay and human peer review pending."
+    tool_setup: "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, original RunGameZ pin for 445 Hughes proof sources; NCI3 17 core-only and NCI4 11 Mathlib modules."
+  notes: "Hughes: prior 384 kernel proof-leaf checks, 250756 child checks and independent original import. NCI3: independent native audit plus nanoda and con-ron selected original theorems and controls; NCI4: independent native audit, 20 axiom reports, no external checker. Fresh public replay and human peer review pending."
 status:
-  scope: "Exact finite-deck normal (6,5) eventual onset 19. Size 18 draw, wins at 19 and 20, all n≥21. Other questions and priority not claimed."
+  scope: "Hughes exact finite-deck onset 19 and draw18; NCI original arbitrary ambient finite nontrivial family height ≤3 left-linear theorem and independent proof of known exact-height-four counterexample for arbitrary binary trees. Unrestricted NCI refuted in prior work; no fixed polarity or priority claimed."
   axioms:
   - propext
   - Classical.choice
@@ -77,6 +100,34 @@ status:
     - Quot.sound
   - declaration: RunGameZ.SharpOnset.normal_6_5_fin_ge_21
     file: hughes-normal65-onset/RunGameZ/SharpOnset/Opening.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: NCIHeight3.Poset.height3AmbientFamily
+    file: nci-height3/Height3RawSubfamilies.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: NCIHeight3.Poset.abstractHeight3Original
+    file: nci-height3/Height3RawFamily.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: NCIHeight3.Poset.height3OriginalDaAndToggle
+    file: nci-height3/Height3OriginalInterface.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: NCIHeight4.Sharp.height_four_counterexample
+    file: nci-height4/Height4SharpDraft.lean
     sorry_count: 0
     axioms:
     - propext

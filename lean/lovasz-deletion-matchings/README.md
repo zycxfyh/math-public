@@ -18,7 +18,9 @@ with the existing project; the public combined order retains four
 prior-only independent audits and has 705 unique modules. Of the 643
 new public source paths, 40 are previously qualified prerequisite
 modules and 603 are the newly verified proof-closure modules. Shared
-proof dependencies are included once. The driver checks the exact Mathlib
+proof dependencies are included once. Further verified increments add 31
+strong small-order modules, 132 minimum-thirteen modules, and three
+sharp-count/nonisomorphism modules, for 871 unique public modules. The driver checks the exact Mathlib
 pin and source digests, then compiles the native modules with a
 single Lean process per module. The earlier qualification used
 separately compiled base objects; this driver requalifies those

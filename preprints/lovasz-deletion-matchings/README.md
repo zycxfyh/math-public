@@ -29,9 +29,14 @@ and edge-minimality assumptions satisfies h(G)<=4, even without
 a nonbipartiteness assumption. Repeated or empty deletion sets are
 allowed. An explicit nonbipartite graph on thirteen vertices has
 h(G)>4. For even order every deletion set must be empty by matching
-parity; edge-minimality then leaves a matching, so h(G)=0. Consequently
-the possible minimum counterexample orders are 11 or 13; order 11
-remains unresolved and 13 is not claimed minimal.
+parity; edge-minimality then leaves a matching, so h(G)=0. The additional independently checked native eleven-order proof now
+excludes every order through twelve, so thirteen is the exact minimum
+nonbipartite counterexample order. At least three pairwise nonisomorphic
+minimal counterexamples are verified. The exact greatest high-vertex
+counts at orders 5, 7, 9 and 11 are 1, 2, 3 and 4 respectively (both with
+and without the nonbipartite restriction). At order 13 the five-high
+construction is a lower bound only; no complete classification or
+upper bound of five is asserted.
 
 The small-order proofs use native matching semantics and finite
 structural reductions. In the four-test extension through eight,
@@ -63,3 +68,9 @@ basis catalogue, and scoped four-test upper/lower order bounds.
 - [Original exclusion through ten and independent native audit](../../lean/lovasz-deletion-matchings/LovaszFourNineUnionNativeAudit.lean)
 - [Replay](../../lean/lovasz-deletion-matchings/README.md) and [verification](../../lean/lovasz-deletion-matchings/VERIFICATION.md)
   (Lean 4.35.0, source version 2026-12-28).
+
+## Further four-test native results
+
+- [Original exclusion through twelve and least counterexample order](../../lean/lovasz-deletion-matchings/LovaszElevenFinal.lean) and [independent native audit](../../lean/lovasz-deletion-matchings/LovaszElevenIndependentAudit.lean).
+- [At least three nonisomorphic minimal counterexamples](../../lean/lovasz-deletion-matchings/LovaszThirteenDistinctCandidate.lean) and [sharp small-order values](../../lean/lovasz-deletion-matchings/LovaszSharpWindmillCandidate.lean).
+The original unrestricted conjecture was refuted in prior work; these are scoped exact order and high-count refinements, not a claim of first refutation.

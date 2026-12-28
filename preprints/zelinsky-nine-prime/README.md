@@ -64,3 +64,7 @@ modules in the recorded order.
 (cd lean/zelinsky-nine-prime && lake update && lake exe cache get)
 bash lean/zelinsky-nine-prime/replay.sh
 ```
+
+## Technical preprint
+
+[Version 0.1, 28 December 2026](v0.1/VERSION.md) -- [PDF](v0.1/paper.pdf), [Typst](v0.1/paper.typ), [AMS LaTeX](v0.1/paper.tex), [references](v0.1/references.bib).

@@ -2,7 +2,7 @@
 version: v0.4
 project:
   name: Mathematics research public proof portfolio
-  description: Exact finite-deck normal-six-five sharp onset the non-cancelling intersections height boundary, and restricted abelian Cayley extrema, native Lean kernel at original pins.
+  description: Mathematical results with exact native Lean proof sources and original dependency pins.
   authors:
   - AI-assisted research agents
   license: No blanket redistribution license; see NOTICE.md for upstream Apache-2.0 terms.
@@ -76,21 +76,39 @@ sources:
   location: "Lemma 3.1; unrestricted degree-four example"
   relationship: background
   author_endorsement: not-contacted
+- title: Must a primitive non-deficient number have a component not much larger than its radical?
+  authors:
+  - Joshua Zelinsky
+  id: https://arxiv.org/abs/2005.12115v5
+  location: "Conjecture 1; Proposition 6 even case"
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Zelinsky's Conjecture for Numbers with at Most Eight Distinct Prime Factors
+  authors:
+  - Arnav Mittal
+  - Tony Newton
+  id: https://arxiv.org/abs/2612.40701v1
+  location: "Prior at-most-eight result and analytic reductions"
+  relationship: background
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
 - id: https://github.com/google-deepmind/formal-conjectures/blob/78bcf84e15b11559ce3779efb0f01d0b6d608233/FormalConjectures/ErdosProblems/934.lean
   relationship: adapts
+- id: https://github.com/Arnav-M10/conjectures/tree/a077a272cc7a640402c6050858fa2ff5c8e76b7a
+  relationship: independent
 classification:
   arxiv:
   - math.CO
+  - math.NT
 automation:
   methods:
   - method: agent
-    tool_setup: "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, original RunGameZ pin for 445 Hughes proof sources; NCI3 17 core-only and NCI4 11 Mathlib modules; Erdos934 169 native graph/certificate modules."
-  notes: "Hughes: prior 384 kernel proof-leaf checks, 250756 child checks and independent original import. NCI3: independent native audit plus nanoda and con-ron selected original theorems and controls; NCI4: independent native audit, 20 axiom reports, no external checker. Erdos934 26 critical groups, 33112 exact rejection rows, 17 selected axiom checks and three controls. Fresh public replay pending."
+    tool_setup: "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, original RunGameZ pin for 445 Hughes proof sources; NCI3 17 core-only and NCI4 11 Mathlib modules; Erdos934 169 native graph/certificate modules; Zelinsky 30 native base and tail modules."
+  notes: "Hughes: prior 384 kernel proof-leaf checks, 250756 child checks and independent original import. NCI3: independent native audit plus nanoda and con-ron selected original theorems and controls; NCI4: independent native audit, 20 axiom reports, no external checker. Erdos934 26 critical groups, 33112 exact rejection rows, 17 selected axiom checks and three controls. Zelinsky base and tail audited 8 and 16 declarations, respectively. Fresh public replay pending."
 status:
-  scope: "Hughes exact finite-deck onset 19 and draw18; NCI original arbitrary ambient finite nontrivial family height ≤3 left-linear theorem and independent proof of known exact-height-four counterexample for arbitrary binary trees. Unrestricted NCI refuted in prior work; fixed polarity not covered. Erdos934 restricted abelian Cayley maxima 42 and 114, each two classes; general graph extrema unresolved."
+  scope: "Hughes exact finite-deck onset 19 and draw18; NCI original arbitrary ambient finite nontrivial family height ≤3 left-linear theorem and independent proof of known exact-height-four counterexample for arbitrary binary trees. Unrestricted NCI refuted in prior work; fixed polarity not covered. Erdos934 restricted abelian Cayley maxima 42 and 114, each two classes; general graph extrema unresolved. Zelinsky nine-factor strict inequality when 3 absent; necessary first pairs (3,5) or (3,7)/(3,11) with support gap 3 only for the latter two; remaining pairs open."
   axioms:
   - propext
   - Classical.choice
@@ -210,6 +228,27 @@ status:
     - Quot.sound
   - declaration: Erdos934.AbelianSix.two_representatives_noniso
     file: erdos934-abelian/proof/AbelianSixWinnerIsoCandidate.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.nine_prime_without_three
+    file: zelinsky-nine-prime/BaseResult.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.nine_prime_remaining
+    file: zelinsky-nine-prime/TailResult.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.p3_tail_exact_restriction
+    file: zelinsky-nine-prime/TailResult.lean
     sorry_count: 0
     axioms:
     - propext

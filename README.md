@@ -32,3 +32,7 @@ included.
 ## Third result
 
 - [Abelian Cayley extrema for Erdős #934](preprints/erdos934-abelian/README.md): exact edge maxima 42 (degree ≤4) and 114 (degree ≤6), two isomorphism classes per degree in the restricted family.
+
+## Fourth result
+
+- [Zelinsky’s nine-prime cases](preprints/zelinsky-nine-prime/README.md): strict bound with 3 absent; all hypothetical remaining counterexamples start with one of three prime pairs.

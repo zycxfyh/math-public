@@ -1,0 +1,275 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Faithful trace, normalization, and trace colength in dimension one}
+\date{Research manuscript, 28 December 2026}
+\keywords{trace ideals, conductor, normalization, maximal Cohen--Macaulay modules, Hilbert--Samuel multiplicity}
+\subjclass[2020]{13H10,13B22,13C14,13H15}
+\begin{document}
+\begin{abstract}
+Let
+\(R\) be a one-dimensional Noetherian local domain, and let \(B\) be its
+normalization in its fraction field. We prove that the faithful trace of
+\(R\), the intersection of the trace ideals of all finite faithful
+maximal Cohen--Macaulay modules, equals the conductor into \(B\),
+without requiring that \(B\) be finite over \(R\). The
+finite-normalization case follows from known trace--conductor results;
+the upper inclusion in general follows by intersecting traces of finite
+monogenic overrings. Moreover, the Hilbert--Samuel multiplicities of the
+quotients by these trace ideals have a greatest value exactly when
+normalization is finite. In that case the greatest value is attained at
+the conductor; otherwise the finite multiplicities are unbounded,
+already for monogenic overrings. Both statements are verified in Lean
+4.38.0-rc2 using native depth and quotient Hilbert--Samuel semantics.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+Let \(\left( R,\mathfrak{m} \right)\) be a Noetherian local domain of
+Krull dimension one, with fraction field \(K\) and normalization \(B\)
+in \(K\). For a finite \(R\)-module \(M\), its trace ideal is
+\[\operatorname{tr}_{R}(M) = \sum_{f \in \operatorname{Hom}_{R}(M,R)}f(M).\]
+In particular, define the faithful trace
+\[\operatorname{ftr}(R) = \bigcap_{M \in \mathcal{F}}\operatorname{tr}_{R}(M),\]
+where \(\mathcal{F}\) denotes the family of finite faithful maximal
+Cohen--Macaulay modules. Write
+\(\mathfrak{c} = R:B = \left\{ r \in R~|~rB \subseteq R \right\}\) for
+the conductor. Weaver \cite{weaver}, Definition 4.12 and Question 5.1,
+asks if the two ideals agree in dimension one; he notes the lower
+containment from Pérez and R.G. \cite{perez}, Proposition 4.19. Question
+5.2 asks about the maximum of the Hilbert--Samuel multiplicities of
+quotients by faithful MCM trace ideals, and whether the faithful trace
+attains it.
+
+\begin{theorem} Under the hypotheses above,
+\(\operatorname{ftr}(R) = \mathfrak{c}\), whether or not normalization
+is finite.
+
+\end{theorem}
+\begin{theorem} All quotients
+\(R\text{ / }\operatorname{tr}_{R}(M)\) for \(M \in \mathcal{F}\) have
+finite length. Their Hilbert--Samuel multiplicities have a greatest
+value if and only if \(B\) is finite as an \(R\)-module.
+
+\begin{itemize}
+\item
+  If \(B\) is finite, the maximum equals
+  \(\operatorname{length}_{R}\left( R\text{ / }\mathfrak{c} \right)\)
+  and is attained by the trace of \(B\), which is
+  \(\operatorname{ftr}(R)\).
+\item
+  If \(B\) is not finite, the set of these finite multiplicities is
+  unbounded, even when only modules of the form \(R\lbrack b\rbrack\)
+  with \(b \in B\) are used.
+\end{itemize}
+\end{theorem}
+
+Thus the dimension-one maximum question has a finiteness criterion,
+rather than an unconditional existence assertion.
+
+\section{The faithful MCM family and finite birational overrings}
+
+In a one-dimensional local domain, the finite faithful MCM modules are
+exactly the finite nonzero torsionfree modules. For completeness, a
+nonzero torsionfree module admits any nonzero element of
+\(\mathfrak{m}\) as a regular element; its depth is one by the dimension
+bound. It is faithful. Conversely, a finite faithful depth-one module
+has an \(M\)-regular element \(x \in \mathfrak{m}\). If \(a \neq 0\)
+annihilates any vector \(v\), the nonzero ideal \((a)\) contains a power
+of \(\mathfrak{m}\) because the domain is one-dimensional. Thus some
+\(x^{N}\) annihilates \(v\), and regularity forces \(v = 0\).
+Faithfulness excludes the zero module.
+
+Let \(C\) be any finite birational overring of \(R\) in \(K\). For each
+\(R\)-linear map \(f:C \rightarrow R\) and \(y \in C\), choose
+\(d \neq 0\) in \(R\) with \(dy \in R\). Linearity gives
+\(df(y) = (dy)f(1)\), hence \(f(y) = yf(1)\) in \(K\). Therefore the
+multiplier \(f(1)\) is in \(R:C\). Conversely any multiplier in \(R:C\)
+defines such a map. Since \(C\) contains one, the trace equals this
+conductor: \begin{equation}\operatorname{tr}_{R}(C) = R:C.\label{finite-trace}\end{equation} This identity is Faber's
+Proposition 3.1 \cite{faber}, and the direct argument above recalls why
+it does not require \(C\) to be normal.
+
+Each \(b \in B\) is integral over \(R\), so
+\(C_{b} = R\lbrack b\rbrack\) is finite and a nonzero torsionfree
+module. By Equation~\eqref{finite-trace} its trace is
+\(R:C_{b}\). Taking the intersection over all \(b\) gives
+\begin{equation}\bigcap_{b \in B}\operatorname{tr}_{R}\left( R\lbrack b\rbrack \right) = \bigcap_{b \in B}\left( R:R\lbrack b\rbrack \right) = R:B.\label{intersection}\end{equation} The second equality
+follows by testing an arbitrary element \(r \in R\): the right-hand
+condition requires \(rb \in R\) for every \(b\), and the left-hand side
+imposes that condition on every monogenic overring. This gives the upper
+containment of Theorem 1, including nonfinite normalization.
+
+\section{The lower containment}
+
+The lower containment \(\mathfrak{c} \subseteq \operatorname{ftr}(R)\)
+appears already in Pérez and R.G., Proposition 4.19 \cite{perez}. Here is
+a direct argument corresponding to the formal proof.
+
+If \(\mathfrak{c} = 0\), this containment holds trivially. Otherwise
+choose \(0 \neq c \in \mathfrak{c}\). Multiplication by \(c\) embeds
+\(B\) into \(R\) as an \(R\)-submodule; since \(R\) is Noetherian, \(B\)
+is finite. In particular \(B\) is a Noetherian integrally closed domain
+of dimension one and is Dedekind.
+
+Let \(M \in \mathcal{F}\). Choose a nonzero \(K\)-linear map from
+\(K \otimes_{R}M\) to \(K\). The module \(M\) embeds into its
+localization because it is torsionfree. Clearing finitely many
+denominators of the images of a finite generating set produces a nonzero
+\(R\)-linear functional \(f:M \rightarrow R\).
+
+The \(B\)-ideal \(J = Bf(M)\) is nonzero, hence invertible. Choose
+elements \(y_{i} \in J^{- 1}\) and \(u_{i} \in J\) with
+\(\sum_{i}y_{i}u_{i} = 1\). Each \(u_{i}\) is a finite \(B\)-linear
+combination of elements in \(f(M)\); absorbing the coefficients into
+\(y_{i}\), we can write
+\[1 = \sum_{i}y_{i}f\left( m_{i} \right),\quad y_{i} \in J^{- 1},m_{i} \in M.\]
+For any \(c' \in \mathfrak{c}\), multiplication gives
+\(c'y_{i}f(M) \subseteq c'B \subseteq R\). Hence each map
+\(c'y_{i}f:M \rightarrow R\) contributes to the trace of \(M\), and
+\[c' = \sum_{i}c'y_{i}f\left( m_{i} \right) \in \operatorname{tr}_{R}(M).\]
+Since \(M\) was arbitrary, the lower inclusion follows. With
+Equation~\eqref{intersection} it proves Theorem 1.
+
+In particular, when normalization is finite, the result also follows
+from Equation~\eqref{finite-trace} applied directly to
+\(B\) and the previously known lower containment. The intersection over
+finite monogenic overrings gives the general upper containment without
+that finiteness assumption.
+
+\section{The finite-colength maximum}
+
+For every \(M \in \mathcal{F}\), the nonzero functional constructed
+above has a nonzero image in its trace ideal \(I\). A nonzero ideal in a
+one-dimensional Noetherian local domain is either the unit ideal or
+primary to the maximal ideal. Thus \(R\text{ / }I\) has finite length.
+
+For the cyclic quotient \(N = R\text{ / }I\), the actual
+maximal-ideal-adic Hilbert--Samuel function satisfies
+\begin{equation}H_{I}(n) = \operatorname{length}_{R}\left( N\text{ / }\left( \mathfrak{m}^{n + 1}N \right) \right) = \operatorname{length}_{R}\left( R\text{ / }\left( I + \mathfrak{m}^{n + 1} \right) \right).\label{hs}\end{equation} The second equality is the third
+isomorphism theorem for modules. Since \(\mathfrak{m}^{N} \subseteq I\)
+for some \(N\), this function eventually equals
+\(\operatorname{length}_{R}\left( R\text{ / }I \right)\). A
+finite-length nonzero module has degree-zero Hilbert--Samuel polynomial,
+with multiplicity its length; for the zero quotient use value zero.
+
+One has the elementary equivalence
+\begin{equation}B\text{ finite over }R\quad \Longleftrightarrow \quad\mathfrak{c} \neq 0.\label{criterion}\end{equation} The reverse implication was
+proved above. For the forward implication, a finite set of \(R\)-module
+generators for \(B\) has finitely many denominators in \(K\); a common
+nonzero denominator belongs to the conductor.
+
+Suppose \(B\) is finite. Equation~\eqref{finite-trace}
+applies to \(B\), and \(B \in \mathcal{F}\). All trace ideals contain
+\(\mathfrak{c}\) by Theorem 1. The corresponding quotient
+\(R\text{ / }\mathfrak{c}\) therefore has length at least that of every
+quotient by a trace ideal. Since the conductor actually occurs as a
+trace ideal, its finite length is the greatest possible value and is
+attained at the faithful trace.
+
+\section{Nonfinite normalization and unbounded multiplicities}
+
+Suppose \(B\) is not finite, so Equation~\eqref{criterion}
+makes \(\mathfrak{c} = 0\). We show that even the monogenic overrings in
+Equation~\eqref{intersection} have unbounded trace
+colengths.
+
+If an ideal \(I\) has quotient length at most \(N\), then
+\(\mathfrak{m}^{N} \subseteq I\). To see this, consider the descending
+filtration
+\[R\text{ / }I \supseteq \mathfrak{m}(R\text{ / }I) \supseteq \mathfrak{m}^{2}\left( R\text{ / }I \right) \supseteq \ldots.\]
+Any equality of successive terms forces the former term to vanish by
+Nakayama's lemma. If \(\mathfrak{m}^{N\left( R\text{ / }I \right)}\)
+were nonzero, the first \(N\) inclusions would all be strict and one
+more nonzero layer would remain, contradicting the length bound.
+
+Now suppose for some natural \(N\) every \(R\lbrack b\rbrack\) has trace
+colength at most \(N\). The preceding argument gives
+\[\mathfrak{m}^{N} \subseteq \bigcap_{b \in B}\operatorname{tr}_{R}\left( R\lbrack b\rbrack \right) = \mathfrak{c} = 0,\]
+by Equation~\eqref{intersection}. But \(R\) has dimension
+one, so \(\mathfrak{m}\) contains a nonzero element, all of whose powers
+are nonzero in a domain. This is a contradiction. The trace colengths of
+these finite faithful modules are consequently unbounded.
+Equation~\eqref{hs} identifies them with the finite degree-zero
+multiplicity values, proving Theorem 2.
+
+Notice that the zero conductor itself is not the trace of a finite
+faithful MCM module in this case. The quotient by the faithful trace is
+\(R\), which has infinite length and a nonconstant Hilbert--Samuel
+polynomial of degree one. Its ordinary positive-dimensional multiplicity
+is not infinite. It is the set of finite-length quotient multiplicities
+that is unbounded.
+
+\section{Formal proof}
+
+The Lean formulation uses Mathlib's commutative Noetherian local
+domains, Krull dimension, fraction field, integral closure, actual local
+module depth, annihilators, traces, and extended-natural module lengths.
+The faithful MCM class is expressed by the conjunction of finiteness,
+annihilator zero and depth one. The normalization is the canonical
+integral closure in the fraction ring; no finiteness hypothesis is
+inserted into the equality statement.
+
+The finite-colength Hilbert--Samuel result uses actual quotients by the
+maximal-ideal powers, including the zero quotient. An eventual constant
+is defined by equality of the actual function to a natural number for
+every sufficiently large integer. The colength bridge establishes
+existence and uniqueness of this constant for every trace in the family.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4348}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5652}}@{}}
+\caption{Principal declarations in namespace
+WeaverTrace.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Step
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lean declaration
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Step
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lean declaration
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Finite birational trace & traceSubmodule\_eq\_conductor \\
+Monogenic intersection & monoTrace\_eq\_normalizationConductor \\
+Faithful depth-one class & paperTraceFamily\_eq\_faithfulMCM \\
+Question 5.1 & original\_weaver\_question\_5\_1 \\
+Quotient function and colength &
+quotientHS\_eq\_actual\_module\_quotient; hsConstant\_iff\_colength \\
+Question 5.2 in dimension one & q52\_one\_dimensional\_HS\_dichotomy \\
+Monogenic unboundedness & q52\_monogenic\_unbounded \\
+\end{longtable}
+
+Thirteen modules for the equality and seven additional modules for the
+dichotomy were accepted by Lean 4.38.0-rc2 with Mathlib revision
+b7808c32e98265187e4a9da8ff7380cebbf94efc. The independent native import
+audits include nineteen and thirty-one declarations, respectively, with
+only propositional extensionality, classical choice and quotient
+soundness. The source manifest and ordered replay accompany the proof.
+
+\section{Conclusion}
+
+The equality for arbitrary normalization gives a direct one-dimensional
+answer to Weaver's first question. The existence of a greatest
+degree-zero quotient multiplicity in the second question is equivalent
+to the finiteness of normalization. These arguments exploit the domain
+hypothesis, the one-dimensional length filtration, and the Dedekind
+structure in the nonzero-conductor case. They do not give a conclusion
+for higher-dimensional rings.
+
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

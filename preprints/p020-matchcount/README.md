@@ -159,3 +159,5 @@ For r>0 and k=2r<=m, condition on announcement r (all top 2r keys fill exactly r
 - [Combined 93-module replay](../../lean/p020-matchcount/README.md) and [verification](../../lean/p020-matchcount/VERIFICATION.md).
 
 The general uniform all-target-rank Conjecture 7.3 remains open.
+
+[Version 0.2, 29 December 2026](v0.2/VERSION.md) -- [nine-page AMS PDF](v0.2/paper.pdf), [LaTeX](v0.2/paper.tex), [alternate Typst](v0.2/paper.typ), [references](v0.2/references.bib). Adds exact native ordinary rank-two cost and worst-announcement saving one, exact ordered announcement-zero, and the conditional full-pair sandwich (not a general exact cost). Version 0.1 is retained.

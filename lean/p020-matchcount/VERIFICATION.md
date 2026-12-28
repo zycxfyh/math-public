@@ -105,3 +105,30 @@ smallest labels, exact worst legal-path comparison count is m.
 The ordered top-two variant has the same exact count. No bound for
 the maximum over announcements or general asymptotic conjecture is
 asserted. Fresh public-checkout replay has not been performed.
+
+## Rank-two selection under announcement r=0
+
+Four new modules passed native kernel qualification under the same pin, reusing the preceding 60 sources. Four diagnostic failures were retained. Successful compiler time 24.609 s, peak RSS 899 MiB. The independent native audit reports twelve declarations, all depending only on the standard three axioms.
+
+- Exact four-source increment archive SHA-256 `1ec71b3d12f7d304ec832a7d4cb95e75beea38954e3e2a460e2af348c875e4b9`.
+- Full verification archive SHA-256 `0d3bdd5ac7435cc9e5ca3deb3d9d75c25b7493f6bb131f8d898e52f9ba94f4c9`; receipt SHA-256 `23a4502d87bf5805cd242aef392be032af04145981d10169afde05d540de6ccc`.
+- Increment accepted-source manifest SHA-256 `3ac64f7344e3803570c9aba2740d69cb5c9d86968d736ac98705da4532f24786`.
+- Combined 64-source manifest SHA-256 `81bffdb3eb447a395d3f3b26ea5960723c036463c8d01ebe5e47500a7765d2fb`.
+- Native independent audit SHA-256 `497ca4649bba8a870307556cd990f02ff240c37615fc501b75d0a3c41360828d`.
+
+```text
+'MatchingCount.RankTwo.AnnZero.baseline_legal_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.insert_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.insert_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.switched_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.switched_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.baseline_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.rank2_ann0_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.feasible_path_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ordered_baseline_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.min_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.upper_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.m2_baseline_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+For every m>=2, when the two smallest keys are in different matched pairs (r=0), any correct comparison tree has a feasible input path of cost at least 2m-2, including ordered top-two output. The native upper reduction constructs a correct tree of height at most m+smallHeight(t) from any valid second-selector t on the m pair minima. A numeric classical tournament upper bound can be deduced mathematically from a suitable selector, but that selector and its numeric height bound are not independently Lean-verified in this increment. Exact r=0 complexity, worst announcement and the general asymptotic conjecture remain open. No fresh public-checkout replay is claimed.

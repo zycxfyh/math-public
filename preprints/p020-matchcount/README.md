@@ -113,3 +113,14 @@ question are credited. No priority claim is made.
 All 54 previous proof files remain unchanged; six new source modules
 were checked with the same pinned Lean and Mathlib, with ten actual
 standard-axiom audit reports.
+
+## Rank-two announcement r=0: lower bound and upper reduction
+
+For m>=2, announcement r=0 means the first two keys belong to different matched pairs. Every correct comparison tree has a legal input path of cost at least 2m-2; the same lower bound holds for outputting the sorted first two keys. The proof uses legal alternatives to one fixed baseline order, forcing enough comparisons to distinguish swapped or inserted labels.
+
+The native upper reduction first compares within every pair. The second smallest of the m distinct pair minima is then the second smallest original key under the announced promise. For any valid second-selection tree t on those m minima, the reduction constructs a correct original comparison tree of height at most m+smallHeight(t). These are actual native correctness and height statements. The numerical tournament upper bound and its asymptotic rank-two corollary follow by classical elementary selection arguments, not by a separately formalized tournament-height construction in this increment. Neither an exact r=0 count nor the exact worst over announcements nor the original uniform Conjecture 7.3 is claimed.
+
+- [Native legal-path lower and ordered variant](../../lean/p020-matchcount/AuditMatchAnnZero.lean)
+- [Actual upper reduction](../../lean/p020-matchcount/MatchAnnZeroUpper.lean)
+- [Actual constructive lower proof](../../lean/p020-matchcount/MatchAnnZeroLower.lean)
+- [Combined 64-module replay](../../lean/p020-matchcount/README.md) and [verification](../../lean/p020-matchcount/VERIFICATION.md).

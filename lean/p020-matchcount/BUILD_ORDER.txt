@@ -52,3 +52,9 @@ N6K3U.lean
 MatchTable.lean
 AuditMatch.lean
 MatchDecisionPath.lean
+MatchRankTwoPromise.lean
+MatchRankTwoMoves.lean
+MatchRankTwoUpper.lean
+MatchRankTwoLower.lean
+AuditMatchRankTwo.lean
+MatchRankTwoOrdered.lean

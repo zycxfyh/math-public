@@ -72,3 +72,44 @@ priority.
 [replay](../../lean/p020-matchcount/README.md) and
 [verification](../../lean/p020-matchcount/VERIFICATION.md).
 Lean 4.38.0-rc2, source version 2026-12-28.
+
+
+## Exact rank-two result for arbitrary matching size, announcement r=1
+
+For every m≥2 in the original domain (2m distinct labeled keys,
+a fixed perfect matching, target rank k=2), condition on announcement
+r=1: the two smallest keys themselves form a matched pair.
+The exact deterministic worst-case comparison count along feasible
+input paths is **m**. The exact same comparison count suffices and is
+necessary to return the two smallest keys in sorted order.
+The native theorem also covers m=1, a boundary outside the paper's
+original restriction k≤m, with one comparison.
+
+An upper algorithm takes one representative per pair. Its minimum
+identifies the matched pair containing the two smallest keys in m−1
+comparisons; one final within-pair comparison returns the larger
+(second-smallest) and also identifies the smaller. The native lower
+bound works directly on a legal baseline path, using legal pair
+moves and within-pair swaps with indistinguishable queried
+comparisons. Redundant or infeasible branches cannot reduce the
+needed worst feasible-path cost. The native consistency audit
+recovers the previously verified r=1 cases n=4 and n=6.
+
+This addresses one announcement for a fixed target rank. It does
+not determine the worst feasible announcement (r=0 or 1), solve
+general deterministic selection or Conjecture 7.3, or imply an
+asymptotic saving. Qin and Sun's prior discussion of two-pair
+examples and pair comparisons, Proposition 7.4 and the original
+question are credited. No priority claim is made.
+
+- [Exact actual feasible-path theorem](../../lean/p020-matchcount/MatchRankTwoLower.lean)
+- [Matched-pair promise and moves](../../lean/p020-matchcount/MatchRankTwoPromise.lean)
+- [Native upper algorithm](../../lean/p020-matchcount/MatchRankTwoUpper.lean)
+- [Exact ordered top-two output](../../lean/p020-matchcount/MatchRankTwoOrdered.lean)
+- [Independent native consistency and boundary audit](../../lean/p020-matchcount/AuditMatchRankTwo.lean)
+- [Updated 60-module replay](../../lean/p020-matchcount/README.md) and
+  [verification](../../lean/p020-matchcount/VERIFICATION.md).
+
+All 54 previous proof files remain unchanged; six new source modules
+were checked with the same pinned Lean and Mathlib, with ten actual
+standard-axiom audit reports.

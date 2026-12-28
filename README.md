@@ -83,4 +83,4 @@ included.
 
 ## Sixteenth result
 
-- [Exact small matching-count comparison depths](preprints/p020-matchcount/README.md): finite minimax table for n=2,4,6, every target rank and feasible count; the maximum worst-announcement saving in this range is one comparison.
+- [Exact small matching-count comparison depths](preprints/p020-matchcount/README.md): finite minimax table for n=2,4,6, every target rank and feasible count; for arbitrary m≥2 with k=2 and announcement r=1, exact feasible-path cost m, also for ordered top-two output. No asymptotic or worst-announcement claim.

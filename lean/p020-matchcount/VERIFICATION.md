@@ -65,3 +65,43 @@
 
 Fresh public-checkout replay and external checker runs have not
 been performed.
+
+
+## Exact rank-two selection under the announcement r=1
+
+The six new source modules passed native kernel checks with the same
+Lean 4.38.0-rc2 and Mathlib pin, reusing the 54 existing verified
+modules. There were two retained failed attempts; final observed
+validation time 24.619 s, peak RSS 904 MiB. Ten actual standard-axiom
+reports include the independent consistency audit and the
+ordered top-two output theorem.
+
+- Base source-only SHA-256 `27344cc82a5fc113537109956f0e564748891495fc780d5bb0768b37b44ad8e4`.
+- Increment source-only SHA-256 `c616b78e60227a5009e412067641e485c0c84954f9f2be530e90d1a7ecd31d2e`.
+- Increment full verification archive SHA-256 `86fad4f0279b397ac7442c5aa7febdb0126134399029a741b34dc093c050f007`.
+- Exact final receipt SHA-256 `4060401a8fd7afe4a7c51a1e49359fa1ef9e75c27eaaa4bbca93ae8493eb0c04`.
+- Accepted-source manifest SHA-256 `07668781502fe5968ac2161ee85e82cc276f8c1ad6c70a18dd9925798a914a7f`.
+- Public combined source manifest SHA-256 `0a28bb075be00a6176d5abb001f88eebb56329dfe8134a298b600caf977d54fb`.
+- Actual audit log SHA-256s:
+  `7da5bec8a7447871e84837dba2d0ecbfa20a9818b553dc8f18e6d0b0122d9a29` and
+  `bcee3213ad6b8801fa0630e2234dcce600ec19a547a47f3e878be7f475a14ba7`.
+
+```text
+'MatchingCount.RankTwo.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.baseline_path_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.arbitrary_rank2_ann1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.arbitrary_rank2_ann1_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.move_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.swap_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.native_boundary_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.existing_n4_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.existing_n6_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.ordered_top2_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+For all m≥2 in the original domain (and m=1 as a native boundary),
+given the rank k=2 and announced one matched pair among the two
+smallest labels, exact worst legal-path comparison count is m.
+The ordered top-two variant has the same exact count. No bound for
+the maximum over announcements or general asymptotic conjecture is
+asserted. Fresh public-checkout replay has not been performed.

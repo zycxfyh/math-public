@@ -101,6 +101,6 @@ paper and external source are linked, not republished.
 
 The matching-count comparison-depth development refers to Qin
 and Sun's original Conjecture 7.3 and prior r=0 upper bound.
-The exact finite decision-tree and certificate soundness
+The exact finite decision-tree, certificate soundness, and arbitrary-size rank-two announced-pair
 proofs are separately authored; the article and its ancillary
 code are linked, not republished.

@@ -100,3 +100,26 @@ problem of Sun, Zhao and Ge, Section 6, for (n,d)=(5,2) only.
 ## Technical preprint
 
 [Version 0.1, 28 December 2026](v0.1/VERSION.md) -- [PDF](v0.1/paper.pdf), [Typst](v0.1/paper.typ), [AMS LaTeX](v0.1/paper.tex), [references](v0.1/references.bib).
+
+## Six-symbol extension
+
+The same first open question in Section 6 has also been verified exactly
+at (n,d)=(6,2). Excluding common ordered four-symbol subsequence
+cylinders and containment in any radius-one Ulam ball, the maximum
+size is **24**. There are **16** maximum families containing identity,
+exactly **four** ordinary symbol-relabeling classes, each of cardinality
+120, for **480** labeled families in total.
+
+The independent native audit verifies the original LCS semantics,
+complete catalogue, row validity, exact relabeling classes and orbit
+counts. The 105-source import closure contains 103 new modules and
+the same two core modules already used for n=5. The five-symbol
+technical preprint above remains the earlier n=5-only version.
+General n,d and the separate unrestricted conjecture remain open.
+
+- [Native six-symbol upper and completeness](../../lean/p073-ulam-n5/n6/UlamSixResult.lean)
+- [Attainment, validity](../../lean/p073-ulam-n5/n6/UlamSixValidity.lean)
+- [Four exact classes](../../lean/p073-ulam-n5/n6/UlamSixOrbitDistinct.lean)
+- [16 normalized, 480 global](../../lean/p073-ulam-n5/n6/UlamSixGlobalCount.lean)
+- [120 per class](../../lean/p073-ulam-n5/n6/AuditUlamSixExact.lean)
+- [Replay and exact qualification](../../lean/p073-ulam-n5/n6/README.md).

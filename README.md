@@ -75,7 +75,7 @@ included.
 
 ## Fourteenth result
 
-- [Five-symbol Ulam anticodes outside lifted balls](preprints/p073-ulam-n5/README.md): exact maximum eighteen for diameter two, complete four-class symbol-relabeling classification, 27 normalized and 180 labeled extremizers.
+- [Five- and six-symbol Ulam anticodes outside lifted balls](preprints/p073-ulam-n5/README.md): exact maximum eighteen for diameter two, complete four-class symbol-relabeling classification, 27 normalized and 180 labeled extremizers for n=5; for n=6, maximum 24, 16 normalized, four classes of 120 and 480 labeled extremizers.
 
 ## Fifteenth result
 

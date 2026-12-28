@@ -230,7 +230,7 @@ sources:
   - Xiaochen Zhao
   - Gennian Ge
   id: https://arxiv.org/abs/2612.40620v1
-  location: "Section 6 first open problem restricted to n=5,d=2; prior Example 2 size-eighteen witness"
+  location: "Section 6 first open problem restricted to n=5,d=2 and n=6,d=2; prior Example 2 five-symbol size-eighteen witness"
   relationship: adapts
   author_endorsement: not-contacted
 - title: Diametric problem for permutations with the Ulam metric (optimal anticodes)
@@ -273,10 +273,10 @@ classification:
 automation:
   methods:
   - method: agent
-    tool_setup: "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, original RunGameZ pin for 445 Hughes proof sources; NCI3 17 core-only and NCI4 11 Mathlib modules; Erdos934 169 native graph/certificate modules; Zelinsky 30 native base and tail modules. Weaver 20 modules under Lean 4.38.0-rc2, Mathlib b7808c32e98265187e4a9da8ff7380cebbf94efc. IMM localization 6 original plus 5 incremental modules under Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. P033 15 and P064 26 modules under Lean 4.38.0-rc2 and Mathlib b7808c32e98265187e4a9da8ff7380cebbf94efc. Lovasz vertex-deletion matchings 62 modules under Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Erdos962 40 and Erdos938 257 modules under the same pin. OreTrees six native proof modules under separate Lean 4.37.0-rc1 and Mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8. P076 ten and P073 77 modules under Lean 4.38.0-rc2 / Mathlib b7808c32e98265187e4a9da8ff7380cebbf94efc. P029 35 modules under Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. P020 54 modules under Lean 4.38.0-rc2 / Mathlib b7808c32e98265187e4a9da8ff7380cebbf94efc."
-  notes: "Hughes: prior 384 kernel proof-leaf checks, 250756 child checks and independent original import. NCI3: independent native audit plus nanoda and con-ron selected original theorems and controls; NCI4: independent native audit, 20 axiom reports, no external checker. Erdos934 26 critical groups, 33112 exact rejection rows, 17 selected axiom checks and three controls. Zelinsky base and tail audited 8 and 16 declarations, respectively. Weaver 19 Q5.1 and 31 Q5.2 native audit reports; 2 and 5 controls. IMM localization six original modules and 21 native audit reports, five arbitrary-rank incremental modules and nine final native audit reports with five controls. P033 29 base and 11 incremental native audit reports. P064 44 native audit reports, 6 controls, 536 plane witnesses and 65536 targets. Lovasz 4, 10, 7 and 6 native final audit reports; selected three-root basis closure independently accepted by nanoda and con-ron. Erdos962 nine native final axiom reports; 226 certificate proofs. Erdos938 nine native final axiom reports; 343536 exact counted points and internal adjacency proof. OreTrees original selected 8-declaration closure accepted independently by nanoda and con-ron, two negative controls rejected. P076 32 independent native axiom reports and four numeric controls; symbolic graph family proofs. P073 20 base and 26 incremental independent native axiom reports; four base and two incremental controls, 35+13 certificate shards and 12 adjacency groups. P029 9+13+13 modules, three independent imports and final seven native axiom reports with five controls. P020 37 independent table and six legal-path native axiom reports, five controls, 12 certificates and 213 tiles. Fresh public replay pending."
+    tool_setup: "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, original RunGameZ pin for 445 Hughes proof sources; NCI3 17 core-only and NCI4 11 Mathlib modules; Erdos934 169 native graph/certificate modules; Zelinsky 30 native base and tail modules. Weaver 20 modules under Lean 4.38.0-rc2, Mathlib b7808c32e98265187e4a9da8ff7380cebbf94efc. IMM localization 6 original plus 5 incremental modules under Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. P033 15 and P064 26 modules under Lean 4.38.0-rc2 and Mathlib b7808c32e98265187e4a9da8ff7380cebbf94efc. Lovasz vertex-deletion matchings 62 modules under Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Erdos962 40 and Erdos938 257 modules under the same pin. OreTrees six native proof modules under separate Lean 4.37.0-rc1 and Mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8. P076 ten and P073 77 five-symbol plus 103 new six-symbol modules (two existing core modules reused) under Lean 4.38.0-rc2 / Mathlib b7808c32e98265187e4a9da8ff7380cebbf94efc. P029 35 modules under Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. P020 54 modules under Lean 4.38.0-rc2 / Mathlib b7808c32e98265187e4a9da8ff7380cebbf94efc."
+  notes: "Hughes: prior 384 kernel proof-leaf checks, 250756 child checks and independent original import. NCI3: independent native audit plus nanoda and con-ron selected original theorems and controls; NCI4: independent native audit, 20 axiom reports, no external checker. Erdos934 26 critical groups, 33112 exact rejection rows, 17 selected axiom checks and three controls. Zelinsky base and tail audited 8 and 16 declarations, respectively. Weaver 19 Q5.1 and 31 Q5.2 native audit reports; 2 and 5 controls. IMM localization six original modules and 21 native audit reports, five arbitrary-rank incremental modules and nine final native audit reports with five controls. P033 29 base and 11 incremental native audit reports. P064 44 native audit reports, 6 controls, 536 plane witnesses and 65536 targets. Lovasz 4, 10, 7 and 6 native final audit reports; selected three-root basis closure independently accepted by nanoda and con-ron. Erdos962 nine native final axiom reports; 226 certificate proofs. Erdos938 nine native final axiom reports; 343536 exact counted points and internal adjacency proof. OreTrees original selected 8-declaration closure accepted independently by nanoda and con-ron, two negative controls rejected. P076 32 independent native axiom reports and four numeric controls; symbolic graph family proofs. P073 20 base and 26 incremental independent native axiom reports; four base and two incremental controls, 35+13 certificate shards and 12 adjacency groups; six-symbol 13 independent native axiom reports, four controls, 9185 certificate-prefix nodes, 44 shards and 228 checked join declarations. P029 9+13+13 modules, three independent imports and final seven native axiom reports with five controls. P020 37 independent table and six legal-path native axiom reports, five controls, 12 certificates and 213 tiles. Fresh public replay pending."
 status:
-  scope: "Hughes exact finite-deck onset 19 and draw18; NCI original arbitrary ambient finite nontrivial family height ≤3 left-linear theorem and independent proof of known exact-height-four counterexample for arbitrary binary trees. Unrestricted NCI refuted in prior work; fixed polarity not covered. Erdos934 restricted abelian Cayley maxima 42 and 114, each two classes; general graph extrema unresolved. Zelinsky nine-factor strict inequality when 3 absent; necessary first pairs (3,5) or (3,7)/(3,11) with support gap 3 only for the latter two; remaining pairs open. Weaver original Q5.1 faithful trace equals normalization conductor in dimension one; exact Q5.2 dimension-one HS quotient maximum iff finite normalization, otherwise unbounded; higher dimensions outside scope. IMM original Problem 9.2 negative: finitely generated faithful non-finitely-presented IMM before localization, not IMM after; any field, any finite rank d≥2, exact minimal generator rank, genuine endomorphism-module comparison of codimension d²−1, Boolean specialization at d=2. P033 sharp degree and train criterion for fixed-basis nonnegative rational quadratic coordinate maps; exact rank attained in the chain family; unrestricted signed case not covered. P064 exact four-cube cover number 4, only sixteen missing-singleton targets require four; arbitrary real normals, finite dimension four only. Lovasz three-test minimum seven, exact three-fixed-root basis catalogue 12 classes and 6 up to permutation, four-test exclusion through eight and existence at thirteen; nine and eleven unresolved. Erdos962 exact finite maximum 209, unique start and full near-critical histogram; not an unrestricted result. Erdos938 exact 343,536 powerful numbers and no internal consecutive AP3 in the stated interval; only the specified closed interval. Wang-Wu alternative local proof and bounded lawful degree-state routes; conditional charged-work bound only; original problem already solved. P076 exact high-connectivity clique-isolation lower-bound graph families of unbounded order; model-specific parameter optimization only, no universal sharp upper bound. P073 exact five-symbol diameter-two non-lifted-ball maximum eighteen, stronger noncylinder upper; known Example 2 witness, complete n=5,d=2 extremizer classification (27 normalized, four symbol-relabeling classes, 180 labeled families; orbit sizes 20,120,20,20), general n,d open. P029 exactly 107 fixed-ring R-linear isomorphism classes of finitely generated faithful IMM modules over the binary split square-zero radical of dimension three; other fields, nonsplit and automorphism equivalence not covered. P020 exact finite matching-count minimax table all n=2,4,6 target ranks and feasible counts, including actual feasible-path cost bridge; asymptotic question open."
+  scope: "Hughes exact finite-deck onset 19 and draw18; NCI original arbitrary ambient finite nontrivial family height ≤3 left-linear theorem and independent proof of known exact-height-four counterexample for arbitrary binary trees. Unrestricted NCI refuted in prior work; fixed polarity not covered. Erdos934 restricted abelian Cayley maxima 42 and 114, each two classes; general graph extrema unresolved. Zelinsky nine-factor strict inequality when 3 absent; necessary first pairs (3,5) or (3,7)/(3,11) with support gap 3 only for the latter two; remaining pairs open. Weaver original Q5.1 faithful trace equals normalization conductor in dimension one; exact Q5.2 dimension-one HS quotient maximum iff finite normalization, otherwise unbounded; higher dimensions outside scope. IMM original Problem 9.2 negative: finitely generated faithful non-finitely-presented IMM before localization, not IMM after; any field, any finite rank d≥2, exact minimal generator rank, genuine endomorphism-module comparison of codimension d²−1, Boolean specialization at d=2. P033 sharp degree and train criterion for fixed-basis nonnegative rational quadratic coordinate maps; exact rank attained in the chain family; unrestricted signed case not covered. P064 exact four-cube cover number 4, only sixteen missing-singleton targets require four; arbitrary real normals, finite dimension four only. Lovasz three-test minimum seven, exact three-fixed-root basis catalogue 12 classes and 6 up to permutation, four-test exclusion through eight and existence at thirteen; nine and eleven unresolved. Erdos962 exact finite maximum 209, unique start and full near-critical histogram; not an unrestricted result. Erdos938 exact 343,536 powerful numbers and no internal consecutive AP3 in the stated interval; only the specified closed interval. Wang-Wu alternative local proof and bounded lawful degree-state routes; conditional charged-work bound only; original problem already solved. P076 exact high-connectivity clique-isolation lower-bound graph families of unbounded order; model-specific parameter optimization only, no universal sharp upper bound. P073 exact five-symbol diameter-two non-lifted-ball maximum eighteen, stronger noncylinder upper; known Example 2 witness, complete n=5,d=2 extremizer classification (27 normalized, four symbol-relabeling classes, 180 labeled families; orbit sizes 20,120,20,20); exact six-symbol non-lifted maximum 24, 16 normalized, four symbol-relabeling classes each120 and 480 labeled families. General n,d and the separate unrestricted conjecture open. P029 exactly 107 fixed-ring R-linear isomorphism classes of finitely generated faithful IMM modules over the binary split square-zero radical of dimension three; other fields, nonsplit and automorphism equivalence not covered. P020 exact finite matching-count minimax table all n=2,4,6 target ranks and feasible counts, including actual feasible-path cost bridge; asymptotic question open."
   axioms:
   - propext
   - Classical.choice
@@ -879,6 +879,69 @@ status:
     - Quot.sound
   - declaration: UlamFive.original_all_orbit_sizes
     file: p073-ulam-n5/AuditUlamClass.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: UlamSix.original_nonlifted_upper
+    file: p073-ulam-n5/n6/UlamSixResult.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: UlamSix.original_nonlifted_maximum
+    file: p073-ulam-n5/n6/UlamSixValidity.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: UlamSix.original_catalogue_complete
+    file: p073-ulam-n5/n6/UlamSixResult.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: UlamSix.native_row_valid
+    file: p073-ulam-n5/n6/UlamSixValidity.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: UlamSix.containing_id_card
+    file: p073-ulam-n5/n6/UlamSixGlobalCount.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: UlamSix.original_four_exact_orbits
+    file: p073-ulam-n5/n6/UlamSixOrbitDistinct.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: UlamSix.original_global_extremizer_count
+    file: p073-ulam-n5/n6/UlamSixGlobalCount.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: UlamSix.original_orbit_sizes
+    file: p073-ulam-n5/n6/UlamSixOrbitCount.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: UlamSix.original_every_orbit_card
+    file: p073-ulam-n5/n6/AuditUlamSixExact.lean
     sorry_count: 0
     axioms:
     - propext

@@ -64,3 +64,7 @@ included.
 ## Eleventh result
 
 - [Erdős #938 powerful numbers](preprints/erdos938-finite/README.md): exact 343,536 powerful numbers and no internal consecutive AP3 in the stated interval.
+
+## Twelfth result
+
+- [Prescribed odd-degree spanning trees](preprints/wang-wu-ore-trees/README.md): alternative local proof and exact lawful route bound, with a conditional charged-work estimate.

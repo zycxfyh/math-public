@@ -13,6 +13,7 @@
 | [Vertex-deletion perfect matchings](preprints/lovasz-deletion-matchings/README.md) | Exact minimum seven; 12 fixed-root/6 permutation basis classes; four-test exclusion through eight and existence at thirteen | [Matching](lean/lovasz-deletion-matchings/LovaszMatching.lean) / [Basis](lean/lovasz-deletion-matchings/LovaszBasisOriginalOrder.lean) / [Four tests](lean/lovasz-deletion-matchings/LovaszFourSevenAudit.lean) |
 | [Erdős #962 at N=10^7](preprints/erdos962-finite/README.md) | exact finite maximum 209, unique start and full near-critical histogram | [Native proof](lean/erdos962-finite/Original962.lean) |
 | [Erdős #938 powerful numbers](preprints/erdos938-finite/README.md) | exact 343,536 powerful numbers and no internal consecutive AP3 in the stated interval | [Native proof](lean/erdos938-finite/Count938Data/Result.lean) |
+| [Prescribed odd-degree spanning trees](preprints/wang-wu-ore-trees/README.md) | Alternative proof of already-solved Wang-Wu problem, exact lawful route bound, conditional charged work | [Native route](lean/wang-wu-ore-trees/MathResearch/Rounds.lean) |
 
 The [source catalogue](lean/formalization.yaml) records the precise
 declarations, dependency pin and historical verification status.

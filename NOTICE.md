@@ -71,3 +71,12 @@ is linked, not reproduced. Copyright 2025 The Formal Conjectures
 Authors. Applicable Apache-2.0 terms and the exact
 [LICENSE text](licenses/FormalConjectures-Apache-2.0.txt) remain.
 No external article or library tree is redistributed.
+
+The prescribed-odd-degree tree development uses the pinned
+[OreOddTrees upstream source](https://github.com/ZackaryLoevseth/prescribed-odd-vertices-lean/tree/f22bd4e2e50ad8d8960b8489687caab82c13e7f5)
+by Zackary Loevseth under Apache-2.0. The upstream is fetched
+separately by Lake. The adapted source MathResearch/Stuck.lean
+retains its SPDX notice and description of modifications.
+See the [exact upstream license](lean/wang-wu-ore-trees/LICENSE.upstream)
+and [original attribution](lean/wang-wu-ore-trees/NOTICE.md).
+Other external papers and proofs are linked, not reproduced.

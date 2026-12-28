@@ -124,3 +124,21 @@ same pinned Lean 4.38.0-rc2 and Mathlib revision.
 ## Technical preprint
 
 [Version 0.1, 29 December 2026](v0.1/VERSION.md) -- [five-page AMS PDF](v0.1/paper.pdf), [LaTeX](v0.1/paper.tex), [alternate Typst](v0.1/paper.typ), [references](v0.1/references.bib).
+
+## General heterogeneous minimum for large edge thresholds
+
+For q >= 2, clique size r >= 2 and edge threshold l >= 2r-2, require positive connectors t_i and supports s_i and private sizes k_i >= r. Let
+
+    T* = min {T >= q : floor(T/q)*(T-floor(T/q)) >= l},
+    M  = max(T*, 2q, r).
+
+The least order among actual edge-qualified graphs in this explicit heterogeneous family is exactly q(l+1)+M. It is attained by balanced connector sizes floor(M/q) or its successor, summing to M, with all s_i=l+1-r and k_i=r. The actual edge connectivity is l, vertex connectivity min(floor(M/q),l+1-r), and native total r-clique isolation is 2q. The proof does not assert uniqueness of the attaining connector total.
+
+For q=3,r=2,l=2 the native least order is 15, and order 14 is excluded. The proof also checks q=5,r=3,l=4 (order 35), q=2,r=10,l=18 (order 48), and the earlier 17-vertex special case. For q=2,r=5,l=2, extrapolating the formula would give 11; the formal negative control excludes 11, illustrating why the threshold restriction matters. The general Problem 4.2 remains open.
+
+- [Native original family minimum](../../lean/p076-connected-isolation/GeneralVariableIndependentAudit.lean)
+- [Attaining graph and lower bound](../../lean/p076-connected-isolation/GeneralVariableOptimum.lean)
+- [Balanced connector capacity](../../lean/p076-connected-isolation/BalancedConnectorCapacity.lean)
+- [Combined 27-module replay](../../lean/p076-connected-isolation/README.md) and [verification](../../lean/p076-connected-isolation/VERIFICATION.md).
+
+The technical preprint v0.1 predates this extension and retains its original scope.

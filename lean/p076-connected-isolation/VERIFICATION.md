@@ -61,12 +61,12 @@ have not been performed.
   three uniform and seven heterogeneous. No solver, new model or external
   proof checker was used.
 - Uniform full verified archive SHA-256 `44bc165c4d860422ed432bc53f565438507e620381ec187d2c2e19e8994b1c02`.
-- Uniform receipt SHA-256 `VERIFIED-SHA256SUMS.txt`; archive manifest SHA-256
-  `5`; final native independent audit SHA-256
+- Uniform receipt SHA-256 `19837f9f0b6834bcd4f007b9921bd07352be3247a3fe907bca2de4a85790adb8`; archive manifest SHA-256
+  `4f917bee980c14ca8206a178af251f1ebd3acccc536588a40364b29031b3f027`; final native independent audit SHA-256
   `c1d075c2a144038c71076643c1f1729db25dcb9c1cfc30bf3dbb6f813ce8ded6`.
 - Variable full verified archive SHA-256 `17e0ba7b305794e16e88cac1904689f8f71fff2c4ef5bdc3e8dbd87db6e6c4f6`.
-- Variable receipt SHA-256 `VARIABLE-VERIFIED-SHA256SUMS.txt`; archive manifest SHA-256
-  `8`; final native independent audit SHA-256
+- Variable receipt SHA-256 `2d40af8d9a31874692063b7a3da24782a8adee072ad00072ce546b6282811e4e`; archive manifest SHA-256
+  `cbe74fecf1719f85d25d75aea2e053f0462cfe0773ca1068c4efdd27b4ccd717`; final native independent audit SHA-256
   `e4be7b8a1c83b729ed08c051f837aa61f004014becad73c4e1c45df2ea044636`.
 - Exact 13-source increment (source-only projection of both native
   verified archives) SHA-256 `96e67fb8b633786af2cacfecc415b2f06146909444dd32960ee1aede647bc3d4`.
@@ -149,3 +149,42 @@ The exact formulas and attained optimal orders concern the explicit
 constituent graph families, not arbitrary graphs of prescribed
 connectivity. Fresh replay in the public checkout and alternative
 external checker runs are not part of this recorded qualification.
+
+## General large-edge-threshold optimum (r >= 2)
+
+Four additional exact-source modules, all accepted natively under the same pin; 23 predecessor objects were hash-verified and reused. Three actual red diagnostic attempts were retained. Successful compiler time 14.466 s; peak RSS 979.7 MiB. The original source comments describing a candidate are retained byte-for-byte; the actual qualification supersedes that status.
+
+- Full verified archive SHA-256 `564a6f156a9d914093974c9f3e0a8a67fa0331a0a648802442e9f3ad74c736b2`.
+- Native receipt SHA-256 `8d972bcf67ba75df44e83d4a914d0f4634d8e253827d5829fb75fd446adacbea`; archive manifest SHA-256 `a5fb7eb51284e20cb847576392b36421f31f324f538026f41d26c9c72843ade3`.
+- Native independent final import log SHA-256 `185f86453d08b24fb9bd7f7fb854417d0da10a00d20820d69832f45350a1511d`.
+- Exact four-source increment archive SHA-256 `3eeff8bda664328976b2f479cd8681b279a250d82f92b3d894df8ba6956eef7b`.
+- Combined 27-source manifest SHA-256 `be14d6ffd48305803bada5c6fda42a2fb6560e9c5fc0505f8e38060493d75570`.
+- 23 actual axiom reports, including rechecked declarations; all standard three axioms. The independent final import prints eight named statements. Native controls include exact r=2 order 15 and rejection of 14, high q, high r, the earlier special case, and an excluded low-threshold extension.
+
+```text
+'BlockIsolation.Variable.capacity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.balancedCapacity_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.balanced_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.balanced_each_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.connectorMinimum_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.general_order_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.general_actual_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.general_actual_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.r2_least_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.r2_actual_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.general_actual_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.high_q_actual_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.high_r_actual_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.special_least_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.low_l_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.original_high_edge_family_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.general_actual_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.r2_actual_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.r2_wrong_order_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.high_q_actual_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.high_r_actual_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.special_least_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockIsolation.Variable.low_l_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Exact least orders and connectivity apply to the specified heterogeneous graph family only, for q >= 2, r >= 2, l >= 2r-2. Fresh public-checkout replay and external checker qualification remain unperformed.

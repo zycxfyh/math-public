@@ -21,3 +21,7 @@ VariableEdgeLower.lean
 VariableEdgeUpper.lean
 VariableActualOptimum.lean
 VariableIndependentAudit.lean
+BalancedConnectorCapacity.lean
+GeneralVariableOptimum.lean
+GeneralVariableControls.lean
+GeneralVariableIndependentAudit.lean

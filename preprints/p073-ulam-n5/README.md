@@ -96,3 +96,7 @@ The source version includes the original 56 and 21 new verified
 modules, with one combined pinned replay order. The exact finite
 maximum and extremizer classification resolve the first open
 problem of Sun, Zhao and Ge, Section 6, for (n,d)=(5,2) only.
+
+## Technical preprint
+
+[Version 0.1, 28 December 2026](v0.1/VERSION.md) -- [PDF](v0.1/paper.pdf), [Typst](v0.1/paper.typ), [AMS LaTeX](v0.1/paper.tex), [references](v0.1/references.bib).

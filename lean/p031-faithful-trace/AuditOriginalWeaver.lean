@@ -1,0 +1,29 @@
+import OriginalWeaver
+#print WeaverTrace.paperTraceFamily
+#print WeaverTrace.traceSubmodule
+#print WeaverTrace.overringConductor
+#check WeaverTrace.original_weaver_question_5_1
+#check WeaverTrace.weaver_question_5_1
+#check WeaverTrace.conductor_le_trace_torsionFree
+#check WeaverTrace.depth_one_iff_torsionFree
+#check WeaverTrace.zero_module_does_not_contain_self_trace
+#print axioms WeaverTrace.traceSubmodule_eq_conductor
+#print axioms WeaverTrace.monoTrace_eq_normalizationConductor
+#print axioms WeaverTrace.finite_overring_of_nonzero_conductor
+#print axioms WeaverTrace.dedekind_normalization_of_nonzero_conductor
+#print axioms WeaverTrace.conductor_le_trace_of_nonzero_functional
+#print axioms WeaverTrace.exists_nonzero_functional
+#print axioms WeaverTrace.conductor_le_trace_torsionFree
+#print axioms WeaverTrace.torsionFree_trace_eq_normalizationConductor
+#print axioms WeaverTrace.maximalIdeal_le_radical_span_nonzero
+#print axioms WeaverTrace.torsionFree_of_regular_in_maximal
+#print axioms WeaverTrace.regular_list_length_le_one
+#print axioms WeaverTrace.depth_one_iff_torsionFree
+#print axioms WeaverTrace.faithfulMCM_eq_torsionFree_family
+#print axioms WeaverTrace.weaver_question_5_1
+#print axioms WeaverTrace.paperTraceFamily_eq_faithfulMCM
+#print axioms WeaverTrace.original_weaver_question_5_1
+#print axioms WeaverTrace.original_conductor_membership
+#print axioms WeaverTrace.zero_module_does_not_contain_self_trace
+#print axioms WeaverTrace.trivial_module_not_faithful
+

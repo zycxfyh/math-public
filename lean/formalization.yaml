@@ -91,6 +91,28 @@ sources:
   location: "Prior at-most-eight result and analytic reductions"
   relationship: background
   author_endorsement: not-contacted
+- title: On trace ideals and annihilators
+  authors:
+  - Matthew Weaver
+  id: https://arxiv.org/abs/2612.39942v1
+  location: "Definition 4.12; Questions 5.1 and dimension-one 5.2"
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Trace ideals, normalization chains, and endomorphism rings
+  authors:
+  - Eleonore Faber
+  id: https://archive.intlpress.com/site/pub/files/_fulltext/journals/pamq/2020/0016/0004/PAMQ-2020-0016-0004-a004.pdf#page=11
+  location: "Proposition 3.1, p. 1011; finite birational overring trace-conductor identity"
+  relationship: background
+  author_endorsement: not-contacted
+- title: Characteristic-free test ideals
+  authors:
+  - Felipe Pérez
+  - Rebecca R.G.
+  id: https://arxiv.org/pdf/1907.02150#page=18
+  location: "Proposition 4.19, prior lower inclusion"
+  relationship: background
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -102,13 +124,14 @@ classification:
   arxiv:
   - math.CO
   - math.NT
+  - math.AC
 automation:
   methods:
   - method: agent
-    tool_setup: "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, original RunGameZ pin for 445 Hughes proof sources; NCI3 17 core-only and NCI4 11 Mathlib modules; Erdos934 169 native graph/certificate modules; Zelinsky 30 native base and tail modules."
-  notes: "Hughes: prior 384 kernel proof-leaf checks, 250756 child checks and independent original import. NCI3: independent native audit plus nanoda and con-ron selected original theorems and controls; NCI4: independent native audit, 20 axiom reports, no external checker. Erdos934 26 critical groups, 33112 exact rejection rows, 17 selected axiom checks and three controls. Zelinsky base and tail audited 8 and 16 declarations, respectively. Fresh public replay pending."
+    tool_setup: "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, original RunGameZ pin for 445 Hughes proof sources; NCI3 17 core-only and NCI4 11 Mathlib modules; Erdos934 169 native graph/certificate modules; Zelinsky 30 native base and tail modules. Weaver 20 modules under Lean 4.38.0-rc2, Mathlib b7808c32e98265187e4a9da8ff7380cebbf94efc."
+  notes: "Hughes: prior 384 kernel proof-leaf checks, 250756 child checks and independent original import. NCI3: independent native audit plus nanoda and con-ron selected original theorems and controls; NCI4: independent native audit, 20 axiom reports, no external checker. Erdos934 26 critical groups, 33112 exact rejection rows, 17 selected axiom checks and three controls. Zelinsky base and tail audited 8 and 16 declarations, respectively. Weaver 19 Q5.1 and 31 Q5.2 native audit reports; 2 and 5 controls. Fresh public replay pending."
 status:
-  scope: "Hughes exact finite-deck onset 19 and draw18; NCI original arbitrary ambient finite nontrivial family height ≤3 left-linear theorem and independent proof of known exact-height-four counterexample for arbitrary binary trees. Unrestricted NCI refuted in prior work; fixed polarity not covered. Erdos934 restricted abelian Cayley maxima 42 and 114, each two classes; general graph extrema unresolved. Zelinsky nine-factor strict inequality when 3 absent; necessary first pairs (3,5) or (3,7)/(3,11) with support gap 3 only for the latter two; remaining pairs open."
+  scope: "Hughes exact finite-deck onset 19 and draw18; NCI original arbitrary ambient finite nontrivial family height ≤3 left-linear theorem and independent proof of known exact-height-four counterexample for arbitrary binary trees. Unrestricted NCI refuted in prior work; fixed polarity not covered. Erdos934 restricted abelian Cayley maxima 42 and 114, each two classes; general graph extrema unresolved. Zelinsky nine-factor strict inequality when 3 absent; necessary first pairs (3,5) or (3,7)/(3,11) with support gap 3 only for the latter two; remaining pairs open. Weaver original Q5.1 faithful trace equals normalization conductor in dimension one; exact Q5.2 dimension-one HS quotient maximum iff finite normalization, otherwise unbounded; higher dimensions outside scope."
   axioms:
   - propext
   - Classical.choice
@@ -249,6 +272,48 @@ status:
     - Quot.sound
   - declaration: Zelinsky.NineDraft.p3_tail_exact_restriction
     file: zelinsky-nine-prime/TailResult.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WeaverTrace.original_weaver_question_5_1
+    file: p031-faithful-trace/OriginalWeaver.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WeaverTrace.q52_one_dimensional_HS_dichotomy
+    file: p031-faithful-trace/Q52HSMultiplicity.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WeaverTrace.q52_HS_max_attained_by_ftr
+    file: p031-faithful-trace/Q52HSMultiplicity.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WeaverTrace.q52_HS_unbounded
+    file: p031-faithful-trace/Q52HSMultiplicity.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WeaverTrace.q52_monogenic_unbounded
+    file: p031-faithful-trace/Q52HSMultiplicity.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WeaverTrace.quotientHS_eq_actual_module_quotient
+    file: p031-faithful-trace/Q52OriginalBridge.lean
     sorry_count: 0
     axioms:
     - propext

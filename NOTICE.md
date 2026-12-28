@@ -28,3 +28,5 @@ The NCI proofs are separately authored Lean formalizations of mathematical defin
 The Erdős #934 development uses native Mathlib graph and finite-abelian-group definitions, with references to the original problem, the pinned Google DeepMind Formal Conjectures statement (Apache-2.0), and Cambie et al. No external source file or article is redistributed.
 
 The nine-prime Zelinsky development cites Joshua Zelinsky and Mittal–Newton, including the pinned prior formalization. The latter repository has no explicit license identified; it is linked, not vendored. The new proof sources use native Lean and Mathlib definitions.
+
+The faithful-trace development cites Matthew Weaver, Faber, and Pérez–R.G. for the original question and established trace-conductor results. It implements the original statements with separately authored native Mathlib proofs; no paper or external library source is copied.

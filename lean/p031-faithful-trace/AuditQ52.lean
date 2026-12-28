@@ -1,0 +1,43 @@
+import Q52Controls
+#print WeaverTrace.q52HSValues
+#print WeaverTrace.isHSConstant
+#print WeaverTrace.quotientHS
+#print WeaverTrace.colength
+#check WeaverTrace.q52_one_dimensional_HS_dichotomy
+#check WeaverTrace.q52_HS_max_attained_by_ftr
+#check WeaverTrace.q52_HS_unbounded
+#check WeaverTrace.q52_monogenic_unbounded
+#check WeaverTrace.quotientHS_eq_actual_module_quotient
+#check WeaverTrace.original_weaver_question_5_1
+#print axioms WeaverTrace.original_weaver_question_5_1
+#print axioms WeaverTrace.colength_antitone
+#print axioms WeaverTrace.colength_finite_of_nonzero
+#print axioms WeaverTrace.maximalIdeal_pow_le_nonzero
+#print axioms WeaverTrace.quotientHS_eventually_colength
+#print axioms WeaverTrace.pow_smul_eq_bot_of_height_le
+#print axioms WeaverTrace.maximalIdeal_pow_le_of_colength_le
+#print axioms WeaverTrace.maximalIdeal_pow_ne_bot
+#print axioms WeaverTrace.dim_one_data
+#print axioms WeaverTrace.trace_nonzero_of_finite_torsionFree
+#print axioms WeaverTrace.normalization_finite_iff_conductor_nonzero
+#print axioms WeaverTrace.q52_all_traces_nonzero
+#print axioms WeaverTrace.q52_conductor_is_trace_iff_finite_normalization
+#print axioms WeaverTrace.q52_all_trace_colengths_and_HS_finite
+#print axioms WeaverTrace.q52_max_achieved_by_faithful_trace
+#print axioms WeaverTrace.q52_unbounded_of_nonfinite_normalization
+#print axioms WeaverTrace.q52_finite_bound_iff_finite_normalization
+#print axioms WeaverTrace.quotientHS_eq_actual_module_quotient
+#print axioms WeaverTrace.q52_no_greatest_of_nonfinite_normalization
+#print axioms WeaverTrace.q52_greatest_exists_iff_finite_normalization
+#print axioms WeaverTrace.q52_zero_ideal_colength_top
+#print axioms WeaverTrace.q52_unit_ideal_colength_zero
+#print axioms WeaverTrace.q52_unit_ideal_HS_zero
+#print axioms WeaverTrace.hsConstant_iff_colength
+#print axioms WeaverTrace.hsConstant_exists_unique
+#print axioms WeaverTrace.q52_HS_max_attained_by_ftr
+#print axioms WeaverTrace.q52_HS_unbounded
+#print axioms WeaverTrace.q52_one_dimensional_HS_dichotomy
+#print axioms WeaverTrace.q52_monogenic_unbounded
+#print axioms WeaverTrace.q52_zero_ideal_has_no_HS_constant
+#print axioms WeaverTrace.q52_ftr_no_HS_constant_if_nonfinite
+

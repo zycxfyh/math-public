@@ -6,6 +6,7 @@
 | [Non-cancelling intersections height boundary](preprints/nci-height-boundary/README.md) | Original height ≤3 positive theorem, independently verified height-four known refutation | [Height three](lean/nci-height3/Height3RawSubfamilies.lean) · [Height four](lean/nci-height4/Height4SharpDraft.lean) |
 | [Abelian Cayley extrema for Erdős #934](preprints/erdos934-abelian/README.md) | Exact restricted maxima 42 and 114, two graph-isomorphism classes each | [Degree four](lean/erdos934-abelian/proof/AbelianFourMainCandidate.lean) · [Degree six](lean/erdos934-abelian/proof/AbelianSixMainCandidate.lean) |
 | [Zelinsky’s nine-prime cases](preprints/zelinsky-nine-prime/README.md) | Exact no-3 theorem and three-pair necessary reduction; remaining pairs unresolved | [Base](lean/zelinsky-nine-prime/BaseResult.lean) · [Tail](lean/zelinsky-nine-prime/TailResult.lean) |
+| [Weaver Q5.1 and one-dimensional Q5.2](preprints/p031-faithful-trace/README.md) | Faithful trace equals conductor; HS quotient maximum iff finite normalization, otherwise unbounded | [Q5.1](lean/p031-faithful-trace/OriginalWeaver.lean) · [Q5.2](lean/p031-faithful-trace/Q52HSMultiplicity.lean) |
 
 The [source catalogue](lean/formalization.yaml) records the precise
 declarations, dependency pin and historical verification status.

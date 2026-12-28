@@ -36,3 +36,7 @@ included.
 ## Fourth result
 
 - [Zelinsky’s nine-prime cases](preprints/zelinsky-nine-prime/README.md): strict bound with 3 absent; all hypothetical remaining counterexamples start with one of three prime pairs.
+
+## Fifth result
+
+- [Faithful trace and normalization conductor](preprints/p031-faithful-trace/README.md): original Weaver Q5.1 equality and exact dimension-one Q5.2 maximum dichotomy.

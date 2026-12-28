@@ -64,3 +64,7 @@ RAM for the larger certificate checks.
 (cd lean/erdos934-abelian && lake update && lake exe cache get)
 bash lean/erdos934-abelian/replay.sh
 ```
+
+## Technical preprint
+
+[Version 0.1, 28 December 2026](v0.1/VERSION.md) -- [PDF](v0.1/paper.pdf), [Typst](v0.1/paper.typ), [AMS LaTeX](v0.1/paper.tex), [references](v0.1/references.bib).

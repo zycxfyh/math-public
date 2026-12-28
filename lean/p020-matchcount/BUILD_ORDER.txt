@@ -91,3 +91,12 @@ MatchFullPartition.lean
 MatchFullAnnotate.lean
 AuditFullPair.lean
 IndependentFullPair.lean
+MatchDistinctCharge.lean
+MatchDemoteGeometry.lean
+MatchMemoTree.lean
+MatchFullMemoAdapter.lean
+MatchFullWinner.lean
+MatchFullPenultimate.lean
+MatchFullStrong.lean
+IndependentStrong.lean
+IndependentStrongNegative.lean

@@ -16,3 +16,5 @@ The optional bounded `node generate.mjs n k ann|none depth NEW-output-directory`
 discovers certificates and is not required for replay. No fresh
 public-checkout replay has yet been performed. See
 [verification](VERIFICATION.md).
+
+The subsequent nine native strengthened full-pair modules extend the combined project from 93 to 102 sources. All 93 preceding source bytes are retained; the predecessor source/object digests were matched during qualification without recompile.

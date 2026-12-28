@@ -161,3 +161,7 @@ For r>0 and k=2r<=m, condition on announcement r (all top 2r keys fill exactly r
 The general uniform all-target-rank Conjecture 7.3 remains open.
 
 [Version 0.2, 29 December 2026](v0.2/VERSION.md) -- [nine-page AMS PDF](v0.2/paper.pdf), [LaTeX](v0.2/paper.tex), [alternate Typst](v0.2/paper.typ), [references](v0.2/references.bib). Adds exact native ordinary rank-two cost and worst-announcement saving one, exact ordered announcement-zero, and the conditional full-pair sandwich (not a general exact cost). Version 0.1 is retained.
+
+## Strengthened full-pair result
+
+For r>=2, k=2r<=m, if ordinary rank-r selection on the m representatives has exact worst feasible-path cost C, the original announced full-pair selection cost lies in [C+2,C+r]. This strengthens the earlier lower C+1. For r=2 (rank four) the interval is exact C+2; the eight-key instance has exact cost six. For r>=3, general exactness is not claimed. [Native strengthened proof](../../lean/p020-matchcount/MatchFullStrong.lean) and [independent exact rank-four result and controls](../../lean/p020-matchcount/IndependentStrong.lean).

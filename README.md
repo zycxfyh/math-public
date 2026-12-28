@@ -48,3 +48,7 @@ included.
 ## Seventh result
 
 - [Nonnegative quadratic plenary maps](preprints/p033-positive-quadratic/README.md): sharp degree bound, graph criterion and exact principal rank for the explicit chain family.
+
+## Eighth result
+
+- [Exact hyperplane covers of the real four-cube](preprints/p064-exact-cover4/README.md): ec(4)=4 and exactly the sixteen missing-singleton targets attain it.

@@ -36,3 +36,8 @@ The IMM localization development references the original definitions and Problem
 The quadratic plenary-map result cites Piontkovski and Zitan and the
 related work of Furter and Maubach. The new Lean development is
 separately authored and the papers are linked, not reproduced.
+
+The four-cube cover development cites Johnston, the Alon-Furedi
+missing-point theorem, and Aaronson et al. The mathematical proof,
+finite witness discovery and Lean certification are separately
+authored; external articles and ancillary code are linked, not copied.

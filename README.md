@@ -84,3 +84,7 @@ included.
 ## Sixteenth result
 
 - [Exact small matching-count comparison depths](preprints/p020-matchcount/README.md): finite minimax table for n=2,4,6, every target rank and feasible count; for arbitrary m≥2 with k=2 and announcement r=1, exact feasible-path cost m, also for ordered top-two output. For r=0 the exact native feasible-path selection count is 2m+ceil(log2 m)-2; the same exact count holds for native ordered top-two output; ordinary rank-two cost 2m+ceil(log2 m)-1 gives worst-announcement saving exactly one. At full-pair announcement r>0, k=2r<=m, conditional representative-selection exact cost C gives announced bounds C+1 to C+r. General uniform asymptotic question remains open.
+
+## Seventeenth result
+
+- [Wild-matching Ramsey stability](preprints/p062-wild-matching-stability/README.md): original natural-density stability for nonbipartite matching-immune graphs, and full pointwise stability for their apex-forest subfamily; explicit native finite ordinary transfer.

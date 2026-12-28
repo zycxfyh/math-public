@@ -1,0 +1,25 @@
+import WildRamseyLogDensity
+import WildRamseySparseCore
+import WildRamseyPacking
+#check WildRamseyLogDensity.defect_log_charge
+#check WildRamseyLogDensity.bad_count_log_bound
+#check WildRamseyLogDensity.density_of_quadratic
+#check WildRamseySparse.sparse_independent
+#check WildRamseyPacking.maximal_pack
+#check WildRamseyPacking.pack_has_disjoint
+#print axioms WildRamseyLogDensity.defect_log_charge
+#print axioms WildRamseyLogDensity.telescoping_range
+#print axioms WildRamseyLogDensity.defect_sum_log_bound
+#print axioms WildRamseyLogDensity.bad_count_log_bound
+#print axioms WildRamseyLogDensity.density_of_log_sublinear
+#print axioms WildRamseyLogDensity.log_sublinear_of_quadratic
+#print axioms WildRamseyLogDensity.density_of_quadratic
+#print axioms WildRamseyLogDensity.missing_comparison_fails
+#print axioms WildRamseyLogDensity.zero_denominator_all_bad
+#print axioms WildRamseySparse.sum_neighbors_le
+#print axioms WildRamseySparse.exists_low_neighbor
+#print axioms WildRamseySparse.sparse_independent
+#print axioms WildRamseySparse.missing_degree_guard_fails
+#print axioms WildRamseyPacking.maximal_pack
+#print axioms WildRamseyPacking.pack_has_disjoint
+#print axioms WildRamseyPacking.pack_union_card_bound

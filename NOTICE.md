@@ -104,3 +104,5 @@ and Sun's original Conjecture 7.3 and prior r=0 upper bound.
 The exact finite decision-tree, certificate soundness, and arbitrary-size rank-two announced-pair
 proofs are separately authored; the article and its ancillary
 code are linked, not republished.
+
+Wild-matching Ramsey stability proofs are separate original native Lean formulations referring to Crawford et al., arXiv:2612.40025v1, and the earlier triangle-specific result of Henry Chan Jung (DOI 10.5281/zenodo.25630507, accessible author abstract). Both sources are linked, not republished. Mathlib is obtained at the precise upstream pin; no third-party source tree is copied.

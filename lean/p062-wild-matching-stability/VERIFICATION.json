@@ -1,0 +1,258 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "platform_of_verified_compilation": "Linux x86-64",
+  "source_count": 21,
+  "archive_manifest_entries_checked": 211,
+  "recompiled_on_materialization": false,
+  "actual_prior_batches": [
+    {
+      "source_archive": "p062-general-abstract-source-only-435.zip",
+      "source_archive_sha256": "a4923eb8884ab863778fa849f13eecb9e72fa9a419735cf7fb6ce89fb16e0275",
+      "verified_archive": "p062-general-abstract-verified-435.zip",
+      "verified_archive_sha256": "8c3a3dc428c7279ade992a51911994aa25754e7d9dc24548f13a2a16fed0409a",
+      "receipt_sha256": "af6cc733c3ecbd9c7205ea1def44222dd83301a019d1e4129fc06b61fecd58b0",
+      "source_count": 4,
+      "build_order": [
+        "WildRamseyLogDensity.lean",
+        "WildRamseySparseCore.lean",
+        "WildRamseyPacking.lean",
+        "WildRamseyIndependentAudit.lean"
+      ],
+      "successful_seconds": 8.743,
+      "max_sampled_rss_bytes": 2604556288,
+      "diagnostic_red_attempts": 3,
+      "audit_reports": 16,
+      "audit_log_sha256": "1a9577be7d88cd963c4e7a1da1564a35196d7e9ab871c117a64de3c3952a7dd0",
+      "accepted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "Four modules, not original full general graph theorem",
+      "modules": [
+        {
+          "name": "WildRamseyLogDensity",
+          "source_sha256": "99e982dd66031eb0148e8998f779d878ed9d3e5f1cb922cb66161efd6c9e083a",
+          "object_sha256": "95a4c25c4b93f65eef72d2182e51bc34b5fa8142871784542b43e8907f6ebf5f",
+          "exit": 0
+        },
+        {
+          "name": "WildRamseySparseCore",
+          "source_sha256": "024cfa9c44580636416795987e0e8560ecdbbcc97582ffa867702e705379e709",
+          "object_sha256": "6fbafe65855a036b18d6a0eb71ea4d5780ed430695b3e93551aa7049e7f61dec",
+          "exit": 0
+        },
+        {
+          "name": "WildRamseyPacking",
+          "source_sha256": "a4aa4981e22e09ed4e2efcb56818cbf4679d33f5aee29c0c12fd1cb92c618a6d",
+          "object_sha256": "7d5afbef3789514006d62261774f26d1473c40df4b110de2eae10bf098f80bc7",
+          "exit": 0
+        },
+        {
+          "name": "WildRamseyIndependentAudit",
+          "source_sha256": "e13ef28cec207a314080f658ffa2b70d2a4a439a90ee8287d1e7d9451c59192a",
+          "object_sha256": "0983016721ec6528835cd8f45413d34ccd8b362c558e493520fad8fd46dc970a",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "source_archive": "p062-ordered-block-transfer-source-435.zip",
+      "source_archive_sha256": "9c3d1c2360ff9ca421a55bf4e11a1157265e7b3f13cd4a2f85faaccd5da8772c",
+      "verified_archive": "p062-ordered-block-transfer-verified-435.zip",
+      "verified_archive_sha256": "92e01f70c3f57b244bea99351c9f40f5675bfa6df1caf2e2abab15a10ccad317",
+      "receipt_sha256": "0bb6ccbd16caeec4c12737309a510ac8b5b4770574c6423e79b39a2180cf4ee9",
+      "source_count": 5,
+      "build_order": [
+        "WildRamseyRootedStrip.lean",
+        "WildRamseyRichExtension.lean",
+        "WildRamseyOrderedBlocks.lean",
+        "WildRamseySameColour.lean",
+        "WildRamseyBlockAudit.lean"
+      ],
+      "successful_seconds": 11.95,
+      "max_sampled_rss_bytes": 2584977408,
+      "diagnostic_red_attempts": 1,
+      "audit_reports": 14,
+      "audit_log_sha256": "4dd055b1d942b4526fc3c8ed47822588d9440ba9dcf75766254e760f2f2b7bcc",
+      "accepted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "native sparse deletion and same-colour finite Ramsey transfer on explicit Ordered graphs; not full original wild Ramsey conjecture",
+      "modules": [
+        {
+          "name": "WildRamseyRootedStrip",
+          "source_sha256": "9a5b181ac018c5a11698597316eaf8c585932e400046006f85e0c0caea1ccdd6",
+          "object_sha256": "d50819fd7fb31b0886a303d913e39a97788116be708536ba4519cbafe0f67df0",
+          "exit": 0
+        },
+        {
+          "name": "WildRamseyRichExtension",
+          "source_sha256": "527ab307f247d6f14bada921e8518d1c931bbf6c3f6b3516f6457ba5ce0a36db",
+          "object_sha256": "f4561892d3afd4ad01562c95722184ac29f214cd8fdc70f194777839e5930758",
+          "exit": 0
+        },
+        {
+          "name": "WildRamseyOrderedBlocks",
+          "source_sha256": "7cedd7defaddb3e332e3a3e9ee614c0d4d6fcc528c46051d1326e469f822d68c",
+          "object_sha256": "d45403434ee631d9067c959773dbddf32bb5c0dbc4f71614f1c60167f4ff5813",
+          "exit": 0
+        },
+        {
+          "name": "WildRamseySameColour",
+          "source_sha256": "f8155a4c673f41f339b59e267a14c9ec912b37bc27a37d18c21a67e994d58c3c",
+          "object_sha256": "ff3a79c73dfa34e2913e01618c724089d485fe5eeb1dcf781b1a7078fef0a7b6",
+          "exit": 0
+        },
+        {
+          "name": "WildRamseyBlockAudit",
+          "source_sha256": "3d4d52036bf3b61f985017d53d078ef10a641795539e037027dea875a50916b6",
+          "object_sha256": "5b85d6db1fa9065f8b2a6b356f9083eb2d9023b8746e5e3d98c4e3ac4e4aea9b",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "source_archive": "p062-original-density-source-435.zip",
+      "source_archive_sha256": "34209e9997457c18ddb98bb74390d3366bdf83d5ee58ee89483d75a1a3b0dc4a",
+      "verified_archive": "p062-original-density-verified-435.zip",
+      "verified_archive_sha256": "da034d19370093bebc8673fddab236f86512749350b88130e78eb0cc2683c82e",
+      "receipt_sha256": "9bd9f4311d6782a1ef58532e6d84f35705af48a8df7d73a494475c6ef2d8cb24",
+      "source_count": 6,
+      "build_order": [
+        "WildRamseyMaximumBridge.lean",
+        "WildRamseyTwoLayer.lean",
+        "WildRamseyCanonicalPrefix.lean",
+        "WildRamseyThreshold.lean",
+        "WildRamseyOriginalDensity.lean",
+        "WildRamseyDensityAudit.lean"
+      ],
+      "successful_seconds": 13.773,
+      "max_sampled_rss_bytes": 2655649792,
+      "diagnostic_red_attempts": 11,
+      "audit_reports": 19,
+      "audit_log_sha256": "8f2c6bbd88e5c149784da6cde3d40e2d03fa38358a968e1ba9cc26a5b418bc3b",
+      "accepted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "literal native ordinary/max-wild Ramsey least numbers, concrete matching-immune nonbipartite graphs, natural density (not pointwise)",
+      "modules": [
+        {
+          "name": "WildRamseyMaximumBridge",
+          "source_sha256": "3bfbd6908241af9a690303a05b9c43f598fc652c3a74fa10e0ef56aa25c6c658",
+          "object_sha256": "94290994fc8220304b4c16629873c18d644b855d63742c72fb84d8721e6046be",
+          "exit": 0
+        },
+        {
+          "name": "WildRamseyTwoLayer",
+          "source_sha256": "c4b53baa31b6d873ebb679cf9858175087e967861253cb04a6e2adf0e2b0b476",
+          "object_sha256": "5fda54c777b81bf01e311f87ccf902e31afce144df76fc4154754676ba0380bd",
+          "exit": 0
+        },
+        {
+          "name": "WildRamseyCanonicalPrefix",
+          "source_sha256": "0c49659f60aa50f63297259f21a9b996f052d9bba384c9c31f5f142c5878b87f",
+          "object_sha256": "003f1edd1a9bae68473cbd865142216c9705a66c6623c04b163c0415e90f6c13",
+          "exit": 0
+        },
+        {
+          "name": "WildRamseyThreshold",
+          "source_sha256": "29f8d0ffe4b0faeeb2ed0eff872c25a7918206107b8fade78aa105ebfb3c4faa",
+          "object_sha256": "088d158a24bc9f3df55ea7152a8bf81a67d96b5604a60c01e8e81e00b6318d3e",
+          "exit": 0
+        },
+        {
+          "name": "WildRamseyOriginalDensity",
+          "source_sha256": "32f9c9c37818f0e4aab599d57f63f4a48c765d7fd944f2f00744eb93f68b9415",
+          "object_sha256": "8b35575bfcdf4b41049ba53e356edf48caf707ed0480d1e78f418e4c2af9e564",
+          "exit": 0
+        },
+        {
+          "name": "WildRamseyDensityAudit",
+          "source_sha256": "5bef4286816596251ef33b92c1eefcb8faa49c5318318cd1ee71457bbbc1219c",
+          "object_sha256": "78360902e1d605ca5e3cc9da822406e13e238a4407f66b91b9608ac032dc48d2",
+          "exit": 0
+        }
+      ]
+    },
+    {
+      "source_archive": "p062-apex-forest-source-435.zip",
+      "source_archive_sha256": "90be23ef5781b13702aa15af9f8aaaebd2ec23c0578c197ade02cf7e52fadb6c",
+      "verified_archive": "p062-apex-forest-verified-435.zip",
+      "verified_archive_sha256": "cf2af2532f0ea146d820c875a44ca7a82bbe8b9f390b20ce95589ee88bb71c82",
+      "receipt_sha256": "b779aba92699e2fd83e155c9c653a62285ff500abf0a1ba4baa09822677e829b",
+      "source_count": 6,
+      "build_order": [
+        "ForestPeel.lean",
+        "WildRamseyApexNeighbour.lean",
+        "WildRamseyRecurrenceLimit.lean",
+        "WildRamseyForestIndependent.lean",
+        "WildRamseyApexForest.lean",
+        "WildRamseyApexAudit.lean"
+      ],
+      "successful_seconds": 42.392,
+      "max_sampled_rss_bytes": 2697216000,
+      "diagnostic_red_attempts": 5,
+      "audit_reports": 17,
+      "audit_log_sha256": "18a9b03fe96c17401674657b4aa452ed7941fd6b3c8a2781729bb037afb61cef",
+      "accepted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "original pointwise wild Ramsey limit for native nonbipartite matching immune H admitting one-vertex deletion to forest order>=2; not general conjecture",
+      "modules": [
+        {
+          "name": "ForestPeel",
+          "source_sha256": "df0a7016f2c73c4a16885f7e998cfab2dd08fd7da94504afb5f45fad91d7bf6f",
+          "object_sha256": "2a25d8ad1a73dc6b55d612224b8a62c131e435a133ca62ac28e2a841fc93fe7f",
+          "exit": 0
+        },
+        {
+          "name": "WildRamseyApexNeighbour",
+          "source_sha256": "9dee94d1f2c4e4f4eff316f239f1ed71d3ca6840af79e06034df72f2378dd09c",
+          "object_sha256": "d85780d19f44a759ea5926d35c163eceabb69e727706cdcf596dc4dc544cac57",
+          "exit": 0
+        },
+        {
+          "name": "WildRamseyRecurrenceLimit",
+          "source_sha256": "9bd42624f0b999598b5e893a2bb5fabbd680e43b11e762cadb991a63b169aea7",
+          "object_sha256": "2e18e2fff19c21f43aee6f3e1591d4189f2573ccf5000374177db484277692b8",
+          "exit": 0
+        },
+        {
+          "name": "WildRamseyForestIndependent",
+          "source_sha256": "6f42e4637dd59b0bf6805e034ef5af68cc1de80d530c20e07c8de009daf60073",
+          "object_sha256": "f00a427b43952176c94eb4f0586123054fbbc835f19b4b6c2fa32ffb9bb8b6d8",
+          "exit": 0
+        },
+        {
+          "name": "WildRamseyApexForest",
+          "source_sha256": "6190e6cd89eda09d916b7c6d8c987ff4306792f2c9873acc555f84df96970b97",
+          "object_sha256": "0031cfd5cc71e140772fe2be2ce0f303455f70dfac449eb25b2aa6f262c37238",
+          "exit": 0
+        },
+        {
+          "name": "WildRamseyApexAudit",
+          "source_sha256": "5615d2b6a753b54f1f3ac61c4c0b3636160048ce79b0f3d0b073fd1ad4eda061",
+          "object_sha256": "f505800f0eeb01892b15ef722563896ed04218af76e6ab2dfa682ecbddde576c",
+          "exit": 0
+        }
+      ]
+    }
+  ],
+  "scope_notes": [
+    "Original natural density for nonbipartite matching-immune native graphs; not pointwise in general.",
+    "Original pointwise stability for those graphs having an apex whose induced deletion is a forest of at least two vertices; an apex need not be universal.",
+    "Same-colour finite ordinary Ramsey transfer for explicit Ordered graphs; not a proved block-cut-tree equivalence.",
+    "The complete original conjecture remains outside this work. No publication priority is asserted."
+  ],
+  "original_arxiv": "https://arxiv.org/html/2612.40025v1",
+  "prior_triangle_result": "Henry Chan Jung, DOI:10.5281/zenodo.25630507 (public abstract; full text not verified)."
+}

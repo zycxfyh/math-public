@@ -41,3 +41,8 @@ The four-cube cover development cites Johnston, the Alon-Furedi
 missing-point theorem, and Aaronson et al. The mathematical proof,
 finite witness discovery and Lean certification are separately
 authored; external articles and ancillary code are linked, not copied.
+
+The vertex-deletion matching development refers to Xiaoling He's
+results and the Lovasz-Plummer conjecture. The Lean graph proofs use
+native Mathlib. The original article is linked, not reproduced;
+no external source tree or proof data is vendored.

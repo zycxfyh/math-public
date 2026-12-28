@@ -52,3 +52,7 @@ included.
 ## Eighth result
 
 - [Exact hyperplane covers of the real four-cube](preprints/p064-exact-cover4/README.md): ec(4)=4 and exactly the sixteen missing-singleton targets attain it.
+
+## Ninth result
+
+- [Vertex-deletion perfect matchings](preprints/lovasz-deletion-matchings/README.md): exact minimum seven for three tests, complete three-root basis classification, and four tests exclude through eight with existence at thirteen.

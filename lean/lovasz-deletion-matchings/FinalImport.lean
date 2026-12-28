@@ -1,0 +1,12 @@
+import LovaszFourSmallAudit
+
+#check LovaszMin.FourQualification.original_t4_exists_thirteen
+#check LovaszMin.FourQualification.original_t4_excludes_through_six
+#print LovaszMin.NativeBipartite
+#print axioms LovaszMin.FourQualification.original_t4_exists_thirteen
+#print axioms LovaszMin.FourQualification.original_t4_excludes_through_six
+#print axioms LovaszMin.FourSmall.control_first_bad
+#print axioms LovaszMin.FourSmall.control_other_factors_good
+#print axioms LovaszMin.FourSmall.control_repeated_admissible
+#print axioms LovaszMin.FourSmall.control_repeated_not_minimal
+#print axioms LovaszMin.FourSmall.control_empty_test_impossible

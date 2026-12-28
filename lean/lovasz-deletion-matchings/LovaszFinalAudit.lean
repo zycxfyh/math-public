@@ -1,0 +1,8 @@
+import LovaszMatching
+#check LovaszMin.nativePerfect_iff_subgraphMatching
+#check LovaszMin.matching_smaller_count
+#check LovaszMin.matching_seven_count
+#print axioms LovaszMin.nativePerfect_iff_subgraphMatching
+#print axioms LovaszMin.matching_smaller_count
+#print axioms LovaszMin.matching_seven_count
+#print axioms LovaszMin.lovasz_minimum_seven

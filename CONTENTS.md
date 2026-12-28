@@ -14,6 +14,7 @@
 | [Erdős #962 at N=10^7](preprints/erdos962-finite/README.md) | exact finite maximum 209, unique start and full near-critical histogram | [Native proof](lean/erdos962-finite/Original962.lean) |
 | [Erdős #938 powerful numbers](preprints/erdos938-finite/README.md) | exact 343,536 powerful numbers and no internal consecutive AP3 in the stated interval | [Native proof](lean/erdos938-finite/Count938Data/Result.lean) |
 | [Prescribed odd-degree spanning trees](preprints/wang-wu-ore-trees/README.md) | Alternative proof of already-solved Wang-Wu problem, exact lawful route bound, conditional charged work | [Native route](lean/wang-wu-ore-trees/MathResearch/Rounds.lean) |
+| [Higher-connectivity clique isolation](preprints/p076-connected-isolation/README.md) | Exact vertex/edge-connected construction families and block-model parameter optimization, no universal sharp upper bound | [Native families](lean/p076-connected-isolation/ConnectedExtremal.lean) |
 
 The [source catalogue](lean/formalization.yaml) records the precise
 declarations, dependency pin and historical verification status.

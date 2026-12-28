@@ -68,3 +68,7 @@ included.
 ## Twelfth result
 
 - [Prescribed odd-degree spanning trees](preprints/wang-wu-ore-trees/README.md): alternative local proof and exact lawful route bound, with a conditional charged-work estimate.
+
+## Thirteenth result
+
+- [Higher-connectivity clique-isolation families](preprints/p076-connected-isolation/README.md): exact total isolation and connectivity in explicit graph families of unbounded order.

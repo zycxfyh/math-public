@@ -80,3 +80,8 @@ retains its SPDX notice and description of modifications.
 See the [exact upstream license](lean/wang-wu-ore-trees/LICENSE.upstream)
 and [original attribution](lean/wang-wu-ore-trees/NOTICE.md).
 Other external papers and proofs are linked, not reproduced.
+
+The higher-connectivity clique-isolation proof refers to Xiao and
+Zhang, Cao, An and Wu, and Zhang, Wang and Xu. The Lean construction
+is separately authored using native Mathlib graph semantics;
+papers and external sources are linked, not reproduced.

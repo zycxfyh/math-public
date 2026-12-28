@@ -1,0 +1,322 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\newcounter{none}
+\newtheorem{theorem}{Theorem}
+\title[Faithful IMM modules over a binary split ring]{The 107 isomorphism classes of faithful IMM modules over a binary split square-zero ring}
+\date{28 December 2026, version 0.1}
+\keywords{image multiplication modules, square-zero radical, marked matrix spaces, finite fields}
+\begin{document}
+\begin{abstract}
+Let
+\(R = {\mathbb{F}}_{2} \oplus {\mathbb{F}}_{2}^{3}\) be the commutative
+split square-zero extension. A module is image multiplication (IMM) when
+the image of every endomorphism is the product of an ideal and the
+module. We classify the finitely generated faithful IMM modules over
+this fixed ring, up to ordinary \(R\)-linear isomorphism. There are
+exactly 107 classes: one regular, 70 with top and radical dimensions
+\((2,2)\), 35 with dimensions \((3,2)\), and one dual. The middle cases
+are reduced to two pairs of matrix-space normal forms, but their action
+on the \emph{fixed} radical must retain a marking. Counting marking
+orbits gives 42, 28, 28 and 7. The classification, including the native
+module bridge in both directions, is verified in Lean.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write \(k = {\mathbb{F}}_{2}\), \(H = k^{3}\), and \(R = k \oplus H\),
+with product \[(a,h)(b,g) = (ab,ag + bh).\] The ideal \(H\) has square
+zero and is the unique maximal ideal. For a module \(M\), the image
+multiplication property means that
+\[\forall f \in \operatorname{End}_{R}(M),\quad\exists I \lhd R,\quad\operatorname{im}(f) = IM.\]
+We consider finitely generated faithful \(R\)-modules, with no specified
+underlying \(k\)-module structure as an additional hypothesis.
+
+Leoreanu-Fotea and Cump{\u{a}}ratu \cite{imm}, Problem 9.1, ask for a
+classification over Artinian local rings with square-zero maximal ideal
+of dimension at least three. Their Theorem 6.12 gives a criterion in
+terms of the radical action space. Corollary 6.21 supplies the four
+possible dimension pairs in the split dimension-three case, and examples
+realizing all four. The remaining task considered here is exact
+isomorphism classification for the fixed binary split ring.
+
+\begin{theorem} There are exactly 107 ordinary \(R\)-linear
+isomorphism classes of finitely generated faithful IMM modules over
+\(R = {\mathbb{F}}_{2} \oplus {\mathbb{F}}_{2}^{3}\). Each module is
+isomorphic to exactly one member of a finite catalogue of pairwise
+nonisomorphic faithful IMM modules. The numbers by top and radical
+dimensions \((u,w)\) are:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\((u,w)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Classes
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\((1,3)\) & 1 \\
+\((2,2)\) & 70 \\
+\((3,2)\) & 35 \\
+\((3,1)\) & 1 \\
+\end{longtable}
+}
+
+\end{theorem}
+
+The result is for a fixed ring and does not identify modules under
+changes of the radical coordinates of that ring.
+
+\section{Marked action spaces}
+
+The finite generation assumption implies that \(M\) is a
+finite-dimensional \(k\)-space via the scalar inclusion
+\(k \rightarrow R\). Faithfulness and \(H \neq 0\) imply
+\(W = HM \neq 0\). Take a \(k\)-linear complement \(U\) to \(W\). As
+\(HW = 0\), the radical action is completely described by a linear map
+\[\rho:H \rightarrow \operatorname{Hom}_{k}(U,W).\] Faithfulness forces
+injectivity of \(\rho\). Write \(T = \rho(H)\), a three-dimensional
+space of matrices whose images span \(W\). In the splitting
+\(M = U \oplus W\), the module action is
+\[(a,h)(u,w) = \left( au,aw + \rho(h)u \right).\]
+
+An \(R\)-linear isomorphism preserves \(HM\) intrinsically. It is
+therefore block triangular, with diagonal isomorphisms
+\(P:U \rightarrow U'\) and \(Q:W \rightarrow W'\), and an arbitrary
+lower-left block. The compatibility condition is
+\begin{equation}\rho'(h) = Q\rho(h)P^{- 1}\quad(h \in H).\label{mark}\end{equation} Conversely, this identity defines
+an \(R\)-linear isomorphism using the two diagonal blocks. In particular
+the labels of the elements of \(H\) are held fixed. Merely classifying
+the image space \(T\) up to left-right equivalence would forget the
+marking \(\rho\).
+
+An endomorphism has a similar block form with diagonal maps \(A,D\) and
+arbitrary lower-left map \(C:U \rightarrow W\). Its compatibility
+equation is \(Dh = hA\) for every \(h \in T\) (here \(h\) denotes a
+matrix in the image space).
+
+\subsection{The line and kernel criterion}
+
+Use the criterion of \cite{imm} for these faithful action spaces: every
+line in \(W\) must occur as the full image of some matrix in \(T\), and
+every nonzero compatible diagonal pair must be invertible. The latter
+condition reduces to
+\[K = \bigcap_{h \in T}\ker(h) = \left\{ 0 \right\}.\]
+
+Indeed, line coverage forces \(D\) to preserve every line. A linear map
+preserving all lines is scalar, as seen by comparing its action on basis
+lines and on the lines generated by sums of two basis vectors. Thus
+\(D = tI_{W}\). Compatibility gives \(h\left( A - tI_{U} \right) = 0\)
+for each \(h\), so \(K = 0\) implies \(A = tI_{U}\). Conversely, if
+\(K\) is nonzero, a nonzero map \(A\) with image in \(K\) and \(D = 0\)
+gives a noninvertible compatible pair.
+
+For completeness, when the pair is scalar with \(t \neq 0\), the
+endomorphism is invertible and its image equals \(RM\). When \(t = 0\),
+its image is contained in \(W\) and is the image of \(C\). For each line
+in that image choose a matrix of \(T\) realizing it. The span of their
+preimages in \(H\) is an ideal whose multiple of \(M\) is exactly the
+image of \(C\). Thus line coverage and zero common kernel also directly
+yield the IMM condition. The native Lean proof establishes the necessary
+and sufficient realization conditions and transfers these to actual
+modules; it does not assume the prior theorem as an axiom.
+
+\section{\texorpdfstring{The middle dimensions:
+\((u,w) = (2,2)\)}{The middle dimensions: (u,w) = (2,2)}}
+
+Every three-dimensional subspace of the four-dimensional space of
+two-by-two matrices is a hyperplane. Its intersection with the
+two-dimensional subspace of maps into a given line has dimension at
+least one, so realizes every image line. A common nonzero kernel vector
+would confine it to a two-dimensional space of matrices, which is
+impossible. Consequently every such hyperplane qualifies.
+
+Use the nondegenerate trace pairing
+\(h \mapsto \operatorname{tr}(N^{t}h)\) to describe the hyperplane by a
+nonzero dual matrix \(N\) up to scaling. Under left-right changes of
+basis the dual rank is invariant and all matrices of the same rank are
+equivalent. Over \({\mathbb{F}}_{2}\) there are two types:
+\[T_{1} = \left\{ \begin{pmatrix}
+a & b \\
+0 & c
+\end{pmatrix}:a,b,c \in k \right\},\quad T_{2} = \left\{ \begin{pmatrix}
+a & b \\
+c & a
+\end{pmatrix}:a,b,c \in k \right\}.\]
+
+There are nine rank-one nonzero dual matrices and six invertible dual
+matrices. The group of left-right changes is
+\(\operatorname{GL}_{2}(k) \times \operatorname{GL}_{2}(k)\), of order
+36. Hence the stabilizers of \(T_{1},T_{2}\) have orders 4 and 6
+respectively.
+
+For a fixed space \(T\), the markings form a set of size
+\(|\operatorname{GL}_{3}(k)| = 168\). Its left-right stabilizer acts on
+those markings. If it fixes a marking pointwise, its diagonal pair
+commutes with every marked matrix, and the line and kernel criterion
+forces it to be a common nonzero scalar pair. Over the binary field the
+only nonzero scalar is 1, so the action on the markings is free.
+Consequently the two types give \(\frac{168}{4} = 42\) and
+\(\frac{168}{6} = 28\) classes, totaling 70.
+
+\section{\texorpdfstring{The middle dimensions:
+\((u,w) = (3,2)\)}{The middle dimensions: (u,w) = (3,2)}}
+
+The two-dimensional binary output space has three nonzero lines,
+generated by \(w_{1},w_{2},w_{1} + w_{2}\). Choose rank-one matrices
+\[h_{1} = w_{1}a,\quad h_{2} = w_{2}b,\quad h_{3} = \left( w_{1} + w_{2} \right)c\]
+with nonzero input functionals \(a,b,c\). The line condition ensures
+these choices exist. The first two matrices are independent since their
+images are different. There are two cases.
+
+\subsection{Independent image-line matrices}
+
+If the three chosen maps are independent, then they span \(T\). Their
+common kernel is zero, which implies that the three functionals are
+independent. In their dual input basis we obtain
+\[T_{I} = \left\{ \begin{pmatrix}
+s & 0 & v \\
+0 & t & v
+\end{pmatrix}:s,t,v \in k \right\}.\]
+
+A nonzero matrix in this space has rank one exactly when one of
+\(s,t,v\) is nonzero and the other two vanish. Thus the rank-one
+matrices span \(T_{I}\) and realize the three output lines. Their common
+kernel is zero.
+
+An output basis change \(Q \in \operatorname{GL}_{2}(k)\) permutes the
+three nonzero line generators. The input change is then forced to
+permute the three functional coordinates accordingly, since there are no
+nontrivial nonzero scalars. Conversely each of the six output changes
+extends in this way. Therefore the stabilizer has order 6, yielding 28
+marked classes.
+
+\subsection{Dependent image-line matrices}
+
+If the three maps are dependent, comparing their two output coordinates
+shows that the three input functionals coincide up to a scalar; over
+\({\mathbb{F}}_{2}\) they coincide. Write the shared functional as
+\(a\). Their span is \(W \otimes a\). Complete it by a matrix \(g\)
+outside that plane. On \(\ker(a)\), the restriction of \(g\) is
+injective by the zero common kernel condition and hence an isomorphism
+onto \(W\). Choose the corresponding input basis, and subtract a member
+of \(W \otimes a\) to make the first column of \(g\) zero. We get
+\[T_{D} = \left\{ \begin{pmatrix}
+s & v & 0 \\
+t & 0 & v
+\end{pmatrix}:s,t,v \in k \right\}.\]
+
+This is the normal form of the preceding work's Example 6.22. All
+rank-one matrices in \(T_{D}\) lie in the two-dimensional plane
+\(W \otimes a\). That plane realizes all output lines, and \(T_{D}\) has
+zero common kernel.
+
+For an element of the stabilizer, the input change preserves the
+functional line \(ka\); in adapted coordinates it has a first row
+\((1,0,0)\) and lower block of size two. The output change is arbitrary
+in \(\operatorname{GL}_{2}(k)\); compatibility of the third matrix on
+\(\ker(a)\) forces the invertible lower block from this output change.
+Its first column beneath the initial 1 is arbitrary, giving four
+choices. Thus the stabilizer has order \(6 \cdot 4 = 24\), and the
+marking count is \(\frac{168}{24} = 7\).
+
+The dimension of the span of rank-one matrices is three for \(T_{I}\)
+and two for \(T_{D}\), so these two types are inequivalent. The two
+cases above are exhaustive; they give 35 classes.
+
+\section{Completing the native classification}
+
+The extreme pairs from \cite{imm} are the regular module for \((1,3)\)
+and the dual of the regular module for \((3,1)\). The Lean development
+explicitly constructs these two modules and proves their faithfulness
+and IMM property. The middle representations yield actual \(R\)-modules
+via the square-zero action and the marking identity
+Equation~\eqref{mark}.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llrr@{}}
+\toprule\noalign{}
+Pair & Normal form & Stabilizer & Classes \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\((1,3)\) & Regular & -- & 1 \\
+\((2,2)\) & Upper triangular & 4 & 42 \\
+\((2,2)\) & Trace zero & 6 & 28 \\
+\((3,2)\) & Independent rank-one & 6 & 28 \\
+\((3,2)\) & Dependent rank-one & 24 & 7 \\
+\((3,1)\) & Dual & -- & 1 \\
+\end{longtable}
+}
+
+Adding the six contributions gives \[1 + 42 + 28 + 28 + 7 + 1 = 107.\]
+
+The distinctions between the four matrix spaces and their marking
+quotient are essential: in particular 107 is not the number of unmarked
+action-space types. In the formal catalogue the two extremes are
+distinguished from the middle cases by intrinsic output cardinality; the
+\((2,2)\) and \((3,2)\) representations have different cardinalities.
+Within each middle pair, the equivalence of marked spaces is proved
+equivalent to ordinary \(R\)-linear module isomorphism.
+
+\section{Formal proof and reproducibility}
+
+The final theorems operate on arbitrary \texttt{AddCommGroup} with
+native \texttt{Module R M}, \texttt{Module.Finite R M} and
+\texttt{FaithfulSMul R M}, and the IMM predicate gives equality of the
+native linear-map range with an ideal multiple of the top submodule. The
+scalar structure and finite dimension are derived in the proof. The
+catalogue index is a disjoint sum of unit types and two finite types of
+marked isomorphism classes.
+
+The 35 checked modules use Lean 4.35.0 and Mathlib revision
+\begin{center}\small\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.\end{center} The final independent
+import reports seven standard-only axiom checks, including the two main
+conclusions and five rejecting/distinctness controls. In particular a
+module is proved to belong to a unique class, not merely to have one of
+four dimensions. The key declarations in namespace \texttt{P029}
+include:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3922}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6078}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Statement
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Declaration
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+All modules represented uniquely &
+{\footnotesize\texttt{OriginalFinal.}\newline\texttt{original\_finitely\_generated\_catalog}} \\
+107 finite faithful IMM models, distinct &
+{\footnotesize\texttt{OriginalFinal.}\newline\texttt{fixed\_binary\_split\_classification}} \\
+70 middle classes &
+{\footnotesize\texttt{TwoTwoClassification.}\newline\texttt{binary\_two\_two\_class\_count}} \\
+35 middle classes &
+{\footnotesize\texttt{ThreeTwoClassification.}\newline\texttt{binary\_three\_two\_class\_count}} \\
+\end{longtable}
+}
+
+The exact public proof source, build pin, verification receipt and
+replay command are given in the artifact metadata. The result is a fixed
+binary split case of the original classification problem; nonsplit
+rings, larger radicals and a general-field class count are not proved by
+this theorem.
+
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

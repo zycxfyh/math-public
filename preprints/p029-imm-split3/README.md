@@ -58,3 +58,7 @@ or priority over possible other work.
 [replay](../../lean/p029-imm-split3/README.md) and
 [verification](../../lean/p029-imm-split3/VERIFICATION.md).
 Lean 4.35.0, source version 2026-12-28.
+
+## Technical preprint
+
+[Version 0.1, 28 December 2026](v0.1/VERSION.md) -- [six-page PDF](v0.1/paper.pdf), [AMS LaTeX](v0.1/paper.tex), [alternate Typst](v0.1/paper.typ), [references](v0.1/references.bib).

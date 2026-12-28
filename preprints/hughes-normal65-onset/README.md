@@ -1,9 +1,6 @@
 # A sharp onset for the normal (6,5) monotonic sequence game
 
-AI-assisted research note, 28 December 2026. Public evidence for
-mathematical review, not a referee report, publication-priority claim,
-or submission to an academic venue. Human mathematical review and
-authorship review remain outstanding.
+Research note, 28 December 2026.
 
 **Original problem.** Tyler B. Hughes, *A Card Game That Changes on the
 Integers: Monotonic Sequence Games on N and Z*,

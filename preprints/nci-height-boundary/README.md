@@ -1,10 +1,8 @@
 # The height boundary for non-cancelling intersections
 
-AI-assisted research note, 28 December 2026. The unrestricted
-Non-Cancelling Intersections (NCI) conjecture is known to be false.
-This note records a verified structural positive result and an
-independent formalization of the known counterexample boundary,
-not a claim of mathematical priority or human peer review.
+The unrestricted Non-Cancelling Intersections (NCI) conjecture is known
+to be false. This note records a verified structural positive result and
+an independent formalization of the known counterexample boundary.
 
 ## Original semantics and positive theorem (height at most three)
 
@@ -68,15 +66,14 @@ a first discovery of the refutation.
   (31 August 2026 revision), §2: already known arbitrary-tree
   counterexamples at height four; its note added acknowledges a related
   independent result by A. Walz. These mathematical results are properly
-  prior to the present formalization. No publication priority is asserted.
+  prior to the present formalization.
 
 The earlier [crown-free lattice discussion](https://cstheory.stackexchange.com/questions/45679/lighting-up-all-elements-of-a-poset-by-toggling-upsets)
 (2019–2020) covers a structural special case with older toggle conventions,
 and the 2024 paper's Fact 4.8 gives a prior zero-free case.
 [Fabián Arévalo's 2026 note](https://fabianarevalo.com/nci-datrees)
 also addresses unique-coatom cases and finite lattice census. These
-are pertinent antecedents; no claim of priority for the height-three
-result is made. The finite census was not rerun.
+are pertinent antecedents. The finite census was not rerun.
 
 ## Native source and replay
 

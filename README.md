@@ -1,9 +1,12 @@
 # Mathematics research — public proofs
 
-An incremental public record of AI-assisted mathematical research.
-Each entry contains its exact statement, source attribution, pinned Lean
-proof and evidence from the actual verification. Release does not imply
-academic priority, peer review, or independent human authorship.
+An incremental public record of mathematical research. Each entry contains
+its exact statement, source attribution, pinned Lean proof and verification
+evidence.
+
+AI agents contributed to the research and proof development. The recorded
+machine verification is not independent human mathematical or authorship
+review.
 
 [Contents and prior work](CONTENTS.md) · [Formalization metadata](lean/formalization.yaml) ·
 [Attribution and licensing](NOTICE.md)

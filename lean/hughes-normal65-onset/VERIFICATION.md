@@ -34,5 +34,5 @@ Axiom output of the independent native import (selected mathematical lines):
 'RunGameZ.SharpOnset.eventualFirstWin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RunGameZ.SharpOnset.sharp_onset_19' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
-No fresh public-repository clean replay, extra external checker, human
-peer review, or Lean 4.38 replay of this exact archive is claimed.
+Fresh public-repository replay, external checker replay, and Lean 4.38
+qualification of this exact archive remain unperformed.

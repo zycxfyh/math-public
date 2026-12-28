@@ -17,8 +17,8 @@ compiler time was 45.088 seconds.
 
 Height four has not received an additional external checker replay;
 the earlier height-three dual-checker evidence does not apply to
-the new counterexample. No fresh public-repository replay, new 4.38
-qualification, priority or peer review has been established. Historical
+the new counterexample. Fresh public-repository replay and Lean 4.38
+qualification remain unperformed. Historical
 raw logs, compiled objects and host information are excluded.
 
 Selected mathematical axiom output from the independent native import:

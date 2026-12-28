@@ -1,0 +1,46 @@
+# Erdős #938: a finite interval of powerful numbers
+
+A powerful number has every prime divisor p appearing with p^2 also
+dividing the number. In the closed interval
+
+```
+L = 10000000000000000001
+U = 10001000000000000000
+```
+
+there are exactly 343,536 powerful numbers. No three consecutive terms
+of the original powerful-number sequence all lying inside the interval
+form an arithmetic progression. The statement concerns actual
+consecutive sequence terms (native Nat.nth), not arbitrary triples;
+it does not exclude triples crossing either boundary.
+
+The proof uses the unique a^2 b^3 representation with squarefree b,
+complete row certificates and an exact strictly sorted list.
+Compositional ordering/boundary certificates prove the adjacent
+sequence property and connect it to the original prime-factor
+predicate.
+
+## Sources and prior work
+
+- [Erdős Problem 938](https://www.erdosproblems.com/938),
+  [original Formal Conjectures statement](https://github.com/google-deepmind/formal-conjectures/blob/7db2ea3b91bfbd0ab620215163e6c488bbb916d5/FormalConjectures/ErdosProblems/938.lean),
+  and [powerful/full predicate](https://github.com/google-deepmind/formal-conjectures/blob/fd5c0ab5d1a77c2dfc6bd1102e40a350e6a02965/FormalConjecturesForMathlib/Data/Nat/Full.lean).
+- Fabián Arévalo, [A census of consecutive powerful numbers, to 10^19](https://fabianarevalo.com/powerful-progressions),
+  reports 346 progressions, 16 primitive, below the earlier horizon.
+  The interval here begins immediately beyond 10^19.
+- Wouter van Doorn, [Three-term arithmetic progressions of consecutive powerful numbers](https://arxiv.org/abs/2605.06697)
+  (May 2026), gives an infinite family of powerful-number
+  progressions without a general consecutiveness guarantee.
+
+The bounded interval result does not establish the unrestricted
+finiteness or infinitude question.
+
+## Formal proof
+
+[Original finite result](../../lean/erdos938-finite/Count938Data/Result.lean),
+[original predicate and nth bridge](../../lean/erdos938-finite/NthBridge.lean),
+[independent audit](../../lean/erdos938-finite/Audit938.lean),
+[replay](../../lean/erdos938-finite/README.md) and
+[verification](../../lean/erdos938-finite/VERIFICATION.md).
+
+Source version: 2026-12-28, Lean 4.35.0.

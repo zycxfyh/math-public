@@ -59,3 +59,15 @@ and greatest-predicate expression, with a new finite proof bridge;
 the upstream conjecture and unproved placeholder are not
 redistributed. The original copyright and applicable license terms
 are retained here for the byte-exact proof source.
+
+The logical prime-factor criterion `OfficialPowerful` in
+[NthBridge.lean](lean/erdos938-finite/NthBridge.lean)
+adapts the pinned
+[Formal Conjectures Full predicate](https://github.com/google-deepmind/formal-conjectures/blob/fd5c0ab5d1a77c2dfc6bd1102e40a350e6a02965/FormalConjecturesForMathlib/Data/Nat/Full.lean)
+to the exponent two, with a local namespace and new equivalence and
+ordering proofs. The
+[pinned problem statement](https://github.com/google-deepmind/formal-conjectures/blob/7db2ea3b91bfbd0ab620215163e6c488bbb916d5/FormalConjectures/ErdosProblems/938.lean)
+is linked, not reproduced. Copyright 2025 The Formal Conjectures
+Authors. Applicable Apache-2.0 terms and the exact
+[LICENSE text](licenses/FormalConjectures-Apache-2.0.txt) remain.
+No external article or library tree is redistributed.

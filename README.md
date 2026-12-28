@@ -60,3 +60,7 @@ included.
 ## Tenth result
 
 - [Erdős #962 at N=10^7](preprints/erdos962-finite/README.md): exact finite maximum 209, unique start and full near-critical histogram.
+
+## Eleventh result
+
+- [Erdős #938 powerful numbers](preprints/erdos938-finite/README.md): exact 343,536 powerful numbers and no internal consecutive AP3 in the stated interval.

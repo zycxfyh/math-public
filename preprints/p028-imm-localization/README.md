@@ -107,3 +107,7 @@ not a universal lower bound on all IMM constructions.
 The original Problem 9.2 counterexample and Boolean specialization
 above are retained. Replay uses the same pinned toolchain and the
 extended eleven-module build order.
+
+## Technical preprint
+
+[Version 0.1, 28 December 2026](v0.1/VERSION.md) -- [five-page PDF](v0.1/paper.pdf), [AMS LaTeX](v0.1/paper.tex), [alternate Typst](v0.1/paper.typ), [references](v0.1/references.bib).

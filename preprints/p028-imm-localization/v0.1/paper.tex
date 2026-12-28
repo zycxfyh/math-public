@@ -1,0 +1,263 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\newcounter{none}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Localization of image multiplication modules]{Localization fails for finitely generated image multiplication modules}
+\date{28 December 2026, version 0.1}
+\keywords{image multiplication modules, localization, finite presentation, endomorphisms, projective frames}
+\begin{document}
+\begin{abstract}
+For any
+field and any integer \(d \geq 2\), we construct a faithful module with
+exactly \(d\) minimal generators that is image multiplication (IMM) but
+loses this property after localization. The ring consists of eventually
+constant sequences over the field. Pointwise relations follow a
+repeating hyperplane frame, forcing every original endomorphism to be
+scalar while the localized module becomes a vector space of dimension
+\(d\). The canonical localization comparison for endomorphisms has image
+of codimension \(d^{2} - 1\). The \(d + 1\) hyperplanes in the
+construction are optimal for forcing scalar endomorphisms by kernel
+invariance, even if singular endomorphisms are allowed. This gives a
+negative answer to Problem 9.2 of Leoreanu-Fotea and Cump{\u{a}}ratu, and
+includes a Boolean-ring counterexample. The constructions and sharpness
+are verified in Lean.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+For a commutative ring \(R\), an \(R\)-module \(M\) is called image
+multiplication (IMM) if each \(R\)-linear endomorphism \(f\) has image
+\(IM\) for some ideal \(I\) of \(R\). Leoreanu-Fotea and Cump{\u{a}}ratu
+\cite{imm}, Theorem 4.6, prove that for finitely presented modules this
+property passes to every localization. They ask in Problem 9.2 whether
+finite generation suffices.
+
+Finite presentation is the classical hypothesis under which localization
+of an internal Hom module agrees with the Hom module after localization;
+see \cite{stacks}, Lemma 10.10.2. This comparison motivates finding a
+finitely generated module whose endomorphisms become much less
+constrained after localization. We construct an explicit family with a
+precisely quantified deficit.
+
+\begin{theorem} Let \(k\) be any field and \(d \geq 2\) an integer.
+There exist a commutative \(k\)-algebra \(R\), a faithful finitely
+generated but not finitely presented \(R\)-module \(M_{d}\) with minimum
+number of generators \(d\), and a multiplicative set \(S\) such that:
+
+\begin{itemize}
+\item
+  \(\operatorname{End}_{R}\left( M_{d} \right)\) consists exactly of
+  scalar multiplications by \(R\). In particular \(M_{d}\) is IMM.
+\item
+  \(S^{- 1}R \simeq k\) and \(S^{- 1}M_{d} \simeq k^{d}\); this
+  localized module is not IMM.
+\item
+  The canonical comparison from the localized endomorphism module to
+  \(\operatorname{End}_{k}\left( k^{d} \right)\) has scalar image of
+  codimension \(d^{2} - 1\).
+\item
+  When \(k = {\mathbb{F}}_{2}\), the coefficient ring \(R\) is Boolean.
+\end{itemize}
+\end{theorem}
+
+The mechanism separates constraints at each finite coordinate from those
+ultimately visible at the tail.
+
+\section{The hyperplane constraint}
+
+Let \(E = k^{d}\). For \(1 \leq i \leq d\) define
+\(\ell_{i}(x) = x_{i}\) and let
+\(\ell_{d + 1}(x) = \sum_{i = 1}^{d}x_{i}\). Put
+\(H_{i} = \ker(\ell_{i})\). These \(d + 1\) hyperplanes have common
+intersection zero.
+
+\begin{lemma} Any linear endomorphism \(A\) of \(E\) preserving
+every \(H_{i}\) is scalar.
+\end{lemma}
+
+If \(AH_{i} \subseteq H_{i}\) for the coordinate kernels, its matrix is
+diagonal: the \(i\)th output coordinate can depend only on \(x_{i}\).
+For any two standard basis vectors \(e_{i},e_{j}\), the difference
+\(e_{i} - e_{j}\) lies in the sum-form kernel. Preservation of this
+kernel yields equality of the two corresponding diagonal entries. Thus
+all diagonal entries agree. This proof works in every characteristic and
+does not require \(A\) to be invertible. It is related, on the dual
+space, to the classical projective-frame uniqueness for invertible
+transformations (see \cite{hitchin}, Theorem 3).
+
+\begin{lemma} In dimension \(d \geq 2\), no indexed family of at
+most \(d\) covectors forces all linear maps preserving their kernels to
+be scalar, even when zero or repeated covectors are allowed.
+\end{lemma}
+
+If the covectors do not span \(E^{\ast}\), their common kernel contains
+a nonzero vector \(v\). Choose any nonzero functional \(\lambda\) on
+\(E\); the rank-one map \(x \mapsto \lambda(x)v\) has image in the
+common kernel and hence preserves each kernel. It is nonscalar since
+\(1 < d\). If the covectors span \(E^{\ast}\) and their number is at
+most \(d\), they are a basis. In the corresponding dual coordinate
+system a rank-one coordinate projection preserves every coordinate
+kernel and is nonscalar. This proves sharpness for this specific
+mechanism: \(d + 1\) constraints suffice and \(d\) do not.
+
+\section{A quotient of the eventually constant sequence ring}
+
+Define
+\[R = \left\{ r \in k^{\mathbb{N}}~|~r\text{  is eventually constant} \right\}\]
+with coordinatewise addition and multiplication, and let
+\(\varepsilon:R \rightarrow k\) send a sequence to its eventual value.
+Every element of \(R^{d}\) may be viewed as an eventually constant
+sequence of vectors from \(E\).
+
+Cycle through the above frame using
+\(i(n) = 1 + \left( n\operatorname{mod}(d + 1) \right)\) for
+\(n \in {\mathbb{N}}\), and impose the coordinatewise relations
+\begin{equation}K = \left\{ v \in R^{d}~|~v(n) \in H_{i(n)}\text{  for every  }n \right\},\quad M_{d} = R^{d}\text{ / }K.\label{quot}\end{equation} This is an \(R\)-submodule. Since
+every hyperplane recurs arbitrarily far out, an eventually constant
+vector in \(K\) has tail in their common intersection and hence has tail
+zero. Conversely the allowed finite-support vectors lie in \(K\). In
+particular, for each \(n\), the coordinate quotient is
+\(E\text{ / }H_{i(n)}\), a one-dimensional \(k\)-space.
+
+The quotient is generated by the images of the standard \(d\) free
+generators. It is faithful: if a scalar sequence kills the quotient,
+then each of its coordinate entries acts as zero on the corresponding
+nonzero coordinate quotient, hence all entries vanish. More explicitly,
+one can test the scalar with a vector supported at the coordinate in
+question and having nonzero value under the corresponding covector.
+
+The relation module \(K\) is not finitely generated. Any finite list of
+its elements has a common finite support bound, and their \(R\)-span
+still vanishes outside that bound. But each coordinate \(n\) has nonzero
+allowed vectors because the dimension of \(H_{i(n)}\) is
+\(d - 1 \geq 1\). A vector supported at such a coordinate gives an
+element of \(K\) outside the span. As the kernel of a surjection from a
+finite free module, \(K\) would be finitely generated if \(M_{d}\) were
+finitely presented.
+
+\section{Scalar rigidity of the quotient module}
+
+Let \(f:M_{d} \rightarrow M_{d}\) be any \(R\)-linear endomorphism.
+Choose arbitrary lifts of the images of the \(d\) free generators to
+\(R^{d}\). They define a matrix \(A\) over \(R\) lifting the
+endomorphism, with \(AK \subseteq K\).
+
+Fix a coordinate \(n\). Every vector supported there with value in
+\(H_{i(n)}\) belongs to \(K\), so the matrix \(A(n)\) preserves
+\(H_{i(n)}\). Its induced endomorphism on the one-dimensional space
+\(E\text{ / }H_{i(n)}\) is multiplication by some scalar
+\(r_{n} \in k\).
+
+The finitely many entries of \(A\) stabilize, so \(A(n)\) equals a
+single tail matrix \(A_{\infty}\) for all sufficiently large \(n\).
+Every hyperplane occurs arbitrarily far out. Therefore \(A_{\infty}\)
+preserves all \(d + 1\) hyperplanes, and Lemma 2 gives
+\(A_{\infty} = cI\) for a certain \(c \in k\). It follows that
+\(r_{n} = c\) for all sufficiently large \(n\). The sequence
+\(r = \left( r_{n} \right)\) lies in \(R\).
+
+For any vector \(v \in R^{d}\), the coordinatewise difference
+\(A(n)v(n) - r_{n}v(n)\) lies in the prescribed hyperplane. Thus
+\(Av - rv \in K\), and \(f\) is multiplication by \(r\) on the quotient.
+Every scalar defines such an endomorphism, and faithfulness makes this
+scalar representation unique. Hence
+\[\operatorname{End}_{R}\left( M_{d} \right) \simeq R\] canonically by
+scalar multiplication. The image of any endomorphism is \((r)M_{d}\),
+proving IMM.
+
+\section{Localization and exact deficit}
+
+Let \(S = \left\{ r \in R~|~\varepsilon(r) = 1 \right\}\). It contains
+the tail masks \(e_{N}\), which are zero in coordinates below \(N\) and
+one at and above \(N\); these are idempotents. Multiplication by a
+sufficiently late \(e_{N}\) annihilates any finite-support sequence.
+
+The tail map \(\varepsilon\) makes \(k\) the localization of \(R\) at
+\(S\). Indeed \(\varepsilon(S) = \left\{ 1 \right\}\), every element of
+\(k\) is represented by a constant sequence, and any two sequences with
+the same tail are equalized by a tail mask in \(S\). These are the
+localization conditions. Likewise the map
+\[\tau:M_{d} \rightarrow E,\quad\tau(\lbrack v\rbrack) = \text{eventual value of  }v\]
+is well defined because every relation in \(K\) has tail zero. The
+constant vector sequences give surjectivity, and equality of the tails
+again implies equality after multiplication by a suitable mask. Thus
+\(\tau\) is the actual module localization over \(S^{- 1}R = k\).
+
+As a \(k\)-vector space of dimension at least two, \(E\) is not IMM. A
+projection onto one coordinate line has nonzero proper image, while a
+field has only the ideals zero and the whole field. This gives the
+desired counterexamples. When the field is binary, each coordinate
+scalar is idempotent, so the ring \(R\) is Boolean.
+
+\subsection{Minimal generators}
+
+A surjection from \(R^{m}\) onto \(M_{d}\) would localize to a
+surjection from \(k^{m}\) onto \(k^{d}\). Dimension forces \(m \geq d\).
+The quotient map in Equation~\eqref{quot} gives exactly \(d\)
+generators, as claimed.
+
+\subsection{The endomorphism comparison}
+
+The canonical scalar identification above implies that the localization
+of the endomorphism module of \(M_{d}\) is \(k\). The natural comparison
+to the endomorphisms of the localized module is
+\[S^{- 1}\operatorname{End}_{R}\left( M_{d} \right) \rightarrow \operatorname{End}_{k}(E),\quad c \mapsto cI.\]
+Under the identification with \(R\), this map commutes with localization
+of each original endomorphism: the scalar \(r\) acts on the tail by
+\(\varepsilon(r)\). Since the localization map \(\tau\) is surjective,
+this extension is unique.
+
+The scalar subspace has dimension one, while
+\(\operatorname{End}_{k}(E)\) has dimension \(d^{2}\). Accordingly the
+comparison's image has codimension \(d^{2} - 1\), is not surjective, and
+its missing maps include a rank-one projection. This realizes exactly
+the failure in endomorphism localization that finite presentation
+prevents. The proof does not imply a universal lower bound on the number
+of constraints in arbitrary IMM constructions; Lemma 3 concerns
+kernel-preserving linear endomorphisms of a \(d\)-dimensional vector
+space.
+
+\section{Formal proof and reproducibility}
+
+The Lean development uses native Mathlib subrings, submodules, module
+quotients, linear maps, and actual \texttt{IsLocalization} and
+\texttt{IsLocalizedModule} interfaces. It verifies the original
+endomorphism-image condition, faithfulness, absence of finite
+presentation, exact generator rank, and the comparison through the
+actual localized endomorphism module. The formal sharpness theorem
+allows zero and repeated input covectors.
+
+The initial six modules establish the counterexample and Boolean
+specialization; five further modules prove the arbitrary-rank result and
+native comparison. The independent imports record 21 and 9
+standard-axiom reports respectively, with five additional incremental
+controls. The proof uses Lean 4.35.0 and Mathlib revision
+\begin{center}\small\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}\end{center}.
+
+The principal native declarations are:
+
+\begin{itemize}
+\item
+  \texttt{IMM28.original\_problem\_9\_2\_negative}
+\item
+  \texttt{IMM28.GeneralRank.}\allowbreak\texttt{original\_problem\_9\_2\_arbitrary\_rank}
+\item
+  \texttt{IMM28.GeneralRank.}\allowbreak\texttt{exact\_free\_generator\_rank}
+\item
+  \texttt{IMM28.GeneralRank.}\allowbreak\texttt{native\_end\_localization\_deficit}
+\item
+  \texttt{IMM28.GeneralRank.}\allowbreak\texttt{at\_most\_d\_not\_rigid}
+\end{itemize}
+
+The artifact metadata provides the exact public proof revision, source
+digests, actual kernel verification and pinned replay instructions. The
+counterexample answers Problem 9.2 in \cite{imm} without a finite
+presentation assumption; the scalar rigidity argument identifies why in
+this family localization changes the IMM property.
+
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

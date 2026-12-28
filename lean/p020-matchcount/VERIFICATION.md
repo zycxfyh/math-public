@@ -202,3 +202,59 @@ Five new native modules (including independent final import) accepted under the 
 ```
 
 The accepted `MatchingCount.RankTwo.AnnZero.ExactCandidate.ordered_rank2_ann0_exact` now verifies the ordered first-and-second output itself at m>=2, announcement zero, with exact worst legal-path cost 2m+d-2 for the least exponent d satisfying m<=2^d. Projection to the second output preserves comparison count and gives the native lower bound; the pair-minimum tournament is lifted to native correct ordered output for the upper. Native m=2,3 controls give 3,6. This supersedes the prior ordered-output paper-only qualification. The general uniform Conjecture 7.3 over all target ranks remains unresolved. Fresh public-checkout replay and other checker not run.
+
+## Ordinary and worst-announcement rank-two exact native counts
+
+5 native modules, 80 predecessor modules reused, 2 red diagnostic attempts retained. Actual qualification wall 19.404 s, worker time 28.57 s, peak single 918 MiB, combined 1818 MiB. 11 actual accepted-build reports using standard axioms or subsets.
+
+- Source-only archive SHA-256 `e1ebe9f974c5edf0401735de075a3c8a9b34fe2398bbc3b543ced768a6f4b389`.
+- Full qualifier archive SHA-256 `569082aedcbd5d3e3b2c38a73f8ea82ead86b46a0fc133f837ee2215c7995eb8`; receipt SHA-256 `a0ff29ac4bfa312ebdec5ab30ad5d630b0bb3aa836582355d7b5a69e09be5e32`.
+- Accepted-source manifest SHA-256 `4a9e1fe87f3a0c58645c81769df2c681783fe4c274e50e68dc1ab13c7081128f`.
+- Native independent import SHA-256 `c60de0b5245e19b46bf60c6a864541e77f376e798219ed666fe2f4284b7014e3`.
+
+```text
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.ordinary_short_ambiguous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.ordinary_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.ordinary_exact_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.ordinary_rank2_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.worst_rank2_announcement_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.worst_rank2_announcement_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.ordinary_rank2_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.ordinary_exact_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.ordinary_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ordinary_control_m2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ordinary_control_m3' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+## General full-pair announcement conditional selector sandwich
+
+8 native modules, 85 predecessor modules reused, 7 red diagnostic attempts retained. Actual qualification wall 46.865 s, worker time 56.279 s, peak single 944 MiB, combined 1822 MiB. 15 actual accepted-build reports using standard axioms or subsets.
+
+- Source-only archive SHA-256 `904b0937c3550e56e3d235abd3babff670719a32dee23c90459421da31fd1099`.
+- Full qualifier archive SHA-256 `2ca9ca5545857dd88c59b0ad0544edf42d7bab1b9f850afe202623d89af48d8c`; receipt SHA-256 `5398707fe90072b426a3bc35d5e97937ac59f0c6c58e3a2bd86ae4c5cffbbcef`.
+- Accepted-source manifest SHA-256 `e18a2ea93c7a439d69bbaf4612f24d7b4b1c0c83fe66cd946601bff3e0890f09`.
+- Native independent import SHA-256 `4589fbc24d0e3b683225b8c21bb0fae04ed47cf1d5b0c2a96b04cb1d2851f96c`.
+
+```text
+'MatchingCount.FullPair.block_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.FullPair.full_pair_lower_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.FullPair.full_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.FullPair.top_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.FullPair.full_pair_upper_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.FullPair.before_set_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.FullPair.annotate_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.FullPair.full_pair_selector_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.FullPair.full_pair_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.FullPair.full_pair_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.FullPair.before_set_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.FullPair.full_pair_selector_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.FullPair.full_pair_lower_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.FullPair.rep_second_even_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.FullPair.eight_key_full_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Combined 93-module source manifest SHA-256 `d8b1fdfdaafa57036727f7d148e85aba47ca3266d65216fb00f055575dc70f14`.
+
+For m>=2 and d least natural exponent m<=2^d, ordinary second selection exact cost 2m+d-1, announcement zero exact 2m+d-2, announcement one exact m; the native theorem also proves max(2m+d-2,m)+1=2m+d-1. The original worst-announcement rank-two saving is therefore exactly one. The ordinary classical second-selection theorem is native in this increment and is not claimed novel.
+
+For the full-pair announcement at rank k=2r<=m, r>0, if ordinary r-th selection of m representatives has native exact legal-path cost C (`RepPathExact`), the actual original announced rank-2r selection cost lies between C+1 and C+r inclusive. This is a conditional upper and lower sandwich, not an exact count for r>1. Native eight-key control m=4,r=2 gives only 5..6. The proof includes fixation of the selected top set at any correct leaf and lower compression of contiguous pair orders; the upper uses representative selection plus r within-pair comparisons. Both final imports are native, not an independent other kernel. General original uniform Conjecture 7.3 remains unresolved. No fresh public replay claimed.

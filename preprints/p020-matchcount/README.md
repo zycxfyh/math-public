@@ -145,3 +145,17 @@ The same exact bound 2m+ceil(log2 m)-2 at m>=2 under announcement zero now holds
 
 - [Native ordered exact theorem](../../lean/p020-matchcount/AuditMatchExactOrdered.lean), [ordered construction](../../lean/p020-matchcount/MatchExactOrderedLift.lean), [independent final import](../../lean/p020-matchcount/IndependentExactOrderedAudit.lean)
 - [80-module native replay](../../lean/p020-matchcount/README.md) and [verification](../../lean/p020-matchcount/VERIFICATION.md).
+
+## Exact ordinary and worst-announcement selection at rank two
+
+For m>=2 let d=ceil(log2 m). The original ordinary second-selection exact count is 2m+d-1. Together with both feasible announced counts (r=0: 2m+d-2, r=1: m), the native `worst_rank2_announcement_exact` proves the worst-announcement saving is **exactly one comparison** for every such m. The ordinary tournament result is classical and is not claimed as a new classical discovery; the native exact/legal-path proof and its combination with the announced results are the contribution.
+
+## General full-pair announced selection sandwich
+
+For r>0 and k=2r<=m, condition on announcement r (all top 2r keys fill exactly r matched pairs). If ordinary r-th selection among m representatives has exact legal-path comparison cost C, the actual conditional rank-k selection on 2m keys has worst legal-path cost V satisfying C+1<=V<=C+r. The upper selects representatives and compares within the r selected pairs; the lower uses a compressed tree and a necessary within-pair comparison, and native proof that every correct leaf fixes the top set. This does not claim equality for r>1. The concrete eight-key case m=4,r=2 has native bounds 5..6, not a determined optimum.
+
+- [Ordinary/worst native exact theorem](../../lean/p020-matchcount/AuditOrdinaryRank2.lean), [independent import](../../lean/p020-matchcount/IndependentOrdinaryRank2.lean)
+- [Native conditional full-pair sandwich](../../lean/p020-matchcount/AuditFullPair.lean), [independent import](../../lean/p020-matchcount/IndependentFullPair.lean)
+- [Combined 93-module replay](../../lean/p020-matchcount/README.md) and [verification](../../lean/p020-matchcount/VERIFICATION.md).
+
+The general uniform all-target-rank Conjecture 7.3 remains open.

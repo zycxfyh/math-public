@@ -78,3 +78,16 @@ MatchExactOrderedTourney.lean
 MatchExactOrderedLift.lean
 AuditMatchExactOrdered.lean
 IndependentExactOrderedAudit.lean
+MatchOrdinaryAmbiguous.lean
+MatchOrdinaryUpper.lean
+MatchOrdinaryLower.lean
+AuditOrdinaryRank2.lean
+IndependentOrdinaryRank2.lean
+MatchFullBlock.lean
+MatchFullLower.lean
+MatchFullSemantic.lean
+MatchFullUpper.lean
+MatchFullPartition.lean
+MatchFullAnnotate.lean
+AuditFullPair.lean
+IndependentFullPair.lean

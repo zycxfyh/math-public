@@ -113,3 +113,7 @@ bash lean/nci-height4/replay.sh
 
 [Height three](../../lean/nci-height3/) · [Height four](../../lean/nci-height4/) ·
 [Attribution and licensing](../../NOTICE.md).
+
+## Technical preprint
+
+[Version 0.2, 28 December 2026](v0.2/VERSION.md) -- [PDF](v0.2/paper.pdf), [Typst](v0.2/paper.typ), [AMS LaTeX](v0.2/paper.tex), [references](v0.2/references.bib).

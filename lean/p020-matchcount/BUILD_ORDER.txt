@@ -62,3 +62,14 @@ MatchAnnZeroOrder.lean
 MatchAnnZeroLower.lean
 MatchAnnZeroUpper.lean
 AuditMatchAnnZero.lean
+MatchExactZeroCount.lean
+MatchExactZeroCompletion.lean
+MatchExactZeroPrefix.lean
+MatchExactZeroContest.lean
+MatchExactZeroClassification.lean
+MatchExactZeroTransition.lean
+MatchExactZeroForce.lean
+MatchExactZeroTournament.lean
+MatchExactZeroTournamentProof.lean
+AuditMatchExactZero.lean
+IndependentExactZeroAudit.lean

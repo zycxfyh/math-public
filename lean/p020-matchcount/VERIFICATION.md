@@ -132,3 +132,48 @@ Four new modules passed native kernel qualification under the same pin, reusing 
 ```
 
 For every m>=2, when the two smallest keys are in different matched pairs (r=0), any correct comparison tree has a feasible input path of cost at least 2m-2, including ordered top-two output. The native upper reduction constructs a correct tree of height at most m+smallHeight(t) from any valid second-selector t on the m pair minima. A numeric classical tournament upper bound can be deduced mathematically from a suitable selector, but that selector and its numeric height bound are not independently Lean-verified in this increment. Exact r=0 complexity, worst announcement and the general asymptotic conjecture remain open. No fresh public-checkout replay is claimed.
+
+## Exact rank-two announcement-zero continuation
+
+Eleven new source modules passed native qualification under the same pin, reusing the 64 prior modules. Nine actual red attempts are retained separately; 30 axiom reports from final successful native builds depend only on the three standard axioms or subsets. Six reports in the independent final import check both exact formulations, lower, upper and m=2,3 controls. Actual cumulative qualified-run compiler time 63.786 s and peak RSS 931 MiB. Source comments using the earlier candidate names are retained byte-for-byte; the accepted final receipt supersedes candidate status.
+
+- Exact eleven-source increment SHA-256 `0efae3b257ede67f6efffa52b31614d9fae7f93a9e5bb69000377002c724a113`.
+- Full verified archive SHA-256 `15218b8f3e37896d55c894eaae963bfd716922272ac225aed386dacb29fe1150`; receipt SHA-256 `7ec4b637c75491e3aafa8e38135045a9d7d4f09320d43334c19dfbe2ab85d8ee`.
+- Accepted-source manifest SHA-256 `862e0c62e9dace0fa1e34a310f41479d794cc7a3b956775013f2dd7d3eea7ea5`.
+- Combined 75-source manifest SHA-256 `6787e840f12c120acb834645e1af6db024dadb1aa10a7560c7e77c987c73a4c7`.
+- Native independent import log SHA-256 `775387f92a88187ed1b2783111bf121850441ea14127a07932f3faf2d92d775c`.
+
+```text
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.two_root_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.one_root_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.mate_roots_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.dirty_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.legal_clean_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.legal_roots_two_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.short_ambiguous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.ambiguous_leaf_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.clean_only_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.prefix_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.initial_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.first_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.extra_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.self_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.certifiedStep_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.force_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.exact_lower_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.tourney_eval' depends on axioms: [propext]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.tournament_second_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.balanced_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.exact_rank2_ann0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.exact_rank2_ann0_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.exact_rank2_ann0_m2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.exact_rank2_ann0_m3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.exact_rank2_ann0_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.exact_rank2_ann0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.exact_lower_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.balanced_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.exact_rank2_ann0_m2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.exact_rank2_ann0_m3' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The new native theorem `MatchingCount.RankTwo.AnnZero.ExactCandidate.exact_rank2_ann0_paths` proves PathExact for original selection at m>=2 and announcement zero, with exact cost 2m+d-2 where `LeastExponent m d` means d is the least natural exponent with m<=2^d. The native tournament upper and actual legal-path adversary lower are in this qualified increment. Native n=4 and n=6 controls give costs 3 and 6. This supersedes the previous unresolved exact r=0 selection statement; no native ordered top-two upper theorem for r=0 is asserted, and the original uniform Conjecture 7.3 is not resolved. Fresh public-checkout replay and external checker qualification remain unperformed.

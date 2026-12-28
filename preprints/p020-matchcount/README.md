@@ -128,3 +128,13 @@ The native upper reduction first compares within every pair. The second smallest
 ## Technical preprint
 
 [Version 0.1, 29 December 2026](v0.1/VERSION.md) -- [six-page AMS PDF](v0.1/paper.pdf), [LaTeX](v0.1/paper.tex), [alternate Typst](v0.1/paper.typ), [references](v0.1/references.bib). Includes the exact finite table, announcement-one theorem, announcement-zero native bounds/reduction, and the elementary mathematical tournament corollary (not separately formalized).
+
+## Exact announcement-zero continuation
+
+For m>=2 and target rank k=2 under announcement r=0, let d be the least integer with m<=2^d (ceil(log2 m)). The exact worst feasible-path comparison count for the original second-element selection output is **2m+d-2**. The accepted native `PathExact` theorem uses a new actual adversary lower bound and a balanced binary tournament upper proof. Native consistency checks give 3 comparisons for m=2 and 6 for m=3. Eleven additional modules, thirty accepted-build standard-axiom reports (including six independent final import checks), and the actual native source manifest accompany this result.
+
+This supersedes the exact-r0 uncertainty in the preceding bound/reduction and v0.1 manuscript. The matching-count promise original uniform Conjecture 7.3 over all target ranks remains open. The ordered top-two r0 upper is a paper-level argument, not a new native ordered output theorem.
+
+- [Exact native feasible-path theorem](../../lean/p020-matchcount/AuditMatchExactZero.lean) and [independent final import](../../lean/p020-matchcount/IndependentExactZeroAudit.lean)
+- [Actual adversary lower](../../lean/p020-matchcount/MatchExactZeroForce.lean) and [balanced tournament upper](../../lean/p020-matchcount/MatchExactZeroTournamentProof.lean)
+- [75-module pinned replay](../../lean/p020-matchcount/README.md) and [verification](../../lean/p020-matchcount/VERIFICATION.md).

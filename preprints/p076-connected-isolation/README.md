@@ -159,4 +159,4 @@ At fixed T, a graph family is feasible exactly when q<=T and l<=floor(T/q)*(T-fl
 - [Fixed-total small thresholds](../../lean/p076-connected-isolation/FixedTotalSmallEdge.lean) and [strict fixed-total counterexample](../../lean/p076-connected-isolation/FixedTotalBalanceCounter.lean)
 - [Independent final native audit](../../lean/p076-connected-isolation/LowEdgeIndependentAudit.lean), [32-module replay](../../lean/p076-connected-isolation/README.md) and [verification](../../lean/p076-connected-isolation/VERIFICATION.md).
 
-Version 0.2 of the paper predates this extension and retains its original documented scope. Neither the general low-edge family minimum without the gate nor universal Problem 4.2 is claimed.
+Version 0.2 of the paper predates this extension and retains its original documented scope. The expanded [version 0.3](v0.3/VERSION.md) covers the low-edge family and fixed-total extension: [nine-page AMS PDF](v0.3/paper.pdf), [LaTeX](v0.3/paper.tex), [alternate Typst](v0.3/paper.typ), [references](v0.3/references.bib). Neither the general low-edge family minimum without the gate nor universal Problem 4.2 is claimed.

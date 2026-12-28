@@ -1,0 +1,298 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{5.65in}
+\setlength{\oddsidemargin}{.425in}
+\setlength{\evensidemargin}{.425in}
+\setlength{\textheight}{8.50in}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\title[Exact connectivity and total clique isolation]{Exact connectivity and total clique isolation in heterogeneous constituent graphs}
+\date{29 December 2026, version 0.3}
+\keywords{total clique isolation, edge connectivity, vertex connectivity, constituent graphs}
+\begin{document}
+\begin{abstract}
+We compute total clique isolation and both vertex and edge connectivity for constituent graphs with a complete core, private cliques and interfaces of variable sizes. Four cuts determine the exact edge connectivity. For \(q\ge2\), \(r\ge2\) and required edge threshold \(\ell\ge2r-2\), we give the exact family minimum order \(q(\ell+1)+\max(T_*,2q,r)\), where \(T_*\) is a least balanced connector total. We also solve the local support/private optimization for every threshold, prove a many-block minimum formula when \(q\ge\ell+1\), and give a gated extension to smaller \(q\). At fixed feasible connector total, balanced allocations are optimal for thresholds 2 and 3, but fail at threshold 4: for two blocks with private sizes at least four and six total connectors, the unrestricted least order is 17 versus balanced 18; the global minimum over connector totals is 16. All graph-family results are verified in Lean.
+\end{abstract}
+\maketitle
+\section{Introduction}
+For a finite simple graph \(G\) and positive integer \(r\), a set \(D\subseteq V(G)\) is a total \(r\)-clique isolating set if every vertex of \(D\) has a neighbor in \(D\) and the graph induced outside the closed neighborhood \(N_G[D]\) contains no \(r\)-clique. Its minimum possible size is \(\iota_t(G,r)\). Cao, An and Wu \cite{cao} established the connected-graph upper bound \(2n/(r+2)\) when \(r\ge3\) and \(n\ge r+2\). Xiao and Zhang \cite{xiao}, Theorem 1.2, characterize equality through a constituent structure with a single connecting vertex, a support vertex and a private clique. Zhang, Wang and Xu \cite{zhang} also characterize the extremal connected graphs. The presence of bridges in these structures motivates Problem 4.2 of \cite{xiao}: find sharp upper bounds under higher vertex and edge connectivity.
+
+We replace the connecting and support vertices by groups of variable sizes and keep a complete connecting core. The isolation argument survives this enlargement, whereas the connectivity is governed by four different cuts. Our second result shows how unequal group sizes can strictly improve the optimal order at fixed connectivity in this family. We also derive an exact family-wise order formula for every isolation parameter $r\ge2$ and sufficiently high edge threshold. We further separate local support optimization, connector totals and balancing, establishing exact regimes at low thresholds and an explicit fixed-total counterexample. These give lower-bound examples for the general extremal problem; the universal upper bound is not addressed.
+
+\section{Construction and exact invariants}
+Fix \(q\ge2\), \(r\ge1\). For each \(i\in\{1,\ldots,q\}\), choose three disjoint vertex sets \(C_i,S_i,P_i\) of sizes \(t_i\ge1,s_i\ge1,k_i\ge r\). The groups for different \(i\) are disjoint. Let \(C=\bigcup_i C_i\) form one complete graph. For each block \(i\), make \(S_i\cup P_i\) a clique and add all edges between \(S_i\) and \(C_i\); there are no other edges. Write
+\[
+T=\sum_i t_i,\qquad n=\sum_i(t_i+s_i+k_i).
+\]
+Let \(\kappa(G)\) and \(\lambda(G)\) denote the usual vertex and edge connectivity. The constructed graph is connected and noncomplete.
+\begin{theorem}
+For the graph just defined,
+\[
+\iota_t(G,r)=2q,\qquad \kappa(G)=\min_i\min(t_i,s_i),
+\]
+and
+\[
+\lambda(G)=\min_i\{t_i s_i,\,k_i+s_i-1,\,T-1+s_i,\,t_i(T-t_i)\}.
+\]
+In particular, when the parameters are uniform \(t_i=t,s_i=s,k_i=k\), the last formula becomes
+\[
+\lambda(G)=\min\{ts,k+s-1,qt-1+s,(q-1)t^2\}.
+\]
+\end{theorem}
+
+\begin{proof}[Isolation]
+Every block contains a private \(r\)-clique. To meet its closed neighborhood an isolating set must meet \(S_i\cup P_i\). Any selected vertex in that set has all its neighbors inside the block \(C_i\cup S_i\cup P_i\), and it must have a selected neighbor. At least two vertices are thus selected in every block. On the other hand, a connector and a support vertex in each block together give a total dominating set of size \(2q\), which is also total \(r\)-clique isolating. This generalizes the counting mechanism of Xiao and Zhang \cite{xiao}, Lemma 2.2.
+\end{proof}
+
+\begin{proof}[Vertex connectivity]
+Let \(h=\min_i\min(t_i,s_i)\). Deleting fewer than \(h\) vertices leaves at least one support and one connector in each block. Every surviving local vertex is connected to a surviving support and then to the surviving complete core. Thus the remaining graph is connected. Deletion of all support vertices of block \(i\) separates its private vertices from the rest of the graph. Deletion of all its connectors separates its entire local clique. Both witnesses leave nonempty parts on either side because \(q\ge2\). The least such cut has size \(h\).
+\end{proof}
+
+\section{Four types of edge cuts}
+We prove the edge formula directly by a nontrivial partition of the vertices. There are four explicit cuts yielding the upper bounds:
+\begin{itemize}
+\item Separating \(S_i\cup P_i\) costs \(t_i s_i\): these are its only external edges.
+\item Isolating a private vertex costs its degree \(k_i+s_i-1\).
+\item Isolating a connector costs its degree \(T-1+s_i\).
+\item Separating the whole \(i\)-th block costs \(t_i(T-t_i)\): all crossing edges are between connector groups.
+\end{itemize}
+Set \(L\) equal to the minimum of these four quantities over all blocks. We show that every nontrivial partition has at least \(L\) crossing edges.
+
+\emph{Case 1: a local clique is split.} If both sides meet \(S_i\cup P_i\), writing their positive sizes as \(a,b\), the cut contains \(ab\ge a+b-1=k_i+s_i-1\ge L\) local edges.
+
+\emph{Case 2: neither any local clique nor the core is split.} All connectors lie on one side. The opposite side is nonempty and hence contains an entire local clique. Its interface contributes \(t_i s_i\ge L\) crossing edges.
+
+\emph{Case 3: no local clique is split, but a connector group is split.} The two parts of the complete core contribute at least \(T-1\) crossing edges, by the same product inequality as in Case 1. Some connector of the split group \(C_i\) lies opposite its entire support set. It contributes another \(s_i\) interface edges, distinct from those within the core. The total is at least \(T-1+s_i\ge L\).
+
+\emph{Case 4: the core is split, but every connector group lies entirely on one side.} Let \(a\le b\) be the core-part sizes, so \(a+b=T\). Choose a connector group \(C_i\) on the smaller side. Then \(t_i\le a\le b\), and
+\[
+ab-t_i(T-t_i)=(a-t_i)(b-t_i)\ge0.
+\]
+The complete core contributes at least \(t_i(T-t_i)\ge L\) edges.
+
+These cases cover every partition, irrespective of ties or multiple split groups. Every disconnecting edge deletion removes all crossing edges of a nontrivial partition: take the vertex set of one connected component of the surviving graph. Thus at least \(L\) edges must be deleted, proving the exact formula. The formal development checks individual controlling regimes and the next failing connectivity threshold.
+
+\section{Uniform families at prescribed connectivity}
+Fix \(q\ge2\), \(k\ge r\ge1\), and a required edge threshold \(\ell\ge1\). The exact uniform feasibility conditions are
+\[
+ ts\ge\ell,\quad k+s-1\ge\ell,\quad qt-1+s\ge\ell,
+ \quad (q-1)t^2\ge\ell.
+\]
+For a fixed positive \(t\) satisfying the last condition, the least feasible support size is
+\[
+s_{\min}=\max\{1,\ell+1-k,\lceil\ell/t\rceil,\ell+1-qt\}.
+\]
+Consequently exact uniform order optimization amounts to minimizing \(q(k+t+s_{\min})\) over eligible positive connector sizes.
+
+When \(k=r\ge3\) and the required vertex connectivity is \(\ell\ge2\), take \(s=t=\ell\). Then \(\kappa(G)=\ell\) and the isolation ratio is \(2/(r+2\ell)\), attained for all \(q\ge2\). It follows that a universal upper bound on isolation for those graph orders cannot have a smaller coefficient.
+
+For edge connectivity \(\ell\ge2\), take \(t=1,s=\ell\), \(q\ge\ell+1\). Then \(\lambda(G)=\ell\), \(n=q(r+\ell+1)\), and \(\iota_t=2q\). When \(\ell=a^2\), \(a\ge2\), the balanced interface \(t=s=a\) gives exact \(\lambda=\ell\) if \(q\ge a+1\) and \(r+a\ge a^2+1\), reducing the order to \(q(r+2a)\). In the regime \(2r\le\ell+2\), \(q\ge2\), \(2q\ge\ell+1\), the choice \(t=2,s=\ell+1-r\) gives exact \(\lambda=\ell\) at order \(q(\ell+3)\). These examples concern lower bounds in the general extremal problem.
+
+\section{A strict heterogeneous advantage}
+\begin{theorem}
+Let \(q,m\ge2\) be integers and set \(\ell=(q-1)m^2+1\). Among graphs of Theorem 1 with \(q\) blocks, \(k_i\ge3\) and \(\lambda(G)\ge\ell\), the minimum order is \(q(\ell+m+1)+1\). Among uniform parameters the minimum is \(q(\ell+m+2)\). Both orders are attained with exact edge connectivity \(\ell\) and total triangle isolation number \(2q\); the heterogeneous optimum has vertex connectivity \(m\). The order saving is \(q-1\).
+\end{theorem}
+\begin{proof}
+In every block the private-vertex cut forces \(k_i+s_i\ge\ell+1\). If \(T\le qm\), some \(t_i\le m\). The corresponding whole-block cut contradicts edge connectivity:
+\[
+ t_i(T-t_i)\le t_i(qm-t_i)\le m(qm-m)=\ell-1.
+\]
+For the second inequality, subtract its left side from its right side to obtain the nonnegative product \((m-t_i)(qm-m-t_i)\). Consequently \(T\ge qm+1\) and
+\[
+ n=T+\sum_i(k_i+s_i)\ge qm+1+q(\ell+1).
+\]
+
+To attain the bound choose \(t_i=m\) for \(q-1\) groups, \(t_i=m+1\) for one group, and \(s_i=\ell-2,k_i=3\) in every block. Then \(T=qm+1\). Since \(\ell\ge5\), \(m\ge2\), each interface has at least \(\ell\) edges. The private degrees equal \(\ell\) and the connector degrees satisfy \(T-1+s_i\ge\ell\). The two whole-block cut sizes are
+\[
+m((q-1)m+1),\qquad (m+1)(q-1)m,
+\]
+both at least \(\ell\). The exact formula gives \(\lambda=\ell\). Because \(\ell-2\ge m\), the vertex connectivity is \(m\). The order is the required lower bound.
+
+For uniform parameters the whole-block cut forces \((q-1)t^2\ge\ell\), hence \(t\ge m+1\). The private-degree condition gives \(k+s\ge\ell+1\), proving \(n\ge q(\ell+m+2)\). The uniform choice \(t=m+1,s=\ell-2,k=3\) satisfies all four inequalities, attaining the lower bound and \(\lambda=\ell\). By Theorem 1 both witnesses have isolation number \(2q\). Their order difference is \(q-1>0\).
+\end{proof}
+
+For \(q=m=2\), the target is \(\ell=5\), and the heterogeneous optimum uses connector groups of sizes 2 and 3, with three support and three private vertices in each block. Its order is 17, exact edge connectivity is 5, vertex connectivity is 2, and total triangle isolation is 4. The uniform minimum at the same edge threshold and isolation is 18, with both connector groups of size 3. In particular the gain is not merely asymptotic.
+
+
+\section{General exact heterogeneous order at high edge connectivity}
+Define \(T_*\) to be the least integer \(T\ge q\) such that
+\[
+ \left\lfloor T/q\right\rfloor
+ \bigl(T-\left\lfloor T/q\right\rfloor\bigr)\ge\ell.
+\]
+This minimum exists: the left side grows without bound along the integer multiples of \(q\). Moreover it is nondecreasing for \(T\ge q\). Indeed, writing \(a=\lfloor T/q\rfloor\), when \(T\) increases by one, either \(a\) remains unchanged, or \(a\) increases by one and \(T-a\) remains unchanged. Both factors are nonnegative.
+
+\begin{theorem}
+Let \(q\ge2\), \(r\ge2\), \(\ell\ge2r-2\), all integers. Among the heterogeneous constituent graphs in Theorem 1 with \(q\) blocks, private sizes \(k_i\ge r\), and \(\lambda(G)\ge\ell\), the exact least order is
+\[
+ n_{\min}=q(\ell+1)+M,\qquad M=\max\{T_*,2q,r\}.
+\]
+It is attained by balanced connector groups with sum \(M\), and uniformly \(s_i=\ell+1-r\), \(k_i=r\). This attaining graph has exact connectivity
+\[
+ \lambda(G)=\ell,\quad
+ \kappa(G)=\min\{\lfloor M/q\rfloor,\ell+1-r\},
+ \quad\iota_t(G,r)=2q.
+\]
+The attaining connector total \(M\) need not be the connector total of every minimizer.
+\end{theorem}
+
+\begin{proof}
+First, every feasible graph has \(s_i+k_i\ge\ell+1\) by the private-vertex cut. We establish three lower bounds on the excess over \(q(\ell+1)\).
+
+\emph{Connector capacity.} Let \(T=\sum_i t_i\) and \(a=\lfloor T/q\rfloor\). Some group has size \(t_i\le a\). Its whole-block cut gives
+\[
+ \ell\le t_i(T-t_i)\le a(T-a).
+\]
+The final inequality follows by subtracting to obtain \((a-t_i)(T-a-t_i)\ge0\), since \(q\ge2\) and \(t_i\le a\). Hence \(T\ge T_*\) and \(n\ge q(\ell+1)+T_*\).
+
+\emph{At least two excess vertices per block.} A block with \(t_i\ge2\) has total order at least \(\ell+3\). If \(t_i=1\), its interface forces \(s_i\ge\ell\); because \(k_i\ge r\ge2\), its total order is again at least \(\ell+3\). Summation gives \(n\ge q(\ell+1)+2q\).
+
+\emph{Large private cliques.} If \(T\ge r\), the private-degree inequality already gives \(n\ge q(\ell+1)+r\). If \(T<r\), every connector degree requires \(s_i\ge\ell+1-T\). Since \(k_i\ge r\), each local clique exceeds the baseline \(\ell+1\) by at least \(r-T\). Therefore
+\[
+ n\ge T+q(\ell+1+r-T)\ge q(\ell+1)+r.
+\]
+Combining the three inequalities gives the stated order lower bound.
+
+For attainment take \(a=\lfloor M/q\rfloor\), assigning \(a\) connectors to each group and one extra connector to exactly \(M-qa\) groups. The sum is \(M\) and every group has size at least \(a\ge2\). Take \(s=\ell+1-r\ge r-1\ge1\), \(k=r\) in every block. All four cut inequalities are satisfied:
+\begin{itemize}
+\item \(t_i s\ge 2(\ell+1-r)\ge\ell\), by the high-edge assumption.
+\item \(k+s-1=\ell\), so the private-degree cut is exact.
+\item \(M-1+s=\ell+M-r\ge\ell\).
+\item For the last cut, \(M\ge T_*\) and monotonicity give \(a(M-a)\ge\ell\). For each group, \(t_i\ge a\) and \(M-t_i\ge a\) since the other groups include at least one group of size at least \(a\). Thus
+\[
+ t_i(M-t_i)-a(M-a)=(t_i-a)(M-t_i-a)\ge0.
+\]
+\end{itemize}
+Theorem 1 now gives \(\lambda=\ell\) and the indicated vertex connectivity; at least one group has exactly \(a\) connectors because the remainder \(M-qa\) is smaller than \(q\). The isolation result follows from the same theorem. Finally the total order is \(M+q(\ell+1)\), proving attainment.
+\end{proof}
+
+\subsection*{Examples and the scope of the high-edge condition}
+The formula identifies the competing mechanisms rather than assuming that connector capacity controls the optimum. Representative cases are
+\[
+\begin{array}{c|r|r|r|r|r|r}
+q&r&\ell&T_*&M&n_{\min}&\kappa\\\hline
+3&2&2&3&6&15&1\\
+5&3&4&5&10&35&2\\
+2&10&18&9&10&48&5\\
+2&3&5&5&5&17&2
+\end{array}
+\]
+where the last column is the vertex connectivity of the balanced attaining graph. In the first example, three blocks with one connector, two supports and two private vertices each also give order 15 and edge connectivity 2. Thus the minimizing connector total is not claimed unique. For \(q=2,r=5,\ell=2\), the displayed optimum expression would instead predict 11 if applied outside its hypothesis; in fact no such order is possible: each block alone has at least seven vertices. The native proof explicitly rejects this invalid low-threshold extrapolation.
+
+The earlier one-group increase is obtained by taking \(r=3\), \(\ell=(q-1)m^2+1\). At \(T=qm\) the balanced capacity is \(\ell-1\), and at \(T=qm+1\) it is \(m((q-1)m+1)\ge\ell\). Therefore \(T_*=qm+1\) and \(M=T_*\) for \(q,m\ge2\). This recovers the exact heterogeneous minimum of Theorem 2, and the independently established uniform minimum there still gives the strict saving \(q-1\). The general formula does not claim a universal optimum outside the constituent model, nor a general uniform minimum.
+
+
+\section{Local optimization for all edge thresholds}
+The high-edge formula exploits the fact that taking two connectors per group allows the degree constraints to dominate local interface costs. For general \(\ell\) the integer hyperbola \(ts\ge\ell\) can instead be decisive.
+
+Fix \(q,r,\ell\ge2\). Let the total connector count be \(T\ge q\) and the local connector count be a positive integer \(t\le T\). Define
+\[
+ d=\max\{1,\ell+1-r\},\qquad
+ D_T=\max\{d,\ell+1-T\},\qquad
+ f_T(t)=\max\{D_T,\lceil\ell/t\rceil\}.
+\]
+\begin{theorem}[Exact local support/private minimum]
+Under the three local cut conditions \(ts\ge\ell\), \(k+s-1\ge\ell\), \(T-1+s\ge\ell\), with \(s\ge1\), \(k\ge r\), the least possible \(s+k\) is \(r+f_T(t)\). It is attained at \(k=r,s=f_T(t)\).
+\end{theorem}
+\begin{proof}
+Transfer the excess \(k-r\) private vertices to the support group, leaving the total local size unchanged: set \(s'=s+k-r\), \(k'=r\). The product and connector-degree constraints only improve, and the private-degree constraint is unchanged. Hence there is an optimum with exactly \(r\) private vertices. The remaining three constraints and positivity are exactly \(s'\ge f_T(t)\), which is attained by equality. This is a local size equality; whole-block cuts still have to be checked for global connectivity.
+\end{proof}
+
+The same observation lets us solve the local-order problem with no prescribed connector size. For positive \(x,y\), \(xy\ge\ell\), \(y\ge d\), put
+\[
+ p_0=\min\{p\ge2:\lfloor p/2\rfloor\lceil p/2\rceil\ge\ell\}.
+\]
+Then the minimum of \(x+y\) is
+\[
+ p=
+ \begin{cases}
+ p_0,&d\le\lceil p_0/2\rceil,\\
+ d+\lceil\ell/d\rceil,&d>\lceil p_0/2\rceil.
+ \end{cases}
+\]
+An attaining pair \((a,b)\) is given, in the first branch, by
+\(b=\max\{d,\lfloor p_0/2\rfloor\}\), \(a=p_0-b\); in the second branch \(b=d\), \(a=\lceil\ell/d\rceil\).
+
+Indeed, the product of positive integers at fixed sum is maximized by their balanced sizes. Thus every feasible pair has sum at least \(p_0\). In the first branch the chosen pair has those balanced sizes (up to order) and satisfies the support floor. In the second branch the support floor lies above the larger balanced half. Here \(d^2\ge\ell\), so \(\lceil\ell/d\rceil\le d\). If a feasible pair had sum \(P<d+\lceil\ell/d\rceil\le2d\), its support \(y\ge d>P/2\) would imply
+\[
+ xy=y(P-y)\le d(P-d)<\ell ,
+\]
+a contradiction. Equality is attained at the prescribed second-branch pair.
+
+\begin{theorem}[Many-block exact minimum]
+For \(q,r,\ell\ge2\), define \(d,p,(a,b)\) as above. Every feasible constituent graph has order at least \(q(r+p)\). If the two remaining cut inequalities at the canonical local pair hold,
+\[
+ \ell\le qa-1+b,\qquad \ell\le a(qa-a),
+\]
+this lower bound is the exact global family minimum, attained by uniform groups \(t_i=a,s_i=b,k_i=r\). The gate always holds when \(q\ge\ell+1\). The attaining graph has \(\lambda\ge\ell\), \(\kappa=\min(a,b)\) and total isolation \(2q\).
+\end{theorem}
+\begin{proof}
+For each block, transfer its private excess to support as above. In particular its resulting support has size at least \(d\), and the interface product is at least \(\ell\). Thus the total order of each block is at least \(r+p\). Summing gives the lower bound. The canonical pair already satisfies both the private-degree and interface cut constraints; its total connector count is \(qa\). The two displayed conditions are precisely the connector-degree and whole-block cuts at this uniform choice. Hence the gate is sufficient. If \(q\ge\ell+1\), then \(qa-1+b\ge q\ge\ell\) and \(a(qa-a)=(q-1)a^2\ge\ell\), so the gate holds. The exact graph formulas from Theorem 1 give the stated thresholds and isolation.
+\end{proof}
+The gate is sufficient for attainment by this canonical pair; we do not conclude that its failure prevents another equally small graph. Also the edge threshold of the attaining graph here is at least \(\ell\), not always exactly \(\ell\).
+
+For example, \(q=3,r=5,\ell=2\) gives \(d=1,p_0=3\) and least order \(3(5+3)=24\). For \(q=17,r=10,\ell=16\), the floor \(d=7\) is active: \(p_0=8\), \(p=7+\lceil16/7\rceil=10\), giving exact least order \(17(10+10)=340\).
+
+\section{Fixed connector totals: where balancing works and fails}
+At fixed \(T\), the graph family is feasible at edge threshold \(\ell\) if and only if
+\[
+ T\ge q,\qquad \lfloor T/q\rfloor
+ (T-\lfloor T/q\rfloor)\ge\ell.
+\]
+Necessity follows from a smallest connector group and its whole-block cut, as in the high-edge proof. For sufficiency choose balanced connector sizes and take \(s_i=f_T(t_i),k_i=r\). The whole-block constraints hold by the balanced-capacity inequality and the other three cuts hold by the local minimum theorem. This eliminates the existence question for arbitrary prescribed totals, without assuming balanced groups minimize the order.
+
+\begin{theorem}[Exact fixed-total optimum for thresholds two and three]
+If \(q,r\ge2\), \(\ell\in\{2,3\}\) and \(T\) is feasible, the minimum order over all connector allocations with total \(T\), and over balanced allocations with total \(T\), is the same:
+\[
+ T+qr+\max\{q D_T,q(\ell+1)-T\}.
+\]
+\end{theorem}
+\begin{proof}
+For \(\ell=2,3\) and positive integer \(t\), direct evaluation at \(1\le t\le\ell\) and at \(t>\ell\) gives
+\[
+ f_T(t)=\max\{D_T,\ell+1-t\}.
+\]
+Summing yields both lower bounds \(\sum_i f_T(t_i)\ge qD_T\) and \(\sum_i f_T(t_i)\ge q(\ell+1)-T\). The formula follows if their maximum is attained.
+
+Balanced sizes are \(\lfloor T/q\rfloor\) and possibly its successor. The breakpoint \(\ell+1-D_T\) is an integer. If the smaller balanced size is at or above it, each term is \(D_T\). Otherwise the larger size is at or below the breakpoint, and each term equals \(\ell+1-t_i\) (including equality at the breakpoint). Thus the sum attains the larger lower bound. Local minima are simultaneously feasible by the preceding feasibility statement. This establishes exact order in both classes.
+\end{proof}
+
+\begin{theorem}[First fixed-total imbalance]
+For \(q=2,r=4,\ell=4,T=6\), the exact fixed-total minimum is 17, while the balanced fixed-total minimum is 18. The 17-vertex witness has connector sizes \((2,4)\), support sizes \((2,1)\), private sizes \((4,4)\), with \(\lambda=4,\kappa=1,\iota_t=4\). For the same \(q,r,\ell\), the global minimum over all totals is 16.
+\end{theorem}
+\begin{proof}
+The given unbalanced allocation satisfies all four cut conditions at \(\ell=4\), with interface products both exactly four. Formula (Theorem 1) gives its remaining invariants and the order is \(6+(2+4)+(1+4)=17\). A smaller order at total six would leave at most ten local vertices; since each local support/private set has at least five vertices, both would have one support and four private vertices. Each interface would require at least four connectors, contradicting their sum of six. Balanced connectors are \((3,3)\); each requires at least two supports, so the least balanced order is \(6+2(4+2)=18\), and this is attained.
+
+For a variable total, every block has local pair sum at least four because \(ts\ge4\); the many-block lower bound gives at least \(2(4+4)=16\) vertices. The allocation \(t_i=s_i=2,k_i=4\) attains this bound, with total four connectors and exact \(\lambda=4\).
+\end{proof}
+For these parameters feasibility also excludes \(T<4\). At \(T=4\) both minimum orders are 16; at \(T=5\) both are 17. To see the latter, the balanced allocation \((2,3)\) requires two supports in each block, giving 17, whereas \((1,4)\) requires at least four and one respectively, giving 18. The formal controls verify all these thresholds. Thus six is the first feasible total at which balancing fails for these parameters. Threshold four is the first possible nontrivial fixed-total failure by the preceding theorem. This does not prove any failure of global balancing when \(T\) may vary; the actual global optimum in this example is balanced.
+
+The high-edge, gated local and fixed-total theorems distinguish three optimization mechanisms. They do not give a universal closed formula for every low threshold outside the gate.
+
+\section{Formal proof}
+The Lean implementation uses native finite simple graphs in Mathlib. The vertex threshold requires connectivity after every deletion of fewer than the requested number of vertices, using induced graphs. The edge threshold similarly concerns actual erased edges. The native isolation predicate gives the least size of a subset satisfying both conditions of the mathematical definition.
+
+For the edge lower bound the proof reasons through reachability in the surviving graph. Local cliques remain internally reachable after a subthreshold deletion by the cross-part product inequality; a surviving support-to-core interface connects each local clique to its connector group. If the global core had a reachability partition, its crossing edges and, when needed, additional interface edges would be distinct elements of the erased set. These are precisely the lower-bound cases above. Upper bounds delete explicit sets of vertices or edges; they do not rely on an external cut oracle. Parameter minima and attainments are proved using finite sums and natural-number inequalities.
+
+The 32-source verified closure comprises ten original native modules, five exact uniform-connectivity modules, eight variable-connectivity and optimization modules, four general high-edge order modules, and five low-edge and fixed-total modules. Their respective native audit reports contain 32, 30, 38, 23 and 31 axiom results (including rechecks), using only standard axioms or subsets thereof. The last independent import reports 15 named results. Main declarations include \texttt{BlockIsolation.\allowbreak exact\_uniform\_original}, \texttt{BlockIsolation.\allowbreak uniform\_actual\_minimum}, and in namespace \texttt{BlockIsolation.Variable}, the following:
+\begin{itemize}
+\item \texttt{exact\_variable\_original};
+\item \texttt{actual\_variable\_minimum};
+\item \texttt{exact\_native\_order\_comparison};
+\item \texttt{exact\_native\_small\_orders};
+\item \texttt{actual\_small\_control};
+\item \texttt{original\_high\_edge\_family\_order};
+\item \texttt{general\_actual\_attained};
+\item \texttt{fixed\_support\_lower}, \texttt{fixed\_support\_attains};
+\item \texttt{local\_pair\_minimum}, \texttt{local\_actual\_minimum}, \texttt{abundant\_blocks\_minimum};
+\item \texttt{fixed\_total\_nonempty\_iff}, \texttt{small\_fixed\_balanced\_minima};
+\item \texttt{fixed\_total\_balance\_failure};
+\item \texttt{global\_counter\_parameters\_minimum}.
+\end{itemize}
+These quantify over actual native graph predicates and include both the minimum witness and arbitrary feasible competitors. The concrete 17-vertex control checks exact connectivity by rejecting the next higher threshold. The general-order controls also exclude order 14 for the $q=3,r=2,\ell=2$ case, verify a true 15-vertex witness, and reject the low-$\ell$ extrapolation at $q=2,r=5,\ell=2$. The low-edge controls verify actual order 24 and 340 in the gated regimes, and the strict fixed-total imbalance with 17 absent from the balanced candidate order set; the same parameters have global least order 16. The proof uses Lean 4.38.0-rc2 and a fixed Mathlib revision. No finite graph search is needed. See the artifact record for precise source and verification.
+
+The universal sharp upper bound of Problem 4.2 in \cite{xiao} remains an independent question.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

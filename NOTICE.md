@@ -85,3 +85,10 @@ The higher-connectivity clique-isolation proof refers to Xiao and
 Zhang, Cao, An and Wu, and Zhang, Wang and Xu. The Lean construction
 is separately authored using native Mathlib graph semantics;
 papers and external sources are linked, not reproduced.
+
+The five-symbol Ulam anticode proof cites Sun, Zhao and Ge for the
+original problem and their Example 2 size-eighteen construction,
+and Devlin and Douhovnikoff for prior unrestricted bounds. The new
+Lean proof and certificate are separately authored; mathematical
+definitions and the known witness are attributed, and the articles
+are linked rather than republished.

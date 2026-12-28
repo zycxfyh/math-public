@@ -72,3 +72,7 @@ included.
 ## Thirteenth result
 
 - [Higher-connectivity clique-isolation families](preprints/p076-connected-isolation/README.md): exact total isolation and connectivity in explicit graph families of unbounded order.
+
+## Fourteenth result
+
+- [Five-symbol Ulam anticodes outside lifted balls](preprints/p073-ulam-n5/README.md): exact maximum eighteen for diameter two; a matching upper bound outside cylinders and verification of the known eighteen-member construction.

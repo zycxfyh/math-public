@@ -1,0 +1,7 @@
+name = "UlamFiveNonlifted"
+version = "1.0.0"
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+

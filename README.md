@@ -76,3 +76,7 @@ included.
 ## Fourteenth result
 
 - [Five-symbol Ulam anticodes outside lifted balls](preprints/p073-ulam-n5/README.md): exact maximum eighteen for diameter two; a matching upper bound outside cylinders and verification of the known eighteen-member construction.
+
+## Fifteenth result
+
+- [Faithful IMM modules over the fixed binary split ring](preprints/p029-imm-split3/README.md): exact classification into 107 ordinary R-linear isomorphism classes for the square-zero radical of dimension three over F₂.

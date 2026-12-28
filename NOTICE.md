@@ -92,3 +92,9 @@ and Devlin and Douhovnikoff for prior unrestricted bounds. The new
 Lean proof and certificate are separately authored; mathematical
 definitions and the known witness are attributed, and the articles
 are linked rather than republished.
+
+The fixed binary split IMM development is a separate native Lean
+classification referring to Leoreanu-Fotea and Cumpăratu's
+Theorem 6.12, Proposition 6.20, Corollary 6.21 and Problem 9.1.
+Their dimension pairs and prior examples are attributed; the
+paper and external source are linked, not republished.

@@ -1,0 +1,20 @@
+import SplitThreeThreeTwoClassification
+import SplitThreeHyperplaneClassCounts
+import SplitThreeSharedKernelIso
+set_option autoImplicit false
+#check P029.ExhaustiveNormalForms.exhaustive_normal_forms
+#check P029.FixedRingIso.fixed_module_iso_iff_marked_equiv
+#check P029.MarkingOrbits.marking_iso_iff_stabilizer_orbit
+#check P029.FixedMarkingCount.marking_class_card_relation
+#check P029.ThreeTwoDisjoint.indep_dep_disjoint
+#check P029.ThreeTwoClassification.binary_three_two_classes_equiv
+#check P029.ThreeTwoClassification.binary_three_two_class_count
+#print axioms P029.ExhaustiveNormalForms.exhaustive_normal_forms
+#print axioms P029.FixedRingIso.fixed_module_iso_iff_marked_equiv
+#print axioms P029.MarkingOrbits.marking_iso_iff_stabilizer_orbit
+#print axioms P029.FixedMarkingCount.marking_class_card_relation
+#print axioms P029.ThreeTwoDisjoint.indep_dep_disjoint
+#print axioms P029.ThreeTwoClassification.binary_three_two_classes_equiv
+#print axioms P029.ThreeTwoClassification.binary_three_two_class_count
+#print axioms P029.IndependentCount.independent_binary_class_count
+#print axioms P029.DependentCount.dependent_binary_class_count

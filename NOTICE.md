@@ -46,3 +46,16 @@ The vertex-deletion matching development refers to Xiaoling He's
 results and the Lovasz-Plummer conjecture. The Lean graph proofs use
 native Mathlib. The original article is linked, not reproduced;
 no external source tree or proof data is vendored.
+
+The logical definitions `Erdos962Prop` and `k` in
+[Original962.lean](lean/erdos962-finite/Original962.lean)
+adapt the corresponding two definitions in the pinned
+[Formal Conjectures #962 source](https://github.com/google-deepmind/formal-conjectures/blob/7db2ea3b91bfbd0ab620215163e6c488bbb916d5/FormalConjectures/ErdosProblems/962.lean).
+Copyright 2026 The Formal Conjectures Authors. Licensed under the
+Apache License, Version 2.0; a byte-exact copy of the upstream
+[LICENSE](licenses/FormalConjectures-Apache-2.0.txt) is included.
+The adapted source changes the namespace, numeral type annotation
+and greatest-predicate expression, with a new finite proof bridge;
+the upstream conjecture and unproved placeholder are not
+redistributed. The original copyright and applicable license terms
+are retained here for the byte-exact proof source.

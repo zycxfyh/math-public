@@ -56,3 +56,7 @@ included.
 ## Ninth result
 
 - [Vertex-deletion perfect matchings](preprints/lovasz-deletion-matchings/README.md): exact minimum seven for three tests, complete three-root basis classification, and four tests exclude through eight with existence at thirteen.
+
+## Tenth result
+
+- [Erdős #962 at N=10^7](preprints/erdos962-finite/README.md): exact finite maximum 209, unique start and full near-critical histogram.

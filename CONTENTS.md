@@ -11,6 +11,7 @@
 | [Nonnegative quadratic plenary maps](preprints/p033-positive-quadratic/README.md) | Sharp dimension bound, monic train criterion and exact chain-family rank; nonnegative fixed-basis rational coordinates | [Original theorem](lean/p033-positive-quadratic/OriginalTrainAnswer.lean) |
 | [Exact covers of the real four-cube](preprints/p064-exact-cover4/README.md) | ec(4)=4, precisely sixteen extremizers; every other target at most three, arbitrary real coefficients | [Original theorem](lean/p064-exact-cover4/OriginalCover4.lean) |
 | [Vertex-deletion perfect matchings](preprints/lovasz-deletion-matchings/README.md) | Exact minimum seven; 12 fixed-root/6 permutation basis classes; four-test exclusion through eight and existence at thirteen | [Matching](lean/lovasz-deletion-matchings/LovaszMatching.lean) / [Basis](lean/lovasz-deletion-matchings/LovaszBasisOriginalOrder.lean) / [Four tests](lean/lovasz-deletion-matchings/LovaszFourSevenAudit.lean) |
+| [Erdős #962 at N=10^7](preprints/erdos962-finite/README.md) | exact finite maximum 209, unique start and full near-critical histogram | [Native proof](lean/erdos962-finite/Original962.lean) |
 
 The [source catalogue](lean/formalization.yaml) records the precise
 declarations, dependency pin and historical verification status.

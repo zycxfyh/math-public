@@ -141,4 +141,4 @@ For q=3,r=2,l=2 the native least order is 15, and order 14 is excluded. The proo
 - [Balanced connector capacity](../../lean/p076-connected-isolation/BalancedConnectorCapacity.lean)
 - [Combined 27-module replay](../../lean/p076-connected-isolation/README.md) and [verification](../../lean/p076-connected-isolation/VERIFICATION.md).
 
-The technical preprint v0.1 predates this extension and retains its original scope.
+The technical preprint v0.1 predates this extension and retains its original scope. The expanded [version 0.2](v0.2/VERSION.md) covers the general large-edge-threshold theorem: [seven-page AMS PDF](v0.2/paper.pdf), [LaTeX](v0.2/paper.tex), [alternate Typst](v0.2/paper.typ), [references](v0.2/references.bib).

@@ -54,3 +54,7 @@ native real theorem.
 [replay](../../lean/p064-exact-cover4/README.md), and
 [native verification](../../lean/p064-exact-cover4/VERIFICATION.md)
 (Lean 4.38.0-rc2, source version 2026-12-28).
+
+## Technical preprint
+
+[Version 0.1, 29 December 2026](v0.1/VERSION.md) -- [four-page AMS PDF](v0.1/paper.pdf), [LaTeX](v0.1/paper.tex), [alternate Typst](v0.1/paper.typ), [references](v0.1/references.bib). Exact classification of the real four-cube extremizers; the general asymptotic Problem 5 remains open.

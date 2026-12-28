@@ -177,3 +177,28 @@ Eleven new source modules passed native qualification under the same pin, reusin
 ```
 
 The new native theorem `MatchingCount.RankTwo.AnnZero.ExactCandidate.exact_rank2_ann0_paths` proves PathExact for original selection at m>=2 and announcement zero, with exact cost 2m+d-2 where `LeastExponent m d` means d is the least natural exponent with m<=2^d. The native tournament upper and actual legal-path adversary lower are in this qualified increment. Native n=4 and n=6 controls give costs 3 and 6. This supersedes the previous unresolved exact r=0 selection statement; no native ordered top-two upper theorem for r=0 is asserted, and the original uniform Conjecture 7.3 is not resolved. Fresh public-checkout replay and external checker qualification remain unperformed.
+
+## Exact ordered top-two announcement-zero continuation
+
+Five new native modules (including independent final import) accepted under the same pin, reusing 75 previous modules. Actual one red diagnostic attempt retained; ten axiom reports from successful builds, all standard three; five independent final import reports. Actual wall qualification 16.986 s, worker time 21.165 s, peak single-worker RSS 915 MiB/combined 1774 MiB, minimum available 4753 MiB.
+
+- Exact five-source increment SHA-256 `a9b6c81859cf5efda1a993d031b6455f6ac7126b120c6d682b2dc357a8626616`.
+- Full native qualification archive SHA-256 `45b9e00a8c6d4e55ce12864ca07c4554814dd13cf0dac01aafee848bd55bc288`; receipt SHA-256 `42954e6d248438b4c884e9ea99d925f4a1e56f329c1c8dd6508e8a9a5e35849e`.
+- Accepted incremental source manifest SHA-256 `55835fd8c787397a9e42611b8e31de09a50bfdfffe6a6b13038ad06be3486c0a`.
+- Combined 80-module source manifest SHA-256 `c0e2e8dd3840375ae4b153694bedf47e7c4042dfebf82552082737af49de29f3`.
+- Native independent final import SHA-256 `ca6b302c3924e603321b479c18b30bc3fb95168315bc2574f506010fe97979b3`.
+
+```text
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.ordered_upper_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.ordered_second_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.ordered_rank2_ann0_m2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.ordered_rank2_ann0_m3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.ordered_rank2_ann0_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.ordered_rank2_ann0_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.ordered_rank2_ann0_m2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.ordered_rank2_ann0_m3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.ordered_second_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchingCount.RankTwo.AnnZero.ExactCandidate.ordered_upper_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The accepted `MatchingCount.RankTwo.AnnZero.ExactCandidate.ordered_rank2_ann0_exact` now verifies the ordered first-and-second output itself at m>=2, announcement zero, with exact worst legal-path cost 2m+d-2 for the least exponent d satisfying m<=2^d. Projection to the second output preserves comparison count and gives the native lower bound; the pair-minimum tournament is lifted to native correct ordered output for the upper. Native m=2,3 controls give 3,6. This supersedes the prior ordered-output paper-only qualification. The general uniform Conjecture 7.3 over all target ranks remains unresolved. Fresh public-checkout replay and other checker not run.

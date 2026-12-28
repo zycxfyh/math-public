@@ -138,3 +138,10 @@ This supersedes the exact-r0 uncertainty in the preceding bound/reduction and v0
 - [Exact native feasible-path theorem](../../lean/p020-matchcount/AuditMatchExactZero.lean) and [independent final import](../../lean/p020-matchcount/IndependentExactZeroAudit.lean)
 - [Actual adversary lower](../../lean/p020-matchcount/MatchExactZeroForce.lean) and [balanced tournament upper](../../lean/p020-matchcount/MatchExactZeroTournamentProof.lean)
 - [75-module pinned replay](../../lean/p020-matchcount/README.md) and [verification](../../lean/p020-matchcount/VERIFICATION.md).
+
+## Exact ordered top-two continuation
+
+The same exact bound 2m+ceil(log2 m)-2 at m>=2 under announcement zero now holds for native ordered first-and-second output, not only second-element selection. The theorem existentially constructs a correct native ordered tree with legal-path cost bounded by the expression, and excludes any uniformly strictly cheaper correct ordered tree; controls m=2 and 3 give 3 and 6. The ordered upper is no longer paper-only. This requires five new native modules and independent import; the previous exact second-selection proof is unchanged. The original uniform all-target-rank Conjecture 7.3 remains open.
+
+- [Native ordered exact theorem](../../lean/p020-matchcount/AuditMatchExactOrdered.lean), [ordered construction](../../lean/p020-matchcount/MatchExactOrderedLift.lean), [independent final import](../../lean/p020-matchcount/IndependentExactOrderedAudit.lean)
+- [80-module native replay](../../lean/p020-matchcount/README.md) and [verification](../../lean/p020-matchcount/VERIFICATION.md).

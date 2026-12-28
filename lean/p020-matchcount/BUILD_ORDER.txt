@@ -73,3 +73,8 @@ MatchExactZeroTournament.lean
 MatchExactZeroTournamentProof.lean
 AuditMatchExactZero.lean
 IndependentExactZeroAudit.lean
+MatchExactOrderedCore.lean
+MatchExactOrderedTourney.lean
+MatchExactOrderedLift.lean
+AuditMatchExactOrdered.lean
+IndependentExactOrderedAudit.lean

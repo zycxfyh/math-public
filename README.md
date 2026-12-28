@@ -83,4 +83,4 @@ included.
 
 ## Sixteenth result
 
-- [Exact small matching-count comparison depths](preprints/p020-matchcount/README.md): finite minimax table for n=2,4,6, every target rank and feasible count; for arbitrary m≥2 with k=2 and announcement r=1, exact feasible-path cost m, also for ordered top-two output. For r=0 the exact native feasible-path selection count is 2m+ceil(log2 m)-2; the ordered top-two upper is not separately formalized, and the general uniform asymptotic question remains open.
+- [Exact small matching-count comparison depths](preprints/p020-matchcount/README.md): finite minimax table for n=2,4,6, every target rank and feasible count; for arbitrary m≥2 with k=2 and announcement r=1, exact feasible-path cost m, also for ordered top-two output. For r=0 the exact native feasible-path selection count is 2m+ceil(log2 m)-2; the same exact count holds for native ordered top-two output, and the general uniform asymptotic question remains open.

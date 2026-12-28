@@ -17,6 +17,7 @@
 | [Higher-connectivity clique isolation](preprints/p076-connected-isolation/README.md) | Exact vertex/edge-connected construction families and block-model parameter optimization, no universal sharp upper bound | [Native families](lean/p076-connected-isolation/ConnectedExtremal.lean) |
 | [Five-symbol Ulam anticodes](preprints/p073-ulam-n5/README.md) | Exact non-lifted-ball maximum 18 for n=5,d=2; four symbol-relabeling classes, 27 normalized and 180 labeled extrema | [Native LCS proof](lean/p073-ulam-n5/UlamLCS.lean) |
 | [Fixed binary split IMM classification](preprints/p029-imm-split3/README.md) | 107 exact ordinary R-linear classes, all finitely generated faithful IMM modules over the fixed F₂ split square-zero rank-three ring | [Native full catalogue](lean/p029-imm-split3/SplitThreeOriginalFinal.lean) |
+| [Matching-count comparison depths](preprints/p020-matchcount/README.md) | Exact finite ordinary and announced minimax depths for n=2,4,6; no asymptotic claim | [Native table](lean/p020-matchcount/MatchTable.lean) / [Legal path](lean/p020-matchcount/MatchDecisionPath.lean) |
 
 The [source catalogue](lean/formalization.yaml) records the precise
 declarations, dependency pin and historical verification status.

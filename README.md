@@ -80,3 +80,7 @@ included.
 ## Fifteenth result
 
 - [Faithful IMM modules over the fixed binary split ring](preprints/p029-imm-split3/README.md): exact classification into 107 ordinary R-linear isomorphism classes for the square-zero radical of dimension three over F₂.
+
+## Sixteenth result
+
+- [Exact small matching-count comparison depths](preprints/p020-matchcount/README.md): finite minimax table for n=2,4,6, every target rank and feasible count; the maximum worst-announcement saving in this range is one comparison.

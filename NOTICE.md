@@ -98,3 +98,9 @@ classification referring to Leoreanu-Fotea and Cumpăratu's
 Theorem 6.12, Proposition 6.20, Corollary 6.21 and Problem 9.1.
 Their dimension pairs and prior examples are attributed; the
 paper and external source are linked, not republished.
+
+The matching-count comparison-depth development refers to Qin
+and Sun's original Conjecture 7.3 and prior r=0 upper bound.
+The exact finite decision-tree and certificate soundness
+proofs are separately authored; the article and its ancillary
+code are linked, not republished.

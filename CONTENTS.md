@@ -15,7 +15,7 @@
 | [Erdős #938 powerful numbers](preprints/erdos938-finite/README.md) | exact 343,536 powerful numbers and no internal consecutive AP3 in the stated interval | [Native proof](lean/erdos938-finite/Count938Data/Result.lean) |
 | [Prescribed odd-degree spanning trees](preprints/wang-wu-ore-trees/README.md) | Alternative proof of already-solved Wang-Wu problem, exact lawful route bound, conditional charged work | [Native route](lean/wang-wu-ore-trees/MathResearch/Rounds.lean) |
 | [Higher-connectivity clique isolation](preprints/p076-connected-isolation/README.md) | Exact vertex/edge-connected construction families and block-model parameter optimization, no universal sharp upper bound | [Native families](lean/p076-connected-isolation/ConnectedExtremal.lean) |
-| [Five-symbol Ulam anticodes](preprints/p073-ulam-n5/README.md) | Exact non-lifted-ball maximum 18 for n=5,d=2; stronger noncylinder upper, classification open | [Native LCS proof](lean/p073-ulam-n5/UlamLCS.lean) |
+| [Five-symbol Ulam anticodes](preprints/p073-ulam-n5/README.md) | Exact non-lifted-ball maximum 18 for n=5,d=2; four symbol-relabeling classes, 27 normalized and 180 labeled extrema | [Native LCS proof](lean/p073-ulam-n5/UlamLCS.lean) |
 | [Fixed binary split IMM classification](preprints/p029-imm-split3/README.md) | 107 exact ordinary R-linear classes, all finitely generated faithful IMM modules over the fixed F₂ split square-zero rank-three ring | [Native full catalogue](lean/p029-imm-split3/SplitThreeOriginalFinal.lean) |
 
 The [source catalogue](lean/formalization.yaml) records the precise

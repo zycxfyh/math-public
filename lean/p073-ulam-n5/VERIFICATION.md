@@ -41,3 +41,54 @@
 
 Fresh public-checkout replay and second independent checker runs
 have not been performed.
+
+## Complete finite classification increment
+
+The original 56 proof modules remain byte-identical. All 21
+incremental modules were accepted by the same native pinned kernel,
+including the independent import (exit 0, 3.806643 s). There are
+13 new certificate shards and 89 group theorems: 1,431 nodes,
+715 branches, 483 coloring leaves and 233 cover leaves.
+The exact 27 identity-containing rows are valid, distinct and
+outside radius-one balls (which have size 17). Native relabeling
+and invariant distinguish exactly four classes; a symbolic
+incidence count gives 180 total and respective orbit sizes
+20,120,20,20.
+
+- 26 independent standard-only axiom reports and two rejecting
+  controls for this increment; 46 reports across the two audits.
+- Source archive SHA-256: `24f91bf5e71cea2771c63b1d77df2246f6e7907c221d569e09b8a86bb255a967`.
+- Full qualification archive SHA-256: `2ff428b9e2d6241150743a9a555a5d979a8684d9f7cbc3e901e0888a82c9b1f2`.
+- Original incremental source manifest SHA-256:
+  `15d85824b65b701f0856033e622a360f899228bfcc277c89abd93146cfdfbf28`.
+- Current combined public source manifest SHA-256: `127082b73042bec2000fc34d0ade4b9a07b8034787251959de564c32addf79fc`.
+- Native incremental audit SHA-256: `33778c9004d21ea10489cbc7aae29ec7b81cb2c1fcdb6dc9c5189ccd66128efd`.
+
+```text
+'UlamFive.aug_cover_members' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.spread_cover' depends on axioms: [propext, Quot.sound]
+'UlamFive.root_classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.indexed_classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.original_catalogue_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.native_row_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.radius_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.distinct_row_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.row_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.scores_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.score_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.representatives_inequivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.representatives_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.original_four_exact_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.native_rows_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.identity_catalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.containing_id_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.containing_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.incidence_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.original_global_extremizer_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.norm_count_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.orbit_incidence_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.original_orbit_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.original_all_orbit_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.control_different_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UlamFive.control_class_wrong_cover' depends on axioms: [propext, Classical.choice]
+```

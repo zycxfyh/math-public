@@ -75,7 +75,7 @@ included.
 
 ## Fourteenth result
 
-- [Five-symbol Ulam anticodes outside lifted balls](preprints/p073-ulam-n5/README.md): exact maximum eighteen for diameter two; a matching upper bound outside cylinders and verification of the known eighteen-member construction.
+- [Five-symbol Ulam anticodes outside lifted balls](preprints/p073-ulam-n5/README.md): exact maximum eighteen for diameter two, complete four-class symbol-relabeling classification, 27 normalized and 180 labeled extremizers.
 
 ## Fifteenth result
 

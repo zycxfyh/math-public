@@ -41,9 +41,9 @@ Pat Devlin and Leo Douhovnikoff,
 (optimal anticodes)](https://arxiv.org/abs/2403.02276),
 JCTA 212 (2025), 106002, report direct computations for unrestricted
 anticodes (arXiv Section 5). That is a different family from the one with
-all lifted balls excluded here. A classification of the
-non-lifted-ball extremizers and the general n,d problem remain open
-in this development; no novelty priority is asserted.
+all lifted balls excluded here. The complete non-lifted-ball extremizer classification for n=5,d=2
+is given below. The general n,d problem is not resolved here;
+no novelty priority is asserted.
 
 ## Formal proof
 
@@ -55,3 +55,44 @@ in this development; no novelty priority is asserted.
 [replay](../../lean/p073-ulam-n5/README.md) and
 [verification](../../lean/p073-ulam-n5/VERIFICATION.md).
 Lean 4.38.0-rc2, source version 2026-12-28.
+
+## Complete extremizer classification
+
+There are exactly **27** distinct size-18 non-lifted-ball anticodes
+containing the identity permutation. Up to arbitrary relabeling of
+the five symbols, but without identifying an anticode with its
+reversal, they form **four** equivalence classes. There are in total
+**180** extremal families, with individual orbit sizes
+20, 120, 20 and 20. Every family in the normalized catalogue is
+verified under the original longest-common-subsequence condition
+and both lifted-ball exclusions.
+
+The original clique upper-bound proof is strengthened to give
+an explicit cover catalogue: augment the graph by a universal
+dummy vertex to shift the previous bound by one, so the same
+soundness checker proves that every original clique of size at
+least eighteen is in a normalized cylinder or a listed 18-member
+candidate. The catalogue uses ten normalized cylinders and
+27 checked extremal rows. Every row contains identity and lies
+outside radius-one balls, whose exact size is 17. The rows are
+distinct and exhaustive after normalization.
+
+Explicit symbol relabelings map rows into four representatives;
+the invariant set of per-symbol position sums distinguishes them.
+Symbolic double counting of incidences (family, member) gives
+120·27 = 18·180. The corresponding normalized counts in the
+four orbits are 3,18,3,3; the same identity gives their labeled
+orbit sizes. This proves the finite classification without
+enumerating the whole power set of permutations.
+
+- [Original complete normalized catalogue](../../lean/p073-ulam-n5/UlamClassResult.lean)
+- [Native validity of every catalogue row](../../lean/p073-ulam-n5/UlamClassValid.lean)
+- [Exactly four relabeling classes](../../lean/p073-ulam-n5/UlamOrbitDistinct.lean)
+- [27 normalized and 180 labeled extremizers](../../lean/p073-ulam-n5/UlamGlobalCount.lean)
+- [Exact orbit sizes and incidence proof](../../lean/p073-ulam-n5/UlamOrbitCount.lean)
+- [Independent original classification audit](../../lean/p073-ulam-n5/AuditUlamClass.lean)
+
+The source version includes the original 56 and 21 new verified
+modules, with one combined pinned replay order. The exact finite
+maximum and extremizer classification resolve the first open
+problem of Sun, Zhao and Ge, Section 6, for (n,d)=(5,2) only.

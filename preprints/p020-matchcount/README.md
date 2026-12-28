@@ -124,3 +124,7 @@ The native upper reduction first compares within every pair. The second smallest
 - [Actual upper reduction](../../lean/p020-matchcount/MatchAnnZeroUpper.lean)
 - [Actual constructive lower proof](../../lean/p020-matchcount/MatchAnnZeroLower.lean)
 - [Combined 64-module replay](../../lean/p020-matchcount/README.md) and [verification](../../lean/p020-matchcount/VERIFICATION.md).
+
+## Technical preprint
+
+[Version 0.1, 29 December 2026](v0.1/VERSION.md) -- [six-page AMS PDF](v0.1/paper.pdf), [LaTeX](v0.1/paper.tex), [alternate Typst](v0.1/paper.typ), [references](v0.1/references.bib). Includes the exact finite table, announcement-one theorem, announcement-zero native bounds/reduction, and the elementary mathematical tournament corollary (not separately formalized).

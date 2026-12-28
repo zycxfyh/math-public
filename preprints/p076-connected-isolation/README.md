@@ -120,3 +120,7 @@ graphs is not established.
 The ten previous proof sources are unchanged, with five new uniform
 and eight new heterogeneous/optimization source modules under the
 same pinned Lean 4.38.0-rc2 and Mathlib revision.
+
+## Technical preprint
+
+[Version 0.1, 29 December 2026](v0.1/VERSION.md) -- [five-page AMS PDF](v0.1/paper.pdf), [LaTeX](v0.1/paper.tex), [alternate Typst](v0.1/paper.typ), [references](v0.1/references.bib).

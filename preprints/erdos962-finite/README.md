@@ -1,4 +1,4 @@
-# Erdős #962 at N=10^7
+# Erdős #962. The full interval with k(N) = 209
 
 For each natural N, let k(N) be the greatest k<=N such that there is
 a natural starting value m<=N and every integer m+1 through m+k
@@ -17,7 +17,31 @@ finite gap checks, and checked projection summaries. The terminal
 Lean theorem transfers the maximum, uniqueness and histogram to the
 original predicate.
 
-This finite result does not prove the asymptotic Erdős conjecture.
+## The maximal interval and its successor
+
+For every natural number $N$,
+
+$$
+k(N)=209 \quad\Longleftrightarrow\quad
+9\,176\,328 \le N \le 11\,687\,024.
+$$
+
+At $N=11\,687\,025$ the value jumps to **238**. Throughout the plateau,
+9,176,328 is an admissible start. The only other start is 11,466,126,
+which becomes available when $N$ reaches it. At the jump, for each
+length from 210 through 238 inclusive, the only admissible start is
+11,687,025 itself.
+
+The proof keeps the checked prefix through ten million. The extension
+partitions the remaining possible starts into 8,937 pieces in 38 blocks.
+For most pieces a single integer in every relevant window has all prime
+factors at most 209. The two exceptional starts have explicit prime
+divisors and a checked obstruction to going one step further. The chain
+checker verifies adjacency and coverage. The witness at the jump stays
+available for all larger bounds, which rules out a return to 209.
+
+This finite result leaves the asymptotic Erdős conjecture open here.
+No priority claim is made.
 
 ## Sources
 
@@ -27,9 +51,12 @@ This finite result does not prove the asymptotic Erdős conjecture.
 
 ## Formal proof
 
-[Exact original theorem](../../lean/erdos962-finite/Original962.lean),
+[Interval and jump](../../lean/erdos962-finite/Plateau962.lean),
+[chain certificate](../../lean/erdos962-finite/PlateauData.lean),
+[independent consumer](../../lean/erdos962-finite/AuditPlateau.lean),
+[exact original theorem](../../lean/erdos962-finite/Original962.lean),
 [finite certificate result](../../lean/erdos962-finite/Lean962Data/Result.lean),
 [replay](../../lean/erdos962-finite/README.md) and
 [verification](../../lean/erdos962-finite/VERIFICATION.md).
 
-Source version: 2026-12-28, Lean 4.35.0.
+The base proof is dated 2026-12-28 and the interval extension 2026-12-29. Both use Lean 4.35.0.

@@ -9,8 +9,9 @@ lake exe cache get
 bash replay.sh
 ```
 
-Replay uses the 40 native source modules in the original
-successful BUILD_ORDER.txt, including the final original-definition
-bridge, and checks the source and dependency digests. Certificate
-data is in Lean sources. A fresh public-checkout replay has not yet
-been run. See [verification](VERIFICATION.md).
+The build order starts with the 40 modules for the original value at
+ten million. The nine further modules check the additional interval and
+the jump at 11,687,025. The two source manifests keep the original
+40-file digest intact. Both the certificate and its checker are in Lean.
+See [verification](VERIFICATION.md) and the
+[mathematical statement](../../preprints/erdos962-finite/README.md).

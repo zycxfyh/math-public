@@ -1,0 +1,153 @@
+{
+  "pin": {
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "scope": "For fixed k>=4 and p>=3, all sufficiently large m and native balanced bipartite graphs, every complete-bipartite maximizing shore is exactly the last crossing j or cut=min(j+1,kq) with equal optimal powered value. The actual smaller shore b is in sigma*m-k < b <= sigma*m+1, and at least k*floor(u*m). Native necessary condition on an attaining arbitrary bipartite subgraph; complete-graph iff, not yet missing-edge sufficiency in this increment, no unrestricted triangle-free or optimal size threshold.",
+  "source_archive_sha256": "bf3a1de8d43d1f98f169c1a81f86d1c1f7e21635d062125cc40cc1a9b72e9e76",
+  "full_archive_sha256": "3d53d22b8382787563684bdcc4ba551916f938fa36714759685093bc3ad6ac9b",
+  "original_receipt_sha256": "209fe00342059f720da5a536c48771803de915877d33fd75f779e12ec5b7ad36",
+  "source_manifest_sha256": "87381b73166508fa64ed8f6af1c2562e38c5c71f3c27ec754c0b385268e63803",
+  "full_manifest_sha256": "c1d8d14172b105908a6cf11bb4ff8ba5d596b5d743177db61dfb0e5e92166081",
+  "prior_manifest_sha256": "8ca5aa5fcd57f33a97fd20875faf0e8c9a44bf6cc462211ecefd90cb566e3ef6",
+  "prior_source_object_pairs": 69,
+  "accepted_source_hashes": {
+    "ProfileGeneralKArgmaxStrict.lean": "27712ec312d33b6f1323518a04e93ff1f3b53fdb657235069660aa5a64759318",
+    "ProfileGeneralKArgmaxBridge.lean": "f595b578b86164234fe9007734ba2eb5f156ccb4659c55e94b110220c638551f",
+    "ProfileGeneralKArgmaxGeometry.lean": "08d0932e7084677a33a3da2aecc54bba7e3781fcf919f481fc70dfd4981891d4",
+    "ProfileGeneralKArgmaxTerminal.lean": "c437b567633196ea63792f9f00704a875658ce3e49d218a9a324dc5ac51d4543",
+    "ProfileGeneralKArgmaxNative.lean": "f243c3c40ac9d5bfba5b0426a2d5b75929c0d2b4d98b53460cc78db7070fc2e9",
+    "IndependentGeneralKArgmaxAudit.lean": "6a55923a57c53516cb98455d187b285fb8f69994a4cfd309323d2dd9d7280336"
+  },
+  "accepted_object_hashes": {
+    "ProfileGeneralKArgmaxStrict.olean": "963f74cd6e17e6f182beae5261a9d112ab6832dde84ce1ff1db42eea44bcfc6d",
+    "ProfileGeneralKArgmaxBridge.olean": "7b36893ca7226da559e2d9b3addbfd1c19415a27192398738b9b7e1f555a9623",
+    "ProfileGeneralKArgmaxGeometry.olean": "2489a42f4554631be3e962c5432445dbe9880b590d14dc7c1a5438d6ce1feba0",
+    "ProfileGeneralKArgmaxTerminal.olean": "203c1aafd638eb2b55769b767c3d21a2d90fe420d9fc51a2879911bf6d70fdcb",
+    "ProfileGeneralKArgmaxNative.olean": "e99163caef4f92b1dbd3656264035353fca3d6a6d3c090b26e7e412e8f077dda",
+    "IndependentGeneralKArgmaxAudit.olean": "0758968c81cee631a956845d1d6de6befd596fe6047486540df95e0f07763d5d"
+  },
+  "accepted_modules": [
+    {
+      "module": "ProfileGeneralKArgmaxStrict",
+      "attempt": 2,
+      "exit": 0,
+      "seconds": 2.977736706000087,
+      "peakKiB": 2905504,
+      "availableBeforeKiB": 9494824,
+      "srcSHA": "27712ec312d33b6f1323518a04e93ff1f3b53fdb657235069660aa5a64759318",
+      "logSHA": "3c34244323ccd8c75f9dc729726bf8624faa2f861e189c5a892984eabe6bcabf",
+      "oleanSHA": "963f74cd6e17e6f182beae5261a9d112ab6832dde84ce1ff1db42eea44bcfc6d"
+    },
+    {
+      "module": "ProfileGeneralKArgmaxBridge",
+      "attempt": 2,
+      "exit": 0,
+      "seconds": 3.221390722000251,
+      "peakKiB": 2900928,
+      "availableBeforeKiB": 9489540,
+      "srcSHA": "f595b578b86164234fe9007734ba2eb5f156ccb4659c55e94b110220c638551f",
+      "logSHA": "b035e57cc587955a6b6bbc60bae16dceb60fbec1305478b043e83ac3ee8644f7",
+      "oleanSHA": "7b36893ca7226da559e2d9b3addbfd1c19415a27192398738b9b7e1f555a9623"
+    },
+    {
+      "module": "ProfileGeneralKArgmaxGeometry",
+      "attempt": 2,
+      "exit": 0,
+      "seconds": 5.403346610000426,
+      "peakKiB": 2928132,
+      "availableBeforeKiB": 9492604,
+      "srcSHA": "08d0932e7084677a33a3da2aecc54bba7e3781fcf919f481fc70dfd4981891d4",
+      "logSHA": "e01df6182a1fbcda625bc3e1864a0df9d69a3e661ef3d58029a47f0e7ccc497b",
+      "oleanSHA": "2489a42f4554631be3e962c5432445dbe9880b590d14dc7c1a5438d6ce1feba0"
+    },
+    {
+      "module": "ProfileGeneralKArgmaxTerminal",
+      "attempt": 1,
+      "exit": 0,
+      "seconds": 5.209945457000231,
+      "peakKiB": 2916112,
+      "availableBeforeKiB": 9490332,
+      "srcSHA": "c437b567633196ea63792f9f00704a875658ce3e49d218a9a324dc5ac51d4543",
+      "logSHA": "72ba46d28b2e769bc4f6a8cf26ec971672cb2ede4e5183f3525bfb3937e0c869",
+      "oleanSHA": "203c1aafd638eb2b55769b767c3d21a2d90fe420d9fc51a2879911bf6d70fdcb"
+    },
+    {
+      "module": "ProfileGeneralKArgmaxNative",
+      "attempt": 2,
+      "exit": 0,
+      "seconds": 2.57632730000023,
+      "peakKiB": 2892952,
+      "availableBeforeKiB": 9487408,
+      "srcSHA": "f243c3c40ac9d5bfba5b0426a2d5b75929c0d2b4d98b53460cc78db7070fc2e9",
+      "logSHA": "7ed4709e5747f8e9be6a684ecd54155d8474c0ac5dded646ea407bd9bbd58cbb",
+      "oleanSHA": "e99163caef4f92b1dbd3656264035353fca3d6a6d3c090b26e7e412e8f077dda"
+    },
+    {
+      "module": "IndependentGeneralKArgmaxAudit",
+      "attempt": 1,
+      "exit": 0,
+      "seconds": 2.398384533999888,
+      "peakKiB": 2883152,
+      "availableBeforeKiB": 9489544,
+      "srcSHA": "6a55923a57c53516cb98455d187b285fb8f69994a4cfd309323d2dd9d7280336",
+      "logSHA": "51461aa6c40b9f33759016de784220ae1aac4797f02596aa3f50b6cc72bbeac9",
+      "oleanSHA": "0758968c81cee631a956845d1d6de6befd596fe6047486540df95e0f07763d5d"
+    }
+  ],
+  "rejected_diagnostics": [
+    {
+      "module": "ProfileGeneralKArgmaxStrict",
+      "attempt": 1,
+      "exit": 1,
+      "seconds": 9.087289435999992,
+      "peakKiB": 2887884,
+      "availableBeforeKiB": 9506264,
+      "srcSHA": "43b4caea73a2c074f0f5f2912097a4a12cc98e589ed16eb8f3d40a4131000657",
+      "logSHA": "ad76d8474d5d4d3c5929abefc30b019c7196e58c0a8bef751e72a71c53543986"
+    },
+    {
+      "module": "ProfileGeneralKArgmaxBridge",
+      "attempt": 1,
+      "exit": 1,
+      "seconds": 2.777479690999826,
+      "peakKiB": 2890532,
+      "availableBeforeKiB": 9498432,
+      "srcSHA": "d7641f1f13d23b47d36d576f3b54c4925145bf2b767ce08891320757cfbe05ce",
+      "logSHA": "ac91abb2f6e5aa56068341966b994c789011ec603813ceac1e9bd24b6ea6e90a"
+    },
+    {
+      "module": "ProfileGeneralKArgmaxGeometry",
+      "attempt": 1,
+      "exit": 1,
+      "seconds": 9.511321355999826,
+      "peakKiB": 2921288,
+      "availableBeforeKiB": 9494736,
+      "srcSHA": "e97e93a9ca401dca164abfbf4fc1cce5ddb19ab335f139d7de8eefdbe6a7a72b",
+      "logSHA": "ba1dd2f91f03b885aa1148bda138273aec4d05c8f8b579261c5041d3f4fa0335"
+    },
+    {
+      "module": "ProfileGeneralKArgmaxNative",
+      "attempt": 1,
+      "exit": 1,
+      "seconds": 5.821051912000257,
+      "peakKiB": 2851492,
+      "availableBeforeKiB": 9489780,
+      "srcSHA": "8120decf4f3aa90794018d2313b5e29f00fd9f4441f99857cf0b7beac636a6fe",
+      "logSHA": "94148389e7258256e2425b4ed0ebc25c041d1534f8c8302a446cdef751d3ad83"
+    }
+  ],
+  "independent_audit_sha256": "51461aa6c40b9f33759016de784220ae1aac4797f02596aa3f50b6cc72bbeac9",
+  "axiom_reports": 20,
+  "controls": 4,
+  "old_recompiled": 0,
+  "build_order": [
+    "ProfileGeneralKArgmaxStrict.lean",
+    "ProfileGeneralKArgmaxBridge.lean",
+    "ProfileGeneralKArgmaxGeometry.lean",
+    "ProfileGeneralKArgmaxTerminal.lean",
+    "ProfileGeneralKArgmaxNative.lean",
+    "IndependentGeneralKArgmaxAudit.lean"
+  ],
+  "projection": "Exact ordinary Lean kernel accepted sources. No raw rejected diagnostic logs or .olean, no fresh public replay."
+}

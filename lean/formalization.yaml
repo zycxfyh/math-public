@@ -4916,6 +4916,20 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: SparsePartition.RealPower.generalK_argmax_original_eventual
+    file: p065-bipartite-profile/ProfileGeneralKArgmaxNative.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.general_argmax_native_min_iff
+    file: p065-bipartite-profile/ProfileGeneralKArgmaxNative.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

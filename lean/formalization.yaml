@@ -3200,6 +3200,69 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: AbelianCayleyBound.product_orientation
+    file: p059-abelian-cayley/ProductOrientation.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.product_paths
+    file: p059-abelian-cayley/ProductPaths.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.cartesian_general
+    file: p059-abelian-cayley/ProductPaths.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.cube_growth
+    file: p059-abelian-cayley/CubeArithmetic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.cube_bound
+    file: p059-abelian-cayley/CubeArithmetic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.cube_degree
+    file: p059-abelian-cayley/CubeGraph.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.cube_card
+    file: p059-abelian-cayley/CubeGraph.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.cube_short_walk
+    file: p059-abelian-cayley/CubeGraph.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.cartesian_odd_cube
+    file: p059-abelian-cayley/CubeTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

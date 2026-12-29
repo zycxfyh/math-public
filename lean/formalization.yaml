@@ -3619,6 +3619,55 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: AbelianCayleyBound.native_radius_attained
+    file: p059-abelian-cayley/NativeRadiusRoute.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.cartesian_native_radius
+    file: p059-abelian-cayley/RadiusProduct.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.odd_cartesian_radius_criterion
+    file: p059-abelian-cayley/RadiusProduct.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.degree_distance_packing
+    file: p059-abelian-cayley/NeighborhoodPacking.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.degree_diameter_bound
+    file: p059-abelian-cayley/NeighborhoodPacking.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.cartesian_packing_adjustment
+    file: p059-abelian-cayley/LargeFactorTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.odd_cartesian_large_factor
+    file: p059-abelian-cayley/LargeFactorTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

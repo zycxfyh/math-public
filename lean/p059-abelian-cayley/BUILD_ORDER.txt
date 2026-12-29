@@ -21,3 +21,9 @@ TwoBlockPaths.lean
 RootedTree.lean
 TreeProductTerminal.lean
 AuditTreeProduct.lean
+NativeRadiusRoute.lean
+RadiusProduct.lean
+NeighborhoodPacking.lean
+LargeFactorArithmetic.lean
+LargeFactorTerminal.lean
+AuditLargeFactor.lean

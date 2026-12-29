@@ -1,0 +1,29 @@
+import RankFiveCanonical
+import RankFiveControls
+#check RankFiveCanonical.original_gonshor_after_algebraicClosure
+#check RankFiveOriginal.Conditions
+#check RankFiveCanonical.CanonicalBasis
+#check RankFiveExtension.original_after_algebraicClosure
+#check RankFiveAmbientRank.RankAtMostFive
+#check RankFiveAmbientRank.TrainAt
+#check RankFiveAmbientRank.pp
+#print axioms RankFiveCanonical.original_gonshor_after_algebraicClosure
+#print axioms RankFiveCanonical.flag_to_basis
+#print axioms RankFiveExtension.original_after_algebraicClosure
+#print axioms RankFiveOriginal.original_rank_five_closed_field
+#print axioms RankFiveFullFlag.full_flag
+#print axioms RankFiveCommonEigenline.common_eigenline
+#print axioms RankFiveBaseChangeCore.relation_base_change
+#print axioms RankFiveMatrixBaseChange.lifted_affine
+#print axioms RankFiveAmbientCoordinates.ambient_affine
+#print axioms RankFiveAmbientRank.rank_pad
+#print axioms RankFiveAmbientRank.difference_relation
+#print axioms RankFiveControls.pos_rank5_identity
+#print axioms RankFiveControls.pos_no_degree4
+#print axioms RankFiveControls.neg_rank6_identity
+#print axioms RankFiveControls.neg_no_degree5
+#print axioms RankFiveControls.neg_nongenetic_witness
+#print axioms RankFiveControls.noncube_rank5_identity
+#print axioms RankFiveControls.noncube_no_degree4
+#print axioms RankFiveControls.noncube_generation
+#print axioms RankFiveControls.noncube_B3_witness

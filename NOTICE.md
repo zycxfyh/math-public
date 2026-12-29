@@ -106,3 +106,5 @@ proofs are separately authored; the article and its ancillary
 code are linked, not republished.
 
 Wild-matching Ramsey stability proofs are separate original native Lean formulations referring to Crawford et al., arXiv:2612.40025v1, and the earlier triangle-specific result of Henry Chan Jung (DOI 10.5281/zenodo.25630507, accessible author abstract). Both sources are linked, not republished. Mathlib is obtained at the precise upstream pin; no third-party source tree is copied.
+
+The rank-five square-zero ideal development refers to Dmitri Piontkovski and Fouad Zitan, arXiv:2612.40145v1, Question 5.13 and Definitions 2.1-2.2. The accepted Lean sources are separately authored original formulations. The source paper and prior works are linked only, not republished; Mathlib remains the separately obtained exact upstream pin.

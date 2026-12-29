@@ -90,3 +90,7 @@ included.
 - [Wild-matching Ramsey stability](preprints/p062-wild-matching-stability/README.md): original natural-density stability for nonbipartite matching-immune graphs, and full pointwise stability for their apex-forest subfamily; explicit finite ordinary transfer and pointwise stability for leaf and universal-role amalgamated extensions.
 
 The matching-count result additionally has a native full-pair lower C+2 for r>=2, with exact rank-four selection cost C+2 (eight keys: six).
+
+## Eighteenth result
+
+- [Rank-five monogenic principal train algebras with a codimension-one square-zero ideal](preprints/p036-rank5-squarezero/README.md): actual Gonshor canonical basis after algebraic closure under the specified stable square-zero ideal hypothesis, characteristic different from two and three; general Question 5.13 open.

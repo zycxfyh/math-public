@@ -267,6 +267,14 @@ sources:
   location: "Prior triangle case, public abstract only."
   relationship: builds-on
   author_endorsement: not-contacted
+- title: "Monogenic principal train algebras need not be genetic"
+  authors:
+  - Dmitri Piontkovski
+  - Fouad Zitan
+  id: https://arxiv.org/abs/2612.40145v1
+  location: "Question 5.13; Definitions 2.1 and 2.2; codimension-one square-zero ideal subcase."
+  relationship: builds-on
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -2029,6 +2037,34 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: RankFiveCanonical.original_gonshor_after_algebraicClosure
+    file: p036-rank5-squarezero/RankFiveCanonical.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: RankFiveExtension.original_after_algebraicClosure
+    file: p036-rank5-squarezero/RankFiveExtension.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: RankFiveOriginal.original_rank_five_closed_field
+    file: p036-rank5-squarezero/RankFiveOriginal.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+  - declaration: RankFiveFullFlag.full_flag
+    file: p036-rank5-squarezero/RankFiveFullFlag.lean
+    sorry_count: 0
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

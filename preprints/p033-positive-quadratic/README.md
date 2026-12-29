@@ -63,3 +63,5 @@ principal-rank bridge.
 [replay](../../lean/p033-positive-quadratic/README.md), and
 [native verification](../../lean/p033-positive-quadratic/VERIFICATION.md)
 (Lean 4.38.0-rc2, source version 2026-12-28).
+
+- [A sharp degree bound and a graph criterion for nonnegative quadratic plenary maps, v0.1 (PDF)](v0.1/paper.pdf) · [version and sources](v0.1/VERSION.md).

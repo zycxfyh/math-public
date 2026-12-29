@@ -11,3 +11,13 @@ bash replay.sh
 ```
 
 The replay checks the exact native Lean and Mathlib pin and source manifest; historical native qualification is verified, not a fresh public checkout replay. The optional source script `node verify-profile.mjs` verifies a bounded exact-integer DP comparison, not the mathematical proof. See [scope and exact result](SCOPE.md), [verification](VERIFICATION.md) and [sanitized receipt](VERIFICATION.json).
+
+## Analytic increment (20 native modules overall)
+
+The original nine-module archive, source manifest and replay remain unmodified. After the exact base replay above, use the original incremental script:
+
+```sh
+bash ANALYTIC-REPLAY.sh
+```
+
+It verifies the nine prior source hashes and all original increment members, then compiles the eleven increment modules in the recorded order. [Analytic scope and proof](ANALYTIC-SCOPE.md), [sanitized increment qualification](ANALYTIC-VERIFICATION.json), [combined source manifest](COMBINED-SOURCE-SHA256SUMS). Read the original source and increment manifests separately for replay. No fresh public-checkout replay is claimed.

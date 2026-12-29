@@ -1,0 +1,77 @@
+{
+  "version": "recurrence/v0.1",
+  "proof_pin_latest": "a0c1c9fd862f6cb25f786594dc95473232335c41",
+  "static_master_sha256": "fa46bded70cb8344b9c155b8caa8f8daee8c3736cf484a4e3f880cdb127b26e0",
+  "layout_and_editorial_repairs": [
+    "missing display closing delimiter",
+    "breakable source identifiers and short clickable labels",
+    "wrapped formula",
+    "PDF bookmark text",
+    "clarify historical zero-action paragraph does not deny subsequent bound ten"
+  ],
+  "pages": 37,
+  "pdf_links": 76,
+  "visual_review": "All 37 pages in five contact sheets inspected",
+  "outside_page": 0,
+  "empty_pages": 0,
+  "log_errors_warnings_overfull": 0,
+  "label_count": 39,
+  "native_runs_final": [
+    {
+      "stage": "bib",
+      "elapsed_s": 0.008,
+      "returncode": 0,
+      "maxrss_kib_children": 8192
+    },
+    {
+      "stage": "pass2",
+      "elapsed_s": 1.58,
+      "returncode": 0,
+      "maxrss_kib_children": 24668
+    },
+    {
+      "stage": "final",
+      "elapsed_s": 1.644,
+      "returncode": 0,
+      "maxrss_kib_children": 24668
+    }
+  ],
+  "layout_final_two_pass_seconds": [
+    1.65,
+    1.535
+  ],
+  "initial_failures": [
+    "amsart class not found in default filename database; set TEXMF explicitly to installed tree",
+    "missing display delimiter in prior source; closed before nine-row table"
+  ],
+  "qa_negative_controls": {
+    "nonexistent_pin_absent": true,
+    "wrong_sha_detected": true
+  },
+  "files": {
+    "paper.tex": {
+      "sha256": "258cc29615a255262276872ca956a054d71a19216440664e22eed0774036ee04",
+      "bytes": 108677
+    },
+    "references.bib": {
+      "sha256": "c867ccd4cb2cff6ab97d094bef2c4aa781ba9b8671657a2b518336151f898593",
+      "bytes": 1430
+    },
+    "paper.pdf": {
+      "sha256": "87fd677de87f3ee179e8b69ce6580da78fcf06636df7b6370e2408e500186be9",
+      "bytes": 404804
+    },
+    "qa-pages.json": {
+      "sha256": "cd54645c463f1539ec50e1b4e4bc0cb3c3ae457ec499755538c1055ef1534d75",
+      "bytes": 3212
+    },
+    "run-final.json": {
+      "sha256": "954bb7b4eee9e599bc07dd451a00b583d93b794391f525eff1f67e0792e23d8d",
+      "bytes": 325
+    },
+    "paper.log": {
+      "sha256": "204d4261c05ff1d286cd19e672d44917af05edf48413b7fa2d7330074c22d02b",
+      "bytes": 15035
+    }
+  }
+}

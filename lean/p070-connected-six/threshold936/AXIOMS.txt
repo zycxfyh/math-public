@@ -1,0 +1,48 @@
+ConnectedEdgePartitions.Horton.check0a: depends on axioms: [propext]
+ConnectedEdgePartitions.Horton.check0b: depends on axioms: [propext]
+ConnectedEdgePartitions.Horton.check1: depends on axioms: [propext]
+ConnectedEdgePartitions.Horton.check2: depends on axioms: [propext]
+ConnectedEdgePartitions.Horton.no_hamiltonian: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.five_exceptions: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.Table.fans_ok: depends on axioms: [propext]
+ConnectedEdgePartitions.three_crossing: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.cutThree: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.Setup.exists_link_A: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.Setup.port_bound_cross: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.Setup.port_bound_gamma: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.Setup.near_cycle_connected: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.Setup.port_bound: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.Setup.inside_degree: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.Setup.block_unique: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.Setup.link_connected: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.Setup.exists_near_cycle: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.enough_of_ge: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.deficit_spec: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.deficit_sum: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.deficit_ge_base: depends on axioms: [propext, Quot.sound]
+ConnectedEdgePartitions.deficit_size: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.rungs_small: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.bigGraph_card: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.IsSPartition.exact: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.bigGraph_no_partition: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.exists_cubic_graph_without_partition: depends on axioms: [propext,  Classical.choice,  Quot.sound]
+ConnectedEdgePartitions.exists_cubic_graph_without_partition_ge936: depends on axioms: [propext,  Classical.choice,  Quot.sound]
+ConnectedEdgePartitions.exists_cubic_graph_without_exact_partition: depends on axioms: [propext,  Classical.choice,  Quot.sound]
+ConnectedEdgePartitions.conjecture_false: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.conjecture_false_all: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.residue0_boundary: does not depend on any axioms
+ConnectedEdgePartitions.residue1_boundary: does not depend on any axioms
+ConnectedEdgePartitions.residue2_boundary: does not depend on any axioms
+ConnectedEdgePartitions.uniform_boundary: does not depend on any axioms
+ConnectedEdgePartitions.reject_0_before: does not depend on any axioms
+ConnectedEdgePartitions.reject_1_before: does not depend on any axioms
+ConnectedEdgePartitions.reject_2_before: does not depend on any axioms
+ConnectedEdgePartitions.base_deficits: does not depend on any axioms
+ConnectedEdgePartitions.first_hubs: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.counterexample_670: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.counterexample_938: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.counterexample_936: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.counterexample_804: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.count_938: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.count_936: depends on axioms: [propext, Classical.choice, Quot.sound]
+ConnectedEdgePartitions.count_670: depends on axioms: [propext, Classical.choice, Quot.sound]

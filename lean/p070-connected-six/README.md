@@ -19,3 +19,7 @@ The nine native Lean sources and build order retain their exact qualified bytes 
 ## Subsequent threshold 1204
 
 [Threshold 1204](threshold1204/README.md) sharpens the same MIT derivative without changing the earlier threshold2008 source tree or unrelated Section6 proof. Seven versioned sources (four byte-identical prior sources, three modified; four actual dependent rechecks). The threshold proof remains a separate sufficient bound, 1206/1072/938 by residue, not an optimum or first refutation.
+
+## Subsequent threshold 936
+
+[Threshold 936](threshold936/README.md) further sharpens the same MIT derivative; seven physical version files, four byte-identical prior sources, three revisions, four actual checks. Earlier threshold2008 and threshold1204 trees unchanged. Uniform sufficient threshold 936, residue thresholds 804/670/938, not optimal.

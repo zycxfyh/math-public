@@ -1,0 +1,374 @@
+{
+  "pin": {
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "scope": "Original fixed-shore complete bipartite graph with arbitrary natural k, m>0, real p>=1 and actual balanced partitions: each ordinary powered-cost minimizer is characterized iff its actual left-count vector or whole complement realizes a row attaining the existing true finite minimumValue. In the low orientation, all entries may be m, or there are floor(a/m) full quotas, one distinguished low value z, and the remaining low entries differ by at most one, with exactly specified multiplicity e of d+1 and old rowOK. All tied ordinary rows allowed, no squares-maximal lexicographic restriction. Exact control k=4,m=7,a=4,p=2 has distinct (1,1,1,1),(4,0,0,0) ordinary minima at 144, first violates older lex predicate; (0,2,2,0) rejected for all real p>=1. This does not classify non-complete bipartite graph assignments, unrestricted triangle-free cases or a new asymptotic cutoff.",
+  "source_archive_sha256": "9d0a0a62e81bd94d5e5a9c842fd52b439193cf0569fb81cac1c8e601200bfe03",
+  "full_archive_sha256": "3b58b956a63539198bce10c32615c0c7d1d8b7eab68e74b619e923d8788c194c",
+  "original_receipt_sha256": "9d9314eb184f45a2d3bcfdb47abae54bdb1adca39db5cd549ac1186a08af619a",
+  "source_manifest_sha256": "31ae20a61a2288209136bf9cc39a5299c1097999b94f8ae93da0829ea049a9f9",
+  "full_manifest_sha256": "7c907da2134624fba4e64a226b099d8495b40c9a1001e0e8aa3851b8537e4343",
+  "prior_manifest_sha256": "2d510bd9502f1714c6ccf683608821e87befe6f4b6c323af22d7eabd41506981",
+  "prior_source_object_pairs": 36,
+  "restored_source_object_pairs": 36,
+  "prior_closure": {
+    "ProfileAlgorithm": {
+      "source_sha256": "8f28c1c47a55ea2b1dfb7a6f5ec22d096597ff50ed2270da4f0e512e02761884",
+      "object_sha256": "22ec46bd9fc1c957afb2cd19a1b256244ee25178ecd9f24e8b8e507ca5495b48",
+      "prior_public_receipts": [
+        "VERIFICATION.json"
+      ]
+    },
+    "ProfileAnalyticBase": {
+      "source_sha256": "95f66f6ff9c27ae42a89fbf1e33114bbe50ff1619e8ac3deac7d0545bffbb39e",
+      "object_sha256": "ed18bf25ca95e36de7b0e483cbfe700d7cb60df6a768a951e0cb5934b3d7285e",
+      "prior_public_receipts": [
+        "ANALYTIC-VERIFICATION.json"
+      ]
+    },
+    "ProfileArithmetic": {
+      "source_sha256": "60f92b52f6b8a9b9ee867f768585aa39b00069d5c825399763f1058fa7dccb8e",
+      "object_sha256": "be8d3575e1bd0b105c3387f96d585a894a28040f649c4e2b5020c9ae92602ecd",
+      "prior_public_receipts": [
+        "VERIFICATION.json"
+      ]
+    },
+    "ProfileBipartite": {
+      "source_sha256": "11f0b994b3584515af1276d824b7ef5a45835adbdaeb4dfb62cf985f93534725",
+      "object_sha256": "47003411398ec9d7b16e45db02a698689ca60014fff2edd5da5c13c8a614e9ab",
+      "prior_public_receipts": [
+        "VERIFICATION.json"
+      ]
+    },
+    "ProfileCostOnlyMinimal": {
+      "source_sha256": "a7f0fb637d0878a7f991ab8e5aaf19656412b94389345641d127708c9c5a5e73",
+      "object_sha256": "46414039f87ad077e6f3072aa9a7cb7799fe72c636ee924044bd0ae73e028cf2",
+      "prior_public_receipts": [
+        "INNERQUOTA-VERIFICATION.json"
+      ]
+    },
+    "ProfileEven": {
+      "source_sha256": "a403cd21650210c9a62850db04d8e2b47fb847bad08083a8ffac3e3731433b67",
+      "object_sha256": "a8eebdf61b4688a4614ff0ccdef34200d1ea8a5c845807476136172094a02876",
+      "prior_public_receipts": [
+        "ANALYTIC-VERIFICATION.json"
+      ]
+    },
+    "ProfileExact": {
+      "source_sha256": "6b9c183b0a82f85c68d2499f064b8d69e39cdc90c3fd2e5fb7275c92f5c7540a",
+      "object_sha256": "4a3dbdbd0df77d241626c5268f7dc11ea4cb93014cf9eee6a6fb8e22415d4042",
+      "prior_public_receipts": [
+        "VERIFICATION.json"
+      ]
+    },
+    "ProfileFormula": {
+      "source_sha256": "68f39634cfe56cdc440e8d33904312d128eaf4ef71bb774961e252b32c12ab89",
+      "object_sha256": "7de48ac33428d9dfec119408a29c49ba7da92e57872e9388fe18a48b17cc2085",
+      "prior_public_receipts": [
+        "VERIFICATION.json"
+      ]
+    },
+    "ProfileGraph": {
+      "source_sha256": "6b0af8eb1d3d41967097d59e93ddc4e3f4341914867bfc6f13c10b7c688a4005",
+      "object_sha256": "856795531d3a30881440d37802de6f170e587ef9840603b1b216f71a3a462f2b",
+      "prior_public_receipts": [
+        "VERIFICATION.json"
+      ]
+    },
+    "ProfileInnerPowerLog": {
+      "source_sha256": "19ff8b955b78c40e3861f083f4324156e2fab575b4fb405c5c76ab6b8d7c0e13",
+      "object_sha256": "31c0709fd7240c78536f44ada779213135bc36f75c0bf54825be7b75b4cc1a99",
+      "prior_public_receipts": [
+        "INNERSHORE-VERIFICATION.json"
+      ]
+    },
+    "ProfileInnerPowerNative": {
+      "source_sha256": "cad80631360c5c25ac3d0006f66867d85919526d4540c473743103b6377175b7",
+      "object_sha256": "d8c3ee0a25ef328e885e94f0de1dae3722d5f0663f58e86a9720e99b35edd3d5",
+      "prior_public_receipts": [
+        "INNERSHORE-VERIFICATION.json"
+      ]
+    },
+    "ProfileInnerPowerPair": {
+      "source_sha256": "eea0dadf1f743e29541497156ff9efa3f3bd9840d3e813b283a967f013f8851d",
+      "object_sha256": "56b9d2e0871df0b3762dea92e8b15b59b58bbf941b6de5ac9248215959a62a0e",
+      "prior_public_receipts": [
+        "INNERSHORE-VERIFICATION.json"
+      ]
+    },
+    "ProfileInnerPowerThreshold": {
+      "source_sha256": "f2e0791f047c38c5d1135d6740fe28bd9e24a89f4bdedc190914baab35e464db",
+      "object_sha256": "2802f3a6e3c24bc52ad58d0a124ba24a9387d1fdefc51e450543cf81c2b4275d",
+      "prior_public_receipts": [
+        "INNERSHORE-VERIFICATION.json"
+      ]
+    },
+    "ProfileMiddleGlobalBounds": {
+      "source_sha256": "2a3c329b846bf1cc012c3037856d92afb0588372684871c413da51e5dd423279",
+      "object_sha256": "4b9f728da1b46099ad964c6780927e07d2f10194a4e081aa8b61483161a3b79f",
+      "prior_public_receipts": [
+        "MIDDLEGLOBAL-VERIFICATION.json"
+      ]
+    },
+    "ProfileMiddleGlobalQuota": {
+      "source_sha256": "a7bc31fc5add24c0bb9f94ee460494a622937649373dafc3880325dc4fe4b69d",
+      "object_sha256": "5f0e74e485d364f850da177cde62bf34a8936c2b83f77082438729e1ee1b0cb2",
+      "prior_public_receipts": [
+        "MIDDLEGLOBAL-VERIFICATION.json"
+      ]
+    },
+    "ProfileMiddleGlobalRound": {
+      "source_sha256": "f1273e6ef1bec16f498c17934230f13a972f26528bd4492d8a8dd10fe2719da9",
+      "object_sha256": "9c591a47300a3fbf14ac2ee41a26af45e1d29e09ad6c5a56454d5494179dc452",
+      "prior_public_receipts": [
+        "MIDDLEGLOBAL-VERIFICATION.json"
+      ]
+    },
+    "ProfileMiddleGlobalScalar": {
+      "source_sha256": "1e4a965a81e2accdf777af08cdf5f1213a637c991528f5c8f23bf8f18276bebf",
+      "object_sha256": "118a795a38e9694bc0d1f326f76d6bcdbf6e2d75c296ed4758852def6c9de0c3",
+      "prior_public_receipts": [
+        "MIDDLEGLOBAL-VERIFICATION.json"
+      ]
+    },
+    "ProfileMiddlePowerNative": {
+      "source_sha256": "5af6cbdbfb468d309ea4ee8f9fd3511758a245e014a1d4a4790368b02160e96c",
+      "object_sha256": "7e7d1f99b973172fa8a189dfe7c8ca1a3cfbb20ba11824c23a8d76268b368eae",
+      "prior_public_receipts": [
+        "MIDDLEPOWER-VERIFICATION.json"
+      ]
+    },
+    "ProfileMiddlePowerPair": {
+      "source_sha256": "8a7588859208ad1b53867d9b5cf66e424003a08f187a6f99df4b133a257bb6f2",
+      "object_sha256": "ac44db536bb56b41e4ba3a130ed9bdf0a479caca24254201f3083ab187773005",
+      "prior_public_receipts": [
+        "MIDDLEPOWER-VERIFICATION.json"
+      ]
+    },
+    "ProfileMiddlePowerSelection": {
+      "source_sha256": "3994d6beb9fdc3dcf283099b30a71c2bd624d3f9329da5147a83d3d4f854bc05",
+      "object_sha256": "5ae3ebaa2075b2472be3fee5eafe2452a4d6a02731da6c483a3dccb179ab0587",
+      "prior_public_receipts": [
+        "MIDDLEPOWER-VERIFICATION.json"
+      ]
+    },
+    "ProfileMiddlePowerSign": {
+      "source_sha256": "7446ea3b616d8598e42349bfe20f7bb0a36db710edaa0d4fd990b3767ff28da2",
+      "object_sha256": "da618b2b4aa5daf4e007bc218ccb60688acf2b404cc5d215f094cedbaa12d39a",
+      "prior_public_receipts": [
+        "MIDDLEPOWER-VERIFICATION.json"
+      ]
+    },
+    "ProfileMiddlePowerThreshold": {
+      "source_sha256": "37ad1f3e7c5520c87ccfe6ec0b821c47019fa1a5e1299b59f232cd9dda9a01c3",
+      "object_sha256": "8eba120d705a3e3f8459b456656cc79bfdf9a09ea42c0fca3addde5e5f84fd59",
+      "prior_public_receipts": [
+        "MIDDLEPOWER-VERIFICATION.json"
+      ]
+    },
+    "ProfileNormalize": {
+      "source_sha256": "efd7a30ef01a0a5f5ee8f1fcc1c500b33e413d109086886304c9b5ec7503ee01",
+      "object_sha256": "b6275abb3567682636537e46e69cbad040147c4c9625296660bccf805171d0b6",
+      "prior_public_receipts": [
+        "VERIFICATION.json"
+      ]
+    },
+    "ProfileOddCore": {
+      "source_sha256": "4f45d65923042d200e9412661352c42b63d9ab61ce6e83113439b9807fd11a1f",
+      "object_sha256": "cdf24a314339ab68ab62565fc19208c96d95a8fd665569cfd992f420dbc91bb7",
+      "prior_public_receipts": [
+        "ANALYTIC-VERIFICATION.json"
+      ]
+    },
+    "ProfileOddFinal": {
+      "source_sha256": "2222bf3e248c62fdc067dc5009daf1a4ce8cd8bb932fa1a21cbd816729c7a0be",
+      "object_sha256": "bca2615190f8694732148a97cb361aa94c7bcc3b65aba852fdf6776ab9d08f0d",
+      "prior_public_receipts": [
+        "ANALYTIC-VERIFICATION.json"
+      ]
+    },
+    "ProfileOddTriple": {
+      "source_sha256": "72622ec9999b07c18df750b7991d625d00bfcd897d1973cbea7750899d56a105",
+      "object_sha256": "34a530b50ffa69dea6070684e88368bc67449be600a1f78feffa7677c62f61fc",
+      "prior_public_receipts": [
+        "ANALYTIC-VERIFICATION.json"
+      ]
+    },
+    "ProfileQuota": {
+      "source_sha256": "8c0ad4ab5a1edd54045266febb48516bba3d5e576266ec8969d98778272baea9",
+      "object_sha256": "bc30be3655099fc0b23768e82454f8d2df716686e7486f4fb46e46cc4ca8c525",
+      "prior_public_receipts": [
+        "VERIFICATION.json"
+      ]
+    },
+    "ProfileRealPower": {
+      "source_sha256": "0a7262908c8e3abae7bb14465519dad5f4ed7f82f9e608b022e6a86d163280d3",
+      "object_sha256": "68065da4af44242a73963946f01ec5e86cf1bda9d539772afadd3337af78e33e",
+      "prior_public_receipts": [
+        "REALPOWER-VERIFICATION.json"
+      ]
+    },
+    "ProfileRealPowerExtremizers": {
+      "source_sha256": "dc2e038c0b51f9ee42d4f8bbb9954a6722cb118321403a176822f7b7a45b353c",
+      "object_sha256": "3690822321760078f36aa8a94f06991db7e3ed9ddd792542464b9b6199cacb04",
+      "prior_public_receipts": [
+        "ALLEXTREMA-VERIFICATION.json"
+      ]
+    },
+    "ProfileRealPowerFormula": {
+      "source_sha256": "95536e2ac1df5df83d50e2e35ff885d310d0062e0285579e4165bd2f8f945a39",
+      "object_sha256": "9ad760fb2c3c50f5aa982878bae153f0b05517dd8369a28a04b1a96e909cf8ae",
+      "prior_public_receipts": [
+        "REALPOWER-VERIFICATION.json"
+      ]
+    },
+    "ProfileRealPowerInteger": {
+      "source_sha256": "4054943d0ece1373a134e66811673ba361de59745559fac02abe96e58a344ae0",
+      "object_sha256": "6ffa4439af4a036095f7ace1f6f1127e5a4c192c82ebd154c973a76cb9761375",
+      "prior_public_receipts": [
+        "REALPOWER-VERIFICATION.json"
+      ]
+    },
+    "ProfileRealPowerNative": {
+      "source_sha256": "087416ab1175745cf2915ec2a061d5b04f5eb647cdddbc8fae5653890890aff1",
+      "object_sha256": "fb732c988b48927b4f37a03439d595ecdde3907c916f1d67e7484b1334f115e2",
+      "prior_public_receipts": [
+        "REALPOWER-VERIFICATION.json"
+      ]
+    },
+    "ProfileRealPowerNorm": {
+      "source_sha256": "67764734511bd00d68c6cc285939e9e9e4e9b9447fe9cce0f2274788da8cb1f2",
+      "object_sha256": "daa87269048184e0932ad14d81da2614369f5568159e82edfd92b78c90620f0d",
+      "prior_public_receipts": [
+        "REALPOWER-VERIFICATION.json"
+      ]
+    },
+    "ProfileRealPowerQuota": {
+      "source_sha256": "8943c5b5cdaa5b2ca1cb3b34683659039ffd282919340a5e4788ba6ef6be4818",
+      "object_sha256": "0ed8bd180c39841e09f7f2e9840c65b3dd8a58605c929ac485b693512fee39cd",
+      "prior_public_receipts": [
+        "REALPOWER-VERIFICATION.json"
+      ]
+    },
+    "ProfileStrictGraph": {
+      "source_sha256": "75b214376f7d2c5a0fa0d5335358e27fd24e043bcf9b266c782448b71f0d1c85",
+      "object_sha256": "705b06cd27f08bc539963cb2f808852077232c57fe8d55db4a8a46a30b370e9e",
+      "prior_public_receipts": [
+        "ANALYTIC-VERIFICATION.json"
+      ]
+    },
+    "ProfileThreeClosed": {
+      "source_sha256": "1f841e09c8bc309191ecb6c012c99734cde13d1d293d889b9268860282c16220",
+      "object_sha256": "a3eb542ffa8c762dd7faed18a6bd304509a289a9a25a4cd99ac71288c1bf9b3f",
+      "prior_public_receipts": [
+        "ANALYTIC-VERIFICATION.json"
+      ]
+    }
+  },
+  "accepted_source_hashes": {
+    "ProfileStrictQuotaDelta.lean": "443c87731ee10043f7d6ba32ce9528d79c5121b0277a987daba4c968c580b24f",
+    "ProfileCostOnlyTail.lean": "570ba9b4aa838e6c2f73ba74704f3adc415d1086f3bdc6c66e4ef9a8aeae41b2",
+    "ProfileAllOrdinaryRows.lean": "6acba992a9200af79ab97d3058afda609d6792cca39ae43bb67d7a551ae69d6a",
+    "IndependentAllOrdinaryRowsAudit.lean": "58d9b25ba8819997766cf49885c46f8ce7ced0d6cbd1e75ad13587ed6c4bb331"
+  },
+  "accepted_object_hashes": {
+    "ProfileStrictQuotaDelta.olean": "8b3a5ebc20ae4bf4c49fe4704c3998b12494c7395a843d846ea3b875d74c2896",
+    "ProfileCostOnlyTail.olean": "b1d38027483d5bf669986bc7ce5b4d1b76d3553ca547d3d99323092957a8a0a9",
+    "ProfileAllOrdinaryRows.olean": "3beafe84d5562808baa5483467910f336ec93fe3af66ab4d7364064754d3e680",
+    "IndependentAllOrdinaryRowsAudit.olean": "e6b5de593e512c67d1dc2e0cb9b17c42346878fe257e2cfb5f66bc2139af895d"
+  },
+  "accepted_attempts": [
+    {
+      "module": "ProfileStrictQuotaDelta",
+      "attempt": 1,
+      "exit": 0,
+      "wall": 8.007341577000261,
+      "peakRSSKiB": 2868420,
+      "quietKiB": 9323192,
+      "launchKiB": 9323168,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "freeBytes": 1737453568,
+      "sourceSHA256": "443c87731ee10043f7d6ba32ce9528d79c5121b0277a987daba4c968c580b24f",
+      "objectSHA256": "8b3a5ebc20ae4bf4c49fe4704c3998b12494c7395a843d846ea3b875d74c2896",
+      "axiom_reports": 4
+    },
+    {
+      "module": "ProfileCostOnlyTail",
+      "attempt": 1,
+      "exit": 0,
+      "wall": 2.160824672000217,
+      "peakRSSKiB": 2876032,
+      "quietKiB": 9323772,
+      "launchKiB": 9323604,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "freeBytes": 1737261056,
+      "sourceSHA256": "570ba9b4aa838e6c2f73ba74704f3adc415d1086f3bdc6c66e4ef9a8aeae41b2",
+      "objectSHA256": "b1d38027483d5bf669986bc7ce5b4d1b76d3553ca547d3d99323092957a8a0a9",
+      "axiom_reports": 2
+    },
+    {
+      "module": "ProfileAllOrdinaryRows",
+      "attempt": 2,
+      "exit": 0,
+      "wall": 2.935219751999739,
+      "peakRSSKiB": 2915088,
+      "quietKiB": 9338240,
+      "launchKiB": 9338240,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "freeBytes": 1736466432,
+      "sourceSHA256": "6acba992a9200af79ab97d3058afda609d6792cca39ae43bb67d7a551ae69d6a",
+      "objectSHA256": "3beafe84d5562808baa5483467910f336ec93fe3af66ab4d7364064754d3e680",
+      "axiom_reports": 5
+    },
+    {
+      "module": "IndependentAllOrdinaryRowsAudit",
+      "attempt": 1,
+      "exit": 0,
+      "wall": 2.3388621249996504,
+      "peakRSSKiB": 2903032,
+      "quietKiB": 9325036,
+      "launchKiB": 9324864,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "freeBytes": 1736122368,
+      "sourceSHA256": "58d9b25ba8819997766cf49885c46f8ce7ced0d6cbd1e75ad13587ed6c4bb331",
+      "objectSHA256": "e6b5de593e512c67d1dc2e0cb9b17c42346878fe257e2cfb5f66bc2139af895d",
+      "axiom_reports": 15
+    }
+  ],
+  "rejected_diagnostics": [
+    {
+      "module": "ProfileAllOrdinaryRows",
+      "attempt": 1,
+      "exit": 1,
+      "source_sha256": "409d84be6f0fbdba5af954fd38e432751bb25e48c9f4381801d8b0f74ea1987f",
+      "actual_failed_log_sha256": "9ec5d3a9130247e55db2d8f92ac615c76e06053d0b119f512a59b87fba60d82f"
+    }
+  ],
+  "independent_audit_sha256": "479ca9714f748372c23559ee94e1288c68d08bd09ca6febf922e2fd4faff7cb9",
+  "axiom_reports": 15,
+  "all_green_reports": 26,
+  "controls": {
+    "positive": [
+      "actual_ordinary_tie_balanced",
+      "actual_ordinary_tie_singleton"
+    ],
+    "negative": [
+      "actual_ordinary_tie_not_lex",
+      "reject_ordinary_gap"
+    ]
+  },
+  "old_recompiled": 0,
+  "build_order": [
+    "ProfileStrictQuotaDelta.lean",
+    "ProfileCostOnlyTail.lean",
+    "ProfileAllOrdinaryRows.lean",
+    "IndependentAllOrdinaryRowsAudit.lean"
+  ],
+  "projection": "Exact accepted source, previous 36 public source hashes and exact objects matched prior actual public qualification metadata. No private raw log, attempt path, rejected code or object binaries projected.",
+  "terminal": "SparsePartition.RealPower.complete_all_minimizing_partitions"
+}

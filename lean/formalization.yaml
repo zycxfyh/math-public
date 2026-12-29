@@ -5366,6 +5366,55 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: SparsePartition.RealPower.complete_all_minimizing_partitions
+    file: p065-bipartite-profile/ProfileAllOrdinaryRows.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.costOnly_all_rows_iff
+    file: p065-bipartite-profile/ProfileAllOrdinaryRows.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.ordinary_low_row_of_costOnly
+    file: p065-bipartite-profile/ProfileAllOrdinaryRows.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.actual_ordinary_tie_balanced
+    file: p065-bipartite-profile/IndependentAllOrdinaryRowsAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.actual_ordinary_tie_singleton
+    file: p065-bipartite-profile/IndependentAllOrdinaryRowsAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.actual_ordinary_tie_not_lex
+    file: p065-bipartite-profile/IndependentAllOrdinaryRowsAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.reject_ordinary_gap
+    file: p065-bipartite-profile/IndependentAllOrdinaryRowsAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

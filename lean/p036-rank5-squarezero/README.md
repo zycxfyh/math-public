@@ -22,3 +22,5 @@ checkout replay has not yet been performed. Exploratory uncompiled
 candidate sources, private logs and native objects are excluded.
 
 See [verification](VERIFICATION.md).
+
+The 21-module broad codimension-one dimension-independent degree-seven increment gives 82 exact accepted native modules. See the new verification section.

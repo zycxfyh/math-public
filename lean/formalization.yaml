@@ -2998,6 +2998,62 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: RankFiveQ1SpectralSquare.spectral_square
+    file: p036-rank5-squarezero/RankFiveQ1SpectralSquare.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1QuotientSquare.two_A_image
+    file: p036-rank5-squarezero/RankFiveQ1QuotientSquare.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1RepeatedGlue.repeated_four_words
+    file: p036-rank5-squarezero/RankFiveQ1RepeatedGlue.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1DistinctGlue.distinct_four_words
+    file: p036-rank5-squarezero/RankFiveQ1DistinctGlue.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1SixWords.kernel_four_words
+    file: p036-rank5-squarezero/RankFiveQ1SixWords.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1NormalizeWords.original_six_words
+    file: p036-rank5-squarezero/RankFiveQ1NormalizeWords.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1Degree.every_iterate_bound
+    file: p036-rank5-squarezero/RankFiveQ1Degree.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1OriginalDegree.original_degree_seven
+    file: p036-rank5-squarezero/RankFiveQ1OriginalDegree.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

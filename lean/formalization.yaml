@@ -5476,6 +5476,188 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: SparsePartition.RealPower.outer_DD_quarter_pos
+    file: p065-bipartite-profile/ProfileOuterStrictSupport.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.outer_D_strict_quarter
+    file: p065-bipartite-profile/ProfileOuterStrictSupport.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.outer_tangent_left_strict
+    file: p065-bipartite-profile/ProfileOuterStrictSupport.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.outer_secant_support_strict
+    file: p065-bipartite-profile/ProfileOuterStrictSupport.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.outer_trim_cost_strict
+    file: p065-bipartite-profile/ProfileOuterTrim.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.outer_value_lower
+    file: p065-bipartite-profile/ProfileOuterTrim.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.outer_no_primary_beyond
+    file: p065-bipartite-profile/ProfileOuterTrim.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.outer_rounded_of_affine
+    file: p065-bipartite-profile/ProfileOuterAffineEquality.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.outer_rounded_cost
+    file: p065-bipartite-profile/ProfileOuterAffineEquality.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.outer_graph_all_iff_of_quota
+    file: p065-bipartite-profile/ProfileOuterAffineEquality.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.outer_strict_grid
+    file: p065-bipartite-profile/ProfileOuterPrimary.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.outer_primary_rounded
+    file: p065-bipartite-profile/ProfileOuterPrimary.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.outer_singleton_cost
+    file: p065-bipartite-profile/ProfileOuterOrdinary.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.outer_complement_singleton
+    file: p065-bipartite-profile/ProfileOuterOrdinary.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.outer_full_singleton
+    file: p065-bipartite-profile/ProfileOuterOrdinary.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.outer_all_quota_cutoff
+    file: p065-bipartite-profile/ProfileOuterOrdinary.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.outer_all_ordinary_eventual
+    file: p065-bipartite-profile/ProfileOuterOrdinary.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.outer_all_partitions_eventual
+    file: p065-bipartite-profile/ProfileOuterOrdinary.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.outer_all_ordinary_both_eventual
+    file: p065-bipartite-profile/ProfileOuterSymmetric.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.outer_all_partitions_both_eventual
+    file: p065-bipartite-profile/ProfileOuterSymmetric.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.actual_outer_tie_value
+    file: p065-bipartite-profile/IndependentOuterOrdinaryAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.actual_outer_tie_two_forms
+    file: p065-bipartite-profile/IndependentOuterOrdinaryAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.actual_outer_tie_two_original_graph_partitions
+    file: p065-bipartite-profile/IndependentOuterOrdinaryAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.actual_outer_beyond_singleton
+    file: p065-bipartite-profile/IndependentOuterOrdinaryAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.reject_outer_beyond_primary
+    file: p065-bipartite-profile/IndependentOuterOrdinaryAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.actual_outer_endpoint_full
+    file: p065-bipartite-profile/IndependentOuterOrdinaryAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

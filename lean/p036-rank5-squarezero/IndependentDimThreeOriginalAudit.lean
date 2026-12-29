@@ -1,0 +1,16 @@
+import RankFiveDimThreeOriginal
+import IndependentDimThreeAudit
+#check RankFiveDimThreeOriginal.Conditions
+#check RankFiveDimThreeOriginal.original_genetic_closed
+#check RankFiveDimThreeAmbient.split
+#check RankFiveDimThreeStructural.structural_genetic
+#print axioms RankFiveDimThreeOriginal.original_genetic_closed
+#print axioms RankFiveDimThreeAmbient.split_apply
+#print axioms RankFiveDimThreeAmbient.transport_train
+#print axioms RankFiveDimThreeAmbient.flag_transport
+#print axioms RankFiveDimThreeStructural.actual_formula
+#print axioms RankFiveDimThreeStructural.structural_genetic
+#print axioms IndependentDimThreeAudit.genuine_rank_one_control
+#print axioms IndependentDimThreeAudit.rank_one_bad_orbit_control
+#print axioms IndependentDimThreeAudit.regular_matrix_nonzero_control
+#print axioms IndependentDimThreeAudit.lower_pencil_not_strict_control

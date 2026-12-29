@@ -54,3 +54,32 @@ monogenic counterexample. The original 19 source files are unchanged.
 
 Terminal `RankFiveSuttlesOriginal.no_suttles_subquotient`.
 No fresh public-checkout replay or independent external kernel claimed.
+
+
+## Square-zero ideal of dimension at most three over an algebraically closed field (eighteen additional modules)
+
+Let K be an algebraically closed field of characteristic different from two and three. Let V be any finite-dimensional K-vector space with a genuine commutative bilinear multiplication, multiplicative linear weight and a monogenic weight-one generator E; assume principal train rank at most five. Suppose a native submodule S of the weight-zero ideal N has dimension at most three, is E-stable, has S*S=0 and contains N*N. Then there is a Gonshor canonical basis of the original ambient algebra, preserving the chosen E. The native proof constructs a complement of S inside N and transports the full genetic flag back from the split coordinates. This is a condition on the dimension of S, not on the dimension of the whole weight-zero ideal or its codimension; no hypothesis that the ambient is initially split or explicitly coordinated is needed. The native proof uses rank-one common invariant flags, three-dimensional nilpotent-pencil normal form and the regular-pencil exclusion, and joins the flag of S with the generated quotient flag. It does not prove the scalar-extension transport of this new subcase from an arbitrary non-closed base field, that every such train algebra admits S, or general Question 5.13. The independent earlier codimension-one result after algebraic closure is unchanged.
+
+The eighteen accepted modules use exactly Lean 4.38.0-rc2/
+f0762daa887268d43a6198ba4c4eed7f8e3ad59b and Mathlib
+b7808c32e98265187e4a9da8ff7380cebbf94efc. Actual 83
+accepted standard-or-subset reports include 12 separate split-field
+audit statements followed by ten final arbitrary-ambient audit
+statements. The latter rechecks four earlier controls. Successful worker
+time 73.135 s (all attempts
+191.398 s), peak 1207 MiB,
+20 real failed diagnostic attempts retained privately.
+Controls include a genuine rank-one operator, a bad cyclic orbit, a
+nonzero regular nilpotent matrix and a lower-pencil non-triangularity
+witness. These are exact operator controls, not global algebra
+classification witnesses. All preceding 25 source bytes unchanged.
+
+- Source-only archive 56674616599ef0a186fcf73fb2949e0a3a1dcb7c0b07e9c175d7ec5ff0eb94c5; full native qualification 3fd9c9a483c6406f4f62ffa7e7a128d7acde688246f2d049771ac9561803c5d6; exact qualification receipt 11fd8c85cf12a99ad61806d4b0fff426af01a7e6eff03bd8a22de76f101645d5.
+- Eighteen-module source archive manifest 6cc74a8098494eb61e38fcf690212f92de6d2b7b2d77acd7ed526cc09c6a9b17; full archive manifest 5b1063fc8e8bd222c29e49eb462641f6925957bc55bb48c2c3706897d51a69b8; accepted order d11156d86b9a50534b94c7161a699fdce556b4653656351013a0318258bb7283.
+- Terminal source 12fb61185a25ca347acb8952de09a9a9e4bec925fbc135d0d38a8f7e6215603a; native object 42e953d4e90c21ae06849bc2bb9ebfa42ba7e7e53789606b98fad05a9d9e93ba; accepted log 5c271448d63681134e70d4a5f1301b68309adbe7304a163e54c9cc34cab5e075.
+- Split-field audit source 2eeb49c2fc6a2037de7061b3a1be65d8fe7f407c6165cadb6351cccda5fa0071; native object bdefd65c82f0605bb3f27d7b1c4166d009a14d45c99581104a7136035e53db54; accepted log b77c1b4f5ee6cbea0bee9d948f2765bfb4d6d380fa1a1d11f12071c36a9c09ee.
+- Original ambient independent audit source a5e2c18ea7d3baa1a4d602632967663d28fa4bde32e0b66151c079dd6fc23017; native object f84fd67e37196d36c41773dff3ca3847cb15e867a50e5b0523f8a0f79650430f; accepted log 2377f56cd6c2ac115752b95e8dea1fab1f14cc5241a5a737569d07f238a251d4.
+- Combined precise 43-source public manifest 2cbbc9aa33c72997ddcd6ae2d11de72dccf7a8232db49b75afeafc534df68bf1.
+
+Terminal `RankFiveDimThreeOriginal.original_genetic_closed`.
+No fresh public-checkout replay or external kernel qualification claimed.

@@ -191,3 +191,5 @@ The native LinearSelection 100 theorem constructs an actual ordinary comparison 
 [Linear selection and unconditional interval screening](../../lean/p020-matchcount/MatchLinearTerminal.lean), [endpoint integer modulus](../../lean/p020-matchcount/MatchEndpointEpsilon.lean), [exact worst feasible optimum existence and modulus](../../lean/p020-matchcount/MatchWorstExact.lean), [independent controls](../../lean/p020-matchcount/IndependentLinear.lean).
 
 Classical prior: Blum, Floyd, Pratt, Rivest and Tarjan, [Time bounds for selection](https://doi.org/10.1016/S0022-0000(73)80033-9), JCSS 7 (1973), 448-461, established linear comparison selection. The native constant-100 median-of-five verification is not a claim of discovering the classical algorithm or improving its known constants. The endpoint application is the specific scoped result.
+
+- [Exact small matching-count selection depths and rank-two comparison bounds, v0.5 (PDF)](v0.5/paper.pdf) · [version and sources](v0.5/VERSION.md).

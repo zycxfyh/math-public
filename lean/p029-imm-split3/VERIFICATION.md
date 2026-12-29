@@ -1,4 +1,24 @@
-# Native verification
+# Verification
+
+## Arbitrary-field extension
+
+The 12 files in [FIELD-SHA256SUMS](FIELD-SHA256SUMS) were compiled
+against the original 35-module base with the pins below. A separate Lean
+import checked 43 declaration names, defining modules and exact axiom sets.
+The proof export for these 43 declarations and their dependencies was
+145,692,095 bytes. LeanChecker accepted the export using Lean's own kernel.
+All 43 reports list `propext`, `Classical.choice` and `Quot.sound`.
+
+[FieldAudit](FieldAudit.lean) restates the endomorphism image condition.
+It proves that any exhaustive family of valid, pairwise inequivalent
+representatives has the claimed size. Separate checks specialize the
+count to field orders 2, 3 and 4 and reject 1,479 at order 4.
+
+The [public catalogue](../formalization.yaml) retains the two original
+targets and adds all 43 checked declarations. The GitHub PR workflow
+replays their combined closure. Export size can change with the target list.
+
+## Original binary catalogue
 
 - Lean 4.35.0 (eb6cafb7290e8bd5f2937522d8d804f58f02bafc).
 - Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.
@@ -23,5 +43,6 @@
 'P029.AuditOriginal.dual_middle_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-Fresh public-checkout replay and external checker runs have not
-been performed.
+The [public binary replay](https://github.com/zycxfyh/math-public/actions/runs/52496388634/job/162407139378)
+checked both original catalogue targets from source. The archive digests
+above refer to the original binary release.

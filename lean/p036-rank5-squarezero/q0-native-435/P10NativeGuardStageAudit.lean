@@ -1,0 +1,32 @@
+import P10NativeGuardGeneration
+import P10NativeGuardCoefficients
+import P10NativeGuardRepeatedHalf
+import P10NativeGuardDistinctPaths
+import P10NativeGuardWordFinish
+import P10NativeFormalPencil
+import P10NativeNonmonogenicControl
+#check P10NativeGuardGeneration.actual_generated
+#check P10NativeGuardRepeatedEps.repeated_epsilon_gaps
+#check P10NativeGuardRepeatedHalf.repeated_half_length_three
+#check P10NativeFormalPencil.shifted_corner_assembly
+#check P10NativeNonmonogenicControl.bad_not_generated
+#print axioms P10NativeGuardGeneration.lift_not_mem
+#print axioms P10NativeGuardGeneration.normalize_lift
+#print axioms P10NativeGuardGeneration.actual_generated
+#print axioms P10NativeGuardCoefficients.actual_A3_w
+#print axioms P10NativeGuardCoefficients.source_coeffs
+#print axioms P10NativeGuardCoefficients.operator_coeffs
+#print axioms P10NativeGuardRepeatedEps.repeated_epsilon_gaps
+#print axioms P10NativeGuardRepeatedHalf.repeated_half_length_three
+#print axioms P10NativeGuardDistinctPaths.seed_four_paths
+#print axioms P10NativeGuardDistinctPaths.three_gaps
+#print axioms P10NativeGuardDistinctPaths.root_power_seed
+#print axioms P10NativeGuardWordFinish.guards_of_gaps
+#print axioms P10NativeFormalCancellation.formal_corner_zero
+#print axioms P10NativeFormalPencil.seed_derivative
+#print axioms P10NativeFormalPencil.seed_square
+#print axioms P10NativeFormalPencil.shifted_corner_assembly
+#print axioms P10NativeNonmonogenicControl.bad_except_gen
+#print axioms P10NativeNonmonogenicControl.bad_not_generated
+#print axioms P10NativeNonmonogenicControl.bad_word3
+#print axioms P10NativeNonmonogenicControl.bad_seed2

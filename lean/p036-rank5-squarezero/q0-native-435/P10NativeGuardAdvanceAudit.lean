@@ -1,0 +1,23 @@
+import P10NativeGuardOriginal
+import Q0NativeWitnessRecurrence
+noncomputable section
+open Q0Native
+#check P10NativeGuardOriginal.original_plenary_rank_at_most_ten
+#check P10NativeGuardOriginal.original_nonzero_plenary_annihilator_ten
+#check P10NativeGuardOriginal.original_generator_guards
+#check P10NativeGuardPencilTransport.actual_formal_P2
+#check P10NativeGuardRepeatedResult.repeated_guards
+#check P10NativeGuardDistinctResult.distinct_guards
+theorem p10_q0_actual : PlenaryAt Q0NativeWitness.m Q0NativeWitness.weight 10 :=
+  P10NativeGuardOriginal.original_plenary_rank_at_most_ten
+    Q0NativeWitness.m Q0NativeWitness.weight Q0NativeWitness.E Q0NativeWitness.n0 Q0NativeWitness.S
+    Q0NativeWitness.conditions (by norm_num) (by norm_num)
+    ⟨Q0NativeWitness.p,Q0NativeWitness.p_idempotent.1,Q0NativeWitness.p_idempotent.2⟩
+#print axioms P10NativeGuardOriginal.original_plenary_rank_at_most_ten
+#print axioms P10NativeGuardOriginal.original_nonzero_plenary_annihilator_ten
+#print axioms P10NativeGuardOriginal.original_generator_guards
+#print axioms P10NativeGuardPencilTransport.actual_formal_P2
+#print axioms P10NativeGuardRepeatedResult.repeated_guards
+#print axioms P10NativeGuardDistinctResult.distinct_guards
+#print axioms Q0NativeWitnessRecurrence.exact_plenary_rank
+#print axioms p10_q0_actual

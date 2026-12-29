@@ -42,3 +42,9 @@ Twelve-module idempotent-subclass increment (293 exact accepted native modules i
 ## Separate 4.35 zero quotient multiplier recurrence theorem
 
 [Standalone native projection](q0-native-435/README.md) uses independent exact Lean4.35.0/Mathlib56a0058 literal original-equivalent definitions, three proof modules plus independent audit; no cross-version import or old object reuse. Sharp plenary recurrence index 5 under zero quotient multiplier and actual weight-one idempotent, with rational six-coordinate witness. Not a coordinate degree result or 4.38 namespace bridge.
+
+## Standalone literal recurrence upper ten (4.35)
+
+For literal original-equivalent Q0Native.Conditions (monogenic commutative baric algebra of principal rank at most five, stable square-zero codimension-one W containing weight-kernel products), characteristic different from two and three and existence of an actual weight-one idempotent, the original PlenaryAt index 10 upper bound now holds, starting at x at index zero. In the nonzero quotient case an explicit monic polynomial of degree ten annihilates every weight-one plenary sequence. The two formerly conditional operator/seed word guards are derived from the original hypotheses, including normalized p-chart, distinct/repeated quadratic tail or no-crossing cases, and transport to the original generator and quotient lift. In the zero quotient case the prior same-pin upper five and rational sharp index-five witness remain. This is a recurrence-index result, not a coordinate-degree result, and does not establish sharpness at ten or an unrestricted result.
+
+[Same independent q0 / P10 native proof project](q0-native-435/README.md), [original unconditional scoped terminal](q0-native-435/P10NativeGuardOriginal.lean). No cross-version imports.

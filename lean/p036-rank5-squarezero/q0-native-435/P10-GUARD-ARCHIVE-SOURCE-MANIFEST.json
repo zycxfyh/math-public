@@ -1,0 +1,46 @@
+{
+  "P10-GUARD-STAGE-RECEIPT.json": {
+    "bytes": 21117,
+    "sha256": "0306a66680e6db1139f3bdceb4e27e473d16be7dcf3d8d79880b4a1ac6c8f58b"
+  },
+  "P10NativeFormalCancellation.lean": {
+    "bytes": 7612,
+    "sha256": "1791c5fecfd26e5b8bd356677e1184283eaee77f7c204dbceb2cb6ec74e5cb9e"
+  },
+  "P10NativeFormalPencil.lean": {
+    "bytes": 6411,
+    "sha256": "4d740b0d8759860212beb99ecd5d6a696140e077613a1266a4d12dbe81184b64"
+  },
+  "P10NativeGuardCoefficients.lean": {
+    "bytes": 5664,
+    "sha256": "a9e2564011bc84254398f9e7d6553cbe060ce187f6ebfefd6e361d17a81bfd2c"
+  },
+  "P10NativeGuardDistinctPaths.lean": {
+    "bytes": 8502,
+    "sha256": "854f58203f66f3153b4cfcb11fad85f27212ec97af4e2252259e7e3fe76e45b1"
+  },
+  "P10NativeGuardGeneration.lean": {
+    "bytes": 9194,
+    "sha256": "ffcd34c7a3022964babcd142f1fa9aa67d54ee9d443e1cce06f84cb52a434ce1"
+  },
+  "P10NativeGuardRepeatedEps.lean": {
+    "bytes": 7544,
+    "sha256": "fddbd23cbe6584e65cd7b8f5f6a670dfd2d62e53102574b8ec800843b3c3372f"
+  },
+  "P10NativeGuardRepeatedHalf.lean": {
+    "bytes": 12106,
+    "sha256": "5a62bf32bc97326a7982924723fc5a29596651d74bd86bcacf709d3075352716"
+  },
+  "P10NativeGuardStageAudit.lean": {
+    "bytes": 1630,
+    "sha256": "229a178f9a5e25b425fe152369d00fb4308fa9c1b9814608df0ef9800e7b5f3c"
+  },
+  "P10NativeGuardWordFinish.lean": {
+    "bytes": 5674,
+    "sha256": "a265e670f7a385ba70d26724063cc8a3519aea841a6a6f5f2a076e638bb6270e"
+  },
+  "P10NativeNonmonogenicControl.lean": {
+    "bytes": 5625,
+    "sha256": "4d188fb1011b64c0fabd0d973edcf957984c1790f3a9ff8caf43c48b4feeb39a"
+  }
+}

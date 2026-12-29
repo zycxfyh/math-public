@@ -1,0 +1,6 @@
+import P10NativeGuardNegativeAudit
+-- INTENTIONAL RED TEST. Compile separately and require exit nonzero.
+open Q0NativeWitness P10NativeNonmonogenicControl
+example : (bad n0 (bad n0 (bad n0 n0))).2.2 3=0:=by
+  rw [bad_seed2]
+  norm_num [z,Pi.smul_apply,smul_eq_mul]

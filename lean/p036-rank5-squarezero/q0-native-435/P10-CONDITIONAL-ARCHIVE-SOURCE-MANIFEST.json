@@ -1,0 +1,50 @@
+{
+  "P10-CONDITIONAL-RECEIPT.json": {
+    "bytes": 21364,
+    "sha256": "2f2dcccb57080465603a644866dad0e900c89f1c764916c38aebe4460b0dbd2a"
+  },
+  "P10NativeChart.lean": {
+    "bytes": 8797,
+    "sha256": "ef99410c9a1634273b98388b97587c136ae0135ea88964ff7a4270543cc8b8cd"
+  },
+  "P10NativeConditionalAudit.lean": {
+    "bytes": 1023,
+    "sha256": "7af0b15ffad91bea3ae04c494f86ebb861f1b334afd337a41ab50efb145d073a"
+  },
+  "P10NativeConditionalOriginal.lean": {
+    "bytes": 6138,
+    "sha256": "19fdf626194749606cb71214cb05b1e86b613f9715835ac64b68f4a69345aefc"
+  },
+  "P10NativeCore.lean": {
+    "bytes": 2256,
+    "sha256": "d72462533082430b4af020ed094163b3865203cb5498fb7079e5fa1c83b8f4cd"
+  },
+  "P10NativeFeature.lean": {
+    "bytes": 9387,
+    "sha256": "e5a2d61ef4b6ec8176b89d1fd81b8f546892578a7df48e0d0901ec09d2d43028"
+  },
+  "P10NativeLocalAlgebra.lean": {
+    "bytes": 9216,
+    "sha256": "de0215847740cca6b493c5a2902f9fac7ec1e3e5a80e8fed304cfbe689a9abcf"
+  },
+  "P10NativePair.lean": {
+    "bytes": 5228,
+    "sha256": "dfa8bc91f48c31053c5a56ca84050aa097a18f791d125b18eba245cc2ac035e7"
+  },
+  "P10NativeTen.lean": {
+    "bytes": 5334,
+    "sha256": "591c77b3ca9903be1c0fbcf6d4f5a43c48264eba73d16b2c43480a6edd2a7019"
+  },
+  "P10NativeTenLocal.lean": {
+    "bytes": 7056,
+    "sha256": "57a2f255b2e86df6c1c7ca02ded5a28f0a867ce1e856171a7093dfe0f0bb1f09"
+  },
+  "P10NativeTrainBridge.lean": {
+    "bytes": 6365,
+    "sha256": "d2cbf70b29cfc6a6f8d886aab45a4f5d89176b92e2a2c0106ece2d46889d11c9"
+  },
+  "P10NativeTriangular.lean": {
+    "bytes": 4217,
+    "sha256": "ffa198e53cc6cbc7dc5e8ef8993b723d91553524b1011e991ce7149203216c90"
+  }
+}

@@ -1924,6 +1924,62 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: MatchingCount.SelectionLift.linear_select_100
+    file: p020-matchcount/MatchLinearTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.SelectionLift.unconditional_interval_screen
+    file: p020-matchcount/MatchLinearTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.SelectionLift.endpoint_epsilon
+    file: p020-matchcount/MatchEndpointEpsilon.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.SelectionLift.worst_exact_exists
+    file: p020-matchcount/MatchWorstExact.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.SelectionLift.endpoint_worst_modulus
+    file: p020-matchcount/MatchWorstExact.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.SelectionLift.endpoint_modulus_exists
+    file: p020-matchcount/MatchWorstExact.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.SelectionLift.above_base_control
+    file: p020-matchcount/IndependentLinear.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.SelectionLift.endpoint_modulus_control
+    file: p020-matchcount/IndependentLinear.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

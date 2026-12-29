@@ -115,3 +115,14 @@ MatchCandidateSet.lean
 MatchGroupCompose.lean
 MatchIntervalScreen.lean
 IndependentGroupScreen.lean
+MatchLinearBase.lean
+MatchLinearPartition.lean
+MatchMedianFive.lean
+MatchPivotBounds.lean
+MatchLinearRecurrence.lean
+MatchLinearFinish.lean
+MatchLinearTerminal.lean
+MatchEndpointGap.lean
+MatchEndpointEpsilon.lean
+MatchWorstExact.lean
+IndependentLinear.lean

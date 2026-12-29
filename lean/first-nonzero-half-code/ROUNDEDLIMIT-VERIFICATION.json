@@ -1,0 +1,144 @@
+{
+  "status": "VERIFIED_NATIVE_INDEPENDENT_IMPORT",
+  "scope": "For an abstract fixed-length Coding n, any real positive mesh sequence h with h<=H and h->0, nonnegative constants a,b, and the stated exact lower and upper lattice-comparison hypotheses, the actual rounded family has compact-contained point evaluations and one common U<=atTop with simultaneous pointwise limit g. The limit sends the origin to zero, all coordinates are nonnegative, and exact metric inequalities a*signedL1(x,y)<=l1(g(x),g(y))<=b*signedL1(x,y) hold for every real tuple pair. Finite L1 zero iff equality, signed L1 zero iff global + or - and continuity of these functions are separate proven prerequisites. A positive lower constant is still required for orbit exactness/inverse conclusions. No existence of such abstract coding, limit surjectivity, covering argument or universal nonexistence follows by itself.",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean_binary_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+  "prior_public_commonlimit_commit": "a3ce75f9fb8641e2a449c2d7f72feb2129541fc3",
+  "prior_source_object_pairs": {
+    "HLHalfAudit": {
+      "source_sha256": "049208751b552022a9ff263b0214ea1e6ca155331d404fc0ed3e0f8aa6450a05",
+      "object_sha256": "1549cd8328c0c90188cab850e4f499557c39fd5ee816eb4078a2bdf560dda129"
+    },
+    "HLHalfCompare": {
+      "source_sha256": "bbc1e5593accd775960e3fad317a359a9f275202811645513e0c9592be85ccac",
+      "object_sha256": "6317593999f6b032cee83fee0a919f59eb2d5d53de3fafc81ca0cbed89d9cac9"
+    },
+    "HLHalfCore": {
+      "source_sha256": "fcbc1b893883780b531f4da66906921b2ab157a4f245729b7c830aab5e00e24e",
+      "object_sha256": "e441fd47e6c0586bd8a919335028194980169b62410075cd4e72af3b4fdc7c51"
+    },
+    "HLHalfInverse": {
+      "source_sha256": "65bed4479abec7eedf74c85d8887f32f55bebc0c94e0d7d4747947581b08c95d",
+      "object_sha256": "18ed526966ac700925db95a42b1a4db064b3e8b51d3bb6f76a7cfd588183c2c3"
+    },
+    "HLHalfInverseMetric": {
+      "source_sha256": "c6c9f3b0fc01aa7f461a4ac190593e6ad8aa47bb9d2d45eb3979c1b49b901ad4",
+      "object_sha256": "f3efbf3f4dba7728ad4ebe2ac6b9b696c0df27be73bfc4b9a39d273974043071"
+    },
+    "HLHalfMetric": {
+      "source_sha256": "2d6d74b04c2a1dbfbdeb4a5c0d1b504cbca97b64e1a5005f3f1ca706db726005",
+      "object_sha256": "0d90906f7bc3d7e3e888e56d1895ab2061345f09fcc30b5fc157e6e39868cef4"
+    },
+    "HLHalfResult": {
+      "source_sha256": "2be7b76ac6515aa627753f98bf81b10d31b0f24554dde1222ce40bc3242ed5ff",
+      "object_sha256": "af7d5e2c3fe90a3c62c4839314cc1d597841826290d25e5ae530d0ded2895d38"
+    },
+    "HLOrbitFiber": {
+      "source_sha256": "b3dec6f65f77b89fa46e0192071a8000174363157fd41b9ca2f235d90a20178a",
+      "object_sha256": "ee2099d4d194151c478aa5c153212340acea2c47c4554145726c377eb909b34c"
+    },
+    "HLOrbitRound": {
+      "source_sha256": "26d2cfd5b7df18819dbfd7f89fde1efc73a45755dffd1447313f155896eb55c5",
+      "object_sha256": "2b7c083d9a18f5eaf4ba82c351000de68eedd648f72676ab3d688efbe3324019"
+    },
+    "HLOrbitAudit": {
+      "source_sha256": "c1ad4b211ac7aeedd66ea48f93fbbeaa1f495bf8cf242e1d8d9695a3b28af8a8",
+      "object_sha256": "f317a964b3e78ce8a509a71eaa251c835458908431e7feab11bf61ec1a59e05d"
+    },
+    "HLOrbitLattice": {
+      "source_sha256": "b3dd3a045e5fe037dc592f711bdb577c181591aeb9b9ac6ddeeeb82b9993bcc1",
+      "object_sha256": "23ce195de9bb1bda44caa50cc58b4c54e953700747909e563816ad8ed07ffb64"
+    },
+    "HLOrbitScaled": {
+      "source_sha256": "9fb9a8847f704aede4dbef85879a0e3bc785805880cbf0618e95e4b7a3e970b0",
+      "object_sha256": "8de2402d463dcb5870837e2d3614f216369714e84037a39f14372be1d91bf9da"
+    },
+    "HLOrbitPreimage": {
+      "source_sha256": "b9d00d093e49f34e4d8f8516f3ce3fc95df522a9add96235bc54409673a31418",
+      "object_sha256": "96ebd404bf3fddc55b0b8fccf1585d9a0fb46f83dad5bcadf43bae8a88a04ae3"
+    },
+    "HLOrbitGridAudit": {
+      "source_sha256": "b78510c47a718ebd435cc658243bb30d7a9e8f920d2b68e5f988c5a5a0084168",
+      "object_sha256": "c803aefeb035e1efcf2b060157f84c72430cf18393d79117e9676947e348c5a0"
+    },
+    "HLOrbitCommonLimit": {
+      "source_sha256": "50b4fcd8b69e22771a22b6d5c4dca4081662b98c3527f780bc5d0490061c3135",
+      "object_sha256": "318fae01f85f731b8a395a3d52f176e5112614d1df52915cf8557a3bb943781e"
+    },
+    "HLOrbitCommonLimitAudit": {
+      "source_sha256": "44eb67a66141413e33904f1406abd5d80f4bc31fb1a1961a91ab43fed2a7961f",
+      "object_sha256": "269257989bc52b7060f833641328f6f449af17fdd6226a54590b307fb666ba3b"
+    }
+  },
+  "old_recompiled": 0,
+  "source_archive_sha256": "165209ec01369f2175c8367ed15d99766c55f8c17aaf4743523d1b55e4aa7d50",
+  "full_archive_sha256": "797d4113942677fa35b1d8a7578301a87a7e3c586b42f9be3c4490e8aaca54e8",
+  "original_receipt_sha256": "fe957c998df963e216fbc89dcbfab4602bdfeb47a1e2b31faea2322e197d57fd",
+  "source_manifest_sha256": "bc3a98521b4fc99048befa23ed575fe971a75f8e6d48c527e2f676468f65c3cd",
+  "accepted": {
+    "HLOrbitTupleLimit": {
+      "module": "HLOrbitTupleLimit",
+      "attempt": "attempt1",
+      "exit": 0,
+      "wall_s": 8.615,
+      "sampled_peak_kib": 2112160,
+      "peak_kib": 2128128,
+      "min_available_kib": 9275428,
+      "stop": "",
+      "source_sha256": "d6b149b01b0524a34f8a88704bd81fb75558f95c3a799abf2c4675be63716a25",
+      "log_sha256": "da7659c9e657116f505c1d7e4f4ae8c8f6a7a11631f2db66c8d0458cef7aadce",
+      "object_sha256": "943069d95206ba081df1e11c43a118740c4c216650aee02937623f971c2b4b7e"
+    },
+    "HLOrbitLimitBounds": {
+      "module": "HLOrbitLimitBounds",
+      "attempt": "attempt1",
+      "exit": 0,
+      "wall_s": 2.205,
+      "sampled_peak_kib": 2132460,
+      "peak_kib": 2145164,
+      "min_available_kib": 9264896,
+      "stop": "",
+      "source_sha256": "b565fd5e98bcdcc2faf5c0b40831bd02b0f052cb20fa947e4cbdbcb9810e9e96",
+      "log_sha256": "1e348ae20f8a7cbc3c90603f53a5377e43b89c711cba98b2b0cf22675cf82189",
+      "object_sha256": "65aff4a5eb25f01d4de0feb8bdf2b2f0f8707146daf6a76ae478359eb347c5cc"
+    },
+    "HLOrbitLimitAudit": {
+      "module": "HLOrbitLimitAudit",
+      "attempt": "attempt1",
+      "exit": 0,
+      "wall_s": 1.803,
+      "sampled_peak_kib": 2122196,
+      "peak_kib": 2130468,
+      "min_available_kib": 9269912,
+      "stop": "",
+      "source_sha256": "5719ea0633994446d9c8c24778d51fd231450c6b67d4ed238b620db70facf85a",
+      "log_sha256": "aa2d7d8d1d6c745aff00a4d82633db271a6530465acb2ada9133cdf7ca6cd33b",
+      "object_sha256": "047aad01b43f8e79b1768db71717f9d8271eec24a0639c090a710ed7958f58d1"
+    }
+  },
+  "rejected": {
+    "module": "HLOrbitLimitRed",
+    "attempt": "attempt1",
+    "exit": 1,
+    "wall_s": 1.603,
+    "sampled_peak_kib": 2115744,
+    "peak_kib": 2117400,
+    "min_available_kib": 9282820,
+    "stop": "",
+    "source_sha256": "cac43c9d4f19128dc3400e5c7145f63c9c5aed58d67a74e8bb665f6d8b26e5e6",
+    "log_sha256": "dacac4d2bd0ea3c19c64bab5bf7b2d809db96fc0619155f44b40b30e5a435764",
+    "object_sha256": null
+  },
+  "independent_audit_sha256": "aa2d7d8d1d6c745aff00a4d82633db271a6530465acb2ada9133cdf7ca6cd33b",
+  "fresh_axiom_reports": 11,
+  "all_green_axiom_reports": 22,
+  "positive_controls": 3,
+  "negative_controls": 1,
+  "build_order": [
+    "HLOrbitTupleLimit",
+    "HLOrbitLimitBounds",
+    "HLOrbitLimitAudit"
+  ],
+  "projection": "Three accepted source modules, exact raw qualified bytes. Historical candidate comments superseded by actual native receipt. Rejected attempts privately retained; sixteen old HL source/object pairs matched immutable earlier native receipts. No old dependency recompilation."
+}

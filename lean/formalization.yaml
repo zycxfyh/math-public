@@ -5720,6 +5720,48 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: HLHalf.TupleLimit.compact_box
+    file: first-nonzero-half-code/HLOrbitTupleLimit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.TupleLimit.signedL1_eq_zero_iff
+    file: first-nonzero-half-code/HLOrbitTupleLimit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.TupleLimit.tendsto_signedL1
+    file: first-nonzero-half-code/HLOrbitTupleLimit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.LimitBounds.rounded_family_compact
+    file: first-nonzero-half-code/HLOrbitLimitBounds.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.LimitBounds.rounded_limit_bounds
+    file: first-nonzero-half-code/HLOrbitLimitBounds.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.LimitBounds.common_rounded_limit
+    file: first-nonzero-half-code/HLOrbitLimitBounds.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

@@ -14,3 +14,6 @@ HLOrbitPreimage
 HLOrbitGridAudit
 HLOrbitCommonLimit
 HLOrbitCommonLimitAudit
+HLOrbitTupleLimit
+HLOrbitLimitBounds
+HLOrbitLimitAudit

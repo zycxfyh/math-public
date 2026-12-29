@@ -4132,6 +4132,48 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: SparsePartition.RealPower.three_outer_exact
+    file: p065-bipartite-profile/ProfileK3OuterSix.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.three_cross_exact
+    file: p065-bipartite-profile/ProfileK3CrossSix.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.three_large_exact
+    file: p065-bipartite-profile/ProfileK3LargeSix.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.three_large_normalized
+    file: p065-bipartite-profile/ProfileK3AsymptoticSix.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.three_high_power_asymptotic
+    file: p065-bipartite-profile/ProfileK3AsymptoticSix.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.center_exact_six
+    file: p065-bipartite-profile/IndependentK3SixAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

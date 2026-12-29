@@ -1,0 +1,113 @@
+{
+  "schema": "p065-k3six-qualification-v1",
+  "toolchain": "Lean 4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "accepted_modules": [
+    {
+      "module": "ProfileK3SupportSix",
+      "elapsed_s": 7.044,
+      "peak_rss_kib": 2879936,
+      "exit": 0
+    },
+    {
+      "module": "ProfileK3GridSix",
+      "elapsed_s": 5.332,
+      "peak_rss_kib": 2892184,
+      "exit": 0
+    },
+    {
+      "module": "ProfileK3OuterSix",
+      "elapsed_s": 4.432,
+      "peak_rss_kib": 2886060,
+      "exit": 0
+    },
+    {
+      "module": "ProfileK3CrossSix",
+      "elapsed_s": 7.794,
+      "peak_rss_kib": 2901172,
+      "exit": 0
+    },
+    {
+      "module": "ProfileK3GapSix",
+      "elapsed_s": 5.383,
+      "peak_rss_kib": 2904172,
+      "exit": 0
+    },
+    {
+      "module": "ProfileK3LargeSix",
+      "elapsed_s": 11.757,
+      "peak_rss_kib": 2924896,
+      "exit": 0
+    },
+    {
+      "module": "ProfileK3AsymptoticSix",
+      "elapsed_s": 9.698,
+      "peak_rss_kib": 2912172,
+      "exit": 0
+    },
+    {
+      "module": "IndependentK3SixAudit",
+      "elapsed_s": 3.93,
+      "peak_rss_kib": 2880756,
+      "exit": 0
+    }
+  ],
+  "accepted_seconds": 55.37,
+  "max_peak_rss_kib": 2924896,
+  "fresh_named_axioms": 67,
+  "fresh_audit_sha256": "22c8afa70805b4c34c4a8fc68e8c3c8202064e31b72a6d4564bf8e4347288c6a",
+  "old_modules_unchanged": 35,
+  "old_archive_sha256": [
+    "e00e4a6f0ef9ce94b2d30e83214adeda14ae77c848a49a44e8846c398b937974",
+    "405584727645629fd923a2e19b8cf19d66b3343a1c32d8b3f26a16060296fef0",
+    "634e6b44c2237791a97d0efd2655afb5f555af3f065b4ad1f6a0c058c36c6083",
+    "79ac92a31e499bcaee47e3415de5c6b3b1dfa123ef4667806820519d0cdadc4c"
+  ],
+  "controls": {
+    "positive": [
+      "p6 m8 exact 6089617",
+      "p6 m16 exact 27680640625"
+    ],
+    "negative": [
+      "p6 m24 central gate false",
+      "p6 m24 actual original graph maximum differs from outer candidate",
+      "p6 m5 endpoint gate false"
+    ]
+  },
+  "source_sha256": {
+    "ProfileK3SupportSix.lean": "576dd71f862c728768bdeb81e3a027f05f75fd70915976312d165b1525d50dd3",
+    "ProfileK3GridSix.lean": "71ad8f7d03e0c4728c8961e4bd2e8f5973ee1c826ef38237bc148eacbaf0dde1",
+    "ProfileK3OuterSix.lean": "2b461ae5a889f7b787b66daa6d524701cdbbfd57ef59134600037e22f3d6ec7e",
+    "ProfileK3CrossSix.lean": "31f047eae698c403a2a79ff39d74548618304b900a360bc65f62648fbb4a9b75",
+    "ProfileK3GapSix.lean": "9ff909f38ade3a50033def78c6df4848a91be76e5125bf659870beb4e6cebee4",
+    "ProfileK3LargeSix.lean": "d7896bb407523fff951819017f4b616bdfc1c7f465b9a885c8ab818dd7dbf118",
+    "ProfileK3AsymptoticSix.lean": "3c8c9bbe7181ea221bfa2dd147a12ddb278522610ce9e6522c9b47b18c73f759",
+    "IndependentK3SixAudit.lean": "dbeea8aa718c52a3445502e66d5da89f1a88e2c8831b18e9b223a383fbee7d06",
+    "K3SixFreshAxiomAudit.lean": "f884e856700a0cf988bfa87ef535e6b251e4a224a94e579c3cc0a91263ad47cb",
+    "K3SIX-ORDER.txt": "539be09944ebc10b56940c899b9f22eb8e3b97975a883edff5c000033528e69b",
+    "K3SIX-SCOPE.md": "b471cc43d720ea1a01eb64e02fa9a9c82cd637c450f0d1e0d97222dc8f72e52e",
+    "run-k3six.sh": "2b442f445052977538e2c2a2d9e5ee29c866702858bfa25f20342eb68b6664c8",
+    "K3SIX-CANDIDATE-SHA256SUMS": "b089f76c16742a8be73c5b2fe3870584e678046b8d26defaef7bcb122b4f540c",
+    "SHA256SUMS": "6555521462a208daec1f337a54098d7ffe061cf36c3c63a08e15c716d0ec09b1",
+    "ANALYTIC-SHA256SUMS": "9e9b03a83850908e145b11f8304fbdc7783e9385c7f6df92d63103b69df4c6cc",
+    "REALPOWER-SHA256SUMS": "1b3bfea55ed66994c388db8d32fd56da49cba224118bd414d8c8fb3c855ec20c",
+    "SATURATION-SHA256SUMS": "7c0ab44f4097fa7dfb086a313bd90e7132407cd030d54c6bf6660dcc48b21533"
+  },
+  "object_sha256": {
+    "ProfileK3SupportSix.olean": "c0a675e114a996aace25f51fc5e7e8ccf2f63d24495b9b3f03962f13ee96a2d5",
+    "ProfileK3GridSix.olean": "e0c3545dc2fa4f3c906bfc7630f53f9c48c7eebdba09bac52d44562106be05bd",
+    "ProfileK3OuterSix.olean": "d13a38f6f2c8c07d529af0eac3d41f6d76d7da87ee46b3ded3b1d445e1313abc",
+    "ProfileK3CrossSix.olean": "26652f30dbb1224c474449ee6fad3e1faf1f71b3124fc1bb676d8e032ef16d72",
+    "ProfileK3GapSix.olean": "7dc75b7aee576ad94c83d9ea7e73d43a20e2dcf80262bd40de85b17d8c76c187",
+    "ProfileK3LargeSix.olean": "a143dbc2da4e9314cd09f2fabbb1b34f045d683f8589cca6e1358fb427ceca55",
+    "ProfileK3AsymptoticSix.olean": "c6930fa40b61555405afdc5cfa4236f5af77b49b3989495f66037aae33eaea5d",
+    "IndependentK3SixAudit.olean": "6969997e7c97e6ce7ce39b061ee3aadabe42f7e47d1511c0b245568f3acc91f1"
+  },
+  "source_archive_sha256": "e47000349acff768a99578c60557987116473b71834578e0e90b9e2f3479ed5b",
+  "full_archive_sha256": "003e1b5581a4e874796efb08b8294f6923539a18a82b6cbacc2153c5540238ae",
+  "original_receipt_sha256": "ed3944145aa7baa6743d65b00bd0fef8e9023442299cd337b12842821ef963a7",
+  "source_manifest_sha256": "8c1e88f66093ab0d9f40db0d93367ebaf27ef415de450303e90a26616e3034e6",
+  "full_manifest_sha256": "d0b5e08ea332f6725afd9130cb02ac6787465b900ada505e2d2c138c99d9da85",
+  "failed_lean_diagnostics": 6,
+  "fresh_audit_source_not_output_object": true
+}

@@ -87,3 +87,7 @@ P036F3PointwiseSequence
 P036F3PointwiseChart
 P036F3PointwiseOriginal
 P036F3PointwiseAudit
+P036F3PointwiseShortKernel
+P036F3PointwiseShortLift
+P036F3PointwiseShortOriginal
+P036F3PointwiseShortAudit

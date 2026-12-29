@@ -5007,6 +5007,13 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: P036F3PointwiseShort.original_f3_plenary_at_most_sixteen
+    file: p036-rank5-squarezero/q0-native-435/P036F3PointwiseShortOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

@@ -1,4 +1,5 @@
 """Select isolated proof trees, verify published checksums and read main results."""
+from collections import Counter
 from dataclasses import dataclass, field
 from functools import cache
 from hashlib import sha256
@@ -105,9 +106,40 @@ def catalog():
     return groups
 
 
-def select(groups, changed):
+CATALOGUE = "lean/formalization.yaml"
+
+
+def result_delta(groups, before, after):
+    """Compare multisets of complete rows. Moves affect both owners."""
+    def rows(doc):
+        return Counter((row["file"], json.dumps(row, sort_keys=True))
+                       for row in doc["status"]["main_results"])
+
+    try:
+        old, new = rows(before), rows(after)
+        changed = (old - new) + (new - old)
+        result = set()
+        for filename, _ in changed:
+            path = LEAN / filename
+            if not path.is_file() or not path.resolve().is_relative_to(LEAN):
+                return set(groups)
+            name = tree(path)
+            if name not in groups:
+                return set(groups)
+            result.add(name)
+        return result
+    except (KeyError, TypeError, ValueError, OSError):
+        return set(groups)
+
+
+def select(groups, changed, catalogue_changes=None):
     chosen = set()
     for path in changed:
+        if path == CATALOGUE and catalogue_changes is not None:
+            chosen.update(catalogue_changes)
+            continue
+        if path == "ci/README.md" or re.fullmatch(r"ci/test_\w+\.py", path):
+            continue  # The plan still runs the complete test suite.
         if path.startswith("ci/") or path == ".github/workflows/lean.yml":
             return set(groups)
         if not path.startswith("lean/"):
@@ -131,7 +163,18 @@ def plan(groups):
             raise ValueError("Missing PR base")
         delta = subprocess.check_output(["git", "diff", "--name-only", "-z", "--no-renames",
                                          base, "HEAD"], cwd=ROOT)
-        chosen = select(groups, delta.decode("utf8").split("\0"))
+        changed = delta.decode("utf8").split("\0")
+        owners = None
+        if CATALOGUE in changed:
+            old = subprocess.run(["git", "show", f"{base}:{CATALOGUE}"], cwd=ROOT,
+                                 stdout=subprocess.PIPE)
+            if old.returncode == 0:
+                try:
+                    owners = result_delta(groups, yaml.safe_load(old.stdout),
+                                          yaml.safe_load((ROOT / CATALOGUE).read_bytes()))
+                except yaml.YAMLError:
+                    pass  # A missing or unreadable base catalogue selects all groups.
+        chosen = select(groups, changed, owners)
     else:
         target = os.environ.get("PROOF_GROUP") or "all"
         chosen = set(groups) if target == "all" else {target}

@@ -9,6 +9,10 @@ on:
         type: string
         required: true
         default: all
+      fresh:
+        description: Ignore previous objects and compile all selected modules from source
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -51,8 +55,25 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Build from source, audit axioms and replay the proof export
+      - name: Restore compiled modules for this group
+        if: ${{ !inputs.fresh }}
+        id: objects
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/lean-build.zip
+          key: proof-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.group }}-${{ github.sha }}
+          restore-keys: |
+            proof-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.group }}-
+      - name: Build changed modules, audit axioms and replay the proof export
         env:
           HOST_KIND: ${{ runner.environment }}
           PROOF_GROUP: ${{ matrix.group }}
+          FRESH: ${{ inputs.fresh }}
+          SAVE_BUILD: ${{ steps.objects.outputs.cache-hit != 'true' }}
         run: /usr/bin/python3 -B -u ci/replay.py "$PROOF_GROUP"
+      - name: Cache compiled modules after successful replay
+        if: steps.objects.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/lean-build.zip
+          key: proof-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.group }}-${{ github.sha }}

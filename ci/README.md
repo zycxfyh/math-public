@@ -11,12 +11,15 @@ GitHub-hosted Ubuntu VMs. The heavy entry point refuses local execution.
   [the catalogue](../lean/formalization.yaml). Documentation outside the proof
   and CI trees needs no Lean job.
 - Changes inside a proof directory select that group. Height-three changes
-  also select height four. The two P070 threshold trees use separate VMs
-  because they have overlapping names. Changes to CI or shared metadata
-  select every group.
+  also select height four. Nested proof trees with their own toolchain,
+  or both a standalone `PIN.txt` and `SOURCE-SHA256SUMS.txt`, use separate
+  VMs. This isolates overlapping P070 module names and keeps the P036
+  standalone Lean 4.35 proof independent of its 4.38 parent. Shared source
+  folders such as P073's `n6` stay with their parent project. Changes to CI
+  or shared metadata select every group.
 - From **Actions → Lean proof replay → Run workflow**, leave the input at
   `all` or enter a directory relative to `lean/`, such as `erdos962-finite`
-  or `p070-connected-six/threshold1204`. A new PR revision supersedes the
+  or `p070-connected-six/threshold648-mod3`. A new PR revision supersedes the
   previous run.
 
 ## Scheduling

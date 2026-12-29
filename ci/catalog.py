@@ -1,5 +1,6 @@
 """Select isolated proof trees, verify published checksums and read main results."""
 from dataclasses import dataclass, field
+from functools import cache
 from hashlib import sha256
 import json
 import os
@@ -18,7 +19,13 @@ NCI3, NCI4 = "nci-height3", "nci-height4"
 HUGHES = "hughes-normal65-onset"
 WANG = "wang-wu-ore-trees"
 MANIFESTS = {"SHA256SUMS", "SHA256SUMS.txt", "SOURCE-SHA256SUMS.txt",
-             "COMBINED-SOURCE-SHA256SUMS", "ANALYTIC-SHA256SUMS", "REALPOWER-SHA256SUMS"}
+             "COMBINED-SOURCE-SHA256SUMS"}
+
+
+def is_manifest(name):
+    # Phase manifests such as K3SIX-SHA256SUMS are active source lists.
+    # Archived *-CANDIDATE-* and *-DEPENDENCIES-* may list private objects.
+    return name in MANIFESTS or re.fullmatch(r"[A-Z0-9]+-SHA256SUMS", name) is not None
 
 
 @dataclass
@@ -30,12 +37,18 @@ class Group:
     copies: list[Path] = field(default_factory=list)
 
 
+@cache
+def independent(root):
+    return ((root / "lean-toolchain").is_file() or
+            ((root / "PIN.txt").is_file() and (root / "SOURCE-SHA256SUMS.txt").is_file()))
+
+
 def tree(path):
     parts = path.relative_to(LEAN).parts
-    # The two P070 derivatives intentionally reuse module and declaration names.
-    depth = 2 if len(parts) > 1 and parts[1].startswith("threshold") else 1
+    # A nested project can select a different compiler or reuse module names.
+    depth = 2 if len(parts) > 2 and independent(LEAN / parts[0] / parts[1]) else 1
     name = "/".join(parts[:depth])
-    if not re.fullmatch(r"[a-z0-9-]+(?:/threshold[0-9]+)?", name):
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)?", name):
         raise ValueError(f"Unexpected proof tree {name}")
     return name
 
@@ -47,7 +60,7 @@ def catalog():
     for f in sorted(LEAN.rglob("*")):
         if ".lake" in f.parts or not f.is_file():
             continue
-        if f.name in MANIFESTS:
+        if is_manifest(f.name):
             for line in f.read_text(encoding="utf-8-sig").splitlines():
                 if not line.strip():
                     continue

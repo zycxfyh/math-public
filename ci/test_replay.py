@@ -5,8 +5,9 @@ from unittest import TestCase
 from unittest.mock import patch
 import subprocess
 
-from catalog import Group, NCI3, NCI4, select
+from catalog import Group, NCI3, NCI4, is_manifest, select
 from replay import audit, consumer, dependencies, run_lean, verify_report
+from toolchain import standalone_version, version
 
 
 class Selection(TestCase):
@@ -22,6 +23,32 @@ class Selection(TestCase):
         folder = "p070-connected-six/threshold1204"
         self.assertEqual(select(self.groups, [f"lean/{folder}/ThresholdAudit.lean"]), {folder})
         self.assertEqual(select(self.groups, ["lean/removed/Foo.lean"]), self.groups)
+
+    def test_nested_project_boundaries(self):
+        parent = "p036-rank5-squarezero"
+        q0 = f"{parent}/q0-native-435"
+        mod3 = "p070-connected-six/threshold648-mod3"
+        ulam = "p073-ulam-n5"
+        groups = self.groups | {parent, q0, mod3, ulam}
+        self.assertEqual(select(groups, [f"lean/{q0}/IndependentAudit.lean"]), {q0})
+        self.assertEqual(select(groups, [f"lean/{mod3}/ThresholdAudit.lean"]), {mod3})
+        self.assertEqual(select(groups, [f"lean/{ulam}/n6/UlamBound.lean"]), {ulam})
+        self.assertEqual(version(parent), "4.38.0-rc2")
+        self.assertEqual(version(q0), "4.35.0")
+
+    def test_unknown_standalone_revision_is_rejected(self):
+        with TemporaryDirectory() as tmp:
+            pin = Path(tmp) / "PIN.txt"
+            pin.write_text("Lean v4.35.0 unknown\nMathlib unknown\n")
+            with self.assertRaises(ValueError):
+                standalone_version(pin)
+
+    def test_phase_and_historical_manifests(self):
+        for phase in ("SATURATION", "CUBIC", "K3SIX", "REALPOWER"):
+            self.assertTrue(is_manifest(f"{phase}-SHA256SUMS"))
+        for historical in ("CUBIC-DEPENDENCIES-SHA256SUMS", "K3SIX-CANDIDATE-SHA256SUMS",
+                           "UPSTREAM_SHA256SUMS.txt", "ANALYTIC-BASE-OBJECTS.sha256"):
+            self.assertFalse(is_manifest(historical))
 
     def test_import_closure(self):
         with TemporaryDirectory() as d:

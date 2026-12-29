@@ -1,5 +1,21 @@
 # Connected six-edge partitions of inflated bipartite cubic skeletons
 
+## Uniform counterexamples from size 646
+
+For every integer $s\ge646$ a finite simple cubic graph exists with both
+3-vertex and 3-edge connectivity and no connected $s$-partition.
+Use $215s$ edges when $3$ divides $s$ and $219s$ otherwise. The two
+constructions share the same partition predicate. Their guards cover
+residues 0, 1 and 2 from 648, 550 and 440 respectively. They miss 645,
+so 646 is the first uniform tail of the combined guards. This leaves
+the optimal threshold open.
+
+See the [proof and attribution](../../lean/p070-connected-six/threshold658/MIXED.md),
+[uniform theorem](../../lean/p070-connected-six/threshold658/Combined646.lean)
+and [explicit partition check](../../lean/p070-connected-six/threshold658/Audit646.lean).
+
+## Six-edge inflation result
+
 For every finite native bipartite cubic graph S, the specified inflation of its edges using the fourteen-vertex/twenty-edge replacement plus two attachment edges admits a partition of its actual native edge set into connected six-edge subgraphs. The partition is an exact bijection from P × Fin 6 onto G.edgeSet with each induced line graph of a part connected. The proof uses finite Hall matching on the cubic incidence structure, aligns three ports at every endpoint, and groups the replacement edges by explicit local tables and edge-intersection chains. It also proves a stronger incidence-form theorem with no simple-graph or connectedness assumption.
 
 This is the sufficient direction complementing Barát, Blázsik, Máčajová and Mazák, [arXiv:2612.40746v1, Section 6](https://arxiv.org/html/2612.40746v1#S6), Lemma 6.2. Their prior necessity is cited, not independently reproduced in this Lean development. Together these give a mathematical characterization of this precise inflation family. The replacement family has two-edge cuts, so the result is not a solution to the original general 3-edge-connected conjecture. A [later external counterexample result](https://itsdavis.com/solved-conjectures/results/connected-edge-partitions/) reports a construction for all s >= 53868; that external formalization is not replayed here. No priority claim.

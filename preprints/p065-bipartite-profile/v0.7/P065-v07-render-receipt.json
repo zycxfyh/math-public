@@ -1,0 +1,75 @@
+{
+  "version": "v0.7",
+  "proof_pin_latest": "9b47a51b5111c77a9211edf65bd1cd4a7bcd694b",
+  "static_master_sha256": "40b1b9e3de150780fecd162e04ad216b12b2106636c0442bfeba26238e942946",
+  "layout_only_edit": "reuse previously verified v0.6 formula wrap",
+  "visual_review": "All 45 pages inspected in six contact sheets; no clipped or overlapping text observed",
+  "native_runs": [
+    {
+      "stage": "pass1",
+      "elapsed_s": 2.422,
+      "returncode": 0,
+      "maxrss_kib_children": 24632
+    },
+    {
+      "stage": "bib",
+      "elapsed_s": 0.032,
+      "returncode": 0,
+      "maxrss_kib_children": 24632
+    },
+    {
+      "stage": "pass2",
+      "elapsed_s": 1.769,
+      "returncode": 0,
+      "maxrss_kib_children": 24632
+    },
+    {
+      "stage": "final",
+      "elapsed_s": 1.723,
+      "returncode": 0,
+      "maxrss_kib_children": 24632
+    }
+  ],
+  "pages": 45,
+  "links": 59,
+  "outside_page": 0,
+  "empty_pages": 0,
+  "latest_pin_urls": [
+    "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/p065-bipartite-profile/IndependentAllShoreFiveHalvesAudit.lean",
+    "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/p065-bipartite-profile/ProfileAllShoreProfiles.lean"
+  ],
+  "labels": 32,
+  "missing_labels": 0,
+  "duplicate_labels": 0,
+  "log_errors_warnings_overfull": 0,
+  "qa_negative_controls": {
+    "nonexistent_pin_absent": true,
+    "wrong_sha_detected": true
+  },
+  "files": {
+    "paper.tex": {
+      "sha256": "8893ca8bc78ed8442ece180ce664557e5d3b3f6171f7fb6383e7dbdb3fe7b89f",
+      "bytes": 130817
+    },
+    "references.bib": {
+      "sha256": "35827f111c40b0c014ff82a5c35e5d744d35ac270c56391b6a09287c4cd40c8a",
+      "bytes": 482
+    },
+    "paper.pdf": {
+      "sha256": "476b490c7c4597807473e7d6c49f15e56d800b0667a7a1163ea6e484267cb382",
+      "bytes": 447653
+    },
+    "qa-pages.json": {
+      "sha256": "55b170b5fe17316969494c45e699a0a79568c96a4ae81970e9a85c1ad15b4b2f",
+      "bytes": 4521
+    },
+    "run.json": {
+      "sha256": "3619370d672158a5bb5c7c04eacf11c8e1d05f4414643e1487b6ae51f401f894",
+      "bytes": 436
+    },
+    "paper.log": {
+      "sha256": "b09ce74ee2ae31404eb70bbe02ce837790ee0e6f8d616a3f8eca23ba37c36d23",
+      "bytes": 17167
+    }
+  }
+}

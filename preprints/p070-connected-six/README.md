@@ -17,3 +17,5 @@ The separate [MIT derivative of the original Davis/Claude construction and Hossa
 - [Reducing the threshold for connected edge-partition counterexamples from 53868 to 2008, v0.1 (PDF)](threshold2008/v0.1/paper.pdf); [version and sources](threshold2008/v0.1/VERSION.md).
 
 A [subsequent native strengthening](../../lean/p070-connected-six/threshold1204/README.md) reduces the uniform sufficient threshold to s>=1204, with residue-specific sufficient thresholds 1206, 1072, 938. The [actual theorem](../../lean/p070-connected-six/threshold1204/Conjectures/ConnectedEdgePartitions.lean) and [independent audit](../../lean/p070-connected-six/threshold1204/ThresholdAudit.lean) retain the original graph, exact 267s edges and no connected s-partition even allowing the smaller final part. Exact prior 2008 version still immutable; no optimality or first-refutation claim.
+
+- [Reducing the threshold for connected edge-partition counterexamples from 53868 to 1204, v0.2 (PDF)](threshold2008/v0.2/paper.pdf); [version and sources](threshold2008/v0.2/VERSION.md).

@@ -304,6 +304,14 @@ sources:
   location: "Section 6, Lemma 6.2 and Corollary 6.3; native sufficient direction in the exact inflation family."
   relationship: adapts
   author_endorsement: not-contacted
+- title: Connected edge partitions (prior counterexample construction and native proof)
+  authors:
+  - Cinna Davis and Claude
+  - Farzan Ahmed Hossain and Claude Opus 5.6
+  id: https://github.com/1337isnot1337/solved-conjectures/tree/27a25a7c8ba67ad65224e7c9cd0cb7f1d24b3b16/lean/Conjectures/ConnectedEdgePartitions
+  location: "Exact MIT derivative, four unchanged Lean sources, two modified, one new audit. Prior sufficient threshold 53868 improved to 2008 and residue-sensitive bounds."
+  relationship: builds-on
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -3508,6 +3516,55 @@ status:
     - Quot.sound
   - declaration: ConnectedSix.reject_one_edge
     file: p070-connected-six/ConnectedSixAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.Setup.port_bound
+    file: p070-connected-six/threshold2008/Conjectures/ConnectedEdgePartitions/Blocks.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.Setup.link_connected
+    file: p070-connected-six/threshold2008/Conjectures/ConnectedEdgePartitions/Blocks.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.enough_of_ge
+    file: p070-connected-six/threshold2008/Conjectures/ConnectedEdgePartitions.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.exists_cubic_graph_without_partition
+    file: p070-connected-six/threshold2008/Conjectures/ConnectedEdgePartitions.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.exists_cubic_graph_without_partition_ge2008
+    file: p070-connected-six/threshold2008/Conjectures/ConnectedEdgePartitions.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.exists_cubic_graph_without_exact_partition
+    file: p070-connected-six/threshold2008/Conjectures/ConnectedEdgePartitions.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.counterexample_1474
+    file: p070-connected-six/threshold2008/ThresholdAudit.lean
     sorry_count: 0
     axioms:
     - propext

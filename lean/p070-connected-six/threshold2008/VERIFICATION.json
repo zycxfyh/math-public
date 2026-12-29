@@ -1,0 +1,129 @@
+{
+  "scope": "uniform sufficient threshold 2008; residue thresholds 2010,1474,1742; exact 267s edges; not optimality",
+  "lean": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "upstream_commit": "27a25a7c8ba67ad65224e7c9cd0cb7f1d24b3b16",
+  "unchanged_upstream_sources": [
+    "Conjectures/ConnectedEdgePartitions/Horton.lean",
+    "Conjectures/ConnectedEdgePartitions/Skeleton.lean",
+    "Conjectures/ConnectedEdgePartitions/EdgeGraph.lean",
+    "Conjectures/ConnectedEdgePartitions/Graph.lean"
+  ],
+  "modified_upstream_sources": [
+    "Conjectures/ConnectedEdgePartitions/Blocks.lean",
+    "Conjectures/ConnectedEdgePartitions.lean"
+  ],
+  "new_sources": [
+    "ThresholdAudit.lean"
+  ],
+  "accepted_modules": 7,
+  "accepted_seconds": 55.574,
+  "peak_rss_bytes_sampled": 3673174016,
+  "fresh_axiom_reports": 42,
+  "axioms": "standard three or subset or none",
+  "positive_guard_controls": [
+    2010,
+    1474,
+    1742,
+    2008
+  ],
+  "negative_guard_controls": [
+    2007,
+    1471,
+    1739
+  ],
+  "concrete_native_counterexamples": [
+    1474,
+    1742,
+    2008,
+    2010
+  ],
+  "count_control": [
+    1474,
+    393558
+  ],
+  "official_narrow_cache_new_files": 3,
+  "prior_p070_recompiled": 0,
+  "diagnostic_red_attempts": 4,
+  "diagnostic_red_seconds": 27.936,
+  "source_archive_sha256": "e0382e4cbe1fd71d3739fd47cb481bda445d47496617c2b1a8a0fc8bbf72b3f2",
+  "full_archive_sha256": "ed28372b90cca12ec2c450c01eb2ca7183d3ffbd2173d315f26717365dc51a44",
+  "original_receipt_sha256": "5d0a82908c164d94e9fb9710f592080bdd28b6c93ef447a0203d09af08528548",
+  "source_manifest_sha256": "a8b0b05cd05f6893e0b5a1f3078029e5c14fef02ecce9c53d7178af975dfafea",
+  "full_manifest_sha256": "d08d5113a9081e60b41d2e364e748fe04dfce87d0dc3a20f6d30a383f3c2d735",
+  "upstream_raw_files_independently_verified": 9,
+  "patch_reconstructed_byte_exact": true,
+  "accepted": {
+    "Conjectures/ConnectedEdgePartitions/Horton": {
+      "module": "Conjectures/ConnectedEdgePartitions/Horton",
+      "exit": 0,
+      "seconds": 7.439,
+      "source_sha256": "bf25f1394849e9cb2885e0d628dfaa4230c18b408360448d9257fc1281ed45b7",
+      "object_sha256": "d011de32dfe4a33cb1a2c5f4b9fd9d6360700d1f0f9e91dd1d356e2f235d8cd8",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean": "4.35.0"
+    },
+    "Conjectures/ConnectedEdgePartitions/Skeleton": {
+      "module": "Conjectures/ConnectedEdgePartitions/Skeleton",
+      "exit": 0,
+      "seconds": 19.595,
+      "source_sha256": "ee6361f98794499defc56287c2731fbae9b9401f206d57cbd29ce114bbbc759d",
+      "object_sha256": "ddf0c7f802a5b40317d111f221f5fca3a8b92807844a7f26e011ea70e6a1937a",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean": "4.35.0"
+    },
+    "Conjectures/ConnectedEdgePartitions/EdgeGraph": {
+      "module": "Conjectures/ConnectedEdgePartitions/EdgeGraph",
+      "exit": 0,
+      "seconds": 4.42,
+      "source_sha256": "1108730c4a237097fdd04661f7ee733faf7bea0f5cf369c9b6ac8a13453025c0",
+      "object_sha256": "63d1914ef79d1b07e598c2e98efa305366949ad72615a6b81de2a1757409fa52",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean": "4.35.0"
+    },
+    "Conjectures/ConnectedEdgePartitions/Blocks": {
+      "module": "Conjectures/ConnectedEdgePartitions/Blocks",
+      "exit": 0,
+      "seconds": 10.545,
+      "source_sha256": "7ad9488501d7e2eb8217a34a957d3e94a939c9bf113920e9c6adb83efd70c358",
+      "object_sha256": "b9e2881560f376e4fead39e9fc787bcd7d98bf84a736e5ed2f636b5c36fd796a",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean": "4.35.0"
+    },
+    "Conjectures/ConnectedEdgePartitions/Graph": {
+      "module": "Conjectures/ConnectedEdgePartitions/Graph",
+      "exit": 0,
+      "seconds": 5.626,
+      "source_sha256": "b7d4fc8c3700cfb8ac6f0091738aaf66e5d4eedba21769e21679f8152429af45",
+      "object_sha256": "3fa358de0ebb9a7bf1bc112b49fd26ad58ac46db30c347eca456ce3a140fb8f9",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean": "4.35.0"
+    },
+    "Conjectures/ConnectedEdgePartitions": {
+      "module": "Conjectures/ConnectedEdgePartitions",
+      "exit": 0,
+      "seconds": 5.534,
+      "source_sha256": "ccf843808394b46cd33110b2a07dc8dfd406890a6ca520f6053798eda852cd4f",
+      "object_sha256": "f02bbddc511c44bc0ac26030847123c83a54cf7b0d6ed65a2e0849eef527cda2",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean": "4.35.0"
+    },
+    "ThresholdAudit": {
+      "module": "ThresholdAudit",
+      "exit": 0,
+      "seconds": 2.415,
+      "source_sha256": "88d6d17f91e5cdad8548cc7b648ad8edd25129c58a6f7821e2d994440965e212",
+      "object_sha256": "0c3033fec2801dd6a58783e9fd2f27c6e608ed6006e633259d934375eab27930",
+      "log_sha256": "14bc5d71265a8b73aca994ca196cc234d533f207ad60550cac741fbc33d47a0d",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean": "4.35.0"
+    }
+  }
+}

@@ -7,3 +7,9 @@ This is the sufficient direction complementing Barát, Blázsik, Máčajová and
 [Native incidence and graph terminal](../../lean/p070-connected-six/ConnectedSixFinal.lean), [native original graph reduction](../../lean/p070-connected-six/ConnectedSixOriginal.lean), [connected line-graph partition](../../lean/p070-connected-six/ConnectedSixPartition.lean), [qualification and exact scope](../../lean/p070-connected-six/VERIFICATION.md), [replay instructions](../../lean/p070-connected-six/README.md).
 
 - [Connected six-edge partitions of the two-terminal inflation of bipartite cubic graphs, v0.1 (PDF)](v0.1/paper.pdf); [version and sources](v0.1/VERSION.md).
+
+## Strengthening the sufficient size threshold for the original general counterexamples
+
+The separate [MIT derivative of the original Davis/Claude construction and Hossain/Claude Lean proof](../../lean/p070-connected-six/threshold2008/README.md) proves the uniform sufficient threshold s>=2008, improving the earlier 53868; stronger sufficient residue thresholds are 2010 (0 mod3), 1474 (1 mod3), 1742 (2 mod3). The native graph is simple cubic, 3-vertex-connected and 3-edge-connected, exactly 267s edges, and has no connected s-partition in the original definition even allowing a smaller final part. Neither a new first refutation nor an optimal threshold is asserted. This is separate from the earlier Section 6 converse on a two-edge-cut family.
+
+[Actual native strengthened theorem](../../lean/p070-connected-six/threshold2008/Conjectures/ConnectedEdgePartitions.lean), [independent audit](../../lean/p070-connected-six/threshold2008/ThresholdAudit.lean), [exact mathematical modification and credit](../../lean/p070-connected-six/threshold2008/UPSTREAM_PROVENANCE.md).

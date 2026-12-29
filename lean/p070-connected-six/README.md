@@ -11,3 +11,7 @@ bash replay.sh
 ```
 
 The nine native Lean sources and build order retain their exact qualified bytes and original names. The driver checks the manifest and dependency pin before sequential compilation. The historical qualification used this exact toolchain; a fresh public-checkout replay has not yet been performed. See [verification](VERIFICATION.md) and [sanitized receipt](VERIFICATION.json).
+
+## Separate threshold strengthening (MIT derivative)
+
+[Threshold 2008 and stronger residue-specific sufficient bounds](threshold2008/README.md): seven exact modules (four unchanged MIT upstream, two modified, one new audit), prior nine Section 6 sufficiency sources unchanged. The combined P070 group now contains sixteen tracked native sources. This development has its own pinned replay and exact license, patch and attribution.

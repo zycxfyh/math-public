@@ -5971,6 +5971,69 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: P036F3SplitUpper12.original_selected_split_at_most_twelve
+    file: p036-rank5-squarezero/q0-native-435/P036F3SplitUpper12Original.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P036F3SplitUpper12.split_five_operators
+    file: p036-rank5-squarezero/q0-native-435/P036F3SplitUpper12Original.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P036F3SplitUpper12.A3_cp2_zero
+    file: p036-rank5-squarezero/q0-native-435/P036F3SplitUpper12Certificate.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P036F3SplitUpper12.A3_cm2_zero
+    file: p036-rank5-squarezero/q0-native-435/P036F3SplitUpper12Original.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P036F3SplitUpper12.split_twelve_operator_annihilator
+    file: p036-rank5-squarezero/q0-native-435/P036F3SplitUpper12Original.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P036F3SplitUpper12Audit.independent_original_selected_split12
+    file: p036-rank5-squarezero/q0-native-435/P036F3SplitUpper12Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P036F3SplitUpper12Audit.coefficient_mutation_rejected
+    file: p036-rank5-squarezero/q0-native-435/P036F3SplitUpper12Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P036F3SplitUpper12Audit.identity_shift_is_false
+    file: p036-rank5-squarezero/q0-native-435/P036F3SplitUpper12Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P036F3SplitUpper12Audit.trivial_operator_rel
+    file: p036-rank5-squarezero/q0-native-435/P036F3SplitUpper12Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

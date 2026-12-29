@@ -94,3 +94,7 @@ The matching-count result additionally has a native full-pair lower C+2 for r>=2
 ## Eighteenth result
 
 - [Rank-five monogenic principal train algebras with a codimension-one square-zero ideal](preprints/p036-rank5-squarezero/README.md): actual Gonshor canonical basis after algebraic closure under the specified stable square-zero ideal hypothesis, characteristic different from two and three; general Question 5.13 open.
+
+## Nineteenth result
+
+- [Literal P-free comparison without integers](preprints/p077-pfree-without-integers/README.md): native generic ordinary-form theorem, singleton zero eligible set and outcome-only comparison; mathematical application to original Open Problem 4.1, separate uncompiled exact original library interface.

@@ -1,0 +1,217 @@
+{
+  "status": "VERIFIED_UNIFORM_579",
+  "pin": "leanprover/lean4:v4.35.0\nlean commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc\nmathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679\nupstream source commit 27a25a7c8ba67ad65224e7c9cd0cb7f1d24b3b16\n",
+  "base_verified658_sha256": "0501068178b5b13df9dfe3a27fa56b38d4f425ac392be5f06434a436ab234b4d",
+  "terminal": "ConnectedEdgePartitions.exists_cubic_graph_without_partition_ge579 (s : Nat) (hs : 579 \u2264 s)",
+  "original_conclusion": "simple cubic, 3-vertex-connected, 3-edge-connected, edgeSet.ncard = 165*s, no HasSPartition",
+  "prior658_unchanged": true,
+  "positive_s": [
+    415,
+    498,
+    579,
+    581
+  ],
+  "positive_counts": [
+    68475,
+    82170,
+    95535,
+    95865
+  ],
+  "negative_guard_only": [
+    412,
+    495,
+    578
+  ],
+  "skeleton_vertices": 166,
+  "skeleton_edges": 249,
+  "three_horton_copies": 3,
+  "base_bipartite_part_size": 5,
+  "base_neighbors": "C_i adjacent all A except A_i,A_(i+1) mod5; replace C0..C2 by Horton minus root",
+  "accepted_new_or_affected_modules": 9,
+  "failed_attempts": 2,
+  "reuse_objects": 2,
+  "audit_reports": 61,
+  "green_wall_s": 55.281823687999804,
+  "all_wall_s": 68.68395108000004,
+  "peak_rss_KiB": 2707732,
+  "modules": [
+    {
+      "module": "Conjectures/ConnectedEdgePartitions/Blocks",
+      "exit": 0,
+      "seconds": 10.001595896000254,
+      "peak_rss_KiB": 1959996,
+      "cpu_seconds": 10.008345,
+      "source_sha256": "f173cb6951fa56cd7ab713a373f77c448c6b6903ec4479eea7f85299bf30106a",
+      "object_sha256": "401b325f879ab62e380e8ff3ec347a9e99a1de1c3c5173fb9508e42dab532344",
+      "log": "Blocks-01.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "Conjectures/ConnectedEdgePartitions",
+      "exit": 0,
+      "seconds": 4.398842538999816,
+      "peak_rss_KiB": 2043948,
+      "cpu_seconds": 4.315387,
+      "source_sha256": "cfb8d6e03d406a9d7cffb2db7f18dd98bfe0f8332ff94636e729ebe32e028a7b",
+      "object_sha256": "4f1ee11304c97ef4e1e07383af03a7089ce645370a1ea185316c0e0d9ad5d97a",
+      "log": "ConnectedEdgePartitions-01.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "Conjectures/ConnectedEdgePartitions/Exceptional",
+      "exit": 0,
+      "seconds": 3.288802177999969,
+      "peak_rss_KiB": 1910208,
+      "cpu_seconds": 3.290296,
+      "source_sha256": "3833c6bf32ff72e506882b0939a91aacc7826a886ec120978fbd5a5da4224817",
+      "object_sha256": "49d3852cfd5f773d330faa4777e7290381b6b698af281b0ee5c118e0dacaafca",
+      "log": "Exceptional-01.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "Conjectures/ConnectedEdgePartitions/FinalCounting",
+      "exit": 0,
+      "seconds": 5.336456032999649,
+      "peak_rss_KiB": 1933344,
+      "cpu_seconds": 5.328294,
+      "source_sha256": "2767d3b8a274b054f94e600c0a6aa072a4bc484babc3f4b0dac95fad8fbe287f",
+      "object_sha256": "c2cf248bb187b823e8dc43c95da77a03b0f4e1052415002924019855ae6f3f72",
+      "log": "FinalCounting-01.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "Conjectures/ConnectedEdgePartitions/Graph",
+      "exit": 0,
+      "seconds": 6.285985103000257,
+      "peak_rss_KiB": 2046932,
+      "cpu_seconds": 6.001893,
+      "source_sha256": "b7d4fc8c3700cfb8ac6f0091738aaf66e5d4eedba21769e21679f8152429af45",
+      "object_sha256": "3fa358de0ebb9a7bf1bc112b49fd26ad58ac46db30c347eca456ce3a140fb8f9",
+      "log": "Graph-01.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "Conjectures/ConnectedEdgePartitions/Residual",
+      "exit": 0,
+      "seconds": 3.8279476329998943,
+      "peak_rss_KiB": 1907824,
+      "cpu_seconds": 3.823407,
+      "source_sha256": "0001cf0ca67104e250d061d6b0681a050b527d0bf8229fa0da0ee2b1807463af",
+      "object_sha256": "ecfe43851e2cdb9f929500df17ec2203ec2669fd2b99269ba87fc62f1b21e1c7",
+      "log": "Residual-01.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "Conjectures/ConnectedEdgePartitions/Skeleton",
+      "exit": 0,
+      "seconds": 13.381468540999776,
+      "peak_rss_KiB": 2707732,
+      "cpu_seconds": 12.957404,
+      "source_sha256": "775efe516e363d3590bd66e19f75ba9eb6d29d21a2aad28530cdd58f1cbc59bf",
+      "object_sha256": "dbb486eb3f90431168a7b63553adbf6e24fe6b81c7913948f8d2e34efbbc7235",
+      "log": "Skeleton-01.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "Conjectures/ConnectedEdgePartitions/ThreeObstruction",
+      "exit": 1,
+      "seconds": 6.412360533000083,
+      "peak_rss_KiB": 2146268,
+      "cpu_seconds": 6.415504,
+      "source_sha256": "70e741f5259d90855d2eecc80b8f3861e307275f27d1b13350fa2aedcb8afb74",
+      "object_sha256": null,
+      "log": "ThreeObstruction-01.log",
+      "log_sha256": "c08180ec9c3ee082d07a52da5cc8f09bbb073d759f29e4134b5abb5c602fbc2a"
+    },
+    {
+      "module": "Conjectures/ConnectedEdgePartitions/ThreeObstruction",
+      "exit": 1,
+      "seconds": 6.989766859000156,
+      "peak_rss_KiB": 2148268,
+      "cpu_seconds": 7.060531,
+      "source_sha256": "e6df63c67cf573b37fcd4ea83ef7cbea29f4c66fae18f10d6d82820c721c4b82",
+      "object_sha256": null,
+      "log": "ThreeObstruction-02.log",
+      "log_sha256": "bbba7cd6d7f4a437ea80c00705be9c89167568f3645ca682267cfe8d85c69173"
+    },
+    {
+      "module": "Conjectures/ConnectedEdgePartitions/ThreeObstruction",
+      "exit": 0,
+      "seconds": 7.270387596000091,
+      "peak_rss_KiB": 2148080,
+      "cpu_seconds": 7.336821,
+      "source_sha256": "396d259d937d40fea54699fe45d5f7c47c73144e214ef6293a366b3a749efbca",
+      "object_sha256": "9f3271eabe13b9537c2acb1b47ed462bbbdd53e24d9c31af2fdfa42644b6f39c",
+      "log": "ThreeObstruction-03.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "ThresholdAudit",
+      "exit": 0,
+      "seconds": 1.490338169000097,
+      "peak_rss_KiB": 1990816,
+      "cpu_seconds": 1.492141,
+      "source_sha256": "c97e16028a6ba04f803283e6bc47e4514620a0162037689ae24dbcab33c203d9",
+      "object_sha256": "9928d07e94310845f0647c14f8bac1b6249a7de8f29b04e8f1591be2a904b636",
+      "log": "ThresholdAudit-01.log",
+      "log_sha256": "9226824bb238b06386768cf3d80fdeb265c8284226a854432156dbb6ba17c988"
+    }
+  ],
+  "source_and_object_hashes": [
+    {
+      "source": "Conjectures/ConnectedEdgePartitions/Horton.lean",
+      "source_sha256": "bf25f1394849e9cb2885e0d628dfaa4230c18b408360448d9257fc1281ed45b7",
+      "object_sha256": "d011de32dfe4a33cb1a2c5f4b9fd9d6360700d1f0f9e91dd1d356e2f235d8cd8"
+    },
+    {
+      "source": "Conjectures/ConnectedEdgePartitions/Skeleton.lean",
+      "source_sha256": "775efe516e363d3590bd66e19f75ba9eb6d29d21a2aad28530cdd58f1cbc59bf",
+      "object_sha256": "dbb486eb3f90431168a7b63553adbf6e24fe6b81c7913948f8d2e34efbbc7235"
+    },
+    {
+      "source": "Conjectures/ConnectedEdgePartitions/EdgeGraph.lean",
+      "source_sha256": "1108730c4a237097fdd04661f7ee733faf7bea0f5cf369c9b6ac8a13453025c0",
+      "object_sha256": "63d1914ef79d1b07e598c2e98efa305366949ad72615a6b81de2a1757409fa52"
+    },
+    {
+      "source": "Conjectures/ConnectedEdgePartitions/Blocks.lean",
+      "source_sha256": "f173cb6951fa56cd7ab713a373f77c448c6b6903ec4479eea7f85299bf30106a",
+      "object_sha256": "401b325f879ab62e380e8ff3ec347a9e99a1de1c3c5173fb9508e42dab532344"
+    },
+    {
+      "source": "Conjectures/ConnectedEdgePartitions/Exceptional.lean",
+      "source_sha256": "3833c6bf32ff72e506882b0939a91aacc7826a886ec120978fbd5a5da4224817",
+      "object_sha256": "49d3852cfd5f773d330faa4777e7290381b6b698af281b0ee5c118e0dacaafca"
+    },
+    {
+      "source": "Conjectures/ConnectedEdgePartitions/Residual.lean",
+      "source_sha256": "0001cf0ca67104e250d061d6b0681a050b527d0bf8229fa0da0ee2b1807463af",
+      "object_sha256": "ecfe43851e2cdb9f929500df17ec2203ec2669fd2b99269ba87fc62f1b21e1c7"
+    },
+    {
+      "source": "Conjectures/ConnectedEdgePartitions/FinalCounting.lean",
+      "source_sha256": "2767d3b8a274b054f94e600c0a6aa072a4bc484babc3f4b0dac95fad8fbe287f",
+      "object_sha256": "c2cf248bb187b823e8dc43c95da77a03b0f4e1052415002924019855ae6f3f72"
+    },
+    {
+      "source": "Conjectures/ConnectedEdgePartitions/ThreeObstruction.lean",
+      "source_sha256": "396d259d937d40fea54699fe45d5f7c47c73144e214ef6293a366b3a749efbca",
+      "object_sha256": "9f3271eabe13b9537c2acb1b47ed462bbbdd53e24d9c31af2fdfa42644b6f39c"
+    },
+    {
+      "source": "Conjectures/ConnectedEdgePartitions/Graph.lean",
+      "source_sha256": "b7d4fc8c3700cfb8ac6f0091738aaf66e5d4eedba21769e21679f8152429af45",
+      "object_sha256": "3fa358de0ebb9a7bf1bc112b49fd26ad58ac46db30c347eca456ce3a140fb8f9"
+    },
+    {
+      "source": "Conjectures/ConnectedEdgePartitions.lean",
+      "source_sha256": "cfb8d6e03d406a9d7cffb2db7f18dd98bfe0f8332ff94636e729ebe32e028a7b",
+      "object_sha256": "4f1ee11304c97ef4e1e07383af03a7089ce645370a1ea185316c0e0d9ad5d97a"
+    },
+    {
+      "source": "ThresholdAudit.lean",
+      "source_sha256": "c97e16028a6ba04f803283e6bc47e4514620a0162037689ae24dbcab33c203d9",
+      "object_sha256": "9928d07e94310845f0647c14f8bac1b6249a7de8f29b04e8f1591be2a904b636"
+    }
+  ]
+}

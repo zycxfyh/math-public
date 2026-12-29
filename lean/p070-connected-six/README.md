@@ -35,3 +35,7 @@ The nine native Lean sources and build order retain their exact qualified bytes 
 ## Uniform threshold 658
 
 [Threshold 658](threshold658/README.md) gives the original connected-edge partition counterexamples for every s>=658, 219s edges, using the distinct 220-vertex four-copy skeleton. Separate 648 mod3/215s and earlier uniform results remain unchanged. Twelve physical version files, seven identical prior sources and five revised; ten actual checks, two inherited objects. Residue guards 660/550/440, no optimality claim.
+
+## Uniform threshold 579
+
+[Threshold 579](threshold579/README.md). For every natural s>=579, the native original theorem gives a finite simple cubic 3-vertex and 3-edge connected graph with exactly 165s edges and no connected s-partition. Residue-specific sufficient bounds 498/415/581 for residues 0/1/2. At s=579 there are 95,535 edges. Neither the least threshold nor first refutation is claimed. The new 166-vertex/249-edge skeleton uses a 5-by-5 cubic circulant with three Ellingham–Horton minus-root copies. All incidence/fan paths and the low-eight and leaf-pruning boundary are certified in the original graph proof. Pruning changes the selected relation only, not the original partition. Eleven physical source files, nine actual checks and two inherited independent objects; prior658/648 modulo three and earlier cases preserved.

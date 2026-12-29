@@ -1,0 +1,11 @@
+Conjectures/ConnectedEdgePartitions/Horton.lean
+Conjectures/ConnectedEdgePartitions/Skeleton.lean
+Conjectures/ConnectedEdgePartitions/EdgeGraph.lean
+Conjectures/ConnectedEdgePartitions/Blocks.lean
+Conjectures/ConnectedEdgePartitions/Exceptional.lean
+Conjectures/ConnectedEdgePartitions/Residual.lean
+Conjectures/ConnectedEdgePartitions/FinalCounting.lean
+Conjectures/ConnectedEdgePartitions/ThreeObstruction.lean
+Conjectures/ConnectedEdgePartitions/Graph.lean
+Conjectures/ConnectedEdgePartitions.lean
+ThresholdAudit.lean

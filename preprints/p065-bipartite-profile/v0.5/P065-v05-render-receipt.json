@@ -1,0 +1,69 @@
+{
+  "version": "v0.5",
+  "proof_pin": "5bbcaef5a5ffb2f4441a2dd5b209ecf4558b10e5",
+  "static_master_sha256": "f8fd7e80ba49f39b376c0f214ea7a9b8c10a41e3186f7217e38123bbb3468b58",
+  "layout_only_edit": "allowbreak inserted for long hash",
+  "pages": 40,
+  "pdf_links": 51,
+  "visual_review": "All 40 pages in five contact sheets inspected",
+  "outside_page": 0,
+  "empty_pages": 0,
+  "log_errors_warnings_overfull": 0,
+  "native_runs": [
+    {
+      "stage": "pass1",
+      "elapsed_s": 2.168,
+      "maxrss_kib_children": 24672,
+      "returncode": 0
+    },
+    {
+      "stage": "bib",
+      "elapsed_s": 0.009,
+      "maxrss_kib_children": 24672,
+      "returncode": 0
+    },
+    {
+      "stage": "pass2",
+      "elapsed_s": 1.595,
+      "maxrss_kib_children": 24672,
+      "returncode": 0
+    },
+    {
+      "stage": "final",
+      "elapsed_s": 1.43,
+      "maxrss_kib_children": 24672,
+      "returncode": 0
+    }
+  ],
+  "layout_final_two_pass_seconds": 3.039,
+  "qa_negative_controls": {
+    "nonexistent_pin_absent": true,
+    "wrong_sha_detected": true
+  },
+  "files": {
+    "paper.tex": {
+      "sha256": "4bcce4c425316e9bdc33224ea5d0a90c2677b4a5edffc1e2cf1a85a7514cd06d",
+      "bytes": 115845
+    },
+    "references.bib": {
+      "sha256": "35827f111c40b0c014ff82a5c35e5d744d35ac270c56391b6a09287c4cd40c8a",
+      "bytes": 482
+    },
+    "paper.pdf": {
+      "sha256": "0ddaef3280d6b34da170f9b62f1759031cf48ee5ba32c0ac34c1e29fffb8fa90",
+      "bytes": 427842
+    },
+    "qa-pages.json": {
+      "sha256": "49bbf3f9d08eca465cbc948073ce828f9016d448dae1d5f7e53c241df41620b4",
+      "bytes": 3473
+    },
+    "run.json": {
+      "sha256": "ef7a65220148010d7a9626a74f4984952dd3671bdc8184f968dc945454061c05",
+      "bytes": 435
+    },
+    "paper.log": {
+      "sha256": "b9fbc90a32172771ff7aa39a6dc1b3cd3217d82fe180956d2641e5b8655a0a16",
+      "bytes": 16752
+    }
+  }
+}

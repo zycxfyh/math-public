@@ -8,3 +8,7 @@ HLHalfAudit
 HLOrbitFiber
 HLOrbitRound
 HLOrbitAudit
+HLOrbitLattice
+HLOrbitScaled
+HLOrbitPreimage
+HLOrbitGridAudit

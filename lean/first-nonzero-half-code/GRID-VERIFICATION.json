@@ -1,0 +1,174 @@
+{
+  "status": "VERIFIED_NATIVE_INDEPENDENT_IMPORT",
+  "scope": "For any abstract fixed-length sum-preserving onto exchange-orbit Coding, the integer list-to-Fin-vector bridge yields an onto vectorCode from integer vectors to natural vectors, exact sign-orbit fibers and exact real L1 casts (input quotient factor two). Positive mesh h gives an exact grid inverse and onto mesh hits, and under two-sided lattice comparison premises with nonnegative constants a,b, real rounded-code distances satisfy additive errors 2*n*h. For any nonnegative real y and h>0, the lower comparison premise alone gives an integer z whose scaled mesh image equals the rounded target, with L1 output error at most n*h and a times size(h*z) at most size(y)+h*size(code(0)). A uniform preimage norm bound requires a>0 and bounded h. This is finite-mesh conditional approximation only; it neither asserts existence of such coding, a limit/covering result, nor general nonexistence or topology.",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean_binary_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+  "prior_public_commit": "40179ed442ca2af3a1138ffcab60773e7edeef60",
+  "second_prior_public_commit": "be5821f7a9cce4f6e0b2b9d097b43a65b5ea7665",
+  "prior_source_object_pairs": {
+    "HLHalfAudit": {
+      "source_sha256": "049208751b552022a9ff263b0214ea1e6ca155331d404fc0ed3e0f8aa6450a05",
+      "object_sha256": "1549cd8328c0c90188cab850e4f499557c39fd5ee816eb4078a2bdf560dda129"
+    },
+    "HLHalfCompare": {
+      "source_sha256": "bbc1e5593accd775960e3fad317a359a9f275202811645513e0c9592be85ccac",
+      "object_sha256": "6317593999f6b032cee83fee0a919f59eb2d5d53de3fafc81ca0cbed89d9cac9"
+    },
+    "HLHalfCore": {
+      "source_sha256": "fcbc1b893883780b531f4da66906921b2ab157a4f245729b7c830aab5e00e24e",
+      "object_sha256": "e441fd47e6c0586bd8a919335028194980169b62410075cd4e72af3b4fdc7c51"
+    },
+    "HLHalfInverse": {
+      "source_sha256": "65bed4479abec7eedf74c85d8887f32f55bebc0c94e0d7d4747947581b08c95d",
+      "object_sha256": "18ed526966ac700925db95a42b1a4db064b3e8b51d3bb6f76a7cfd588183c2c3"
+    },
+    "HLHalfInverseMetric": {
+      "source_sha256": "c6c9f3b0fc01aa7f461a4ac190593e6ad8aa47bb9d2d45eb3979c1b49b901ad4",
+      "object_sha256": "f3efbf3f4dba7728ad4ebe2ac6b9b696c0df27be73bfc4b9a39d273974043071"
+    },
+    "HLHalfMetric": {
+      "source_sha256": "2d6d74b04c2a1dbfbdeb4a5c0d1b504cbca97b64e1a5005f3f1ca706db726005",
+      "object_sha256": "0d90906f7bc3d7e3e888e56d1895ab2061345f09fcc30b5fc157e6e39868cef4"
+    },
+    "HLHalfResult": {
+      "source_sha256": "2be7b76ac6515aa627753f98bf81b10d31b0f24554dde1222ce40bc3242ed5ff",
+      "object_sha256": "af7d5e2c3fe90a3c62c4839314cc1d597841826290d25e5ae530d0ded2895d38"
+    },
+    "HLOrbitFiber": {
+      "source_sha256": "b3dec6f65f77b89fa46e0192071a8000174363157fd41b9ca2f235d90a20178a",
+      "object_sha256": "ee2099d4d194151c478aa5c153212340acea2c47c4554145726c377eb909b34c"
+    },
+    "HLOrbitRound": {
+      "source_sha256": "26d2cfd5b7df18819dbfd7f89fde1efc73a45755dffd1447313f155896eb55c5",
+      "object_sha256": "2b7c083d9a18f5eaf4ba82c351000de68eedd648f72676ab3d688efbe3324019"
+    },
+    "HLOrbitAudit": {
+      "source_sha256": "c1ad4b211ac7aeedd66ea48f93fbbeaa1f495bf8cf242e1d8d9695a3b28af8a8",
+      "object_sha256": "f317a964b3e78ce8a509a71eaa251c835458908431e7feab11bf61ec1a59e05d"
+    }
+  },
+  "source_archive_sha256": "7caf1ec2f65b2cecbf33e3208ea7fbadb1b5cb2baa93eba2810d715e5964de90",
+  "full_archive_sha256": "1a73aa460801f84bdb97646e7c1693f09dc01ead031d5e3f247aaaa463bf6f80",
+  "original_receipt_sha256": "c35de493c6e6224ab4cc8136e8393b4fc4e1e5e1e3bf8a4e4ef7934d3ec375be",
+  "source_manifest_sha256": "228b4c0c8089857fe0b8e3c89e3d6be85de90747ebf51899217a9ef024ff3c3d",
+  "accepted": {
+    "HLOrbitLattice": {
+      "module": "HLOrbitLattice",
+      "attempt": "attempt2",
+      "exit": 0,
+      "wall_s": 2.005,
+      "sampled_peak_kib": 1913668,
+      "peak_kib": 1923900,
+      "min_available_kib": 9138024,
+      "stop": "",
+      "source_sha256": "b3dd3a045e5fe037dc592f711bdb577c181591aeb9b9ac6ddeeeb82b9993bcc1",
+      "log_sha256": "40f7b5a9720ab93b00b492c25a19c57fec492a681829fa00e872159f9c93ba2e",
+      "object_sha256": "23ce195de9bb1bda44caa50cc58b4c54e953700747909e563816ad8ed07ffb64"
+    },
+    "HLOrbitScaled": {
+      "module": "HLOrbitScaled",
+      "attempt": "attempt2",
+      "exit": 0,
+      "wall_s": 1.604,
+      "sampled_peak_kib": 1897420,
+      "peak_kib": 1911696,
+      "min_available_kib": 9132468,
+      "stop": "",
+      "source_sha256": "9fb9a8847f704aede4dbef85879a0e3bc785805880cbf0618e95e4b7a3e970b0",
+      "log_sha256": "aec26b716c3615acd1403b2157bf86a19530a9c3871d64a3a95ad3ba1010481e",
+      "object_sha256": "8de2402d463dcb5870837e2d3614f216369714e84037a39f14372be1d91bf9da"
+    },
+    "HLOrbitPreimage": {
+      "module": "HLOrbitPreimage",
+      "attempt": "attempt2",
+      "exit": 0,
+      "wall_s": 2.009,
+      "sampled_peak_kib": 1911296,
+      "peak_kib": 1923060,
+      "min_available_kib": 9094592,
+      "stop": "",
+      "source_sha256": "b9d00d093e49f34e4d8f8516f3ce3fc95df522a9add96235bc54409673a31418",
+      "log_sha256": "ced6c60d8c1accf7387ab58e12f4988d24e0035ae8f5a2194515101401243350",
+      "object_sha256": "96ebd404bf3fddc55b0b8fccf1585d9a0fb46f83dad5bcadf43bae8a88a04ae3"
+    },
+    "HLOrbitGridAudit": {
+      "module": "HLOrbitGridAudit",
+      "attempt": "attempt1",
+      "exit": 0,
+      "wall_s": 1.603,
+      "sampled_peak_kib": 1900984,
+      "peak_kib": 1912712,
+      "min_available_kib": 9125272,
+      "stop": "",
+      "source_sha256": "b78510c47a718ebd435cc658243bb30d7a9e8f920d2b68e5f988c5a5a0084168",
+      "log_sha256": "be341e2bf071b23548ae084acdfe005995783780c0c858a9787cfc6cbf17e017",
+      "object_sha256": "c803aefeb035e1efcf2b060157f84c72430cf18393d79117e9676947e348c5a0"
+    }
+  },
+  "rejected": {
+    "HLOrbitLattice": {
+      "module": "HLOrbitLattice",
+      "attempt": "attempt1",
+      "exit": 1,
+      "wall_s": 3.208,
+      "sampled_peak_kib": 1908348,
+      "peak_kib": 1910840,
+      "min_available_kib": 9141500,
+      "stop": "",
+      "source_sha256": "b5a85ef962fb97d66dd4086f2e412bce5a894cd929675bd097afe9cd663fbed7",
+      "log_sha256": "56461de884f9a4ec895a5e271906b8b4d646a3c353f156cc1a9d0f00eb234ea7",
+      "object_sha256": null
+    },
+    "HLOrbitScaled": {
+      "module": "HLOrbitScaled",
+      "attempt": "attempt1",
+      "exit": 1,
+      "wall_s": 1.808,
+      "sampled_peak_kib": 1897544,
+      "peak_kib": 1901788,
+      "min_available_kib": 9120196,
+      "stop": "",
+      "source_sha256": "b7bcd2c06eb782d81b09e5747647466ac0d322e3aeb0838b1c34051cd593be6f",
+      "log_sha256": "eafe52f612e461e9db25f2729eb6403fa32a30d98285d671fd9db94c36e8a2be",
+      "object_sha256": null
+    },
+    "HLOrbitPreimage": {
+      "module": "HLOrbitPreimage",
+      "attempt": "attempt1",
+      "exit": 1,
+      "wall_s": 2.004,
+      "sampled_peak_kib": 1915560,
+      "peak_kib": 1915096,
+      "min_available_kib": 9114960,
+      "stop": "",
+      "source_sha256": "7ab29f978a4cc549bb4c6c46eb51e56811cde55c7c81aac41066f33e875d748f",
+      "log_sha256": "b47b1eb5df5129621682c818d88b83acd96ad9bf17f87dc05b9924db36cca4c3",
+      "object_sha256": null
+    },
+    "HLOrbitGridRed": {
+      "module": "HLOrbitGridRed",
+      "attempt": "attempt1",
+      "exit": 1,
+      "wall_s": 1.603,
+      "sampled_peak_kib": 1887424,
+      "peak_kib": 1899256,
+      "min_available_kib": 9103496,
+      "stop": "",
+      "source_sha256": "b35edc2d5fa5f9345b042685ae6753f9508198eccc816c4fe417be5861ca5a12",
+      "log_sha256": "f253bd4d44cd595ef6d33fd7a9f34167d448f2f1c36b982ba055fdc783551982",
+      "object_sha256": null
+    }
+  },
+  "independent_audit_sha256": "be341e2bf071b23548ae084acdfe005995783780c0c858a9787cfc6cbf17e017",
+  "fresh_axiom_reports": 12,
+  "positive_controls": 3,
+  "negative_controls": 1,
+  "build_order": [
+    "HLOrbitLattice",
+    "HLOrbitScaled",
+    "HLOrbitPreimage",
+    "HLOrbitGridAudit"
+  ],
+  "projection": "Four accepted source modules, exact raw qualified bytes. Historical static comments superseded by actual native receipt, rejected attempts privately retained, no old recompile, no new public-checkout replay. Source and objects of the ten required prior modules match their earlier native verification."
+}

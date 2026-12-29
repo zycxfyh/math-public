@@ -5415,6 +5415,46 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: HLHalf.Lattice.vectorCode_onto
+    file: first-nonzero-half-code/HLOrbitLattice.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.Lattice.vectorCode_orbit
+    file: first-nonzero-half-code/HLOrbitLattice.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.Lattice.zeroRows_real
+    file: first-nonzero-half-code/HLOrbitLattice.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.Scaled.roundedCode_hits_grid
+    file: first-nonzero-half-code/HLOrbitScaled.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.Scaled.roundedCode_bounds
+    file: first-nonzero-half-code/HLOrbitScaled.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.Preimage.approximate_onto_bounded
+    file: first-nonzero-half-code/HLOrbitPreimage.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

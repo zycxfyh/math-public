@@ -9,8 +9,9 @@ import tempfile
 import time
 
 from catalog import AXIOMS, HUGHES, NCI3, NCI4, catalog
+from incremental import environment, fingerprints, remaining, restore, save
 from scheduler import sample, schedule
-from toolchain import EXTRA, checkout, install, packages, version
+from toolchain import EXTRA, PINS, checkout, install, packages, version
 
 
 IMPORT = re.compile(r"(?m)^[ \t]*(?:(?:public|meta|private|all)[ \t]+)*import[ \t]+(?:all[ \t]+)?([\w.]+)")
@@ -57,8 +58,7 @@ def run_lean(args, cwd, threads=1):
     return log
 
 
-def build(work, files, graph, group):
-    opts = ["-DautoImplicit=false", "-DrelaxedAutoImplicit=false"] if group == HUGHES else []
+def build(work, files, graph, opts):
 
     def compile_one(module, threads):
         src = source(module)
@@ -70,7 +70,7 @@ def build(work, files, graph, group):
             raise RuntimeError(f"No object for {module}")
 
     # A fixed startup cost plus source size estimates relative work, not seconds.
-    weights = {m: 65536 + path.stat().st_size for m, path in files.items()}
+    weights = {m: 65536 + files[m].stat().st_size for m in graph}
     return schedule(graph, weights, compile_one)
 
 
@@ -153,14 +153,25 @@ def replay(work, groups, name):
           f"{shutil.disk_usage(work).free / 2**30:.1f} GiB free")
     start = time.monotonic()
     print(f"Runner budget before compilation: {sample()}")
-    jobs, threads = build(output, files, graph, name)
+    opts = ["-DautoImplicit=false", "-DrelaxedAutoImplicit=false"] if name == HUGHES else []
+    env = environment(name, PINS[v], EXTRA.get(name), opts)
+    keys = fingerprints(files, graph, env)
+    archive = Path(os.environ["RUNNER_TEMP"]) / "lean-build.zip"
+    reuse = restore(None if os.environ.get("FRESH") == "true" else archive, output, keys, graph)
+    pending = remaining(graph, reuse)
+    print(f"Build plan: {len(reuse)} reused, {len(pending)} to compile")
+    jobs, threads = build(output, files, pending, opts)
+    print(f"Compilation complete: {len(graph)} modules, {len(reuse)} reused")
     os.environ["LEAN_NUM_THREADS"] = str(max(1, sample().free_slots(0)))
     size = audit(output, group)
     elapsed = round(time.monotonic() - start)
     print(f"Verified {name} in {elapsed}s after setup")
+    if os.environ.get("SAVE_BUILD") == "true":
+        save(archive, output, keys)
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as summary:
-        print(f"### {name}\n\nLean {v} compiled {len(group.files)} repository modules "
+        print(f"### {name}\n\nLean {v} checked {len(group.files)} repository modules "
               f"and {len(files) - len(group.files)} prerequisites. "
+              f"Rebuilt {len(pending)} and reused {len(reuse)} compiled modules. "
               f"{len(group.copies)} vendored Mathlib sources matched upstream. "
               f"Checked {len(group.results)} declarations and their axiom sets. "
               f"LeanChecker accepted {size:,} bytes in the proof export. "

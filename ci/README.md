@@ -15,12 +15,42 @@ GitHub-hosted Ubuntu VMs. The heavy entry point refuses local execution.
   or both a standalone `PIN.txt` and `SOURCE-SHA256SUMS.txt`, use separate
   VMs. This isolates overlapping P070 module names and keeps the P036
   standalone Lean 4.35 proof independent of its 4.38 parent. Shared source
-  folders such as P073's `n6` stay with their parent project. Changes to CI
-  or shared metadata select every group.
+  folders such as P073's `n6` stay with their parent project.
+- For `lean/formalization.yaml`, compare the complete main-result rows as
+  multisets. Reordering and bibliography edits leave the targets unchanged.
+  Changing a statement record selects its group, and moves select both the
+  old and new groups. Unknown owners or an unreadable baseline select all.
+  A change to the runner, scheduler or workflow selects all groups. CI tests
+  and the CI guide alone need only the plan job.
 - From **Actions → Lean proof replay → Run workflow**, leave the input at
   `all` or enter a directory relative to `lean/`, such as `erdos962-finite`
   or `p070-connected-six/threshold648-mod3`. A new PR revision supersedes the
-  previous run.
+  previous run. Select **fresh** for an explicit build from source.
+
+## Reusing compiled dependencies
+
+GitHub Actions restores one previous build archive per proof group. A
+module key covers its logical name, source bytes, the exact keys of all
+predecessors, platform, compiler and library pins, flags, and CI code.
+Compute the keys in topological order. A changed module invalidates the
+modules that import it, directly or indirectly. Other branches of the
+dependency graph can still reuse their compiled objects.
+
+Only expected object files are copied into a new build directory, and
+their SHA-256 digests must match the stored inventory. Missing or damaged
+objects force a rebuild of the affected dependency cone. A missing
+archive or unusable inventory gives a cold build. This guards against
+stale or damaged artifacts. Provenance relies on the GitHub runner and
+[branch cache isolation](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#restrictions-for-accessing-a-cache).
+Keep imports explicit in the source header and encode any new external
+build input in the fingerprint before relying on reuse.
+
+Every selected group runs the declaration audit, export and kernel replay,
+even with a complete cache hit. The workflow saves compiler products only
+after successful replay. Cache entries made on a pull request stay scoped
+to that PR. A manual run on the default branch can seed its cache for
+later PRs. To verify a release without using prior project objects, run
+the workflow with **fresh** enabled. The pinned Mathlib cache still applies.
 
 ## Scheduling
 
@@ -42,8 +72,8 @@ while the queue is idle, the check fails with a resource diagnostic.
 ## What a successful job establishes
 
 Each VM verifies a pinned Lean release archive and compiler commit, obtains
-the pinned Mathlib sources and the needed official cache entries, and compiles
-the repository modules in a fresh directory. For P059 it compares
+the pinned Mathlib sources and the needed official cache entries, and builds
+the selected modules in a fresh directory. For P059 it compares
 two copies of Mathlib sources against the upstream revision. The Hughes and
 Wang–Wu jobs compile the reachable prerequisites from their pinned projects.
 The script resolves source imports directly and leaves the published replay

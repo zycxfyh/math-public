@@ -4846,6 +4846,27 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: P10SharpWitness.actual_sharp_example
+    file: p036-rank5-squarezero/q0-native-435/P10SharpWitnessRecurrence.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P10SharpWitness.exact_rank10
+    file: p036-rank5-squarezero/q0-native-435/P10SharpWitnessRecurrence.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P10SharpWitness.rank_exact
+    file: p036-rank5-squarezero/q0-native-435/P10SharpWitnessRank.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

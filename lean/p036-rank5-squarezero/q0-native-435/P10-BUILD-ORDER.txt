@@ -37,3 +37,9 @@ P10NativeGuardRepeatedResult
 P10NativeGuardOriginal
 P10NativeGuardNegativeAudit
 P10NativeGuardAdvanceAudit
+P10SharpWitnessTable
+P10SharpWitnessGenTable
+P10SharpWitnessGeneration
+P10SharpWitnessRank
+P10SharpWitnessRecurrence
+P10SharpWitnessAudit

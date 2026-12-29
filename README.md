@@ -101,7 +101,7 @@ The matching-count result additionally has a native full-pair lower C+2 for r>=2
 
 ## Twentieth result
 
-- [Strict oriented diameter of Abelian Cayley graphs without involution generators](preprints/p059-abelian-cayley/README.md): native strong orientation with walks of length l satisfying l*(degree+1)<3n in the specified finite generating inverse-closed Abelian family. Hamiltonian assumption unnecessary here; general conjecture open.
+- [Strict oriented diameter of Abelian Cayley graphs without involution generators](preprints/p059-abelian-cayley/README.md): native strong orientation with walks of length l satisfying l*(degree+1)<3n in the specified finite generating inverse-closed Abelian family. Full odd-order Abelian base times every finite connected graph has the native weak floor bound. Hamiltonian assumption unnecessary in the proved classes; general conjecture open.
 
 ## Twenty-first result
 

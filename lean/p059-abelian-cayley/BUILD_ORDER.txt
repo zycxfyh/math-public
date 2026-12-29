@@ -27,3 +27,11 @@ NeighborhoodPacking.lean
 LargeFactorArithmetic.lean
 LargeFactorTerminal.lean
 AuditLargeFactor.lean
+RemainderPacking.lean
+PairedVertical.lean
+SmallFactorArithmetic.lean
+SmallFactorTerminal.lean
+TinyTriangleWitness.lean
+TinyTriangleTransport.lean
+AllOddCartesian.lean
+AuditAllOddCartesian.lean

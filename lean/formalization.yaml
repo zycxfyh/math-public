@@ -3761,6 +3761,76 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: AbelianCayleyBound.degree_distance_remainder
+    file: p059-abelian-cayley/RemainderPacking.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.degree_diameter_improved
+    file: p059-abelian-cayley/RemainderPacking.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.paired_vertical_walk
+    file: p059-abelian-cayley/PairedVertical.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.cartesian_paired
+    file: p059-abelian-cayley/PairedVertical.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.odd_cartesian_small_factor
+    file: p059-abelian-cayley/SmallFactorTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.triangle_prism_transport
+    file: p059-abelian-cayley/TinyTriangleTransport.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.triangle_strip_transport
+    file: p059-abelian-cayley/TinyTriangleTransport.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.odd_cartesian_all_given_min
+    file: p059-abelian-cayley/AllOddCartesian.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.odd_cartesian_all
+    file: p059-abelian-cayley/AllOddCartesian.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.triangle_original_controls
+    file: p059-abelian-cayley/AuditAllOddCartesian.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

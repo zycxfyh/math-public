@@ -1,0 +1,276 @@
+{
+  "status": "VERIFIED_NATIVE_INDEPENDENT_IMPORT",
+  "scope": "Same fixed ultrafilter common rounded limit is onto the closed nonnegative orthant under positive lower and finite upper lattice comparisons; independently exact local sign-orbit sheets, ordinary L1 lower/upper on small balls and unique nearby preimage in one sheet under onto. No topological covering map or global nonexistence.",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean_binary_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+  "prior_public_roundedlimit_commit": "d3108ceb11eacaa3de751e5c6437dc8b75027b14",
+  "prior_source_object_pairs": {
+    "HLHalfAudit": {
+      "source_sha256": "049208751b552022a9ff263b0214ea1e6ca155331d404fc0ed3e0f8aa6450a05",
+      "object_sha256": "1549cd8328c0c90188cab850e4f499557c39fd5ee816eb4078a2bdf560dda129"
+    },
+    "HLHalfCompare": {
+      "source_sha256": "bbc1e5593accd775960e3fad317a359a9f275202811645513e0c9592be85ccac",
+      "object_sha256": "6317593999f6b032cee83fee0a919f59eb2d5d53de3fafc81ca0cbed89d9cac9"
+    },
+    "HLHalfCore": {
+      "source_sha256": "fcbc1b893883780b531f4da66906921b2ab157a4f245729b7c830aab5e00e24e",
+      "object_sha256": "e441fd47e6c0586bd8a919335028194980169b62410075cd4e72af3b4fdc7c51"
+    },
+    "HLHalfInverse": {
+      "source_sha256": "65bed4479abec7eedf74c85d8887f32f55bebc0c94e0d7d4747947581b08c95d",
+      "object_sha256": "18ed526966ac700925db95a42b1a4db064b3e8b51d3bb6f76a7cfd588183c2c3"
+    },
+    "HLHalfInverseMetric": {
+      "source_sha256": "c6c9f3b0fc01aa7f461a4ac190593e6ad8aa47bb9d2d45eb3979c1b49b901ad4",
+      "object_sha256": "f3efbf3f4dba7728ad4ebe2ac6b9b696c0df27be73bfc4b9a39d273974043071"
+    },
+    "HLHalfMetric": {
+      "source_sha256": "2d6d74b04c2a1dbfbdeb4a5c0d1b504cbca97b64e1a5005f3f1ca706db726005",
+      "object_sha256": "0d90906f7bc3d7e3e888e56d1895ab2061345f09fcc30b5fc157e6e39868cef4"
+    },
+    "HLHalfResult": {
+      "source_sha256": "2be7b76ac6515aa627753f98bf81b10d31b0f24554dde1222ce40bc3242ed5ff",
+      "object_sha256": "af7d5e2c3fe90a3c62c4839314cc1d597841826290d25e5ae530d0ded2895d38"
+    },
+    "HLOrbitCommonLimit": {
+      "source_sha256": "50b4fcd8b69e22771a22b6d5c4dca4081662b98c3527f780bc5d0490061c3135",
+      "object_sha256": "318fae01f85f731b8a395a3d52f176e5112614d1df52915cf8557a3bb943781e"
+    },
+    "HLOrbitCommonLimitAudit": {
+      "source_sha256": "44eb67a66141413e33904f1406abd5d80f4bc31fb1a1961a91ab43fed2a7961f",
+      "object_sha256": "269257989bc52b7060f833641328f6f449af17fdd6226a54590b307fb666ba3b"
+    },
+    "HLOrbitLattice": {
+      "source_sha256": "b3dd3a045e5fe037dc592f711bdb577c181591aeb9b9ac6ddeeeb82b9993bcc1",
+      "object_sha256": "23ce195de9bb1bda44caa50cc58b4c54e953700747909e563816ad8ed07ffb64"
+    },
+    "HLOrbitScaled": {
+      "source_sha256": "9fb9a8847f704aede4dbef85879a0e3bc785805880cbf0618e95e4b7a3e970b0",
+      "object_sha256": "8de2402d463dcb5870837e2d3614f216369714e84037a39f14372be1d91bf9da"
+    },
+    "HLOrbitPreimage": {
+      "source_sha256": "b9d00d093e49f34e4d8f8516f3ce3fc95df522a9add96235bc54409673a31418",
+      "object_sha256": "96ebd404bf3fddc55b0b8fccf1585d9a0fb46f83dad5bcadf43bae8a88a04ae3"
+    },
+    "HLOrbitGridAudit": {
+      "source_sha256": "b78510c47a718ebd435cc658243bb30d7a9e8f920d2b68e5f988c5a5a0084168",
+      "object_sha256": "c803aefeb035e1efcf2b060157f84c72430cf18393d79117e9676947e348c5a0"
+    },
+    "HLOrbitFiber": {
+      "source_sha256": "b3dec6f65f77b89fa46e0192071a8000174363157fd41b9ca2f235d90a20178a",
+      "object_sha256": "ee2099d4d194151c478aa5c153212340acea2c47c4554145726c377eb909b34c"
+    },
+    "HLOrbitRound": {
+      "source_sha256": "26d2cfd5b7df18819dbfd7f89fde1efc73a45755dffd1447313f155896eb55c5",
+      "object_sha256": "2b7c083d9a18f5eaf4ba82c351000de68eedd648f72676ab3d688efbe3324019"
+    },
+    "HLOrbitAudit": {
+      "source_sha256": "c1ad4b211ac7aeedd66ea48f93fbbeaa1f495bf8cf242e1d8d9695a3b28af8a8",
+      "object_sha256": "f317a964b3e78ce8a509a71eaa251c835458908431e7feab11bf61ec1a59e05d"
+    },
+    "HLOrbitTupleLimit": {
+      "source_sha256": "d6b149b01b0524a34f8a88704bd81fb75558f95c3a799abf2c4675be63716a25",
+      "object_sha256": "943069d95206ba081df1e11c43a118740c4c216650aee02937623f971c2b4b7e"
+    },
+    "HLOrbitLimitBounds": {
+      "source_sha256": "b565fd5e98bcdcc2faf5c0b40831bd02b0f052cb20fa947e4cbdbcb9810e9e96",
+      "object_sha256": "65aff4a5eb25f01d4de0feb8bdf2b2f0f8707146daf6a76ae478359eb347c5cc"
+    },
+    "HLOrbitLimitAudit": {
+      "source_sha256": "5719ea0633994446d9c8c24778d51fd231450c6b67d4ed238b620db70facf85a",
+      "object_sha256": "047aad01b43f8e79b1768db71717f9d8271eec24a0639c090a710ed7958f58d1"
+    }
+  },
+  "old_recompiled": 0,
+  "source_archive_sha256": "8e7362977be49094af42f69f546486223685f76a4b3fd097a85af69d7aa9af85",
+  "full_archive_sha256": "30d8dc610c60adac7d3128222bf3844852adf70f93f1ce50ab222cb9abe5e891",
+  "original_receipt_sha256": "5174d215c0894dd3fa62136dcc98e838fb5045096214143dc50e2a0229a14ee2",
+  "source_manifest_sha256": "5373aa54f4e166366b32a852777ba4d9e2fed2152abc9fa5f96b3597a3e8d84a",
+  "accepted": {
+    "HLOrbitLimitOnto": {
+      "module": "HLOrbitLimitOnto",
+      "attempt": "attempt1",
+      "exit": 0,
+      "wall_s": 5.21,
+      "sampled_peak_kib": 2124536,
+      "peak_kib": 2141664,
+      "min_available_kib": 9225036,
+      "stop": "",
+      "source_sha256": "e5144145aa3a1eeabfd7129d40ef436f8ab23ea2854a11e03e884c1b18efed4b",
+      "log_sha256": "29428da01282ead2196fbfdea5208a2d23d3c4818c80c7e450067b499303f134",
+      "object_sha256": "4eec8cc6ea397327adf7aca990f3de2da77075da45eb380a285f0dc76b90d5a4"
+    },
+    "HLOrbitSheets": {
+      "module": "HLOrbitSheets",
+      "attempt": "attempt1",
+      "exit": 0,
+      "wall_s": 2.204,
+      "sampled_peak_kib": 2131852,
+      "peak_kib": 2145928,
+      "min_available_kib": 9065632,
+      "stop": "",
+      "source_sha256": "90628f9cf500e0ac0158e81077e6b731af9e54eb0796ee696696fd3b3fa1c99b",
+      "log_sha256": "1e4e73094cff2b4fd5e1b2fd6e186d17edd7785aa03059bb3c77bb910a2c878e",
+      "object_sha256": "494f97d6a4e33afcec7fa816701d077f5ac09f7167cc45d12e1183cef88e34ec"
+    },
+    "HLOrbitOntoSheetsAudit": {
+      "module": "HLOrbitOntoSheetsAudit",
+      "attempt": "attempt1",
+      "exit": 0,
+      "wall_s": 2.005,
+      "sampled_peak_kib": 2121636,
+      "peak_kib": 2130808,
+      "min_available_kib": 9207984,
+      "stop": "",
+      "source_sha256": "ae7cb47ad66da86a4c6be62faf298a0c0776cb173422fbefb86fc603c7e1fd32",
+      "log_sha256": "599e2e8cb65c94c5a13e2f5fa91db54a174020a561763ae9b86b0b7c54852df8",
+      "object_sha256": "30696a879e17920075b33fae88a978e84ec649a06b824fb6ea11f7b70530e384"
+    }
+  },
+  "rejected": {
+    "module": "HLOrbitOntoSheetsRed",
+    "source_sha256": "08d81eaa6762758fb93b9977a452226737693fd9219995a585a28e40e941ccbb",
+    "log_sha256": "00768ada3d25443fc16225028d1386c708a418d938a3e0188880c27861e8e634",
+    "exit": 1,
+    "object_sha256": null
+  },
+  "independent_audit_sha256": "599e2e8cb65c94c5a13e2f5fa91db54a174020a561763ae9b86b0b7c54852df8",
+  "fresh_axiom_reports": 13,
+  "additional_axiom_free_unqualified_report": "map_neg (existing generic, not a new project declaration)",
+  "axioms": [
+    {
+      "module": "HLOrbitLimitOnto",
+      "declaration": "HLHalf.LimitOnto.common_limit_hits_target",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "HLOrbitLimitOnto",
+      "declaration": "HLHalf.LimitOnto.common_rounded_limit_onto",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "HLOrbitSheets",
+      "declaration": "HLHalf.Sheets.nonzero_separation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "HLOrbitSheets",
+      "declaration": "HLHalf.Sheets.same_sheet_l1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "HLOrbitSheets",
+      "declaration": "HLHalf.Sheets.sheets_disjoint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "HLOrbitSheets",
+      "declaration": "HLHalf.Sheets.map_eq_iff_orbit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "HLOrbitSheets",
+      "declaration": "HLHalf.Sheets.map_neg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "HLOrbitSheets",
+      "declaration": "HLHalf.Sheets.same_sheet_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "HLOrbitSheets",
+      "declaration": "HLHalf.Sheets.nearby_unique_sheet",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "HLOrbitOntoSheetsAudit",
+      "declaration": "HLHalf.OntoSheetsAudit.unit_orbit_distance",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "HLOrbitOntoSheetsAudit",
+      "declaration": "HLHalf.OntoSheetsAudit.no_positive_lower_zero_map",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "HLOrbitOntoSheetsAudit",
+      "declaration": "HLHalf.OntoSheetsAudit.zero_map_not_onto",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "HLOrbitOntoSheetsAudit",
+      "declaration": "HLHalf.OntoSheetsAudit.local_example",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "positive_controls": [
+    "unit_orbit_distance",
+    "local_example"
+  ],
+  "negative_theorems": [
+    "no_positive_lower_zero_map",
+    "zero_map_not_onto"
+  ],
+  "failed_negative_control": "orbit distance 0 rather than 1, unsolved False, no object",
+  "build_order": [
+    "HLOrbitLimitOnto.lean",
+    "HLOrbitSheets.lean",
+    "HLOrbitOntoSheetsAudit.lean"
+  ],
+  "projection": "Three accepted source modules, exact raw native qualified bytes. Historical candidate comments superseded by actual receipt. Nineteen old source/object pairs matched prior native public receipts; zero rebuild. No rejected code, logs or objects projected."
+}

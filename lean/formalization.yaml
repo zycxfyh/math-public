@@ -6125,6 +6125,97 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: HLHalf.LimitOnto.common_limit_hits_target
+    file: first-nonzero-half-code/HLOrbitLimitOnto.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.LimitOnto.common_rounded_limit_onto
+    file: first-nonzero-half-code/HLOrbitLimitOnto.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.Sheets.nonzero_separation
+    file: first-nonzero-half-code/HLOrbitSheets.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.Sheets.same_sheet_l1
+    file: first-nonzero-half-code/HLOrbitSheets.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.Sheets.sheets_disjoint
+    file: first-nonzero-half-code/HLOrbitSheets.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.Sheets.map_eq_iff_orbit
+    file: first-nonzero-half-code/HLOrbitSheets.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.Sheets.map_neg
+    file: first-nonzero-half-code/HLOrbitSheets.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.Sheets.same_sheet_bounds
+    file: first-nonzero-half-code/HLOrbitSheets.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.Sheets.nearby_unique_sheet
+    file: first-nonzero-half-code/HLOrbitSheets.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.OntoSheetsAudit.unit_orbit_distance
+    file: first-nonzero-half-code/HLOrbitOntoSheetsAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.OntoSheetsAudit.no_positive_lower_zero_map
+    file: first-nonzero-half-code/HLOrbitOntoSheetsAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.OntoSheetsAudit.zero_map_not_onto
+    file: first-nonzero-half-code/HLOrbitOntoSheetsAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.OntoSheetsAudit.local_example
+    file: first-nonzero-half-code/HLOrbitOntoSheetsAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

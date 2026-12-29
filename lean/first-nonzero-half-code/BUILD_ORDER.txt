@@ -17,3 +17,6 @@ HLOrbitCommonLimitAudit
 HLOrbitTupleLimit
 HLOrbitLimitBounds
 HLOrbitLimitAudit
+HLOrbitLimitOnto
+HLOrbitSheets
+HLOrbitOntoSheetsAudit

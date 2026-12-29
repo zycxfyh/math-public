@@ -1,0 +1,206 @@
+{
+  "scope": "Literal characteristic-three F3 explicit 8-dimensional original algebra; stable square-zero codim1, true monogenic E, weight-one idempotent, quotient q=-1, exact principal rank5, exact plenary recurrence8, actual three-A operator word guard fails and constant source coefficient nonzero. This is not the prior 14-dimensional fixed table, does not assert universal F3 or q=-1 optimum, and does not refute universal upper10.",
+  "terminal": "P036F3Literal.actual_exception",
+  "pin": {
+    "Lean": "4.35.0",
+    "lean_bin_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "source_archive_sha256": "b9212b724517ad54c12e7ddc1dedb20fd9d95852dde5520b4eace006bc51a975",
+  "full_archive_sha256": "4f2f798c1f76b3ff98c15533c06577de179681391e3f8a3f5aaf0d1e498e1c1b",
+  "original_receipt_sha256": "ed263ccef2cb071dc7bd761f70ddce09760bfbebbc54eb0f1d4ea0f35cdbe00f",
+  "source_manifest_sha256": "83434f9e7f7d19e5141aac4092b8625e87f3278ac82cd4a71d0105b7a912ef2c",
+  "full_manifest_sha256": "cf9122131ca0cd1a7efd8eb8a108f36b4cd5fc0a6b06ad25602f462cbc2ac90f",
+  "accepted_modules": [
+    {
+      "attempt": "attempt1",
+      "exit": 0,
+      "log_sha256": "a3a9ac068bfc352bd148410b9b7ede97db872316c1f3a436161c33c8f1fcac7a",
+      "min_available_kib": 9123764,
+      "module": "P036F3LiteralAudit",
+      "object_sha256": "b7b097fc236ad9171ebb17bf6f2da59e80f9026e3d715a3cd79c68d73e199ddd",
+      "peak_kib": 2070488,
+      "sampled_peak_kib": 2045320,
+      "source_sha256": "6d7ea857e4ee6157816898b757092156a76cc20f4c5930c507e8e117a35b45b3",
+      "stop": "",
+      "wall_s": 1.604
+    },
+    {
+      "attempt": "attempt2",
+      "exit": 0,
+      "log_sha256": "cfc5b47c66c35e0b89d7cf0a7a278e8763d8bc0865d2397717e7f19b0ac54075",
+      "min_available_kib": 9063796,
+      "module": "P036F3LiteralExact",
+      "object_sha256": "7749bcbee4a8d46298f03739a8ae1adf1dcf100b0fd9f8c19ba974a8e3189e5f",
+      "peak_kib": 2109312,
+      "sampled_peak_kib": 2099448,
+      "source_sha256": "1a1a2b6efb3f8ff102df81df11a284e5bf24840e1835455075264496a7316039",
+      "stop": "",
+      "wall_s": 4.409
+    },
+    {
+      "attempt": "attempt2",
+      "exit": 0,
+      "log_sha256": "1b24048bd6265c84962c070d740f08d79df25420a6dc8903f08fae9344d06fa9",
+      "min_available_kib": 9064312,
+      "module": "P036F3LiteralGeneration",
+      "object_sha256": "90c5b0130b7e69bd686f5852bc3aedac410b30675bc4c021c108ac7ea1e7516c",
+      "peak_kib": 2107864,
+      "sampled_peak_kib": 2095624,
+      "source_sha256": "9436c5aacea749c1b5b7366b68a12d4d9745a940ee8594cfdbb7067008664915",
+      "stop": "",
+      "wall_s": 5.41
+    },
+    {
+      "attempt": "attempt2",
+      "exit": 0,
+      "log_sha256": "a0201ce99eb9adeab1c4171cda783b28519b86ffbe91ca76cbf473fe7dcded65",
+      "min_available_kib": 9068080,
+      "module": "P036F3LiteralOrbit",
+      "object_sha256": "d5339fe1e6232e25aeccaf0a8a25af88cfa5107ad71098066db988c627181f74",
+      "peak_kib": 2131900,
+      "sampled_peak_kib": 2116556,
+      "source_sha256": "a02f76492c23e360bd34705212a364c9115fe68473a4a2af8c9c9f6607487312",
+      "stop": "",
+      "wall_s": 9.016
+    },
+    {
+      "attempt": "attempt3",
+      "exit": 0,
+      "log_sha256": "dadbe75d73dba233922baf7129e5b100f783495f5694c28385e18254297910e2",
+      "min_available_kib": 9071112,
+      "module": "P036F3LiteralRank",
+      "object_sha256": "e180d898789456b4edb070c18c04693b63fde98e938bc7c76a4f904e18f10c7a",
+      "peak_kib": 2114756,
+      "sampled_peak_kib": 2109396,
+      "source_sha256": "3d6c80638f88f1e48bc61590cfcd6421e876aa985e4e6343ef12047fb73c643b",
+      "stop": "",
+      "wall_s": 8.617
+    },
+    {
+      "attempt": "attempt2",
+      "exit": 0,
+      "log_sha256": "f0d2465bd448a629978101ec4006a85387039239b1837ac11379f008dd180e91",
+      "min_available_kib": 9082076,
+      "module": "P036F3LiteralTable",
+      "object_sha256": "bdc2c62ac19054fc5e26fe4ab43d52e78d8c11715dd18e5fd3bd2154198deea0",
+      "peak_kib": 2104672,
+      "sampled_peak_kib": 2092124,
+      "source_sha256": "55646cd840fc74ab94743edee27a8f1074ef9dd20617392fc673e8d6024c806c",
+      "stop": "",
+      "wall_s": 6.217
+    }
+  ],
+  "restored_dependencies": {
+    "Q0NativeUpper.lean": "166518f4236ac321474df5febe281578f8583938dea1ac7a91996510fce71a2a",
+    "Q0NativeUpper.olean": "913264d2329a18d2be51bd097d6b0fd8567d1e4def82df0b4e097831a9eacc0a"
+  },
+  "accepted_axiom_reports": 29,
+  "independent_audit": {
+    "exit": 0,
+    "report_count": 13,
+    "sha256": "a3a9ac068bfc352bd148410b9b7ede97db872316c1f3a436161c33c8f1fcac7a"
+  },
+  "rejected_diagnostics": [
+    {
+      "attempt": "attempt1",
+      "exit": 1,
+      "log_sha256": "cb25181b874887ed4f790284d3804a02ecf19d65dcd492557413d98056c733c0",
+      "min_available_kib": 9089024,
+      "module": "P036F3LiteralExact",
+      "object_sha256": null,
+      "peak_kib": 2098476,
+      "sampled_peak_kib": 2097448,
+      "source_sha256": "dccb073a80f2d1ba35312db8ba4ffed6f884bcae9525b47871e6bb443e1e9917",
+      "stop": "",
+      "wall_s": 4.225
+    },
+    {
+      "attempt": "attempt1",
+      "exit": 1,
+      "log_sha256": "b58047d3d3bfc6764aba3b39049c4550122da210b810b0dae8bee62b546ced74",
+      "min_available_kib": 9071940,
+      "module": "P036F3LiteralGeneration",
+      "object_sha256": null,
+      "peak_kib": 2099404,
+      "sampled_peak_kib": 2096772,
+      "source_sha256": "312d25be9398fae488fca40c297f8fa13114d01f65c250b363e0f47583c24f60",
+      "stop": "",
+      "wall_s": 5.211
+    },
+    {
+      "attempt": "attempt1",
+      "exit": 1,
+      "log_sha256": "2c4de87892a44481ec37156f58b517f14b3142b7d6432933d658aac18fcc24af",
+      "min_available_kib": 9066944,
+      "module": "P036F3LiteralOrbit",
+      "object_sha256": null,
+      "peak_kib": 2113520,
+      "sampled_peak_kib": 2113536,
+      "source_sha256": "45fc6ae04008b780e3c642ee6f10b92ad1f8d2dae0bfbe7aa1c5902dc7c5cd76",
+      "stop": "",
+      "wall_s": 9.425
+    },
+    {
+      "attempt": "attempt1",
+      "exit": 1,
+      "log_sha256": "fa09164344968b1a783bd72a7e9eb5e0669c3de26cec905c4dda42e6ced34b2a",
+      "min_available_kib": 9006028,
+      "module": "P036F3LiteralRank",
+      "object_sha256": null,
+      "peak_kib": 2190152,
+      "sampled_peak_kib": 2190292,
+      "source_sha256": "1b246c723f4406d643be23962862b682d8f15aef21631efc7883650271bf224c",
+      "stop": "",
+      "wall_s": 28.464
+    },
+    {
+      "attempt": "attempt2",
+      "exit": 1,
+      "log_sha256": "42be575640f0fedbc9c33b9a73ba9e22bf59e6913cac2673bc6e4f124a8018e2",
+      "min_available_kib": 9078440,
+      "module": "P036F3LiteralRank",
+      "object_sha256": null,
+      "peak_kib": 2107864,
+      "sampled_peak_kib": 2108248,
+      "source_sha256": "65e2176e24ad5b8b360ba549bed1fc9c518ebe9dcb737d6c0ec40526c10aa49a",
+      "stop": "",
+      "wall_s": 8.616
+    },
+    {
+      "attempt": "attempt1",
+      "exit": 1,
+      "log_sha256": "3da4c36d8419384b6b2adb5dc9b38ddb86b1bfdc3f4acd61e7cd2db804ddf6ae",
+      "min_available_kib": 9087152,
+      "module": "P036F3LiteralTable",
+      "object_sha256": null,
+      "peak_kib": 2089140,
+      "sampled_peak_kib": 2088776,
+      "source_sha256": "ea18e664b84fcdf2cc9da3d7eb6f839475af5e9c5a58f5700f09705d6cf00a73",
+      "stop": "",
+      "wall_s": 11.822
+    }
+  ],
+  "intentional_false_control": {
+    "attempt": "attempt1",
+    "exit": 1,
+    "log_sha256": "8c8394f3f007491fc28607491d28714a93e286d73afc60a682ae17c7ea9327ec",
+    "min_available_kib": 9125492,
+    "module": "P036F3LiteralRed",
+    "object_sha256": null,
+    "peak_kib": 2049668,
+    "sampled_peak_kib": 2033280,
+    "source_sha256": "5fa08a352130b4dfe653786c9480e34059393f65d6eb9c9e11c3a2d6ccbf0e33",
+    "stop": "",
+    "wall_s": 1.603
+  },
+  "build_order": [
+    "P036F3LiteralTable",
+    "P036F3LiteralGeneration",
+    "P036F3LiteralRank",
+    "P036F3LiteralOrbit",
+    "P036F3LiteralExact",
+    "P036F3LiteralAudit"
+  ],
+  "source_projection": "Six actual accepted sources; original false and diagnostic attempts privately retained. No old recompile, no new public-checkout replay."
+}

@@ -160,3 +160,7 @@ An actual eleven-dimensional rational original-equivalent monogenic rank-five ba
 ## Fixed quotient sign-reversal table, exact literal recurrence seven
 
 For the specified fixed fourteen-coordinate table m(-1), every field K with 2 nonzero (including characteristic three) yields a genuine original-equivalent monogenic rank-five baric algebra with stable square-zero codimension-one ideal, a weight-one idempotent, quotient sign reversal and exact least literal PlenaryAt index seven. Actual F3/F5 controls. This is only the specified table, not a theorem over all algebras with quotient action -1, a universal optimum, a minimum dimension, or unrestricted Q9.3/Q5.13. [Actual witness](../../lean/p036-rank5-squarezero/q0-native-435/P10PeriodTwoResult.lean), [qualification](../../lean/p036-rank5-squarezero/q0-native-435/PERIOD2-VERIFICATION.json). No new manuscript version at this source release.
+
+## Characteristic three: eight-dimensional exact recurrence eight
+
+Explicit eight-dimensional ZMod3 baric algebra with true original Conditions, weight-one idempotent, quotient action -u, exact principal rank five and least literal PlenaryAt index eight. Its three-A guard and source constant vanish premise fail. A genuine separate witness, not a universal F3 or q=-1 optimum, not general Q9.3 or Q5.13. [Actual witness](../../lean/p036-rank5-squarezero/q0-native-435/P036F3LiteralExact.lean), [qualification](../../lean/p036-rank5-squarezero/q0-native-435/F3EXACT8-VERIFICATION.json). No new manuscript version at this source release.

@@ -64,3 +64,9 @@ P10PeriodTwoLower
 P10PeriodTwoUpper
 P10PeriodTwoResult
 P10PeriodTwoAudit
+P036F3LiteralTable
+P036F3LiteralGeneration
+P036F3LiteralRank
+P036F3LiteralOrbit
+P036F3LiteralExact
+P036F3LiteralAudit

@@ -4097,6 +4097,41 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: SparsePartition.RealPower.saturated_maximum
+    file: p065-bipartite-profile/ProfileSaturationMain.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.saturated_threshold
+    file: p065-bipartite-profile/ProfileSaturationPhase.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.all_k_ceiling
+    file: p065-bipartite-profile/ProfileSaturationPhase.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.saturated_normalized_bound
+    file: p065-bipartite-profile/ProfileSaturationAsymptotic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.saturatedFast_correct
+    file: p065-bipartite-profile/ProfileSaturationBinary.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

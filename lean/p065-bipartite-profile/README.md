@@ -31,3 +31,9 @@ bash REALPOWER-REPLAY.sh
 ```
 
 The original twenty source and object digests are preserved, and the seven new modules have their own exact original archive manifest and replay. [Real-power mathematical scope](REALPOWER-SCOPE.md), [sanitized qualification](REALPOWER-VERIFICATION.json), [combined source manifest](COMBINED-SOURCE-SHA256SUMS). For arbitrary real p the min/max comparisons in the finite formula are mathematical, not an executable comparison oracle; for positive integer p the natural-number computation has fully proved cast equivalence. No general triangle-free or infinity-norm theorem claimed here. Fresh public-checkout replay not performed.
+
+## Saturation increment (35 native modules overall)
+
+For the original finite bipartite balanced-partition problem, all real finite p>=1, m>=2, k>=1 with k>=m−2, the exact attained maximum is independent of k: it is the maximum over integer 0<=b<m of min(b w,F(b)), where w=(m−1)^p and F(b)=[b(m−b)]^p. The center ceiling F(floor(m/2)) holds in this saturated range exactly when F(floor(m/2))<=ceil(m/2)w; the same inequality suffices for every positive k. For m>=4 this is equivalent to the stated logarithmic threshold on p. For integer p>=1 a certified binary midpoint search gives the exact powered value using at most logarithmically many predicate evaluations (not a bit-complexity bound); arbitrary-real comparisons remain a mathematical finite formula. For fixed real p>=2, the explicit normalized powered bound 1−1/D<=C/((m−1)w)<=1 holds for integer D>=1 and m>=64D² in the saturated range. This is not a fixed-k limit or general triangle-free theorem.
+
+Given the exact previous base replays, use `bash SATURATION-REPLAY.sh`. [Mathematical scope](SATURATION-SCOPE.md), [sanitized qualification](SATURATION-VERIFICATION.json), [combined source manifest](COMBINED-SOURCE-SHA256SUMS). No fresh public-checkout replay asserted.

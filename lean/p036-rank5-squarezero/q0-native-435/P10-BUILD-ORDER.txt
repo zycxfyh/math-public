@@ -167,3 +167,9 @@ P036F3SplitSmallDimLinear
 P036F3SplitSmallDimRecurrence
 P036F3SplitSmallDimOriginal
 P036F3SplitSmallDimAudit
+P036F3EvenDifferenceValue
+P036F3SplitDimParamLinear
+P036F3SplitDimParamTail
+P036F3SplitDimParamFilter
+P036F3SplitDimParamOriginal
+P036F3SplitDimParamAudit

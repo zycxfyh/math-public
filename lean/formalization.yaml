@@ -5679,6 +5679,47 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: P036F3SplitDimParam.original_selected_split_param_bound
+    file: p036-rank5-squarezero/q0-native-435/P036F3SplitDimParamOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P036F3SplitDimParam.selected_split_dim_five_at_most_eleven
+    file: p036-rank5-squarezero/q0-native-435/P036F3SplitDimParamOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P036F3SplitDimParam.selected_split_dim_six_at_most_thirteen
+    file: p036-rank5-squarezero/q0-native-435/P036F3SplitDimParamOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P036F3PointwiseSound.actual_sequence_value
+    file: p036-rank5-squarezero/q0-native-435/P036F3EvenDifferenceValue.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: P036F3SplitDimParam.proper_kernel_high_line
+    file: p036-rank5-squarezero/q0-native-435/P036F3SplitDimParamLinear.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P036F3SplitDimParamAudit.nonzero_shift_value
+    file: p036-rank5-squarezero/q0-native-435/P036F3SplitDimParamAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

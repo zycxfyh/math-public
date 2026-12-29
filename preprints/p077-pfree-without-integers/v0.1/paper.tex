@@ -1,0 +1,61 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Proposition}
+\newtheorem{corollary}{Corollary}
+\title[Literal P-free games without integers]{A literal-form observation on $\mathcal P$-free games without integers}
+\date{29 December 2026, version 0.1}
+\begin{document}
+\maketitle
+\section{The literal formulation}
+Huntemann, Maciosowski and Milley \cite[Section 4, Open Problem 4.1]{hmm} ask about recursive comparison modulo the $\mathcal P$-free forms of universes without integers, including the dicot universe. Their Section 1 specifies literal forms, rather than games equivalent to a $\mathcal P$-free form. With that convention the tester set in the question has a particularly simple description.
+
+Use short ordinary game forms with set-valued Left and Right options. Write $0=\{\mid\}$, $1=\{0\mid\}$, $-1=\{\mid 0\}$ and $*=\{0\mid 0\}$. Under misère play the player with no available move wins; $\mathcal P$ denotes the outcome where the second player wins. Say that a form is $\mathcal P$-free if neither the form itself nor any follower has outcome $\mathcal P$. For a set $A$ of forms let $\operatorname{pf}(A)$ be its subset of literal $\mathcal P$-free forms, as in \cite[Section 1]{hmm}.
+
+\begin{theorem}
+Let $A$ be a nonempty hereditary set of ordinary game forms. Suppose that $1\notin A$ and that $-1\in A$ implies $1\in A$.
+Then
+\[
+                     \operatorname{pf}(A)=\{0\}.
+\]
+Equality here is equality of sets of literal forms.
+\end{theorem}
+\begin{proof}
+By well-foundedness of the follower relation, every nonempty hereditary set contains a terminal form. Its two option sets are empty, so it is literally $0$. Both players win going first at $0$ under misère play, and there are no followers. Thus $0\in\operatorname{pf}(A)$.
+
+For the converse, induct on the $\mathcal P$-free form $G\in A$. Heredity ensures that every immediate follower lies in $A$; the defining recursion ensures that it is $\mathcal P$-free. By the induction hypothesis each such follower is literally $0$. Each of the two option sets is therefore either empty or the singleton $\{0\}$. If both are empty, $G=0$. If exactly one is the singleton, the form is literally $1$ or $-1$, both excluded by hypothesis. If both are the singleton, the form is $*$. The first player at $*$ must move to $0$, where the second player wins by having no move. Hence $*$ has outcome $\mathcal P$, contrary to the hypothesis on $G$.
+\end{proof}
+
+This applies to any nonempty universe without integers: its hereditary and conjugate closures give the hypotheses, since the presence of $1$ in a universe implies the presence of every integer by repeated addition and conjugation. In particular, $1$ is not a dicot form, so the dicot universe is included. No blocking or outcome-stability assumption is necessary.
+
+\section{Restricted tests and external forms}
+Write $L(G)$ and $R(G)$ for the propositions that Left, respectively Right, wins when moving first. The standard outcome order, with Left's preference, can equivalently be expressed as
+\[
+ o(G)\geq o(H)\quad\Longleftrightarrow\quad
+ (L(H)\Rightarrow L(G))\;\land\;
+ (\neg R(H)\Rightarrow\neg R(G)).
+\]
+By the preceding proposition and the identity $G+0=G$, Definition 1.1 of \cite{hmm} gives the following immediate consequence.
+
+\begin{corollary}
+For arbitrary ordinary game forms $G,H$, without requiring membership in $A$,
+\[
+ G\geq_{\operatorname{pf}(A)}H
+       \quad\Longleftrightarrow\quad o(G)\geq o(H).
+\]
+If both tested forms themselves belong to $\operatorname{pf}(A)$, they are both literally zero, so the comparison always holds.
+\end{corollary}
+For short games the outcome on the right can be computed recursively: a player with no move wins, and otherwise wins precisely if some legal option loses for the opponent when the opponent is to move. Thus the literal tester interpretation of the question reduces to the ordinary outcome recursion. This observation does not decide comparisons modulo the whole dicot universe, nor does it classify forms that are equivalent to a $\mathcal P$-free form under another comparison relation. Those are distinct questions.
+
+\section{Formal semantic check}
+The independently checked Lean statement \texttt{PFreeSemantic.}\linebreak[4]\texttt{literal\_pfree\_iff\_zero} uses a well-founded ordinary-form interface with extensional option sets and the two misère outcome recursions.
+
+The nonempty hereditary predicate and exclusion of literal $1$, together with $-1\in A\Rightarrow1\in A$, are explicit assumptions. The declarations\linebreak[4] \texttt{arbitrary\_comparison} and \texttt{eligible\_comparison} formalize the corollary, with the former requiring the right identity for addition. The latter needs only reflexivity, since both eligible forms are zero.
+
+A separate four-form model on $0,1,-1,*$ verifies the no-integer singleton fixture, rejects $*$ as $\mathcal P$-free, and verifies that $1$ is a nonzero $\mathcal P$-free form when admitted. Thus the exclusion of $1$ cannot simply be dropped. The two-module generic semantic development is kernel-verified in Lean 4.38.0-rc2. An adaptation to the precise upstream \texttt{OrdinaryForm} API accompanying \cite{hmm}, pinned to Lean 4.37.1, is a separate static source candidate, not a compiled part of that project. The observation rests on the literal definitions; it is not proposed as a new general comparison theorem.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
+

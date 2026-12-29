@@ -31,3 +31,7 @@ The nine native Lean sources and build order retain their exact qualified bytes 
 ## Smaller residue-zero threshold 648
 
 [648 mod3](threshold648-mod3/README.md) is an independent refinement on a 216-vertex four-copy skeleton, giving 215s edges under s>=648 and 3|s. The uniform 802 result remains unchanged. Twelve physical version sources, six identical to prior802, five revised and one additional; ten actual checks, two reused. No all-residue 648 or optimum claim.
+
+## Uniform threshold 658
+
+[Threshold 658](threshold658/README.md) gives the original connected-edge partition counterexamples for every s>=658, 219s edges, using the distinct 220-vertex four-copy skeleton. Separate 648 mod3/215s and earlier uniform results remain unchanged. Twelve physical version files, seven identical prior sources and five revised; ten actual checks, two inherited objects. Residue guards 660/550/440, no optimality claim.

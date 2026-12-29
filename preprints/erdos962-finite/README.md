@@ -60,3 +60,7 @@ No priority claim is made.
 [verification](../../lean/erdos962-finite/VERIFICATION.md).
 
 The base proof is dated 2026-12-28 and the interval extension 2026-12-29. Both use Lean 4.35.0.
+
+## Technical note v0.1
+
+[PDF](v0.1/paper.pdf), [AMS source](v0.1/paper.tex), [artifact](v0.1/ARTIFACT.md). Exact finite interval with k(N)=209, unique and classified starts, successor jump238 and near-maximum histogram at ten million. The unrestricted asymptotic conjecture is not resolved. Actual 3-page managed-cloud seal, not a newly claimed research manuscript or new proof.

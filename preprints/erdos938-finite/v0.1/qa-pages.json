@@ -1,0 +1,45 @@
+{
+  "pages": 4,
+  "links": 20,
+  "pin_urls": [
+    "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/Audit938.lean",
+    "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/Count938Data/Result.lean",
+    "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/CountedRows.lean",
+    "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/Lean938Data/Tree.lean",
+    "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/NthBridge.lean",
+    "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/README.md",
+    "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/VERIFICATION.md"
+  ],
+  "outside_page": 0,
+  "empty_pages": 0,
+  "label_count": 1,
+  "missing_labels": 0,
+  "duplicate_labels": 0,
+  "log_errors_warnings_overfull": 0,
+  "rows": [
+    {
+      "page": 1,
+      "chars": 1988,
+      "links": 4,
+      "outside": 0
+    },
+    {
+      "page": 2,
+      "chars": 2310,
+      "links": 0,
+      "outside": 0
+    },
+    {
+      "page": 3,
+      "chars": 2980,
+      "links": 8,
+      "outside": 0
+    },
+    {
+      "page": 4,
+      "chars": 1037,
+      "links": 8,
+      "outside": 0
+    }
+  ]
+}

@@ -9,10 +9,9 @@ unrestricted problem.
 ## Navigating the collection
 
 The [results catalogue](CONTENTS.md) organizes distinct research families
-by mathematical subject (MSC2020). It links the precise scope and primary
-proofs, including families that have no PDF manuscript yet.
+by mathematical subject (MSC2020), with proposed arXiv subjects, contribution and method tags, and recorded native Lean qualification. It links the precise scopes and proofs. Research manuscripts, technical notes, and successive PDF versions are counted separately.
 
-- [Manuscripts and versions](preprints/): separate papers and their versioned
+- [Manuscripts and versions](preprints/): separate research manuscripts and technical notes with versioned
   PDFs, editable sources, and evidence notes.
 - [Lean source catalogue](lean/formalization.yaml): declarations, exact
   dependency revisions, and recorded verification status.

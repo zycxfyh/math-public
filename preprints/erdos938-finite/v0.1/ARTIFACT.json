@@ -1,0 +1,85 @@
+{
+  "id": "e938",
+  "version": "v0.1",
+  "type": "technical note",
+  "proof_snapshot": "9b47a51b5111c77a9211edf65bd1cd4a7bcd694b",
+  "historical_lean_recompiled": false,
+  "static_source_sha256": "c6007719128c770fad848b39781a4f81eb7a9c64096896af7d1d5aee3fe7d2ed",
+  "layout_only_revision": true,
+  "all_pages_visually_reviewed": 4,
+  "qa": {
+    "pages": 4,
+    "links": 20,
+    "pin_urls": [
+      "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/Audit938.lean",
+      "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/Count938Data/Result.lean",
+      "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/CountedRows.lean",
+      "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/Lean938Data/Tree.lean",
+      "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/NthBridge.lean",
+      "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/README.md",
+      "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/VERIFICATION.md"
+    ],
+    "outside_page": 0,
+    "empty_pages": 0,
+    "label_count": 1,
+    "missing_labels": 0,
+    "duplicate_labels": 0,
+    "log_errors_warnings_overfull": 0,
+    "rows": [
+      {
+        "page": 1,
+        "chars": 1988,
+        "links": 4,
+        "outside": 0
+      },
+      {
+        "page": 2,
+        "chars": 2310,
+        "links": 0,
+        "outside": 0
+      },
+      {
+        "page": 3,
+        "chars": 2980,
+        "links": 8,
+        "outside": 0
+      },
+      {
+        "page": 4,
+        "chars": 1037,
+        "links": 8,
+        "outside": 0
+      }
+    ]
+  },
+  "files": {
+    "paper.tex": {
+      "bytes": 9552,
+      "sha256": "cd43d2dcc87f68ab76693b0d0d5c4e0d63869f2f9ec271ee2345c085da86adca"
+    },
+    "references.bib": {
+      "bytes": 1104,
+      "sha256": "0f0a563242be412043c565101e4607a90eaa10619a592931d6fc783fcf0c12ea"
+    },
+    "paper.pdf": {
+      "bytes": 190949,
+      "sha256": "0535fb2f29b6b1fbf5a918431d6b9afc9a08b20abad3d368c69adbe9f913f302"
+    },
+    "paper.log": {
+      "bytes": 13427,
+      "sha256": "26f899f5190275747e7659be10155d76714ea29d7ed2fd5c6a706339cf88307c"
+    },
+    "paper.bbl": {
+      "bytes": 1394,
+      "sha256": "faab09f4cbd9e38d85d7e2dbf426341e31d38624826caba4e82bdfc7faf003b8"
+    },
+    "qa-pages.json": {
+      "bytes": 1475,
+      "sha256": "d8ee97c3161064b48189eacbb730bc257971a35ce82537c915c0d4ed1df126df"
+    },
+    "run.json": {
+      "bytes": 668,
+      "sha256": "ce6d48c8d54e8212e2ee8f061902e4d544e756325f22a5c73478b0026358cc3f"
+    }
+  }
+}

@@ -1,0 +1,326 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_1}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dist}{d_{\pm}}
+\newcommand{\out}{d_{\rm out}}
+\newcommand{\halfcode}{E}
+\newcommand{\proofbase}{https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/}
+\title[First-nonzero half coding]{First-nonzero half coding of integer row pairs: exact fibers, metric instability and conditional lattice limits}
+\subjclass[2020]{Primary 51F30; Secondary 30L05, 54E40}
+\keywords{orbit coding, quotient distance, integer lattice, floor rounding, ultrafilter limit, Lean}
+\begin{document}
+\begin{abstract}
+We describe a length-preserving map from pairs of integer rows to an integer row and a nonnegative integer row. Its first coordinate is the column sum. The map is onto, and its fibers are precisely the orbits of simultaneous row exchange. At length one its forward and inverse Lipschitz constants, for the prescribed quotient and output $\ell^1$ distances, are both exactly two. At every fixed length at least two neither ratio is bounded for this particular map. We also give a zero-sum reduction for arbitrary encoders with the same fiber and surjectivity requirements, quantitative mesh-rounding estimates, bounded approximate grid preimages, and a conditional common-ultrafilter limit preserving two-sided metric bounds. With a strictly positive lower constant this same limit is onto the nonnegative orthant, with exact sign-orbit fibers and unique nearby preimages in sufficiently small metric sheets. We do not assert a covering-map theorem or nonexistence of other encoders. All stated results have corresponding native Lean declarations in the cited pinned source artifact.
+\end{abstract}
+\maketitle
+
+\section{An explicit orbit encoder}
+Let $n\geq 0$ and write $X=((u_i,v_i))_{i=1}^n\in(\Z\times\Z)^n$ for two integer rows. Write $\sigma X=((v_i,u_i))_{i=1}^n$ for the exchange of both rows, not independent exchanges of columns. In sum-difference coordinates put
+\[
+ s_i=u_i+v_i,\qquad d_i=u_i-v_i.
+\]
+Then $s_i\equiv d_i\pmod 2$ and $(u_i,v_i)=((s_i+d_i)/2,(s_i-d_i)/2)$. Exchange leaves every $s_i$ fixed and negates all $d_i$.
+
+Read the columns from left to right, maintaining a state $q$ equal to the sign of the last nonzero $d_i$, or unset if no such difference has occurred. The encoder outputs $(s_i,e_i)$ with
+\[
+ e_i=\begin{cases}
+ 0& d_i=0,\\
+ \lfloor |d_i|/2\rfloor & d_i\ne 0,\ q\text{ unset},\\
+ |d_i|-{\bf1}_{\sgn(d_i)\ne q}&d_i\ne0,\ q\text{ set}.
+ \end{cases}                                                     \tag{1}
+\]
+Whenever $d_i\ne0$ update $q=\sgn(d_i)$; otherwise leave the state unchanged. Nonnegativity of $e_i$ follows from $|d_i|\geq 1$ in the last two cases. Denote this map by
+\[
+ \halfcode_n:(\Z\times\Z)^n\longrightarrow(\Z\times\N)^n.
+\]
+Here $\N$ includes zero.
+
+\begin{theorem}[Exact orbit coding]\label{thm:orbit}
+For every fixed length $n$, $\halfcode_n$ preserves the column sums, is surjective, and satisfies
+\[
+ \halfcode_n(X)=\halfcode_n(Y)\quad\Longleftrightarrow\quad
+ X=Y\text{ or }X=\sigma Y.
+\]
+\end{theorem}
+
+\begin{proof}
+For a received column $(s,e)$, define $p=s\bmod 2\in\{0,1\}$ and
+\[
+ f={\bf1}_{s\bmod 2\ne e\bmod 2}.
+\]
+If the state is unset, reconstruct the magnitude $m=2e+p$ and choose the sign positive for the first nonzero difference. If the state is set, reconstruct $m=e+f$ and use the previous sign if $f=0$, its negative if $f=1$. A zero reconstructed magnitude leaves the state unchanged. A positive magnitude updates the state to the chosen sign. In either case the resulting signed difference has the parity of $s$, so it determines a pair of integer entries by the inverse sum-difference formula.
+
+The two local inverse identities give the result. In the first nonzero case, $2\lfloor|d|/2\rfloor+p=|d|$ by the parity condition. In the later nonzero case subtraction of the sign-change flag in (1) makes the output parity differ from $s$ exactly when that flag is one. Thus $f$ is the flag and $e+f=|d|$. If a decoded magnitude is zero then $e=0$ and the encoder emits the same column without setting the state. Note that $e=0$ alone need not indicate a zero magnitude. The consistent local states therefore recover every output under encoding after decoding, by induction on the columns. Decoding after encoding recovers the input with first nonzero difference positive; this is either the original pair or its row exchange. Global sign reversal changes neither the magnitudes nor the sign-change flags in (1), so exchange does not change the output. These statements give surjectivity and both directions of the fiber equality.
+\end{proof}
+
+\section{Metric behavior}
+For two row pairs of the \emph{same} length, let
+\[
+ \rho(X,Y)=\sum_{i=1}^n(|u_i-r_i|+|v_i-t_i|),\quad
+ D(X,Y)=\min\{\rho(X,Y),\rho(X,\sigma Y)\},
+\]
+where $Y=((r_i,t_i))_i$. The output distance $\out$ is the ordinary sum of absolute differences of the integer sums and the nonnegative code coordinates. Thus $D$ is the prescribed row-exchange quotient distance; its vanishing identifies an entire orbit.
+
+\begin{theorem}[Sharp one-column constants]\label{thm:one}
+At length $1$, writing $s,d$ and $s',d'$ for the respective sum-difference coordinates,
+\[
+ D(X,Y)=\max\{|s-s'|,\ ||d|-|d'||\}.
+\]
+Consequently
+\[
+ \out(\halfcode_1 X,\halfcode_1 Y)\leq 2D(X,Y),\qquad
+ D(X,Y)\leq 2\out(\halfcode_1 X,\halfcode_1 Y),
+\]
+and neither factor $2$ can be lowered.
+\end{theorem}
+\begin{proof}
+The identity $|a|+|b|=\max\{|a+b|,|a-b|\}$ applies to the aligned and exchanged pairs. Together with
+$\min\{|d-d'|,|d+d'|\}=||d|-|d'||$, it gives the displayed formula for $D$.
+At length one the code is $(s,\lfloor|d|/2\rfloor)$. For nonnegative integers $m,m'$, $|\lfloor m/2\rfloor-\lfloor m'/2\rfloor|\leq |m-m'|$; this and the formula imply the first bound. For the reverse bound, put $e=\lfloor |d|/2\rfloor$, $e'=\lfloor|d'|/2\rfloor$. From $|d|=2e+(s\bmod2)$ and the corresponding identity for $d'$, and from $|(s\bmod2)-(s'\bmod2)|\leq|s-s'|$, we get
+\[
+ ||d|-|d'||\leq 2|e-e'|+|s-s'|
+ \leq 2\out(\halfcode_1 X,\halfcode_1 Y).
+\]
+The component $|s-s'|$ has the same bound. For forward sharpness take the pairs $(1,0)$ and $(2,0)$; their quotient distance is $1$ and their output distance is $2$. For inverse sharpness take $(0,0)$ and $(1,-1)$; these distances are $2$ and $1$ respectively.
+\end{proof}
+
+\begin{theorem}[Both ratios unbounded]\label{thm:bad}
+For each fixed length $n\geq 2$ and every proposed constant $C$, there are pairs at quotient distance $1$ whose output distance exceeds $C$, and pairs at output distance $1$ whose quotient distance exceeds $C$. This concerns the specific encoder (1).
+\end{theorem}
+\begin{proof}
+All pairs listed below have two displayed columns and $n-2$ trailing zero columns. For $k\in\N$, $k\geq1$, first take
+\[
+ X_k=((0,0),(k,-k)),\qquad Y_k=((1,0),(k,-k)).
+\]
+The quotient distance is $1$. The encoded first two columns are
+\[
+ ((0,0),(0,k)),\qquad ((1,0),(0,2k)),
+\]
+because the first nonzero difference occurs in different positions. The output distance is $k+1$. For the inverse ratio take
+\[
+ X'_k=((k,-k),(k,-k)),\qquad
+ Y'_k=((k,-k),(-k,k)).
+\]
+Either choice of whole-row alignment has distance $4k$. The output columns are
+\[
+ ((0,k),(0,2k)),\qquad ((0,k),(0,2k-1)),
+\]
+which differ by $1$ in output distance. Trailing zero columns leave the distances and the indicated state behavior unchanged. Arbitrarily large integer $k$ proves both assertions.
+\end{proof}
+
+A different, previously described rule discounts the magnitude by one at the first nonzero column instead of halving it, and thereafter uses the same sign-change discount. On the first pair of counterexamples above this old rule gives output distance $2$, not $k+1$. This is an exact comparison on that family only, and does not give a metric theorem or a bijectivity theorem for the older rule.
+
+\section{An abstract zero-sum reduction}
+The preceding instability example does not rule out other encoders. For the rest of the note fix $n$ and let $F:(\Z\times\Z)^n\to(\Z\times\N)^n$ be any map which preserves column sums, is onto, and has exactly the whole-row-exchange fibers. The following reduction and all later bounds are conditional on the stated properties of $F$ and, when required, its metric bounds.
+
+For $x\in\Z^n$ put $Z(x)=((x_i,-x_i))_{i=1}^n$. Its column sums vanish, so write
+\[
+ F(Z(x))=((0,c(x)_i))_{i=1}^n,
+ \qquad c:\Z^n\longrightarrow\N^n.
+\]
+On vectors, let $\dist(x,y)=\min\{\norm{x-y},\norm{x+y}\}$, with the same expression for real and integer vectors and with $\norm{\cdot}$ the usual $\ell^1$ norm.
+
+\begin{proposition}[Exact zero-sum restriction]\label{prop:fiber}
+The map $c$ is onto and $c(x)=c(y)$ exactly when $x=y$ or $x=-y$. The metric identities are
+\[
+ D(Z(x),Z(y))=2\dist(x,y),\qquad
+ \out(F(Z(x)),F(Z(y)))=\norm{c(x)-c(y)}.
+\]
+In particular any lower or upper lattice comparison for $F$ restricts with the indicated factor two on its input.
+\end{proposition}
+\begin{proof}
+For any $v\in\N^n$, surjectivity of $F$ yields a preimage of the output with columns $(0,v_i)$. Its column sums must vanish, so it equals $Z(x)$ for some $x$, proving $c(x)=v$. Exchange of $Z(y)$ equals $Z(-y)$, giving the claimed fiber statement. The two metric identities follow by substituting the displayed coordinates into the sums in the definitions. The two possible input alignments respectively have distances $2\norm{x-y}$ and $2\norm{x+y}$; in the output comparison all first coordinates are zero.
+\end{proof}
+
+The Lean development also identifies fixed-length lists with tuples indexed by $\mathrm{Fin}(n)$, including the exact real casts of both integer distances. We now use this tuple notation.
+
+\section{Mesh estimates and approximate preimages}
+For $h>0$ and $x\in\R^n$ let
+\[
+ R_h(x)=h\lfloor x/h\rfloor,\qquad
+ c_h(x)=h\,c(\lfloor x/h\rfloor),
+\]
+with division and floor taken coordinatewise and the integer and natural vectors regarded as real vectors after scaling. No sign-equivariance of $R_h$ is assumed.
+
+\begin{lemma}[Perturbation]\label{lem:mesh}
+For every $x,y\in\R^n$,
+\[
+ \norm{R_h(x)-x}\leq nh,\qquad
+ |\dist(R_h(x),R_h(y))-\dist(x,y)|\leq 2nh.
+\]
+If $a,b\geq 0$ and the lattice map $c$ satisfies
+\[
+ a\dist(u,v)\leq\norm{c(u)-c(v)}\leq b\dist(u,v)
+ \quad(u,v\in\Z^n), \tag{2}
+\]
+then
+\[
+ a(\dist(x,y)-2nh)
+ \leq\norm{c_h(x)-c_h(y)}
+ \leq b(\dist(x,y)+2nh).                      \tag{3}
+\]
+\end{lemma}
+\begin{proof}
+The scalar floor error is at most $h$; summing proves the first assertion. For arbitrary vectors $x,y,x',y'$, the triangle inequality for either alignment implies
+\[
+ |\dist(x',y')-\dist(x,y)|\leq
+       \norm{x'-x}+\norm{y'-y}.
+\]
+Indeed the sign attaining the minimum before perturbation supplies one directed inequality, and reversing the roles gives the other. Thus the two rounding errors yield $2nh$. Apply (2) to the integer floor labels and multiply by $h$, using positive homogeneity of both distances, to obtain (3).
+\end{proof}
+
+\begin{proposition}[Grid preimages]\label{prop:preimage}
+Suppose the lower half of (2) holds. For every $h>0$ and $y\in\R^n_{\geq0}$ there is $z\in\Z^n$ such that
+\[
+ \begin{aligned}
+ c_h(hz)&=R_h(y),\\
+ \norm{c_h(hz)-y}&\leq nh,\\
+ a\norm{hz}&\leq\norm y+h\norm{c(0)}.
+ \end{aligned}                                                       \tag{4}
+\]
+For $a>0$, a bounded positive mesh gives a uniform bound on the chosen scaled preimage norms for each fixed $y$.
+\end{proposition}
+\begin{proof}
+The vector $\lfloor y/h\rfloor$ is nonnegative integral and $c$ is onto, so select $z$ with $c(z)=\lfloor y/h\rfloor$. The floor label of $hz$ is precisely $z$, proving the equality in (4), and Lemma~\ref{lem:mesh} gives the output error. Apply the lower half of (2) to $z,0$, use $\dist(z,0)=\norm z$, and multiply by $h$. The triangle inequality bounds the right side by $\norm{R_h(y)}+h\norm{c(0)}$, which is at most $\norm y+h\norm{c(0)}$ since the floor of each nonnegative coordinate does not exceed it. This proves the third inequality.
+\end{proof}
+
+\section{A shared limit preserving metric bounds}
+\begin{theorem}[Conditional common-ultrafilter limit]\label{thm:limit}
+Suppose (2) holds with $a,b\geq0$ for the zero-sum restriction of $F$. Let $(h_j)_{j\in\N}$ satisfy $0<h_j\leq H$ for a fixed $H$ and $h_j\to0$ as $j\to\infty$. Then there exist one ultrafilter $\mathcal U$ on $\N$ extending the cofinite filter, and a map $g:\R^n\to\R^n$ such that
+\[
+ \begin{aligned}
+ \lim_{j\to\mathcal U} c_{h_j}(x)&=g(x) &&(x\in\R^n),\\
+ g(0)&=0,\qquad g(x)\in\R^n_{\geq0},\\
+ a\dist(x,y)&\leq\norm{g(x)-g(y)}
+               \leq b\dist(x,y) &&(x,y\in\R^n).
+ \end{aligned}                                                       \tag{5}
+\]
+The same $\mathcal U$ is used for every $x$.
+\end{theorem}
+\begin{proof}
+The scaled origin is $c_{h_j}(0)=h_jc(0)$. By the upper bound of (3) with $y=0$,
+\[
+ \norm{c_{h_j}(x)}
+ \leq b(\norm x+2nH)+H\norm{c(0)}.
+\]
+For fixed $x$ this puts its evaluation sequence inside a compact finite product of closed bounded real intervals. A fixed ultrafilter extending the cofinite filter exists, and its image under each evaluation sequence converges to some point in that compact set. Choosing a limit for each $x$ gives the common-filter map. This compactness argument uses the \emph{same} ultrafilter, and does not assert a simultaneous subsequence for an arbitrary uncountable set of evaluation points.
+
+As $h_j\to0$ along this ultrafilter, the scaled origin tends to zero. Each coordinate of every $c_{h_j}(x)$ is nonnegative, and nonnegativity persists under the limit. Finally, finite sums of absolute differences are continuous in both arguments, so (3) gives the last two inequalities in (5) on taking limits. This proves all assertions.
+\end{proof}
+
+The upper inequality in (5) implies that $g(x)=g(-x)$. With the additional hypothesis $a>0$, equality of two outputs implies $\dist(x,y)=0$, or equivalently $x=y$ or $x=-y$. This uses the exact zero-distance characterization proved for $\dist$; without a strictly positive lower constant the inverse implication cannot be drawn.
+
+\section{Surjectivity of the same limit and local metric sheets}
+The bounds (4) at each mesh and (5) for fixed evaluation points permit a further conclusion when the lower constant is strictly positive. A separate compactness step for the mesh preimages is needed; pointwise convergence of the rounded maps alone would not suffice.
+
+\begin{theorem}[Onto the orthant]\label{thm:onto}
+Under the hypotheses of Theorem~\ref{thm:limit}, with $a>0$, every common rounded-map limit $g$ along its fixed ultrafilter $\mathcal U$ extending the cofinite filter is onto $\R^n_{\geq0}$. In particular there are a single $\mathcal U$ and a map $g$ satisfying (5), with
+\[
+ \forall y\in\R^n_{\geq0}\quad\exists x\in\R^n:\ g(x)=y .
+\]
+\end{theorem}
+\begin{proof}
+Fix any $y\in\R^n_{\geq0}$. By Proposition~\ref{prop:preimage}, for every $j$ choose $p_j=h_jz_j$ for an integer vector $z_j$, with $\norm{c_{h_j}(p_j)-y}\leq nh_j$ and
+\[
+ \norm{p_j}\leq \frac{\norm y+H\norm{c(0)}}{a}.
+\]
+These preimages lie in a compact box. Along the \emph{same} $\mathcal U$ as in the pointwise convergence of $c_{h_j}$, they have a limit $x\in\R^n$. By (3) and the triangle inequality,
+\begin{align*}
+ \norm{c_{h_j}(x)-y}
+ &\leq \norm{c_{h_j}(x)-c_{h_j}(p_j)}
+       +\norm{c_{h_j}(p_j)-y}\\
+ &\leq b(\norm{x-p_j}+2nh_j)+nh_j,
+\end{align*}
+where $\dist(x,p_j)\leq\norm{x-p_j}$. The last expression tends to zero along $\mathcal U$. The left side tends to $\norm{g(x)-y}$ by the convergence at the fixed point $x$. Hence $g(x)=y$. The nonnegativity assertion of (5) then shows that the image is exactly the orthant.
+\end{proof}
+
+The next geometric fact concerns the sign-orbit metric itself. For $x\in\R^n$ and real $r$, put $B(x,r)=\{z:\norm{x-z}<r\}$. If $x\ne0$ then its distance from $-x$ is strictly positive, since $\norm{x-(-x)}=2\norm x>0$.
+
+\begin{proposition}[Small metric sheets]\label{prop:sheets}
+Let $g:\R^n\to\R^n$ obey the two inequalities in (5) with $a>0$. For every $x,y$,
+\[
+ g(x)=g(y)\quad\Longleftrightarrow\quad x=y\ \text{or}\ x=-y .
+\]
+If $r>0$ and $4r\leq\norm{x-(-x)}$ then the balls $B(x,r)$ and $B(-x,r)$ are disjoint, and for $u,v\in B(x,r)$,
+\[
+ \dist(u,v)=\norm{u-v},\qquad
+ a\norm{u-v}\leq\norm{g(u)-g(v)}\leq b\norm{u-v}.       \tag{6}
+\]
+Assume, in addition, that $g$ is onto $\R^n_{\geq0}$ in the sense that every nonnegative target has a preimage. For any $y\in\R^n_{\geq0}$ with $\norm{g(x)-y}<ar$, there is a unique $z\in B(x,r)$ satisfying $g(z)=y$.
+\end{proposition}
+\begin{proof}
+The fiber statement follows from the two bounds in (5), positivity of $a$, and $\dist(x,y)=0$ exactly when $x=y$ or $x=-y$. In particular $g(-x)=g(x)$.
+
+For $u,v$ in the same ball, the direct-alignment distance is less than $2r$, while the opposite-alignment distance satisfies
+\[
+ \norm{u+v}\geq\norm{x-(-x)}-\norm{u-x}-\norm{v-x}
+ >2r.
+\]
+This proves the metric equality and hence (6). If a point lay in both balls, the center separation would be less than $2r$, contradicting the prescribed separation.
+
+For a nearby target $y$, take any preimage $w$ by the onto hypothesis. The lower bound gives $a\dist(x,w)\leq\norm{g(x)-y}<ar$, hence $\dist(x,w)<r$. Either $w$ or $-w$ lies in $B(x,r)$, and both give the same output. If two preimages lie inside this ball, (6) and the positive lower bound force their ordinary distance to be zero. This proves uniqueness.
+\end{proof}
+
+These results apply conditionally to arbitrary $F$ satisfying the described coding and metric assumptions; no existence of such $F$ is asserted. In particular the explicit construction (1), by Theorem~\ref{thm:bad}, cannot supply such two-sided constants when $n\geq2$. The local statements describe metric equality and unique nearby preimages in a specified ball, not a formally verified topological covering map, a covering-space obstruction, or a universal nonexistence theorem.
+
+\section{Formal proof artifact}
+\begingroup\small\raggedright
+
+The source artifact is the fixed public revision\par\noindent
+\href{https://github.com/zycxfyh/math-public/tree/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code}{\texttt{f9b55913e80fa513498d54e4d3350c898acaf500}}.
+It uses Lean 4.35.0 and Mathlib revision\par\noindent
+\href{https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679}{\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}}.
+Relevant declaration and artifact links are:
+\begin{itemize}
+\item Theorem~\ref{thm:orbit}: \href{\proofbase HLHalfResult.lean}{\texttt{HLHalfResult.lean}},\allowbreak
+\texttt{encodeNat\_eq\_iff\_rows},\allowbreak
+\texttt{fixed\_length\_surj}.
+\item Theorem~\ref{thm:one}: \href{\proofbase HLHalfMetric.lean}{\texttt{HLHalfMetric.lean}},\allowbreak
+\texttt{one\_dist\_exact},\allowbreak
+\texttt{one\_forward\_sharp};\allowbreak
+\href{\proofbase HLHalfCompare.lean}{\texttt{HLHalfCompare.lean}},\allowbreak
+\texttt{n1\_actual\_two\_bounds},\allowbreak and \texttt{one\_reverse\_sharp} in the result module.
+\item Theorem~\ref{thm:bad}: \texttt{original\_no\_uniform\_Lipschitz} and \href{\proofbase HLHalfInverseMetric.lean}{\texttt{HLHalfInverseMetric.lean}},\allowbreak
+\texttt{no\_uniform\_inverse\_Lipschitz}.
+\item Proposition~\ref{prop:fiber}: \href{\proofbase HLOrbitFiber.lean}{\texttt{HLOrbitFiber.lean}},\allowbreak
+\texttt{restrict\_orbit},\allowbreak
+\texttt{restrict\_onto},\allowbreak
+\texttt{zeroRows\_quotDist},\allowbreak
+\texttt{zeroCodes\_dist}.
+\item Lemma~\ref{lem:mesh}: \href{\proofbase HLOrbitRound.lean}{\texttt{HLOrbitRound.lean}},\allowbreak
+\texttt{rounded\_signed\_two};\allowbreak
+\href{\proofbase HLOrbitScaled.lean}{\texttt{HLOrbitScaled.lean}},\allowbreak
+\texttt{roundedCode\_bounds}.
+\item Proposition~\ref{prop:preimage}: \href{\proofbase HLOrbitPreimage.lean}{\texttt{HLOrbitPreimage.lean}},\allowbreak
+\texttt{approximate\_onto\_bounded}.
+\item Theorem~\ref{thm:limit}: \href{\proofbase HLOrbitCommonLimit.lean}{\texttt{HLOrbitCommonLimit.lean}},\allowbreak
+\texttt{common\_atTop\_limit};\allowbreak
+\href{\proofbase HLOrbitLimitBounds.lean}{\texttt{HLOrbitLimitBounds.lean}},\allowbreak
+\texttt{common\_rounded\_limit}; exact zero-distance characterization in \href{\proofbase HLOrbitTupleLimit.lean}{\texttt{HLOrbitTupleLimit.lean}}.
+\item Theorem~\ref{thm:onto}: \href{\proofbase HLOrbitLimitOnto.lean}{\texttt{HLOrbitLimitOnto.lean}},\allowbreak
+\texttt{common\_limit\_hits\_target},\allowbreak
+\texttt{common\_rounded\_limit\_onto}.
+\item Proposition~\ref{prop:sheets}: \href{\proofbase HLOrbitSheets.lean}{\texttt{HLOrbitSheets.lean}},\allowbreak
+\texttt{same\_sheet\_l1},\allowbreak
+\texttt{sheets\_disjoint},\allowbreak
+\texttt{map\_eq\_iff\_orbit},\allowbreak
+\texttt{same\_sheet\_bounds},\allowbreak
+\texttt{nearby\_unique\_sheet}.
+\end{itemize}
+The archived \href{\proofbase ONTO-SHEETS-VERIFICATION.json}{onto-and-sheets verification record} describes three accepted modules and nineteen unchanged earlier source/object pairs, thirteen fresh fully qualified axiom reports using only the standard logical axioms, and a rejected negative control. The earlier \href{\proofbase ROUNDEDLIMIT-VERIFICATION.json}{rounded-limit record} remains available; the independent audit for the additional results is\allowbreak \href{\proofbase HLOrbitOntoSheetsAudit.lean}{\texttt{HLOrbitOntoSheetsAudit.lean}}. Its zero-map controls distinguish nonnegative outputs from surjectivity and a positive lower metric bound. Verification was performed on the pinned source and dependencies; fresh replay from an arbitrary public checkout is not claimed. See the Lean reference \cite{lean} for the distinction between kernel acceptance and validation of a statement's intended meaning. The artifact \cite{artifact} provides the explicit definitions and formal proofs on which the results here are based.
+
+\paragraph{Context.}
+This is a mathematical note on a specific integer row-pair construction and associated metric reductions. The motivating coding question arose from an investigation of heuristic learning; see Weng's discussion \cite{weng} for background, not a source of the theorems above. No claim about learning accuracy, code rate, communications reliability, or novelty of ultrafilter compactness is made.
+
+\par\endgroup
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

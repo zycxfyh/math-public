@@ -1,0 +1,203 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\title[Consecutive powerful numbers in a finite interval]{A certified interval without three-term progressions of consecutive powerful numbers}
+\date{29 December 2026, technical note v0.1}
+\subjclass[2020]{11B25, 11N25, 11Y55}
+\begin{document}
+\begin{abstract}
+In the closed interval from \(10000000000000000001\)
+to \(10001000000000000000\) there are exactly \(343536\) powerful numbers. No three
+successive terms of the full powerful-number sequence
+wholly inside that interval form an arithmetic progression.
+We describe the complete finite certificate, including
+its exact row-count and ordered-tree checks, and the
+formal transfer to the original sequence predicate of
+Erd\H{o}s Problem 938. This is a bounded interval result,
+not a resolution of the finiteness question.
+\end{abstract}
+\maketitle
+\section{The bounded theorem}
+A positive integer \(n\) is powerful when \(p^2\mid n\)
+for every prime \(p\mid n\). Write \(q_1<q_2<\cdots\)
+for the positive powerful numbers. Erd\H{o}s Problem 938
+asks whether the number of three-term arithmetic
+progressions consisting of successive terms in this
+sequence is finite \cite{erdos,fc938}.
+Van Doorn \cite{vandoorn} constructs infinitely many
+three-term progressions of powerful numbers with
+common difference \(2\sqrt N+1\), for appropriate starting
+values \(N\), and conjectures that infinitely many of
+these are consecutive in the powerful-number sequence.
+The latter requirement is additional. His Table 1
+reports 18 consecutive triples below \(10^{14}\).
+Ar\'evalo's computational census \cite{arevalo} reports
+346 triples and 16 primitive scaling classes through
+\(10^{19}\), with an independent implementation check.
+Our interval begins immediately above that horizon; it
+neither contradicts those earlier triples nor establishes
+the global finiteness conjecture.
+
+\begin{theorem}\label{thm:interval}
+Put
+\[
+       L=10000000000000000001,\qquad
+       U=10001000000000000000.
+\]
+Exactly \(343536\) powerful integers lie in \([L,U]\).
+For every index \(i\) with \(L\le q_i\) and \(q_{i+2}\le U\),
+\[
+            q_i+q_{i+2}\ne 2q_{i+1}.
+\]
+\end{theorem}
+Here both endpoint inequalities are inclusive. The result
+does not restrict progressions of nonconsecutive powerful
+numbers, nor triples crossing either interval boundary.
+
+\section{Representation and a complete finite count}
+Every positive powerful integer has a unique expression
+\(n=a^2b^3\) with \(a,b\ge1\) integers and \(b\) squarefree.
+Indeed, a prime exponent \(e\ge2\) determines whether
+the prime occurs in \(b\): an even exponent contributes
+\(e/2\) to the exponent in \(a\), whereas an odd exponent
+\(e\ge3\) contributes one to \(b\) and \((e-3)/2\) to \(a\).
+Conversely such products have no prime appearing to
+exponent one.
+
+Put \(H=6309\). Since \(U<(H+1)^5\), at least one of
+\(a,b\) is at most \(H\). Consider two disjoint row families:
+\[
+\begin{array}{c|c|c}
+\text{row index}& \text{varying coordinate}&\text{restriction}\\ \hline
+1\le b\le H & a & a\ge1,\ b\text{ squarefree}\\
+1\le a\le H & b & b\ge H+1,\ b\text{ squarefree}.
+\end{array}
+\]
+For a fixed row the polynomial \(a^2b^3\) increases strictly
+in the varying coordinate, so qualifying integers form
+a closed interval, possibly empty. Supply exact integer
+bounds \(\ell,h\) for the interval determined by
+\(L\le a^2b^3\le U\), after imposing the indicated
+lower bound on the varying coordinate. The native
+\texttt{bracketOK} checks these endpoints, including
+the exclusion of neighboring coordinates. In the first
+row family, if \(b\) is squarefree, the row length is
+\(h+1-\ell\) using natural subtraction; otherwise it is
+zero. In the second family the count is the number of
+squarefree \(b\)'s in that bounded interval.
+These counts are checked, not supplied as trusted external
+totals.
+
+The proof-bearing row segments concatenate along their
+indices. All rows \(1,\ldots,H\) occur once in each
+family, for \(2H=12618\) total rows. The exact terminal
+certificates give
+\[
+\begin{array}{c|r|r}
+\text{family}&\text{rows}&\text{count}\\ \hline
+b\le H&6309&341212\\
+a\le H,\ b>H&6309&2324\\ \hline
+\text{total}&12618&343536 .
+\end{array}
+\]
+Uniqueness of the representation and the disjoint
+partition justify the count. The following independent
+list-completeness check also transfers this count to
+the ordered sequence.
+
+\section{A cardinality sandwich and streaming scan}
+Let \(Y\) denote the list of row values obtained by the
+complete bounded enumeration above, which need not be
+sorted. Let \(X\) denote a second list, represented as
+a finite binary tree in the certificate. The reverse
+certificate proves that every entry of \(X\) is a
+powerful number in \([L,U]\), with an actual pair
+\((a,b)\) satisfying the representation conditions.
+The native scan checks strict increase along the list
+\(X\), so \(X\) has no duplicates. Tree sizes are checked
+compositionally to give \(\lvert X\rvert=343536\).
+
+Writing \([X]\), \([Y]\) for the corresponding finite sets,
+the exact row-bracket theorem and reverse verification
+give \([X]\subseteq[Y]\). Moreover
+\[
+ |[Y]|\le |Y|=343536=|X|=|[X]|.
+\]
+Thus the finite sets are equal. This proves list
+completeness without doing a separate forward rank lookup
+for each of the \(343536\) entries. The earlier
+forward-rank construction is not part of the claimed
+accepted certificate.
+
+The native scan also maintains the previous two entries.
+Whenever a new entry is consumed, it requires strict order
+and rejects equality of the two adjacent gaps when two
+previous entries exist. The saved last two entries of the
+left subtree initialize the scan of the right subtree,
+so the check includes triples straddling tree-block
+boundaries. Because the scan begins with an empty state,
+the check concerns exactly the internal triples of the
+enumerated interval, not an unverified neighbor outside it.
+The completed scan succeeds. Its combination with the
+cardinality equality proves that no three successive
+terms of the complete powerful sequence all contained in
+\([L,U]\) form a progression.
+
+\begin{proof}[Proof of Theorem~\ref{thm:interval}]
+The row segments cover every representation, and the
+flattened tree is a strictly increasing list with exactly
+343536 entries, as certified above. The cardinality
+argument proves that it exhausts the interval.
+An original consecutive triple whose endpoints are
+inside this interval has no missing powerful number
+between its terms; it is therefore also a consecutive
+triple of the ordered tree list. The scan excludes the
+arithmetic-progression equality for that triple.
+
+Formally the last implication consumes
+\texttt{official\_nth\_next}, which identifies successive
+\texttt{Nat.nth} terms as powerful neighbors. The original
+Formal Conjectures predicate on naturals includes zero
+by vacuity of its prime-factor test; the bridge
+\texttt{official\_iff} handles this explicitly. Since
+\(L>0\), this initial-term convention only changes the
+index origin, not the internal consecutive-triple
+statement. The terminal theorem
+\texttt{originalFiniteResult} uses the original
+\texttt{Nat.nth} sequence directly.
+\end{proof}
+
+\section{Formal evidence and reproducibility}
+The accepted historical closure has 257 actual compiled
+imports, 168 groups and 1342 leaves, 51 row-count segments
+and 30 tree blocks. The independent import
+\texttt{Audit938} reports nine declarations using only
+\texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}. Its controls check a true row and
+reject a shortened row and an incorrect count, check that
+a nonsquarefree \(b\) contributes zero, and reject
+the true arithmetic progression \(1728,1764,1800\)
+when its last element crosses the scan-state boundary.
+These are checks of the certificate mechanism rather than
+a new search in the validated interval.
+
+The exact public source snapshot is
+\href{https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/Count938Data/Result.lean}{the terminal count and sequence theorem},
+\href{https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/CountedRows.lean}{the compositional row counts and cardinality sandwich},
+\href{https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/Lean938Data/Tree.lean}{the verified tree scan},
+\href{https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/NthBridge.lean}{the original sequence bridge},
+and \href{https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/Audit938.lean}{the independent audit}.
+The \href{https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/VERIFICATION.md}{verification record}
+and \href{https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos938-finite/README.md}{replay instructions}
+specify Lean 4.35.0 and Mathlib commit
+\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.
+They explicitly distinguish archived native acceptance from a
+fresh public-checkout replay or external checker run, neither
+of which is asserted here. This technical note presents
+the existing published finite proof; it makes no priority
+claim or assertion about the unbounded problem.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

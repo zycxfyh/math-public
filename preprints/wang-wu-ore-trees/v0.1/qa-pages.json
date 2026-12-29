@@ -1,0 +1,51 @@
+{
+  "pages": 6,
+  "links": 28,
+  "pin_urls": [
+    "https://github.com/zycxfyh/math-public/tree/1826378b010c450e47ce27e4c51af36238878f5e/lean/wang-wu-ore-trees"
+  ],
+  "outside_page": 0,
+  "empty_pages": 0,
+  "label_count": 8,
+  "missing_labels": 0,
+  "duplicate_labels": 0,
+  "log_errors_warnings_overfull": 0,
+  "rows": [
+    {
+      "page": 1,
+      "chars": 1934,
+      "links": 7,
+      "outside": 0
+    },
+    {
+      "page": 2,
+      "chars": 2613,
+      "links": 4,
+      "outside": 0
+    },
+    {
+      "page": 3,
+      "chars": 2377,
+      "links": 3,
+      "outside": 0
+    },
+    {
+      "page": 4,
+      "chars": 2226,
+      "links": 8,
+      "outside": 0
+    },
+    {
+      "page": 5,
+      "chars": 2295,
+      "links": 6,
+      "outside": 0
+    },
+    {
+      "page": 6,
+      "chars": 866,
+      "links": 0,
+      "outside": 0
+    }
+  ]
+}

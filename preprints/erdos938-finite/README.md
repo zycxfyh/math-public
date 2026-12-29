@@ -44,3 +44,7 @@ finiteness or infinitude question.
 [verification](../../lean/erdos938-finite/VERIFICATION.md).
 
 Source version: 2026-12-28, Lean 4.35.0.
+
+## Technical note v0.1
+
+[PDF](v0.1/paper.pdf), [AMS source](v0.1/paper.tex), [artifact](v0.1/ARTIFACT.md). Exact closed interval [10000000000000000001,10001000000000000000] contains 343536 powerful numbers with no internal consecutive AP3; no boundary-crossing or unbounded finiteness conclusion. Actual 4-page managed-cloud seal, not a newly claimed research manuscript or new proof.

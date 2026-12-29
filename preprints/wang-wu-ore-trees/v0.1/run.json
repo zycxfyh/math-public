@@ -1,0 +1,38 @@
+[
+  {
+    "stage": "pass1",
+    "elapsed_s": 2.429,
+    "returncode": 0,
+    "maxrss_kib_children": 24632
+  },
+  {
+    "stage": "bib",
+    "elapsed_s": 0.006,
+    "returncode": 0,
+    "maxrss_kib_children": 24632
+  },
+  {
+    "stage": "pass2",
+    "elapsed_s": 1.794,
+    "returncode": 0,
+    "maxrss_kib_children": 24632
+  },
+  {
+    "stage": "final",
+    "elapsed_s": 1.492,
+    "returncode": 0,
+    "maxrss_kib_children": 24632
+  },
+  {
+    "stage": "layout-pass1",
+    "elapsed_s": 1.673,
+    "returncode": 0,
+    "maxrss_kib_children": 24372
+  },
+  {
+    "stage": "layout-final",
+    "elapsed_s": 1.73,
+    "returncode": 0,
+    "maxrss_kib_children": 24628
+  }
+]

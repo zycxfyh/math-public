@@ -1,0 +1,38 @@
+{
+  "pages": 3,
+  "links": 16,
+  "pin_urls": [
+    "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos962-finite/AuditPlateau.lean",
+    "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos962-finite/Original962.lean",
+    "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos962-finite/Plateau962.lean",
+    "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos962-finite/PlateauData.lean",
+    "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos962-finite/README.md",
+    "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos962-finite/VERIFICATION.md"
+  ],
+  "outside_page": 0,
+  "empty_pages": 0,
+  "label_count": 2,
+  "missing_labels": 0,
+  "duplicate_labels": 0,
+  "log_errors_warnings_overfull": 0,
+  "rows": [
+    {
+      "page": 1,
+      "chars": 1706,
+      "links": 3,
+      "outside": 0
+    },
+    {
+      "page": 2,
+      "chars": 2779,
+      "links": 2,
+      "outside": 0
+    },
+    {
+      "page": 3,
+      "chars": 1709,
+      "links": 11,
+      "outside": 0
+    }
+  ]
+}

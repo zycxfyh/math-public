@@ -1,0 +1,95 @@
+{
+  "id": "wang-wu-ore-trees",
+  "version": "v0.1",
+  "type": "technical note",
+  "proof_snapshot": "1826378b010c450e47ce27e4c51af36238878f5e",
+  "historical_lean_recompiled": false,
+  "static_source_sha256": "92a8c165af2bf9809a2221377df5cd69ceb09bcf3640433c90466d28ff983799",
+  "layout_only_revision": true,
+  "initial_overfull_pt": [
+    45.31723,
+    51.96654
+  ],
+  "all_pages_visually_reviewed": 6,
+  "qa": {
+    "pages": 6,
+    "links": 28,
+    "pin_urls": [
+      "https://github.com/zycxfyh/math-public/tree/1826378b010c450e47ce27e4c51af36238878f5e/lean/wang-wu-ore-trees"
+    ],
+    "outside_page": 0,
+    "empty_pages": 0,
+    "label_count": 8,
+    "missing_labels": 0,
+    "duplicate_labels": 0,
+    "log_errors_warnings_overfull": 0,
+    "rows": [
+      {
+        "page": 1,
+        "chars": 1934,
+        "links": 7,
+        "outside": 0
+      },
+      {
+        "page": 2,
+        "chars": 2613,
+        "links": 4,
+        "outside": 0
+      },
+      {
+        "page": 3,
+        "chars": 2377,
+        "links": 3,
+        "outside": 0
+      },
+      {
+        "page": 4,
+        "chars": 2226,
+        "links": 8,
+        "outside": 0
+      },
+      {
+        "page": 5,
+        "chars": 2295,
+        "links": 6,
+        "outside": 0
+      },
+      {
+        "page": 6,
+        "chars": 866,
+        "links": 0,
+        "outside": 0
+      }
+    ]
+  },
+  "files": {
+    "paper.tex": {
+      "bytes": 14022,
+      "sha256": "78beefe023be2045b0e2ba539e051a0c6e26ffdeb5b93b9cbdae5b61ed47e770"
+    },
+    "references.bib": {
+      "bytes": 1560,
+      "sha256": "81d2488826083cef8e9ea335705629555ced4ca2ac9bc2a100626a9377b34cc3"
+    },
+    "paper.pdf": {
+      "bytes": 223514,
+      "sha256": "5c844841c767936f8b0963ec6fc0732b0158eee92f990d7f267231de1b2f5a0f"
+    },
+    "paper.log": {
+      "bytes": 14447,
+      "sha256": "d107561010e57c025f35d98853b59c8e694318a0b63f288d18623156e39f20cb"
+    },
+    "paper.bbl": {
+      "bytes": 1327,
+      "sha256": "54afdf8d78957ff87454639cd6cddd159f94f199e10945485fe43d13915d3a40"
+    },
+    "qa-pages.json": {
+      "bytes": 855,
+      "sha256": "e2e033b0a86da1ba9f5c29dce04ad51b4b4f249485a700869dffcd9b4e31ab8e"
+    },
+    "run.json": {
+      "bytes": 667,
+      "sha256": "d4609dfcf94aaadaaf40357ac5940f0888ee934c6d9586ba0ded340feea8abdc"
+    }
+  }
+}

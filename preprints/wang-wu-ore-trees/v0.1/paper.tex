@@ -1,0 +1,159 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdftitle={A local completion argument and a degree-state route bound for prescribed odd-degree spanning trees}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\degG}{d_G}
+\newcommand{\Ad}{\operatorname{Adm}}
+\newcommand{\settled}{\operatorname{settled}}
+\newcommand{\Card}[1]{\lvert#1\rvert}
+\title[A local completion argument]{A local completion argument and a degree-state route bound for prescribed odd-degree spanning trees}
+\date{Technical note, version 0.1}
+\subjclass[2020]{05C05, 05C07, 05C85}
+\keywords{spanning tree, prescribed odd degrees, Ore condition, local transfer, potential}
+\begin{document}
+\begin{abstract}
+The degree-sum question of Wang and Wu concerning subcubic spanning trees with a prescribed nonempty even set of odd-degree vertices already has affirmative answers. We describe an alternative completion of an admissible tree: a two-vertex extension or a transfer between two existing vertices is always available. For the resulting degree-state transition relation, a potential gives a bound on every legal route, not merely on a specially chosen route. A conditional charged-work inequality follows. The argument and the stated route results are represented in a pinned Lean development; the cost inequality does not verify the running time of a particular implementation.
+\end{abstract}
+\maketitle
+
+\section{Setting and prior results}
+Let \(G\) be a finite simple graph of order \(n\), with
+\begin{equation}\label{eq:ore}
+ \degG(x)+\degG(y)\geq n+1
+ \quad\text{for distinct nonadjacent }x,y.
+\end{equation}
+Let \(S\subseteq V(G)\) be nonempty and even, and put \(s=\Card S\).
+Wang and Wu~\cite{wangwu} proved a prescribed-parity spanning-tree theorem under a stronger condition, covering additionally pairs inside \(S\), and asked in Question~4.2 whether \eqref{eq:ore} alone suffices. A positive answer was already public on 26 December 2026~\cite{pakuwal}; Loevseth gave a different proof and its Lean formalization~\cite{loevseth,orelean}. Our result is an alternative local completion argument, not a first answer to that question.
+
+\begin{theorem}[Already known existence; alternative formal proof]\label{thm:exist}
+Under \eqref{eq:ore} there is a spanning tree \(T\) of \(G\) such that
+\[
+ d_T(v)\in\{1,3\}\quad(v\in S),\qquad
+ d_T(v)=2\quad(v\notin S).
+\]
+\end{theorem}
+The construction below uses the admissible starting tree and the actual graph bridge from the pinned upstream proof~\cite{orelean}. It replaces the completion argument, not the starting-tree theorem.
+
+\section{A local replacement for completion}
+An \emph{admissible state} \((U,d)\) consists of a set \(U\subseteq V(G)\), \(\Card U\geq2\), and the degrees of an actual tree of \(G\) on \(U\), with \(V(G)\setminus S\subseteq U\), degrees one or three on \(U\cap S\), and degree two on \(U\setminus S\). Put \(R=V(G)\setminus U\), \(r=\Card R\), and let \(d_R(v)=\Card{N_G(v)\cap R}\). Define
+\[
+ b(z)=\sum_{v\in U\cap N_G(z)}(2-d(v)),
+ \qquad
+ C_0=\{c\in U:d(c)=3,\ d_R(c)=0\}.
+\]
+These definitions refer to a witnessed tree, not to arbitrary degree assignments. Since the odd-degree vertices in a tree have even cardinality and omitted vertices belong to \(S\), \(r\) is even.
+
+We use the insertion lemma of Wang and Wu~\cite[Section 2]{wangwu}, in the actual form available in~\cite{orelean}: for an existing tree, a vertex \(a\) in it and \(z\) outside, a sufficient condition for inserting \(z\) as a leaf, increasing only the old degree of \(a\) by one, is the presence of \(az\) or
+\[
+ d_R(a)+d_R(z)+b(z)<r+2.
+\]
+The lemma uses \eqref{eq:ore} when \(az\) is not an edge. No inequality on an adjacent pair of omitted vertices is added.
+
+A \emph{fork} increases the degree of an old leaf \(a\) from one to three, adds two distinct omitted vertices \(y,z\) as leaves, and leaves the degrees of the other old vertices unchanged. A \emph{swing} retains \(U\), turns a leaf \(a\) with \(d_R(a)>0\) into a degree-three vertex, and turns a member \(c\) of \(C_0\) into a leaf, changing no other degrees. In both cases the updated state must have an actual admissible tree witness. In particular, a fork need not add just two unchanged-tree incident edges: insertion may rearrange existing edges.
+
+\begin{lemma}[Transfer]\label{lem:transfer}
+Root an admissible tree at a leaf \(a\) with \(d_R(a)>0\). If \(c\in C_0\) and both children of \(c\) in the rooted tree are adjacent in \(G\) to \(a\), a swing exists. Its new inactive-branch set is \(C_0\setminus\{c\}\).
+\end{lemma}
+\begin{proof}
+There are two children because \(c\ne a\) and \(d(c)=3\). Move each child's subtree by replacing its parent edge at \(c\) with the edge from the child to \(a\). Each regraft preserves the tree on \(U\). After both regrafts the degrees have changed by \(+2\) at \(a\) and \(-2\) at \(c\). Both vertices lie in \(S\); the parity and degree conditions are therefore restored. The new degree-three vertex \(a\) is not inactive, since the omitted set has not changed and \(d_R(a)>0\). All other degrees and outside-neighbour counts are unchanged. This is \texttt{LocalTransfer.transfer}.
+\end{proof}
+
+\begin{lemma}[Local progress]\label{lem:progress}
+Assume \eqref{eq:ore} and that \(\Card S\) is even. From any admissible state with \(U\ne V(G)\), a fork or a swing exists. Moreover, from such a state there is an admissible state on exactly \(U\cup\{y,z\}\) for some distinct \(y,z\in R\).
+\end{lemma}
+\begin{proof}
+Call a state stuck if no fork is possible. Here \(r\geq2\) by parity. In a stuck state each leaf has at most one neighbour in \(R\); two such neighbours could be added directly as a fork. Furthermore every omitted vertex has a leaf neighbour. Indeed, suppose \(z\in R\) has none, so \(b(z)\leq0\). If any leaf has an omitted neighbour \(y\), then \(y\ne z\), and the insertion condition at that leaf holds for \(z\), using \(d_R(a)\leq1\) and \(d_R(z)\leq r-1\). Append \(y\) there after the insertion, contradicting stuckness. Otherwise no leaf has an omitted neighbour. Insert two distinct omitted vertices consecutively at any old leaf, using the insertion condition. For the second insertion the changed tree has at most one newly introduced leaf adjacent to the remaining omitted vertex, yielding the bound \(b'\leq1\), and the old root still has no omitted neighbour. The two insertions give a forbidden fork.
+
+Now suppose also that there is no improving swing, where improvement means strictly decreasing \(\Card{C_0}\). Fix \(z\in R\) and another omitted vertex \(y\), and choose a leaf \(a\) adjacent to \(y\). The preceding observations imply \(az\notin E(G)\). Root the tree at \(a\). In \(U\setminus\{a\}\) consider the sets
+\[
+ N=N_G(a)\cap U,\qquad
+ F=\{\text{children of vertices in }N_G(z)\cap U\}.
+\]
+They are disjoint: an element common to the sets would allow insertion of \(z\) at \(a\) using its parent and then attachment of \(y\), a fork. Since the root is not adjacent to \(z\), every neighbour of \(z\) in the tree has its tree degree minus one children. Thus
+\[
+ \Card F=\Card{N_G(z)\cap U}-b(z).
+\]
+By Lemma~\ref{lem:transfer}, every \(c\in C_0\) has a child not adjacent to \(a\), otherwise the transfer would be an improving swing. That child is not in \(F\), since \(c\) has no omitted neighbours. Distinct parents have distinct children. Reserving one such child per \(c\) gives
+\[
+ \Card N+\Card F+\Card{C_0}\leq \Card U-1.
+\]
+Applying \eqref{eq:ore} to \(a,z\), and subtracting their outside-neighbour counts (at most \(1,r-1\) respectively), gives
+\(\Card N+\Card{N_G(z)\cap U}\geq \Card U+1\). Hence
+\begin{equation}\label{eq:lower}
+ b(z)\geq \Card{C_0}+2.
+\end{equation}
+On the other hand, summing over omitted vertices and reversing the order of incidence counting gives
+\begin{align*}
+ \sum_{z\in R}b(z)&=\sum_{v\in U}(2-d(v))d_R(v)\\
+ &\leq \sum_{v\in U}(2-d(v))+\Card{C_0}\\
+ &=2+\Card{C_0}.
+\end{align*}
+For the inequality, a leaf has \(d_R(v)\leq1\); a degree-two term is zero; each degree-three term is at most \(-1\) except at a member of \(C_0\), whose term is zero. The last identity is the degree sum of a tree. Summing \eqref{eq:lower} contradicts this bound, since \(r\geq2\). Thus a stuck state admits an improving swing.
+
+For the stronger two-vertex conclusion, if no admissible state extends \(U\) by two vertices, choose an admissible state on \(U\) minimizing \(\Card{C_0}\). It is stuck, but must admit an improving swing on the same set \(U\), a contradiction. Both conclusions are formalized, as \texttt{LocalTransfer.move\_exists} and \texttt{LocalTransfer.extend\_two}.
+\end{proof}
+
+The upstream starting-tree theorem supplies an admissible state for the hypotheses of Theorem~\ref{thm:exist}. A maximal admissible superset of its vertex set must span, by Lemma~\ref{lem:progress}. Transporting its witnessed tree back to the native graph gives Theorem~\ref{thm:exist} (\texttt{LocalTransfer.prescribed}).
+
+\section{A potential for every legal route}
+Write
+\[
+ L_0(U,d)=\{v\in U:d(v)=1,\ d_R(v)=0\},\qquad
+ \Phi(U,d)=\Card U+\Card{L_0(U,d)}.
+\]
+The vertices of \(L_0\) are called settled leaves. A legal route of length \(k\) is a sequence of \(k\) forks or swings; each transition requires an admissible target tree. The graph \(G\) and prescribed set \(S\) are constant. We allow any finite legal prefix, not only routes ending at a spanning state.
+
+\begin{theorem}[Route bound and completion]\label{thm:route}
+For every legal route of length \(k\) starting at an admissible state \((U,d)\),
+\begin{equation}\label{eq:route}
+ 2\big(k+1+\Card{L_0(U,d)}\big)\leq3s.
+\end{equation}
+If \eqref{eq:ore} holds and \(s\) is even, some legal route from any admissible state ends at a spanning admissible state and satisfies \eqref{eq:route}.
+\end{theorem}
+\begin{proof}
+In a fork, \(U\) increases by two. Outside-neighbour counts of old vertices cannot increase; among previously settled leaves, only the promoted leaf can be lost. Thus the potential increases by at least one. In a swing, the promoted leaf was live, so no previously settled leaf is lost; the old inactive branch becomes a new settled leaf. Again the gain is at least one. These are precisely the cases of \texttt{LocalTransfer.Move.gain}.
+
+If \(h=\Card{U\cap S}\), the tree degree sum shows that twice its number of leaves is \(h+2\). In particular \(h\geq2\), and since \(U\) contains \(V(G)\setminus S\),
+\[
+ \Card U+s\geq n+2,\qquad 2\Card{L_0(U,d)}\leq s+2.
+\]
+For a route from \((U,d)\) to \((W,e)\), induction gives
+\[
+ \Card U+\Card{L_0(U,d)}+k
+ \leq\Card W+\Card{L_0(W,e)}.
+\]
+Using the initial lower bound on \(\Card U\), the final bound on settled leaves, and \(\Card W\leq n\) yields \eqref{eq:route}. It holds for all finite legal routes. Under the Ore and parity hypotheses, every proper admissible state has a next move by Lemma~\ref{lem:progress}; the strictly increasing bounded potential ensures existence of completion (the formal proof uses fuel \(2n\)). The resulting completed route also satisfies \eqref{eq:route}.
+\end{proof}
+
+\begin{theorem}[Conditional charged work]\label{thm:work}
+If a legal route of length \(k\) from an admissible state has a nonnegative integer work count \(w\), with nonnegative integer coefficients \(a,b\) such that
+\[
+ w\leq a n^2+k(bn),
+\]
+then
+\[
+ 2w\leq(2a+3b)n^2.
+\]
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:route} gives \(2k\leq3s\leq3n\); substitute in twice the assumed charge.
+\end{proof}
+
+Theorem~\ref{thm:route} bounds degree-state transitions; it is not an assertion that the bound is attained. Theorem~\ref{thm:work} is \emph{conditional} on the displayed charge. The development does not establish a cost bound for locating or executing a regraft, constructing the starting tree, a Python program, or any other concrete implementation. It does not improve the original paper's algorithmic complexity claim without such additional work.
+
+\section{Verification and reproduction}
+The native proof consists of six source modules, with the entry point
+\texttt{MathResearch.lean}. In particular, \texttt{Rounds.lean} supplies the transition relation and the bounded potential. The selected eight declarations are listed below.\par\noindent \texttt{LocalTransfer.prescribed},\par\noindent \texttt{extend\_two}, \texttt{transfer}, \texttt{Move.gain},\par\noindent \texttt{move\_exists}, \texttt{Route.bound}, \texttt{bounded\_completion}, and\par\noindent \texttt{Route.charged\_work}, all within the same namespace.
+The proof imports the upstream OreTree definitions and graph construction at the pinned revision in~\cite{orelean}; the adapted baseline estimates in \texttt{Stuck.lean} retain the upstream Apache 2.0 attribution. The replay uses Lean 4.37.0-rc1 and the Mathlib revision
+\begin{center}
+\small\texttt{31ce06eaadf4a200c0e1407c5f10953cf606b8f8}.
+\end{center}
+The archived proof closure contains 63,199,747 bytes. Historical independent checking accepted it with nanoda (11,870 declarations) and con-ron (10,996 declarations). These are checker closure counts, not separate mathematical results. Two negative controls concerning a forbidden axiom and a mismatched selected declaration were rejected. The checked axiom set is the standard trio \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+
+The \href{https://github.com/zycxfyh/math-public/tree/1826378b010c450e47ce27e4c51af36238878f5e/lean/wang-wu-ore-trees}{immutable proof snapshot} includes the source manifest, replay script, attribution, and verification receipt~\cite{artifact}. The reproduction command, after preparing its exact manifest dependencies, is \texttt{bash replay.sh}; the optional \texttt{--independent} route requires the matching export and checker tools to generate the closure again. The reported checker evidence is historical, not a fresh run for this manuscript.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

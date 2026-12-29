@@ -1,8 +1,8 @@
 # First-nonzero half coding: exact quotient and instability
 
-Explicit standalone fixed-length integer two-row orbit encoder: surjective onto Int × Nat lists, exact whole-row-exchange fibers, n=1 exact L1 and sharp factor2 both directions, every fixed n>=2 this specific encoder has unbounded forward and inverse ratios. Older separate first-discount rule distance2 on one forward counterfamily; not a general impossibility result.
+Explicit standalone fixed-length integer two-row orbit encoder: surjective onto fixed-length Int^n x Nat^n, exact whole-row-exchange fibers, n=1 exact L1 and sharp factor2 both directions, every fixed n>=2 this specific encoder has unbounded forward and inverse ratios. Older separate first-discount rule distance2 on one forward counterfamily; not a general impossibility result.
 
-[Verified sources and replay](../../lean/first-nonzero-half-code/README.md), [original exact surjection and fibers](../../lean/first-nonzero-half-code/HLHalfResult.lean), [forward and one-column bounds](../../lean/first-nonzero-half-code/HLHalfCompare.lean), [inverse counterexample](../../lean/first-nonzero-half-code/HLHalfInverseMetric.lean), [independent audit](../../lean/first-nonzero-half-code/HLHalfAudit.lean). No standalone manuscript PDF at this source release.
+[Verified sources and replay](../../lean/first-nonzero-half-code/README.md), [original exact surjection and fibers](../../lean/first-nonzero-half-code/HLHalfResult.lean), [forward and one-column bounds](../../lean/first-nonzero-half-code/HLHalfCompare.lean), [inverse counterexample](../../lean/first-nonzero-half-code/HLHalfInverseMetric.lean), [independent audit](../../lean/first-nonzero-half-code/HLHalfAudit.lean). Earlier source release had no standalone manuscript PDF.
 
 ## Zero-sum sign-orbit and rounding prerequisites
 
@@ -23,3 +23,7 @@ For an abstract fixed-length Coding n, any real positive mesh sequence h with h<
 ## Same-ultrafilter conditional surjectivity and local metric sheets
 
 Same fixed ultrafilter common rounded limit is onto the closed nonnegative orthant under positive lower and finite upper lattice comparisons; independently exact local sign-orbit sheets, ordinary L1 lower/upper on small balls and unique nearby preimage in one sheet under onto. No topological covering map or global nonexistence. [Qualification](../../lean/first-nonzero-half-code/ONTO-SHEETS-VERIFICATION.json). This result is conditional: it is not a full topological covering argument, nonexistence result or new manuscript version.
+
+## Technical note v0.1
+
+[PDF](v0.1/paper.pdf), [AMS source](v0.1/paper.tex), [artifact](v0.1/ARTIFACT.md). Concrete fixed-length integer row coding, exact orbit fibers and metric obstructions for the specific code; conditional common-ultrafilter rounded-limit surjectivity onto the closed nonnegative orthant and local metric sheets. No global topological covering theorem or universal impossibility. Actual 8-page managed-cloud seal, not a newly claimed research manuscript or new proof.

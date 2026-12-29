@@ -1,0 +1,79 @@
+{
+  "pages": 8,
+  "links": 41,
+  "pin_urls": [
+    "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLHalfCompare.lean",
+    "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLHalfInverseMetric.lean",
+    "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLHalfMetric.lean",
+    "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLHalfResult.lean",
+    "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLOrbitCommonLimit.lean",
+    "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLOrbitFiber.lean",
+    "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLOrbitLimitBounds.lean",
+    "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLOrbitLimitOnto.lean",
+    "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLOrbitOntoSheetsAudit.lean",
+    "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLOrbitPreimage.lean",
+    "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLOrbitRound.lean",
+    "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLOrbitScaled.lean",
+    "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLOrbitSheets.lean",
+    "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLOrbitTupleLimit.lean",
+    "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/ONTO-SHEETS-VERIFICATION.json",
+    "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/ROUNDEDLIMIT-VERIFICATION.json",
+    "https://github.com/zycxfyh/math-public/tree/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code"
+  ],
+  "outside_page": 0,
+  "empty_pages": 0,
+  "label_count": 9,
+  "missing_labels": 0,
+  "duplicate_labels": 0,
+  "log_errors_warnings_overfull": 0,
+  "rows": [
+    {
+      "page": 1,
+      "chars": 2195,
+      "links": 0,
+      "outside": 0
+    },
+    {
+      "page": 2,
+      "chars": 2299,
+      "links": 0,
+      "outside": 0
+    },
+    {
+      "page": 3,
+      "chars": 2338,
+      "links": 0,
+      "outside": 0
+    },
+    {
+      "page": 4,
+      "chars": 2172,
+      "links": 0,
+      "outside": 0
+    },
+    {
+      "page": 5,
+      "chars": 2290,
+      "links": 1,
+      "outside": 0
+    },
+    {
+      "page": 6,
+      "chars": 2245,
+      "links": 2,
+      "outside": 0
+    },
+    {
+      "page": 7,
+      "chars": 2290,
+      "links": 8,
+      "outside": 0
+    },
+    {
+      "page": 8,
+      "chars": 2571,
+      "links": 30,
+      "outside": 0
+    }
+  ]
+}

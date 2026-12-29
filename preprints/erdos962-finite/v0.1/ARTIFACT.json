@@ -1,0 +1,78 @@
+{
+  "id": "e962",
+  "version": "v0.1",
+  "type": "technical note",
+  "proof_snapshot": "9b47a51b5111c77a9211edf65bd1cd4a7bcd694b",
+  "historical_lean_recompiled": false,
+  "static_source_sha256": "eabac4fff9bbc3ee651a81319f242477d0c8f7653e9e0abad07def2ebeb14de2",
+  "layout_only_revision": false,
+  "all_pages_visually_reviewed": 3,
+  "qa": {
+    "pages": 3,
+    "links": 16,
+    "pin_urls": [
+      "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos962-finite/AuditPlateau.lean",
+      "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos962-finite/Original962.lean",
+      "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos962-finite/Plateau962.lean",
+      "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos962-finite/PlateauData.lean",
+      "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos962-finite/README.md",
+      "https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos962-finite/VERIFICATION.md"
+    ],
+    "outside_page": 0,
+    "empty_pages": 0,
+    "label_count": 2,
+    "missing_labels": 0,
+    "duplicate_labels": 0,
+    "log_errors_warnings_overfull": 0,
+    "rows": [
+      {
+        "page": 1,
+        "chars": 1706,
+        "links": 3,
+        "outside": 0
+      },
+      {
+        "page": 2,
+        "chars": 2779,
+        "links": 2,
+        "outside": 0
+      },
+      {
+        "page": 3,
+        "chars": 1709,
+        "links": 11,
+        "outside": 0
+      }
+    ]
+  },
+  "files": {
+    "paper.tex": {
+      "bytes": 7615,
+      "sha256": "eabac4fff9bbc3ee651a81319f242477d0c8f7653e9e0abad07def2ebeb14de2"
+    },
+    "references.bib": {
+      "bytes": 823,
+      "sha256": "2cd14a554cec12f56d167df5cf5dc592efac22e713e246c9957a4dbb236c0794"
+    },
+    "paper.pdf": {
+      "bytes": 213026,
+      "sha256": "c13c58db017b4fe6c7702aff0c0af0b474a1ccd2518a1e40252bb0dd77938140"
+    },
+    "paper.log": {
+      "bytes": 13579,
+      "sha256": "b530817a782f1ef1f78f1bf76a309d199bd74e470b6e4d9f9222b1e3098e7843"
+    },
+    "paper.bbl": {
+      "bytes": 1094,
+      "sha256": "f727b39facbb937d5e405244479c071f16c98c65490919fa0d18090fd6ddc2d9"
+    },
+    "qa-pages.json": {
+      "bytes": 1250,
+      "sha256": "aeb4a08fb99aff13b878bc71281f193218818a5166342204c7a03b102c77665b"
+    },
+    "run.json": {
+      "bytes": 435,
+      "sha256": "1540e3cc2c2cdb1732aaac77a46055a25f38e32eb05f32a3dd36de2fee282da0"
+    }
+  }
+}

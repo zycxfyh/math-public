@@ -1749,6 +1749,76 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: WildRamseyLeafTransfer.leaf_R_bound
+    file: p062-wild-matching-stability/WildRamseyLeafTransfer.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyLeafLimit.pointwise_of_same_colour
+    file: p062-wild-matching-stability/WildRamseyLeafLimit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyLeafLimit.apex_leaf_pointwise
+    file: p062-wild-matching-stability/WildRamseyLeafLimit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyLeafAudit.paw_pointwise_original
+    file: p062-wild-matching-stability/WildRamseyLeafAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyLeafAudit.paw_not_immune
+    file: p062-wild-matching-stability/WildRamseyLeafAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyUniversalLimit.amalgam_R_bound
+    file: p062-wild-matching-stability/WildRamseyUniversalLimit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyUniversalLimit.amalgam_pointwise
+    file: p062-wild-matching-stability/WildRamseyUniversalLimit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyUniversalLimit.apex_amalgam_pointwise
+    file: p062-wild-matching-stability/WildRamseyUniversalLimit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyUniversalAudit.chain_pointwise_original
+    file: p062-wild-matching-stability/WildRamseyUniversalAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyUniversalAudit.chain_no_apex
+    file: p062-wild-matching-stability/WildRamseyUniversalAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

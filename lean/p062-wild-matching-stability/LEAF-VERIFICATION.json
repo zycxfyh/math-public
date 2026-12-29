@@ -1,0 +1,77 @@
+{
+  "lean": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "scope": "same-colour leaf extension and original pointwise stability transfer; not full conjecture",
+  "source_archive_sha256": "2342d22012830ffa3007c7a28bd196c76181ac9d283f2f6a6c778165bca10a0e",
+  "full_archive_sha256": "2dddaf4b8059918823d163ea8b513c2748bae8518c607f34c2af88e1d56c35dd",
+  "original_receipt_sha256": "d11a58ef625be28146a676203160b18879234daaf27bb08bbceffc5f217e0ba6",
+  "new_source_count": 4,
+  "old_modules_recompiled": 0,
+  "total_success_seconds": 16.467,
+  "max_rss_sampled": 2703106048,
+  "failed_attempt_count": 3,
+  "independent_import_reports": [
+    "'WildRamseyLeafAttachment.leaf_contains' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyLeafAttachment.single_attachment_iff' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyLeafAttachment.extend_seed' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyLeafAttachment.peel_core' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyLeafAttachment.sparse_leaf' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyLeafTransfer.same_colour_leaf' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyLeafTransfer.copy_numbers' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyLeafTransfer.leaf_R_bound' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyLeafLimit.pointwise_of_same_colour' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyLeafLimit.apex_leaf_pointwise' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyLeafLimit.univ_same_numbers' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyLeafAudit.paw_order' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyLeafAudit.seed_no_iso' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyLeafAudit.paw_not_immune' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyLeafAudit.paw_chord_illegal' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyLeafAudit.seed_number_equal' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyLeafAudit.triangle_pointwise_original' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyLeafAudit.paw_pointwise_original' depends on axioms: [propext, choice, Quot.sound]"
+  ],
+  "controls": [
+    "single_attachment_iff",
+    "univ_same_numbers",
+    "paw_order",
+    "paw_not_immune",
+    "paw_chord_illegal",
+    "seed_number_equal",
+    "paw_pointwise_original"
+  ],
+  "successful": [
+    {
+      "module": "WildRamseyLeafAttachment",
+      "exit": 0,
+      "seconds": 2.111,
+      "source_sha256": "000323a7d7228656efd8a4abaa92a9211e8c751ef16004ab091035a4a34a5ada",
+      "object_sha256": "2ec3f0fdbaecdbff55d1d03d1e7b0096ba2af88c916c84c20dedd0d8c0d22d9f",
+      "log_sha256": "c84ac478cd8ac3d0dbaa9a750284814ae8607672ef22652e51a544fa90b9ef82"
+    },
+    {
+      "module": "WildRamseyLeafTransfer",
+      "exit": 0,
+      "seconds": 5.521,
+      "source_sha256": "53c38726b54dd6396fcf656a33dd46c3593d222b4722861595c0ec796577e2f0",
+      "object_sha256": "114430f5c82b39b3ee916ad7db9cae50fea5af58cb329009a119d8e60ebd4ac5",
+      "log_sha256": "85348d25a220ede64c432f4684c5f0cdaaf6e4d2dfa7195ce9d767594748dd56"
+    },
+    {
+      "module": "WildRamseyLeafLimit",
+      "exit": 0,
+      "seconds": 3.313,
+      "source_sha256": "b9b1ae806c2bc7aca5fd082d90a12698f74a1887c6b7c262d966eaf1ed8a1d75",
+      "object_sha256": "d008ec99bcdb6e4c3395c910b5b97131703bcfa966bac8acc7ff671cfa27974b",
+      "log_sha256": "4461b048966e2bb05a92e687212181d476397ac5bfdbbe2952ac59ba9d1159b3"
+    },
+    {
+      "module": "WildRamseyLeafAudit",
+      "exit": 0,
+      "seconds": 5.522,
+      "source_sha256": "6f6e9c9953b890dab8376349a271295f5c686cac9184b03414c13d0a09606150",
+      "object_sha256": "a957ef04586025786481a8378b114e082b03f1e7502ada4e033e7a67c79b01e1",
+      "log_sha256": "a275bf77311cf78fb99e64868e18b24dd16851cd77b7a537f10bb0e9c803980c"
+    }
+  ]
+}

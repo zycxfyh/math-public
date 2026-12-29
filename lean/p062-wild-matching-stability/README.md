@@ -10,6 +10,8 @@ lake exe cache get
 bash replay.sh
 ```
 
-The 21 Lean sources are the exact verified native dependency projection of four prior batches; original module names, byte hashes and dependency order are preserved. The driver checks the source digests and dependency pin before sequential compilation. Previous compilation was on Linux pinned to the same Lean and Mathlib. A fresh public-checkout replay has not yet been performed. ForestPeel's historical candidate comment is retained unchanged because its exact source was later accepted by the native kernel; see verification receipt.
+The 30 Lean sources are the exact verified native dependency projection of six qualified batches; original module names, byte hashes and dependency order are preserved. The driver checks the source digests and dependency pin before sequential compilation. Previous compilation was on Linux pinned to the same Lean and Mathlib. A fresh public-checkout replay has not yet been performed. ForestPeel's historical candidate comment is retained unchanged because its exact source was later accepted by the native kernel; see verification receipt.
 
 [Verification](VERIFICATION.md) and [sanitized actual receipt](VERIFICATION.json).
+
+[Leaf-transfer increment receipt](LEAF-VERIFICATION.json) and [universal-role amalgamation receipt](UNIVERSAL-VERIFICATION.json).

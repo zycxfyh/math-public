@@ -87,6 +87,6 @@ included.
 
 ## Seventeenth result
 
-- [Wild-matching Ramsey stability](preprints/p062-wild-matching-stability/README.md): original natural-density stability for nonbipartite matching-immune graphs, and full pointwise stability for their apex-forest subfamily; explicit native finite ordinary transfer.
+- [Wild-matching Ramsey stability](preprints/p062-wild-matching-stability/README.md): original natural-density stability for nonbipartite matching-immune graphs, and full pointwise stability for their apex-forest subfamily; explicit finite ordinary transfer and pointwise stability for leaf and universal-role amalgamated extensions.
 
 The matching-count result additionally has a native full-pair lower C+2 for r>=2, with exact rank-four selection cost C+2 (eight keys: six).

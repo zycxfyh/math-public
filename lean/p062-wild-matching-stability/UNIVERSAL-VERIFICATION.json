@@ -1,0 +1,84 @@
+{
+  "lean": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "scope": "universal-role exact H-copy amalgamation same-colour ordinary Ramsey comparison and original pointwise transfer; not arbitrary block-cut class or full conjecture",
+  "source_archive_sha256": "9d17c70cfbaedde04207fbd9ac9940ef1c46cc5342b9814924b7844aceb071c1",
+  "full_archive_sha256": "71f7050e33638ece36962f22eeed4904270f3801c8538e64e91577b296001da3",
+  "original_receipt_sha256": "2778bcd833dcbbd982d238faa60bd587fe4f1d675491e39b39b60aca0e29199f",
+  "new_source_count": 5,
+  "old_modules_recompiled": 0,
+  "total_success_seconds": 32.348,
+  "max_rss_sampled": 2739843072,
+  "failed_attempt_count": 3,
+  "independent_import_reports": [
+    "'WildRamseyUniversalStrip.root_edges' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyUniversalStrip.stripH' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyUniversalRoles.universal_swap' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyUniversalRoles.fresh_copy' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyUniversalAmalgam.role_inclusion' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyUniversalAmalgam.partial_amalgam' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyUniversalAmalgam.sparse_amalgam' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyUniversalLimit.amalgam_R_bound' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyUniversalLimit.amalgam_pointwise' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyUniversalLimit.apex_amalgam_pointwise' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyUniversalAudit.diamond_not_u2' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyUniversalAudit.diamond_apex' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyUniversalAudit.diamond_immune' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyUniversalAudit.chain_amalgam' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyUniversalAudit.nonuniversal_role_excluded' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyUniversalAudit.chain_no_apex' depends on axioms: [propext, choice, Quot.sound]",
+    "'WildRamseyUniversalAudit.chain_pointwise_original' depends on axioms: [propext, choice, Quot.sound]"
+  ],
+  "controls": [
+    "diamond_not_u2",
+    "diamond_apex",
+    "diamond_immune",
+    "chain_amalgam",
+    "nonuniversal_role_excluded",
+    "chain_no_apex",
+    "chain_pointwise_original"
+  ],
+  "successful": [
+    {
+      "module": "WildRamseyUniversalStrip",
+      "exit": 0,
+      "seconds": 3.02,
+      "source_sha256": "7896ef39676f8346d6d477f6aad33bd11d17730b8e2a250bcf71e75962b9bc6c",
+      "object_sha256": "97d83ccbda7665ffacf5707dc102f73e2f5e0ae6c51092111de026ee3b9d742b",
+      "log_sha256": "f3be923e3ac804538a238f16dd27134b6353def48949d2683adb7120752c5ed7"
+    },
+    {
+      "module": "WildRamseyUniversalRoles",
+      "exit": 0,
+      "seconds": 2.209,
+      "source_sha256": "e16037cd5c255d97993769cc04a0b2f7a71d2679d0bbfbee024d16ad80383b18",
+      "object_sha256": "7938354f01b189b1f7db0b35680a1179ce64e37b3ed1605c3773d52ce8faf150",
+      "log_sha256": "9bc71ffbcdbb59e08718d3fbbe5a990393aa5e44be1177dacb2236ae5945ad0b"
+    },
+    {
+      "module": "WildRamseyUniversalAmalgam",
+      "exit": 0,
+      "seconds": 2.912,
+      "source_sha256": "08e6e2be7333cfdb7232d4d112670dd6b10fbbaba915410d87e6b5b51242fde2",
+      "object_sha256": "a4aea95aabfaaeb9f71133ebc663c53ec2f1e43321d156a4509fcfee7830f736",
+      "log_sha256": "4c10d1bd89e728a8377bac9304d64455e9dd84ec9c9331ce84de66aa788933ea"
+    },
+    {
+      "module": "WildRamseyUniversalLimit",
+      "exit": 0,
+      "seconds": 2.814,
+      "source_sha256": "668f85f12f77abf019e2baf955ee6331a072e3f6ba96df23b4eb19ec240dd8c7",
+      "object_sha256": "d9a657bce923f31e03ffbbf8a800596ba4d4705cba9f1afd51f6be9d99ba5b8d",
+      "log_sha256": "15fed31a3f2fd28ff25432c0b5e49bd48dda8afaf078b9a670a789412e92bb1f"
+    },
+    {
+      "module": "WildRamseyUniversalAudit",
+      "exit": 0,
+      "seconds": 21.393,
+      "source_sha256": "bf5f0855d39f58a56d293dcb2726800049178717050f7ef4d9badd4e5817fb72",
+      "object_sha256": "fcbbe958495a7b70597442f870dae3fe665a62f57031e11b27d8c25bc783ed38",
+      "log_sha256": "abd7b54a5671c83b8e7d66782cccf13e05ebf31ab13067f0440f137b39f49223"
+    }
+  ]
+}

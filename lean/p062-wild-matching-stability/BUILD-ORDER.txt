@@ -19,3 +19,12 @@ WildRamseyRecurrenceLimit.lean
 WildRamseyForestIndependent.lean
 WildRamseyApexForest.lean
 WildRamseyApexAudit.lean
+WildRamseyLeafAttachment.lean
+WildRamseyLeafTransfer.lean
+WildRamseyLeafLimit.lean
+WildRamseyLeafAudit.lean
+WildRamseyUniversalStrip.lean
+WildRamseyUniversalRoles.lean
+WildRamseyUniversalAmalgam.lean
+WildRamseyUniversalLimit.lean
+WildRamseyUniversalAudit.lean

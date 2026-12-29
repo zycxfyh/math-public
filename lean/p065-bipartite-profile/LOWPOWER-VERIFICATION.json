@@ -1,0 +1,190 @@
+{
+  "pin": {
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "scope": "For k=3, every real p in [1,2], every m>=2, h=floor(m/2), L=h(m-h), central minimum C is L^p for even m or h<=1 and otherwise min(L^p,(2h)^p+(L-2)^p). Even global maximum L^p; odd h<=10 global L^p, odd h>=69 central C attains global. Arbitrary odd m global exact max(C,H(m,p,h+1)) with H actual original-profile minimum. No simpler phase classification for h11..68, no threshold optimality or unrestricted triangle-free. Native original graph bound and attainment.",
+  "source_archive_sha256": "06cd5af1707164069107dab0d58a3681db655332a7c153f094d215f1b28b51db",
+  "full_archive_sha256": "143d463179c91fcb1d0e07b30ce616df1b1e7c02ebfdde0180b76a0eba7bfc47",
+  "original_receipt_sha256": "b515f0145ca78bd65dddeb53c8c5581e9c6c80d35d28fb8df7d64db65a7c4b36",
+  "source_manifest_sha256": "ddee94346b941a01528bbf7ceae5f97069e8e98a290a7c18391fdc4edbee5eff",
+  "full_manifest_sha256": "926728068be9bbb0290d0d146c26af2f1be4cc3f26c5487f8614663874d01916",
+  "prior_manifest_sha256": "2e720a0cbf0ea1ffb7edf092592edf79c5b6606322b72e56c2c46615229de1aa",
+  "prior_source_object_pairs": 52,
+  "accepted_source_hashes": {
+    "ProfileLowPowerPair.lean": "879b0b9a59e557baad89eb12bf0e359dee65d169765055bc8d84f72074b84a67",
+    "ProfileLowPowerCenter.lean": "8e6a62d6d9ff655558e97c2f07614e6765b8701aa50b40df1da159744f974b45",
+    "ProfileLowPowerGlobal.lean": "165aa930a789d79a06947f81ff20f820dd58d55d118ac65908d25cfbf2bfbe73",
+    "ProfileLowPowerGateScalar.lean": "f9379e648f68eb9892f5ba5e7c7e4fb786cd2b648d34c08c4b44fba57c0bc3cd",
+    "ProfileLowPowerUniform.lean": "cc5c017edb83a537320b0cb2815f56ee4c3a95b9191f8d44d7dba90c5569c6cd",
+    "ProfileLowPowerNative.lean": "18afc774c8773f8ea59b3c05590a57223d8d02a74b64d789e906433abb54ee82",
+    "IndependentLowPowerAudit.lean": "cf883a79aee9f2b2ac850af0c41627ba43f616e78cb4b8d4dbb5ecc8a0b1a45c"
+  },
+  "accepted_object_hashes": {
+    "ProfileLowPowerPair.olean": "25ae9904a0ec464242f8975e90e31b093415b67ef89853e7ad14a5da0dc4dd0b",
+    "ProfileLowPowerCenter.olean": "f586dc9f6b758f0f0f543f25e03d161306dcc22c05cae816546cd2e1c8503fb1",
+    "ProfileLowPowerGlobal.olean": "647e78d066f4cb36eb5c901724437abfacb702e9f3082ceac8a8828425319abf",
+    "ProfileLowPowerGateScalar.olean": "a5726d3a52e3b388189a67ab65352c586d019ae3504fad9e757878d30bc5b42a",
+    "ProfileLowPowerUniform.olean": "7e3bdaf980475a86fafb3846a17bc83c03f1798436a67ab4bc15d46a93f21aa9",
+    "ProfileLowPowerNative.olean": "6bf5b75781bf93bf88c65ac03bfec82299e4242d1883cf253e7ccc696faa3653",
+    "IndependentLowPowerAudit.olean": "d6e904df8bdbb597f4018315ead6cddaa4df578e1a27d8ffe7c3c5df0aabafdc"
+  },
+  "accepted_modules": [
+    {
+      "module": "ProfileLowPowerPair",
+      "attempt": 3,
+      "exit": 0,
+      "seconds": 5.135933961000092,
+      "peakKiB": 2903488,
+      "availableBeforeKiB": 9466044,
+      "srcSHA": "879b0b9a59e557baad89eb12bf0e359dee65d169765055bc8d84f72074b84a67",
+      "logSHA": "ee866aa7426f053b695ec873cefb204acc47c572d6d8aa1c4f1f1c6b2b98367d",
+      "oleanSHA": "25ae9904a0ec464242f8975e90e31b093415b67ef89853e7ad14a5da0dc4dd0b"
+    },
+    {
+      "module": "ProfileLowPowerCenter",
+      "attempt": 2,
+      "exit": 0,
+      "seconds": 4.056282693999947,
+      "peakKiB": 2883644,
+      "availableBeforeKiB": 9480024,
+      "srcSHA": "8e6a62d6d9ff655558e97c2f07614e6765b8701aa50b40df1da159744f974b45",
+      "logSHA": "bd57d6ca81a21a5c389e7b8d31f7cf75eb9b6da926b5c9ad4aaeb5cf90a044c4",
+      "oleanSHA": "f586dc9f6b758f0f0f543f25e03d161306dcc22c05cae816546cd2e1c8503fb1"
+    },
+    {
+      "module": "ProfileLowPowerGlobal",
+      "attempt": 1,
+      "exit": 0,
+      "seconds": 4.144279123999922,
+      "peakKiB": 2893452,
+      "availableBeforeKiB": 9481764,
+      "srcSHA": "165aa930a789d79a06947f81ff20f820dd58d55d118ac65908d25cfbf2bfbe73",
+      "logSHA": "c9a1d341511aaefc16f76639d3c94acf572e4649fbfe59c1ec9510b7ee0bb645",
+      "oleanSHA": "647e78d066f4cb36eb5c901724437abfacb702e9f3082ceac8a8828425319abf"
+    },
+    {
+      "module": "ProfileLowPowerGateScalar",
+      "attempt": 3,
+      "exit": 0,
+      "seconds": 4.272829636000097,
+      "peakKiB": 2896024,
+      "availableBeforeKiB": 9472864,
+      "srcSHA": "f9379e648f68eb9892f5ba5e7c7e4fb786cd2b648d34c08c4b44fba57c0bc3cd",
+      "logSHA": "6b4b92b67670f3df02ce63fd78caa636802cc8b9c0fc01b5cdcbde366a2c54e0",
+      "oleanSHA": "a5726d3a52e3b388189a67ab65352c586d019ae3504fad9e757878d30bc5b42a"
+    },
+    {
+      "module": "ProfileLowPowerUniform",
+      "attempt": 1,
+      "exit": 0,
+      "seconds": 6.069692875000328,
+      "peakKiB": 2890152,
+      "availableBeforeKiB": 9470632,
+      "srcSHA": "cc5c017edb83a537320b0cb2815f56ee4c3a95b9191f8d44d7dba90c5569c6cd",
+      "logSHA": "95456ef3f6973a3d8d1cf3208c2485e56acf7ef66661376c112397c85d5c1564",
+      "oleanSHA": "7e3bdaf980475a86fafb3846a17bc83c03f1798436a67ab4bc15d46a93f21aa9"
+    },
+    {
+      "module": "ProfileLowPowerNative",
+      "attempt": 2,
+      "exit": 0,
+      "seconds": 3.631166287999804,
+      "peakKiB": 2882492,
+      "availableBeforeKiB": 9477016,
+      "srcSHA": "18afc774c8773f8ea59b3c05590a57223d8d02a74b64d789e906433abb54ee82",
+      "logSHA": "75a1bf40b7ef31214393e4e68ad3ebba4860676f2246176b57334899c9c615ab",
+      "oleanSHA": "6bf5b75781bf93bf88c65ac03bfec82299e4242d1883cf253e7ccc696faa3653"
+    },
+    {
+      "module": "IndependentLowPowerAudit",
+      "attempt": 1,
+      "exit": 0,
+      "seconds": 2.7776751100000183,
+      "peakKiB": 2866068,
+      "availableBeforeKiB": 9469252,
+      "srcSHA": "cf883a79aee9f2b2ac850af0c41627ba43f616e78cb4b8d4dbb5ecc8a0b1a45c",
+      "logSHA": "96f418c34fe2c32c235044532eeb8075c9abe97edf11af87e33a15a11e592f5a",
+      "oleanSHA": "d6e904df8bdbb597f4018315ead6cddaa4df578e1a27d8ffe7c3c5df0aabafdc"
+    }
+  ],
+  "rejected_diagnostics": [
+    {
+      "module": "ProfileLowPowerPair",
+      "attempt": 1,
+      "exit": 1,
+      "seconds": 14.438133716000038,
+      "peakKiB": 2885316,
+      "availableBeforeKiB": 9480892,
+      "srcSHA": "b1a224e998dc167e1a5cf75c34c84599c8d24aa3894033a414ff65689e670b2b",
+      "logSHA": "075fa0178ce83e58311fad2701a294f85af41f5d2cb62bd01fe300eea7ca3e7d"
+    },
+    {
+      "module": "ProfileLowPowerPair",
+      "attempt": 2,
+      "exit": 1,
+      "seconds": 5.048722056000088,
+      "peakKiB": 2892460,
+      "availableBeforeKiB": 9479744,
+      "srcSHA": "4f3d9f221cbc6741e456e942411e84febefde9b30eb14dd106fe6514bf487192",
+      "logSHA": "5e3c0368165097d7695df77e54f48a926445b74c7c3817749f7f3b373060efb8"
+    },
+    {
+      "module": "ProfileLowPowerCenter",
+      "attempt": 1,
+      "exit": 1,
+      "seconds": 4.016418146999968,
+      "peakKiB": 2870472,
+      "availableBeforeKiB": 9464684,
+      "srcSHA": "d1221ba10999bf3e1a851d0a9689fb5254e7c89460398d68e280ec1b0470fe00",
+      "logSHA": "5e9a6b366eeca0f51c3b8c7114100d16cdecc0d33f0149d6379f6378192ad8ad"
+    },
+    {
+      "module": "ProfileLowPowerGateScalar",
+      "attempt": 1,
+      "exit": 1,
+      "seconds": 4.335569828999951,
+      "peakKiB": 2872968,
+      "availableBeforeKiB": 9469312,
+      "srcSHA": "dfc06ce600fe00c533b668c925e0d2142327b4b1be5ed3992b6db08fdf58fe13",
+      "logSHA": "fbf8dbd5640d5f1552f5c0161b60062bcc0f70aa5d8399ef3e3cc9015639419d"
+    },
+    {
+      "module": "ProfileLowPowerGateScalar",
+      "attempt": 2,
+      "exit": 1,
+      "seconds": 4.82056214399995,
+      "peakKiB": 2887064,
+      "availableBeforeKiB": 9468872,
+      "srcSHA": "7c1301fa287c7c6b91b4044256f945a3855bc924f5a3151b3cd7dc30e570e56c",
+      "logSHA": "b3bfd299bc3dd6cb5bd6cb7569c8e3586b6266923ab5b6c7ede42deb5d4954d3"
+    },
+    {
+      "module": "ProfileLowPowerNative",
+      "attempt": 1,
+      "exit": 1,
+      "seconds": 8.545067216000007,
+      "peakKiB": 2869792,
+      "availableBeforeKiB": 9482412,
+      "srcSHA": "af673315ac8db1fd361b614ee09978ac4c201dc9d66f510a1d31337145ac63d7",
+      "logSHA": "6eb3bde447c2315f0e4c30a19ea7449a61b006da7425fa921bbea870d0b9021b"
+    }
+  ],
+  "independent_audit_sha256": "96f418c34fe2c32c235044532eeb8075c9abe97edf11af87e33a15a11e592f5a",
+  "axiom_reports": 59,
+  "controls": {
+    "positive": 3,
+    "adverse": 2
+  },
+  "old_recompiled": 0,
+  "build_order": [
+    "ProfileLowPowerPair.lean",
+    "ProfileLowPowerCenter.lean",
+    "ProfileLowPowerGlobal.lean",
+    "ProfileLowPowerGateScalar.lean",
+    "ProfileLowPowerUniform.lean",
+    "ProfileLowPowerNative.lean",
+    "IndependentLowPowerAudit.lean"
+  ],
+  "projection": "Exact ordinary Lean kernel accepted sources. No raw rejected diagnostic logs or .olean, no fresh public replay."
+}

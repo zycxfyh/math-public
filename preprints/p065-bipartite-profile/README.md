@@ -63,3 +63,7 @@ For fixed k>=4 and p>=3, all sufficiently large m and native balanced bipartite 
 ## All original norm extremizers
 
 For all k>=1,m>=2,p>=1 real finite, the positive original global bipartite norm extremizers are exactly complete bipartite graphs on a maximizing shore. For m=1 the global norm is zero and proper graphs can attain. For fixed k>=4,p>=3 and all sufficiently large m, every original attaining bipartite norm extremizer is complete with smaller shore j or cut and optimal score: an exact iff, extending the previous necessary-only subgraph condition. No unrestricted triangle-free or optimal size threshold. [Original native theorem](../../lean/p065-bipartite-profile/ProfileGeneralKAllExtremizers.lean), [scope](../../lean/p065-bipartite-profile/ALLEXTREMA-SCOPE.md). Earlier paper versions unchanged.
+
+## Exact low-real-power tripartition
+
+For k=3, every real p in [1,2], every m>=2, h=floor(m/2), L=h(m-h), central minimum C is L^p for even m or h<=1 and otherwise min(L^p,(2h)^p+(L-2)^p). Even global maximum L^p; odd h<=10 global L^p, odd h>=69 central C attains global. Arbitrary odd m global exact max(C,H(m,p,h+1)) with H actual original-profile minimum. No simpler phase classification for h11..68, no threshold optimality or unrestricted triangle-free. Native original graph bound and attainment. [Original native theorem](../../lean/p065-bipartite-profile/ProfileLowPowerNative.lean), [scope](../../lean/p065-bipartite-profile/LOWPOWER-SCOPE.md). Earlier paper versions unchanged.

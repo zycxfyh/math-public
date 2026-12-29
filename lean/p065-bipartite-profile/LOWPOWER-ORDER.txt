@@ -1,0 +1,7 @@
+ProfileLowPowerPair.lean
+ProfileLowPowerCenter.lean
+ProfileLowPowerGlobal.lean
+ProfileLowPowerGateScalar.lean
+ProfileLowPowerUniform.lean
+ProfileLowPowerNative.lean
+IndependentLowPowerAudit.lean

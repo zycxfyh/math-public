@@ -284,6 +284,16 @@ sources:
   location: "Section 1 literal P-free definition; Section 4 Open Problem 4.1; independently verified general semantic theorem with paper bridge to ordinary forms without integers."
   relationship: builds-on
   author_endorsement: not-contacted
+- title: "The maximum oriented diameter of bridgeless cubic graphs"
+  authors:
+  - Jionghua Chang
+  - Peter Dankelmann
+  - Sonwabile Mafunda
+  - Yuwan Zhang
+  id: https://arxiv.org/abs/2612.40225v1
+  location: "Section 6 Hamiltonian minimum-degree conjecture; finite Abelian Cayley graphs with generating inverse-closed D without involutions."
+  relationship: builds-on
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -2724,6 +2734,62 @@ status:
     - Quot.sound
   - declaration: PFreeSemantic.one_nonzero_pfree
     file: p077-pfree-without-integers/AuditPFreeSemantic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.reach_full_strict
+    file: p059-abelian-cayley/CayleyKneser.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.cayley_orientation_strict
+    file: p059-abelian-cayley/CayleyOrientation.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.no_involution_cayley
+    file: p059-abelian-cayley/CayleySplitting.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.original_degree
+    file: p059-abelian-cayley/AuditCayley.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.original_graph_orientation
+    file: p059-abelian-cayley/AuditCayley.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.five_cycle_exact_reach
+    file: p059-abelian-cayley/AuditCayley.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.disconnected_control
+    file: p059-abelian-cayley/AuditCayley.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.involution_control
+    file: p059-abelian-cayley/AuditCayley.lean
     sorry_count: 0
     axioms:
     - propext

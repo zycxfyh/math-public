@@ -98,3 +98,7 @@ The matching-count result additionally has a native full-pair lower C+2 for r>=2
 ## Nineteenth result
 
 - [Literal P-free comparison without integers](preprints/p077-pfree-without-integers/README.md): native generic ordinary-form theorem, singleton zero eligible set and outcome-only comparison; mathematical application to original Open Problem 4.1, separate uncompiled exact original library interface.
+
+## Twentieth result
+
+- [Strict oriented diameter of Abelian Cayley graphs without involution generators](preprints/p059-abelian-cayley/README.md): native strong orientation with walks of length l satisfying l*(degree+1)<3n in the specified finite generating inverse-closed Abelian family. Hamiltonian assumption unnecessary here; general conjecture open.

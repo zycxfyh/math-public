@@ -1,0 +1,10 @@
+Mathlib/Algebra/Group/Action/Pointwise/Finset
+Mathlib/Algebra/Pointwise/Stabilizer
+Cslib/Foundations/Lint/Basic
+Cslib/Tactic/GrindAttrs
+Cslib/Tactic/Membership
+Cslib/Init
+CslibFrontier/Init
+CslibFrontier/Tactic/FailureNote
+CslibFrontier/Tactic/FinsetCard
+CslibFrontier/Foundations/Combinatorics/Additive/KneserVosperAndMannSchnirelmann/Kneser

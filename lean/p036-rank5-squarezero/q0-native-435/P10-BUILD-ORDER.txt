@@ -151,3 +151,8 @@ P036F3IrreducibleTransfer
 P036F3IrreducibleOriginal
 P036F3ZeroQuadratic
 P036F3FourRowsAudit
+P036F3SplitDimensionBasic
+P036F3ChosenAnnihilator
+P036F3SplitMinimalDim
+P036F3SplitDimWitness
+P036F3SplitDimAudit

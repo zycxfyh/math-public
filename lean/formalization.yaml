@@ -5317,6 +5317,27 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: P036F3Irreducible.original_split_dim_three_at_most_eight
+    file: p036-rank5-squarezero/q0-native-435/P036F3SplitMinimalDim.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P036F3Irreducible.original_split_requires_four
+    file: p036-rank5-squarezero/q0-native-435/P036F3SplitMinimalDim.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P036F3SplitDimAudit.exact_minimal_dimension_witness
+    file: p036-rank5-squarezero/q0-native-435/P036F3SplitDimAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

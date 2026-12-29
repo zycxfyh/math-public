@@ -3089,6 +3089,69 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: RankFiveSharpFourWitness.exact_rank_five
+    file: p036-rank5-squarezero/RankFiveSharpFourWitness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveSharpFourWitness.witness_structure
+    file: p036-rank5-squarezero/RankFiveSharpFourWitness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveSharpFourWitness.witness_dimensions
+    file: p036-rank5-squarezero/RankFiveSharpFourWitness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveSharpFourWitness.noncommuting_control
+    file: p036-rank5-squarezero/RankFiveSharpFourWitness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveSharpFourDegree.witness_global_degree
+    file: p036-rank5-squarezero/RankFiveSharpFourDegree.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: IndependentSharpFourAudit.literal_degree_four
+    file: p036-rank5-squarezero/IndependentSharpFourAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: IndependentSharpFourAudit.mutation_rejected
+    file: p036-rank5-squarezero/IndependentSharpFourAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveSharpFourOriginalLower.literal_minimum_degree
+    file: p036-rank5-squarezero/RankFiveSharpFourOriginalLower.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveSharpFourOriginalLower.no_cubic_literal
+    file: p036-rank5-squarezero/RankFiveSharpFourOriginalLower.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

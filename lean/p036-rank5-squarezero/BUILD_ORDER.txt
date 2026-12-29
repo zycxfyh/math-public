@@ -84,3 +84,14 @@ RankFiveQ1AmbientDegree.lean
 RankFiveQ1FieldDegree.lean
 RankFiveQ1AnyFieldDegree.lean
 IndependentQ1AnyFieldDegreeAudit.lean
+RankFiveSharpFourProd.lean
+RankFiveSharpFourGeneration.lean
+RankFiveSharpFourRankDefs.lean
+RankFiveSharpFourRank1.lean
+RankFiveSharpFourRank2.lean
+RankFiveSharpFourRank3.lean
+RankFiveSharpFourRank4.lean
+RankFiveSharpFourWitness.lean
+RankFiveSharpFourDegree.lean
+IndependentSharpFourAudit.lean
+RankFiveSharpFourOriginalLower.lean

@@ -1,0 +1,452 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{example}[theorem]{Example}
+\title[Bounds for nonnegative plenary maps]{A sharp degree bound and a graph criterion for nonnegative quadratic plenary maps}
+\date{29 December 2026, version 0.2}
+\begin{document}
+\begin{abstract}
+For a quadratic polynomial map in $n\ge1$ rational variables, with
+no constant terms, nonzero coordinates and nonnegative coefficients,
+we give an exact criterion for bounded degrees of its iterates.
+Boundedness is equivalent to the absence of a quadratic dependency
+edge internal to a strongly connected component. If bounded, every
+iterate has degree at most $2^{n-1}$, and this bound is attained.
+For weight-one squaring maps of baric algebras the criterion is
+equivalent to the plenary train property and to the principal train
+property, including the full homogeneous identity at zero weight.
+For principal train rank $m$, the degree bound strengthens to
+$2^{\min(n-1,m-2)}$. The extremal family has
+both dimension and principal train rank $n+1$, attaining
+$2^{\operatorname{rank}-2}$. The statements, including the original
+train identity and exact rank of the example, are formalized in Lean.
+\end{abstract}
+\maketitle
+\enlargethispage{3pt}
+
+\section{The problem and the nonnegative class}
+For a commutative, not necessarily associative baric algebra over
+$\mathbb Q$, let $\omega:A\to\mathbb Q$ be a nonzero multiplicative
+linear weight, $N=\ker\omega$, and let $e$ be an idempotent of weight
+one. Every weight-one element has the form $x=e+u$ with $u\in N$.
+Its squaring is $e+\Phi(u)$, where
+\[
+ \Phi(u)=2eu+u^2 .
+\]
+Write $x^{[1]}=x$ and $x^{[k+1]}=(x^{[k]})^2$. Then
+$x^{[k+1]}=e+\Phi^k(u)$, with $\Phi^0$ the identity map.
+A plenary train relation is a nonzero linear relation between
+these normalized powers, with coefficients independent of $x$.
+Piontkovski and Zitan \cite[Proposition 3.5]{pz} show that the
+plenary condition is equivalent to local finiteness of $\Phi$ and
+to bounded degrees of its iterates. Related results on locally
+finite polynomial endomorphisms are due to Furter and Maubach
+\cite{fm}, as recalled there. Their Question 9.3 asks for an upper
+bound on the maximum iterate degree in terms of the dimension and
+train rank. This note gives a sharp bound and a combinatorial
+criterion for a nonnegative quadratic subclass.
+
+Fix a basis of $N$ of size $n\ge1$. We consider the maps
+\begin{equation}\label{eq:map}
+ F_i(x)=\sum_{j\in L_i}a_{ij}x_j+
+           \sum_{(j,l)\in Q_i}b_{ijl}x_jx_l ,
+ \qquad 0\le i<n,
+\end{equation}
+where all listed coefficients are positive rationals and at least one
+term is listed for each output. The sets $L_i,Q_i$ may be empty
+separately, but not both. An ordered pair may repeat its index, so a
+square is allowed. Unlisted terms are zero. The nonnegative
+coefficient condition is in this fixed basis, not an invariant
+claim under arbitrary changes of coordinates.
+
+Form a directed dependency graph on the $n$ coordinates. For a
+linear term in output $i$ insert $i\to j$. For a quadratic term
+$(j,l)$ in output $i$ insert $i\to j$ and $i\to l$, marking
+both as quadratic edges (if an edge also occurs linearly, keep
+its quadratic mark). A self-loop is an internal edge of its
+one-vertex strongly connected component.
+
+\begin{theorem}\label{thm:main}
+For \eqref{eq:map}, the following are equivalent:
+\begin{enumerate}
+\item The degrees of all iterates $F^k$, $k\ge0$, are bounded.
+\item There are positive integer weights $w_i$ such that
+\[
+ w_j\le w_i\quad(j\in L_i),\qquad
+ w_j+w_l\le w_i\quad((j,l)\in Q_i).
+\]
+\item No quadratic dependency edge is internal to a strongly connected
+component.
+\end{enumerate}
+Whenever these conditions hold,
+\[
+        \deg(F^k)\le 2^{n-1}\qquad(k\ge0).
+\]
+The bound is sharp for every $n\ge1$.
+\end{theorem}
+Linear cycles are permitted; even one internal quadratic edge is
+not. Thus the statement requires neither absence of all cycles
+nor a triangular coordinate map as a hypothesis.
+
+\section{Proof of the graph criterion}
+Set $d_i(k)=\deg(F_i^k)$, where $F_i^k$ is the $i$th coordinate of
+the $k$th iterate. Because no coordinate is zero and all listed
+coefficients are positive, substitution cannot cancel a monomial
+of maximal total degree. The degree of a product of nonzero
+polynomials is the sum of their degrees. Thus
+\begin{equation}\label{eq:degree}
+ d_i(0)=1,qquad d_i(k+1)=
+ \max\left\{\max_{j\in L_i}d_j(k),
+       \max_{(j,l)\in Q_i}(d_j(k)+d_l(k))\right\},
+\end{equation}
+with a maximum over an empty set interpreted as zero. The
+coordinate recurrence preserves coordinatewise inequalities.
+Its first step is at least the all-ones vector, so every
+$d_i(k)$ is positive and nondecreasing.
+
+If the degrees are bounded, each coordinate sequence reaches a
+maximum integer $w_i$. There are finitely many coordinates;
+choose a common time after all maxima have been achieved.
+Equation \eqref{eq:degree} at that time gives the inequalities
+in part 2 of Theorem~\ref{thm:main}. Conversely, a feasible weight
+vector dominates the initial degrees and, inductively, every
+successive degree vector.
+
+Along every dependency edge the weight is nonincreasing in the
+direction of the edge. On a quadratic edge this decrease is
+strict, since the second input has positive weight. If such an
+edge lies in a strongly connected component, the return path
+would imply the reverse weak inequality, a contradiction.
+
+Conversely suppose no quadratic edge is internal to a strongly
+connected component. Let $R_i$ be the set of coordinates reachable
+from $i$, including $i$, and put $r_i=|R_i|$. For every edge
+$i\to j$, $R_j\subseteq R_i$. For a quadratic edge, $i$ is not
+reachable from $j$, hence inclusion is strict. In particular, for
+every quadratic pair $(j,l)\in Q_i$,
+\[
+ 2^{r_j-1}+2^{r_l-1}
+ \le 2\cdot 2^{\max(r_j,r_l)-1}\le2^{r_i-1}.
+\]
+The analogous linear inequality follows from weak inclusion.
+The weights $w_i=2^{r_i-1}$ are feasible, and $1\le r_i\le n$.
+This proves the stated upper bound. The formal proof uses the
+equivalent rank-compression argument: from any feasible integer
+weights count the number of coordinates of strictly smaller
+weight and replace each weight by two to that power. The same
+strict/weak inequalities are retained, and the largest exponent
+is at most $n-1$.
+
+\section{The baric realization and plenary condition}
+Every map \eqref{eq:map} is realized by a rational nonassociative
+baric multiplication on $\mathbb Q\oplus\mathbb Q^n$. For
+$z=(s,x)$ and $z'=(t,y)$ set the first coordinate of $zz'$ to
+$st$ and its $i$th weight-zero coordinate to
+\[
+ \sum_{j\in L_i}\frac{a_{ij}}2(sy_j+tx_j)
+ +\sum_{(j,l)\in Q_i}\frac{b_{ijl}}2(x_j y_l+y_jx_l).
+\]
+This is symmetric and bilinear. The first projection is
+multiplicative, $e=(1,0)$ is an idempotent and $(1,x)^2=(1,F(x))$.
+Consequently the model realizes the actual plenary powers in
+the original indexing.
+
+\begin{theorem}\label{thm:plenary}
+For this baric class, the conditions in Theorem~\ref{thm:main}
+are equivalent to the plenary train condition; in that case
+\[
+ \sup_{k\ge0}\deg(\Phi^k)\le 2^{\dim A-2}.
+\]
+\end{theorem}
+\begin{proof}
+A monic relation of order $m>0$ has the form
+\[
+ (1,F^m(x))+\sum_{j=0}^{m-1}c_j(1,F^j(x))=0
+ \qquad(x\in\mathbb Q^n).
+\]
+Substituting $F^a(x)$ for $x$ gives the same recurrence at every
+time $a$. Since $\mathbb Q$ is infinite, equality of the polynomial
+functions is equality of polynomials. Every later polynomial
+coordinate is therefore a linear combination of those of the
+first $m$ iterates, and their degrees are bounded.
+
+Conversely, if all degrees are bounded by $D$, the vector-valued
+polynomial maps $(1,F^k)$ lie in a finite-dimensional vector
+space of coefficient arrays of degree at most $D$. Select a
+nontrivial dependence among sufficiently many of these maps
+and divide by its highest nonzero coefficient. It cannot have
+order zero, since the first map has weight one. This yields the
+required monic relation on every weight-one input and hence
+all plenary indices. Finally $\dim A=n+1$.
+\end{proof}
+The boundedness equivalence in this proof is the general
+local-finiteness relation already established in
+\cite[Proposition 3.5]{pz}. The additional conclusions here are
+its exact support-level test and the sharp numerical bound in
+the indicated class.
+
+\section{An extremal chain with exact principal rank}
+Use coordinates numbered $0,\ldots,n-1$ and define
+\[
+ F_0=x_0,\qquad F_i=x_{i-1}^2\quad(1\le i<n).
+\]
+There are no quadratic internal edges. Direct induction gives
+\begin{equation}\label{eq:chain}
+       F_i^k=x_{\max(i-k,0)}^{2^{\min(k,i)}}.
+\end{equation}
+Thus for $k\ge n-1$, the last coordinate attains degree
+$2^{n-1}$. The corresponding plenary sequence has stabilized
+as a polynomial map by that time.
+
+The principal powers are different. Write $p_k(x)$ for the
+weight-zero coordinates of the $(k+1)$st principal power of
+$(1,x)$, with $p_0=x$. The actual polarized multiplication above
+gives
+\[
+ p_{k+1,0}=x_0,\qquad
+ p_{k+1,i}=x_{i-1}p_{k,i-1}\quad(i\ge1).
+\]
+Hence the principal sequence stabilizes after $n-1$ steps.
+It satisfies the normalized identity $x^{n+1}=x^n$ on weight
+one, which homogenizes to
+$x^{n+1}=\omega(x)x^n$ on the whole baric algebra by polynomial
+identity over $\mathbb Q$.
+
+To see that the principal rank is exactly $n+1$, take the
+weight-one element with every initial coordinate equal to two.
+The formula becomes
+\[
+ p_{k,i}=2^{\min(k,i)+1}.
+\]
+A monic principal train relation of degree $m+1\le n$ would
+give a dependence with last term $p_m$ and earlier terms $p_k$,
+$k<m$. For $1\le m<n$, subtract coordinate $m-1$ from coordinate
+$m$. This linear functional vanishes on every earlier term,
+but on $p_m$ its value is $2^{m+1}-2^m\ne0$. For $m=0$ the
+weight coordinate already rules out a zero relation. Therefore
+no such relation exists.
+\begin{theorem}
+For every $n\ge1$ the extremal chain is realized by a rational
+baric algebra with dimension and principal train rank both $n+1$.
+The maximal degree of its plenary iterates is
+$2^{n-1}=2^{\operatorname{rank}-2}$.
+\end{theorem}
+This family proves sharpness in dimension and rank simultaneously.
+The next section establishes the rank-dependent upper bound for the
+entire stated class.
+
+\section{A bound in terms of the principal train rank}
+The same support graph also controls principal powers, not just
+plenary iterates. We retain the fixed-basis nonnegative coefficient
+hypotheses of \eqref{eq:map}, including the absence of constants and
+the nonemptiness of every output support. The principal powers use
+the multiplication already specified above: $x^1=x$ and
+$x^{a+1}=x^a x$, with the original input held fixed.
+
+\begin{theorem}\label{thm:rank-only}
+In the baric realization of \eqref{eq:map}, the following are equivalent:
+\begin{enumerate}
+\item The algebra has a principal train identity on weight-one elements.
+\item The algebra has a homogeneous principal train identity on all elements.
+\item The algebra has a plenary train identity on weight-one elements.
+\item No quadratic dependency edge is internal to a strongly connected component.
+\end{enumerate}
+If the principal train rank in the original positive-power indexing is
+$m$, then
+\[
+                  \deg(F^k)\leq 2^{\min(n-1,m-2)}
+                     \qquad(k\geq0).
+\]
+In particular $m\geq2$ and the rank-only bound $2^{m-2}$ does not
+require any upper bound on the ambient dimension.
+The chain of the preceding section attains the combined bound with
+$m=n+1$.
+\end{theorem}
+
+\begin{proof}
+For a normalized input $(1,x)$, write its $(k+1)$st principal power as
+$(1,P_k(x))$. By the explicit baric product,
+\[
+ P_{0,i}=x_i,\quad
+ P_{k+1,i}=\sum_{j\in L_i}\frac{a_{ij}}2(P_{k,j}+x_j)
+ +\sum_{(j,l)\in Q_i}\frac{b_{ijl}}2
+           (P_{k,j}x_l+x_jP_{k,l}).
+\]
+Every listed term has nonnegative coefficients, and each output
+is a nonzero polynomial of positive degree at every step:
+this follows inductively from the nonempty support and the initial
+variables. There is no cancellation. For $p_i(k)=\deg(P_{k,i})$ we get
+the exact recurrence
+\begin{equation}\label{eq:principal-degree}
+ p_i(0)=1,\quad
+ p_i(k+1)=\max\left\{\max_{j\in L_i}p_j(k),
+          \max_{(j,l)\in Q_i}\bigl(1+\max(p_j(k),p_l(k))\bigr)\right\}.
+\end{equation}
+Here the linear contribution has degree
+$\max(p_j(k),1)=p_j(k)$.
+As before, the recurrence is monotone in the degree vector and its
+first step is at least one in every coordinate; consequently the
+sequences are nondecreasing. Moreover $p_i(k)\leq k+1$ by
+induction. This is a different recurrence from the plenary one:
+its growth per multiplication is at most one.
+
+Suppose first that a monic principal identity has degree $m$ in
+positive-power indexing. It has the normalized form
+\[
+ (1,P_{m-1}(x))+\sum_{a=0}^{m-2}c_a(1,P_a(x))=0.
+\]
+The degree cannot be one because the only such monic identity
+would assert that $(1,x)=0$. Multiplying this equality by the
+fixed initial element $(1,x)$ advances every principal-power index
+by one, by bilinearity; repeating gives the shifted equality for
+every nonnegative offset. No reassociation of products is used.
+Since the field is $\mathbb Q$, equality for every initial vector
+is equality of the scalar coordinate polynomials. The shifted
+relations therefore express every later coordinate in the
+linear span of the corresponding first $m-1$ coordinates.
+These first coordinates have degrees at most $m-1$, and hence
+\[
+                      p_i(k)\leq m-1\qquad(i,k).
+\]
+
+More generally if the principal degrees are bounded, put
+$b_i=\max_k p_i(k)$. These maxima are attained and $b_i\geq1$.
+At a common sufficiently late time, all maxima have been reached.
+The recurrence yields
+\[
+       b_j\leq b_i\quad(j\in L_i),\qquad
+       1+\max(b_j,b_l)\leq b_i\quad((j,l)\in Q_i).
+\]
+Set $w_i=2^{b_i-1}$. These are feasible plenary weights:
+the first inequality gives $w_j\leq w_i$;
+the second gives $w_j+w_l\leq 2^{\max(b_j,b_l)}
+\leq w_i$. The plenary degree recurrence starting from the
+all-ones vector stays dominated by $w$. In the rank-$m$ case
+$b_i\leq m-1$, so $\deg(F^k)\leq2^{m-2}$.
+The dimension bound of Theorem~\ref{thm:main} supplies the other
+bound $2^{n-1}$. Taking their minimum proves the claimed estimate.
+
+Conversely a feasible plenary weight vector bounds the principal
+recurrence as well. Indeed $w_i\geq1$, and the quadratic inequality
+$w_j+w_l\leq w_i$ implies $1+\max(w_j,w_l)\leq w_i$.
+Induction in \eqref{eq:principal-degree} bounds every principal
+degree by the corresponding weight. Thus the principal degrees
+are bounded if and only if the plenary weights are feasible,
+equivalently if and only if the graph condition holds.
+All $(1,P_k)$ with bounded degree belong to a finite-dimensional
+space of rational vector-valued polynomials.
+As in the plenary argument, finite linear dependence gives a
+nontrivial relation valid for every initial vector. Normalizing
+the highest nonzero coefficient produces a monic principal
+identity, and its top degree is at least two because the
+weight of the initial power is one. This proves the converse
+on the weight-one fibre.
+
+It remains to check the equivalence of that normalized identity
+with the full homogeneous one,
+\begin{equation}\label{eq:homogeneous}
+ z^m+\sum_{a=1}^{m-1}c_{a-1}\omega(z)^{m-a} z^a=0
+                     \qquad(z\in A).
+\end{equation}
+Restriction to weight one gives the previous relation.
+For any nonzero weight $t=\omega(z)$, write
+$z=t(1,u)$, where $u$ is the normalized vector of its
+weight-zero coordinates. Bilinearity gives
+$(t y)^a=t^a y^a$ by induction on the principal-power index.
+Thus the left side of \eqref{eq:homogeneous} is
+$t^m$ times the normalized relation at $(1,u)$, so it vanishes.
+
+For zero weight, fix the actual weight-zero coordinate vector $v$ and form
+$z_t=(t,v)$ with indeterminate rational parameter $t$.
+The residual in \eqref{eq:homogeneous} is a vector of univariate
+polynomials in $t$, computed using precisely the same finite bilinear
+table over $\mathbb Q[t]$.
+Evaluation commutes with its sums and products, so at every nonzero
+rational $t$ each residual coordinate vanishes by the preceding
+argument. A nonzero univariate polynomial over $\mathbb Q$ has only
+finitely many roots. Each residual polynomial is consequently zero,
+and evaluation at $t=0$ proves the remaining case. This gives the
+full homogeneous identity without division at zero weight.
+The sharp chain and its exact rank calculation complete the proof
+of the theorem.
+\end{proof}
+
+For example, the quadratic self-loop $F(x)=x^2$ fails the principal
+train condition as well as the plenary condition. On the other hand,
+the chain satisfies its homogeneous relation even at weight zero:
+$z^{n+1}=0$ when $\omega(z)=0$. Both assertions, and the sharp
+rank and degree of the chain, are checked by the independent
+formal import.
+
+The use of powers of two as weights is classical: Abraham
+\cite{abraham}, particularly Section 3, studies the weights
+$2^{i-1}$ and the corresponding degree bound for triangular genetic
+transformations. A related combinatorial viewpoint is the parallel
+word-production model of Smith \cite{smith}: a linear dependency can
+produce a letter, a quadratic dependency two letters, with exact-depth
+expansion corresponding here to maximal polynomial degree.
+General branching and mortality tests for such systems are established
+there. The present statement identifies the two distinct algebraic
+power recurrences with the same support obstruction in this restricted
+nonnegative class, and derives the explicit bound from the given
+principal train rank. Neither the general signed problem nor an
+unrestricted boundedness algorithm is asserted here.
+
+\section{Why nonnegativity matters}
+A quadratic self-loop $F(x)=x^2$ gives
+$F^k(x)=x^{2^k}$, an unbounded sequence of degrees and hence
+no plenary train relation. The opposite type of control uses signed coefficients. The following
+shear is linearly conjugate, by $(u,v)=(x-y,y)$, to the $m=2$
+case of the example in \cite[Question 9.3]{pz}; it is a control,
+not a new shear construction:
+\[
+ G(x,y)=\bigl(x+(x-y)^2,\ y+(x-y)^2\bigr).
+\]
+The difference $x-y$ is invariant under $G$, so
+\[
+ G^k(x,y)=\bigl(x+k(x-y)^2,\ y+k(x-y)^2\bigr).
+\]
+All iterates have degree at most two although the expanded
+support contains quadratic self-dependencies. The graph test
+cannot simply be applied to signed coefficients. This example
+does not contradict the dimension-based bound in two variables.
+
+\section{Formal verification}
+The terminal Lean statements are as follows.
+\begin{itemize}
+\item \texttt{PositiveQuadratic.}\allowbreak\texttt{original\_9\_3\_}\allowbreak\texttt{nonnegative}\linebreak[4]
+for the original monic plenary relation.
+\item \texttt{Support.}\allowbreak\texttt{bounded\_iff\_}\allowbreak\texttt{noQuadraticCycle} and
+\linebreak[4]\texttt{System.}\allowbreak\texttt{monic\_train\_iff\_}\allowbreak\texttt{noQuadraticCycle}
+for the criterion.
+\item \texttt{PositiveQuadratic.}\allowbreak\texttt{sharp\_with\_exact\_}\allowbreak\texttt{principal\_rank}\linebreak[4]
+for the extremal family.
+\end{itemize}
+The formal rational polynomial bridge
+uses actual \texttt{MvPolynomial} support, total degree and
+substitution. The multiplication is the explicit symmetric
+bilinear baric table above, and the indexing bridge uses
+zero-based stored powers for the original positive indexing.
+Two independent import audits, with 29 and 11 declarations,
+check the initial 15-module development. The five additional modules
+verify exact principal degrees, the monic equivalences, homogeneous
+transport and sharp controls; 29 axiom inspections, including 17 in
+the new independent import, use only the standard axioms of Lean.
+The new terminal declarations are\linebreak[4]
+\texttt{System.}\allowbreak\texttt{homogeneous\_rank\_plenary\_degree\_bound},\linebreak[4]
+\texttt{System.}\allowbreak\texttt{homogeneous\_principal\_iff\_plenary},\linebreak[4]
+\texttt{chain\_homogeneous\_sharp},\linebreak[4]
+\texttt{chain\_zero\_weight\_control} and\linebreak[4]
+\texttt{square\_no\_homogeneous\_principal}. The pin is Lean 4.38.0-rc2, Mathlib commit
+\texttt{b7808c32e98265187e4a9da8ff7380cebbf94efc}.
+
+The result is a restricted answer to Question 9.3. In particular,
+the nonnegative coefficient, no-constant-term and nonzero-coordinate
+hypotheses are essential to the stated recurrence argument.
+No conclusion about all quadratic plenary maps is inferred.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

@@ -9,3 +9,5 @@ This gives exact finite p=2 on the bipartite class, with all positive k,m (the o
 - [Exact squared ell-two balanced-partition extrema for finite bipartite graphs, v0.1 (PDF)](v0.1/paper.pdf); [version and sources](v0.1/VERSION.md).
 
 The analytic increment proves the closed tripartition maximum for every part size, exact complete-bipartite shore extrema (positive case), and all-k comparison at fixed part size: for k>=4 the squared maximum is strictly below the tripartition value precisely at m=6 or m>=8. [Native tripartition/extremizers](../../lean/p065-bipartite-profile/ProfileExtremizers.lean), [native gap theorem](../../lean/p065-bipartite-profile/ProfileGapExact.lean), [increment scope](../../lean/p065-bipartite-profile/ANALYTIC-SCOPE.md).
+
+- [Exact squared ell-two balanced-partition extrema for finite bipartite graphs, v0.2 (PDF)](v0.2/paper.pdf); [version and sources](v0.2/VERSION.md).

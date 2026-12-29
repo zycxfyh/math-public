@@ -3901,6 +3901,62 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: SparsePartition.three_closed_value
+    file: p065-bipartite-profile/ProfileThreeClosed.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.all_even_shores
+    file: p065-bipartite-profile/ProfileExtremizers.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.all_odd_shores
+    file: p065-bipartite-profile/ProfileExtremizers.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.tripartition_closed_maximum
+    file: p065-bipartite-profile/ProfileExtremizers.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.tripartition_extremizer_iff
+    file: p065-bipartite-profile/ProfileExtremizers.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.extremizer_complete
+    file: p065-bipartite-profile/ProfileStrictGraph.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.maximum_antitone_parts
+    file: p065-bipartite-profile/ProfileMonotonic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.fourplus_gap_exact
+    file: p065-bipartite-profile/ProfileGapExact.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

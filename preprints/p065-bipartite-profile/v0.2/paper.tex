@@ -1,0 +1,483 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Exact balanced bipartite profiles]{Exact squared $\ell_2$ balanced-partition extrema for finite bipartite graphs}
+\date{29 December 2026, version 0.2}
+\begin{document}
+\begin{abstract}
+For balanced tripartitions of finite bipartite graphs with
+part size \(m\), we give an exact closed formula for the
+maximum minimum squared internal-edge norm. For \(m=2u\)
+the value is \(u^4\); for \(m=2u+1\) it is
+\(u^2(u+1)^2\) up to \(u=10\), and
+\(u^2(u+1)^2-4(u-1)\) thereafter. We classify its extremizers
+for every positive order and show that four or more parts
+strictly improve the three-part maximum exactly when
+\(m=6\) or \(m\ge8\). At any positive extremum a bipartite
+graph must be complete bipartite. For arbitrary positive
+part count \(k\) and \(m\), our earlier one-exception
+profile reduces the exact squared minimum at fixed shore
+size to at most \(2(\lfloor m/2\rfloor+2)\) integer candidates,
+giving an exact \(O(km^2)\) arithmetic-operation algorithm
+over all shores. All these results are verified in Lean.
+The setting is the bipartite subproblem of balanced
+\(\ell_2\) partitions of triangle-free graphs.
+\end{abstract}
+\maketitle
+
+\section{The bipartite profile}
+For integers \(k,m>0\) and a finite simple graph \(G\) on
+\(km\) vertices, define the squared balanced objective
+\[
+ M_{k,m}(G)=\min_{\substack{V(G)=V_1\dot\cup\cdots\dot\cup V_k\\
+                      |V_i|=m}}
+                   \sum_{i=1}^k e_G(V_i)^2,
+\]
+where \(e_G(V_i)\) denotes the number of edges induced by
+\(V_i\). Its square root is the balanced \(\ell_2\) quantity
+\(D_{k,2}^b(G)\) in the notation of Li, Li, Wang and Wang
+\cite{llww}, whose Problem 1.5 asks for the corresponding
+maximum over triangle-free graphs for sufficiently large
+order and also other exponents. They establish the
+infinity-norm result and a reduction to their complete
+bipartite quantity for sufficiently large fixed exponents.
+For bisections, Wu \cite{wu} gives the sufficiently-large
+triangle-free upper bound for \(1\le p\le2\) and, again for sufficiently large even order, exact extremal
+values and graphs for each fixed \(p>2\).
+Here we use an integer exchange argument to address
+arbitrary \(k\), finite order, and the bipartite class at
+\(p=2\).
+
+Write \(G_a=K_{a,km-a}\), with \(0\le a\le km\), and
+\[
+ f_m(x)=x^2(m-x)^2 .
+\]
+If a part contains \(x\) vertices of the first shore, its
+internal edge count is \(x(m-x)\). Thus
+\begin{equation}\label{eq:quota}
+ M_{k,m}(G_a)=\min\left\{\sum_{i=1}^k f_m(x_i):
+           x_i\in\mathbb Z,\ 0\le x_i\le m,           \sum_{i=1}^k x_i=a\right\}.
+\end{equation}
+Conversely each such quota allocation is realized by
+partitioning the first shore into sets of sizes \(x_i\)
+and the other into sets of sizes \(m-x_i\).
+There is no relaxation or rounding error in
+\eqref{eq:quota}.
+
+\begin{theorem}[One-exception profile]\label{thm:profile}
+For \(0\le a\le km\), an optimal quota allocation exists
+such that, possibly after replacing every quota by its
+complement \(m-x_i\) and replacing \(a\) by \(km-a\),
+the following holds. If \(a=km\), the optimal score is
+zero. Otherwise let \(r=\lfloor a/m\rfloor<k\).
+There are \(r\) full quotas equal to \(m\); all other
+quotas are at most \(\lfloor m/2\rfloor\). Among these
+remaining quotas, all but at most one differ pairwise
+by at most one.
+\end{theorem}
+\begin{proof}
+Select among the minimizers of \eqref{eq:quota} one
+maximizing the secondary sum \(\sum_i x_i^2\).
+
+First, a nonzero low mixed quota \(x\le m/2\) and a
+nonfull high mixed quota \(y\ge m/2\) cannot coexist in
+different positions. The replacement \((x,y)\mapsto
+(x-1,y+1)\) preserves feasibility and strictly decreases
+both costs: \(x(m-x)\) strictly increases on the integer
+low half, and strictly decreases on the integer high half
+as moved outward. Thus all mixed quotas lie in a common
+half, allowing a midpoint, and we may complement the
+allocation if necessary. Complementation leaves each
+cost unchanged and changes the secondary sum by the
+constant \(km^2-2ma\), so it preserves the tie-breaking
+criterion.
+
+In this orientation let \(r\) be the number of full quotas
+and \(b\) the sum of the remaining (low) quotas.
+If \(b\ge m\), choose one positive low quota \(x\)
+and increase it to \(m\), reducing others by a total of
+\(m-x\). This is possible because the other low quotas
+sum to at least \(m-x\): trim them successively until
+that amount has been removed. Each trimmed quota stays
+in the low half and cannot increase its cost, while the
+chosen quota changes a positive cost to zero. This
+contradicts optimality. Therefore \(b<m\) and
+\(r=\lfloor a/m\rfloor\).
+
+It remains to study the low quotas. With forward
+difference \(D(x)=f_m(x+1)-f_m(x)\), direct expansion gives
+\begin{equation}\label{eq:curv}
+ D(x)-D(x-1)=2\bigl(m^2+1-6x(m-x)\bigr).
+\end{equation}
+For integer \(x\) between 1 and \(\lfloor m/2\rfloor\),
+the right side strictly decreases as \(x\) increases.
+Call a low quota central if this second difference is
+nonpositive, and call the remaining low quotas tail
+quotas, including zero. The central positions form a
+terminal interval of the low integer range.
+
+Suppose two quotas \(x\ge y\) both belong to that
+central interval. Both are positive and strictly below
+\(m\), so the outward exchange \((x,y)\mapsto
+(x+1,y-1)\) is feasible. Its change in cost is
+\[
+ D(x)-D(y-1)
+ =\sum_{j=y}^{x}\bigl(D(j)-D(j-1)\bigr)\le0
+\]
+by \eqref{eq:curv}. Strict decrease contradicts
+minimality, while equality increases the secondary sum
+by \(2(x-y)+2>0\), also impossible.
+Consequently there is at most one central quota.
+
+If two tail quotas satisfy \(x\ge y+2\), move one
+unit from \(x\) to \(y\). The cost change equals
+\[
+ D(y)-D(x-1)
+ =-\sum_{j=y+1}^{x-1}\bigl(D(j)-D(j-1)\bigr)<0,
+\]
+because the entire intermediate interval has strictly
+positive second differences. This is again impossible.
+All tail quotas thus differ pairwise by at most one.
+Choosing the central quota as exceptional, or any one
+remaining quota if there is none, proves the theorem.
+The pure case \(a=km\) has no remaining quotas and is
+already separated.
+\end{proof}
+
+\section{An exact finite candidate list}
+Let \(k,m>0\). For an oriented shore count \(a<km\),
+put
+\[
+ r=\lfloor a/m\rfloor,\quad b=a-rm,\quad t=k-r-1.
+\]
+For every integer \(z\) with \(0\le 2z\le m\)
+and \(z\le b\), choose the exception \(z\). If \(t>0\)
+write
+\[
+ b-z=td+e,\qquad d=\left\lfloor\frac{b-z}{t}\right\rfloor,
+ \quad 0\le e<t .
+\]
+If \(t=0\), take \(d=e=0\) and require \(b=z\).
+In both cases require
+\[
+ 2d\le m,qquad e>0\ \Longrightarrow\ 2(d+1)\le m .
+\]
+The candidate allocation comprises \(r\) full quotas,
+one \(z\), then \(t-e\) copies of \(d\) and \(e\)
+copies of \(d+1\). Its score is
+\begin{equation}\label{eq:formula}
+ f_m(z)+(t-e)f_m(d)+e f_m(d+1).
+\end{equation}
+Every retained allocation has mass \(a\) and exactly
+\(k\) quotas, all feasible. Let \(L_{k,m}(a)\) be the
+list of these scores, with the pure case \(a=km\)
+represented by the list \([0]\).
+
+\begin{theorem}[Exact bipartite extremum]\label{thm:max}
+For all positive \(k,m\) define
+\[
+ H_{k,m}(a)=\min\bigl(L_{k,m}(a)\cup L_{k,m}(km-a)\bigr),
+ \qquad C_{k,m}=\max_{0\le a\le km} H_{k,m}(a).
+\]
+Then \(H_{k,m}(a)=M_{k,m}(K_{a,km-a})\) for every
+feasible \(a\), and \(C_{k,m}\) is exactly the maximum
+of \(M_{k,m}(G)\) over all bipartite graphs of order
+\(km\). The associated norm, rather than its square,
+has maximum \(\sqrt{C_{k,m}}\).
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:profile} supplies an optimal quota
+allocation in one of the two orientations.
+Every tail quota other than the exceptional one is
+equal to either \(d\) or \(d+1\); mass conservation
+determines their multiplicities by the quotient and
+remainder. It therefore appears among the listed scores.
+Conversely each score is realized by an actual allocation
+in the indicated orientation, and complementing
+returns an allocation for the original shore count
+with the same score. Thus the minimum of the list
+is the exact graph minimum by \eqref{eq:quota}.
+In particular for feasible shore counts the combined
+list is nonempty.
+
+If \(G\) is bipartite with shore sizes \(a,km-a\),
+then it is a spanning subgraph of \(G_a\).
+For every balanced partition each induced-edge count is
+no greater in \(G\) than in \(G_a\), so the same holds
+for their squared sum. Taking an optimal partition of
+\(G_a\) gives \(M_{k,m}(G)\le H_{k,m}(a)\le C_{k,m}\).
+A shore count maximizing the finite list yields a
+complete bipartite graph with optimum exactly \(C_{k,m}\).
+\end{proof}
+
+Each oriented list requires at most \(\lfloor m/2\rfloor+1\)
+trials and an optional pure value. Thus the combined list
+has length at most \(2(\lfloor m/2\rfloor+2)\).
+Each trial requires a bounded number of integer arithmetic
+operations and comparisons, independent of \(k\).
+Scanning the \(km+1\) shore counts yields an
+\(O(km^2)\) arithmetic-operation algorithm. This is a
+count of arithmetic operations, not a bit-complexity
+or measured runtime bound.
+
+\section{Closed tripartition values and extremizers}
+Write $B_k(m)=C_{k,m}$ for the squared extremum from
+Theorem~\ref{thm:max}; thus its square root is the norm
+extremum. The following formulas supplement the arbitrary-part
+algorithm with exact structural results.
+\begin{theorem}\label{thm:closed}
+For every positive $m$,
+\[
+ B_3(m)=
+ \begin{cases}
+ u^4,&m=2u,\\
+ u^2(u+1)^2,&m=2u+1, 0\le u\le10,\\
+ u^2(u+1)^2-4(u-1),&m=2u+1, u\ge11.
+ \end{cases}
+\]
+For $m\ge2$ a bipartite graph of order $3m$ is an
+extremizer if and only if it is complete bipartite and its
+ordered first-shore size belongs to the following list:
+\[
+\begin{array}{c|c|l}
+m&u&\text{shore sizes}\\\hline
+2u&1,2&u,3u,5u\\
+2u&\ge3&3u\\
+2u+1&1&1,2,4,5,7,8\\
+2u+1&2\text{--}10&u+1,5u+2\\
+2u+1&\ge11&3u+1,3u+2
+\end{array}
+\]
+For $m=1$ every graph has zero objective. In the list the
+two shore orders need not represent different unlabelled graphs.
+\end{theorem}
+\begin{proof}
+A pure-plus-one allocation always bounds a shore minimum
+above by $f_m(a\bmod m)$. We use the normalization of
+Theorem~\ref{thm:profile} in both shore orientations.
+
+For $m=2u$, this bound is at most $u^4$, strictly below
+it unless the residual is $u$. At shore size $3u$ both
+orientations have one full quota and two remaining quotas
+$x+y=u$. The identity
+\[
+ f_{2u}(x)+f_{2u}(y)=u^4+2(xy)^2
+\]
+establishes the minimum $u^4$, attained with a zero quota.
+
+For $u\ge3$ the approximately equal three-way split of
+$u=3v+s$, with $s=0,1,2$, $v\ge1$, has deficit from
+$u^4$ given respectively by
+\[
+ 6v^4,\qquad 6v^4+8v^3,\quad
+ 6v^4+16v^3+12v^2-2.
+\]
+All are positive. Thus the outer critical shores $u,5u$
+cannot maximize, since one orientation admits this split.
+The two exceptional even sizes are covered below.
+
+Now let $m=2u+1$, $u\ge11$, and put
+$H=f_m(u)-4(u-1)$.
+Outside the two critical residuals $u,u+1$ the pure
+witness is strictly below $H$: the integer product
+$x(m-x)$ is at most $u(u+1)-2$ there.
+At the central shore $3u+1$ the normalized allocations
+have one full quota and two low quotas summing to $u$
+or $u+1$, according to orientation. For $x+y=u$,
+\[
+ f_m(x)+f_m(y)-f_m(u)=2xy(xy-u-1).
+\]
+If $xy=0$, the lower bound $H$ is immediate. Otherwise
+$(x-1)(y-1)\ge0$ gives $xy\ge u-1$, and the gap from
+$H$ factors as $2(xy-u+1)(xy-2)\ge0$.
+The pair $(1,u-1)$ attains $H$. For $x+y=u+1$
+the difference from $f_m(u)$ equals
+$2xy(xy+u)\ge0$. Hence the central shore and its
+complement have exact minimum $H$.
+
+At a critical residual, two available low bins of total
+mass $u$ suffice to attain $H$. If they are unavailable
+in that orientation, the complementary orientation admits
+three low bins of total mass $u+1$, for tripartition.
+The balanced triple of $u+1=3v+s$, where $v\ge4$,
+has deficits from $H$, on writing $t=v-4\ge0$, given by
+\[
+\begin{array}{c|l}
+s& H-\text{triple cost}\\\hline
+0&6t^4+72t^3+294t^2+420t+56\\
+1&6t^4+80t^3+366t^2+612t+180\\
+2&6t^4+88t^3+450t^2+880t+412
+\end{array}
+\]
+Each is strictly positive. Reducing one positive quota by
+one gives a feasible three-way split for mass $u$ with
+no greater cost, since the split is in the low half.
+Thus any outer critical shore admits a strict improvement
+in at least one orientation, leaving just the two central
+shore sizes.
+
+For completeness the following finite arithmetic table
+checks the remaining cases directly from the proven
+candidate list \eqref{eq:formula}. It gives the maximum
+and the entire maximizing shore list, in the indicated
+finite residue ranges:
+\[
+\begin{array}{c|l|l}
+m&B_3(m)&\text{shore sizes}\\\hline
+2,4&u^4&u,3u,5u\\
+1&0&0,1,2,3\\
+3&4&1,2,4,5,7,8\\
+2u+1\ (2\le u\le10)&f_m(u)&u+1,5u+2
+\end{array}
+\]
+These finite statements are evaluated by ordinary kernel
+decision on the min--max list, rather than by an assumption
+about all graph partitions.
+
+Finally, a positive extremum forces completeness, by the
+following argument (which in fact applies for all $k$).
+For a bipartite graph $G\subseteq G_a$, take an optimal
+balanced partition of $G_a$ with positive score.
+Some part contains vertices in both shores. If $G$
+omits a cross edge, permute the two shores independently
+so its endpoints lie in this mixed part. The quotas and
+complete-graph cost remain unchanged, but the corresponding
+induced edge count in that part is strictly smaller in $G$.
+All other actual counts are no greater than those of
+$G_a$. Squaring the nonnegative counts strictly reduces
+the sum. Thus no proper spanning subgraph of a maximizing
+complete bipartite graph can attain a positive maximum.
+The zero case $m=1$ is excluded from this assertion.
+\end{proof}
+
+\section{The gap for four or more parts}
+\begin{theorem}\label{thm:gap}
+At fixed positive $m$, $B_\ell(m)\le B_k(m)$ whenever
+$1\le k\le\ell$. For every $k\ge4$,
+\[
+\begin{aligned}
+ B_k(m)<B_3(m)&\iff m=6\ \text{or}\ m\ge8,\\
+ B_k(m)=B_3(m)&\iff m\le5\ \text{or}\ m=7.
+\end{aligned}
+\]
+\end{theorem}
+\begin{proof}
+The monotonicity follows by reserving a pure part of size
+$m$ on a shore of a complete bipartite graph on
+$(k+1)m$ vertices, and optimizing the remaining $km$
+vertices. Such a shore always exists for $k\ge1$.
+It is enough for strictness to treat four parts.
+
+At a nonzero residual $b$ the low-bin capacities of the
+two complementary orientations sum to $k+1$:
+if $a=rm+b$, the complement is
+$(k-r-1)m+(m-b)$. For $k\ge4$ one orientation has
+at least three available bins. If $m=2u\ge6$, only
+the critical residual $u$ needs consideration; its
+three-way split above gives strictness. For odd
+$m=2u+1\ge23$, noncritical residuals already give a
+strict pure bound, while critical residuals are $u,u+1$;
+three bins in at least one orientation give the strictly
+smaller balanced-triple score from the preceding proof.
+For odd $m=9,11,\ldots,21$, direct evaluation of
+the exact four-part formula gives $f_m(u)-4(u-1)$,
+strictly less than $B_3(m)=f_m(u)$.
+These are seven finite evaluations of the proven formula.
+
+For the remaining part sizes (except $m=1$), the
+following small-shore lower certificates work for
+arbitrary $k\ge3$:
+\[
+\begin{array}{c|rrrrr}
+m&2&3&4&5&7\\\hline
+a&1&2&2&3&4\\
+w&1&4&8&16&36
+\end{array}
+\]
+For each column $f_m(x)\ge wx$ throughout the integer
+low half, and $wa\ge B_3(m)$. In the orientation
+with shore size $a<m$, every low candidate therefore
+has score at least $B_3(m)$. In the complementary
+orientation the normalized full quotas leave a sole
+residual of $m-a$, and $f_m(m-a)\ge B_3(m)$.
+Consequently the minimum of the feasible candidates is
+at least $B_3(m)$, attaining equality by monotonicity.
+For $m=1$ all parts are singletons and all scores
+are zero. The cases exhaust the positive integers.
+\end{proof}
+
+The native terminal statements
+\begin{quote}\ttfamily tripartition\_closed\_maximum\\tripartition\_extremizer\_iff\end{quote}
+in the \texttt{SparsePartition} namespace use the
+literal induced unordered edge cardinalities of finite
+simple graphs on the two shores.
+The general positive-score completeness statement is
+\texttt{extremizer\_complete}, and
+\texttt{fourplus\_gap\_exact} compares exact finite
+maxima with no upper bound on $k$ or $m$.
+Eleven additional Lean modules preserve all nine original
+modules. An independent import checks 37 standard/subset
+axiom reports, including the actual $K_{9,9}$ graph
+with one missing edge, the transition at $m=21,23$,
+and the excluded outer shore and attained central shores
+at $m=23$. Neither the new closed formula nor the
+gap depends on the corroborating dynamic program.
+
+\section{Exact controls and formal scope}
+For example the complete bipartite graph \(K_{4,14}\)
+has \(k=2,m=9\). Placing all four vertices of the
+smaller shore together gives score 400; splitting them
+equally gives 392. The asymmetric allocation \((1,3)\)
+gives \(8^2+18^2=388\), the exact minimum.
+Thus restricting the candidates to either an all-in-one
+or an equal-split pattern is not correct even in a
+bisection. The native computation also gives:
+\[
+\begin{array}{c|r|r}
+k&m&C_{k,m}\\\hline
+3&6&81\\
+4&6&75\\
+5&12&1200\\
+7&10&499
+\end{array}
+\]
+
+The actual native graph proof represents a balanced
+partition by a function to \(\mathrm{Fin}\,k\) with
+all fibers of cardinality \(m\). The induced edge sets
+in the complete bipartite graph are in bijection with
+pairs of chosen opposite-shore vertices, with the
+unordered edges represented in Mathlib.
+The converse allocation construction uses finite
+fiber equivalences, and edge-set inclusion proves
+the monotonicity for spanning subgraphs.
+The terminal \texttt{SparsePartition.original\_bipartite\_maximum}
+quantifies over every feasible shore count and every
+native spanning subgraph of the corresponding complete
+bipartite graph, and supplies an actual maximizing
+complete bipartite graph. The exact minimum for each
+shore count is \texttt{native\_minimum}; the native
+candidate length bound is \texttt{linear\_candidate\_bound}.
+The executable \texttt{minimumValue} explicitly rejects
+infeasible shore counts, rather than depending on
+truncated natural-number subtraction.
+
+The original nine Lean modules were compiled, including a fresh
+import audit with 34 standard/subset axiom reports.
+The concrete controls above, infeasible mass, pure quotas,
+and one-part quota behavior are checked by ordinary
+kernel decision. An additional independent exact integer
+dynamic-program comparison found agreement in 16,980
+rows for \(1\le k\le8\), \(1\le m\le30\) and every
+feasible shore count. That computation corroborates
+the formula but is not used to prove either theorem.
+The combined native proof has twenty research modules. The result is for bipartite graphs, not arbitrary
+triangle-free graphs, and does not determine the
+general-exponent problem.
+\noindent\emph{Proof artifact.} \href{https://github.com/zycxfyh/math-public/tree/d2ed2fba060a7f7b44e75525e939a94a482a6cdc/lean/p065-bipartite-profile}{Immutable Lean source and replay instructions.}
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

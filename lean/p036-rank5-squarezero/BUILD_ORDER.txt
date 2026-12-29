@@ -80,3 +80,7 @@ RankFiveQ1NormalizeWords.lean
 RankFiveQ1Degree.lean
 RankFiveQ1OriginalDegree.lean
 IndependentQ1DegreeSevenAudit.lean
+RankFiveQ1AmbientDegree.lean
+RankFiveQ1FieldDegree.lean
+RankFiveQ1AnyFieldDegree.lean
+IndependentQ1AnyFieldDegreeAudit.lean

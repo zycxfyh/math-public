@@ -268,3 +268,17 @@ For the constrained full-pair announcement r>=2, k=2r<=m, given exact ordinary r
 - Source-only archive SHA-256 `d0dbef80af6fe6e8c1e6855623eb9414827822d02f7fa1fa5c7c27640fbe6fad`, full `90e176e3cab11951097cddfc127ca8740f57215bbfc8cff4a8673805cec84dfa`, receipt `9c54864170b0234a25cd1596f2909df1cea6664c85eac618a05a595a65c4bacb`, source manifest `40dbc921159f6280b0c44852566fa52bf2d07b7d66b66e7a0b8204bbaa4528e1`, object manifest `0b890a5db20206e962f8301b16f4e8c39d8d747d02dab045bd4811c8a19a0a58`.
 - Independent import SHA-256 `4fa036a6239769b1c26bbf942f32e37a2c469e89e04aaa3771f88a6cdb853e73`, negative import `11813ebac671214f3fdf9bd419587f35cdf76b3fedbbe5b17f17c536e59b00f4`.
 - Combined 102-module source manifest `62336b9d58c0008804130c7887cf63771988f8dffb1d699aa718fbba262d2925`. Actual Lean 4.38.0-rc2 and exact Mathlib pin as before; no fresh public checkout replay.
+
+## general-announcement-lower
+
+For rank 1 <= k < 2m in the extended native model (in particular all original k <= m), there exists the feasible announcement r=floor((k-1)/2) such that every correct native tree has a legal path of comparison cost at least 2m-1 for odd k, and 2m-2 for even k. The native even-star certificate gives a single legal query word of length 2m-2; it is not a minimax upper bound. General conjecture and uniform upper remain open.
+
+Actual 6 new sources, 102 prior source/object pairs matched (204 exact), 21 standard-only reports (16 final independent), 6 red attempts, wall 43.529 s. Source SHA c497072d9ab462f660e0c9741ba137ff4f3c80b6f9aa36b7c13b253c3a1ad45a, full SHA cce907a05a572357a69c3bca034ab5e55e13eafb6fba7c35022a9de358d85367, native receipt SHA b1e39675cf5750f6b8bb5f3213764a7b54a02c46b011975fbaa061d50c428c47, source manifest ee9bd7fcdbee1408e8560e3d2dfd9b8779da4901c25a672e6869b6b614fb268b, object manifest 73bc9bfb1acd83fea72870f6c7bdeafe202b9c155ee3d862783f954a6c8e2f07, prior fa3e9b5c8b1e2c8c4b1c066284066baf8e6edad25bcff87477388b8ad69e0535, independent log b777acb822548bd8b3df5de5ab2a1a529c63cf2737af024fd449ace758b427f8.
+
+## ordinary-reversal
+
+Outside the original lower-half rank range when m >= 2, native ordinary rank reversal and the unique penultimate announcement m-1 for m>=2: with d the least exponent m<=2^d, both the ordinary and uniquely announced second-largest (penultimate) selection have exact cost 2m+d-1, so saving is zero. The generic ordinary reversal is classical; arbitrary matching-announcement reversal is not claimed. Four-key exact 4 and crossed announcement orientation negative controls.
+
+Actual 2 new sources, 108 prior source/object pairs matched (216 exact), 13 standard-only reports (9 final independent), 1 red attempts, wall 9.846 s. Source SHA 6582728d26863da06ffc48d0b63e3618bb07c127508c4afb98477d763db2ec1d, full SHA 39edc18c295cc16918168aff458e5bf7d8f49a330319211084ecc731524eee5f, native receipt SHA 2e9aa2f00d4df6855c782fb2559ae31e08bf5bdea448809a2c26f3f3079db109, source manifest 9bf02fc47bed438a17a6879bbcd19217d18abd7c04465f551d34e1a8fd58c8ed, object manifest 181a69723386a280866b500b6b1d005f37a1c573c47878d59e08f1e32e293b05, prior d0e3a4233c707045dc054f275115f22629396213455c61f4301287248fdff23a, independent log b765184ce5cb77592aca0aca94035ac1b98aa8164f387df63f706f2e477b68a3.
+
+Combined source manifest bf48ddcb91d28af082dda1efd5e1d02813ac19a32f532372daa2d7fe8df367f0; 110 native sources and exact original 4.38.0-rc2 pin. Fresh public replay not performed.

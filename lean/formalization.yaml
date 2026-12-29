@@ -1819,6 +1819,34 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: MatchingCount.GeneralLower.worst_announcement_nonfull
+    file: p020-matchcount/MatchGeneralTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.GeneralLower.even_star_certificate
+    file: p020-matchcount/MatchGeneralTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.Reversal.path_exact_reverse
+    file: p020-matchcount/MatchOrdinaryReversal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.Reversal.penultimate_exact_no_saving
+    file: p020-matchcount/MatchOrdinaryReversal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

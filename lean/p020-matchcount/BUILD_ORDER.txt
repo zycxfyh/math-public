@@ -100,3 +100,11 @@ MatchFullPenultimate.lean
 MatchFullStrong.lean
 IndependentStrong.lean
 IndependentStrongNegative.lean
+MatchGeneralCharge.lean
+MatchSharpLeaf.lean
+MatchGeneralOriginal.lean
+MatchGeneralParity.lean
+MatchGeneralTerminal.lean
+IndependentGeneral.lean
+MatchOrdinaryReversal.lean
+IndependentReversal.lean

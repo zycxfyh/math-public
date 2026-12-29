@@ -167,3 +167,11 @@ The general uniform all-target-rank Conjecture 7.3 remains open.
 For r>=2, k=2r<=m, if ordinary rank-r selection on the m representatives has exact worst feasible-path cost C, the original announced full-pair selection cost lies in [C+2,C+r]. This strengthens the earlier lower C+1. For r=2 (rank four) the interval is exact C+2; the eight-key instance has exact cost six. For r>=3, general exactness is not claimed. [Native strengthened proof](../../lean/p020-matchcount/MatchFullStrong.lean) and [independent exact rank-four result and controls](../../lean/p020-matchcount/IndependentStrong.lean).
 
 - [Exact small matching-count selection depths and rank-two comparison bounds, v0.3 (PDF)](v0.3/paper.pdf) · [version and sources](v0.3/VERSION.md).
+
+## General worst-announcement lower bound and penultimate exact value
+
+For rank 1 <= k < 2m in the extended native model (in particular all original k <= m), there exists the feasible announcement r=floor((k-1)/2) such that every correct native tree has a legal path of comparison cost at least 2m-1 for odd k, and 2m-2 for even k. The native even-star certificate gives a single legal query word of length 2m-2; it is not a minimax upper bound. General conjecture and uniform upper remain open.
+
+Outside the original lower-half rank range when m >= 2, native ordinary rank reversal and the unique penultimate announcement m-1 for m>=2: with d the least exponent m<=2^d, both the ordinary and uniquely announced second-largest (penultimate) selection have exact cost 2m+d-1, so saving is zero. The generic ordinary reversal is classical; arbitrary matching-announcement reversal is not claimed. Four-key exact 4 and crossed announcement orientation negative controls.
+
+[Native general lower and star audit](../../lean/p020-matchcount/IndependentGeneral.lean) and [reversal/penultimate final audit](../../lean/p020-matchcount/IndependentReversal.lean).

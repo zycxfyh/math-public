@@ -1,4 +1,10 @@
-# Exact squared ell-two balanced partitions of bipartite graphs
+# Balanced partitions of bipartite graphs for finite real powers
+
+For all m ≥ 2 and finite real p ≥ 3 see the [three-part formula](THREEPOWER.md),
+[Lean graph theorem](ProfilePowerGraph.lean) and [integer calculator](check_three.py).
+The [additional checksum list](THREEPOWER-SHA256SUMS) includes all 62 source modules.
+
+## Earlier releases
 
 Exact native Lean 4.35.0 (eb6cafb7290e8bd5f2937522d8d804f58f02bafc), Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. This is the full exact source-only projection, including original pinned replay, source manifest and independent finite-DP comparison script. To prepare an exact Lake project in this directory:
 
@@ -46,6 +52,6 @@ Given the exact previous four base replays, use `bash K3SIX-REPLAY.sh`. It check
 
 ## Exact cubic fixed-three central tail (52 proof modules, two fresh independent audit sources)
 
-For the original finite bipartite balanced three-part problem at p=3, write F_m(x)=[x(m−x)]^3 and H_m=F_m(floor(m/4))+F_m(floor((floor(m/2)+1)/2)). The global attained powered maximum equals H_m for every even m>=2 and every m>=622; the attaining example is the central complete bipartite graph with shores m+floor(m/2) and 3m−(m+floor(m/2)). For m=621, K_{384,1479} instead has exact minimum over ALL balanced partitions equal to 753769761472512, strictly above H_621=753672797134000 (difference 96964338512). Thus the least uniform central-tail threshold is exactly 622. Other smaller odd m are not classified; outer upper-only exceedances are not claimed actual counterexamples. Original norm is the cube root via preceding native norm bridge. Not arbitrary p or triangle-free general.
+For the original finite bipartite balanced three-part problem at p=3, write F_m(x)=[x(m−x)]^3 and H_m=F_m(floor(m/4))+F_m(floor((floor(m/2)+1)/2)). The global attained powered maximum equals H_m for every even m>=2 and every m>=622; the attaining example is the central complete bipartite graph with shores m+floor(m/2) and 3m−(m+floor(m/2)). For m=621, K_{384,1479} instead has exact minimum over ALL balanced partitions equal to 753769761472512, strictly above H_621=753672797134000 (difference 96964338512). Thus the least uniform central-tail threshold is exactly 622. The later [three-part formula](THREEPOWER.md) determines all smaller odd cases and proves the global maximum at 621. The original norm is the cube root.
 
-With the four prior stages and high-power stage exact accepted objects available, verify `sha256sum -c CUBIC-DEPENDENCIES-SHA256SUMS` and `sha256sum -c CUBIC-SHA256SUMS`, then `bash CUBIC-REPLAY.sh` with the pinned Lean and Mathlib dependency LEAN_PATH. Fresh CubicFreshAudit.lean is checked independently without an output object; historical CUBIC-CANDIDATE-SHA256SUMS is not the final replay manifest. [Scope](CUBIC-SCOPE.md), [qualification](CUBIC-VERIFICATION.json), [combined 52 proof-module source manifest](COMBINED-SOURCE-SHA256SUMS). No fresh public-checkout replay.
+With the four prior stages and high-power stage exact accepted objects available, verify `sha256sum -c CUBIC-DEPENDENCIES-SHA256SUMS` and `sha256sum -c CUBIC-SHA256SUMS`, then `bash CUBIC-REPLAY.sh` with the pinned Lean and Mathlib dependency LEAN_PATH. Fresh CubicFreshAudit.lean is checked independently without an output object; historical CUBIC-CANDIDATE-SHA256SUMS is not the final replay manifest. [Scope](CUBIC-SCOPE.md), [qualification](CUBIC-VERIFICATION.json), [combined 52 proof-module source manifest](COMBINED-SOURCE-SHA256SUMS). For the full version use the group workflow linked above.

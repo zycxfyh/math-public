@@ -319,7 +319,7 @@ sources:
   - Yan Wang
   - Zhouningxin Wang
   id: https://arxiv.org/abs/2612.40887v1
-  location: "Problem 1.5 and complete bipartite quantity B for balanced ell-p partitions; exact p=2 bipartite class only."
+  location: "Problem 1.5 and the complete bipartite quantity B for balanced partitions. Bipartite case for every finite real p >= 1. For k = 3, p >= 3 and m >= 2 the formula compares three candidates for the maximum."
   relationship: adapts
   author_endorsement: not-contacted
 - title: Exact extremizers for ell-p-judicious bisections of triangle-free graphs
@@ -4540,6 +4540,160 @@ status:
     - Quot.sound
   - declaration: SparsePartition.RealPower.cubic_original_621_adverse
     file: p065-bipartite-profile/CubicFreshAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.pair_power_lift
+    file: p065-bipartite-profile/ProfilePowerPair.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.two_power_lower
+    file: p065-bipartite-profile/ProfilePowerPair.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.two_power_trim
+    file: p065-bipartite-profile/ProfilePowerPair.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.small_triple_lower
+    file: p065-bipartite-profile/ProfilePowerTriple.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.power_triple_lower
+    file: p065-bipartite-profile/ProfilePowerTriple.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.power_central_exact
+    file: p065-bipartite-profile/ProfilePowerCentral.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.power_center_exact
+    file: p065-bipartite-profile/ProfilePowerCentral.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.power_outer_exact
+    file: p065-bipartite-profile/ProfilePowerOuter.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.power_balanced_mono
+    file: p065-bipartite-profile/ProfilePowerOuter.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.power_outer_closed
+    file: p065-bipartite-profile/ProfilePowerMinimum.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.power_minimum_formula
+    file: p065-bipartite-profile/ProfilePowerMinimum.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.power_compare_mono
+    file: p065-bipartite-profile/ProfilePowerMaximum.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.power_cross_exists
+    file: p065-bipartite-profile/ProfilePowerMaximum.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.power_peak_witness
+    file: p065-bipartite-profile/ProfilePowerMaximum.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.power_maximum_formula
+    file: p065-bipartite-profile/ProfilePowerMaximum.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.three_power_exact
+    file: p065-bipartite-profile/ProfilePowerMaximum.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.power_graph_minimum
+    file: p065-bipartite-profile/ProfilePowerGraph.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.power_norm_certified
+    file: p065-bipartite-profile/ProfilePowerGraph.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.PowerAudit.floor_minimum
+    file: p065-bipartite-profile/ProfilePowerAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.PowerAudit.size_two
+    file: p065-bipartite-profile/ProfilePowerAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.PowerAudit.at621
+    file: p065-bipartite-profile/ProfilePowerAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.PowerAudit.at622
+    file: p065-bipartite-profile/ProfilePowerAudit.lean
     sorry_count: 0
     axioms:
     - propext

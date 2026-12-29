@@ -2219,6 +2219,41 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: RankFiveFieldOriginal.original_dim_three_after_algebraicClosure
+    file: p036-rank5-squarezero/RankFiveFieldOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveFieldPolynomial.train_base_change
+    file: p036-rank5-squarezero/RankFiveFieldPolynomial.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveFieldStructural.structural_extension
+    file: p036-rank5-squarezero/RankFiveFieldStructural.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: IndependentFieldExtensionAudit.finite_rank_extension_control
+    file: p036-rank5-squarezero/IndependentFieldExtensionAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: IndependentFieldExtensionAudit.degreeSix_nonzero
+    file: p036-rank5-squarezero/IndependentFieldExtensionAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

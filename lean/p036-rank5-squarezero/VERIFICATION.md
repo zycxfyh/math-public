@@ -83,3 +83,26 @@ classification witnesses. All preceding 25 source bytes unchanged.
 
 Terminal `RankFiveDimThreeOriginal.original_genetic_closed`.
 No fresh public-checkout replay or external kernel qualification claimed.
+
+
+## Arbitrary-ground-field extension for a square-zero ideal of dimension at most three (five additional modules)
+
+Let K be any field of characteristic different from two and three, and V any finite-dimensional K-vector space with a genuine commutative bilinear multiplication, multiplicative linear weight and a monogenic weight-one generator E; assume principal train rank at most five. Suppose a native submodule S of the weight-zero ideal N has dimension at most three, is E-stable, satisfies S*S=0 and contains N*N. Then the theorem constructs an algebra over L=AlgebraicClosure K of the same ambient dimension and an injective semilinear embedding of V whose image L-spans the extension, preserving multiplication and weight. The extended stable square-zero submodule S' has dimension at most dim S, and the rank, weight-one generation and structural hypotheses persist, giving the actual Gonshor canonical basis with the extended generator E. No infinite-field hypothesis is used: the homogeneous train polynomial has degree at most five while the characteristic exclusion gives cardinality at least five; a homogeneous degree-at-most-cardinality evaluation lemma handles the finite field boundary before coefficient base change. The F5 controls verify the boundary and an actual rank relation transported to its algebraic closure; a nonzero homogeneous degree-six polynomial vanishing at every F5 point confirms why one cannot use unrestricted vanishing there. This establishes the arbitrary-ground-field version of the preceding closed-field square-zero ideal theorem, not the existence of such an S in arbitrary algebras or general Question 5.13. The earlier distinct codimension-one and Suttles obstruction cases are retained unchanged.
+
+The five accepted modules use exactly Lean 4.38.0-rc2/
+f0762daa887268d43a6198ba4c4eed7f8e3ad59b and Mathlib
+b7808c32e98265187e4a9da8ff7380cebbf94efc. Actual 26
+standard-or-subset reports include eight final independent import
+statements. Successful worker time 18.482 s
+(all attempts 48.024 s), peak 1004 MiB,
+8 failed diagnostic attempts retained privately.
+All preceding 43 source bytes unchanged.
+
+- Source-only archive 1c8b831f2af1069481d0cc4ae52c002485b2da04c2ed061f2346c2ad58c3c54c; full native qualification 6134c3c79a55c32ec4dbae5adf02c92de527e4b828cb80ed8b683c5d227d2f0b; exact qualification receipt ea82077fd7a91c460b920f747a8891a51d11e9ed16240424c1215c5245066e5d.
+- Five-module source archive manifest 0348ceb7373d7fc54afcc84d98652fd6dbad6e88fa850a205cec57208ad6b867; full archive manifest 2bddefb4c23e2cf661888c473ec61dabf000261e18cdbd472f2f8cfcd92bc32f; accepted order f090f4f0f3b67d22e406328742e6c6494a1876918cbdb694c668d6f56137763e.
+- Terminal source 0155a254d34f179136430a8306e35400a626f6ab4a56a11fd9f4ee7abaed588e; native object 44c338b1fee6dd0269e577dcb1bf4cb713286ef582e0d3df4aa0dbbe550f2718; accepted log 2d2ffbfd509dd9d6016515e95b4101af0f8834f9afbaba90f88fed72cb7cc492.
+- Original independent audit source c4fafef085b2ec9077933e48e8a8c0198bb4fce5461b7ca87362e046d74412b4; native object 8d150f7e5d597afe34c4ec597718537bdc753f9f6f7df3678b890a2c99c41971; accepted log 57ed8dc533d777da92f73e0849b067d3a2f5f875b87d03d8bdfbb0bd24b6a89b.
+- Combined precise 48-source public manifest 5decdc1a1613f49d8c913661cfce102d3c99bef725c39c7a2e58fff49ee62a14.
+
+Terminal **RankFiveFieldOriginal.original_dim_three_after_algebraicClosure**.
+No fresh public-checkout replay or external kernel qualification claimed.

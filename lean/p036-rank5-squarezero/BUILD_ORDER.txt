@@ -41,3 +41,8 @@ RankFiveDimThreeStructural.lean
 RankFiveDimThreeAmbient.lean
 RankFiveDimThreeOriginal.lean
 IndependentDimThreeOriginalAudit.lean
+RankFiveFieldPolynomial.lean
+RankFiveFieldEmbedding.lean
+RankFiveFieldStructural.lean
+RankFiveFieldOriginal.lean
+IndependentFieldExtensionAudit.lean

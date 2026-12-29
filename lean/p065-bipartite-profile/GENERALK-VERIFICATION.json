@@ -1,0 +1,277 @@
+{
+  "pin": {
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "scope": "For fixed integer k>=4 and finite real p>=3, all sufficiently large m, the exact original bipartite graph maximum is attained by one of the two neighboring rounded-quota crossing shores. A cut chosen as the last crossing on the proved interval gives the exact powered cost; the native original finite graph theorem supplies all balanced partitions and actual attaining complete bipartite graph. With alpha=k^(1/p) and sigma=k(k-alpha)/(k^2-alpha), the normalized powered error is at most kp/m, and the unpowered norm divided by (km)^2 converges to sigma(1-sigma)/k^2. This is not unrestricted triangle-free; the prior paper reduces that case only for sufficiently large exponents with a k-dependent threshold, not proved <=3. No arbitrary-real executable comparison or optimal finite size cutoff claim.",
+  "helper_scope": "The actual accepted six earlier Phase helper sources are required by the true GeneralK import closure: SmallGap imports PhaseSupport and RoundedQuota imports PhaseLarge; PhaseLarge imports PhaseExact and PhaseRatio, Exact imports Grid, Grid imports Support and Center; all six reach the final theorem. They were kernel-checked individually with 12 directly printed standard-axiom reports, but their earlier k=3 eventual terminal was not checked and is absent. This package does not claim that terminal or replay it.",
+  "bands": [
+    {
+      "stage": "phase",
+      "source_archive_sha256": "21b78d63a170e61f7cd513ad476d212e198c06f4de3b2ca464964dfcdb5bb961",
+      "full_archive_sha256": "b698394ef3979e2242b3afc8ba1de6ddd70e2fbe925f69849734a38e0be10856",
+      "source_manifest_sha256": "a7313f207964adca6322cd9dc4b47cd042e858a9b4b0d757e74d821fa9933ef7",
+      "full_manifest_sha256": "783f23700f4823a97e74c3a15047fce462c85a139fdb57cebc4512efed7a0b6d",
+      "original_receipt_sha256": "6a6ea4ff9b2cc582c9d91cbb9ca67b589a2daf61930e8e63eb1debb72bcc27e8",
+      "dependency_manifest_sha256": "f678d4e96cf782bcf1dc4dffac85f05c532018d8f3848ccff7d248a32fdadf6d",
+      "prior_pairs": 52,
+      "source_hashes": {
+        "ProfilePhaseCenter.lean": "716fb3009b21fb4a2076a6ddc1de0e186e3d357b0e6c0e36a1ecb109ccb3e9a1",
+        "ProfilePhaseSupport.lean": "97a57a051e88b002d6b884b2d39f8f86e53610e58bd2a08c4e491c3c56f52297",
+        "ProfilePhaseRatio.lean": "f12987b2b916943ac7d40648a8f96773b334906db7b34b637cd61286d6306c9b",
+        "ProfilePhaseGrid.lean": "fc477342b0de8e7113382097c9d96ee990a135caffc379de09ce0e36b3647987",
+        "ProfilePhaseExact.lean": "9b3268bbd5129f3d6576bf957a4e908a5af275b8316272645ce3c33d8063a991",
+        "ProfilePhaseLarge.lean": "c8db7e16dd8cf0a0b3f850df617d847d478b1681aaf045015e57f0dd524bd55c"
+      },
+      "object_hashes": {
+        "ProfilePhaseCenter.olean": "873683a9cb7bde36b7b79b4bf751d2ec3fa2ba99d258c0987a0c5f79b31047bd",
+        "ProfilePhaseSupport.olean": "71e5a3daba226b1e12aa28a9ce6d90860c4ea9020da07906c1cad584bac97cab",
+        "ProfilePhaseRatio.olean": "2a8164e8777c3ec0d680bcb4e6b2d5c8abc36fd09d42f2b89d7d9d615ef75bb6",
+        "ProfilePhaseGrid.olean": "654b596789ccdc2072ec37af20d3fd22436e8e62ecbff34525c681ae477d1535",
+        "ProfilePhaseExact.olean": "17126a0c02b482bbfce62ae62db3f11bdccacbcd4adb2b2b154c668794b6bbbf",
+        "ProfilePhaseLarge.olean": "c465b28097a604471c81a2fa4c1022379ae72206b19fa2ad1a9acb0676960c42"
+      },
+      "accepted_modules": [
+        {
+          "module": "ProfilePhaseCenter",
+          "elapsed_s": 5.083,
+          "peak_rss_kib": 2904904,
+          "exit": 0
+        },
+        {
+          "module": "ProfilePhaseSupport",
+          "elapsed_s": 8.354,
+          "peak_rss_kib": 2929408,
+          "exit": 0
+        },
+        {
+          "module": "ProfilePhaseRatio",
+          "elapsed_s": 6.134,
+          "peak_rss_kib": 2914892,
+          "exit": 0
+        },
+        {
+          "module": "ProfilePhaseGrid",
+          "elapsed_s": 9.403,
+          "peak_rss_kib": 2932748,
+          "exit": 0
+        },
+        {
+          "module": "ProfilePhaseExact",
+          "elapsed_s": 7.692,
+          "peak_rss_kib": 2923000,
+          "exit": 0
+        },
+        {
+          "module": "ProfilePhaseLarge",
+          "elapsed_s": 17.779,
+          "peak_rss_kib": 2975008,
+          "exit": 0
+        }
+      ],
+      "axiom_reports": 12,
+      "fresh_audit": null
+    },
+    {
+      "stage": "foundation",
+      "source_archive_sha256": "95be1295ccd77b4fe94d61ac81672510afed02b5496b19921fc367f22060011f",
+      "full_archive_sha256": "004664f6a240439735329f10b6fb9983c3bd44b31b97f40c4cedf775baf14098",
+      "source_manifest_sha256": "79ae9b24fb338cbc9d451aa1d8566c21cdfddb38ff02cce6df4d4d0c2bb8ea10",
+      "full_manifest_sha256": "fd73d29b83b3270971eae2e88d1b712c9e68c1330ecfa6ae3ce99ae28e0fb00e",
+      "original_receipt_sha256": "e4163c3a4b316b1b57f761631ef4a9a75a43ab6e3738eb33bd5fbfbf7208b87b",
+      "dependency_manifest_sha256": "ad8f716296acfd80d91f41718e4c3cc707e24a05bb524567c873b91d2685de8f",
+      "prior_pairs": 58,
+      "source_hashes": {
+        "ProfileGeneralKSmallGap.lean": "6051c196ecf046f9f09d8455ef83751ec9b7eeb4a98fa58ac101e43ab985e53b",
+        "ProfileGeneralKInteriorCore.lean": "8be0f5091c4577bc896e176f223ed3e22c4d09f0456c54b2a8231fc988d7815e",
+        "ProfileGeneralKEndpointGap.lean": "b6538ec93d7b9472fb9ddb4626573c686d588affd43829c6dc22f89d7487facc",
+        "ProfileGeneralKSupport.lean": "8ae6bb1e69b6c458a2333ae371c90f4e594861cabafeb2683da42bb863dd54cb",
+        "ProfileGeneralKRoundedQuota.lean": "271de76929228e17279322f1a4f21cf92ceaacd78bdf94efa3a4f0f32db374c3",
+        "ProfileGeneralKGrid.lean": "be648083fb4cffd01321e4a5630a2b0c76644b87dbc7d4ed48879ab6af9dda09",
+        "IndependentGeneralKFoundationAudit.lean": "e1b27ce4526aa67bb16a746f7adbf0c9dd00382c2c044d3e3948c96c721be91f"
+      },
+      "object_hashes": {
+        "ProfileGeneralKSmallGap.olean": "c504d95a2154e060389289ef352a92b4d895c07c1d9e2ea614f5feb40e306556",
+        "ProfileGeneralKInteriorCore.olean": "c58bb676d14196b4a2848049d62fa1d7551bb0494227225d9316c27cbfd9c37b",
+        "ProfileGeneralKEndpointGap.olean": "5d5a44ca87a7c356187a2a48ddb04fc4e23e10a6d0f04d928de917c6228c2ab7",
+        "ProfileGeneralKSupport.olean": "e0fb70697f264ea87f3f1f1d3687eaf6a04afc97df8cf84e8a04673f2e4c8812",
+        "ProfileGeneralKRoundedQuota.olean": "822faf54335f807ce7ee6c03bf44820ca4d61ac1649b6054db0f787e780ba18f",
+        "ProfileGeneralKGrid.olean": "deafdeea5c1bf21532ab70e7305c79197b772b7e63c833920f1e80c87d859759"
+      },
+      "accepted_modules": [
+        {
+          "module": "SmallGap",
+          "log": "SmallGap-attempt2.log",
+          "sha256": "8d8c8956709af1fb271c0a5baaaf0f20633332a81628aa046a27b2eaae5619a2",
+          "wall_s": 51.041,
+          "peakRSSKiB": 3542444,
+          "exit": 0,
+          "accepted": true
+        },
+        {
+          "module": "InteriorCore",
+          "log": "InteriorCore-attempt3.log",
+          "sha256": "03f11b59cd412385744828d12823a9540c73f8bb3ec99c1f265503f3e26da128",
+          "wall_s": 7.239,
+          "peakRSSKiB": 2915160,
+          "exit": 0,
+          "accepted": true
+        },
+        {
+          "module": "EndpointGap",
+          "log": "EndpointGap-attempt2.log",
+          "sha256": "a56d841a6b5fb44d58dd2663481e9ee26864b14a87bdac8b0bbffb401abc1f84",
+          "wall_s": 9.198,
+          "peakRSSKiB": 2938352,
+          "exit": 0,
+          "accepted": true
+        },
+        {
+          "module": "Support",
+          "log": "Support-attempt2.log",
+          "sha256": "88ee84d0fd0db73d15bd48b8b00e863b989d3acdc38a4597f5d4dc58b34ca7aa",
+          "wall_s": 12.766,
+          "peakRSSKiB": 2933176,
+          "exit": 0,
+          "accepted": true
+        },
+        {
+          "module": "RoundedQuota",
+          "log": "RoundedQuota-attempt2.log",
+          "sha256": "d1912eae423ece9f8b7efe0f2064084a69452347f6e874e8341b01914714a30a",
+          "wall_s": 8.504,
+          "peakRSSKiB": 2926792,
+          "exit": 0,
+          "accepted": true
+        },
+        {
+          "module": "Grid",
+          "log": "Grid-attempt2.log",
+          "sha256": "85dd5a71c8bf190f4bb8d1984cf46d0d15b4ab317ae79e0545e31c35f6992229",
+          "wall_s": 7.792,
+          "peakRSSKiB": 2938196,
+          "exit": 0,
+          "accepted": true
+        }
+      ],
+      "axiom_reports": 50,
+      "fresh_audit": {
+        "exit": 0,
+        "log_sha": "b330a96bd82abc74fca01c259ae0177fe41df95b18399b89570089b795bcebb2",
+        "named_declarations": 47,
+        "controls": 3,
+        "standard_axioms_reports": 50,
+        "wall_s": 4.686,
+        "peakRSSKiB": 2871220
+      }
+    },
+    {
+      "stage": "final",
+      "source_archive_sha256": "88eeadae8c1f69169336fa95d415317f4c64f650d65f09a6b85802994ea222fb",
+      "full_archive_sha256": "fa47db46a267f5830abc6b4d5bd58ab885875bd6f905019230aaef0ea104884d",
+      "source_manifest_sha256": "c7f21885df12bcf287d6831bed2328fd61914349427061f43fc51e3219247dac",
+      "full_manifest_sha256": "38f0545432f3a3cdb5f9125528532ea3234f1675293652be659d6892b03a14eb",
+      "original_receipt_sha256": "a27640b53b7d89234e03745952ab9f6c67f6d431eb8ae9e5b00f2892728d640c",
+      "dependency_manifest_sha256": "b968b2b97d163a336ce846628227ac2a1124b0ffd0fdd7c1a8e813da04516232",
+      "prior_pairs": 64,
+      "source_hashes": {
+        "ProfileGeneralKMiddle.lean": "54588b7160a6b41b0ead92755ccc104d5962596f1096d2266f7f5caba9d99cfa",
+        "ProfileGeneralKCross.lean": "6c2130ad33e6dd4ff58a0bb26f9dc782daa8b832058e9b3da216eb429e3e299c",
+        "ProfileGeneralKBounds.lean": "46604c096a1eb08c33b971726785ffdcf7bc123657fe0a15cdfb1fe09603d31f",
+        "ProfileGeneralKTerminal.lean": "3b86886d966a475d5a046c14afac4dfd9d973e0d6e1b324d3d4b98f6d6fb994c",
+        "ProfileGeneralKNorm.lean": "14a1eedf863079eb642e54c5ddfa0ee152d540a119e4a39468550c737bd46797",
+        "IndependentGeneralKFinalAudit.lean": "ef7f98887d4d32a1c46757ce091b480d1632d85cc2c0ef4dd08750db9fd111d4"
+      },
+      "object_hashes": {
+        "ProfileGeneralKMiddle.olean": "70e74b418a56163e0ae095820f823485e13f701d971f330addd431b093064203",
+        "ProfileGeneralKCross.olean": "4bcf1271238d9bc0e4e7f6a4beb915a7b207c772b29e8e4b824f76f8e132060c",
+        "ProfileGeneralKBounds.olean": "bee7cf636170c8b32a302a508fa04f9131fa7111ef6ff6c68dd3ef82de123f29",
+        "ProfileGeneralKTerminal.olean": "8f4c9098cf1c2bee5c023bdb3c5e86745b4c3c792676c0e42463791fc227808b",
+        "ProfileGeneralKNorm.olean": "3db6743b5656eea5b7d840383f5d7d5876da787c8c66dfe365d2449904508f45"
+      },
+      "accepted_modules": [
+        {
+          "module": "Middle",
+          "log": "Middle-attempt2.log",
+          "sha256": "033b7c064e351a8e7243f1afe52450725ef5862a0be04beac633b2b6363c32a0",
+          "wall_s": 7.206,
+          "peakRSSKiB": 2913376,
+          "exit": 0,
+          "accepted": true
+        },
+        {
+          "module": "Cross",
+          "log": "Cross-attempt2.log",
+          "sha256": "fc5f153e22a330462faf5cd65a1d54c835337d5330d3f2ed5680b411cfffff72",
+          "wall_s": 6.39,
+          "peakRSSKiB": 2910700,
+          "exit": 0,
+          "accepted": true
+        },
+        {
+          "module": "Bounds",
+          "log": "Bounds-attempt2.log",
+          "sha256": "9c00a041c251d0a8d93ec5951e68cb22f713d9865b38f52af6d7bd0018b67e56",
+          "wall_s": 10.052,
+          "peakRSSKiB": 2938700,
+          "exit": 0,
+          "accepted": true
+        },
+        {
+          "module": "Terminal",
+          "log": "Terminal-attempt1.log",
+          "sha256": "2b8d9a7380ce5e28ad9c5343ccdce882dbe7ff5c7934e2c07c9943e399fa3983",
+          "wall_s": 4.329,
+          "peakRSSKiB": 2903160,
+          "exit": 0,
+          "accepted": true
+        },
+        {
+          "module": "Norm",
+          "log": "Norm-attempt1.log",
+          "sha256": "fbb196999b505cf66c4f194bcb060e1b8358eaadecfb26c42678d79d95385514",
+          "wall_s": 3.526,
+          "peakRSSKiB": 2899904,
+          "exit": 0,
+          "accepted": true
+        }
+      ],
+      "axiom_reports": 70,
+      "fresh_audit": {
+        "exit": 0,
+        "log_sha": "bf07d039979bd3a037f41afa24cd2522ad74d00917913d3ce8687540bf53b214",
+        "named_declarations": 67,
+        "new_control_declarations": 3,
+        "standard_axioms_reports": 69,
+        "axiom_free_reports": 1,
+        "wall_s": 3.277,
+        "peakRSSKiB": 2893240
+      }
+    }
+  ],
+  "compiled_proof_modules": 17,
+  "actual_checked_consumers": 2,
+  "physical_sources": 19,
+  "build_order": [
+    "ProfilePhaseCenter",
+    "ProfilePhaseSupport",
+    "ProfileGeneralKSmallGap",
+    "ProfilePhaseGrid",
+    "ProfilePhaseRatio",
+    "ProfileGeneralKInteriorCore",
+    "ProfilePhaseExact",
+    "ProfileGeneralKEndpointGap",
+    "ProfilePhaseLarge",
+    "ProfileGeneralKRoundedQuota",
+    "ProfileGeneralKSupport",
+    "ProfileGeneralKGrid",
+    "IndependentGeneralKFoundationAudit",
+    "ProfileGeneralKMiddle",
+    "ProfileGeneralKCross",
+    "ProfileGeneralKBounds",
+    "ProfileGeneralKTerminal",
+    "ProfileGeneralKNorm",
+    "IndependentGeneralKFinalAudit"
+  ],
+  "source_projection": "No failed or denied source, raw diagnostic log or native object is publicly projected. Original exact artifact hashes are bound. No fresh public checkout replay claimed."
+}

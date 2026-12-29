@@ -146,3 +146,8 @@ P036F3SplitNineRank
 P036F3SplitNineOrbit
 P036F3SplitNineExact
 P036F3SplitNineAudit
+P036F3IrreducibleKernel
+P036F3IrreducibleTransfer
+P036F3IrreducibleOriginal
+P036F3ZeroQuadratic
+P036F3FourRowsAudit

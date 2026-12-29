@@ -5259,6 +5259,20 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: P036F3FourRowsAudit.four_rows_eight
+    file: p036-rank5-squarezero/q0-native-435/P036F3FourRowsAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P036F3Irreducible.lift_with_custom_kernel
+    file: p036-rank5-squarezero/q0-native-435/P036F3IrreducibleTransfer.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

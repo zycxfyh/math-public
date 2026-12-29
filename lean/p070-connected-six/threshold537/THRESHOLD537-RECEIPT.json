@@ -1,0 +1,166 @@
+{
+  "threshold": 537,
+  "status": "VERIFIED",
+  "scope": "For every natural s >= 537, exists finite simple cubic graph with 3-vertex and 3-edge connectivity, exactly 153*s edges, and no partition into connected s-edge parts.",
+  "residue_guards": [
+    462,
+    385,
+    539
+  ],
+  "positive": {
+    "385": 58905,
+    "462": 70686,
+    "537": 82161,
+    "539": 82467
+  },
+  "guard_only_negative": [
+    382,
+    459,
+    536
+  ],
+  "audit_declarations": 62,
+  "audit_sha256": "b2117dbc654d8f733dd5a60a3e8e1dd1ea3ec84b68d40b04ad3d253d876ab9e1",
+  "logs": [
+    {
+      "module": "Conjectures/ConnectedEdgePartitions/Blocks",
+      "exit": 0,
+      "seconds": 10.49343095499998,
+      "peak_rss_KiB": 1962744,
+      "cpu_seconds": 10.432062,
+      "source_sha256": "f173cb6951fa56cd7ab713a373f77c448c6b6903ec4479eea7f85299bf30106a",
+      "object_sha256": "401b325f879ab62e380e8ff3ec347a9e99a1de1c3c5173fb9508e42dab532344",
+      "log": "Blocks-01.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "Conjectures/ConnectedEdgePartitions",
+      "exit": 0,
+      "seconds": 5.845775214000014,
+      "peak_rss_KiB": 2048472,
+      "cpu_seconds": 5.654846,
+      "source_sha256": "3032d8cea2d01c0c169ddd86465deddcda29db9b2ecce4079b0b5557451b7748",
+      "object_sha256": "916b5a726d6fc23bb475ed4e3db2c4ef5e441622ee501100f3454f5e5f298c0a",
+      "log": "ConnectedEdgePartitions-01.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "Conjectures/ConnectedEdgePartitions/Exceptional",
+      "exit": 0,
+      "seconds": 3.3879031019999957,
+      "peak_rss_KiB": 1916276,
+      "cpu_seconds": 3.3883579999999998,
+      "source_sha256": "3833c6bf32ff72e506882b0939a91aacc7826a886ec120978fbd5a5da4224817",
+      "object_sha256": "49d3852cfd5f773d330faa4777e7290381b6b698af281b0ee5c118e0dacaafca",
+      "log": "Exceptional-01.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "Conjectures/ConnectedEdgePartitions/FinalCounting",
+      "exit": 0,
+      "seconds": 5.236624116999991,
+      "peak_rss_KiB": 1938924,
+      "cpu_seconds": 5.2284,
+      "source_sha256": "2767d3b8a274b054f94e600c0a6aa072a4bc484babc3f4b0dac95fad8fbe287f",
+      "object_sha256": "c2cf248bb187b823e8dc43c95da77a03b0f4e1052415002924019855ae6f3f72",
+      "log": "FinalCounting-01.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "Conjectures/ConnectedEdgePartitions/Graph",
+      "exit": 0,
+      "seconds": 6.446619050999999,
+      "peak_rss_KiB": 2057416,
+      "cpu_seconds": 6.220465,
+      "source_sha256": "b7d4fc8c3700cfb8ac6f0091738aaf66e5d4eedba21769e21679f8152429af45",
+      "object_sha256": "3fa358de0ebb9a7bf1bc112b49fd26ad58ac46db30c347eca456ce3a140fb8f9",
+      "log": "Graph-01.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "Conjectures/ConnectedEdgePartitions/Residual",
+      "exit": 0,
+      "seconds": 3.595080380000013,
+      "peak_rss_KiB": 1911816,
+      "cpu_seconds": 3.5884449999999997,
+      "source_sha256": "0001cf0ca67104e250d061d6b0681a050b527d0bf8229fa0da0ee2b1807463af",
+      "object_sha256": "ecfe43851e2cdb9f929500df17ec2203ec2669fd2b99269ba87fc62f1b21e1c7",
+      "log": "Residual-01.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "Conjectures/ConnectedEdgePartitions/Skeleton",
+      "exit": 1,
+      "seconds": 3.039033494999998,
+      "peak_rss_KiB": 154612,
+      "cpu_seconds": 0.944483,
+      "source_sha256": "659bcd49858c7a848e30daadf951565218f4635ab6254dc48a81add7b8f8efc7",
+      "object_sha256": null,
+      "log": "Skeleton-01.log",
+      "log_sha256": "f6e885b8e1ec7da101bdf5abca2725a5484ddb6294c62073cbd2ce9dc80350e1"
+    },
+    {
+      "module": "Conjectures/ConnectedEdgePartitions/Skeleton",
+      "exit": 0,
+      "seconds": 21.08105666900002,
+      "peak_rss_KiB": 2498216,
+      "cpu_seconds": 15.969374000000002,
+      "source_sha256": "659bcd49858c7a848e30daadf951565218f4635ab6254dc48a81add7b8f8efc7",
+      "object_sha256": "985fd0f23378c63a0fad94b92357e8f21a29664e26cd790eeb6deba8ebef7724",
+      "log": "Skeleton-02.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "Conjectures/ConnectedEdgePartitions/ThreeObstruction",
+      "exit": 0,
+      "seconds": 5.713800797000005,
+      "peak_rss_KiB": 2119120,
+      "cpu_seconds": 5.7178700000000005,
+      "source_sha256": "36e747539751a058620a9fbf6555d7a477085ffafaa28e70a9fbaf69ad64e635",
+      "object_sha256": "7e1dc9aa3d51fa10099495f854c83e5cf8ee136512941404078bab4369dc5e05",
+      "log": "ThreeObstruction-01.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "ThresholdAudit",
+      "exit": 0,
+      "seconds": 1.73831494800001,
+      "peak_rss_KiB": 1994772,
+      "cpu_seconds": 1.741902,
+      "source_sha256": "b6045b9f31e4be07f89bc5a63ff249ea698ed009bf64024d3c703d7298b616cc",
+      "object_sha256": "537c198b65dc489a3b7b745f5fac909f79a552f9ec3b7eb05bcbb3dcc6ec6c53",
+      "log": "ThresholdAudit-01.log",
+      "log_sha256": "b2117dbc654d8f733dd5a60a3e8e1dd1ea3ec84b68d40b04ad3d253d876ab9e1"
+    }
+  ],
+  "green_seconds": 63.53860523300003,
+  "all_attempt_seconds": 66.57763872800003,
+  "peak_rss_KiB": 2498216,
+  "reused_objects": [
+    {
+      "file": "GeorgesCore.olean",
+      "sha256": "a4fa6c294b3b553709312b47cd0efd0d506159d97b029bef25a5479d9425aadf"
+    },
+    {
+      "file": "GeorgesLeft.olean",
+      "sha256": "1645f5edff2b966201b0a3eec418834b59fdf902259e5fa9a77db0dc4a6c69a6"
+    },
+    {
+      "file": "GeorgesAudit.olean",
+      "sha256": "203e0796c205e024435989a9b04b5d6a0e4af62b4cb6a1ccb322a0079b15331e"
+    },
+    {
+      "file": "GeorgesRight.olean",
+      "sha256": "cf1e1d03b7498c653776312e27f7f0ad03e5f2ba3a2aeafd565b43fec81d74f2"
+    },
+    {
+      "file": "GeorgesTerminal.olean",
+      "sha256": "4cee0169865f745a9df8bb1ff6e6f071c6f55df3e12e9d5624d25fbc2fa7cdae"
+    },
+    {
+      "file": "Conjectures/ConnectedEdgePartitions/EdgeGraph.olean",
+      "sha256": "63d1914ef79d1b07e598c2e98efa305366949ad72615a6b81de2a1757409fa52"
+    }
+  ],
+  "lean": "4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+}

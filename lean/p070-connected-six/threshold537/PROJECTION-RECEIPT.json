@@ -1,0 +1,15 @@
+{
+  "source_archive_sha256": "65e237c49c0178d064d1673c2f4969de1c9fd14145d39e0b6ba48972d996d960",
+  "full_archive_sha256": "71e841045cac7c75fd9e02fdd616e0532677d8a7bb3614b5aaa453aba931af2f",
+  "original_source_manifest_sha256": "ac5462468d739a21389b2f3ee7d1952bacff3efcca80de2aece4f411b7f0f252",
+  "original_full_manifest_sha256": "2a1ea965f8443882a8907aa3d5be84844ef645b6f67c30b3923984d03d5c30c8",
+  "qualification_receipt_sha256": "fb7e45f6f7331a28b10d273977c24e885bcb7e3fd1ea514d9a8f71d1f66a3d4d",
+  "native_fresh_checks": 9,
+  "reused_objects": 6,
+  "prior_georges_source_sha256": "bac3edf4e09065f935e419f993615d40baa50c6fe69299db60dc695fa0aa6435",
+  "prior_georges_full_sha256": "a51c26923225e6e59b255fa1f96bcc1325e510f73a647422d44e5b32b13a6141",
+  "prior_579_full_sha256": "3ff6059de9f2bd1c4af2fc4e77c3c8e447f873e18cd4d8574af5ba404c941119",
+  "original_audit_sha256": "b2117dbc654d8f733dd5a60a3e8e1dd1ea3ec84b68d40b04ad3d253d876ab9e1",
+  "projected_axiom_lines_sha256": "66416deeb31108e5e0c0086e23e8bceff1acbea00171efcd02272ea4ab8969b2",
+  "projection": "15 exact Lean sources, original MIT license; raw diagnostics retained privately. Actual native kernel receipt and sanitized 62 axiom lines; no fresh compilation or public replay claimed."
+}

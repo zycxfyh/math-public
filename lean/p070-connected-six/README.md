@@ -39,3 +39,7 @@ The nine native Lean sources and build order retain their exact qualified bytes 
 ## Uniform threshold 579
 
 [Threshold 579](threshold579/README.md). For every natural s>=579, the native original theorem gives a finite simple cubic 3-vertex and 3-edge connected graph with exactly 165s edges and no connected s-partition. Residue-specific sufficient bounds 498/415/581 for residues 0/1/2. At s=579 there are 95,535 edges. Neither the least threshold nor first refutation is claimed. The new 166-vertex/249-edge skeleton uses a 5-by-5 cubic circulant with three Ellingham–Horton minus-root copies. All incidence/fan paths and the low-eight and leaf-pruning boundary are certified in the original graph proof. Pruning changes the selected relation only, not the original partition. Eleven physical source files, nine actual checks and two inherited independent objects; prior658/648 modulo three and earlier cases preserved.
+
+## Uniform threshold 537
+
+[Threshold 537](threshold537/README.md). For every natural s>=537, an exact native theorem gives a finite simple cubic 3-vertex- and 3-edge-connected graph with 153s edges and no connected s-partition. Residue-specific sufficient guards for residues 0/1/2 are 462/385/539. At s=537 there are 82,161 edges. This is not a least threshold claim. The 154-vertex skeleton uses three Georges-Kelmans minus-root copies; the prior non-Hamiltonian graph is not a new discovery. 15 physical sources, 9 exact native checks, 6 independently verified pairs reused, 62 fresh axiom reports. Earlier versions retained.

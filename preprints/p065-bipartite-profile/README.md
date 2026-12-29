@@ -75,3 +75,7 @@ For k3, m=2h with h>=1, actual CENTRAL complete bipartite K_{3h,3h}, real p>=1, 
 ## Intermediate real powers: global central extremizers
 
 Fixed k=3, real p in [2,3], m even >=140 or m>=4000. Actual bipartite graph norm maximum attained exactly by complete bipartite graphs of central shores a=m+floor(m/2) or 2m-floor(m/2). Exact native graph-cost and extremizer iff. Uniform sufficient thresholds, not optimal thresholds, no new odd staircase and no unrestricted triangle-free conclusion. [Native theorem](../../lean/p065-bipartite-profile/ProfileMiddleGlobalNative.lean), [scope](../../lean/p065-bipartite-profile/MIDDLEGLOBAL-SCOPE.md). Earlier paper versions unchanged.
+
+## Intermediate real powers: tighter 74/1205 sufficient thresholds
+
+Fixed k=3, real p in [2,3], m even >=74 or m>=1205. Actual bipartite graph norm maximum attained exactly by complete bipartite graphs of central shores a=m+floor(m/2) or 2m-floor(m/2). Sharpened normalized rounding error 26/(3m^2) and odd penalty 2/m against the prior certified gap 1/600. Uniform sufficient thresholds, not optimal thresholds or unrestricted triangle-free conclusion. [Native theorem](../../lean/p065-bipartite-profile/ProfileMiddleGlobalTightNative.lean), [scope](../../lean/p065-bipartite-profile/MIDDLESTAGE1-SCOPE.md). Earlier paper versions unchanged.

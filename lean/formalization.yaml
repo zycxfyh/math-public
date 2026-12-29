@@ -312,6 +312,23 @@ sources:
   location: "Exact MIT derivative, four unchanged Lean sources, two modified, one new audit. Prior sufficient threshold 53868 improved to 2008 and residue-sensitive bounds."
   relationship: builds-on
   author_endorsement: not-contacted
+- title: Find more sparse subsets and balanced partitions in K3-free graphs
+  authors:
+  - Jiaao Li
+  - Xinyuan Li
+  - Yan Wang
+  - Zhouningxin Wang
+  id: https://arxiv.org/abs/2612.40887v1
+  location: "Problem 1.5 and complete bipartite quantity B for balanced ell-p partitions; exact p=2 bipartite class only."
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Exact extremizers for ell-p-judicious bisections of triangle-free graphs
+  authors:
+  - Shufei Wu
+  id: https://arxiv.org/abs/2610.25902v1
+  location: "Proposition 2.1 and earlier exact sufficiently-large bisection results."
+  relationship: background
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -3698,6 +3715,47 @@ status:
     - Quot.sound
   - declaration: RankFiveQ1SemisimpleAmbient.ambient_semisimple_degree_three
     file: p036-rank5-squarezero/RankFiveQ1SemisimpleAmbient.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.exact_minimum
+    file: p065-bipartite-profile/ProfileExact.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.original_complete_bipartite_exact
+    file: p065-bipartite-profile/ProfileGraph.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.linear_candidate_bound
+    file: p065-bipartite-profile/ProfileAlgorithm.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: SparsePartition.native_minimum
+    file: p065-bipartite-profile/ProfileAlgorithm.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.native_maximum
+    file: p065-bipartite-profile/ProfileAlgorithm.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.original_bipartite_maximum
+    file: p065-bipartite-profile/ProfileBipartite.lean
     sorry_count: 0
     axioms:
     - propext

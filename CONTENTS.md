@@ -28,5 +28,7 @@
 
 | [Connected six-edge partitions of inflated bipartite cubic skeletons](preprints/p070-connected-six/README.md) | Native sufficient direction for the exact cubic bipartite inflation; prior necessity external. Separate MIT derivative improves the general native counterexample sufficient threshold to s>=2008 from earlier 53868, stronger residue guards, no optimality claim | [Native graph terminal](lean/p070-connected-six/ConnectedSixFinal.lean) / [Connected line-graph partition](lean/p070-connected-six/ConnectedSixPartition.lean) |
 
+| [Exact squared ell-two balanced partitions of bipartite graphs](preprints/p065-bipartite-profile/README.md) | Actual finite k,m>0 bipartite maximum of squared ell-two balanced-partition minimum; executable one-exception exact O(m) candidate formula per shore; no general triangle-free/p | [Native graph maximum](lean/p065-bipartite-profile/ProfileBipartite.lean) / [Exact minimum](lean/p065-bipartite-profile/ProfileAlgorithm.lean) / [Independent audit](lean/p065-bipartite-profile/IndependentAudit.lean) |
+
 The [source catalogue](lean/formalization.yaml) records the precise
 declarations, dependency pin and historical verification status.

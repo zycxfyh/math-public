@@ -1,0 +1,116 @@
+{
+  "problem": "P065",
+  "original": "arXiv:2612.40887v1 Problem 1.5",
+  "prior": "arXiv:2610.25902v1",
+  "scope": "exact squared ell2 maximum on all finite bipartite graphs on k*m vertices, k,m>0; not unrestricted triangle-free nor general p",
+  "lean": "4.35.0 eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "total_green_seconds": 31.759999999999998,
+  "peak_rss_KiB": 2013492,
+  "axiom_reports": 34,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "independent_audit_sha256": "2fea02bb55785f133ecf86af180171325c53ec7f663901c63d27f68a2aaa15fe",
+  "source_manifest_sha256": "6555521462a208daec1f337a54098d7ffe061cf36c3c63a08e15c716d0ec09b1",
+  "DP_sha256": "0afbcf0a5518811fce1c04d3c3b80c76dad2d5e961c67acd1c5031bbbaa2eeb3",
+  "DP_rows": 16980,
+  "DP_transitions": 281720,
+  "DP_discrepancies": 0,
+  "negative_before_sha256": "6685bda14749335f7925523874fc2191077adc3be8d571f20a9eb1bf66122e04",
+  "terminal": [
+    "SparsePartition.original_bipartite_maximum",
+    "SparsePartition.native_minimum",
+    "SparsePartition.linear_candidate_bound"
+  ],
+  "external_checker": false,
+  "source_archive_sha256": "5d2103cc8ac4a2428791faaa0826ce43525da977553cf1c3938514de837e7200",
+  "full_archive_sha256": "e00e4a6f0ef9ce94b2d30e83214adeda14ae77c848a49a44e8846c398b937974",
+  "original_receipt_sha256": "ae2d360240e6f206beb3b81894f32cac959d3f99a0c18af5ab1f32f90ac3b4d8",
+  "full_manifest_sha256": "191591429cab8d89942eddd69dcd4ea326667f4070f1d1ce46322d7468ff0baa",
+  "verified": [
+    {
+      "module": "ProfileArithmetic",
+      "source_sha256": "60f92b52f6b8a9b9ee867f768585aa39b00069d5c825399763f1058fa7dccb8e",
+      "olean_sha256": "be8d3575e1bd0b105c3387f96d585a894a28040f649c4e2b5020c9ae92602ecd",
+      "log_sha256": "3e8f75e348159f4ef7465769b8b2991125cce5f8f8f16fe6d239b34c82475cf2",
+      "wall_seconds": 2.808,
+      "peak_rss_KiB": 1857768,
+      "exit": 0
+    },
+    {
+      "module": "ProfileQuota",
+      "source_sha256": "8c0ad4ab5a1edd54045266febb48516bba3d5e576266ec8969d98778272baea9",
+      "olean_sha256": "bc30be3655099fc0b23768e82454f8d2df716686e7486f4fb46e46cc4ca8c525",
+      "log_sha256": "13d533c1415239a7d3cbafdecdc0be7ea46ed4b199d7e451c4b89df69cfd835f",
+      "wall_seconds": 2.865,
+      "peak_rss_KiB": 1871820,
+      "exit": 0
+    },
+    {
+      "module": "ProfileNormalize",
+      "source_sha256": "efd7a30ef01a0a5f5ee8f1fcc1c500b33e413d109086886304c9b5ec7503ee01",
+      "olean_sha256": "b6275abb3567682636537e46e69cbad040147c4c9625296660bccf805171d0b6",
+      "log_sha256": "115995d54da5fb23d5f0c6d785bae6348db1cf86a62d6a6c214fd8fa79b52daf",
+      "wall_seconds": 3.801,
+      "peak_rss_KiB": 1882872,
+      "exit": 0
+    },
+    {
+      "module": "ProfileFormula",
+      "source_sha256": "68f39634cfe56cdc440e8d33904312d128eaf4ef71bb774961e252b32c12ab89",
+      "olean_sha256": "7de48ac33428d9dfec119408a29c49ba7da92e57872e9388fe18a48b17cc2085",
+      "log_sha256": "7ba955374b61f142b3a387ef9ec2d19b3cafcdb6fa5968739d0b26a9674569a6",
+      "wall_seconds": 3.761,
+      "peak_rss_KiB": 1878512,
+      "exit": 0
+    },
+    {
+      "module": "ProfileExact",
+      "source_sha256": "6b9c183b0a82f85c68d2499f064b8d69e39cdc90c3fd2e5fb7275c92f5c7540a",
+      "olean_sha256": "4a3dbdbd0df77d241626c5268f7dc11ea4cb93014cf9eee6a6fb8e22415d4042",
+      "log_sha256": "ada651b312849bb7013dbeb05df02467bcbe10e4acec5e51b7aebee8a57b6b90",
+      "wall_seconds": 2.73,
+      "peak_rss_KiB": 1870452,
+      "exit": 0
+    },
+    {
+      "module": "ProfileGraph",
+      "source_sha256": "6b0af8eb1d3d41967097d59e93ddc4e3f4341914867bfc6f13c10b7c688a4005",
+      "olean_sha256": "856795531d3a30881440d37802de6f170e587ef9840603b1b216f71a3a462f2b",
+      "log_sha256": "5feffed1779b771fb45636ac3c683970cfea398b85e93cf83b80788dbaa74fa9",
+      "wall_seconds": 3.864,
+      "peak_rss_KiB": 1935768,
+      "exit": 0
+    },
+    {
+      "module": "ProfileAlgorithm",
+      "source_sha256": "8f28c1c47a55ea2b1dfb7a6f5ec22d096597ff50ed2270da4f0e512e02761884",
+      "olean_sha256": "22ec46bd9fc1c957afb2cd19a1b256244ee25178ecd9f24e8b8e507ca5495b48",
+      "log_sha256": "da49a1ecdf10aeab46bf572db4f8487195b3be5c7c4125370e1e9924caea1f4a",
+      "wall_seconds": 2.939,
+      "peak_rss_KiB": 1934700,
+      "exit": 0
+    },
+    {
+      "module": "ProfileBipartite",
+      "source_sha256": "11f0b994b3584515af1276d824b7ef5a45835adbdaeb4dfb62cf985f93534725",
+      "olean_sha256": "47003411398ec9d7b16e45db02a698689ca60014fff2edd5da5c13c8a614e9ab",
+      "log_sha256": "e8542ea72cc9ffe1a2949225e6a5e8ea43c229ed814c192ad20cf8dcf1fcdcff",
+      "wall_seconds": 6.584,
+      "peak_rss_KiB": 2013492,
+      "exit": 0
+    },
+    {
+      "module": "IndependentAudit",
+      "source_sha256": "e22b7cde625f283bcbd491d639efe2a1a8b70b8362b04a1cd77c054dec36f8e9",
+      "olean_sha256": "1d15f0968e49bea1e556e9e30ba07a71c46cb3e51ccae6301f813c8b99f6cc88",
+      "log_sha256": "2fea02bb55785f133ecf86af180171325c53ec7f663901c63d27f68a2aaa15fe",
+      "wall_seconds": 2.408,
+      "peak_rss_KiB": 1932720,
+      "exit": 0
+    }
+  ]
+}

@@ -139,3 +139,17 @@ MatchLeafMedian.lean
 MatchLeafTerminal.lean
 IndependentDenseLeaf.lean
 AuditDenseLeafFinal.lean
+MatchWeightRep.lean
+MatchWeightFeasible.lean
+MatchWeightPotential.lean
+MatchWeightSymmetry.lean
+MatchWeightPerm.lean
+MatchWeightMassEqual.lean
+MatchWeightDoubleCount.lean
+MatchWeightEmptyCount.lean
+MatchWeightGain.lean
+MatchWeightLeaf.lean
+MatchWeightProgress.lean
+MatchWeightPath.lean
+MatchWeightTerminal.lean
+AuditWeightFinal.lean

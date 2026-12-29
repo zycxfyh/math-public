@@ -2163,6 +2163,62 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: MatchingCount.WeightedLower.fresh_gain
+    file: p020-matchcount/MatchWeightGain.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.WeightedLower.adversary_path
+    file: p020-matchcount/MatchWeightPath.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.WeightedLower.weighted_median_cost_additive
+    file: p020-matchcount/MatchWeightTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.WeightedLower.weighted_median_worst_lower
+    file: p020-matchcount/MatchWeightTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.WeightedLower.weighted_median_exists
+    file: p020-matchcount/MatchWeightTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.WeightedLower.weighted_median_worst_lower_sub
+    file: p020-matchcount/AuditWeightFinal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.WeightedLower.old_only_280_impossible
+    file: p020-matchcount/AuditWeightFinal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.WeightedLower.exact_ninety_six_exists
+    file: p020-matchcount/AuditWeightFinal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

@@ -1,0 +1,135 @@
+{
+  "manuscript": "P070 threshold537 v0.3",
+  "proof_commit": "d6f8e6d1c426b1f4400b06c5ab0bbed395113bf3",
+  "proof_path": "lean/p070-connected-six/threshold537/Conjectures/ConnectedEdgePartitions.lean",
+  "state": "native_render_sealed",
+  "environment": "managed Linux cloud, serial existing pdfLaTeX and BibTeX; no Windows, no Lean compilation",
+  "pages": 19,
+  "visual_QC": "all 19 pages rasterized and contact sheets individually inspected; no clipping or overlap",
+  "pdf_info": {
+    "page_size": "letter",
+    "hyperlinks": [
+      "https://github.com/zycxfyh/math-public/tree/14c6e45a6d7ad32653c4f57e16028be6e2f6bbee/lean/p070-connected-six/threshold1204",
+      "https://github.com/zycxfyh/math-public/tree/14c6e45a6d7ad32653c4f57e16028be6e2f6bbee/lean/p070-connected-six/threshold1204",
+      "https://github.com/zycxfyh/math-public/tree/1ee76b037c0b21d7db8d591665f23456628728e6/lean/p070-connected-six/threshold936",
+      "https://github.com/zycxfyh/math-public/tree/b944f306d3ba31aa02e65909e97e9892fc8c0aff/lean/p070-connected-six/threshold802",
+      "https://github.com/zycxfyh/math-public/blob/9f470dc2b3a95d6a3367e70ab9db2c97a5f6d0f0/lean/p070-connected-six/threshold658/Combined646.lean",
+      "https://github.com/zycxfyh/math-public/tree/0505cfa81c951a53a57cebda7c8fcb7fc11cb334/lean/p070-connected-six/threshold648-mod3",
+      "https://github.com/zycxfyh/math-public/tree/ef1c1657be9e302a49fe9ab6383d9ce9322d91cb/lean/p070-connected-six/threshold658",
+      "https://github.com/zycxfyh/math-public/tree/8c2d1f21ec637e804f55658893132f03a11ce2b6/lean/p070-connected-six/threshold579",
+      "https://github.com/zycxfyh/math-public/tree/8c2d1f21ec637e804f55658893132f03a11ce2b6/lean/p070-connected-six/threshold579",
+      "https://github.com/zycxfyh/math-public/blob/d6f8e6d1c426b1f4400b06c5ab0bbed395113bf3/lean/p070-connected-six/threshold537/Conjectures/ConnectedEdgePartitions.lean",
+      "https://github.com/zycxfyh/math-public/tree/d6f8e6d1c426b1f4400b06c5ab0bbed395113bf3/lean/p070-connected-six/threshold537"
+    ]
+  },
+  "source_note": "Only long identifier/URL display linebreaks and one connecting phrase adjusted from academic-reviewed static source; math unchanged.",
+  "warnings": [],
+  "files": {
+    "paper.tex": {
+      "bytes": 55898,
+      "sha256": "f42bb67953f7738118ea14a22f660cb2d6dab81bba3a76a7543171d962e997bc"
+    },
+    "references.bib": {
+      "bytes": 2222,
+      "sha256": "8a81f8938a7420f245c292551d63692ad04834d0c051ae40890e4758cba6749f"
+    },
+    "paper.pdf": {
+      "bytes": 331242,
+      "sha256": "7134ae4d920ca8c4c46ec6c164dd49b64976d12215e802056ce180c962c4d0e1"
+    },
+    "qa-pages.json": {
+      "bytes": 2268,
+      "sha256": "f1d1db13b040e81782127c278cf123609de9df4ed47145f8acd8fb5dade32dd1"
+    },
+    "render-commands.json": {
+      "bytes": 1781,
+      "sha256": "11a937ae2f911668dbfa410bc92afc3d329d4821262f030efa395da71359ac34"
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "pdflatex",
+        "-no-shell-escape",
+        "-halt-on-error",
+        "-interaction=nonstopmode",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "elapsed_s": 2.0707953179999095,
+      "peak_child_rss_kib": 24668
+    },
+    {
+      "command": [
+        "bibtex",
+        "paper"
+      ],
+      "exit": 0,
+      "elapsed_s": 0.01607701700004327,
+      "peak_child_rss_kib": 24668
+    },
+    {
+      "command": [
+        "pdflatex",
+        "-no-shell-escape",
+        "-halt-on-error",
+        "-interaction=nonstopmode",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "elapsed_s": 1.4190324820001479,
+      "peak_child_rss_kib": 24668
+    },
+    {
+      "command": [
+        "pdflatex",
+        "-no-shell-escape",
+        "-halt-on-error",
+        "-interaction=nonstopmode",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "elapsed_s": 1.468472604999988,
+      "peak_child_rss_kib": 24668
+    },
+    {
+      "command": [
+        "pdflatex",
+        "-no-shell-escape",
+        "-halt-on-error",
+        "-interaction=nonstopmode",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "elapsed_s": 1.6217179380000744,
+      "peak_child_rss_kib": 24668,
+      "reason": "break long theorem identifiers and URL display text only"
+    },
+    {
+      "command": [
+        "pdflatex",
+        "-no-shell-escape",
+        "-halt-on-error",
+        "-interaction=nonstopmode",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "elapsed_s": 1.5684792449997076,
+      "peak_child_rss_kib": 24668,
+      "reason": "break long theorem identifiers and URL display text only"
+    },
+    {
+      "command": [
+        "pdflatex",
+        "-no-shell-escape",
+        "-halt-on-error",
+        "-interaction=nonstopmode",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "elapsed_s": 1.6756658260001132,
+      "peak_child_rss_kib": 24668,
+      "reason": "shorten prose before long theorem identifier"
+    }
+  ]
+}

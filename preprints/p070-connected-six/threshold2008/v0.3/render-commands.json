@@ -1,0 +1,86 @@
+[
+  {
+    "command": [
+      "pdflatex",
+      "-no-shell-escape",
+      "-halt-on-error",
+      "-interaction=nonstopmode",
+      "paper.tex"
+    ],
+    "exit": 0,
+    "elapsed_s": 2.0707953179999095,
+    "peak_child_rss_kib": 24668
+  },
+  {
+    "command": [
+      "bibtex",
+      "paper"
+    ],
+    "exit": 0,
+    "elapsed_s": 0.01607701700004327,
+    "peak_child_rss_kib": 24668
+  },
+  {
+    "command": [
+      "pdflatex",
+      "-no-shell-escape",
+      "-halt-on-error",
+      "-interaction=nonstopmode",
+      "paper.tex"
+    ],
+    "exit": 0,
+    "elapsed_s": 1.4190324820001479,
+    "peak_child_rss_kib": 24668
+  },
+  {
+    "command": [
+      "pdflatex",
+      "-no-shell-escape",
+      "-halt-on-error",
+      "-interaction=nonstopmode",
+      "paper.tex"
+    ],
+    "exit": 0,
+    "elapsed_s": 1.468472604999988,
+    "peak_child_rss_kib": 24668
+  },
+  {
+    "command": [
+      "pdflatex",
+      "-no-shell-escape",
+      "-halt-on-error",
+      "-interaction=nonstopmode",
+      "paper.tex"
+    ],
+    "exit": 0,
+    "elapsed_s": 1.6217179380000744,
+    "peak_child_rss_kib": 24668,
+    "reason": "break long theorem identifiers and URL display text only"
+  },
+  {
+    "command": [
+      "pdflatex",
+      "-no-shell-escape",
+      "-halt-on-error",
+      "-interaction=nonstopmode",
+      "paper.tex"
+    ],
+    "exit": 0,
+    "elapsed_s": 1.5684792449997076,
+    "peak_child_rss_kib": 24668,
+    "reason": "break long theorem identifiers and URL display text only"
+  },
+  {
+    "command": [
+      "pdflatex",
+      "-no-shell-escape",
+      "-halt-on-error",
+      "-interaction=nonstopmode",
+      "paper.tex"
+    ],
+    "exit": 0,
+    "elapsed_s": 1.6756658260001132,
+    "peak_child_rss_kib": 24668,
+    "reason": "shorten prose before long theorem identifier"
+  }
+]

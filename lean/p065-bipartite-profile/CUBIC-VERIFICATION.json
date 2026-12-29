@@ -1,0 +1,128 @@
+{
+  "schema": "p065-cubic-threshold-qualification-v1",
+  "toolchain": "Lean 4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "scope": "finite balanced 3-part bipartite graph, p=3 powered cost; even m>=2 and all m>=622 central maximum; m621 strict adverse; least uniform tail622; not unrestricted triangle-free",
+  "old_reused_modules": 43,
+  "old_recompiled_modules": 0,
+  "old_full_archive_sha256": [
+    "e00e4a6f0ef9ce94b2d30e83214adeda14ae77c848a49a44e8846c398b937974",
+    "405584727645629fd923a2e19b8cf19d66b3343a1c32d8b3f26a16060296fef0",
+    "634e6b44c2237791a97d0efd2655afb5f555af3f065b4ad1f6a0c058c36c6083",
+    "79ac92a31e499bcaee47e3415de5c6b3b1dfa123ef4667806820519d0cdadc4c",
+    "003e1b5581a4e874796efb08b8294f6923539a18a82b6cbacc2153c5540238ae"
+  ],
+  "official_cache_restored_missing": 123,
+  "official_cache_already_decompressed": 2302,
+  "accepted_modules": [
+    {
+      "module": "ProfileCubicPair",
+      "elapsed_s": 15.118,
+      "peak_rss_kib": 2897932,
+      "exit": 0
+    },
+    {
+      "module": "ProfileCubicCentral",
+      "elapsed_s": 4.631,
+      "peak_rss_kib": 2877812,
+      "exit": 0
+    },
+    {
+      "module": "ProfileCubicTaylor",
+      "elapsed_s": 6.945,
+      "peak_rss_kib": 2915464,
+      "exit": 0
+    },
+    {
+      "module": "ProfileCubicOuter",
+      "elapsed_s": 4.636,
+      "peak_rss_kib": 2892816,
+      "exit": 0
+    },
+    {
+      "module": "ProfileCubicLarge",
+      "elapsed_s": 9.252,
+      "peak_rss_kib": 2925024,
+      "exit": 0
+    },
+    {
+      "module": "ProfileCubicControl",
+      "elapsed_s": 2.077,
+      "peak_rss_kib": 2853416,
+      "exit": 0
+    },
+    {
+      "module": "ProfileCubicEvenCert",
+      "elapsed_s": 6.593,
+      "peak_rss_kib": 2905336,
+      "exit": 0
+    },
+    {
+      "module": "ProfileCubicOddCert",
+      "elapsed_s": 6.692,
+      "peak_rss_kib": 2905544,
+      "exit": 0
+    },
+    {
+      "module": "ProfileCubicTerminal",
+      "elapsed_s": 5.39,
+      "peak_rss_kib": 2891960,
+      "exit": 0
+    }
+  ],
+  "accepted_wall_sum_s": 61.334,
+  "accepted_peak_rss_kib": 2925024,
+  "red_module_attempts": 3,
+  "fresh_audit": {
+    "audit_wall_s": 4.884,
+    "audit_peak_rss_kib": 2858028,
+    "audit_exit": 0
+  },
+  "fresh_audit_named_reports": 75,
+  "positive_controls": 2,
+  "adversarial_controls": 3,
+  "fresh_audit_not_output_object": true,
+  "fresh_audit_log_sha256": "4ec97db7a97fe6f3ca92f46ca4229ff578f3abccb6411391b853dacd7c314804",
+  "native_finite_checks": {
+    "even_crossings": 21,
+    "odd_crossings": 22,
+    "adverse_row_shards": 20,
+    "rows_per_shard": 16,
+    "actual_declared_domain_row_indices": 311,
+    "outside_padding": 9,
+    "m621_minimum": 753769761472512,
+    "m621_center": 753672797134000
+  },
+  "source_sha256": {
+    "ProfileCubicPair.lean": "a35a6b9c7bd69724033f6ca279aa2078f1b7ac8f7bf8787922b674c55c7ff34a",
+    "ProfileCubicCentral.lean": "a2d045e0db15df4158605acdf0aead2776debf630c280c0dd6ef57d89719df27",
+    "ProfileCubicTaylor.lean": "7e91770e5714a767d01c4ceae0821a9f02e96890c4a3dcc223d5c9538c7c17de",
+    "ProfileCubicOuter.lean": "94d17cc2a592eb29aabcc5624175addb3c73bfdb9d0283b82ca30642dd58850a",
+    "ProfileCubicLarge.lean": "3c606e6a54787d97fbc87e2b3a8323bc8901aca6044a924b00dccb4eb44b478e",
+    "ProfileCubicControl.lean": "e044d1591feb85775bd46d955c4a1135c67a25df5ef80fe1a1a0746a02b876e0",
+    "ProfileCubicEvenCert.lean": "531e2cd6f606e72c494508c7a6bba6433f5d42a6fcd46c2e177489b18af2e572",
+    "ProfileCubicOddCert.lean": "1bc29ae7b2553a7533e7d35d6bec437acf9fc9548e630b1e28731d0cb345b73e",
+    "ProfileCubicTerminal.lean": "55be53a31b704432f7b4a7006586849bf154a4d63d89c03a7c1f9f379b3110a4",
+    "CubicFreshAudit.lean": "e1b26c4ec8a8ddfdb9e8ee8738ebf5bfa5e33a763af926e9d570cabeda8b92cf"
+  },
+  "olean_sha256": {
+    "ProfileCubicPair.olean": "993d5cfba8ba1ec559790ae3a1dccb0d614f1573776fd70535bf7273779991d8",
+    "ProfileCubicCentral.olean": "5e703fe1f791af88d9b8007a850fbee0566767c18b18378f409a42549a7f2199",
+    "ProfileCubicTaylor.olean": "efa4e4aa4afad8d672743833a341c969270f9d75b25bf4115b99482a29a9db6f",
+    "ProfileCubicOuter.olean": "05e6b660731243cc46340f195f4332fb96f7565f52426a2324a71798ea09340a",
+    "ProfileCubicLarge.olean": "09ff7b136b1e2fec3305b97e691fe5ebeecffa8bbb9be1e0d164ea7963c68145",
+    "ProfileCubicControl.olean": "56fc7da46cbcbaec940d1f780530366a83abb152399016a1d395c2aec650bf3b",
+    "ProfileCubicEvenCert.olean": "a505d282eb43988a60ab1aa32e3ccd3860f4fd2ff74af701f952d1df0547c9d1",
+    "ProfileCubicOddCert.olean": "18744e5c812f11b109aa27400ac72ff47809098adcf5d1822fbb6e2006b3fa22",
+    "ProfileCubicTerminal.olean": "2b09caefa0509235377898d60eedc189379a629a46feb89bc11430ba8225a565"
+  },
+  "dependency_manifest_sha256": "e49d9d2ceb3ab65ca100a9b996cca54d6433e350b2f1560260e254bdeed95e51",
+  "no_model_calls": true,
+  "no_local_desktop_computation": true,
+  "source_archive_sha256": "9ecb6a8445447d1283a96219d7d721566b520297460adc85e47aa92c508ec473",
+  "full_archive_sha256": "6934e4cc2b3b39b7aa29269618205ca847c356bfcffd2d28ec15456186a87f77",
+  "original_receipt_sha256": "af5be6cdb14aeb39c912d9d11ba5b75968e37e39f95e8b7e63a263757d05dde1",
+  "source_manifest_sha256": "b8c56d3add7b1259129a5f1b410273dfc3817b28165ad1a5e5c6c3468c4a5e91",
+  "full_manifest_sha256": "6d585dfe9bb36e72185ab84324cefaa7724905f0d2e73f34584008290f9c4bae",
+  "failed_lean_diagnostics": 3
+}

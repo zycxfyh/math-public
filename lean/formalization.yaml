@@ -5084,6 +5084,90 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: HLHalf.encodeNat_decodeNat
+    file: first-nonzero-half-code/HLHalfResult.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.decodeNat_encodeNat
+    file: first-nonzero-half-code/HLHalfResult.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.encodeNat_eq_iff_rows
+    file: first-nonzero-half-code/HLHalfResult.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.fixed_length_surj
+    file: first-nonzero-half-code/HLHalfResult.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.one_dist_exact
+    file: first-nonzero-half-code/HLHalfMetric.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.n1_actual_two_bounds
+    file: first-nonzero-half-code/HLHalfCompare.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.one_forward_sharp
+    file: first-nonzero-half-code/HLHalfMetric.lean
+    sorry_count: 0
+    axioms: []
+  - declaration: HLHalf.one_reverse_sharp
+    file: first-nonzero-half-code/HLHalfResult.lean
+    sorry_count: 0
+    axioms: []
+  - declaration: HLHalf.original_no_uniform_Lipschitz
+    file: first-nonzero-half-code/HLHalfCompare.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.old_counter_distance
+    file: first-nonzero-half-code/HLHalfCompare.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.inverse_input_distance
+    file: first-nonzero-half-code/HLHalfInverseMetric.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.inverse_code_distance
+    file: first-nonzero-half-code/HLHalfInverseMetric.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.no_uniform_inverse_Lipschitz
+    file: first-nonzero-half-code/HLHalfInverseMetric.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

@@ -1,0 +1,300 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\K}{\mathbb K}
+\newcommand{\Lbar}{\overline{\mathbb K}}
+\newcommand{\End}{\operatorname{End}}
+\title[Geneticity in a square-zero extension]{Geneticity of monogenic principal train algebras of rank at most five with a square-zero hyperplane in the weight-zero ideal}
+\date{29 December 2026, version 0.1}
+\begin{document}
+\begin{abstract}
+We establish Gonshor geneticity for finite-dimensional commutative
+monogenic principal train algebras of rank at most five whose
+weight-zero ideal contains a hyperplane (of codimension one in that ideal)
+which is square-zero, stable under
+multiplication by a generator and containing the square of that ideal.
+There is no restriction on the dimension of the hyperplane. The key
+reduction is a quartic identity in a one-parameter pencil of two
+endomorphisms. An induction using the kernels of quadratic
+polynomials in the pencil gives a simultaneous triangular flag, with
+one operator strictly triangular. Scalar extension requires only five
+evaluation points, so the theorem holds over all fields of
+characteristic different from two and three. The proof is formalized
+in Lean, including the original bilinear multiplication, the
+algebraic-closure extension and the existence of a canonical basis.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A baric algebra has a nonzero multiplicative linear weight
+$\omega:A\to\K$. We use principal powers $x^1=x$ and
+$x^{j+1}=x^jx$, rather than associative powers. All algebras below
+are finite-dimensional and commutative, with no associativity
+assumption. Following Piontkovski and Zitan \cite[Definition 2.1]{pz},
+a principal train identity of degree $m$ is a monic identity
+\begin{equation}\label{eq:train}
+ x^m+a_1\omega(x)x^{m-1}+\cdots+a_{m-1}\omega(x)^{m-1}x=0
+ \qquad(x\in A),
+\end{equation}
+and the train rank is the least such $m$.
+For $N=\ker\omega$, geneticity in the sense of Gonshor means that an
+algebraic scalar extension has an ordered basis $e,c_1,\ldots,c_d$
+with the weight-one vector $e$ in the original algebra, the $c_i$
+of weight zero, and
+\begin{equation}\label{eq:genetic}
+ ec_i\in\langle c_i,\ldots,c_d\rangle,
+ \qquad c_ic_j\in\langle c_\ell:\ell>\max(i,j)\rangle .
+\end{equation}
+The remaining condition $e^2-e\in N$ follows from multiplicativity of
+the weight. These rules are precisely the canonical-basis conditions
+in \cite[Definition 2.2]{pz}.
+
+Piontkovski and Zitan disprove Holgate's unrestricted assertion in
+dimension five, using rank-six monogenic examples. Their
+Question 5.13 asks whether every rank-five monogenic principal train
+algebra over an infinite field of characteristic different from two
+and three is genetic. As summarized in their introduction, ranks two
+and three were known to be special train, and the monogenic rank-four
+case was established by L\'opez-S\'anchez and
+Rodr\'iguez Santa Mar\'ia \cite{lsrs}. Their Theorem A addresses a
+different invariant, namely dimension at most four. The present
+criterion allows arbitrary finite dimension but imposes an additional
+condition on the weight-zero multiplication.
+
+\begin{theorem}\label{thm:main}
+Let $\K$ be a field with $2,3\ne0$, and let $(A,\omega)$ be a
+finite-dimensional commutative baric algebra, generated as a
+nonassociative algebra by a weight-one element $e$. Assume it has
+principal train rank at most five. Suppose there is a hyperplane $W$ in the weight-zero ideal
+$N=\ker\omega$ such that
+\[
+ \dim(N/W)=1,\qquad N^2\subset W,\qquad W^2=0,\qquad eW\subset W.
+\]
+Then $A\otimes_\K\Lbar$ has a Gonshor canonical basis whose first
+element is $e\otimes1$. In particular $A$ is genetic.
+\end{theorem}
+
+Here $N^2$ is the span of products of pairs of weight-zero elements.
+The hypotheses imply that $W$ is an ideal of $A$, but do not require
+multiplication by $e$ on $W$ to be nilpotent. No hypothesis asserts
+that all monogenic rank-five algebras possess such a hyperplane.
+
+\section{A single polynomial identity for the pencil}
+Choose $n\in N\setminus W$. Then $A=\K e\oplus\K n\oplus W$,
+and bilinearity gives a table of the form
+\begin{align*}
+ e^2&=e+a n+d,& en&=\epsilon n+v,& ew&=Bw,\\
+ n^2&=w_0,& nw&=Tw,& ww'&=0 ,
+\end{align*}
+where $a,\epsilon\in\K$, $d,v,w_0\in W$, and $T,B\in\End_\K W$.
+The coefficient $a$ is nonzero: if $a=0$ the proper subspace
+$\K e+W$ is a subalgebra containing $e$, contradicting monogenicity.
+
+Multiplication of a train identity by another copy of its argument
+pads it to degree five. At weight zero it yields $(n+w)^5=0$.
+The table gives
+\[
+ (n+w)^2=w_0+2Tw,\qquad (n+w)^5=T^3w_0+2T^4w .
+\]
+Subtract the instance $w=0$. Since $2\ne0$, it follows that
+\begin{equation}\label{eq:nil}
+ T^4=0.
+\end{equation}
+
+For a weight-one element $x$ put $M_x=L_x|_N$ and
+$d(x)=x^2-x$. Consecutive principal-power differences satisfy
+$x^{j+1}-x^j=M_x^{j-1}d(x)$ for $j\ge1$. Thus the padded
+degree-five identity yields a monic cubic $Q$ independent of $x$
+such that $Q(M_x)d(x)=0$. This is the consecutive-difference
+reduction of \cite[Lemma 3.4]{pz}; the cubic is obtained simply
+by subtracting adjacent coefficients and using the fact that the
+train polynomial vanishes at one.
+
+Modulo $W$, $M_e$ acts on $N/W$ as $\epsilon$ and $d(e)$ has
+coefficient $a$. Hence $aQ(\epsilon)=0$. As $a\ne0$,
+\[
+ Q(t)=(t-\epsilon)P(t),\qquad P(t)=t^2+b_1t+b_0.
+\]
+Write $x=e+\beta n+w$ and
+\[
+ D_\beta=B+\beta T,
+ \qquad \alpha_\beta=a+(2\epsilon-1)\beta .
+\]
+For every $y=u n+z\in N$, the $n$ and $W$ coordinates of $M_xy$
+are respectively $\epsilon u$ and
+$u(v+\beta w_0+Tw)+D_\beta z$.
+The coordinates of $d(x)$ are
+\[
+ \alpha_\beta,\qquad
+ d+2\beta v+\beta^2w_0+(2D_\beta-I)w .
+\]
+After applying $M_x-\epsilon I$, the $n$-coordinate vanishes;
+on $W$, $M_x$ acts by $D_\beta$. Subtracting the resulting
+$P(D_\beta)$ equation at $w=0$ therefore gives, in the native
+endomorphism ring,
+\begin{equation}\label{eq:pencil}
+ P(D_\beta)
+ \left[\alpha_\beta T+
+          (D_\beta-\epsilon I)(2D_\beta-I)\right]=0
+ \qquad(\beta\in\K).
+\end{equation}
+Only the degree-five identity and the multiplication table have
+been used to obtain \eqref{eq:nil} and \eqref{eq:pencil}.
+
+\section{The common flag lemma}
+\begin{lemma}\label{lem:flag}
+Over an algebraically closed field of characteristic different from
+two and three, suppose $T,B\in\End W$, $T^4=0$, $a\ne0$, and
+\eqref{eq:pencil} holds for fixed scalars
+$a,\epsilon,b_1,b_0$. There is a full flag
+$0=W_0\subset W_1\subset\cdots\subset W_s=W$,
+$\dim W_i=i$, with
+\[
+ B W_i\subset W_i,\qquad T W_i\subset W_{i-1}.
+\]
+\end{lemma}
+\begin{proof}
+We first obtain a nonzero common eigenline annihilated by $T$,
+using strong induction on the dimension of a nonzero $W$.
+Call $\beta$ generic when $\alpha_\beta\ne0$. The affine scalar
+function $\alpha$ has at most one zero and $0$ is generic.
+Put $C_\beta=(D_\beta-\epsilon I)(2D_\beta-I)$.
+
+If $P(D_\beta)$ is injective for some generic $\beta$, then
+\eqref{eq:pencil} implies $T=-C_\beta/\alpha_\beta$.
+In particular $T$ commutes with $D_\beta$, hence with $B$.
+The nonzero kernel of the nilpotent operator $T$ is invariant under
+$B$ and contains a $B$-eigenvector.
+
+If no generic quadratic pencil operator is injective, but one,
+$P(D_\beta)$, is nonzero, its kernel $U$ is a proper nonzero
+subspace. The kernel is invariant under $D_\beta$. Because the
+two polynomials $P(D_\beta)$ and $C_\beta$ commute,
+\eqref{eq:pencil} gives $P(D_\beta)Tz=0$ for $z\in U$.
+Thus both $T$ and $B=D_\beta-\beta T$ preserve $U$.
+The restrictions inherit exactly \eqref{eq:nil} and
+\eqref{eq:pencil}, with unchanged scalars. The induction hypothesis
+on $U$ supplies the required common eigenline.
+
+In the remaining case $P(D_\beta)=0$ for every generic $\beta$.
+The point $0$ and at least two distinct nonzero generic points
+$b,c$ from $\{1,-1,2\}$ are available under the characteristic
+assumptions. Subtraction from $P(B)=0$ and division by $b,c$ gives
+\[
+ BT+TB+b_1T+bT^2=0,qquad
+ BT+TB+b_1T+cT^2=0.
+\]
+Consequently $T^2=0$ and $BT+TB+b_1T=0$. Again $B$ preserves
+$\ker T$, so a $B$-eigenline in it exists. This exhausts the
+three cases.
+
+Finally, let $U$ be the resulting one-dimensional common invariant
+subspace with $TU=0$. Both identities descend to $W/U$.
+Induction on the quotient and inverse images of the quotient flag,
+preceded by $0\subset U$, prove the full flag assertion.
+The zero-dimensional case is empty.
+\end{proof}
+
+\section{Base change and the canonical basis}
+The left side of \eqref{eq:pencil} is a polynomial in the scalar
+$\beta$ of degree at most four, with coefficients in $\End_\K W$.
+It is a polynomial with vector coefficients; no commutativity
+between $T$ and $B$ is needed. The five values $0,1,-1,2,-2$ are
+distinct in characteristic different from two and three. Their
+evaluation equations imply that all five coefficients vanish:
+the Vandermonde matrix is invertible. Equivalently, subtract the
+values at opposite points to extract the odd terms, and add them
+to extract the even terms. The denominators can be taken to be
+$2,12,24$. This step proves the scalar-extension invariance even
+over a finite base field, without assuming that arbitrary
+polynomial identities extend from finite fields.
+
+Choose a basis of $W$ and extend the table coefficients through
+$\K\hookrightarrow\Lbar$. The multiplication is the bilinear
+extension of the original one, and the resulting semilinear
+embedding is injective, multiplicative, weight-preserving,
+spanning over $\Lbar$, and preserves the original dimension. The induced $\Lbar$-linear
+map $A\otimes_\K\Lbar\to X$ is surjective by spanning; since both
+spaces have the same finite dimension, it is an isomorphism. It
+respects multiplication by bilinearity and therefore realizes the
+scalar extension as an algebra.
+The identities \eqref{eq:nil} and \eqref{eq:pencil} hold on the
+extended endomorphism space. Applying Lemma~\ref{lem:flag} gives
+a basis $w_1,\ldots,w_s$ of the extended $W$ adapted to the ascending
+flag; $B w_i$ lies in the span through $w_i$, while $Tw_i$
+lies in the strictly earlier span.
+
+Read the basis in the order
+\[
+         e,\ n,\ w_s,\ldots,w_1 .
+\]
+The table gives $en\in\Lbar n+W$ and $n^2\in W$.
+Products with a weight-zero vector on $W$ are scalar multiples
+of $T|_W$ because $W^2=0$. Hence every such product moves strictly
+later in the displayed order. Multiplication by $e$ is weakly
+triangular there. Together with $e^2-e\in N$ these are precisely
+\eqref{eq:genetic}, proving Theorem~\ref{thm:main}.
+
+\section{Two controls and the original boundary}
+\begin{example}
+Take the basis $e,n,p,q,r$, with $\omega(e)=1$ and weight zero on
+the other vectors. Specify the nonzero products
+\[
+ e^2=e+n,\quad en=p,\quad ep=q,\quad eq=q,\quad n^2=r,
+\]
+and extend commutatively and bilinearly. Unspecified products are
+zero. With $W=\langle p,q,r\rangle$, the hypotheses on $W$ hold,
+and $e$ generates the algebra by the displayed products.
+Direct expansion gives
+\[
+ x^5-2\omega(x)x^4+\omega(x)^2x^3=0 .
+\]
+There is no degree-four train identity because the $q$-coordinate
+of $e^4$ is one, while that of its three preceding powers is zero.
+Thus the rank is exactly five. The operator $B=L_e|_W$ is not
+nilpotent, since $Bq=q\ne0$. This verifies that the argument
+does not depend on a nilpotent $e$-multiplication pencil.
+\end{example}
+
+The prior negative example $A_5(0)$ of \cite[Theorem 5.4]{pz}
+has, on the same basis, nonzero products
+\[
+ e^2=e+n,\quad en=p,\quad ep=q,\quad eq=r,
+ \quad nq=p,\quad nr=-q .
+\]
+It obeys the same square-zero hyperplane geometry but has
+rank six. In fact $L_nL_e(p)=p$, which is incompatible with
+a canonical flag, as its weight-zero left factor would
+strictly advance that flag. These rank-five and rank-six
+identities, rank-minimality witnesses, generation and the
+non-genetic obstruction have exact formal controls.
+
+\section{Formal statements}
+The final native statement is
+\texttt{RankFiveCanonical.}\allowbreak\texttt{original\_gonshor\_}\allowbreak\texttt{after\_algebraicClosure}.
+It accepts an arbitrary finite-dimensional module over a field,
+with multiplication represented as a bilinear map, a
+multiplicative linear weight, a weight-one monogenic generator,
+the geometric splitting and the original train identity of
+degree at most five. The result constructs a multiplication on
+the official algebraic closure with an injective, spanning,
+dimension-preserving semilinear embedding preserving the weight,
+products and original generator, and an actual
+\texttt{Module.Basis} satisfying the canonical-basis conditions.
+The internal ascending order of its weight-zero vectors is
+reversed to obtain \eqref{eq:genetic}. The 19-module development
+includes a fresh import audit of 20 declarations and 11 exact
+algebraic controls. The checked toolchain is Lean 4.38.0-rc2,
+Mathlib commit \texttt{b7808c32e98265187e4a9da8ff7380cebbf94efc}.
+The audits report only the standard foundational axioms of Lean.
+
+The theorem answers the cited Question 5.13 for the class of
+algebras satisfying the stated hyperplane hypotheses. The general
+question, without those hypotheses, is not implied by this result.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

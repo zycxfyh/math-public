@@ -22,3 +22,5 @@ all rank-five algebras.
 - [Original generator and stable square-zero hypotheses](../../lean/p036-rank5-squarezero/RankFiveOriginal.lean).
 - [Native algebraic-closure extension and final canonical basis](../../lean/p036-rank5-squarezero/RankFiveCanonical.lean).
 - [Independent audit](../../lean/p036-rank5-squarezero/IndependentRankFiveAudit.lean), [verified scope and pinned replay](../../lean/p036-rank5-squarezero/README.md), and [actual verification](../../lean/p036-rank5-squarezero/VERIFICATION.md).
+
+- [Geneticity of monogenic principal train algebras of rank at most five with a square-zero hyperplane in the weight-zero ideal, v0.1 (PDF)](v0.1/paper.pdf) · [version and sources](v0.1/VERSION.md).

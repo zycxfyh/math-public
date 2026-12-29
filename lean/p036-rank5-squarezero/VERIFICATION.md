@@ -106,3 +106,29 @@ All preceding 43 source bytes unchanged.
 
 Terminal **RankFiveFieldOriginal.original_dim_three_after_algebraicClosure**.
 No fresh public-checkout replay or external kernel qualification claimed.
+
+
+## Signed family-flag plenary polynomial degree bound (four additional modules)
+
+For the signed split metabelian coordinate multiplication on K x (U x W), with a genuine complete family flag on W preserved by the E-action and strictly lowered by the operators from U, every literal repeated squaring of a weight-one element admits actual polynomial coordinates of total degree at most dim W+1. The native proof constructs the coordinates from the flag and proves that evaluation is exactly repeated nonassociative squaring; its degree bounds follow by induction on the triangular polynomial recurrence (affine quotient coordinates, at most linear stable-square-zero coordinates with a strict staircase for the U-action). No positivity restriction is imposed. In particular, over an algebraically closed field of characteristic different from two and three, the native split monogenic principal train rank-at-most-five class with dim W<=3 has uniform plenary polynomial degree at most four by the preceding family-flag theorem. An explicit degree-four recurrence and the negative degree-at-most-three control use only the triangular recurrence guards, and do not establish sharp degree four for monogenic rank-five algebras. This is a formal corollary of the classical genetic recurrence, not a new general degree-bound claim, not an arbitrary-ground-field plenary transport theorem and not a solution of companion Question 9.3.
+
+Classical prior: V. M. Abraham, [Linearizing Quadratic Transformations in Genetic Algebras](https://doi.org/10.1112/plms/s3-40.2.346), Proceedings of the London Mathematical Society (1980), pp. 346-363, Section 3 (weighted triangular coordinates) and Section 5 (quadratic linearization in a special one-dimensional product-ideal case); [the companion paper](https://arxiv.org/html/2612.40168v1), Remark 6.4 and Proposition 4.6(b). The native bound is specifically the family-flag dimension estimate with literal squaring semantics; no priority claim.
+
+The four accepted modules use exactly Lean 4.38.0-rc2/
+f0762daa887268d43a6198ba4c4eed7f8e3ad59b and Mathlib
+b7808c32e98265187e4a9da8ff7380cebbf94efc. Actual 16
+standard-or-subset reports include seven final independent import
+statements. Successful worker time 14.464 s
+(all attempts 26.934 s), peak 947 MiB,
+4 failed diagnostic attempts retained privately.
+All preceding 48 source bytes unchanged.
+
+- Source-only archive f084120e30cdcb83a1d0fa4ebdd27a4934c1963299753cea5c3ef46ea7c4ad57; full native qualification bb7028525544c8ea52852a01ab48036369ae85a79ea05b0420c3571bf4f16898; exact qualification receipt d285607eeefcf596adba533461188fe8049d3d6270a2fff96634392d1a20dc3a.
+- Four-module source archive manifest 2a34ed6fe8ddc6030bbf3caede9f8a4acd3a1c5e00125f82dc49601bf5e5b386; full archive manifest 35cc6d61ffc159ad1625a1f7428d96aff6c26ac434c8319303146e9eaf6632aa; accepted order bac9592059a7348ad93b538872fb7163ec9e15ca3d9cb06fb7b60af15cb5fbd4.
+- Terminal source 4c61fe73eb49dbd67d44c339e634e461f8c9c62ee0480bf12fdd80afb6178cda; native object 94e524f7f0428633220e08a26b2ab4caa7158b2a676dd791e1ef7999e01b7031; accepted log 3a989ce6d7ae7261df1eb72307446b373b1f627cff4f9ec27544cf52eab60984.
+- Original independent audit source dcf32eb151716faa4aed4c5d20a0fe60f79441b344d8538de68363e80e3ef857; native object fb5faeb057e9e292069461969918bb24f84d5462a213757f6570649625d88b00; accepted log 544a92ed4fef95bd28a460169b078de22ed110c694551993a6efdc1c50f899b6.
+- Combined precise 52-source public manifest 59610def5e4348c3c8c5d7161f789b07fb314795bb7468a956904acd6d6381bf.
+
+Terminal **RankFivePlenaryBound.rank_five_dim_three_plenary_bound**,
+with generic **RankFivePlenaryBridge.flag_plenary_degree**.
+No fresh public-checkout replay or external kernel qualification claimed.

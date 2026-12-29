@@ -46,3 +46,7 @@ RankFiveFieldEmbedding.lean
 RankFiveFieldStructural.lean
 RankFiveFieldOriginal.lean
 IndependentFieldExtensionAudit.lean
+RankFivePlenaryDegree.lean
+RankFivePlenaryBridge.lean
+RankFivePlenaryBound.lean
+IndependentPlenaryDegreeAudit.lean

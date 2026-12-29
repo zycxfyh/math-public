@@ -2254,6 +2254,34 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: RankFivePlenaryBridge.flag_plenary_degree
+    file: p036-rank5-squarezero/RankFivePlenaryBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFivePlenaryBound.rank_five_dim_three_plenary_bound
+    file: p036-rank5-squarezero/RankFivePlenaryBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFivePlenaryBound.Controls.chain_degree_four
+    file: p036-rank5-squarezero/RankFivePlenaryBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: IndependentPlenaryDegreeAudit.degree_three_not_uniform
+    file: p036-rank5-squarezero/IndependentPlenaryDegreeAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

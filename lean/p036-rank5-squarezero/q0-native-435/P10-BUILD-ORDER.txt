@@ -59,3 +59,8 @@ P10SharpQuotientMap
 P10SharpQuotientObserve
 P10SharpQuotientResult
 P10SharpQuotientAudit
+P10PeriodTwoCore
+P10PeriodTwoLower
+P10PeriodTwoUpper
+P10PeriodTwoResult
+P10PeriodTwoAudit

@@ -1,0 +1,195 @@
+{
+  "scope": "Fixed explicit VSpace K=K\u00d7(K\u00d7(Fin 12\u2192K)), multiplication mNeg=P10SharpField.m (-1). Actual Conditions, monogenic, stable square-zero codim-one, true weight-one idempotent, weight-one quotient multiplier -1, principal homogeneous TrainAt4 and no lower (=rank5), literal monic PlenaryAt minimum degree exactly7. Every Field K with 2\u22600 including char3. Not all original q=-1 algebras, not a universal optimum, no dimension-minimality or full Q9.3 claim.",
+  "terminal": "P10PeriodTwo.actual_period_two_rank7",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_binary_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "source_archive_sha256": "0e309522a71b8cd3d5480da6b160e4dc8bf40bfbfad6c7a8394556af9d469e95",
+  "full_archive_sha256": "dfce5897add079b89aa82221d7b36282dd05d1d82f190f97b9b85543653f652f",
+  "original_receipt_sha256": "e5c5c6cbb0aa498330bdcd691638f9ecb2e0967adec1a38975c30a46ceaedc3d",
+  "source_manifest_sha256": "caacc3ca8f1c5bfd715ea25d7c77287d920946a7d3b2f0968a06f52a78a0c94e",
+  "full_manifest_sha256": "246ac4437191c1b4e81d66c59d0aa0f662c352e5d31147f562dc5562c03c281f",
+  "accepted_modules": [
+    {
+      "module": "P10PeriodTwoCore",
+      "attempt": "attempt2",
+      "exit": 0,
+      "elapsed": 56.957,
+      "max_rss_kib": 2242184,
+      "sampled_peak_kib": 2237292,
+      "min_available_kib": 8982504,
+      "gate_stop": null,
+      "source_sha": "ad158d1db13146f2152a7904253e4da53c9e5b70c30bf7fc7350db2b21206805",
+      "log_sha": "378cd13543f2477c905aeeefc4e33a6e66b242574a9492f5a6c9a134e39eb321",
+      "object_sha": "c346aa67705065276084c68796769257028b509f4a8516ce2ba17b2cc367c656"
+    },
+    {
+      "module": "P10PeriodTwoUpper",
+      "attempt": "attempt2",
+      "exit": 0,
+      "elapsed": 3.61,
+      "max_rss_kib": 2047320,
+      "sampled_peak_kib": 2032296,
+      "min_available_kib": 9279688,
+      "gate_stop": null,
+      "source_sha": "9f27714e6ab172a78e00e068b5bde7e74ff9eded521727889fa00690f0b9e188",
+      "log_sha": "8c25384e33ca6e17b325e9fc4a34e6ce0abdcd96bf11c0fcd313330309739149",
+      "object_sha": "759ab68309bdd40e30ea3e2cd9daa3969a79b16ac32cdcd8e418df4e51b4d465"
+    },
+    {
+      "module": "P10PeriodTwoLower",
+      "attempt": "attempt1",
+      "exit": 0,
+      "elapsed": 59.746,
+      "max_rss_kib": 2333772,
+      "sampled_peak_kib": 2334064,
+      "min_available_kib": 8856160,
+      "gate_stop": null,
+      "source_sha": "a8c9dfa6dd9ebdcfbc756f525433ab2dd099942487c055336c065b88fe66c000",
+      "log_sha": "1a6f800178093c01652a9c3819ccda3b2a0924ec5723ec2fa102d34cff38c562",
+      "object_sha": "163fd6150f81658a70592933ccdc3962805dbafa06c72e0ff4fa49cc8ed25e73"
+    },
+    {
+      "module": "P10PeriodTwoResult",
+      "attempt": "attempt1",
+      "exit": 0,
+      "elapsed": 1.804,
+      "max_rss_kib": 2025668,
+      "sampled_peak_kib": 2007104,
+      "min_available_kib": 9282888,
+      "gate_stop": null,
+      "source_sha": "943532f98a413c10f3f802d0fe92ab3b23129ddc7dcde803a705ff357cfd046e",
+      "log_sha": "be248db3f114626ddd219bfecf51f0c76a19f6419c02a243cce83c1b48c064ad",
+      "object_sha": "5d5609e8159123789a0a2ff717d916c188d011060b086aa13aef79d41ccac93f"
+    },
+    {
+      "module": "P10PeriodTwoAudit",
+      "attempt": "attempt1",
+      "exit": 0,
+      "elapsed": 1.805,
+      "max_rss_kib": 2084036,
+      "sampled_peak_kib": 2060924,
+      "min_available_kib": 9264760,
+      "gate_stop": null,
+      "source_sha": "081efaa7cbae850f2a66593a4a7c9e2d0b3f49d8dd4aea9694096a870ca85588",
+      "log_sha": "db9fe2a4dc0900b37df90567b77bc889041ae9e137782e3d4465b6922526f380",
+      "object_sha": "b3fa75d6935254af643dfcf16a9d1bfe5b3ceaacf8ed598efb4c22b63d8c1b44"
+    }
+  ],
+  "restored_dependencies": [
+    {
+      "module": "P10SharpFieldGenCore",
+      "source_sha256": "4259ded0635b3f5132f0fd75bd40ab8a78383400fdc52c9f2572f8ad8159a953",
+      "object_sha256": "3074833293de89fd0a8c7e8e59f5e52cfde1bc1c3c92dbf24d97e10eda36bf5f"
+    },
+    {
+      "module": "P10SharpFieldGenTable",
+      "source_sha256": "ec136c01343ff2a8e0d259656ac56e9d7cb71cb14b23c88d88db301d03e7ec0c",
+      "object_sha256": "24be92e2dd151f8efffd195b1583fe64448ade8441bf3f3a07392a4a296c09f4"
+    },
+    {
+      "module": "P10SharpFieldGeneration",
+      "source_sha256": "bd9ce63c8d9ddac2309bbe62070873b6354f073b28d264dbcd834a847015ea90",
+      "object_sha256": "3428f3d7a619ed2e34c5315aa3a5bb8d3a74ac027949108079d6716ca178fd4e"
+    },
+    {
+      "module": "P10SharpFieldRank",
+      "source_sha256": "58ffbe0a058bbd29f7e0fe701d79aa1db56ee6eb2bee6765501ca3c51b2bca55",
+      "object_sha256": "c9190e5960f5a3e92112cb632e11e428fee8c73b4bf5d2207d175d4fb6ad98af"
+    },
+    {
+      "module": "P10SharpFieldSeedValues",
+      "source_sha256": "bf32493f73a8e64fe12e6755180eacb315f2416f35f53a1e2446a2cf31ea0f60",
+      "object_sha256": "6ea250b8cf03f1b838064bcff98519b912dc0ad1c5e08baaac6f6c2757adde5f"
+    },
+    {
+      "module": "P10SharpFieldTable",
+      "source_sha256": "9d7b529117a56beed9c6e6ad200064cda0f144a4d57997c84e556235805db202",
+      "object_sha256": "3b69e676d4c187cdbeb551513f92970fc65e5590dc3698543f8870b63614eeb1"
+    },
+    {
+      "module": "Q0NativeUpper",
+      "source_sha256": "166518f4236ac321474df5febe281578f8583938dea1ac7a91996510fce71a2a",
+      "object_sha256": "913264d2329a18d2be51bd097d6b0fd8567d1e4def82df0b4e097831a9eacc0a"
+    }
+  ],
+  "accepted_axiom_reports": 18,
+  "independent_audit": {
+    "module": "P10PeriodTwoAudit",
+    "attempt": "attempt1",
+    "exit": 0,
+    "elapsed": 1.805,
+    "max_rss_kib": 2084036,
+    "sampled_peak_kib": 2060924,
+    "min_available_kib": 9264760,
+    "gate_stop": null,
+    "source_sha": "081efaa7cbae850f2a66593a4a7c9e2d0b3f49d8dd4aea9694096a870ca85588",
+    "log_sha": "db9fe2a4dc0900b37df90567b77bc889041ae9e137782e3d4465b6922526f380",
+    "object_sha": "b3fa75d6935254af643dfcf16a9d1bfe5b3ceaacf8ed598efb4c22b63d8c1b44"
+  },
+  "rejected_diagnostics": [
+    {
+      "module": "P10PeriodTwoCore",
+      "attempt": "attempt1",
+      "exit": 1,
+      "elapsed": 52.914,
+      "max_rss_kib": 2177524,
+      "sampled_peak_kib": 2177868,
+      "min_available_kib": 9068544,
+      "gate_stop": null,
+      "source_sha": "a8a63cc1f42d402ec59927bf0c81ef5be23fbca3cab0eae7f9172b2b5730c7fa",
+      "log_sha": "bdaeff7b2ffc9fd71c5061ccfcdf84ccac794ecf9013f11a751b3e55d4165d82",
+      "object_sha": null
+    },
+    {
+      "module": "P10PeriodTwoRed",
+      "attempt": "attempt1",
+      "exit": 1,
+      "elapsed": 1.403,
+      "max_rss_kib": 2079228,
+      "sampled_peak_kib": 2062396,
+      "min_available_kib": 9235744,
+      "gate_stop": null,
+      "source_sha": "ca6e0714955cb121ad072efa341a9047a4ec1a7cb54ee0240f11a068930f1e51",
+      "log_sha": "97d7df621d4976a8ec4ed515a85ed3c8d5874a4a2f05b412299b8b3e3b8f0b30",
+      "object_sha": null
+    },
+    {
+      "module": "P10PeriodTwoUpper",
+      "attempt": "attempt1",
+      "exit": 1,
+      "elapsed": 3.613,
+      "max_rss_kib": 2030412,
+      "sampled_peak_kib": 2027396,
+      "min_available_kib": 9281456,
+      "gate_stop": null,
+      "source_sha": "a81864f31ae8335738576cc03c74e30ebfb14f5fea8e8553d9d646e12d96eb5c",
+      "log_sha": "8dc8c79ad4d153341e8d89b4eead4aeba725f7134447f90092bd8858e2dc0779",
+      "object_sha": null
+    }
+  ],
+  "intentional_false_control": {
+    "module": "P10PeriodTwoRed",
+    "attempt": "attempt1",
+    "exit": 1,
+    "elapsed": 1.403,
+    "max_rss_kib": 2079228,
+    "sampled_peak_kib": 2062396,
+    "min_available_kib": 9235744,
+    "gate_stop": null,
+    "source_sha": "ca6e0714955cb121ad072efa341a9047a4ec1a7cb54ee0240f11a068930f1e51",
+    "log_sha": "97d7df621d4976a8ec4ed515a85ed3c8d5874a4a2f05b412299b8b3e3b8f0b30",
+    "object_sha": null
+  },
+  "build_order": [
+    "P10PeriodTwoCore",
+    "P10PeriodTwoLower",
+    "P10PeriodTwoUpper",
+    "P10PeriodTwoResult",
+    "P10PeriodTwoAudit"
+  ],
+  "source_projection": "Five actual accepted sources; original false and diagnostic attempts privately retained. No old recompile, no new public-checkout replay."
+}

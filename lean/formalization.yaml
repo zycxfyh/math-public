@@ -4895,6 +4895,13 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: P10PeriodTwo.actual_period_two_rank7
+    file: p036-rank5-squarezero/q0-native-435/P10PeriodTwoResult.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

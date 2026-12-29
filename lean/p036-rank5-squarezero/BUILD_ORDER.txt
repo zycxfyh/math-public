@@ -17,3 +17,9 @@ RankFiveExtension.lean
 RankFiveCanonical.lean
 RankFiveControls.lean
 IndependentRankFiveAudit.lean
+RankFiveSuttles.lean
+RankFiveGeneralBlock.lean
+RankFiveCubicCoefficient.lean
+RankFiveSuttlesBridge.lean
+RankFiveSuttlesOriginal.lean
+IndependentSuttlesAudit.lean

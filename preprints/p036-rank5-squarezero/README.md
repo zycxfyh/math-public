@@ -24,3 +24,9 @@ all rank-five algebras.
 - [Independent audit](../../lean/p036-rank5-squarezero/IndependentRankFiveAudit.lean), [verified scope and pinned replay](../../lean/p036-rank5-squarezero/README.md), and [actual verification](../../lean/p036-rank5-squarezero/VERIFICATION.md).
 
 - [Geneticity of monogenic principal train algebras of rank at most five with a square-zero hyperplane in the weight-zero ideal, v0.1 (PDF)](v0.1/paper.pdf) · [version and sources](v0.1/VERSION.md).
+
+## A separate codimension-two obstruction
+
+For a separate codimension-two obstruction, let K be a field of characteristic different from two and three, U = K^2 in the specified coordinates, and W a K-vector space. Use the literal bilinear metabelian product formula on K x (U x W) and the first-coordinate weight. If the weight-one element (1,0,0) generates the algebra and its principal train rank is at most five, then the Suttles pencil [[0,x,0],[y,0,-x],[0,y,0]] cannot occur on a three-dimensional common invariant subquotient of W. The native theorem specifies injective and surjective K-linear maps intertwining the E-action on W and all pencil operators, and requires exact equality of the induced matrices in the displayed coordinates. The cubic relation forces the E-action on U to be scalar, contradicting generation of U from the one weight-defect vector. This rules out a specific obstruction in split coordinates only; it does not give a canonical basis for arbitrary codimension two, transfer an arbitrary ambient split into the displayed coordinates, classify all nilpotent pencils or solve Question 5.13.
+
+[Native theorem](../../lean/p036-rank5-squarezero/RankFiveSuttlesOriginal.lean) and [independent import](../../lean/p036-rank5-squarezero/IndependentSuttlesAudit.lean). This later artifact is not asserted by the existing v0.1 manuscript.

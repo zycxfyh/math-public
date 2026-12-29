@@ -2065,6 +2065,27 @@ status:
     - Classical.choice
     - Quot.sound
     - propext
+  - declaration: RankFiveSuttlesOriginal.no_suttles_subquotient
+    file: p036-rank5-squarezero/RankFiveSuttlesOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveSuttlesBridge.delta_subquotient
+    file: p036-rank5-squarezero/RankFiveSuttlesBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveCubicCoefficient.obstruction_zero
+    file: p036-rank5-squarezero/RankFiveCubicCoefficient.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

@@ -2583,6 +2583,90 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: MatchingCount.PairPrefix.prefix_feasible_iff
+    file: p020-matchcount/MatchPairPrefixState.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.PairPrefix.complete_components
+    file: p020-matchcount/MatchPairPrefixState.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.PairPrefix.prefix_potential_lower
+    file: p020-matchcount/MatchPairPrefixCount.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.PairPrefix.suffix_bound
+    file: p020-matchcount/MatchPairPrefixPath.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.PairPrefix.run_correct
+    file: p020-matchcount/MatchPairPrefixPath.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.PairPrefix.run_path
+    file: p020-matchcount/MatchPairPrefixPath.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.PairPrefix.restricted_full_pair_bound
+    file: p020-matchcount/MatchPairPrefixPath.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.PairPrefix.restricted_median_bound
+    file: p020-matchcount/MatchPairPrefixMedian.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.PairPrefix.one_pair_complete
+    file: p020-matchcount/AuditPairPrefix.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.PairPrefix.empty_prefix_not_complete
+    file: p020-matchcount/AuditPairPrefix.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.PairPrefix.one_pair_upper_incompatible
+    file: p020-matchcount/AuditPairPrefix.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.PairPrefix.one_pair_lower_compatible
+    file: p020-matchcount/AuditPairPrefix.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

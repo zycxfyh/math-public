@@ -160,3 +160,8 @@ MatchWeightGeneralGain.lean
 MatchWeightGeneralPath.lean
 MatchWeightGeneralTerminal.lean
 AuditAllRankWeighted.lean
+MatchPairPrefixState.lean
+MatchPairPrefixCount.lean
+MatchPairPrefixPath.lean
+MatchPairPrefixMedian.lean
+AuditPairPrefix.lean

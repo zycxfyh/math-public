@@ -2471,6 +2471,41 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: LovaszMin.DenseColour.all_rows
+    file: lovasz-deletion-matchings/LovaszDenseU1AllRows.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LovaszMin.DenseColour.no_coloured_of_certificates
+    file: lovasz-deletion-matchings/LovaszDenseCertificate.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LovaszMin.DenseColour.labeled_high_at_most_five13
+    file: lovasz-deletion-matchings/LovaszDenseThirteenFinal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LovaszMin.DenseColour.native_high_at_most_five13
+    file: lovasz-deletion-matchings/LovaszDenseThirteenFinal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LovaszMin.DenseColour.exact_five_attained
+    file: lovasz-deletion-matchings/LovaszDenseThirteenFinal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

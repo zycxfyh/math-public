@@ -11,19 +11,36 @@ review.
 [Contents and prior work](CONTENTS.md) · [Formalization metadata](lean/formalization.yaml) ·
 [Attribution and licensing](NOTICE.md)
 
+## Verification
+
+[GitHub Actions](.github/workflows/lean.yml) checks the source manifests and
+selects proof groups for each pull request. Each selected group checks the
+names, defining modules and exact axiom sets of its listed declarations.
+LeanChecker replays their exported dependencies with Lean's own kernel.
+The [replay guide](ci/README.md) explains the compiler pins, cache and
+how to request a build from source.
+
+The [full public run](https://github.com/zycxfyh/math-public/actions/runs/52513422060)
+covered 30 proof groups and 561 declarations. Subsequent checks for
+[P029](https://github.com/zycxfyh/math-public/actions/runs/52532871772/job/162530724212),
+[Erdős #962](https://github.com/zycxfyh/math-public/actions/runs/52533608974/job/162533207161),
+[P070](https://github.com/zycxfyh/math-public/actions/runs/52534688152/job/162536919442) and
+[P065](https://github.com/zycxfyh/math-public/actions/runs/52535328084/job/162539163181)
+brought the [reviewed catalogue](https://github.com/zycxfyh/math-public/blob/9f470dc2b3a95d6a3367e70ab9db2c97a5f6d0f0/lean/formalization.yaml)
+to 638 declarations. These are dated checkpoints. The manifests and
+catalogue on the branch being checked determine each new run.
+
+The original verification receipts describe their respective releases.
+The public workflow builds directly from the sources, separately from
+the manual scripts. The repository excludes compiled objects, private
+logs, transcripts and upstream library trees.
+
 ## First result
 
 - [Sharp onset for the normal (6,5) monotonic sequence game](preprints/hughes-normal65-onset/README.md):
   the least eventual winning threshold on finite decks is 19, and size 18
   is a draw. [Lean proof](lean/hughes-normal65-onset/RunGameZ/SharpOnsetFinal.lean)
   and [independent original-statement consumer](lean/hughes-normal65-onset/IndependentAudit.lean).
-
-The proofs were previously accepted by the native Lean kernel on the
-exact specified dependency revisions. To replay this result, use its
-individual reproducibility instructions. A fresh replay in this public
-checkout has not yet been performed. No compiled objects, private
-logs, model transcripts, upstream library trees or raw paper files are
-included.
 
 ## Second result
 

@@ -18,5 +18,5 @@ The optional discovery script `node generator.mjs` enumerates integer
 candidate plane intersections and emits their disjoint-cover witnesses
 to stdout. It is not a trusted checker; its cost histogram is not
 the complete real minimum-cost histogram. This is not required for
-proof replay. A fresh public-checkout replay has not yet been run.
+proof replay. [Public LeanChecker replay](https://github.com/zycxfyh/math-public/actions/runs/52513422060/job/162464677109) checked 3 catalogue declarations.
 See [verification](VERIFICATION.md) for the recorded native run.

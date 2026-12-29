@@ -10,11 +10,37 @@ lake exe cache get
 bash replay.sh
 ```
 
-The nine native Lean sources and build order retain their exact qualified bytes and original names. The driver checks the manifest and dependency pin before sequential compilation. The historical qualification used this exact toolchain; a fresh public-checkout replay has not yet been performed. See [verification](VERIFICATION.md) and [sanitized receipt](VERIFICATION.json).
+The nine native Lean sources and build order retain their exact qualified bytes and original names. The driver checks the manifest and dependency pin before sequential compilation. The [public kernel replay](https://github.com/zycxfyh/math-public/actions/runs/52513422060/job/162464677226) checked the nine catalogue declarations for this sufficiency result. See [verification](VERIFICATION.md) and [sanitized receipt](VERIFICATION.json).
+
+## Counterexamples from 646
+
+The [combined construction](threshold658/MIXED.md) gives a counterexample for
+every integer $s\ge646$. Use $215s$ edges when $3$ divides $s$ and $219s$
+otherwise. The [uniform 658 result](threshold658/README.md) still gives
+$219s$ for all residues starting at 658. For the combined theorem use
+`bash replay-646.sh` in `threshold658` or select
+`p070-connected-six/threshold658` in the [workflow](../../.github/workflows/lean.yml).
+
+## Manual replay of the historical thresholds
+
+The 1204, 936, 802, 648-mod-3 and 658 releases each ship a standalone
+`replay.sh`. In the selected directory, obtain the pinned dependencies
+with `lake exe cache get`, then run `bash replay.sh`. Each driver checks
+the source manifest, Lean commit and Mathlib revision. It uses a fresh
+temporary directory for objects, stops on the first failed compilation
+and rejects a missing object or an incomplete proof warning. No existing
+project objects are needed or overwritten. For kernel replay of the
+catalogue declarations, use the corresponding GitHub job.
+
+The original receipts record the manifests at publication. Their
+[original scripts and manifests](https://github.com/zycxfyh/math-public/tree/9f470dc2b3a95d6a3367e70ab9db2c97a5f6d0f0/lean/p070-connected-six)
+remain available at the archived revision. Only the checksum for
+`replay.sh` changed in each active source manifest. The proofs,
+build orders, patches and historical receipts are unchanged.
 
 ## Separate threshold strengthening (MIT derivative)
 
-[Threshold 2008 and stronger residue-specific sufficient bounds](threshold2008/README.md): seven exact modules (four unchanged MIT upstream, two modified, one new audit), prior nine Section 6 sufficiency sources unchanged. The combined P070 group now contains sixteen tracked native sources. This development has its own pinned replay and exact license, patch and attribution.
+[Threshold 2008 and stronger residue-specific sufficient bounds](threshold2008/README.md): seven exact modules (four unchanged MIT upstream, two modified, one new audit), prior nine Section 6 sufficiency sources unchanged. This first extension brought the two releases to sixteen sources. This development has its own pinned replay and exact license, patch and attribution.
 
 ## Subsequent threshold 1204
 

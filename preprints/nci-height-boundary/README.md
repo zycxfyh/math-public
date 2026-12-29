@@ -92,7 +92,10 @@ external evidence to this result.
 The original pinned sources are kept byte-identical, including any
 historical Draft comments; the final actual kernel evidence is documented
 above. No compiled objects, raw private logs, exports, or papers are
-included. A fresh replay in this public repository has not yet been run.
+included. The public workflow subsequently replayed both the
+[height-three](https://github.com/zycxfyh/math-public/actions/runs/52513422060/job/162464677040) and
+[height-four](https://github.com/zycxfyh/math-public/actions/runs/52513422060/job/162464677048)
+exports with Lean’s own kernel.
 
 Use the exact Lean toolchain installed through Elan. From the repository
 root, run the height-three core proof on its own:

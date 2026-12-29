@@ -1,7 +1,7 @@
 # Replay
 
 Native Lean 4.38.0-rc2, Mathlib b7808c32e98265187e4a9da8ff7380cebbf94efc.
-The 61 exact accepted local modules consist of the 19-module
+This group has 293 modules. The original 61 consisted of the 19-module
 codimension-one canonical-basis proof, a separate six-module
 codimension-two Suttles subquotient obstruction, and an eighteen-module
 arbitrary-ambient closed-field canonical-basis theorem when dim S <= 3,
@@ -16,9 +16,8 @@ lake exe cache get
 bash replay.sh
 ```
 
-The driver checks all 61 source hashes and the exact Mathlib pin, then
-compiles the accepted modules in dependency order. A fresh public
-checkout replay has not yet been performed. Exploratory uncompiled
+The driver checks the source hashes and the exact Mathlib pin, then
+compiles the accepted modules in dependency order. [Public LeanChecker replay](https://github.com/zycxfyh/math-public/actions/runs/52513422060/job/162464676923) checked 82 catalogue declarations. Exploratory uncompiled
 candidate sources, private logs and native objects are excluded.
 
 See [verification](VERIFICATION.md).

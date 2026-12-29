@@ -1,0 +1,52 @@
+name: Publication checks
+
+on:
+  pull_request:
+    paths:
+      - lean/formalization.yaml
+      - lean/p070-connected-six/threshold*/replay.sh
+      - .github/scripts/check_thresholds.py
+      - .github/workflows/release-checks.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publication-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Validate the catalogue against its pinned schema
+        run: |
+          schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+          grep -Fx "# yaml-language-server: \$schema=$schema" lean/formalization.yaml
+          curl -fsSL --retry 4 "$schema" -o "$RUNNER_TEMP/v0.4.schema.json"
+          echo "25ff6b25ca4511635aff4443cf20480c15e59dddf19591c730950b442ea54fce  $RUNNER_TEMP/v0.4.schema.json" | sha256sum -c -
+          if ! /usr/bin/python3 -c 'import jsonschema, yaml' 2>/dev/null; then
+            python3 -m pip install --only-binary=:all: --target "$RUNNER_TEMP/validation" jsonschema==4.25.1 PyYAML==6.0.3
+            export PYTHONPATH="$RUNNER_TEMP/validation"
+            validator=python3
+          else
+            validator=/usr/bin/python3
+          fi
+          "$validator" - "$RUNNER_TEMP/v0.4.schema.json" <<'PY'
+          import json, jsonschema, sys, yaml
+          from pathlib import Path
+          doc = yaml.safe_load(Path("lean/formalization.yaml").read_bytes())
+          jsonschema.validate(doc, json.loads(Path(sys.argv[1]).read_bytes()))
+          print(f"Validated {len(doc['sources'])} sources and {len(doc['status']['main_results'])} main results")
+          PY
+      - name: Exercise changed P070 replay scripts with the pinned compiler
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HOST_KIND: ${{ runner.environment }}
+          PYTHONPATH: ci
+        run: /usr/bin/python3 -B -u .github/scripts/check_thresholds.py

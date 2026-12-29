@@ -12,5 +12,4 @@ bash replay.sh
 Replay uses the 257 native source modules in the original
 successful BUILD_ORDER.txt, including the final original-definition
 bridge, and checks the source and dependency digests. Certificate
-data is in Lean sources. A fresh public-checkout replay has not yet
-been run. See [verification](VERIFICATION.md).
+data is in Lean sources. [Public LeanChecker replay](https://github.com/zycxfyh/math-public/actions/runs/52513422060/job/162464676926) checked 3 catalogue declarations. See [verification](VERIFICATION.md).

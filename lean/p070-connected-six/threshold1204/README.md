@@ -6,12 +6,14 @@ The seven versioned Lean source files include four byte-identical prior sources.
 
 Native `ConnectedEdgePartitions.exists_cubic_graph_without_partition_ge1204`: every integer s >= 1204 admits a finite simple cubic 3-vertex-connected, 3-edge-connected graph with exactly 267s edges and no original connected s-partition even allowing a smaller final part. The sufficient residue-specific thresholds are 1206, 1072 and 938 respectively modulo three. No claim of minimum. The three negative controls reject only the sufficient guard; they do not disprove other smaller counterexamples.
 
-With the original Lake package manifest pinned, obtain the official Mathlib cache and verify the exact projection before replay:
+Keep the pinned Lake manifest and obtain the official Mathlib cache. The driver verifies the checksums before compiling.
 
 ```sh
 lake exe cache get
-sha256sum -c SOURCE-SHA256SUMS.txt
 bash replay.sh
 ```
 
-See [native verification and scope](VERIFICATION.md), [independent axiom list](AXIOMS.txt), [sanitized receipt](VERIFICATION.json), [actual theorem source](Conjectures/ConnectedEdgePartitions.lean), and [native audit](ThresholdAudit.lean). 45 actual standard-three/subset/axiom-free reports, 26.8445 s accepted and 53.6206 s total (two genuine rejected diagnostic attempts retained privately), peak 2,056,132 KiB. No fresh public-checkout replay asserted, no private logs or compiled objects distributed.
+See [native verification and scope](VERIFICATION.md), [independent axiom list](AXIOMS.txt), [sanitized receipt](VERIFICATION.json), [actual theorem source](Conjectures/ConnectedEdgePartitions.lean), and [native audit](ThresholdAudit.lean). 45 actual standard-three/subset/axiom-free reports, 26.8445 s accepted and 53.6206 s total (two genuine rejected diagnostic attempts retained privately), peak 2,056,132 KiB. The original receipt excludes private logs and compiled objects.
+
+See the [manual driver and historical checksums](../README.md#manual-replay-of-the-historical-thresholds).
+[Public LeanChecker replay](https://github.com/zycxfyh/math-public/actions/runs/52513422060/job/162464677313) checked 4 catalogue declarations.

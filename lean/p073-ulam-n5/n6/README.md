@@ -30,6 +30,5 @@ The driver checks the SHA-256 of all 105 proof sources and exact
 dependency revision, then stages the exact source closure in a
 temporary build directory and compiles one module at a time in the
 recorded order. No new persistent core or second Mathlib dependency
-tree is introduced. The projected driver passed a shell syntax check
-and all 105 source digests plus the build-order digest were checked;
-fresh public replay was not run. See [native verification](VERIFICATION.md).
+tree is introduced. The [public kernel replay](https://github.com/zycxfyh/math-public/actions/runs/52513422060/job/162464677004)
+checks the five- and six-symbol catalogue declarations together. See [native verification](VERIFICATION.md).

@@ -27,6 +27,22 @@ GitHub-hosted Ubuntu VMs. The heavy entry point refuses local execution.
   or `p070-connected-six/threshold648-mod3`. A new PR revision supersedes the
   previous run. Select **fresh** for an explicit build from source.
 
+## Publication checks
+
+The [publication workflow](../.github/workflows/release-checks.yml) validates
+`lean/formalization.yaml` against the pinned v0.4 schema after checking the
+schema digest. In `sources`, choose an allowed relationship and explain
+`other` in a `note`. The separate `related_formalizations` list permits
+`builds-on`.
+
+The main proof jobs build directly from the sources. When the standalone
+[P070 threshold drivers](../lean/p070-connected-six/README.md#manual-replay-of-the-historical-thresholds)
+change, the publication job also invokes those scripts. They share a
+pinned Mathlib checkout and compile into isolated temporary directories.
+The job compares each build order and the individual audit declarations
+and axiom sets with the release records. A catalogue-only change skips
+these additional builds.
+
 ## Reusing compiled dependencies
 
 GitHub Actions restores one previous build archive per proof group. A
@@ -95,6 +111,11 @@ separate review. Job summaries show the group, counts and export size.
 
 With Python 3.11 or later and PyYAML, use `python -B -m unittest discover -s ci`
 and `python -B ci/catalog.py` from the repository root. Neither command starts
-Lean. When adding an independent proof group, include current source checksums,
+Lean. The driver regression tests use Bash with stub commands and exercise
+successful builds, a failure in the second module, incorrect pins, a changed
+source, a missing object and a proof warning. They also check that existing
+objects survive untouched.
+
+When adding an independent proof group, include current source checksums,
 a pinned toolchain and main results. Add new upstream revisions to
 [toolchain.py](toolchain.py) and verify the corresponding release digests.

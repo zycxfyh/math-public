@@ -59,8 +59,9 @@ false by `rfl`. The terminal theorems depend only on `propext`,
 `Classical.choice`, `Quot.sound`. The
 [verification receipt](../../lean/hughes-normal65-onset/VERIFICATION.md)
 gives exact source digests and audit scope, without private logs or host
-metadata. No new external checker or fresh public checkout replay has
-been run, and no Lean 4.38 validation of this exact archive is claimed.
+metadata. A subsequent [public replay](https://github.com/zycxfyh/math-public/actions/runs/52513422060/job/162464676920)
+used the Lean 4.35.0 kernel. This archive has no separate external
+checker or Lean 4.38 validation.
 
 To reproduce, obtain a disposable upstream checkout (do not use a
 working tree with personal modifications), the exact Elan toolchain, and
@@ -82,8 +83,8 @@ manifest is the dependency authority. The public overlay contains only
 445 verified Lean sources and the reproducibility instructions; neither
 the raw witness-generation data nor an external solver is required to
 check the proof. Follow [upstream setup](https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279)
-when dependencies are missing. This is the prior accepted build
-sequence, not a claim that the fresh public replay has already run.
+when dependencies are missing. The manual sequence uses the upstream checkout.
+The public job builds the reachable prerequisites directly.
 
 [Attribution and licensing](../../NOTICE.md).
 

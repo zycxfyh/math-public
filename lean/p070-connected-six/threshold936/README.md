@@ -4,4 +4,9 @@ Exact native Lean 4.35.0 (eb6cafb7290e8bd5f2937522d8d804f58f02bafc), Mathlib 56a
 
 Seven versioned Lean sources include four byte-identical prior sources, three modified; three inherited source/object modules reused and four actual dependent checks, incl. Graph rechecked to the same object. Exact original theorem `ConnectedEdgePartitions.exists_cubic_graph_without_partition_ge936`: every integer s>=936 admits a finite simple cubic 3-vertex-connected, 3-edge-connected graph with exactly 267s edges and no original connected s-partition, even with smaller final part. Sufficient residue bounds 804, 670, 938 respectively modulo 3; no first refutation or minimum claim. Guard failures concern only this sufficient condition.
 
-Replay with original Lake lock and pinned official Mathlib cache: `lake exe cache get`; `sha256sum -c SOURCE-SHA256SUMS.txt`; `bash replay.sh`. [Scope and actual verification](VERIFICATION.md), [axiom reports](AXIOMS.txt), [sanitized receipt](VERIFICATION.json), [terminal source](Conjectures/ConnectedEdgePartitions.lean), [native audit](ThresholdAudit.lean). 48 standard-three/subset/axiom-free reports, 29.6027s accepted, 75.7451s all including three rejected diagnostics retained privately, peak 2,049,588 KiB. No fresh public-checkout replay claim.
+[Scope and actual verification](VERIFICATION.md), [axiom reports](AXIOMS.txt), [sanitized receipt](VERIFICATION.json), [terminal source](Conjectures/ConnectedEdgePartitions.lean), [native audit](ThresholdAudit.lean). 48 standard-three/subset/axiom-free reports, 29.6027s accepted, 75.7451s all including three rejected diagnostics retained privately, peak 2,049,588 KiB.
+
+To rebuild this release, run `lake exe cache get` and then `bash replay.sh` in this directory.
+
+See the [manual driver and historical checksums](../README.md#manual-replay-of-the-historical-thresholds).
+[Public LeanChecker replay](https://github.com/zycxfyh/math-public/actions/runs/52513422060/job/162464677200) checked 3 catalogue declarations.

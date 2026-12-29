@@ -24,19 +24,18 @@ not an assumed finite order bound.
 
 ## Four deletion requirements
 
-For t=4, every graph of order at most ten under these matching
-and edge-minimality assumptions satisfies h(G)<=4, even without
-a nonbipartiteness assumption. Repeated or empty deletion sets are
-allowed. An explicit nonbipartite graph on thirteen vertices has
-h(G)>4. For even order every deletion set must be empty by matching
-parity; edge-minimality then leaves a matching, so h(G)=0. The additional independently checked native eleven-order proof now
-excludes every order through twelve, so thirteen is the exact minimum
-nonbipartite counterexample order. At least three pairwise nonisomorphic
-minimal counterexamples are verified. The exact greatest high-vertex
-counts at orders 5, 7, 9 and 11 are 1, 2, 3 and 4 respectively (both with
-and without the nonbipartite restriction). At order 13 the five-high
-construction is a lower bound only; no complete classification or
-upper bound of five is asserted.
+For four indexed tests, repeated and empty deletion sets are allowed.
+Matching parity forces every deletion set to be empty at even orders.
+Edge minimality then leaves a matching, so $h(G)=0$. The proofs through
+order eleven exclude every order below thirteen. The exact maxima of
+$h(G)$ at orders 5, 7, 9 and 11 are 1, 2, 3 and 4, respectively, with
+or without the nonbipartite restriction.
+
+The smallest nonbipartite counterexamples have **13 vertices**. At
+that order the [sharp maximum of five](#exact-maximum-five-high-degree-vertices-at-order-thirteen)
+holds even without assuming nonbipartiteness. The counterexamples form
+[three graph isomorphism classes](#exact-three-minimum-order-graph-classes)
+and [39 classes when the four tests keep their indices](#exact-39-ordered-root-minimum-counterexample-classes).
 
 The small-order proofs use native matching semantics and finite
 structural reductions. In the four-test extension through eight,
@@ -88,13 +87,13 @@ For arbitrary finite bipartite simple G with t>0 deletion tests of size at most 
 
 ## Exact four-marked-leaf-arm classification at order thirteen
 
-For any 13-vertex finite simple graph with four distinct marked singleton roots, every root a leaf whose unique neighbour has degree two, actual complement perfect matchings and original edge-minimality, and more than four high-degree vertices, the unique fixed-root isomorphism signature is a pairing of the four labels. There are exactly three pairings, all three realized by native nonbipartite graphs with exactly five high-degree vertices, and these constitute a single class up to root permutation. This is a complete result only for this leaf-arm subclass, not a classification of all thirteen-vertex minimum counterexamples.
+For any 13-vertex finite simple graph with four distinct marked singleton roots, every root a leaf whose unique neighbour has degree two, actual complement perfect matchings and original edge-minimality, and more than four high-degree vertices, the unique fixed-root isomorphism signature is a pairing of the four labels. There are exactly three pairings, all three realized by native nonbipartite graphs with exactly five high-degree vertices, and these constitute a single class up to root permutation. This step covers the leaf-arm subclass. The later classification includes the other configurations.
 
 - [Original four-arm classification and root relabeling](../../lean/lovasz-deletion-matchings/LovaszThirteenArmAudit.lean), [actual realizations](../../lean/lovasz-deletion-matchings/LovaszThirteenArmRealize.lean).
 
 ## Additional partial formal development (not a terminal dense bound)
 
-Six graph-independent reduced-mate modules verify a path-only or single even-even spanning chord replacement given the reduced-mate parity and noninterlacing hypotheses. Six native graph modules prove an alternating path, endpoint components, compression of third root matchings and conditional lifting of compatible replacements. Parity/noninterlacing transfer and the counting bridge remain open; no actual dense-edge upper bound or general h13 maximum follows yet. [Reduced mate](../../lean/lovasz-deletion-matchings/LovaszReducedSingleChord.lean), [native conditional lift](../../lean/lovasz-deletion-matchings/LovaszBoundaryLift.lean), [audit](../../lean/lovasz-deletion-matchings/LovaszBoundaryAudit.lean).
+Six graph-independent reduced-mate modules verify a path-only or single even-even spanning chord replacement given the reduced-mate parity and noninterlacing hypotheses. Six native graph modules prove an alternating path, endpoint components, compression of third root matchings and conditional lifting of compatible replacements. This approach left parity transfer and the counting bridge open. The later argument for the sharp bound at order thirteen uses a different reduction. [Reduced mate](../../lean/lovasz-deletion-matchings/LovaszReducedSingleChord.lean), [native conditional lift](../../lean/lovasz-deletion-matchings/LovaszBoundaryLift.lean), [audit](../../lean/lovasz-deletion-matchings/LovaszBoundaryAudit.lean).
 
 ## Universal two-unique-root bound and order-thirteen dense reduction
 
@@ -104,7 +103,7 @@ For a finite simple graph on n vertices with a finite distinct singleton test ro
 
 ## Exact maximum five high-degree vertices at order thirteen
 
-For an arbitrary finite simple graph on 13 vertices, use four indexed vertex-deletion tests, each of cardinality at most one, allowing empty and repeated deletion sets initially. Each test requires a Mathlib subgraph perfect matching whose vertex set is exactly the complement of that test. Assume that removing any actual edge destroys at least one of the same tests (the native edge-removal graph, not merely removal from one chosen matching). Then the number of vertices of degree at least three is at most five. Equality is attained by an explicitly verified non-bipartite witness. Combined with the prior minimum-order thirteen theorem, this establishes both minimum counterexample order 13 and exact maximum high-degree count five at that order. There is no connectedness, bipartiteness, distinct-root or non-bipartite premise in the upper theorem, no classification of all minimal-order graphs, and no order-independent upper bound.
+For an arbitrary finite simple graph on 13 vertices, use four indexed vertex-deletion tests, each of cardinality at most one, allowing empty and repeated deletion sets initially. Each test requires a Mathlib subgraph perfect matching whose vertex set is exactly the complement of that test. Assume that removing any actual edge destroys at least one of the same tests (the native edge-removal graph, not merely removal from one chosen matching). Then the number of vertices of degree at least three is at most five. Equality is attained by an explicitly verified non-bipartite witness. Combined with the prior minimum-order thirteen theorem, this establishes both minimum counterexample order 13 and exact maximum high-degree count five at that order. The upper theorem allows disconnected graphs, either bipartiteness status and repeated roots. It is specific to order thirteen. The next sections classify the extremizers.
 
 The previously qualified two-unique-root/dense reduction yields four distinct singleton roots, 18 edges and exactly one unique deletion test if there are at least six high-degree vertices. The new native proof derives forced-color saturation, three disjoint alternating 4-cycles, canonical dihedral color patterns, and a normalized stub-pairing domain covering every residual original graph. It checks 21,824 explicit matching words in 208 actual Lean kernel leaf slices, 25 branch aggregators and all_rows over the 135 possible pattern/central choices (110 empty root domains, 25 nonempty root domains, and 19 choices with actual rows). The words either give another matching for the unique root-zero test (20,576) or a matching avoiding a purported forced edge (1,248). The already verified word semantics and native normalization lift each checked word to an actual contradiction; no external matching search is needed during proof replay. The final fresh independent import includes both terminal statements and true positive/negative word controls. The prior dense-reduction and partial-development statements are historical scope snapshots, now superseded for this order-13 terminal question, not retroactively rewritten as standalone complete proofs.
 

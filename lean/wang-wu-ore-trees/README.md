@@ -15,5 +15,5 @@ leanexport, nanoda_bin and con-ron tools; the historical audit
 driver regenerates the eight-declaration proof closure locally under
 .lake/audit. No raw proof export or previous run files are included.
 
-The fresh public-checkout replay has not yet been performed.
+[Public LeanChecker replay](https://github.com/zycxfyh/math-public/actions/runs/52513422060/job/162464677094) checked 8 catalogue declarations.
 See [verification](VERIFICATION.md).

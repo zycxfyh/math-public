@@ -26,5 +26,5 @@ pin and source digests, then compiles the native modules with a
 single Lean process per module. The earlier qualification used
 separately compiled base objects; this driver requalifies those
 sources rather than demanding coincidentally identical object files.
-A fresh public checkout replay has not yet been performed.
+[Public LeanChecker replay](https://github.com/zycxfyh/math-public/actions/runs/52513422060/job/162464676917) checked 61 catalogue declarations.
 See [verification](VERIFICATION.md).

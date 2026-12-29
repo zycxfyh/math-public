@@ -6,4 +6,10 @@ The native terminal `ConnectedEdgePartitions.exists_cubic_graph_without_partitio
 
 Original Davis/Claude construction, formalized by Hossain/Claude at upstream commit 27a25a7c8ba67ad65224e7c9cd0cb7f1d24b3b16; exact original [MIT license](LICENSE), [historical complete attribution](../threshold802/prior2008-UPSTREAM_PROVENANCE.md), [upstream source hashes](../threshold802/UPSTREAM_SHA256SUMS.txt) and preceding patches retained via the immutable prior versions. [Exact 802-to-648 modular patch](PATCH-802-TO-648-MOD3.diff). Twelve versioned Lean files, six byte-identical prior sources, five revised, one additional. Two inherited proof objects reused and ten actual accepted checks. See [scope](VERIFICATION.md), [actual receipt](THRESHOLD648-MOD3-RECEIPT.json), [actual native audit](ThresholdAudit.lean) and [53 raw axiom reports](AXIOMS.txt), only standard three/subsets/none.
 
-Replay with the pinned Lake manifest and official Mathlib cache: `lake exe cache get`, `sha256sum -c SOURCE-SHA256SUMS.txt`, `bash replay.sh`. Historical module/source comments are not claims about the new size. No fresh public-checkout replay; rejected diagnostics and objects retained privately.
+Historical module/source comments are not claims about the new size.
+
+To rebuild this release, run `lake exe cache get` and then `bash replay.sh` in this directory.
+
+See the [manual driver and historical checksums](../README.md#manual-replay-of-the-historical-thresholds).
+[Public LeanChecker replay](https://github.com/zycxfyh/math-public/actions/runs/52513422060/job/162464677014) checked 3 catalogue declarations.
+The [combined 646 result](../threshold658/MIXED.md) varies the edge count by residue.

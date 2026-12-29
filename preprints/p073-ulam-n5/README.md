@@ -1,4 +1,12 @@
-# Five-symbol Ulam anticodes outside lifted balls
+# Five- and six-symbol Ulam anticodes outside lifted balls
+
+For diameter at most two, excluding containment in any lifted ball gives
+maximum size **18** for five symbols and **24** for six. In each case
+the extremizers form four classes under symbol relabeling. There are
+[180 labeled five-symbol families](#complete-extremizer-classification)
+and [480 labeled six-symbol families](#six-symbol-extension).
+
+## Five-symbol bound
 
 A family of permutations of five symbols is an anticode of diameter
 at most two when every pair has a common subsequence of length at
@@ -8,7 +16,7 @@ with each member sharing a subsequence of length at least four.
 These are precisely the two lifted-ball parameter choices with
 free-symbol count plus twice the radius equal to two.
 
-The exact maximum for anticodes contained in neither type of lifted
+For five symbols the exact maximum for anticodes in neither type of lifted
 ball is **18**. The upper bound in fact needs only exclusion of
 cylinders: every five-symbol anticode of diameter at most two has
 at most eighteen members or lies in a cylinder. A verified
@@ -34,7 +42,8 @@ a specified order, with at least two of the other three preceding
 the first fixed symbol. Their Section 6 asks for the exact
 maximum and characterization outside lifted balls. The matching
 upper bound above, and the direct verification of exclusion from
-both types, concern only n=5,d=2.
+both types in this section concern n=5,d=2. The six-symbol proof below
+uses its own certificate.
 
 Pat Devlin and Leo Douhovnikoff,
 [Diametric problem for permutations with the Ulam metric
@@ -42,8 +51,14 @@ Pat Devlin and Leo Douhovnikoff,
 JCTA 212 (2025), 106002, report direct computations for unrestricted
 anticodes (arXiv Section 5). That is a different family from the one with
 all lifted balls excluded here. The complete non-lifted-ball extremizer classification for n=5,d=2
-is given below. The general n,d problem is not resolved here;
-no novelty priority is asserted.
+is given below.
+
+A [related note of 26 December 2026](https://www.transoperability.com/research/1396/)
+([version 1.0.1](https://doi.org/10.5281/zenodo.25653226)) asks whether
+the maximum is $6(n-2)$ for all $n \ge 5$ and describes a proposed
+classification for $n \ge 6$. The proofs here establish the two
+specified sizes independently of that computation. The general
+question remains open here. No priority is claimed.
 
 ## Formal proof
 
@@ -92,10 +107,9 @@ enumerating the whole power set of permutations.
 - [Exact orbit sizes and incidence proof](../../lean/p073-ulam-n5/UlamOrbitCount.lean)
 - [Independent original classification audit](../../lean/p073-ulam-n5/AuditUlamClass.lean)
 
-The source version includes the original 56 and 21 new verified
-modules, with one combined pinned replay order. The exact finite
-maximum and extremizer classification resolve the first open
-problem of Sun, Zhao and Ge, Section 6, for (n,d)=(5,2) only.
+The five-symbol release contains 56 original and 21 additional verified
+modules in one pinned replay order. It answers the first question of
+Sun, Zhao and Ge, Section 6, for (n,d)=(5,2).
 
 ## Technical preprint
 

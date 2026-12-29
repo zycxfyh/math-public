@@ -4,6 +4,8 @@ For all m ≥ 2 and finite real p ≥ 3 see the [three-part formula](THREEPOWER.
 [Lean graph theorem](ProfilePowerGraph.lean) and [integer calculator](check_three.py).
 The [additional checksum list](THREEPOWER-SHA256SUMS) includes all 62 source modules.
 
+[Public LeanChecker replay](https://github.com/zycxfyh/math-public/actions/runs/52535328084/job/162539163181) checked 59 catalogue declarations.
+
 ## Earlier releases
 
 Exact native Lean 4.35.0 (eb6cafb7290e8bd5f2937522d8d804f58f02bafc), Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. This is the full exact source-only projection, including original pinned replay, source manifest and independent finite-DP comparison script. To prepare an exact Lake project in this directory:
@@ -16,7 +18,7 @@ export MATHLIB_PROJECT="$PWD"
 bash replay.sh
 ```
 
-The replay checks the exact native Lean and Mathlib pin and source manifest; historical native qualification is verified, not a fresh public checkout replay. The optional source script `node verify-profile.mjs` verifies a bounded exact-integer DP comparison, not the mathematical proof. See [scope and exact result](SCOPE.md), [verification](VERIFICATION.md) and [sanitized receipt](VERIFICATION.json).
+The replay checks the exact native Lean and Mathlib pin and source manifest for the original nine modules. The optional source script `node verify-profile.mjs` verifies a bounded exact-integer DP comparison, not the mathematical proof. See [scope and exact result](SCOPE.md), [verification](VERIFICATION.md) and [sanitized receipt](VERIFICATION.json).
 
 ## Analytic increment (20 native modules overall)
 
@@ -26,7 +28,7 @@ The original nine-module archive, source manifest and replay remain unmodified. 
 bash ANALYTIC-REPLAY.sh
 ```
 
-It verifies the nine prior source hashes and all original increment members, then compiles the eleven increment modules in the recorded order. [Analytic scope and proof](ANALYTIC-SCOPE.md), [sanitized increment qualification](ANALYTIC-VERIFICATION.json), [combined source manifest](COMBINED-SOURCE-SHA256SUMS). Read the original source and increment manifests separately for replay. No fresh public-checkout replay is claimed.
+It verifies the nine prior source hashes and all original increment members, then compiles the eleven increment modules in the recorded order. [Analytic scope and proof](ANALYTIC-SCOPE.md), [sanitized increment qualification](ANALYTIC-VERIFICATION.json), [combined source manifest](COMBINED-SOURCE-SHA256SUMS). Read the original source and increment manifests separately for replay.
 
 ## Real-power increment (27 native modules overall)
 
@@ -36,19 +38,19 @@ Seven further modules prove the exact finite candidate formula and attained extr
 bash REALPOWER-REPLAY.sh
 ```
 
-The original twenty source and object digests are preserved, and the seven new modules have their own exact original archive manifest and replay. [Real-power mathematical scope](REALPOWER-SCOPE.md), [sanitized qualification](REALPOWER-VERIFICATION.json), [combined source manifest](COMBINED-SOURCE-SHA256SUMS). For arbitrary real p the min/max comparisons in the finite formula are mathematical, not an executable comparison oracle; for positive integer p the natural-number computation has fully proved cast equivalence. No general triangle-free or infinity-norm theorem claimed here. Fresh public-checkout replay not performed.
+The original twenty source and object digests are preserved, and the seven new modules have their own exact original archive manifest and replay. [Real-power mathematical scope](REALPOWER-SCOPE.md), [sanitized qualification](REALPOWER-VERIFICATION.json), [combined source manifest](COMBINED-SOURCE-SHA256SUMS). For arbitrary real p the min/max comparisons in the finite formula are mathematical, not an executable comparison oracle; for positive integer p the natural-number computation has fully proved cast equivalence. No general triangle-free or infinity-norm theorem claimed here.
 
 ## Saturation increment (35 native modules overall)
 
 For the original finite bipartite balanced-partition problem, all real finite p>=1, m>=2, k>=1 with k>=m−2, the exact attained maximum is independent of k: it is the maximum over integer 0<=b<m of min(b w,F(b)), where w=(m−1)^p and F(b)=[b(m−b)]^p. The center ceiling F(floor(m/2)) holds in this saturated range exactly when F(floor(m/2))<=ceil(m/2)w; the same inequality suffices for every positive k. For m>=4 this is equivalent to the stated logarithmic threshold on p. For integer p>=1 a certified binary midpoint search gives the exact powered value using at most logarithmically many predicate evaluations (not a bit-complexity bound); arbitrary-real comparisons remain a mathematical finite formula. For fixed real p>=2, the explicit normalized powered bound 1−1/D<=C/((m−1)w)<=1 holds for integer D>=1 and m>=64D² in the saturated range. This is not a fixed-k limit or general triangle-free theorem.
 
-Given the exact previous base replays, use `bash SATURATION-REPLAY.sh`. [Mathematical scope](SATURATION-SCOPE.md), [sanitized qualification](SATURATION-VERIFICATION.json), [combined source manifest](COMBINED-SOURCE-SHA256SUMS). No fresh public-checkout replay asserted.
+Given the exact previous base replays, use `bash SATURATION-REPLAY.sh`. [Mathematical scope](SATURATION-SCOPE.md), [sanitized qualification](SATURATION-VERIFICATION.json), [combined source manifest](COMBINED-SOURCE-SHA256SUMS).
 
 ## Fixed three-part high-power phase (43 proof modules, additional fresh audit source)
 
 Fixed three-part bipartite problem (k=3), real finite p>=6. Let f(x)=[x(1−x)]^p, α=3^(1/p), σ=(9−3α)/(9−α), q=floor(m/4), T=3q. For smaller shore a<=T actual minimum equals min(rounded-three B(a), single S(a)). Endpoint and central cap gates ensure the exact global maximum on two adjacent crossing shores. The explicit sufficient large-m conditions m>=8, 1<=(1/4−σ/3)m, 5p/m<=f(σ)−2f(1/4) are nonvacuous for fixed p>=6 and give exact two-neighbor reduction and absolute normalized powered error |C/(m²)^p−f(σ)|<=3p/m, with the actual epsilon theorem. The exact m=24,p=6 central-shore minimum exceeds the two-neighbor outer candidate, so the finite gate is essential; this is not an assertion of that central shore’s global maximality. The result is not an optimal threshold in p, not all finite m, not general triangle-free, and not the same error bound for the unpowered norm.
 
-Given the exact previous four base replays, use `bash K3SIX-REPLAY.sh`. It checks the complete final source archive manifest, compiles eight actual accepted modules, and checks the independent K3SixFreshAxiomAudit.lean without writing an object. The archived run-k3six.sh is historical host-specific provenance, and K3SIX-CANDIDATE-SHA256SUMS records pre-correction candidate hashes, not the replay manifest. Use only K3SIX-SHA256SUMS for final inputs. [Scope](K3SIX-SCOPE.md), [sanitized qualification](K3SIX-VERIFICATION.json), [combined 43-object source manifest](COMBINED-SOURCE-SHA256SUMS). No fresh public-checkout replay asserted.
+Given the exact previous four base replays, use `bash K3SIX-REPLAY.sh`. It checks the complete final source archive manifest, compiles eight actual accepted modules, and checks the independent K3SixFreshAxiomAudit.lean without writing an object. The archived run-k3six.sh is historical host-specific provenance, and K3SIX-CANDIDATE-SHA256SUMS records pre-correction candidate hashes, not the replay manifest. Use only K3SIX-SHA256SUMS for final inputs. [Scope](K3SIX-SCOPE.md), [sanitized qualification](K3SIX-VERIFICATION.json), [combined 43-object source manifest](COMBINED-SOURCE-SHA256SUMS).
 
 ## Exact cubic fixed-three central tail (52 proof modules, two fresh independent audit sources)
 

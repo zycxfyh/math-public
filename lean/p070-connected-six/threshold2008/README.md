@@ -10,4 +10,4 @@ lake exe cache get
 bash replay.sh
 ```
 
-If preparing a new dependency checkout, obtain the pinned Mathlib first (the exact upstream lake-manifest is retained) and its cache. A fresh public-checkout replay has not been performed. Historical accepted native proof and [sanitized verification](VERIFICATION.json) are exact. No source outside this dependency projection or compiled objects and private logs are distributed.
+If preparing a new dependency checkout, obtain the pinned Mathlib first (the exact upstream lake-manifest is retained) and its cache. [Public LeanChecker replay](https://github.com/zycxfyh/math-public/actions/runs/52513422060/job/162464677112) checked 7 catalogue declarations. Historical accepted native proof and [sanitized verification](VERIFICATION.json) are exact. No source outside this dependency projection or compiled objects and private logs are distributed.

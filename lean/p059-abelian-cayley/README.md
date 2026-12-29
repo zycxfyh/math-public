@@ -8,7 +8,7 @@ lake exe cache get
 bash replay.sh
 ```
 
-The script checks exact source/license/NOTICE bytes and current Mathlib/Lean pin, repairs only missing official additive cache objects with exact package sources, then builds the eight upstream files and thirty-seven accepted research sources. This public replay recipe was assembled from the actual qualified native dependency and build order; no fresh public checkout replay is claimed.
+The script checks exact source/license/NOTICE bytes and current Mathlib/Lean pin, repairs only missing official additive cache objects with exact package sources, then builds the eight upstream files and thirty-seven accepted research sources. [Public LeanChecker replay](https://github.com/zycxfyh/math-public/actions/runs/52513422060/job/162464676941) checked 53 catalogue declarations.
 
 Let G be a finite additive Abelian group, D an inverse-closed generating set of elements with 0 not in D and x != -x for every x in D. The actual native SimpleGraph has vertices G, adjacency y-x in D, degree |D|. There is a translation-invariant orientation with exactly one direction on each edge and a directed walk of length l between each ordered pair, satisfying l*(degree(x)+1)<3*|G|. Consequently its shortest directed path diameter is at most floor((3|G|-1)/(|D|+1)), strictly below the real number 3|G|/(|D|+1). Every valid generating inverse-pair splitting A containing zero with A intersect -A = {0} gives the same walk bound for the symmetric Cayley graph defined by A union -A. Finite total order produces such an A from D. No Hamiltonian hypothesis is needed in this subclass. No noncommutative, involution-generator or general graph claim.
 

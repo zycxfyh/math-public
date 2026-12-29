@@ -3263,6 +3263,76 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: WildRamseySandwich.sandwich_of_log_equivalence
+    file: p062-wild-matching-stability/WildRamseySandwich.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyPolySandwich.poly_log_equivalence
+    file: p062-wild-matching-stability/WildRamseyPolySandwich.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyPolySandwich.sandwich_poly_pointwise
+    file: p062-wild-matching-stability/WildRamseyPolySandwich.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseySandwichAudit.mixed_pointwise_original
+    file: p062-wild-matching-stability/WildRamseySandwichAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseySandwichAudit.mixed_not_full_diamond_amalgam
+    file: p062-wild-matching-stability/WildRamseySandwichAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseySandwichAudit.mixed_no_apex
+    file: p062-wild-matching-stability/WildRamseySandwichAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseySandwichFinalAudit.compose_poly_bounds
+    file: p062-wild-matching-stability/WildRamseySandwichFinalAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseySandwichFinalAudit.sandwich_poly_two_step
+    file: p062-wild-matching-stability/WildRamseySandwichFinalAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseySandwichFinalAudit.amalgam_leaf_subgraph_pointwise
+    file: p062-wild-matching-stability/WildRamseySandwichFinalAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseySandwichFinalAudit.mixed_through_additive_supergraph
+    file: p062-wild-matching-stability/WildRamseySandwichFinalAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

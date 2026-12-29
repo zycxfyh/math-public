@@ -1,0 +1,56 @@
+{
+  "pin": {
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "source_archive_sha256": "339d52011da9f29ece73541b0f5fa60c5376adcbcbb4065a2835c483ce3bd774",
+  "full_archive_sha256": "3a20ba715ffcb4a6fab7f5aa0eaa88c7be33db5dbcec93364600a4c7956a0c8f",
+  "original_receipt_sha256": "1d06d361c7058c2c61ce868be924409028764b61d3a8cd246a1121d8dafe15ae",
+  "scope": "For genuine injective graph-copy embeddings H into G into F, not necessarily induced, if H has an edge, its original wild/ordinary log ratio tends to one and log R_H/log R_F tends to one, the original pointwise ratio for G tends to one. This is a conditional logarithmic sandwich with no structural assumption on G. Actual original thresholds are used at n+1 colours. A sufficient log-equivalence condition is a genuine copy H into F with R_F(n)<=c*(n+1)^d*R_H(n) for fixed natural c>0,d and actual exponential seed lower 2^n+1<=R_H(n). Native composition of two arbitrary such ordinary comparisons multiplies constants, adds exponents. The explicit same-palette structural mixed, leaf and universal-role transfer are applications. Not all of the original conjecture.",
+  "prior_reused_module_count": 30,
+  "prior_manifest_sha256": "a72a3707c4dd670e95b2f3c9baf3f6d217fd5d82bff47f8d448dedf96b2a7234",
+  "prior_universal_full_sha256": "71f7050e33638ece36962f22eeed4904270f3801c8538e64e91577b296001da3",
+  "prior_additive_full_sha256": "f03183e4c4d2962581b867d97ba7f9e1c44fd5fe613e4044a1d78436cb78a229",
+  "axiom_reports": 23,
+  "independent_audit_reports": 10,
+  "elapsed_s": 11.866,
+  "peak_rss_bytes_sampled": 2678947840,
+  "modules": {
+    "WildRamseySandwich": {
+      "exit": 0,
+      "seconds": 3.019,
+      "source_sha256": "fc9b6398ff1032c710160c085e7f56c71b9ec87c3403aafa7bd476ee79542adc",
+      "object_sha256": "119dc59576a9c60fdb9ee3df9bd556a754d8c4641a1b9c9fe74fe89ff6ed7e4e",
+      "log_sha256": "1a1195697402f20c08ace03cd8cc052dc4f42543ecc997eb079347e804af7016",
+      "receipt_sha256": "071c08abb50377e329a137a90b0584e94d51adad904ccfbc90fdb5c6dcd2873b",
+      "axiom_reports": 4
+    },
+    "WildRamseyPolySandwich": {
+      "exit": 0,
+      "seconds": 3.016,
+      "source_sha256": "5f43acc4f5e679031c186e823a07d20ab2976ac46fc97b52a721e2f2a368d43f",
+      "object_sha256": "134ae01fb9f6cc4971f984b62186909e9e1bf32246156d5a322207990062e438",
+      "log_sha256": "369ae3de55ed56251f3894dafa0b85b9c4dc8d6f6b0425499c62577c6d274cbf",
+      "receipt_sha256": "96f22426ff7faf1c9efe3b4934fdfc6af2f9b55d5ec22db3b6a45730d282c7bb",
+      "axiom_reports": 2
+    },
+    "WildRamseySandwichAudit": {
+      "exit": 0,
+      "seconds": 3.22,
+      "source_sha256": "3917eeb5ac5edf3a139d0933e510532e868531923f9e7d05bea1b7d12a769078",
+      "object_sha256": "5a3f7bc25df3aad5e74a6a8581efbf01ce37e55cffc7d58ba6f642167b41d5a1",
+      "log_sha256": "a113a8e3d736311303449c79cfe452abccdcca059c547e283dc7b587eb0843fa",
+      "receipt_sha256": "912df1921ba7c873bc55f8beeed6ff47d2b20fe41c19030b0ecd22410744f8a6",
+      "axiom_reports": 7
+    },
+    "WildRamseySandwichFinalAudit": {
+      "exit": 0,
+      "seconds": 2.611,
+      "source_sha256": "4db5ec219fbc5bcf188db41c4580ebc5b0d4ee00266a29a0319606c6e54160cc",
+      "object_sha256": "9103003763d9bfcccd5698723ae05c5116aa56e1a0fabb7ddd1e0973c93cd0dc",
+      "log_sha256": "e7306ba1bb65696602f7e2446c0d5b145e735d9226a71ea6fdf48867f424c31b",
+      "receipt_sha256": "29b5de238ee20e843acdc88caa79b8489e15b4330ed051e7223fbdf34a30df92",
+      "axiom_reports": 10
+    }
+  }
+}

@@ -31,3 +31,7 @@ WildRamseyUniversalAudit.lean
 WildRamseyDeletionCompose.lean
 WildRamseyDeletionComposeFinal.lean
 WildRamseyDeletionComposeAudit.lean
+WildRamseySandwich.lean
+WildRamseyPolySandwich.lean
+WildRamseySandwichAudit.lean
+WildRamseySandwichFinalAudit.lean

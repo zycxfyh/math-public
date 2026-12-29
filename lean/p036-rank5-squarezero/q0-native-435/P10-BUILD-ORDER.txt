@@ -53,3 +53,9 @@ P10SharpFieldOrbit2
 P10SharpFieldOrbit3
 P10SharpFieldResult
 P10SharpFieldAudit
+P10SharpQuotientTransfer
+P10SharpQuotientProjection
+P10SharpQuotientMap
+P10SharpQuotientObserve
+P10SharpQuotientResult
+P10SharpQuotientAudit

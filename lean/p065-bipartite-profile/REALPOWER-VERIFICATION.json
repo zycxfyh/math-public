@@ -1,0 +1,129 @@
+{
+  "scope": "all finite real p>=1, all positive k,m, bipartite graph maximum and exact norm; integer p exact arithmetic; positive extremizers complete",
+  "pin": {
+    "Lean": "4.35.0",
+    "Mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "modules": [
+    {
+      "module": "ProfileRealPower",
+      "elapsed_s": 5.182,
+      "peak_rss_kib": 2876872,
+      "exit": 0,
+      "source_sha256": "0a7262908c8e3abae7bb14465519dad5f4ed7f82f9e608b022e6a86d163280d3",
+      "olean_sha256": "68065da4af44242a73963946f01ec5e86cf1bda9d539772afadd3337af78e33e",
+      "log_sha256": "705d32993d292dbf41c6e9422bc5bceb622ceb3bd203957f3c5aca90f6d94e74"
+    },
+    {
+      "module": "ProfileRealPowerQuota",
+      "elapsed_s": 4.228,
+      "peak_rss_kib": 2883132,
+      "exit": 0,
+      "source_sha256": "8943c5b5cdaa5b2ca1cb3b34683659039ffd282919340a5e4788ba6ef6be4818",
+      "olean_sha256": "0ed8bd180c39841e09f7f2e9840c65b3dd8a58605c929ac485b693512fee39cd",
+      "log_sha256": "f5ec6abb5f88d4205c1848a166899528fd9ea8438324f000f7846b9fe8ef256f"
+    },
+    {
+      "module": "ProfileRealPowerFormula",
+      "elapsed_s": 6.285,
+      "peak_rss_kib": 2886280,
+      "exit": 0,
+      "source_sha256": "95536e2ac1df5df83d50e2e35ff885d310d0062e0285579e4165bd2f8f945a39",
+      "olean_sha256": "9ad760fb2c3c50f5aa982878bae153f0b05517dd8369a28a04b1a96e909cf8ae",
+      "log_sha256": "f68b8d542fd070d6ff438d3eda59f996de2f5a6e17e145de89db5d2815940231"
+    },
+    {
+      "module": "ProfileRealPowerNative",
+      "elapsed_s": 3.425,
+      "peak_rss_kib": 2876396,
+      "exit": 0,
+      "source_sha256": "087416ab1175745cf2915ec2a061d5b04f5eb647cdddbc8fae5653890890aff1",
+      "olean_sha256": "fb732c988b48927b4f37a03439d595ecdde3907c916f1d67e7484b1334f115e2",
+      "log_sha256": "d99423b70601cdf2ecfa37542aa2d1178635507a5f68416a3073d3a7b8c627d6"
+    },
+    {
+      "module": "ProfileRealPowerInteger",
+      "elapsed_s": 2.575,
+      "peak_rss_kib": 2859904,
+      "exit": 0,
+      "source_sha256": "4054943d0ece1373a134e66811673ba361de59745559fac02abe96e58a344ae0",
+      "olean_sha256": "6ffa4439af4a036095f7ace1f6f1127e5a4c192c82ebd154c973a76cb9761375",
+      "log_sha256": "64acae36e5799798734fce85a353a244adb555898cfa39a804a1b7e68e1e33d0"
+    },
+    {
+      "module": "ProfileRealPowerNorm",
+      "elapsed_s": 3.274,
+      "peak_rss_kib": 2870456,
+      "exit": 0,
+      "source_sha256": "67764734511bd00d68c6cc285939e9e9e4e9b9447fe9cce0f2274788da8cb1f2",
+      "olean_sha256": "daa87269048184e0932ad14d81da2614369f5568159e82edfd92b78c90620f0d",
+      "log_sha256": "2f966fafab060ac472efa5e2f2fb974edf9392e647811c0ce5fc47a250d9788c"
+    },
+    {
+      "module": "IndependentRealPowerAudit",
+      "elapsed_s": 2.723,
+      "peak_rss_kib": 2854516,
+      "exit": 0,
+      "source_sha256": "09eaabb24ccffc5e03097cf899c6a7565591260abda6cbf70b6406ca48285ff5",
+      "olean_sha256": "6ab35e1b3a5b8bb8d9ef9a61ddcca8f87c802415d9981e2d3cb2e6aff38e4e0c",
+      "log_sha256": "695950c493ca89e1c5ea1197977ad6b195f6c06f7bfd967b1b097f8e48c6e766"
+    }
+  ],
+  "old_sources_objects_restored_and_verified": 40,
+  "old_recompiled": 0,
+  "official_cache_missing_restored": 123,
+  "official_cache_already_decompressed": 2302,
+  "wall_s_total_accepted": 27.692,
+  "peak_rss_kib": 2886280,
+  "audit_reports": 31,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "negative_controls": 3,
+  "positive_integer_controls": 3,
+  "actual_graph_controls": [
+    "p=3, K4,14, balanced bisection minimum powered 5488",
+    "p=3/2, K2,7, balanced tripartition"
+  ],
+  "auxiliary": {
+    "powers": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "k": [
+      1,
+      8
+    ],
+    "m": [
+      1,
+      18
+    ],
+    "rows": 37800,
+    "transitions": 392112,
+    "candidateRows": 292354,
+    "discrepancies": [],
+    "noExceptionCounterexample": {
+      "p": 1,
+      "k": 3,
+      "m": 4,
+      "a": 6,
+      "dp": "4",
+      "allTailBalanced": "6"
+    },
+    "wall_ms": 148
+  },
+  "audit_sha256": "695950c493ca89e1c5ea1197977ad6b195f6c06f7bfd967b1b097f8e48c6e766",
+  "source_archive_sha256": "940e037e55a5725199095c1a8909020031268d109851f67d7581d7a33b1462f8",
+  "full_archive_sha256": "634e6b44c2237791a97d0efd2655afb5f555af3f065b4ad1f6a0c058c36c6083",
+  "original_receipt_sha256": "5250ef7667ddeffa6c52ce7e31eab74073e22e05d61daca8eb3883bf67badddb",
+  "source_manifest_sha256": "1b3bfea55ed66994c388db8d32fd56da49cba224118bd414d8c8fb3c855ec20c",
+  "full_manifest_sha256": "3882b39ff6a72b3f980e5ee6c93d047d03346ed8c88d045cc918d1f5c2779c3c",
+  "failed_lean_diagnostics": 9,
+  "prelaunch_failure_no_lean": 1
+}

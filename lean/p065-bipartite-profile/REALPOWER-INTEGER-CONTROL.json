@@ -1,0 +1,31 @@
+{
+  "powers": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "k": [
+    1,
+    8
+  ],
+  "m": [
+    1,
+    18
+  ],
+  "rows": 37800,
+  "transitions": 392112,
+  "candidateRows": 292354,
+  "discrepancies": [],
+  "noExceptionCounterexample": {
+    "p": 1,
+    "k": 3,
+    "m": 4,
+    "a": 6,
+    "dp": "4",
+    "allTailBalanced": "6"
+  },
+  "wall_ms": 148
+}

@@ -3957,6 +3957,69 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: SparsePartition.RealPower.delta_nonincrease_propagates
+    file: p065-bipartite-profile/ProfileRealPower.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.exact_minimum
+    file: p065-bipartite-profile/ProfileRealPowerFormula.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.native_minimum
+    file: p065-bipartite-profile/ProfileRealPowerNative.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.linear_candidate_bound
+    file: p065-bipartite-profile/ProfileRealPowerNative.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.original_bipartite_maximum
+    file: p065-bipartite-profile/ProfileRealPowerNative.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.minimumNat_cast
+    file: p065-bipartite-profile/ProfileRealPowerInteger.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.maximumNat_cast
+    file: p065-bipartite-profile/ProfileRealPowerInteger.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.original_norm_maximum
+    file: p065-bipartite-profile/ProfileRealPowerNorm.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.norm_extremizer_complete
+    file: p065-bipartite-profile/ProfileRealPowerNorm.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

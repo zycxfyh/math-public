@@ -2851,6 +2851,76 @@ status:
     - propext
     - choice
     - Quot.sound
+  - declaration: LovaszMin.OrderedRoot.standard_root_action
+    file: lovasz-deletion-matchings/LovaszOrderedRootAction.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - choice
+    - Quot.sound
+  - declaration: LovaszMin.OrderedRoot.card_root_group0
+    file: lovasz-deletion-matchings/LovaszOrderedRootGroups.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - choice
+    - Quot.sound
+  - declaration: LovaszMin.OrderedRoot.card_root_group1
+    file: lovasz-deletion-matchings/LovaszOrderedRootGroups.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - choice
+    - Quot.sound
+  - declaration: LovaszMin.OrderedRoot.card_root_group2
+    file: lovasz-deletion-matchings/LovaszOrderedRootGroups.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - choice
+    - Quot.sound
+  - declaration: LovaszMin.OrderedRoot.quotient_group_counts
+    file: lovasz-deletion-matchings/LovaszOrderedRootGroups.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - choice
+    - Quot.sound
+  - declaration: LovaszMin.OrderedRoot.same_type_iff_coset
+    file: lovasz-deletion-matchings/LovaszOrderedRootRepresentatives.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - choice
+    - Quot.sound
+  - declaration: LovaszMin.OrderedRoot.represented_iso_iff
+    file: lovasz-deletion-matchings/LovaszOrderedRootRepresentatives.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - choice
+    - Quot.sound
+  - declaration: LovaszMin.OrderedRoot.card_ordered_class
+    file: lovasz-deletion-matchings/LovaszOrderedRootRepresentatives.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - choice
+    - Quot.sound
+  - declaration: LovaszMin.OrderedRoot.native_ordered_cover
+    file: lovasz-deletion-matchings/LovaszOrderedRootNative.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - choice
+    - Quot.sound
+  - declaration: LovaszMin.OrderedRoot.exact_ordered_minimum_classes
+    file: lovasz-deletion-matchings/LovaszOrderedRootNative.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

@@ -1203,3 +1203,9 @@ LovaszExactFiveSlotIso.lean
 LovaszExactFiveIsoFinal.lean
 LovaszExactFiveOriginalFinal.lean
 LovaszExactFiveIndependentAudit.lean
+LovaszOrderedRootGeometry.lean
+LovaszOrderedRootAction.lean
+LovaszOrderedRootGroups.lean
+LovaszOrderedRootRepresentatives.lean
+LovaszOrderedRootNative.lean
+LovaszOrderedRootIndependentAudit.lean

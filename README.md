@@ -55,7 +55,7 @@ included.
 
 ## Ninth result
 
-- [Vertex-deletion perfect matchings](preprints/lovasz-deletion-matchings/README.md): exact minimum seven for three tests, complete three-root basis classification, and four tests have exact minimum counterexample order thirteen; exactly three graph isomorphism classes at that order with roots preserved up to permutation and exact maximum five high-degree vertices, with sharp high-vertex counts at orders 5, 7, 9 and 11. For bipartite r=1, exact all-order high counts and a full basis-to-Greg-tree equivalence with sharp maximum order.
+- [Vertex-deletion perfect matchings](preprints/lovasz-deletion-matchings/README.md): exact minimum seven for three tests, complete three-root basis classification, and four tests have exact minimum counterexample order thirteen; exactly three graph isomorphism classes at that order with roots preserved up to permutation, exactly 39 classes retaining deletion test indices, and exact maximum five high-degree vertices, with sharp high-vertex counts at orders 5, 7, 9 and 11. For bipartite r=1, exact all-order high counts and a full basis-to-Greg-tree equivalence with sharp maximum order.
 
 ## Tenth result
 

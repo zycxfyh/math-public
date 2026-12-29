@@ -23,3 +23,7 @@ The nine native Lean sources and build order retain their exact qualified bytes 
 ## Subsequent threshold 936
 
 [Threshold 936](threshold936/README.md) further sharpens the same MIT derivative; seven physical version files, four byte-identical prior sources, three revisions, four actual checks. Earlier threshold2008 and threshold1204 trees unchanged. Uniform sufficient threshold 936, residue thresholds 804/670/938, not optimal.
+
+## Subsequent threshold 802
+
+[Threshold 802](threshold802/README.md) sharpens the same MIT derivative by exclusion-aware counting. Eleven versioned Lean files including four byte-identical prior sources, three revised and four additional, eight actual checks. Earlier threshold2008/1204/936 trees unchanged. Uniform sufficient 802 and residue 804/670/536, not optimum.

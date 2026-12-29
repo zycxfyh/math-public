@@ -1,0 +1,1661 @@
+--- /dev/null
++++ threshold802/Conjectures/ConnectedEdgePartitions/SkeletonExcluded.lean
+@@ -0,0 +1,159 @@
++import Conjectures.ConnectedEdgePartitions.Skeleton
++
++namespace ConnectedEdgePartitions
++open Finset Horton Table
++
++set_option maxRecDepth 2000 in
++set_option maxHeartbeats 0 in
++theorem interior_two_links_one_internal : ∀ (i : Fin 5) (c : Fin 134) (k l : Fin 3),
++    rel i (labC c) ≠ 0 → k ≠ l →
++    rel i (labA (nb c k)) ≠ 0 ∨ rel i (labA (nb c l)) ≠ 0 := by decide +kernel
++
++theorem outside_pair : ∀ i : Fin 5,
++    rel i (labC (if i = 0 then 26 else 0)) = 0 ∧
++    rel i (labC (if i = 0 then 27 else 1)) = 0 ∧
++    (if i = 0 then (26 : Fin 134) else 0) ≠ (if i = 0 then 27 else 1) := by decide +kernel
++
++variable {F : Fin 134 → Fin 3 → Prop} [∀ c k, Decidable (F c k)]
++
++set_option maxRecDepth 2000 in
++/-- One of the five copies contains a vertex whose degree in `F` is not two. -/
++theorem copy_exception_excluding
++    (E : Finset (Fin 134)) (hE : #E ≤ 1)
++    (hEL : ∀ c ∈ E, ∃ k l : Fin 3, k ≠ l ∧ F c k ∧ F c l ∧
++      degA nb F (nb c k) = 1 ∧ degA nb F (nb c l) = 1)
++    (hF : ∀ (TA TC : Fin 134 → Prop), (∀ c k, F c k → (TA (nb c k) ↔ TC c)) →
++      ∀ c c', c ∉ E → c' ∉ E → TC c → TC c') (i : ℕ) (hi : i < 5) :
++    (∃ a : Fin 134, rel i (labA a) ≠ 0 ∧ degA nb F a ≠ 2) ∨
++      ∃ c : Fin 134, rel i (labC c) ≠ 0 ∧ degC F c ≠ 2 := by
++  by_contra hcon
++  push Not at hcon
++  obtain ⟨hA, hC⟩ := hcon
++  have hOut : ∀ c ∈ E, rel i (labC c) = 0 := by
++    intro c hc
++    by_contra hcin
++    obtain ⟨k,l,hkl,hk,hl,hak,hal⟩ := hEL c hc
++    rcases interior_two_links_one_internal ⟨i,hi⟩ c k l hcin hkl with ha | ha
++    · have := hA (nb c k) ha
++      omega
++    · have := hA (nb c l) ha
++      omega
++  set x : ℕ → Bool := fun e => code F (em (81 * i + e)) with hx
++  have hd : DegTwo x := by
++    intro j hj h0
++    rcases em_inc i hi j hj h0 with ⟨h1, h2, h3⟩ | ⟨h1, h2, h3, h4⟩
++    · have := hA ⟨_, h1⟩ (by rw [h2]; exact h0)
++      rw [degA_eq_sum, ← code_inN, ← code_inN, ← code_inN] at this
++      simp only [hx, h3 0 (by omega), h3 1 (by omega), h3 2 (by omega)]
++      exact this
++    · have := hC ⟨vm (54 * i + j) - 134, by omega⟩ (by rw [h3]; exact h0)
++      rw [degC_eq_sum, ← code_pair, ← code_pair, ← code_pair] at this
++      simp only [hx, h4 0 (by omega), h4 1 (by omega), h4 2 (by omega)]
++      exact this
++  have hcut : ∀ S : ℕ → Prop, ¬ S 0 → (∃ j < 54, S j) →
++      ∃ e < 81, x e = true ∧ ¬ (S (eu e) ↔ S (ev e)) := by
++    rintro S h0 ⟨j, hj, hS⟩
++    by_contra hno
++    push Not at hno
++    have hj0 : j ≠ 0 := by rintro rfl; exact h0 hS
++    -- an edge of the copy does not leave `S`
++    have hedge : ∀ g, code F g = true → (∃ e < 81, em (81 * i + e) = g) →
++        (S (rel i (labA (nbN g))) ↔ S (rel i (labC (g / 3)))) := by
++      rintro g hg ⟨e, he, rfl⟩
++      have h1 := hno e he hg
++      rcases (em_ends i hi e he).2 with ⟨h2, h3⟩ | ⟨h2, h3⟩ <;> rw [h2, h3]
++      · exact h1
++      · exact h1.symm
++    have hclosed : ∀ c k, F c k → (S (rel i (labA (nb c k))) ↔ S (rel i (labC c))) := by
++      intro c k hck
++      have hg : code F (3 * c + k) = true := by rw [code_pair]; simpa using hck
++      have h3 : (3 * (c : ℕ) + k) / 3 = c := by omega
++      have key : (∃ e < 81, em (81 * i + e) = 3 * c + k) →
++          (S (rel i (labA (nb c k))) ↔ S (rel i (labC c))) := by
++        intro he
++        have := hedge _ hg he
++        rwa [h3] at this
++      by_cases hc : rel i (labC c) = 0
++      · by_cases ha : rel i (labA (nb c k)) = 0
++        · rw [hc, ha]
++        · apply key
++          have hv := vm_labA (nb c k) (nb c k).2 i hi ha
++          have hl := rel_lt i (labA (nb c k))
++          obtain ⟨t, ht⟩ := (incA_spec (nb c k) c k).1 rfl
++          have hin : inN (3 * (nb c k : ℕ) + t) = 3 * c + k := by
++            have h1 : inN (3 * (nb c k : ℕ) + t) / 3 = c := congrArg (fun p => (p.1 : ℕ)) ht
++            have h2 : inN (3 * (nb c k : ℕ) + t) % 3 = k := congrArg (fun p => (p.2 : ℕ)) ht
++            omega
++          rcases em_inc i hi _ hl ha with ⟨_, _, h⟩ | ⟨h, _⟩
++          · exact ⟨_, inc_lt _ hl t t.2, by rw [h t t.2, hv, hin]⟩
++          · have := (nb c k).2
++            omega
++      · apply key
++        have hv := vm_labC c c.2 i hi hc
++        have hl := rel_lt i (labC c)
++        rcases em_inc i hi _ hl hc with ⟨h, _⟩ | ⟨_, _, _, h⟩
++        · omega
++        · exact ⟨_, inc_lt _ hl k k.2, by rw [h k k.2, hv]; omega⟩
++    let c1 : Fin 134 := if (⟨i,hi⟩ : Fin 5) = 0 then 26 else 0
++    let c2 : Fin 134 := if (⟨i,hi⟩ : Fin 5) = 0 then 27 else 1
++    have htwo := outside_pair ⟨i,hi⟩
++    have h1 : rel i (labC c1) = 0 := by
++      by_cases h0 : (⟨i,hi⟩ : Fin 5) = 0 <;> simpa [c1,h0] using htwo.1
++    have h2 : rel i (labC c2) = 0 := by
++      by_cases h0 : (⟨i,hi⟩ : Fin 5) = 0 <;> simpa [c2,h0] using htwo.2.1
++    have hne : c1 ≠ c2 := htwo.2.2
++    obtain ⟨c', hc0, hc'E⟩ : ∃ c' : Fin 134, rel i (labC c') = 0 ∧ c' ∉ E := by
++      by_cases h : c1 ∈ E
++      · refine ⟨c2,h2,?_⟩
++        intro h'
++        exact hne (card_le_one.1 hE c1 h c2 h')
++      · exact ⟨c1,h1,h⟩
++    have hall := hF (fun a => S (rel i (labA a))) (fun c => S (rel i (labC c))) hclosed
++    have hex : ∃ c : Fin 134, S (rel i (labC c)) := by
++      rcases em_inc i hi j hj hj0 with ⟨h1, h2, _⟩ | ⟨h1, h2, h3, _⟩
++      · have h4 := hA ⟨_, h1⟩ (by rw [h2]; exact hj0)
++        have : 0 < degA nb F ⟨_, h1⟩ := by omega
++        obtain ⟨p, hp⟩ := card_pos.1 this
++        simp only [mem_filter, mem_univ, true_and] at hp
++        refine ⟨p.1, (hclosed _ _ hp.2).1 ?_⟩
++        rw [hp.1]
++        change S (rel i (labA (vm (54 * i + j))))
++        rwa [h2]
++      · exact ⟨⟨vm (54 * i + j) - 134, by omega⟩, by rw [h3]; exact hS⟩
++    obtain ⟨c, hc⟩ := hex
++    have hcE : c ∉ E := by
++      intro hm
++      exact h0 (hOut c hm ▸ hc)
++    have := hall c c' hcE hc'E hc
++    rw [hc0] at this
++    exact h0 this
++  refine no_hamiltonian x hd fun S h1 h2 => ?_
++  by_cases h0 : S 0
++  · obtain ⟨e, he, hxe, h⟩ := hcut (fun j => ¬ S j) (by simpa using h0) h2
++    exact ⟨e, he, hxe, fun h' => h (not_congr h')⟩
++  · exact hcut S h0 h1
++
++/-- Let `F` be a set of edges of the skeleton that is connected and meets every vertex of `C`.
++Then at least five vertices do not have degree two in `F`. -/
++theorem five_exceptions_excluding
++    (E : Finset (Fin 134)) (hE : #E ≤ 1)
++    (hEL : ∀ c ∈ E, ∃ k l : Fin 3, k ≠ l ∧ F c k ∧ F c l ∧
++      degA nb F (nb c k) = 1 ∧ degA nb F (nb c l) = 1)
++    (hF : ∀ (TA TC : Fin 134 → Prop), (∀ c k, F c k → (TA (nb c k) ↔ TC c)) →
++      ∀ c c', c ∉ E → c' ∉ E → TC c → TC c') :
++    5 ≤ #{a | degA nb F a ≠ 2} + #{c | degC F c ≠ 2} := by
++  have h : ∀ i : Fin 5, ∃ v : Fin 134 ⊕ Fin 134,
++      v ∈ (univ.filter fun a => degA nb F a ≠ 2).disjSum (univ.filter fun c => degC F c ≠ 2) ∧
++      rel i (v.elim (fun a => labA a.1) fun c => labC c.1) ≠ 0 := by
++    intro i
++    rcases copy_exception_excluding E hE hEL hF i i.2 with ⟨a, h1, h2⟩ | ⟨c, h1, h2⟩
++    · exact ⟨.inl a, by simpa using h2, h1⟩
++    · exact ⟨.inr c, by simpa using h2, h1⟩
++  choose v hv hr using h
++  rw [← card_disjSum]
++  have := card_le_card_of_injOn (s := (univ : Finset (Fin 5))) v (fun i _ => hv i)
++    (fun i _ i' _ h => Fin.ext (rel_unique (hr i) (by rw [h]; exact hr i')))
++  simpa using this
++
++
++end ConnectedEdgePartitions
+--- threshold936/Conjectures/ConnectedEdgePartitions/Blocks.lean
++++ threshold802/Conjectures/ConnectedEdgePartitions/Blocks.lean
+@@ -166,7 +166,7 @@
+   two_le : 2 ≤ n
+   cubic : ∀ a, #{p : C × Fin 3 | nb p.1 p.2 = a} = 3
+   size_eq : ∀ c, d c + size M c = 2 * s
+-  low : ∀ c, 8 ≤ d c
++  low : ∀ c, 7 ≤ d c
+   sum_eq : ∑ c, d c = s + 3 * n
+   small : ∀ c i, 3 * (M c i + 1) + 4 ≤ s
+   large : 3 * n < s
+@@ -426,12 +426,104 @@
+   omega
+ 
+ open scoped Classical in
++/-- If the entire link graph has at most one degree-one vertex on A,
++the cap is strictly below eight ports per nonempty collection of blocks. -/
++theorem port_bound_gamma_local (P : Finset Q) (S : Finset C)
++    (hPS : ∀ e : BEdge C M, own e ∈ P → ¬ e.IsPort → e.block ∈ S)
++    (T : Finset A)
++    (hγ : ∀ a : A, (∃ p ∈ P, Cross nb own p a) → degA nb (Link nb own) a = 1 → a ∈ T) :
++    #{e : BEdge C M | own e ∈ P ∧ e.IsPort} ≤ 6 * #S + #T := by
++  classical
++  let A0 : Finset A := univ.filter fun a => ∃ p ∈ P, Cross nb own p a
++  let F : Finset (C × Fin 3) := univ.filter fun x => Link nb own x.1 x.2 ∧ nb x.1 x.2 ∈ A0
++  have hpos : ∀ a ∈ A0, 1 ≤ degA nb (Link nb own) a := by
++    intro a ha
++    obtain ⟨p, _, hp⟩ := (mem_filter.mp ha).2
++    obtain ⟨c,k,hn,hl⟩ := H.exists_link_A hp
++    exact card_pos.2 ⟨(c,k), by simp [hn,hl]⟩
++  have hsub : F ⊆ S.product (univ : Finset (Fin 3)) := by
++    rintro ⟨c,k⟩ hx
++    obtain ⟨hl,ha⟩ := (mem_filter.mp hx).2
++    obtain ⟨p,hp,hcross⟩ := (mem_filter.mp ha).2
++    have hown := H.cross_unique hcross hl.1
++    obtain ⟨i,hi⟩ := hl.2
++    have hh : own (hub c k i) ∈ P := by rwa [hi,←hown]
++    exact mem_product.mpr ⟨hPS (hub c k i) hh (by simp [IsPort]),mem_univ _⟩
++  have hF : #F ≤ 3 * #S := by simpa [card_product,mul_comm] using card_le_card hsub
++  have hsum : #F = ∑ a ∈ A0, degA nb (Link nb own) a := by
++    rw [card_eq_sum_card_fiberwise (f := fun x : C × Fin 3 => nb x.1 x.2) (t := A0)
++      (fun x hx => (mem_filter.mp hx).2.2)]
++    refine sum_congr rfl fun a ha => ?_
++    rw [degA]
++    congr 1
++    ext x
++    simp only [F,mem_filter,mem_univ,true_and]
++    constructor
++    · rintro ⟨⟨hl,_⟩,he⟩
++      exact ⟨he,hl⟩
++    · rintro ⟨he,hl⟩
++      exact ⟨⟨hl,by rwa [he]⟩,he⟩
++  have hones : #(A0.filter fun a => degA nb (Link nb own) a = 1) ≤ #T :=
++    card_le_card fun a ha => hγ a (mem_filter.mp (mem_filter.mp ha).1).2 (mem_filter.mp ha).2
++  have hpoint : ∀ a ∈ A0, 2 ≤ degA nb (Link nb own) a +
++      (if degA nb (Link nb own) a = 1 then 1 else 0) := by
++    intro a ha
++    have := hpos a ha
++    split_ifs <;> omega
++  have htot := sum_le_sum hpoint
++  rw [sum_const,smul_eq_mul,sum_add_distrib,←card_filter] at htot
++  have ht := H.port_bound_cross P S hPS
++  change #{e : BEdge C M | own e ∈ P ∧ e.IsPort} ≤ 3 * #S + 2 * #A0 at ht
++  omega
++
++open scoped Classical in
+ /-- At most one part has all its edges in the block `c` or at vertices of `A`. -/
+ theorem block_unique {p q : Q} {c : C} (hp : ∀ e, own e = p → ¬ e.IsPort → e.block = c)
+     (hq : ∀ e, own e = q → ¬ e.IsPort → e.block = c)
+-    (hcross : #{a | Cross nb own p a} + #{a | Cross nb own q a} ≤ 2) : p = q := by
++    (hcross : #{a | Cross nb own p a} + #{a | Cross nb own q a} ≤ 1) : p = q := by
+   classical
+   by_contra hne
++  have hdisj : Disjoint (univ.filter fun e => own e = p) (univ.filter fun e => own e = q) := by
++    rw [disjoint_left]
++    intro e h1 h2
++    simp only [mem_filter, mem_univ, true_and] at h1 h2
++    exact hne (h1.symm.trans h2)
++  have hsub : (univ.filter fun e => own e = p) ∪ (univ.filter fun e => own e = q) ⊆
++      (univ.filter fun e : BEdge C M => own e ∈ ({p,q} : Finset Q) ∧ e.IsPort) ∪
++        univ.filter fun e : BEdge C M => ¬ e.IsPort ∧ e.block ∈ ({c} : Finset C) := by
++    intro e he
++    simp only [mem_union, mem_filter, mem_univ, true_and, mem_singleton] at he ⊢
++    by_cases h : e.IsPort
++    · exact .inl ⟨by simpa using he,h⟩
++    · exact .inr ⟨h, he.elim (fun he => hp e he h) fun he => hq e he h⟩
++  have h1 := (card_le_card hsub).trans (card_union_le _ _)
++  rw [card_union_of_disjoint hdisj, H.part, H.part, card_blocks, sum_singleton] at h1
++  have hport := H.port_bound_cross ({p,q} : Finset Q) ({c} : Finset C) (fun e he hn => by
++    simp only [mem_insert,mem_singleton] at he ⊢
++    exact he.elim (fun he => hp e he hn) (fun he => hq e he hn))
++  have hA0 : #{a : A | ∃ u ∈ ({p,q} : Finset Q), Cross nb own u a} ≤ 1 := by
++    have hs : (univ.filter fun a : A => ∃ u ∈ ({p,q} : Finset Q), Cross nb own u a) ⊆
++        (univ.filter fun a => Cross nb own p a) ∪ (univ.filter fun a => Cross nb own q a) := by
++      intro a ha
++      obtain ⟨u,hu,hx⟩ := (mem_filter.mp ha).2
++      simp only [mem_insert,mem_singleton] at hu
++      rcases hu with rfl | rfl
++      · exact mem_union.mpr (.inl (mem_filter.mpr ⟨mem_univ _,hx⟩))
++      · exact mem_union.mpr (.inr (mem_filter.mpr ⟨mem_univ _,hx⟩))
++    exact (card_le_card hs).trans ((card_union_le _ _).trans hcross)
++  simp only [card_singleton,mul_one] at hport
++  have := H.size_eq c
++  have := H.low c
++  omega
++
++open scoped Classical in
++/-- At deficit seven, two confined parts with at most two crossings fill the block. -/
++theorem block_pair_saturation {p q : Q} {c : C} (hp : ∀ e, own e = p → ¬ e.IsPort → e.block = c)
++    (hq : ∀ e, own e = q → ¬ e.IsPort → e.block = c)
++    (hcross : #{a | Cross nb own p a} + #{a | Cross nb own q a} ≤ 2) (hne : p ≠ q) :
++    d c = 7 ∧ #{e : BEdge C M | own e ∈ ({p,q} : Finset Q) ∧ e.IsPort} = 7 ∧
++    (∀ e : BEdge C M, ¬ e.IsPort → e.block = c → own e ∈ ({p,q} : Finset Q)) := by
++  classical
+   have hdisj : Disjoint (univ.filter fun e => own e = p) (univ.filter fun e => own e = q) := by
+     rw [disjoint_left]
+     intro e h1 h2
+@@ -463,7 +555,22 @@
+   simp only [card_singleton,mul_one] at hport
+   have := H.size_eq c
+   have := H.low c
+-  omega
++  have hd : d c = 7 := by omega
++  have ht : #{e : BEdge C M | own e ∈ ({p,q} : Finset Q) ∧ e.IsPort} = 7 := by omega
++  refine ⟨hd,ht,?_⟩
++  have hcover := eq_of_subset_of_card_le hsub (by
++    rw [card_union_of_disjoint hdisj,H.part,H.part]
++    have hb := card_union_le
++      (univ.filter fun e : BEdge C M => own e ∈ ({p,q} : Finset Q) ∧ e.IsPort)
++      (univ.filter fun e : BEdge C M => ¬ e.IsPort ∧ e.block ∈ ({c} : Finset C))
++    rw [ht,card_blocks,sum_singleton] at hb
++    omega)
++  intro e hn hc
++  have hm : e ∈ (univ.filter fun e : BEdge C M => own e ∈ ({p,q} : Finset Q) ∧ e.IsPort) ∪
++        univ.filter fun e : BEdge C M => ¬ e.IsPort ∧ e.block ∈ ({c} : Finset C) :=
++    mem_union.mpr (.inr (mem_filter.mpr ⟨mem_univ _,hn,by simpa using hc⟩))
++  rw [← hcover] at hm
++  simpa using hm
+ 
+ /-- A part without two edges at a vertex of `A` lies in one block. -/
+ theorem inside_block {p : Q} (hp : ∀ a, ¬ Cross nb own p a) {e e' : BEdge C M}
+@@ -614,371 +721,7 @@
+         rw [h, h5]
+         exact ⟨fun h => absurd h.symm hne, fun h => absurd h.symm hcc⟩
+ 
+-open scoped Classical in
+-/-- Claim 5 and the end of the counting argument. The links form a connected set of edges of the
+-skeleton, and at most four vertices have a number of links other than two. -/
+-theorem near_cycle_connected :
+-    (#{a | degA nb (Link nb own) a ≠ 2} + #{c | degC (Link nb own) c ≠ 2} ≤ 4) ∧
+-    (∀ (TA : A → Prop) (TC : C → Prop),
+-      (∀ c k, Link nb own c k → (TA (nb c k) ↔ TC c)) → ∀ c c', TC c → TC c') := by
+-  -- the parts inside a block and their blocks
+-  set I : Finset Q := univ.filter fun p => ∀ a, ¬ Cross nb own p a with hI
+-  choose e he using fun p => (H.exists_not_port p)
+-  have hblock : ∀ p ∈ I, ∀ f, own f = p → ¬ f.IsPort → f.block = (e p).block := fun p hp f hf _ =>
+-    H.inside_block (mem_filter.1 hp).2 (he p).1 hf
+-  set J : Finset C := univ.filter fun c => c ∉ I.image fun p => (e p).block with hJ
+-  have hIJ : #I + #J = n := by
+-    have h1 : #(I.image fun p => (e p).block) = #I := by
+-      refine card_image_of_injOn fun p hp q hq h => ?_
+-      apply H.block_unique (hblock p hp) (fun f hf hf' => (hblock q hq f hf hf').trans h.symm)
+-      have hp0 : #{a | Cross nb own p a} = 0 := card_eq_zero.2
+-        (filter_eq_empty_iff.2 fun a _ => (mem_filter.1 hp).2 a)
+-      have hq0 : #{a | Cross nb own q a} = 0 := card_eq_zero.2
+-        (filter_eq_empty_iff.2 fun a _ => (mem_filter.1 hq).2 a)
+-      omega
+-    have h2 := card_filter_add_card_filter_not (s := (univ : Finset C))
+-      fun c => c ∈ I.image fun p => (e p).block
+-    rw [filter_mem_eq_inter, univ_inter, h1, card_univ, H.cardC] at h2
+-    exact h2
+-  -- the vertices of `A` at which no part has two edges
+-  set U : Finset A := univ.filter fun a => ∀ p, ¬ Cross nb own p a with hU
+-  let N : Q → ℕ := fun p => #{a | Cross nb own p a}
+-  have hN : ∑ p ∈ Iᶜ, N p + #U = n := by
+-    have h1 : ∑ p ∈ Iᶜ, N p = ∑ p, N p := by
+-      refine sum_subset (subset_univ _) fun p _ hp => ?_
+-      have hp : p ∈ I := by simpa using hp
+-      exact card_eq_zero.2 (filter_eq_empty_iff.2 fun a _ => (mem_filter.1 hp).2 a)
+-    have h2 : ∑ p, N p = ∑ a, #{p | Cross nb own p a} := by
+-      simp only [N, card_filter]
+-      exact sum_comm
+-    have h3 : ∀ a, #{p | Cross nb own p a} + (if a ∈ U then 1 else 0) = 1 := by
+-      intro a
+-      by_cases ha : a ∈ U
+-      · rw [ite_eq_left ha, card_eq_zero.2 (filter_eq_empty_iff.2 fun p _ => (mem_filter.1 ha).2 p)]
+-      · have : ∃ p, Cross nb own p a := by simpa [hU] using ha
+-        obtain ⟨p, hp⟩ := this
+-        rw [ite_eq_right ha, add_zero, card_eq_one]
+-        refine ⟨p, ?_⟩
+-        ext q
+-        simp only [mem_filter, mem_univ, true_and, mem_singleton]
+-        exact ⟨fun hq => H.cross_unique hq hp, fun h => h ▸ hp⟩
+-    have h4 := sum_congr rfl fun a (_ : a ∈ (univ : Finset A)) => h3 a
+-    rw [sum_add_distrib, sum_const, card_univ, H.cardA, smul_eq_mul, mul_one, ← card_filter,
+-      filter_mem_eq_inter, univ_inter] at h4
+-    rw [h1, h2, h4]
+-  have hNpos : ∀ p ∈ Iᶜ, 1 ≤ N p := by
+-    intro p hp
+-    have : ∃ a, Cross nb own p a := by simpa [hI] using hp
+-    obtain ⟨a, ha⟩ := this
+-    exact card_pos.2 ⟨a, by simpa using ha⟩
+-  -- the balance of formula (3)
+-  have hbal : ∑ p ∈ Iᶜ, (N p - 1) + #U + #J = 1 := by
+-    have h1 : ∑ p ∈ Iᶜ, (N p - 1) + #Iᶜ = ∑ p ∈ Iᶜ, N p := by
+-      rw [card_eq_sum_ones, ← sum_add_distrib]
+-      exact sum_congr rfl fun p hp => Nat.sub_add_cancel (hNpos p hp)
+-    have h2 := card_add_card_compl I
+-    have := H.cardQ
+-    omega
+-  have hmem : ∀ {p a}, Cross nb own p a → p ∈ Iᶜ := by
+-    intro p a h
+-    simp only [hI, mem_compl, mem_filter, mem_univ, true_and, not_forall, not_not]
+-    exact ⟨a, h⟩
+-  -- vertices of `A` of degree one
+-  have hdegA1 : ∀ a, degA nb (Link nb own) a = 1 → ∃ p c, Cross nb own p a ∧
+-      ∀ c' k, nb c' k = a → Link nb own c' k → c' = c := by
+-    intro a ha
+-    obtain ⟨⟨c, k⟩, hck⟩ := card_eq_one.1 ha
+-    have h1 : (c, k) ∈ univ.filter fun p : C × Fin 3 => nb p.1 p.2 = a ∧ Link nb own p.1 p.2 := by
+-      rw [hck]; exact mem_singleton_self _
+-    obtain ⟨h1, h2⟩ := (mem_filter.1 h1).2
+-    refine ⟨_, c, h1 ▸ h2.1, fun c' k' h3 h4 => ?_⟩
+-    have : (c', k') ∈ univ.filter fun p : C × Fin 3 =>
+-        nb p.1 p.2 = a ∧ Link nb own p.1 p.2 := mem_filter.2 ⟨mem_univ _, h3, h4⟩
+-    rw [hck, mem_singleton] at this
+-    exact (Prod.mk.inj this).1
+-  -- a crossing part in a single block `c` shows that `c` is in `J`
+-  have hinJ : ∀ {p a c}, Cross nb own p a → (∀ f, own f = p → ¬ f.IsPort → f.block = c) →
+-      c ∈ J := by
+-    intro p a c hp hc
+-    simp only [hJ, mem_filter, mem_univ, true_and, mem_image, not_exists, not_and]
+-    rintro q hq rfl
+-    have hp1 : 1 ≤ N p := hNpos p (hmem hp)
+-    have hp2 : N p - 1 ≤ ∑ u ∈ Iᶜ, (N u - 1) :=
+-      single_le_sum (f := fun u => N u - 1) (fun _ _ => Nat.zero_le _) (hmem hp)
+-    have hq0 : #{b | Cross nb own q b} = 0 := card_eq_zero.2
+-      (filter_eq_empty_iff.2 fun b _ => (mem_filter.1 hq).2 b)
+-    have hbound : #{b | Cross nb own p b} + #{b | Cross nb own q b} ≤ 2 := by
+-      change N p + #{b | Cross nb own q b} ≤ 2
+-      omega
+-    have := H.block_unique hc (hblock q hq) hbound
+-    subst this
+-    exact (mem_filter.1 hq).2 a hp
+-  have hone : ∀ {p a}, Cross nb own p a → N p = 1 → ∀ a', Cross nb own p a' → a' = a := by
+-    intro p a ha h1 a' ha'
+-    exact card_le_one.1 h1.le a' (by simpa using ha') a (by simpa using ha)
+-  have hle : ∀ p ∈ Iᶜ, N p - 1 ≤ ∑ p ∈ Iᶜ, (N p - 1) := fun p hp =>
+-    single_le_sum (f := fun p => N p - 1) (fun _ _ => Nat.zero_le _) hp
+-  set γ := #{a | degA nb (Link nb own) a = 1} with hγ
+-  have hγU : #U = 1 → γ = 0 := by
+-    intro hU1
+-    refine card_eq_zero.2 (filter_eq_empty_iff.2 fun a _ ha => ?_)
+-    obtain ⟨p, c, hp, hc⟩ := hdegA1 a ha
+-    have h1 := hle p (hmem hp)
+-    have h2 := hNpos p (hmem hp)
+-    have := card_pos.2 ⟨c, hinJ hp (H.single hp (hone hp (by omega)) hc)⟩
+-    omega
+-  have hγ1 : γ ≤ 1 := by
+-    refine card_le_one.2 fun a ha a' ha' => ?_
+-    obtain ⟨p, c, hp, hc⟩ := hdegA1 a (mem_filter.1 ha).2
+-    obtain ⟨p', c', hp', hc'⟩ := hdegA1 a' (mem_filter.1 ha').2
+-    by_contra hne
+-    have n1 := hNpos p (hmem hp)
+-    have n2 := hNpos p' (hmem hp')
+-    have l1 := hle p (hmem hp)
+-    have l2 := hle p' (hmem hp')
+-    by_cases hN1 : N p = 1
+-    · have s1 := H.single hp (hone hp hN1) hc
+-      have j1 := hinJ hp s1
+-      have := card_pos.2 ⟨c, j1⟩
+-      have s2 := H.single hp' (hone hp' (by omega)) hc'
+-      have j2 := hinJ hp' s2
+-      have hcc : c = c' := card_le_one.1 (by omega) c j1 c' j2
+-      subst hcc
+-      have hN2 : N p' = 1 := by omega
+-      have hbound : #{a | Cross nb own p a} + #{a | Cross nb own p' a} ≤ 2 := by
+-        change N p + N p' ≤ 2
+-        omega
+-      have hpp := H.block_unique s1 s2 hbound
+-      subst hpp
+-      exact hne (hone hp hN1 a' hp').symm
+-    · by_cases hN2 : N p' = 1
+-      · have := card_pos.2 ⟨c', hinJ hp' (H.single hp' (hone hp' hN2) hc')⟩
+-        omega
+-      · have hpp : p = p' := by
+-          by_contra hpp
+-          have := sum_le_sum_of_subset (f := fun p => N p - 1)
+-            (s := {p, p'}) (t := Iᶜ) (by
+-              intro q hq
+-              simp only [mem_insert, mem_singleton] at hq
+-              rcases hq with rfl | rfl
+-              exacts [hmem hp, hmem hp'])
+-          rw [sum_pair hpp] at this
+-          omega
+-        subst hpp
+-        have hcard : #{b | Cross nb own p b} = 2 := by
+-          change N p = 2
+-          omega
+-        have hset : ({a, a'} : Finset A) = univ.filter fun b => Cross nb own p b := by
+-          refine eq_of_subset_of_card_le ?_ (by rw [hcard, card_pair hne])
+-          intro b hb
+-          simp only [mem_insert, mem_singleton] at hb
+-          rcases hb with rfl | rfl <;> simpa
+-        have hall : ∀ b, Cross nb own p b → b = a ∨ b = a' := by
+-          intro b hb
+-          have : b ∈ ({a, a'} : Finset A) := by rw [hset]; simpa using hb
+-          simpa using this
+-        have := card_pos.2 ⟨c, hinJ hp (H.double hne hp hp' hall hc hc')⟩
+-        omega
+-  have hconn : ∀ (TA : A → Prop) (TC : C → Prop),
+-      (∀ c k, Link nb own c k → (TA (nb c k) ↔ TC c)) → ∀ c c', TC c → TC c' := by
+-    intro TA TC h c c' hc
+-    classical
+-    by_contra hc'
+-    set S : Finset C := univ.filter TC with hS
+-    set P : Finset Q := univ.filter fun p => ∃ e, own e = p ∧ ¬ e.IsPort ∧ TC e.block with hP
+-    -- the parts in `P` contain all edges of the blocks in `S`, and otherwise only port edges
+-    have hcount : s * #P = ∑ c ∈ S, size M c + #{e | own e ∈ P ∧ e.IsPort} := by
+-      have h1 : #{e | own e ∈ P} = s * #P := by
+-        rw [card_eq_sum_card_fiberwise (f := own) (t := P) (fun e he => by simpa using he)]
+-        rw [sum_congr rfl (g := fun _ => s), sum_const, smul_eq_mul, mul_comm]
+-        intro p hp
+-        rw [← H.part p]
+-        congr 1
+-        ext e
+-        simp only [mem_filter, mem_univ, true_and]
+-        exact ⟨fun h => h.2, fun h => ⟨h ▸ hp, h⟩⟩
+-      rw [← h1, ← card_blocks, ← card_union_of_disjoint]
+-      · congr 1
+-        ext e
+-        simp only [mem_filter, mem_univ, true_and, mem_union]
+-        constructor
+-        · intro he
+-          by_cases hport : e.IsPort
+-          · exact .inr ⟨he, hport⟩
+-          · refine .inl ⟨hport, ?_⟩
+-            obtain ⟨f, hf, hf', hf''⟩ := (mem_filter.1 he).2
+-            have := H.uniform (p := own e) (TA := TA) (TC := TC) (fun c k _ => h c k) hf rfl
+-              ((zone_of_not_port hf').2 hf'')
+-            simpa [hS] using (zone_of_not_port hport).1 this
+-        · rintro (⟨h1, h2⟩ | h1)
+-          · exact mem_filter.2 ⟨mem_univ _, e, rfl, h1, by simpa [hS] using h2⟩
+-          · exact h1.1
+-      · rw [disjoint_left]
+-        intro e h1 h2
+-        simp only [mem_filter, mem_univ, true_and] at h1 h2
+-        exact h1.1 h2.2
+-    have hPS : ∀ e : BEdge C M, own e ∈ P → ¬ e.IsPort → e.block ∈ S := by
+-      intro e he hn
+-      obtain ⟨f,hf,hf',hf''⟩ := (mem_filter.1 he).2
+-      have hz := H.uniform (p := own e) (TA := TA) (TC := TC) (fun c k _ => h c k) hf rfl
+-        ((zone_of_not_port hf').2 hf'')
+-      simpa [hS] using (zone_of_not_port hn).1 hz
+-    have hSP : ∀ e : BEdge C M, ¬ e.IsPort → e.block ∈ S → own e ∈ P := by
+-      intro e hn he
+-      exact mem_filter.2 ⟨mem_univ _,e,rfl,hn,by simpa [hS] using he⟩
+-    have ht := H.port_bound_gamma P S hPS hγ1
+-    have ht' := H.port_bound_gamma Pᶜ Sᶜ (fun e hep hn => by
+-      simp only [mem_compl] at hep ⊢
+-      exact fun hS => hep (hSP e hn hS)) hγ1
+-    have hportsum : #{e : BEdge C M | own e ∈ P ∧ e.IsPort} +
+-        #{e : BEdge C M | own e ∈ Pᶜ ∧ e.IsPort} = 3*n := by
+-      have h := card_filter_add_card_filter_not (s := univ.filter fun e : BEdge C M => e.IsPort)
+-        (fun e => own e∈P)
+-      rw [card_ports,H.cardC] at h
+-      simpa only [filter_filter,mem_compl,and_comm] using h
+-    have hsz : ∑ c ∈ S, d c + ∑ c ∈ S, size M c = 2 * s * #S := by
+-      rw [← sum_add_distrib, sum_congr rfl fun c _ => H.size_eq c, sum_const, smul_eq_mul, mul_comm]
+-    have hlow : 8 * #S ≤ ∑ c ∈ S, d c := by
+-      rw [mul_comm,←smul_eq_mul,←sum_const]
+-      exact sum_le_sum fun c _ => H.low c
+-    have hlow' : 8 * #Sᶜ ≤ ∑ c ∈ Sᶜ, d c := by
+-      rw [mul_comm,←smul_eq_mul,←sum_const]
+-      exact sum_le_sum fun c _ => H.low c
+-    have hSpos : 0 < #S := card_pos.mpr ⟨c,by simpa [hS] using hc⟩
+-    have hScpos : 0 < #Sᶜ := card_pos.mpr ⟨c',by simpa [hS] using hc'⟩
+-    have hdsum := H.sum_eq
+-    rw [←sum_add_sum_compl S d] at hdsum
+-    generalize #{e : BEdge C M | own e ∈ P ∧ e.IsPort} = t at hcount ht hportsum
+-    generalize #{e : BEdge C M | own e ∈ Pᶜ ∧ e.IsPort} = t' at ht' hportsum
+-    -- `∑ d - t` is a multiple of `s` strictly between `0` and `s`
+-    have h1 : s * #P < s * (2 * #S) := by linarith [mul_assoc 2 s #S, mul_left_comm 2 s #S]
+-    have h2 : s * (2 * #S) < s * (#P + 1) := by
+-      linarith [mul_assoc 2 s #S, mul_left_comm 2 s #S, mul_add s #P 1]
+-    have h3 := lt_of_mul_lt_mul_left h1 (Nat.zero_le _)
+-    have h4 := lt_of_mul_lt_mul_left h2 (Nat.zero_le _)
+-    omega
+-  have hlinkC : ∀ c : C, ∃ k, Link nb own c k := by
+-    intro c
+-    by_contra hno
+-    push Not at hno
+-    have : 1 < Fintype.card C := by rw [H.cardC]; exact H.two_le
+-    obtain ⟨c', hc'⟩ := Fintype.exists_ne_of_one_lt_card this c
+-    refine hc' (hconn (fun _ => False) (· = c) ?_ c c' rfl)
+-    intro c'' k hl
+-    simp only [false_iff]
+-    rintro rfl
+-    exact hno k hl
+-  refine ⟨?_,hconn⟩
+-  -- the degrees
+-  have hA3 : ∀ a, degA nb (Link nb own) a ≤ 3 := by
+-    intro a
+-    refine le_trans (card_le_card fun p hp => ?_) (H.cubic a).le
+-    simp only [mem_filter, mem_univ, true_and] at hp ⊢
+-    exact hp.1
+-  have hA0 : ∀ a, degA nb (Link nb own) a = 0 → a ∈ U := by
+-    intro a ha
+-    by_contra hU'
+-    have : ∃ p, Cross nb own p a := by simpa [hU] using hU'
+-    obtain ⟨p, hp⟩ := this
+-    obtain ⟨c, k, h1, h2⟩ := H.exists_link_A hp
+-    have : (c, k) ∈ univ.filter fun p : C × Fin 3 => nb p.1 p.2 = a ∧ Link nb own p.1 p.2 :=
+-      mem_filter.2 ⟨mem_univ _, h1, h2⟩
+-    rw [card_eq_zero.1 ha] at this
+-    exact notMem_empty _ this
+-  have hC0 : ∀ c, 1 ≤ degC (Link nb own) c := by
+-    intro c
+-    obtain ⟨k, hk⟩ := hlinkC c
+-    exact card_pos.2 ⟨k, by simpa using hk⟩
+-  have hC3 : ∀ c, degC (Link nb own) c ≤ 3 := fun c => (card_le_univ _).trans (by simp)
+-  have hCJ : ∀ c, degC (Link nb own) c = 3 → c ∈ J := by
+-    intro c hc
+-    simp only [hJ, mem_filter, mem_univ, true_and, mem_image, not_exists, not_and]
+-    rintro p hp rfl
+-    obtain ⟨k, hk⟩ := H.inside_degree (mem_filter.1 hp).2 (he p).1
+-    have : univ.filter (fun k => Link nb own (e p).block k) ⊆ univ.erase k := by
+-      intro k' hk'
+-      refine mem_erase.2 ⟨?_, mem_univ _⟩
+-      rintro rfl
+-      exact hk (mem_filter.1 hk').2
+-    have := card_le_card this
+-    rw [card_erase_of_mem (mem_univ _), card_univ, Fintype.card_fin] at this
+-    unfold degC at hc
+-    omega
+-  -- double counting of the links
+-  have hdc : ∑ a, degA nb (Link nb own) a = ∑ c, degC (Link nb own) c := by
+-    have h1 : ∑ c, degC (Link nb own) c =
+-        #{p : C × Fin 3 | Link nb own p.1 p.2} := by
+-      simp only [degC, card_filter, Fintype.sum_prod_type]
+-    rw [h1, card_eq_sum_card_fiberwise (f := fun p : C × Fin 3 => nb p.1 p.2) (t := univ)
+-      fun _ _ => mem_univ _]
+-    refine sum_congr rfl fun a _ => ?_
+-    rw [degA, filter_filter]
+-    congr 1
+-    ext p
+-    simp only [mem_filter, mem_univ, true_and]
+-    exact and_comm
+-  have hbadA : #{a | degA nb (Link nb own) a ≠ 2} + 2 * n ≤
+-      ∑ a, degA nb (Link nb own) a + 3 * #U + 2 * γ := by
+-    have h1 : ∀ a, (if degA nb (Link nb own) a ≠ 2 then 1 else 0) + 2 ≤
+-        degA nb (Link nb own) a + 3 * (if a ∈ U then 1 else 0) +
+-          2 * (if degA nb (Link nb own) a = 1 then 1 else 0) := by
+-      intro a
+-      have h1 := hA3 a
+-      have h2 := hA0 a
+-      by_cases h3 : a ∈ U
+-      · simp only [h3, ite_true]; split_ifs <;> omega
+-      · have : degA nb (Link nb own) a ≠ 0 := fun h => h3 (h2 h)
+-        simp only [h3, ite_false]; split_ifs <;> omega
+-    have h2 := sum_le_sum fun a (_ : a ∈ (univ : Finset A)) => h1 a
+-    simp only [sum_add_distrib, ← mul_sum, ← card_filter, sum_const, card_univ, H.cardA,
+-      smul_eq_mul] at h2
+-    rw [filter_mem_eq_inter, univ_inter] at h2
+-    omega
+-  have hbadC : #{c | degC (Link nb own) c ≠ 2} + ∑ c, degC (Link nb own) c ≤
+-      2 * n + 2 * #J := by
+-    have h1 : ∀ c, (if degC (Link nb own) c ≠ 2 then 1 else 0) + degC (Link nb own) c ≤
+-        2 + 2 * (if c ∈ J then 1 else 0) := by
+-      intro c
+-      have h1 := hC3 c
+-      have h2 := hC0 c
+-      by_cases h3 : c ∈ J
+-      · simp only [h3, ite_true]; split_ifs <;> omega
+-      · have : degC (Link nb own) c ≠ 3 := fun h => h3 (hCJ c h)
+-        simp only [h3, ite_false]; split_ifs <;> omega
+-    have h2 := sum_le_sum fun c (_ : c ∈ (univ : Finset C)) => h1 c
+-    simp only [sum_add_distrib, ← mul_sum, ← card_filter, sum_const, card_univ, H.cardC,
+-      smul_eq_mul] at h2
+-    rw [filter_mem_eq_inter, univ_inter] at h2
+-    omega
+-  have : #U ≤ 1 := by omega
+-  rcases Nat.lt_or_ge 0 #U with h | h
+-  · have := hγU (by omega)
+-    omega
+-  · omega
+-
+-open scoped Classical in
+-/-- Original native conclusion, now with restricted uniqueness and low-eight deficits. -/
+-theorem exists_near_cycle :
+-    #{a | degA nb (Link nb own) a ≠ 2} + #{c | degC (Link nb own) c ≠ 2} ≤ 4 :=
+-  H.near_cycle_connected.1
+-
+-theorem link_connected {TA : A → Prop} {TC : C → Prop}
+-    (h : ∀ c k, Link nb own c k → (TA (nb c k) ↔ TC c)) {c c' : C} (hc : TC c) : TC c' :=
+-  H.near_cycle_connected.2 TA TC h c c' hc
+-
+-theorem exists_link_C (c : C) : ∃ k, Link nb own c k := by
+-  by_contra hno
+-  push Not at hno
+-  have : 1 < Fintype.card C := by rw [H.cardC]; exact H.two_le
+-  obtain ⟨c', hc'⟩ := Fintype.exists_ne_of_one_lt_card this c
+-  refine hc' (H.link_connected (TA := fun _ => False) (TC := (· = c)) ?_ rfl)
+-  intro c'' k hl
+-  simp only [false_iff]
+-  rintro rfl
+-  exact hno k hl
+ 
+ end Setup
+-
+ end Argument
+-
+ end ConnectedEdgePartitions
+--- /dev/null
++++ threshold802/Conjectures/ConnectedEdgePartitions/Exceptional.lean
+@@ -0,0 +1,247 @@
++import Conjectures.ConnectedEdgePartitions.Blocks
++namespace ConnectedEdgePartitions
++open Finset BEdge
++section Argument
++variable {A C Q : Type} [Fintype A] [Fintype C] [Fintype Q] [DecidableEq A] [DecidableEq C]
++  [DecidableEq Q] {nb : C → Fin 3 → A} {M : C → Fin 2 → ℕ} {own : BEdge C M → Q}
++  {s n : ℕ} {d : C → ℕ}
++namespace Setup
++variable (H : Setup nb own s n d)
++include H
++open scoped Classical in
++theorem exceptional_pair (a b : A)
++    (ha : degA nb (Link nb own) a = 1) (hb : degA nb (Link nb own) b = 1) (hab : a ≠ b) :
++    ∃ (c : C) (p q : Q), p ≠ q ∧
++      (∀ f, own f = p → ¬ f.IsPort → f.block = c) ∧
++      (∀ f, own f = q → ¬ f.IsPort → f.block = c) ∧
++      (∀ u, Cross nb own p u ∨ Cross nb own q u ↔ u = a ∨ u = b) ∧
++      (∀ u, degA nb (Link nb own) u = 1 → u = a ∨ u = b) ∧
++      (∀ c' k, nb c' k = a → Link nb own c' k → c' = c) ∧
++      (∀ c' k, nb c' k = b → Link nb own c' k → c' = c) := by
++  -- the parts inside a block and their blocks
++  set I : Finset Q := univ.filter fun p => ∀ a, ¬ Cross nb own p a with hI
++  choose e he using fun p => (H.exists_not_port p)
++  have hblock : ∀ p ∈ I, ∀ f, own f = p → ¬ f.IsPort → f.block = (e p).block := fun p hp f hf _ =>
++    H.inside_block (mem_filter.1 hp).2 (he p).1 hf
++  set J : Finset C := univ.filter fun c => c ∉ I.image fun p => (e p).block with hJ
++  have hIJ : #I + #J = n := by
++    have h1 : #(I.image fun p => (e p).block) = #I := by
++      refine card_image_of_injOn fun p hp q hq h => ?_
++      apply H.block_unique (hblock p hp) (fun f hf hf' => (hblock q hq f hf hf').trans h.symm)
++      have hp0 : #{a | Cross nb own p a} = 0 := card_eq_zero.2
++        (filter_eq_empty_iff.2 fun a _ => (mem_filter.1 hp).2 a)
++      have hq0 : #{a | Cross nb own q a} = 0 := card_eq_zero.2
++        (filter_eq_empty_iff.2 fun a _ => (mem_filter.1 hq).2 a)
++      omega
++    have h2 := card_filter_add_card_filter_not (s := (univ : Finset C))
++      fun c => c ∈ I.image fun p => (e p).block
++    rw [filter_mem_eq_inter, univ_inter, h1, card_univ, H.cardC] at h2
++    exact h2
++  -- the vertices of `A` at which no part has two edges
++  set U : Finset A := univ.filter fun a => ∀ p, ¬ Cross nb own p a with hU
++  let N : Q → ℕ := fun p => #{a | Cross nb own p a}
++  have hN : ∑ p ∈ Iᶜ, N p + #U = n := by
++    have h1 : ∑ p ∈ Iᶜ, N p = ∑ p, N p := by
++      refine sum_subset (subset_univ _) fun p _ hp => ?_
++      have hp : p ∈ I := by simpa using hp
++      exact card_eq_zero.2 (filter_eq_empty_iff.2 fun a _ => (mem_filter.1 hp).2 a)
++    have h2 : ∑ p, N p = ∑ a, #{p | Cross nb own p a} := by
++      simp only [N, card_filter]
++      exact sum_comm
++    have h3 : ∀ a, #{p | Cross nb own p a} + (if a ∈ U then 1 else 0) = 1 := by
++      intro a
++      by_cases ha : a ∈ U
++      · rw [ite_eq_left ha, card_eq_zero.2 (filter_eq_empty_iff.2 fun p _ => (mem_filter.1 ha).2 p)]
++      · have : ∃ p, Cross nb own p a := by simpa [hU] using ha
++        obtain ⟨p, hp⟩ := this
++        rw [ite_eq_right ha, add_zero, card_eq_one]
++        refine ⟨p, ?_⟩
++        ext q
++        simp only [mem_filter, mem_univ, true_and, mem_singleton]
++        exact ⟨fun hq => H.cross_unique hq hp, fun h => h ▸ hp⟩
++    have h4 := sum_congr rfl fun a (_ : a ∈ (univ : Finset A)) => h3 a
++    rw [sum_add_distrib, sum_const, card_univ, H.cardA, smul_eq_mul, mul_one, ← card_filter,
++      filter_mem_eq_inter, univ_inter] at h4
++    rw [h1, h2, h4]
++  have hNpos : ∀ p ∈ Iᶜ, 1 ≤ N p := by
++    intro p hp
++    have : ∃ a, Cross nb own p a := by simpa [hI] using hp
++    obtain ⟨a, ha⟩ := this
++    exact card_pos.2 ⟨a, by simpa using ha⟩
++  -- the balance of formula (3)
++  have hbal : ∑ p ∈ Iᶜ, (N p - 1) + #U + #J = 1 := by
++    have h1 : ∑ p ∈ Iᶜ, (N p - 1) + #Iᶜ = ∑ p ∈ Iᶜ, N p := by
++      rw [card_eq_sum_ones, ← sum_add_distrib]
++      exact sum_congr rfl fun p hp => Nat.sub_add_cancel (hNpos p hp)
++    have h2 := card_add_card_compl I
++    have := H.cardQ
++    omega
++  have hmem : ∀ {p a}, Cross nb own p a → p ∈ Iᶜ := by
++    intro p a h
++    simp only [hI, mem_compl, mem_filter, mem_univ, true_and, not_forall, not_not]
++    exact ⟨a, h⟩
++  -- vertices of `A` of degree one
++  have hdegA1 : ∀ a, degA nb (Link nb own) a = 1 → ∃ p c, Cross nb own p a ∧
++      ∀ c' k, nb c' k = a → Link nb own c' k → c' = c := by
++    intro a ha
++    obtain ⟨⟨c, k⟩, hck⟩ := card_eq_one.1 ha
++    have h1 : (c, k) ∈ univ.filter fun p : C × Fin 3 => nb p.1 p.2 = a ∧ Link nb own p.1 p.2 := by
++      rw [hck]; exact mem_singleton_self _
++    obtain ⟨h1, h2⟩ := (mem_filter.1 h1).2
++    refine ⟨_, c, h1 ▸ h2.1, fun c' k' h3 h4 => ?_⟩
++    have : (c', k') ∈ univ.filter fun p : C × Fin 3 =>
++        nb p.1 p.2 = a ∧ Link nb own p.1 p.2 := mem_filter.2 ⟨mem_univ _, h3, h4⟩
++    rw [hck, mem_singleton] at this
++    exact (Prod.mk.inj this).1
++  -- a crossing part in a single block `c` shows that `c` is in `J`
++  have hinJ : ∀ {p a c}, N p = 1 → Cross nb own p a → (∀ f, own f = p → ¬ f.IsPort → f.block = c) →
++      c ∈ J := by
++    intro p a c hNp hp hc
++    simp only [hJ, mem_filter, mem_univ, true_and, mem_image, not_exists, not_and]
++    rintro q hq rfl
++    have hp1 : 1 ≤ N p := hNpos p (hmem hp)
++    have hp2 : N p - 1 ≤ ∑ u ∈ Iᶜ, (N u - 1) :=
++      single_le_sum (f := fun u => N u - 1) (fun _ _ => Nat.zero_le _) (hmem hp)
++    have hq0 : #{b | Cross nb own q b} = 0 := card_eq_zero.2
++      (filter_eq_empty_iff.2 fun b _ => (mem_filter.1 hq).2 b)
++    have hbound : #{b | Cross nb own p b} + #{b | Cross nb own q b} ≤ 1 := by
++      change N p + #{b | Cross nb own q b} ≤ 1
++      omega
++    have := H.block_unique hc (hblock q hq) hbound
++    subst this
++    exact (mem_filter.1 hq).2 a hp
++  have hone : ∀ {p a}, Cross nb own p a → N p = 1 → ∀ a', Cross nb own p a' → a' = a := by
++    intro p a ha h1 a' ha'
++    exact card_le_one.1 h1.le a' (by simpa using ha') a (by simpa using ha)
++  have hle : ∀ p ∈ Iᶜ, N p - 1 ≤ ∑ p ∈ Iᶜ, (N p - 1) := fun p hp =>
++    single_le_sum (f := fun p => N p - 1) (fun _ _ => Nat.zero_le _) hp
++  set γ := #{a | degA nb (Link nb own) a = 1} with hγ
++  have hγU : #U = 1 → γ = 0 := by
++    intro hU1
++    refine card_eq_zero.2 (filter_eq_empty_iff.2 fun a _ ha => ?_)
++    obtain ⟨p, c, hp, hc⟩ := hdegA1 a ha
++    have h1 := hle p (hmem hp)
++    have h2 := hNpos p (hmem hp)
++    have := card_pos.2 ⟨c, hinJ (by omega) hp (H.single hp (hone hp (by omega)) hc)⟩
++    omega
++  obtain ⟨p,c,hp,hc⟩ := hdegA1 a ha
++  obtain ⟨q,c',hq,hc'⟩ := hdegA1 b hb
++  have np := hNpos p (hmem hp)
++  have nq := hNpos q (hmem hq)
++  have lp := hle p (hmem hp)
++  have lq := hle q (hmem hq)
++  by_cases hNp : N p = 1
++  · have sp := H.single hp (hone hp hNp) hc
++    have jc := hinJ hNp hp sp
++    have jpos : 1 ≤ #J := card_pos.2 ⟨c,jc⟩
++    have hNq : N q = 1 := by omega
++    have sq := H.single hq (hone hq hNq) hc'
++    have jc' := hinJ hNq hq sq
++    have hcc : c = c' := card_le_one.1 (by omega) c jc c' jc'
++    subst c'
++    have hpq : p ≠ q := by
++      rintro rfl
++      exact hab (hone hp hNp b hq).symm
++    have hbound : #{u | Cross nb own p u} + #{u | Cross nb own q u} ≤ 2 := by
++      change N p + N q ≤ 2
++      omega
++    obtain ⟨hd,ht,hcover⟩ := H.block_pair_saturation sp sq hbound hpq
++    refine ⟨c,p,q,hpq,sp,sq,?_,?_,hc,hc'⟩
++    · intro u
++      constructor
++      · rintro (hu | hu)
++        · exact .inl (hone hp hNp u hu)
++        · exact .inr (hone hq hNq u hu)
++      · rintro (rfl | rfl)
++        · exact .inl hp
++        · exact .inr hq
++    · intro u hu
++      obtain ⟨r,cr,hr,hcr⟩ := hdegA1 u hu
++      have nr := hNpos r (hmem hr)
++      have lr := hle r (hmem hr)
++      have hNr : N r = 1 := by omega
++      have sr := H.single hr (hone hr hNr) hcr
++      have jr := hinJ hNr hr sr
++      have hcr' : cr = c := card_le_one.1 (by omega) cr jr c jc
++      subst cr
++      obtain ⟨f,hf,hf'⟩ := H.exists_not_port r
++      have howner := hcover f hf' (sr f hf hf')
++      rw [hf] at howner
++      simp only [mem_insert,mem_singleton] at howner
++      rcases howner with rfl | rfl
++      · exact .inl (hone hp hNp u hr)
++      · exact .inr (hone hq hNq u hr)
++  · have hNp2 : N p = 2 := by omega
++    have jzero : #J = 0 := by omega
++    have hNq : N q ≠ 1 := by
++      intro hn
++      have := card_pos.2 ⟨c',hinJ hn hq (H.single hq (hone hq hn) hc')⟩
++      omega
++    have hpq : p = q := by
++      by_contra hne
++      have hh := sum_le_sum_of_subset (f := fun r => N r - 1)
++        (s := {p,q}) (t := Iᶜ) (by
++          intro r hr
++          simp only [mem_insert,mem_singleton] at hr
++          rcases hr with rfl | rfl
++          exacts [hmem hp,hmem hq])
++      rw [sum_pair hne] at hh
++      omega
++    subst q
++    have hset : ({a,b} : Finset A) = univ.filter fun u => Cross nb own p u := by
++      refine eq_of_subset_of_card_le ?_ (by rw [card_pair hab]; exact hNp2.le)
++      intro u hu
++      simp only [mem_insert,mem_singleton] at hu
++      rcases hu with rfl | rfl <;> simpa
++    have hall : ∀ u, Cross nb own p u → u = a ∨ u = b := by
++      intro u hu
++      have : u ∈ ({a,b} : Finset A) := by rw [hset]; simpa using hu
++      simpa using this
++    have sp := H.double hab hp hq hall hc hc'
++    obtain ⟨f,hf,hfn⟩ := H.exists_not_port p
++    have hcc : c' = c := by
++      have ss := H.double hab.symm hq hp (fun u hu => (hall u hu).symm) hc' hc
++      exact (ss f hf hfn).symm.trans (sp f hf hfn)
++    subst c'
++    have hnotJ : c ∉ J := by
++      intro h
++      have := card_pos.2 ⟨c,h⟩
++      omega
++    have himage : c ∈ I.image (fun r => (e r).block) := by simpa [hJ] using hnotJ
++    obtain ⟨q0,hqI,hqc⟩ := mem_image.mp himage
++    have sq : ∀ f, own f = q0 → ¬ f.IsPort → f.block = c :=
++      fun f hf hn => (hblock q0 hqI f hf hn).trans hqc
++    have hqp : q0 ≠ p := by
++      rintro rfl
++      exact (mem_filter.1 hqI).2 a hp
++    refine ⟨c,p,q0,hqp.symm,sp,sq,?_,?_,hc,hc'⟩
++    · intro u
++      constructor
++      · rintro (hu | hu)
++        · exact hall u hu
++        · exact False.elim ((mem_filter.1 hqI).2 u hu)
++      · rintro (rfl | rfl)
++        · exact .inl hp
++        · exact .inl hq
++    · intro u hu
++      obtain ⟨r,cr,hr,hcr⟩ := hdegA1 u hu
++      have nr := hNpos r (hmem hr)
++      have lr := hle r (hmem hr)
++      by_cases hn : N r = 1
++      · have := card_pos.2 ⟨cr,hinJ hn hr (H.single hr (hone hr hn) hcr)⟩
++        omega
++      · have hrp : r = p := by
++          by_contra hne
++          have hh := sum_le_sum_of_subset (f := fun r => N r - 1)
++            (s := {r,p}) (t := Iᶜ) (by
++              intro x hx
++              simp only [mem_insert,mem_singleton] at hx
++              rcases hx with rfl | rfl
++              exacts [hmem hr,hmem hp])
++          rw [sum_pair hne] at hh
++          omega
++        exact hall u (hrp ▸ hr)
++
++end Setup
++end Argument
++end ConnectedEdgePartitions
+--- /dev/null
++++ threshold802/Conjectures/ConnectedEdgePartitions/Residual.lean
+@@ -0,0 +1,180 @@
++import Conjectures.ConnectedEdgePartitions.Exceptional
++namespace ConnectedEdgePartitions
++open Finset BEdge
++section Argument
++variable {A C Q : Type} [Fintype A] [Fintype C] [Fintype Q] [DecidableEq A] [DecidableEq C]
++  [DecidableEq Q] {nb : C → Fin 3 → A} {M : C → Fin 2 → ℕ} {own : BEdge C M → Q}
++  {s n : ℕ} {d : C → ℕ}
++namespace Setup
++variable (H : Setup nb own s n d)
++include H
++
++open scoped Classical in
++theorem residual_strict (hnb : ∀ c, Function.Injective (nb c))
++    (P : Finset Q) (S : Finset C) (T : Finset A)
++    (hPS : ∀ e : BEdge C M, own e ∈ P → ¬ e.IsPort → e.block ∈ S)
++    (hγ : ∀ a : A, (∃ p ∈ P, Cross nb own p a) → degA nb (Link nb own) a = 1 → a ∈ T)
++    (hT : #T ≤ 1) (hS : 0 < #S) :
++    #{e : BEdge C M | own e ∈ P ∧ e.IsPort} < ∑ c ∈ S, d c := by
++  classical
++  have hlow : 7 * #S ≤ ∑ c ∈ S, d c := by
++    rw [mul_comm,←smul_eq_mul,←sum_const]
++    exact sum_le_sum fun c _ => H.low c
++  have ht := H.port_bound_gamma_local P S hPS T hγ
++  by_cases hSc : #S = 1
++  · obtain ⟨c,hc⟩ := card_eq_one.1 hSc
++    have hA : #{a : A | ∃ p ∈ P, Cross nb own p a} ≤ #T := by
++      apply card_le_card
++      intro a ha
++      obtain ⟨p,hp,hcross⟩ := (mem_filter.mp ha).2
++      have hlink : ∀ c' k, nb c' k = a → Link nb own c' k → c' = c := by
++        intro c' k hn hl
++        have ho := H.cross_unique hcross (hn ▸ hl.1)
++        obtain ⟨j,hj⟩ := hl.2
++        have hh : own (hub c' k j) ∈ P := by rwa [hj,←ho]
++        have hs := hPS (hub c' k j) hh (by simp [IsPort])
++        simpa [hc,block] using hs
++      have hpos : 0 < degA nb (Link nb own) a := by
++        obtain ⟨c',k,hn,hl⟩ := H.exists_link_A hcross
++        exact card_pos.2 ⟨(c',k),by simp [hn,hl]⟩
++      have hle : degA nb (Link nb own) a ≤ 1 := by
++        apply card_le_one.2
++        rintro ⟨c1,k1⟩ h1 ⟨c2,k2⟩ h2
++        obtain ⟨hn1,hl1⟩ := (mem_filter.mp h1).2
++        obtain ⟨hn2,hl2⟩ := (mem_filter.mp h2).2
++        have h1c := hlink c1 k1 hn1 hl1
++        have h2c := hlink c2 k2 hn2 hl2
++        subst c1; subst c2
++        have hk := hnb c (hn1.trans hn2.symm)
++        exact congrArg (Prod.mk c) hk
++      exact hγ a (mem_filter.mp ha).2 (by omega)
++    have hb := H.port_bound_cross P S hPS
++    omega
++  · omega
++
++open scoped Classical in
++theorem part_count (P : Finset Q) (S : Finset C)
++    (hPS : ∀ e : BEdge C M, own e ∈ P → ¬ e.IsPort → e.block ∈ S)
++    (hSP : ∀ e : BEdge C M, ¬ e.IsPort → e.block ∈ S → own e ∈ P) :
++    s * #P = ∑ c ∈ S, size M c + #{e : BEdge C M | own e ∈ P ∧ e.IsPort} := by
++  classical
++  have h1 : #{e | own e ∈ P} = s * #P := by
++    rw [card_eq_sum_card_fiberwise (f := own) (t := P) (fun e he => by simpa using he)]
++    rw [sum_congr rfl (g := fun _ => s), sum_const, smul_eq_mul, mul_comm]
++    intro p hp
++    rw [← H.part p]
++    congr 1
++    ext e
++    simp only [mem_filter, mem_univ, true_and]
++    exact ⟨fun h => h.2, fun h => ⟨h ▸ hp, h⟩⟩
++  rw [← h1, ← card_blocks, ← card_union_of_disjoint]
++  · congr 1
++    ext e
++    simp only [mem_filter, mem_univ, true_and, mem_union]
++    constructor
++    · intro he
++      by_cases hn : e.IsPort
++      · exact .inr ⟨he,hn⟩
++      · exact .inl ⟨hn,hPS e he hn⟩
++    · rintro (⟨hn,he⟩ | he)
++      · exact hSP e hn he
++      · exact he.1
++  · rw [disjoint_left]
++    intro e h1 h2
++    simp only [mem_filter, mem_univ, true_and] at h1 h2
++    exact h1.1 h2.2
++
++open scoped Classical in
++theorem residual_connected (hnb : ∀ c, Function.Injective (nb c))
++    (E : Finset C) (R : Finset Q) (T : Finset A)
++    (hcover : ∀ e : BEdge C M, ¬ e.IsPort → (own e ∈ R ↔ e.block ∈ E))
++    (hbal : (∑ c ∈ E, d c) = #{e : BEdge C M | own e ∈ R ∧ e.IsPort})
++    (hT : #T ≤ 1)
++    (hγ : ∀ a p, p ∉ R → Cross nb own p a → degA nb (Link nb own) a = 1 → a ∈ T)
++    (TA : A → Prop) (TC : C → Prop)
++    (h : ∀ c k, Link nb own c k → (TA (nb c k) ↔ TC c))
++    (c c' : C) (hcE : c ∉ E) (hc'E : c' ∉ E) (hc : TC c) : TC c' := by
++  classical
++  by_contra hc'
++  let S : Finset C := Eᶜ.filter TC
++  let S' : Finset C := Eᶜ.filter fun c => ¬ TC c
++  let P : Finset Q := univ.filter fun p => ∃ e : BEdge C M, own e = p ∧ ¬ e.IsPort ∧ e.block ∈ S
++  let P' : Finset Q := Rᶜ \ P
++  have hPS : ∀ e : BEdge C M, own e ∈ P → ¬ e.IsPort → e.block ∈ S := by
++    intro e he hn
++    obtain ⟨f,hf,hfn,hfs⟩ := (mem_filter.mp he).2
++    have hfc : TC f.block := (mem_filter.mp hfs).2
++    have hz := H.uniform (p := own e) (TA := TA) (TC := TC) (fun c k _ => h c k) hf rfl
++      ((zone_of_not_port hfn).2 hfc)
++    have hnR : own e ∉ R := by
++      intro ho
++      have hfo : own f ∈ R := hf ▸ ho
++      exact (mem_compl.mp (mem_filter.mp hfs).1) ((hcover f hfn).1 hfo)
++    exact mem_filter.mpr ⟨mem_compl.mpr (fun he => hnR ((hcover e hn).2 he)),(zone_of_not_port hn).1 hz⟩
++  have hSP : ∀ e : BEdge C M, ¬ e.IsPort → e.block ∈ S → own e ∈ P := by
++    intro e hn hs
++    exact mem_filter.mpr ⟨mem_univ _,e,rfl,hn,hs⟩
++  have hPR : P ⊆ Rᶜ := by
++    intro p hp
++    obtain ⟨e,he,hn,hs⟩ := (mem_filter.mp hp).2
++    exact mem_compl.mpr fun hr => (mem_compl.mp (mem_filter.mp hs).1) ((hcover e hn).1 (he ▸ hr))
++  have hPS' : ∀ e : BEdge C M, own e ∈ P' → ¬ e.IsPort → e.block ∈ S' := by
++    intro e he hn
++    obtain ⟨hr,hp⟩ := mem_sdiff.mp he
++    have hcE' : e.block ∉ E := fun hh => (mem_compl.mp hr) ((hcover e hn).2 hh)
++    exact mem_filter.mpr ⟨mem_compl.mpr hcE',fun ht => hp (hSP e hn (mem_filter.mpr ⟨mem_compl.mpr hcE',ht⟩))⟩
++  have hcount := H.part_count P S hPS hSP
++  have hSpos : 0 < #S := card_pos.mpr ⟨c,mem_filter.mpr ⟨mem_compl.mpr hcE,hc⟩⟩
++  have hS'pos : 0 < #S' := card_pos.mpr ⟨c',mem_filter.mpr ⟨mem_compl.mpr hc'E,hc'⟩⟩
++  have ht := H.residual_strict hnb P S T hPS
++    (fun a ha h1 => by
++      obtain ⟨p,hp,hp'⟩ := ha
++      exact hγ a p (mem_compl.mp (hPR hp)) hp' h1) hT hSpos
++  have ht' := H.residual_strict hnb P' S' T hPS'
++    (fun a ha h1 => by
++      obtain ⟨p,hp,hp'⟩ := ha
++      exact hγ a p (mem_compl.mp (mem_sdiff.mp hp).1) hp' h1) hT hS'pos
++  have hdsum : ∑ c ∈ S, d c + ∑ c ∈ S', d c + ∑ c ∈ E, d c = s + 3*n := by
++    have hs := sum_filter_add_sum_filter_not (Eᶜ : Finset C) TC d
++    have hh := sum_add_sum_compl E d
++    have htot := H.sum_eq
++    change (∑ c ∈ S, d c) + (∑ c ∈ S', d c) = ∑ c ∈ Eᶜ, d c at hs
++    omega
++  have hportsum : #{e : BEdge C M | own e ∈ P ∧ e.IsPort} +
++      #{e : BEdge C M | own e ∈ P' ∧ e.IsPort} +
++      #{e : BEdge C M | own e ∈ R ∧ e.IsPort} = 3*n := by
++    let U : Finset (BEdge C M) := univ.filter fun e => e.IsPort ∧ own e ∉ R
++    have hu := card_filter_add_card_filter_not (s := U) (fun e => own e ∈ P)
++    have hparts : U.filter (fun e => own e ∈ P) = univ.filter (fun e => own e ∈ P ∧ e.IsPort) := by
++      ext e
++      simp only [U,mem_filter,mem_univ,true_and]
++      constructor
++      · rintro ⟨⟨ha,_⟩,hp⟩;exact ⟨hp,ha⟩
++      · rintro ⟨hp,ha⟩;exact ⟨⟨ha,mem_compl.mp (hPR hp)⟩,hp⟩
++    have hparts' : U.filter (fun e => own e ∉ P) = univ.filter (fun e => own e ∈ P' ∧ e.IsPort) := by
++      ext e
++      simp only [U,P',mem_filter,mem_univ,true_and,mem_sdiff,mem_compl]
++      tauto
++    rw [hparts,hparts'] at hu
++    have hv := card_filter_add_card_filter_not
++      (s := univ.filter (fun e : BEdge C M => e.IsPort)) (fun e => own e ∈ R)
++    rw [card_ports,H.cardC] at hv
++    simp only [filter_filter,and_comm] at hv
++    change #{e : BEdge C M | own e ∈ P ∧ e.IsPort} +
++      #{e : BEdge C M | own e ∈ P' ∧ e.IsPort} = #U at hu
++    have hv' : #{e : BEdge C M | own e ∈ R ∧ e.IsPort} + #U = 3*n := by
++      simpa only [U, and_comm] using hv
++    omega
++  have hsz : ∑ c ∈ S, d c + ∑ c ∈ S, size M c = 2 * s * #S := by
++    rw [← sum_add_distrib,sum_congr rfl fun c _ => H.size_eq c,sum_const,smul_eq_mul,mul_comm]
++  generalize #{e : BEdge C M | own e ∈ P ∧ e.IsPort} = t at hcount ht hportsum
++  generalize #{e : BEdge C M | own e ∈ P' ∧ e.IsPort} = t' at ht' hportsum
++  have h1 : s * #P < s * (2 * #S) := by linarith [mul_assoc 2 s #S,mul_left_comm 2 s #S]
++  have h2 : s * (2 * #S) < s * (#P + 1) := by
++    linarith [mul_assoc 2 s #S,mul_left_comm 2 s #S,mul_add s #P 1]
++  have h3 := lt_of_mul_lt_mul_left h1 (Nat.zero_le _)
++  have h4 := lt_of_mul_lt_mul_left h2 (Nat.zero_le _)
++  omega
++end Setup
++end Argument
++end ConnectedEdgePartitions
+--- /dev/null
++++ threshold802/Conjectures/ConnectedEdgePartitions/FinalCounting.lean
+@@ -0,0 +1,373 @@
++import Conjectures.ConnectedEdgePartitions.Residual
++namespace ConnectedEdgePartitions
++open Finset BEdge
++section Argument
++variable {A C Q : Type} [Fintype A] [Fintype C] [Fintype Q] [DecidableEq A] [DecidableEq C]
++  [DecidableEq Q] {nb : C → Fin 3 → A} {M : C → Fin 2 → ℕ} {own : BEdge C M → Q}
++  {s n : ℕ} {d : C → ℕ}
++namespace Setup
++variable (H : Setup nb own s n d)
++include H
++open scoped Classical in
++theorem near_cycle_excluding (hnb : ∀ c, Function.Injective (nb c)) (hn : 3 ≤ n) :
++    ∃ E : Finset C, #E ≤ 1 ∧
++      (∀ c ∈ E, ∃ k l : Fin 3, k ≠ l ∧ Link nb own c k ∧ Link nb own c l ∧
++        degA nb (Link nb own) (nb c k) = 1 ∧ degA nb (Link nb own) (nb c l) = 1) ∧
++      (∀ (TA : A → Prop) (TC : C → Prop),
++        (∀ c k, Link nb own c k → (TA (nb c k) ↔ TC c)) →
++          ∀ c c', c ∉ E → c' ∉ E → TC c → TC c') ∧
++      #{a | degA nb (Link nb own) a ≠ 2} + #{c | degC (Link nb own) c ≠ 2} ≤ 4 := by
++  -- the parts inside a block and their blocks
++  set I : Finset Q := univ.filter fun p => ∀ a, ¬ Cross nb own p a with hI
++  choose e he using fun p => (H.exists_not_port p)
++  have hblock : ∀ p ∈ I, ∀ f, own f = p → ¬ f.IsPort → f.block = (e p).block := fun p hp f hf _ =>
++    H.inside_block (mem_filter.1 hp).2 (he p).1 hf
++  set J : Finset C := univ.filter fun c => c ∉ I.image fun p => (e p).block with hJ
++  have hIJ : #I + #J = n := by
++    have h1 : #(I.image fun p => (e p).block) = #I := by
++      refine card_image_of_injOn fun p hp q hq h => ?_
++      apply H.block_unique (hblock p hp) (fun f hf hf' => (hblock q hq f hf hf').trans h.symm)
++      have hp0 : #{a | Cross nb own p a} = 0 := card_eq_zero.2
++        (filter_eq_empty_iff.2 fun a _ => (mem_filter.1 hp).2 a)
++      have hq0 : #{a | Cross nb own q a} = 0 := card_eq_zero.2
++        (filter_eq_empty_iff.2 fun a _ => (mem_filter.1 hq).2 a)
++      omega
++    have h2 := card_filter_add_card_filter_not (s := (univ : Finset C))
++      fun c => c ∈ I.image fun p => (e p).block
++    rw [filter_mem_eq_inter, univ_inter, h1, card_univ, H.cardC] at h2
++    exact h2
++  -- the vertices of `A` at which no part has two edges
++  set U : Finset A := univ.filter fun a => ∀ p, ¬ Cross nb own p a with hU
++  let N : Q → ℕ := fun p => #{a | Cross nb own p a}
++  have hN : ∑ p ∈ Iᶜ, N p + #U = n := by
++    have h1 : ∑ p ∈ Iᶜ, N p = ∑ p, N p := by
++      refine sum_subset (subset_univ _) fun p _ hp => ?_
++      have hp : p ∈ I := by simpa using hp
++      exact card_eq_zero.2 (filter_eq_empty_iff.2 fun a _ => (mem_filter.1 hp).2 a)
++    have h2 : ∑ p, N p = ∑ a, #{p | Cross nb own p a} := by
++      simp only [N, card_filter]
++      exact sum_comm
++    have h3 : ∀ a, #{p | Cross nb own p a} + (if a ∈ U then 1 else 0) = 1 := by
++      intro a
++      by_cases ha : a ∈ U
++      · rw [ite_eq_left ha, card_eq_zero.2 (filter_eq_empty_iff.2 fun p _ => (mem_filter.1 ha).2 p)]
++      · have : ∃ p, Cross nb own p a := by simpa [hU] using ha
++        obtain ⟨p, hp⟩ := this
++        rw [ite_eq_right ha, add_zero, card_eq_one]
++        refine ⟨p, ?_⟩
++        ext q
++        simp only [mem_filter, mem_univ, true_and, mem_singleton]
++        exact ⟨fun hq => H.cross_unique hq hp, fun h => h ▸ hp⟩
++    have h4 := sum_congr rfl fun a (_ : a ∈ (univ : Finset A)) => h3 a
++    rw [sum_add_distrib, sum_const, card_univ, H.cardA, smul_eq_mul, mul_one, ← card_filter,
++      filter_mem_eq_inter, univ_inter] at h4
++    rw [h1, h2, h4]
++  have hNpos : ∀ p ∈ Iᶜ, 1 ≤ N p := by
++    intro p hp
++    have : ∃ a, Cross nb own p a := by simpa [hI] using hp
++    obtain ⟨a, ha⟩ := this
++    exact card_pos.2 ⟨a, by simpa using ha⟩
++  -- the balance of formula (3)
++  have hbal : ∑ p ∈ Iᶜ, (N p - 1) + #U + #J = 1 := by
++    have h1 : ∑ p ∈ Iᶜ, (N p - 1) + #Iᶜ = ∑ p ∈ Iᶜ, N p := by
++      rw [card_eq_sum_ones, ← sum_add_distrib]
++      exact sum_congr rfl fun p hp => Nat.sub_add_cancel (hNpos p hp)
++    have h2 := card_add_card_compl I
++    have := H.cardQ
++    omega
++  have hmem : ∀ {p a}, Cross nb own p a → p ∈ Iᶜ := by
++    intro p a h
++    simp only [hI, mem_compl, mem_filter, mem_univ, true_and, not_forall, not_not]
++    exact ⟨a, h⟩
++  -- vertices of `A` of degree one
++  have hdegA1 : ∀ a, degA nb (Link nb own) a = 1 → ∃ p c, Cross nb own p a ∧
++      ∀ c' k, nb c' k = a → Link nb own c' k → c' = c := by
++    intro a ha
++    obtain ⟨⟨c, k⟩, hck⟩ := card_eq_one.1 ha
++    have h1 : (c, k) ∈ univ.filter fun p : C × Fin 3 => nb p.1 p.2 = a ∧ Link nb own p.1 p.2 := by
++      rw [hck]; exact mem_singleton_self _
++    obtain ⟨h1, h2⟩ := (mem_filter.1 h1).2
++    refine ⟨_, c, h1 ▸ h2.1, fun c' k' h3 h4 => ?_⟩
++    have : (c', k') ∈ univ.filter fun p : C × Fin 3 =>
++        nb p.1 p.2 = a ∧ Link nb own p.1 p.2 := mem_filter.2 ⟨mem_univ _, h3, h4⟩
++    rw [hck, mem_singleton] at this
++    exact (Prod.mk.inj this).1
++  -- a crossing part in a single block `c` shows that `c` is in `J`
++  have hinJ : ∀ {p a c}, N p = 1 → Cross nb own p a → (∀ f, own f = p → ¬ f.IsPort → f.block = c) →
++      c ∈ J := by
++    intro p a c hNp hp hc
++    simp only [hJ, mem_filter, mem_univ, true_and, mem_image, not_exists, not_and]
++    rintro q hq rfl
++    have hp1 : 1 ≤ N p := hNpos p (hmem hp)
++    have hp2 : N p - 1 ≤ ∑ u ∈ Iᶜ, (N u - 1) :=
++      single_le_sum (f := fun u => N u - 1) (fun _ _ => Nat.zero_le _) (hmem hp)
++    have hq0 : #{b | Cross nb own q b} = 0 := card_eq_zero.2
++      (filter_eq_empty_iff.2 fun b _ => (mem_filter.1 hq).2 b)
++    have hbound : #{b | Cross nb own p b} + #{b | Cross nb own q b} ≤ 1 := by
++      change N p + #{b | Cross nb own q b} ≤ 1
++      omega
++    have := H.block_unique hc (hblock q hq) hbound
++    subst this
++    exact (mem_filter.1 hq).2 a hp
++  have hone : ∀ {p a}, Cross nb own p a → N p = 1 → ∀ a', Cross nb own p a' → a' = a := by
++    intro p a ha h1 a' ha'
++    exact card_le_one.1 h1.le a' (by simpa using ha') a (by simpa using ha)
++  have hle : ∀ p ∈ Iᶜ, N p - 1 ≤ ∑ p ∈ Iᶜ, (N p - 1) := fun p hp =>
++    single_le_sum (f := fun p => N p - 1) (fun _ _ => Nat.zero_le _) hp
++  set γ := #{a | degA nb (Link nb own) a = 1} with hγ
++  have hγU : #U = 1 → γ = 0 := by
++    intro hU1
++    refine card_eq_zero.2 (filter_eq_empty_iff.2 fun a _ ha => ?_)
++    obtain ⟨p, c, hp, hc⟩ := hdegA1 a ha
++    have h1 := hle p (hmem hp)
++    have h2 := hNpos p (hmem hp)
++    have := card_pos.2 ⟨c, hinJ (by omega) hp (H.single hp (hone hp (by omega)) hc)⟩
++    omega
++  have hstruct : ∃ (E : Finset C) (R : Finset Q) (T : Finset A),
++      #E ≤ 1 ∧ #T ≤ 1 ∧
++      (∀ f : BEdge C M, ¬ f.IsPort → (own f ∈ R ↔ f.block ∈ E)) ∧
++      (∑ c ∈ E, d c) = #{f : BEdge C M | own f ∈ R ∧ f.IsPort} ∧
++      (∀ a p, p ∉ R → Cross nb own p a → degA nb (Link nb own) a = 1 → a ∈ T) ∧
++      (∀ c ∈ E, ∃ k l : Fin 3, k ≠ l ∧ Link nb own c k ∧ Link nb own c l ∧
++        degA nb (Link nb own) (nb c k) = 1 ∧ degA nb (Link nb own) (nb c l) = 1) ∧
++      (∀ c ∈ E, degC (Link nb own) c = 2) ∧
++      (γ ≤ 1 ∨ (γ = 2 ∧ ∀ c ∈ J, degC (Link nb own) c ≤ 2)) := by
++    by_cases hg : γ ≤ 1
++    · refine ⟨∅,∅,univ.filter (fun a => degA nb (Link nb own) a = 1),by simp,hg,?_,?_,?_,?_,?_,.inl hg⟩
++      · simp
++      · simp
++      · intro a p hp hcross ha
++        exact mem_filter.mpr ⟨mem_univ _,ha⟩
++      · simp
++      · simp
++    · obtain ⟨a,ha,b,hb,hab⟩ : ∃ a : A, degA nb (Link nb own) a = 1 ∧
++          ∃ b : A, degA nb (Link nb own) b = 1 ∧ a ≠ b := by
++        by_contra hno
++        apply hg
++        apply card_le_one.2
++        intro a ha b hb
++        by_contra hne
++        exact hno ⟨a,(mem_filter.mp ha).2,b,(mem_filter.mp hb).2,hne⟩
++      obtain ⟨c,p,q,hpq,hp,hq,hall,hγall,hca,hcb⟩ := H.exceptional_pair a b ha hb hab
++      have hdisj : Disjoint (univ.filter fun u => Cross nb own p u) (univ.filter fun u => Cross nb own q u) := by
++        rw [disjoint_left]
++        intro u hu hv
++        exact hpq (H.cross_unique (mem_filter.mp hu).2 (mem_filter.mp hv).2)
++      have heq : (univ.filter fun u => Cross nb own p u) ∪ (univ.filter fun u => Cross nb own q u) = ({a,b} : Finset A) := by
++        ext u
++        simp only [mem_union,mem_filter,mem_univ,true_and,mem_insert,mem_singleton]
++        exact hall u
++      have hcross := congrArg card heq
++      rw [card_union_of_disjoint hdisj,card_pair hab] at hcross
++      have hbound : #{u | Cross nb own p u} + #{u | Cross nb own q u} ≤ 2 := hcross.le
++      obtain ⟨hd,ht,hfill⟩ := H.block_pair_saturation hp hq hbound hpq
++      have hEa := (hall a).2 (.inl rfl)
++      have hEb := (hall b).2 (.inr rfl)
++      have hlinka : ∃ k, nb c k = a ∧ Link nb own c k := by
++        have hx : ∃ r, Cross nb own r a := hEa.elim (fun h => ⟨p,h⟩) (fun h => ⟨q,h⟩)
++        obtain ⟨r,hr⟩ := hx
++        obtain ⟨c',k,hn,hl⟩ := H.exists_link_A hr
++        have hcc := hca c' k hn hl
++        subst c'
++        exact ⟨k,hn,hl⟩
++      have hlinkb : ∃ k, nb c k = b ∧ Link nb own c k := by
++        have hx : ∃ r, Cross nb own r b := hEb.elim (fun h => ⟨p,h⟩) (fun h => ⟨q,h⟩)
++        obtain ⟨r,hr⟩ := hx
++        obtain ⟨c',k,hn,hl⟩ := H.exists_link_A hr
++        have hcc := hcb c' k hn hl
++        subst c'
++        exact ⟨k,hn,hl⟩
++      obtain ⟨k,hka,hkl⟩ := hlinka
++      obtain ⟨l,hlb,hll⟩ := hlinkb
++      have hne : k ≠ l := fun h => hab (hka.symm.trans (h ▸ hlb))
++      have hset : (univ.filter fun j => Link nb own c j) = ({k,l} : Finset (Fin 3)) := by
++        ext j
++        simp only [mem_filter,mem_univ,true_and,mem_insert,mem_singleton]
++        constructor
++        · intro hj
++          obtain ⟨hx,i,hi⟩ := hj
++          have hown := hfill (hub c j i) (by simp [IsPort]) rfl
++          rw [hi] at hown
++          simp only [mem_insert,mem_singleton] at hown
++          have hn : nb c j = a ∨ nb c j = b :=
++            (hall _).1 (hown.elim (fun h => .inl (h ▸ hx)) (fun h => .inr (h ▸ hx)))
++          exact hn.elim (fun h => .inl (hnb c (h.trans hka.symm))) (fun h => .inr (hnb c (h.trans hlb.symm)))
++        · rintro (rfl | rfl) <;> assumption
++      have hdC : degC (Link nb own) c = 2 := by rw [degC,hset,card_pair hne]
++      have hγ2 : γ = 2 := by
++        have hs : (univ.filter fun u => degA nb (Link nb own) u = 1) = ({a,b} : Finset A) := by
++          ext u
++          simp only [mem_filter,mem_univ,true_and,mem_insert,mem_singleton]
++          exact ⟨hγall u,by rintro (rfl|rfl) <;> assumption⟩
++        rw [hγ,hs,card_pair hab]
++      refine ⟨{c},{p,q},∅,by simp,by simp,?_,?_,?_,?_,?_,.inr ⟨hγ2,?_⟩⟩
++      · intro f hf
++        simp only [mem_insert,mem_singleton]
++        exact ⟨fun h => h.elim (fun ho => hp f ho hf) (fun ho => hq f ho hf),
++          fun h => by simpa using hfill f hf h⟩
++      · rw [sum_singleton,hd,ht]
++      · intro u r hr hcr hu
++        exfalso
++        have hx := hγall u hu
++        have hu' := (hall u).2 hx
++        apply hr
++        simp only [mem_insert,mem_singleton]
++        exact hu'.elim (fun z => .inl (H.cross_unique hcr z)) (fun z => .inr (H.cross_unique hcr z))
++      · intro c' hc'
++        simp only [mem_singleton] at hc'
++        subst c'
++        exact ⟨k,l,hne,hkl,hll,by rwa [hka],by rwa [hlb]⟩
++      · intro c' hc'
++        simp only [mem_singleton] at hc'
++        subst c'
++        exact hdC
++      · intro z hz
++        have jpos : 1 ≤ #J := card_pos.2 ⟨z,hz⟩
++        have hcJ : c ∈ J := by
++          rcases hEa with hpa | hqa
++          · have np := hNpos p (hmem hpa)
++            have lp := hle p (hmem hpa)
++            exact hinJ (by omega) hpa hp
++          · have nq := hNpos q (hmem hqa)
++            have lq := hle q (hmem hqa)
++            exact hinJ (by omega) hqa hq
++        have heq := card_le_one.1 (by omega) z hz c hcJ
++        subst z
++        omega
++  obtain ⟨E,R,T,hE,hT,hcover,hbalance,hgamma,hEL,hEC,hcase⟩ := hstruct
++  have hconn := H.residual_connected hnb E R T hcover hbalance hT hgamma
++  have hlinkC : ∀ c : C, ∃ k, Link nb own c k := by
++    intro c
++    by_cases he : c ∈ E
++    · obtain ⟨k,l,hne,hk,hl,_,_⟩ := hEL c he
++      exact ⟨k,hk⟩
++    · by_contra hno
++      push Not at hno
++      have hsmall : #(insert c E) ≤ 2 := by
++        rw [card_insert_of_notMem he]
++        omega
++      have hlt : #(insert c E) < #(univ : Finset C) := by
++        rw [card_univ,H.cardC]
++        omega
++      obtain ⟨c',_,hc'⟩ := exists_mem_notMem_of_card_lt_card hlt
++      have hcc : c' ≠ c := fun hh => hc' (hh ▸ mem_insert_self c E)
++      have hc'E : c' ∉ E := fun hh => hc' (mem_insert_of_mem hh)
++      refine hcc (hconn (fun _ => False) (· = c) ?_ c c' he hc'E rfl)
++      intro c'' k hl
++      simp only [false_iff]
++      rintro rfl
++      exact hno k hl
++  refine ⟨E,hE,hEL,hconn,?_⟩
++  -- the degrees
++  have hA3 : ∀ a, degA nb (Link nb own) a ≤ 3 := by
++    intro a
++    refine le_trans (card_le_card fun p hp => ?_) (H.cubic a).le
++    simp only [mem_filter, mem_univ, true_and] at hp ⊢
++    exact hp.1
++  have hA0 : ∀ a, degA nb (Link nb own) a = 0 → a ∈ U := by
++    intro a ha
++    by_contra hU'
++    have : ∃ p, Cross nb own p a := by simpa [hU] using hU'
++    obtain ⟨p, hp⟩ := this
++    obtain ⟨c, k, h1, h2⟩ := H.exists_link_A hp
++    have : (c, k) ∈ univ.filter fun p : C × Fin 3 => nb p.1 p.2 = a ∧ Link nb own p.1 p.2 :=
++      mem_filter.2 ⟨mem_univ _, h1, h2⟩
++    rw [card_eq_zero.1 ha] at this
++    exact notMem_empty _ this
++  have hC0 : ∀ c, 1 ≤ degC (Link nb own) c := by
++    intro c
++    obtain ⟨k, hk⟩ := hlinkC c
++    exact card_pos.2 ⟨k, by simpa using hk⟩
++  have hC3 : ∀ c, degC (Link nb own) c ≤ 3 := fun c => (card_le_univ _).trans (by simp)
++  have hCJ0 : ∀ c, degC (Link nb own) c = 3 → c ∈ J := by
++    intro c hc
++    simp only [hJ, mem_filter, mem_univ, true_and, mem_image, not_exists, not_and]
++    rintro p hp rfl
++    obtain ⟨k, hk⟩ := H.inside_degree (mem_filter.1 hp).2 (he p).1
++    have : univ.filter (fun k => Link nb own (e p).block k) ⊆ univ.erase k := by
++      intro k' hk'
++      refine mem_erase.2 ⟨?_, mem_univ _⟩
++      rintro rfl
++      exact hk (mem_filter.1 hk').2
++    have := card_le_card this
++    rw [card_erase_of_mem (mem_univ _), card_univ, Fintype.card_fin] at this
++    unfold degC at hc
++    omega
++  let J' := if γ ≤ 1 then J else (∅ : Finset C)
++  have hCJ : ∀ c, degC (Link nb own) c = 3 → c ∈ J' := by
++    intro c hc
++    have hj := hCJ0 c hc
++    by_cases hg : γ ≤ 1
++    · simpa [J',hg] using hj
++    · have hh := hcase.resolve_left hg
++      have := hh.2 c hj
++      omega
++  have hJ' : #J' ≤ #J := by
++    by_cases hg : γ ≤ 1 <;> simp [J',hg]
++  have hJ'zero : ¬ γ ≤ 1 → #J' = 0 := by
++    intro hg
++    simp [J',hg]
++  -- double counting of the links
++  have hdc : ∑ a, degA nb (Link nb own) a = ∑ c, degC (Link nb own) c := by
++    have h1 : ∑ c, degC (Link nb own) c =
++        #{p : C × Fin 3 | Link nb own p.1 p.2} := by
++      simp only [degC, card_filter, Fintype.sum_prod_type]
++    rw [h1, card_eq_sum_card_fiberwise (f := fun p : C × Fin 3 => nb p.1 p.2) (t := univ)
++      fun _ _ => mem_univ _]
++    refine sum_congr rfl fun a _ => ?_
++    rw [degA, filter_filter]
++    congr 1
++    ext p
++    simp only [mem_filter, mem_univ, true_and]
++    exact and_comm
++  have hbadA : #{a | degA nb (Link nb own) a ≠ 2} + 2 * n ≤
++      ∑ a, degA nb (Link nb own) a + 3 * #U + 2 * γ := by
++    have h1 : ∀ a, (if degA nb (Link nb own) a ≠ 2 then 1 else 0) + 2 ≤
++        degA nb (Link nb own) a + 3 * (if a ∈ U then 1 else 0) +
++          2 * (if degA nb (Link nb own) a = 1 then 1 else 0) := by
++      intro a
++      have h1 := hA3 a
++      have h2 := hA0 a
++      by_cases h3 : a ∈ U
++      · simp only [h3, ite_true]; split_ifs <;> omega
++      · have : degA nb (Link nb own) a ≠ 0 := fun h => h3 (h2 h)
++        simp only [h3, ite_false]; split_ifs <;> omega
++    have h2 := sum_le_sum fun a (_ : a ∈ (univ : Finset A)) => h1 a
++    simp only [sum_add_distrib, ← mul_sum, ← card_filter, sum_const, card_univ, H.cardA,
++      smul_eq_mul] at h2
++    rw [filter_mem_eq_inter, univ_inter] at h2
++    omega
++  have hbadC : #{c | degC (Link nb own) c ≠ 2} + ∑ c, degC (Link nb own) c ≤
++      2 * n + 2 * #J' := by
++    have h1 : ∀ c, (if degC (Link nb own) c ≠ 2 then 1 else 0) + degC (Link nb own) c ≤
++        2 + 2 * (if c ∈ J' then 1 else 0) := by
++      intro c
++      have h1 := hC3 c
++      have h2 := hC0 c
++      by_cases h3 : c ∈ J'
++      · simp only [h3, ite_true]; split_ifs <;> omega
++      · have : degC (Link nb own) c ≠ 3 := fun h => h3 (hCJ c h)
++        simp only [h3, ite_false]; split_ifs <;> omega
++    have h2 := sum_le_sum fun c (_ : c ∈ (univ : Finset C)) => h1 c
++    simp only [sum_add_distrib, ← mul_sum, ← card_filter, sum_const, card_univ, H.cardC,
++      smul_eq_mul] at h2
++    rw [filter_mem_eq_inter, univ_inter] at h2
++    omega
++  have : #U ≤ 1 := by omega
++  by_cases hg : γ ≤ 1
++  · rcases Nat.lt_or_ge 0 #U with h | h
++    · have := hγU (by omega)
++      omega
++    · omega
++  · have hh := hcase.resolve_left hg
++    have hz := hJ'zero hg
++    have hUzero : #U = 0 := by
++      by_contra hne
++      have := hγU (by omega)
++      omega
++    omega
++
++
++end Setup
++end Argument
++end ConnectedEdgePartitions
+--- threshold936/Conjectures/ConnectedEdgePartitions.lean
++++ threshold802/Conjectures/ConnectedEdgePartitions.lean
+@@ -1,3 +1,5 @@
++import Conjectures.ConnectedEdgePartitions.SkeletonExcluded
++import Conjectures.ConnectedEdgePartitions.FinalCounting
+ import Conjectures.ConnectedEdgePartitions.Graph
+ import Mathlib.Data.Set.Card.Arithmetic
+ 
+@@ -75,20 +77,20 @@
+ /-! ### The numbers -/
+ 
+ /-- Residue-sensitive threshold with both baseline hubs at most s-4.
+-For residues 0,1,2 the minimum baseline deficit is respectively 9,8,10. -/
++For residues 0,1,2 the minimum baseline deficit is respectively 9,8,7. -/
+ def Enough (s : ℕ) : Prop :=
+-  (s % 3 = 0 ∧ 804 ≤ s) ∨ (s % 3 = 1 ∧ 670 ≤ s) ∨ (s % 3 = 2 ∧ 938 ≤ s)
+-
+-theorem enough_of_ge {s : ℕ} (hs : 936 ≤ s) : Enough s := by
++  (s % 3 = 0 ∧ 804 ≤ s) ∨ (s % 3 = 1 ∧ 670 ≤ s) ∨ (s % 3 = 2 ∧ 536 ≤ s)
++
++theorem enough_of_ge {s : ℕ} (hs : 802 ≤ s) : Enough s := by
+   unfold Enough
+   omega
+ 
+-theorem enough_min {s : ℕ} (hs : Enough s) : 670 ≤ s := by
++theorem enough_min {s : ℕ} (hs : Enough s) : 536 ≤ s := by
+   unfold Enough at hs
+   omega
+ 
+ /-- The common value of all deficits but one. -/
+-def dBase (s : ℕ) : ℕ := if s % 3 = 0 then 9 else if s % 3 = 1 then 8 else 10
++def dBase (s : ℕ) : ℕ := if s % 3 = 0 then 9 else if s % 3 = 1 then 8 else 7
+ 
+ /-- The deficits of Section 3. -/
+ def deficit (s : ℕ) (c : Fin 134) : ℕ :=
+@@ -100,7 +102,7 @@
+   else (2 * s - deficit s c - 6) / 3 - (2 * s - deficit s c - 6) / 3 / 2 - 1
+ 
+ theorem deficit_spec {s : ℕ} (hs : Enough s) (c : Fin 134) :
+-    8 ≤ deficit s c ∧ deficit s c < s ∧ (2 * s - deficit s c - 6) % 3 = 0 := by
++    7 ≤ deficit s c ∧ deficit s c < s ∧ (2 * s - deficit s c - 6) % 3 = 0 := by
+   unfold deficit dBase Enough at *
+   split_ifs <;> omega
+ 
+@@ -116,6 +118,7 @@
+ theorem deficit_size {s : ℕ} (hs : Enough s) (c : Fin 134) :
+     deficit s c + size (rungs s) c = 2 * s := by
+   obtain ⟨h1, h2, h3⟩ := deficit_spec hs c
++  have hsmin := enough_min hs
+   simp only [size, rungs, ite_true, one_ne_zero, ite_false]
+   omega
+ 
+@@ -205,8 +208,8 @@
+         obtain ⟨f, f', v, h1, h2, h3, h4, h5, h6⟩ := exists_meeting (fstV_ne_sndV nb)
+           (hP.connected (own e)) Z (hown e) ((howner e' (own e)).1 hee.symm) hz hz'
+         exact ⟨f, f', (howner f _).2 h1, (howner f' _).2 h2, h3, h4, meet_of_common_end h5 h6⟩ }
+-  have h1 := H.exists_near_cycle
+-  have h2 := five_exceptions (F := Link nb own) fun TA TC h c c' hc => H.link_connected h hc
++  obtain ⟨E,hE,hEL,hconn,hbad⟩ := H.near_cycle_excluding nb_injective (by decide)
++  have h2 := five_exceptions_excluding (F := Link nb own) E hE hEL hconn
+   omega
+ 
+ /-- **The Jünger–Reinelt–Pulleyblank conjecture fails for all large part sizes.** For every
+@@ -273,10 +276,10 @@
+ theorem conjecture_false_all :
+     ¬ ∀ (V : Type) [Finite V] (G : SimpleGraph V), G.IsEdgeConnected 3 →
+       ∀ s : ℕ, 0 < s → HasSPartition G s :=
+-  fun h => conjecture_false 936 (enough_of_ge le_rfl) fun V _ G hG => h V G hG 936 (by norm_num)
++  fun h => conjecture_false 802 (enough_of_ge le_rfl) fun V _ G hG => h V G hG 802 (by norm_num)
+ 
+ /-- Uniform strengthened threshold on the original native graph theorem. -/
+-theorem exists_cubic_graph_without_partition_ge936 (s : ℕ) (hs : 936 ≤ s) :
++theorem exists_cubic_graph_without_partition_ge802 (s : ℕ) (hs : 802 ≤ s) :
+     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (_ : DecidableRel G.Adj),
+       G.IsRegularOfDegree 3 ∧ IsVertexConnected 3 G ∧ G.IsEdgeConnected 3 ∧
+         G.edgeSet.ncard = 267 * s ∧ ¬ HasSPartition G s :=
+--- threshold936/ThresholdAudit.lean
++++ threshold802/ThresholdAudit.lean
+@@ -6,12 +6,12 @@
+ -- not nonexistence of counterexamples below it.
+ theorem residue0_boundary : Enough 804 := by unfold Enough; decide
+ theorem residue1_boundary : Enough 670 := by unfold Enough; decide
+-theorem residue2_boundary : Enough 938 := by unfold Enough; decide
+-theorem uniform_boundary : Enough 936 := by unfold Enough; decide
++theorem residue2_boundary : Enough 536 := by unfold Enough; decide
++theorem uniform_boundary : Enough 802 := by unfold Enough; decide
+ theorem reject_0_before : ¬ Enough 801 := by unfold Enough; decide
+ theorem reject_1_before : ¬ Enough 667 := by unfold Enough; decide
+-theorem reject_2_before : ¬ Enough 935 := by unfold Enough; decide
+-theorem base_deficits : dBase 804 = 9 ∧ dBase 670 = 8 ∧ dBase 938 = 10 := by decide
++theorem reject_2_before : ¬ Enough 533 := by unfold Enough; decide
++theorem base_deficits : dBase 804 = 9 ∧ dBase 670 = 8 ∧ dBase 536 = 7 := by decide
+ theorem first_hubs : 3 * (rungs 670 0 0 + 1) + 4 ≤ 670 ∧
+     3 * (rungs 670 0 1 + 1) + 4 ≤ 670 :=
+   ⟨rungs_small residue1_boundary 0 0,rungs_small residue1_boundary 0 1⟩
+@@ -19,26 +19,26 @@
+ -- Concrete instances consume the fully native theorem without graph enumeration.
+ theorem counterexample_670 : ¬ HasSPartition (bigGraph 670) 670 :=
+   bigGraph_no_partition residue1_boundary
+-theorem counterexample_938 : ¬ HasSPartition (bigGraph 938) 938 :=
++theorem counterexample_536 : ¬ HasSPartition (bigGraph 536) 536 :=
+   bigGraph_no_partition residue2_boundary
+-theorem counterexample_936 : ¬ HasSPartition (bigGraph 936) 936 :=
++theorem counterexample_802 : ¬ HasSPartition (bigGraph 802) 802 :=
+   bigGraph_no_partition uniform_boundary
+ theorem counterexample_804 : ¬ HasSPartition (bigGraph 804) 804 :=
+   bigGraph_no_partition residue0_boundary
+-theorem count_938 : (bigGraph 938).edgeSet.ncard = 250446 :=
++theorem count_536 : (bigGraph 536).edgeSet.ncard = 143112 :=
+   bigGraph_card residue2_boundary
+ 
+-theorem count_936 : (bigGraph 936).edgeSet.ncard = 249912 :=
++theorem count_802 : (bigGraph 802).edgeSet.ncard = 214134 :=
+   bigGraph_card uniform_boundary
+ 
+ theorem count_670 : (bigGraph 670).edgeSet.ncard = 178890 :=
+   bigGraph_card residue1_boundary
+ 
+-#check exists_cubic_graph_without_partition_ge936
++#check exists_cubic_graph_without_partition_ge802
+ #check exists_cubic_graph_without_partition
+ #check exists_cubic_graph_without_exact_partition
+ #check Setup.port_bound
+-#check Setup.link_connected
++#check Setup.residual_connected
+ #check Setup.block_unique
+ #check five_exceptions
+ #print axioms Horton.check0a
+@@ -53,12 +53,20 @@
+ #print axioms Setup.exists_link_A
+ #print axioms Setup.port_bound_cross
+ #print axioms Setup.port_bound_gamma
+-#print axioms Setup.near_cycle_connected
++#print axioms Setup.near_cycle_excluding
+ #print axioms Setup.port_bound
+ #print axioms Setup.inside_degree
+ #print axioms Setup.block_unique
+-#print axioms Setup.link_connected
+-#print axioms Setup.exists_near_cycle
++#print axioms Setup.block_pair_saturation
++#print axioms Setup.port_bound_gamma_local
++#print axioms Setup.part_count
++#print axioms Setup.residual_strict
++#print axioms interior_two_links_one_internal
++#print axioms outside_pair
++#print axioms copy_exception_excluding
++#print axioms five_exceptions_excluding
++#print axioms Setup.residual_connected
++#print axioms Setup.exceptional_pair
+ #print axioms enough_of_ge
+ #print axioms deficit_spec
+ #print axioms deficit_sum
+@@ -69,7 +77,7 @@
+ #print axioms IsSPartition.exact
+ #print axioms bigGraph_no_partition
+ #print axioms exists_cubic_graph_without_partition
+-#print axioms exists_cubic_graph_without_partition_ge936
++#print axioms exists_cubic_graph_without_partition_ge802
+ #print axioms exists_cubic_graph_without_exact_partition
+ #print axioms conjecture_false
+ #print axioms conjecture_false_all
+@@ -83,11 +91,11 @@
+ #print axioms base_deficits
+ #print axioms first_hubs
+ #print axioms counterexample_670
+-#print axioms counterexample_938
+-#print axioms counterexample_936
++#print axioms counterexample_536
++#print axioms counterexample_802
+ #print axioms counterexample_804
+-#print axioms count_938
+-#print axioms count_936
++#print axioms count_536
++#print axioms count_802
+ #print axioms count_670
+ 
+ end ConnectedEdgePartitions

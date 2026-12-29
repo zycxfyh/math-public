@@ -1,0 +1,162 @@
+{
+  "status": "LEAN_KERNEL_VERIFIED",
+  "scope": "For every s>=802 finite simple cubic 3-vertex- and 3-edge-connected graph, exactly 267*s edges, no s-partition including smaller final part. Sufficient residues804,670,536; not optimal.",
+  "lean": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "upstream_commit": "27a25a7c8ba67ad65224e7c9cd0cb7f1d24b3b16",
+  "prior_archive_sha256": "840ad76821f283f2a8180a6ecea3e7cfe097bdbc802157ab00b2edcfebf6e74c",
+  "inherited_objects": 3,
+  "required_new_checks": 8,
+  "graph_object_identical_to_936": true,
+  "audit_reports": 56,
+  "axioms": "standard three, subsets or none",
+  "green_seconds": 39.99941071600006,
+  "total_lean_seconds": 66.24607405,
+  "peak_rss_KiB": 2058928,
+  "guard_positive": [
+    536,
+    670,
+    802,
+    804
+  ],
+  "guard_negative": [
+    533,
+    667,
+    801
+  ],
+  "native_counts": {
+    "536": 143112,
+    "670": 178890,
+    "802": 214134
+  },
+  "source_records": {
+    "Conjectures/ConnectedEdgePartitions/Horton.lean": "bf25f1394849e9cb2885e0d628dfaa4230c18b408360448d9257fc1281ed45b7",
+    "Conjectures/ConnectedEdgePartitions/Skeleton.lean": "ee6361f98794499defc56287c2731fbae9b9401f206d57cbd29ce114bbbc759d",
+    "Conjectures/ConnectedEdgePartitions/EdgeGraph.lean": "1108730c4a237097fdd04661f7ee733faf7bea0f5cf369c9b6ac8a13453025c0",
+    "Conjectures/ConnectedEdgePartitions/SkeletonExcluded.lean": "a89f0eb4ec661e8d84e9194f6bd1f7a8b171cd9e468e781ca6dc3267f4af53ba",
+    "Conjectures/ConnectedEdgePartitions/Blocks.lean": "f173cb6951fa56cd7ab713a373f77c448c6b6903ec4479eea7f85299bf30106a",
+    "Conjectures/ConnectedEdgePartitions/Exceptional.lean": "3833c6bf32ff72e506882b0939a91aacc7826a886ec120978fbd5a5da4224817",
+    "Conjectures/ConnectedEdgePartitions/Residual.lean": "0001cf0ca67104e250d061d6b0681a050b527d0bf8229fa0da0ee2b1807463af",
+    "Conjectures/ConnectedEdgePartitions/FinalCounting.lean": "a5c5f2adb9c412d209d6824198d63a61705abee75a14dd3f52300ae7d1b2eba3",
+    "Conjectures/ConnectedEdgePartitions/Graph.lean": "b7d4fc8c3700cfb8ac6f0091738aaf66e5d4eedba21769e21679f8152429af45",
+    "Conjectures/ConnectedEdgePartitions.lean": "02eb75a4bba2457be0fcbed97ac5aa2978dd309c707b072fbff8e2067ca789df",
+    "ThresholdAudit.lean": "2b725d42a67719cdf217d5068b068ad0ebacefae30b5a783a0b06060c9d145eb"
+  },
+  "object_records": {
+    "Conjectures/ConnectedEdgePartitions/Horton.olean": "d011de32dfe4a33cb1a2c5f4b9fd9d6360700d1f0f9e91dd1d356e2f235d8cd8",
+    "Conjectures/ConnectedEdgePartitions/Skeleton.olean": "ddf0c7f802a5b40317d111f221f5fca3a8b92807844a7f26e011ea70e6a1937a",
+    "Conjectures/ConnectedEdgePartitions/EdgeGraph.olean": "63d1914ef79d1b07e598c2e98efa305366949ad72615a6b81de2a1757409fa52",
+    "Conjectures/ConnectedEdgePartitions/SkeletonExcluded.olean": "19d025bf5ddb60f13ec0d6790604cbe8bcda051b73100755529a233059dcd639",
+    "Conjectures/ConnectedEdgePartitions/Blocks.olean": "401b325f879ab62e380e8ff3ec347a9e99a1de1c3c5173fb9508e42dab532344",
+    "Conjectures/ConnectedEdgePartitions/Exceptional.olean": "49d3852cfd5f773d330faa4777e7290381b6b698af281b0ee5c118e0dacaafca",
+    "Conjectures/ConnectedEdgePartitions/Residual.olean": "ecfe43851e2cdb9f929500df17ec2203ec2669fd2b99269ba87fc62f1b21e1c7",
+    "Conjectures/ConnectedEdgePartitions/FinalCounting.olean": "caabac3cafcb239f18f8c3d1882945135bf0b97350d33f60122a87d97c229e48",
+    "Conjectures/ConnectedEdgePartitions/Graph.olean": "3fa358de0ebb9a7bf1bc112b49fd26ad58ac46db30c347eca456ce3a140fb8f9",
+    "Conjectures/ConnectedEdgePartitions.olean": "5190d34c62d1494dc0e8df52ea8eca27dbb4d0cf3cb43f2d485318976078f6e7",
+    "ThresholdAudit.olean": "acbcf9bdfc165b0d8365220714b33a322f1d5c3bc439bdb7a5691f50212fef45"
+  },
+  "source_archive_sha256": "0dcd4b0ffb7c920a366dc7638ddfea10b7f093b889298fef2ed4c465f815c8aa",
+  "full_archive_sha256": "9eafb79057a4abf82631b51690b1e19f251088c895ebfc5b568834ca27b62109",
+  "original_receipt_sha256": "50b130dbddf6de02606e117a85844e552be4aeec0e66549472ad3b4251aa040f",
+  "source_manifest_sha256": "7a33bc7ea7b35eee4a99a4aad09f207d8e3f86dc7af015e44533da80a57101bc",
+  "full_manifest_sha256": "5632ddff767d1c8127c0a8c74edacac197e338d493a18e3f2029420e9c444903",
+  "prior936_source_changes": [
+    "Conjectures/ConnectedEdgePartitions/Blocks.lean",
+    "Conjectures/ConnectedEdgePartitions.lean",
+    "ThresholdAudit.lean"
+  ],
+  "prior936_source_identical": [
+    "Conjectures/ConnectedEdgePartitions/Horton.lean",
+    "Conjectures/ConnectedEdgePartitions/Skeleton.lean",
+    "Conjectures/ConnectedEdgePartitions/EdgeGraph.lean",
+    "Conjectures/ConnectedEdgePartitions/Graph.lean"
+  ],
+  "prior936_object_identical": [
+    "Conjectures/ConnectedEdgePartitions/Horton.olean",
+    "Conjectures/ConnectedEdgePartitions/Skeleton.olean",
+    "Conjectures/ConnectedEdgePartitions/EdgeGraph.olean",
+    "Conjectures/ConnectedEdgePartitions/Graph.olean"
+  ],
+  "added_source_files": [
+    "Conjectures/ConnectedEdgePartitions/SkeletonExcluded.lean",
+    "Conjectures/ConnectedEdgePartitions/Exceptional.lean",
+    "Conjectures/ConnectedEdgePartitions/Residual.lean",
+    "Conjectures/ConnectedEdgePartitions/FinalCounting.lean"
+  ],
+  "patch_reconstructed_byte_exact": true,
+  "accepted": {
+    "Conjectures/ConnectedEdgePartitions/Blocks": {
+      "module": "Conjectures/ConnectedEdgePartitions/Blocks",
+      "exit": 0,
+      "seconds": 9.479939644000012,
+      "peak_rss_KiB": 1962708,
+      "source_sha256": "f173cb6951fa56cd7ab713a373f77c448c6b6903ec4479eea7f85299bf30106a",
+      "object_sha256": "401b325f879ab62e380e8ff3ec347a9e99a1de1c3c5173fb9508e42dab532344",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Conjectures/ConnectedEdgePartitions": {
+      "module": "Conjectures/ConnectedEdgePartitions",
+      "exit": 0,
+      "seconds": 5.252039767999918,
+      "peak_rss_KiB": 2047488,
+      "source_sha256": "02eb75a4bba2457be0fcbed97ac5aa2978dd309c707b072fbff8e2067ca789df",
+      "object_sha256": "5190d34c62d1494dc0e8df52ea8eca27dbb4d0cf3cb43f2d485318976078f6e7",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Conjectures/ConnectedEdgePartitions/Exceptional": {
+      "module": "Conjectures/ConnectedEdgePartitions/Exceptional",
+      "exit": 0,
+      "seconds": 3.6336547100000303,
+      "peak_rss_KiB": 1914052,
+      "source_sha256": "3833c6bf32ff72e506882b0939a91aacc7826a886ec120978fbd5a5da4224817",
+      "object_sha256": "49d3852cfd5f773d330faa4777e7290381b6b698af281b0ee5c118e0dacaafca",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Conjectures/ConnectedEdgePartitions/FinalCounting": {
+      "module": "Conjectures/ConnectedEdgePartitions/FinalCounting",
+      "exit": 0,
+      "seconds": 5.502396513000008,
+      "peak_rss_KiB": 1937824,
+      "source_sha256": "a5c5f2adb9c412d209d6824198d63a61705abee75a14dd3f52300ae7d1b2eba3",
+      "object_sha256": "caabac3cafcb239f18f8c3d1882945135bf0b97350d33f60122a87d97c229e48",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Conjectures/ConnectedEdgePartitions/Graph": {
+      "module": "Conjectures/ConnectedEdgePartitions/Graph",
+      "exit": 0,
+      "seconds": 6.55553468800008,
+      "peak_rss_KiB": 2051648,
+      "source_sha256": "b7d4fc8c3700cfb8ac6f0091738aaf66e5d4eedba21769e21679f8152429af45",
+      "object_sha256": "3fa358de0ebb9a7bf1bc112b49fd26ad58ac46db30c347eca456ce3a140fb8f9",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Conjectures/ConnectedEdgePartitions/Residual": {
+      "module": "Conjectures/ConnectedEdgePartitions/Residual",
+      "exit": 0,
+      "seconds": 3.7016666889999215,
+      "peak_rss_KiB": 1911508,
+      "source_sha256": "0001cf0ca67104e250d061d6b0681a050b527d0bf8229fa0da0ee2b1807463af",
+      "object_sha256": "ecfe43851e2cdb9f929500df17ec2203ec2669fd2b99269ba87fc62f1b21e1c7",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Conjectures/ConnectedEdgePartitions/SkeletonExcluded": {
+      "module": "Conjectures/ConnectedEdgePartitions/SkeletonExcluded",
+      "exit": 0,
+      "seconds": 4.200252275000025,
+      "peak_rss_KiB": 2053808,
+      "source_sha256": "a89f0eb4ec661e8d84e9194f6bd1f7a8b171cd9e468e781ca6dc3267f4af53ba",
+      "object_sha256": "19d025bf5ddb60f13ec0d6790604cbe8bcda051b73100755529a233059dcd639",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ThresholdAudit": {
+      "module": "ThresholdAudit",
+      "exit": 0,
+      "seconds": 1.673926429000062,
+      "peak_rss_KiB": 2047488,
+      "source_sha256": "2b725d42a67719cdf217d5068b068ad0ebacefae30b5a783a0b06060c9d145eb",
+      "object_sha256": "acbcf9bdfc165b0d8365220714b33a322f1d5c3bc439bdb7a5691f50212fef45",
+      "log_sha256": "4a10eb6951e6086daf27341e8575067664d94b36634979085c6fcf88fb9b8803"
+    }
+  }
+}

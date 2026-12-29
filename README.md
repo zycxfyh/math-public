@@ -105,7 +105,7 @@ The matching-count result additionally has a native full-pair lower C+2 for r>=2
 
 ## Twenty-first result
 
-- [Connected six-edge partitions of inflated bipartite cubic skeletons](preprints/p070-connected-six/README.md): native sufficient direction for the precise Section 6 replacement family; prior necessary direction linked, not re-proved. Separate MIT derivative strengthens the earlier general counterexample threshold from 53868 to 2008, 1204, and now every s>=936 (with stronger residue-specific sufficient bounds); no firstness or optimality claim.
+- [Connected six-edge partitions of inflated bipartite cubic skeletons](preprints/p070-connected-six/README.md): native sufficient direction for the precise Section 6 replacement family; prior necessary direction linked, not re-proved. Separate MIT derivative strengthens the earlier general counterexample threshold from 53868 to 2008, 1204, 936, and now every s>=802 (with stronger residue-specific sufficient bounds); no firstness or optimality claim.
 
 ## Twenty-second result
 

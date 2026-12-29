@@ -38,3 +38,5 @@ Five new modules with 17 independent actual standard-three axiom audit reports; 
 [Leaf ordinary bound](../../lean/p062-wild-matching-stability/WildRamseyLeafTransfer.lean), [leaf pointwise](../../lean/p062-wild-matching-stability/WildRamseyLeafLimit.lean), [paw controls](../../lean/p062-wild-matching-stability/WildRamseyLeafAudit.lean).
 
 [Universal-role transfer](../../lean/p062-wild-matching-stability/WildRamseyUniversalLimit.lean), [ten-point chain control](../../lean/p062-wild-matching-stability/WildRamseyUniversalAudit.lean).
+
+- [Wild-matching Ramsey stability: density, feedback vertices and rooted extensions, v0.2 (PDF)](v0.2/paper.pdf) · [version and sources](v0.2/VERSION.md).

@@ -79,3 +79,7 @@ Fixed k=3, real p in [2,3], m even >=140 or m>=4000. Actual bipartite graph norm
 ## Intermediate real powers: tighter 74/1205 sufficient thresholds
 
 Fixed k=3, real p in [2,3], m even >=74 or m>=1205. Actual bipartite graph norm maximum attained exactly by complete bipartite graphs of central shores a=m+floor(m/2) or 2m-floor(m/2). Sharpened normalized rounding error 26/(3m^2) and odd penalty 2/m against the prior certified gap 1/600. Uniform sufficient thresholds, not optimal thresholds or unrestricted triangle-free conclusion. [Native theorem](../../lean/p065-bipartite-profile/ProfileMiddleGlobalTightNative.lean), [scope](../../lean/p065-bipartite-profile/MIDDLESTAGE1-SCOPE.md). Earlier paper versions unchanged.
+
+## Intermediate real powers: tighter 60/805 sufficient thresholds
+
+Fixed k=3, real p in [2,3], m even >=60 or m>=805. Actual bipartite graph norm maximum attained exactly by complete bipartite graphs of central shores a=m+floor(m/2) or 2m-floor(m/2). Certified continuous gap 1/400 combines low Bernoulli and wider high-power ratio, with Stage I derivative rounding 26/(3m^2) and odd penalty 2/m. Uniform sufficient thresholds, not optimality or unrestricted triangle-free. [Native theorem](../../lean/p065-bipartite-profile/ProfileMiddleGlobalSharpNative.lean), [scope](../../lean/p065-bipartite-profile/MIDDLESTAGE2-SCOPE.md). Earlier paper versions unchanged.

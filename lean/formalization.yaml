@@ -5028,6 +5028,20 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: SparsePartition.RealPower.inter_global_center_60_805
+    file: p065-bipartite-profile/ProfileMiddleGlobalSharpNative.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.inter_global_extremizer_60_805
+    file: p065-bipartite-profile/ProfileMiddleGlobalSharpNative.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

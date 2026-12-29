@@ -1,0 +1,116 @@
+{
+  "pin": {
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "scope": "Fixed k=3, real p in [2,3], m even >=60 or m>=805. Actual bipartite graph norm maximum attained exactly by complete bipartite graphs of central shores a=m+floor(m/2) or 2m-floor(m/2). Certified continuous gap 1/400 combines low Bernoulli and wider high-power ratio, with Stage I derivative rounding 26/(3m^2) and odd penalty 2/m. Uniform sufficient thresholds, not optimality or unrestricted triangle-free.",
+  "source_archive_sha256": "ccabdf002ecba11ae0e6c766d91302b240836c3acc4e155b8d3fb8d76cb9539d",
+  "full_archive_sha256": "53ba199ad7686224bc324aa6ff3b3be6af5dccdba6b83b4d89e8489241554143",
+  "original_receipt_sha256": "7392b6a2a1330759dd615ea312a8e3795ab4213174867e6350340e39d27837f2",
+  "source_manifest_sha256": "6812416df192b986046dd80e988d75fac329b4220162e05fa416545bca6e5a60",
+  "full_manifest_sha256": "2dccedbbb079cda626192f559e9b5c55f021892e1864fb60bc45612818ff6d97",
+  "prior_manifest_sha256": "88841d75f699ab00b826dfcf94482cc9a5788a1cfc0e2f96b2e2d89066aebe25",
+  "prior_source_object_pairs": 49,
+  "restored_manifest_sha256": "86bde77e21099286e63087055d783ab57235cc0a4369cae4d966a67bc9af5330",
+  "restored_source_object_pairs": 12,
+  "accepted_source_hashes": {
+    "ProfileMiddleGlobalWideRatio.lean": "3aa260aef4f23aff6222100fe2e40b2354625c2b770972199580fdaec9f066a0",
+    "ProfileMiddleGlobalSharperGap.lean": "28d2fc58639faafb67054df806054373c4b106057abbd481711151c12466419b",
+    "ProfileMiddleGlobalSharpNative.lean": "6a270dc5bb0361fc3ba08ce350cfcc7cb4ec921ff7175be21e4b870b24644c71",
+    "IndependentMiddleGlobalSharpAudit.lean": "e453715692937f09c4e2ad1c8f450448bf6eb8dfe9d3622a4e9f6e7692e68ae9"
+  },
+  "accepted_object_hashes": {
+    "ProfileMiddleGlobalWideRatio.olean": "9a93dba5b98cc2b2bb5cf95fdc774c4d9e5e2ec887227d59aa061667db5e45f9",
+    "ProfileMiddleGlobalSharperGap.olean": "7a4601978e6754e85f7f00995c51bba69a4a68a01e9713f40acf301ae4457010",
+    "ProfileMiddleGlobalSharpNative.olean": "6c62470193b30fda9cb0e5ee37b0a4d699e5ef6175395ddfa370202a4bd440a2",
+    "IndependentMiddleGlobalSharpAudit.olean": "4aa499e5db0c2d9af1dee9b475c324a4e16777d4f80cab3d482c3114893c78d9"
+  },
+  "accepted_modules": [
+    {
+      "module": "ProfileMiddleGlobalWideRatio",
+      "attempt": 1,
+      "exit": 0,
+      "wall": 8.072018566000224,
+      "peakRSSKiB": 2945804,
+      "quietKiB": 9427716,
+      "launchKiB": 9427632,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "freeBytes": 1675145216,
+      "sourceSHA256": "3aa260aef4f23aff6222100fe2e40b2354625c2b770972199580fdaec9f066a0",
+      "objectSHA256": "9a93dba5b98cc2b2bb5cf95fdc774c4d9e5e2ec887227d59aa061667db5e45f9"
+    },
+    {
+      "module": "ProfileMiddleGlobalSharperGap",
+      "attempt": 2,
+      "exit": 0,
+      "wall": 4.583064946999912,
+      "peakRSSKiB": 2911436,
+      "quietKiB": 9421440,
+      "launchKiB": 9421428,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "freeBytes": 1674432512,
+      "sourceSHA256": "28d2fc58639faafb67054df806054373c4b106057abbd481711151c12466419b",
+      "objectSHA256": "7a4601978e6754e85f7f00995c51bba69a4a68a01e9713f40acf301ae4457010"
+    },
+    {
+      "module": "ProfileMiddleGlobalSharpNative",
+      "attempt": 1,
+      "exit": 0,
+      "wall": 1.8291085939999903,
+      "peakRSSKiB": 2870148,
+      "quietKiB": 9313308,
+      "launchKiB": 9395780,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "freeBytes": 1674342400,
+      "sourceSHA256": "6a270dc5bb0361fc3ba08ce350cfcc7cb4ec921ff7175be21e4b870b24644c71",
+      "objectSHA256": "6c62470193b30fda9cb0e5ee37b0a4d699e5ef6175395ddfa370202a4bd440a2"
+    },
+    {
+      "module": "IndependentMiddleGlobalSharpAudit",
+      "attempt": 1,
+      "exit": 0,
+      "wall": 1.7614080240000476,
+      "peakRSSKiB": 2911436,
+      "quietKiB": 9362084,
+      "launchKiB": 9362084,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "freeBytes": 1674235904,
+      "sourceSHA256": "e453715692937f09c4e2ad1c8f450448bf6eb8dfe9d3622a4e9f6e7692e68ae9",
+      "objectSHA256": "4aa499e5db0c2d9af1dee9b475c324a4e16777d4f80cab3d482c3114893c78d9"
+    }
+  ],
+  "rejected_diagnostics": [
+    {
+      "module": "ProfileMiddleGlobalSharperGap",
+      "attempt": 1,
+      "exit": 1,
+      "wall": 4.35013640499983,
+      "peakRSSKiB": 2897712,
+      "quietKiB": 9438992,
+      "launchKiB": 9438992,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "freeBytes": 1675128832,
+      "sourceSHA256": "9e1a81d9208cd1a984e6bd5b42ac796e90c659fe47221c76dd6acb4b6e523441",
+      "objectSHA256": null
+    }
+  ],
+  "independent_audit_sha256": "2c013fa064c29c6c04e35702edfb77d3e4e35138aa8de3e5528f9e5b93809892",
+  "axiom_reports": 26,
+  "controls": {
+    "positive": 2,
+    "adverse": 4
+  },
+  "old_recompiled": 0,
+  "build_order": [
+    "ProfileMiddleGlobalWideRatio.lean",
+    "ProfileMiddleGlobalSharperGap.lean",
+    "ProfileMiddleGlobalSharpNative.lean",
+    "IndependentMiddleGlobalSharpAudit.lean"
+  ],
+  "projection": "Exact ordinary Lean kernel accepted sources. No raw rejected diagnostic logs or .olean, no fresh public replay."
+}

@@ -34,10 +34,20 @@ EXTRA = {
 }
 
 
+def standalone_version(pin):
+    lines = pin.read_text(encoding="utf8").splitlines()
+    for v, (_, commit, mathlib) in PINS.items():
+        if lines[:2] == [f"Lean v{v} {commit}", f"Mathlib {mathlib}"]:
+            return v
+    raise ValueError(f"Unrecognized standalone compiler or Mathlib pin in {pin}")
+
+
 def version(group):
     if group == HUGHES:
         return "4.35.0"
     root = LEAN / group
+    if not (root / "lean-toolchain").is_file():
+        return standalone_version(root / "PIN.txt")
     v = (root / "lean-toolchain").read_text().strip().removeprefix("leanprover/lean4:v")
     if group != NCI3:
         deps = tomllib.loads((root / "lakefile.toml").read_text())["require"]

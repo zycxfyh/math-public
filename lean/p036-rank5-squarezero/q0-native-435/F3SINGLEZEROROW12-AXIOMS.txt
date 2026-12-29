@@ -1,0 +1,7 @@
+P036F3SingleZeroAudit: 'P036F3Irreducible.dropped_side' depends on axioms: [propext, Quot.sound]
+P036F3SingleZeroAudit: 'P036F3Irreducible.lift_dropped_old_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+P036F3SingleZeroAudit: 'P036F3Irreducible.single_zero_row_annihilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+P036F3SingleZeroAudit: 'P036F3Irreducible.original_single_zero_plus_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+P036F3SingleZeroAudit: 'P036F3SingleZeroAudit.exact_polynomial_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+P036F3SingleZeroAudit: 'P036F3SingleZeroAudit.nonzero_root_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+P036F3SingleZeroOriginal: 'P036F3Irreducible.original_single_zero_plus_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]

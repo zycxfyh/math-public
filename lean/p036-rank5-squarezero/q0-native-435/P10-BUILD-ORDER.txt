@@ -156,3 +156,6 @@ P036F3ChosenAnnihilator
 P036F3SplitMinimalDim
 P036F3SplitDimWitness
 P036F3SplitDimAudit
+P036F3SingleZeroTransfer
+P036F3SingleZeroOriginal
+P036F3SingleZeroAudit

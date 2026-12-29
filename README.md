@@ -59,7 +59,7 @@ included.
 
 ## Tenth result
 
-- [Erdős #962 at N=10^7](preprints/erdos962-finite/README.md): exact finite maximum 209, unique start and full near-critical histogram.
+- [Erdős #962 and the 209 plateau](preprints/erdos962-finite/README.md): k(N) = 209 exactly from 9,176,328 to 11,687,024, then 238 at 11,687,025. Includes the near-critical histogram at ten million.
 
 ## Eleventh result
 

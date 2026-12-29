@@ -859,6 +859,34 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: Erdos962Finite.Extension.plateau_iff
+    file: erdos962-finite/Plateau962.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Erdos962Finite.Extension.plateau_starts
+    file: erdos962-finite/Plateau962.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Erdos962Finite.Extension.jump
+    file: erdos962-finite/Plateau962.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Erdos962Finite.Extension.jump_starts
+    file: erdos962-finite/Plateau962.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
   - declaration: Erdos938Finite.CountData.originalFiniteResult
     file: erdos938-finite/Count938Data/Result.lean
     sorry_count: 0

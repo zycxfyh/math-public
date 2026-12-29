@@ -24,7 +24,7 @@
 
 | [Literal P-free comparison without integers](preprints/p077-pfree-without-integers/README.md) | Native generic ordinary-form theorem, singleton eligible zero and outcome comparison; paper application to original Open Problem 4.1, original upstream API not compiled | [Generic theorem](lean/p077-pfree-without-integers/PFreeSemantic.lean) / [Independent audit](lean/p077-pfree-without-integers/AuditPFreeSemantic.lean) |
 
-| [Strict oriented diameter of Abelian Cayley graphs](preprints/p059-abelian-cayley/README.md) | Finite Abelian generating inverse-closed D excludes zero/involutions; native strict walk bound l*(degree+1)<3n and exact selected directed-cycle sharpness for all q>=3, no general graph result | [Native terminal](lean/p059-abelian-cayley/AuditCayley.lean) / [Kneser reach](lean/p059-abelian-cayley/CayleyKneser.lean) / [Cycle sharpness](lean/p059-abelian-cayley/AuditCycleTight.lean) |
+| [Strict oriented diameter of Abelian Cayley graphs](preprints/p059-abelian-cayley/README.md) | Finite Abelian generating inverse-closed D excludes zero/involutions; native strict walk bound l*(degree+1)<3n and exact selected directed-cycle sharpness for all q>=3; odd-order G of size>=5 Cartesian K2 nonstrict product bound, no general graph result | [Native terminal](lean/p059-abelian-cayley/AuditCayley.lean) / [Kneser reach](lean/p059-abelian-cayley/CayleyKneser.lean) / [Cycle sharpness](lean/p059-abelian-cayley/AuditCycleTight.lean) / [Cartesian K2](lean/p059-abelian-cayley/AuditRung.lean) |
 
 The [source catalogue](lean/formalization.yaml) records the precise
 declarations, dependency pin and historical verification status.

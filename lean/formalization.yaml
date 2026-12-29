@@ -2949,6 +2949,55 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: AbelianCayleyBound.rung_bound
+    file: p059-abelian-cayley/RungArithmetic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.rung_color_reaches
+    file: p059-abelian-cayley/RungColor.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.rung_product_paths
+    file: p059-abelian-cayley/RungProduct.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.rung_product_bound
+    file: p059-abelian-cayley/RungProduct.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.rung_graph_degree
+    file: p059-abelian-cayley/RungNativeGraph.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.rung_graph_original_bound
+    file: p059-abelian-cayley/RungNativeGraph.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.original_cartesian_k2
+    file: p059-abelian-cayley/AuditRung.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

@@ -5,3 +5,8 @@ CayleySplitting.lean
 AuditCayley.lean
 CayleyCycleTight.lean
 AuditCycleTight.lean
+RungArithmetic.lean
+RungColor.lean
+RungProduct.lean
+RungNativeGraph.lean
+AuditRung.lean

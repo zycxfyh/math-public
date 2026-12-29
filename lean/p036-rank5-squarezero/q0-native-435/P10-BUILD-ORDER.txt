@@ -70,3 +70,10 @@ P036F3LiteralRank
 P036F3LiteralOrbit
 P036F3LiteralExact
 P036F3LiteralAudit
+P10LargeInterpolation
+P10LargeValues
+P10LargePencil
+P10LargeCases
+P10LargeRecurrence
+P10LargeOriginal
+P10LargeAudit

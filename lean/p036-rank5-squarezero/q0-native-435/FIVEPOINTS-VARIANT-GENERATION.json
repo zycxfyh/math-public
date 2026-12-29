@@ -1,0 +1,62 @@
+[
+  {
+    "module": "P10LargeValues",
+    "declarations": [
+      "source_coeffs_generic_five",
+      "operator_coeffs_generic_five",
+      "formal_zero_degree_four_five",
+      "formal_zero_degree_three_five",
+      "actual_formal_F1_five",
+      "actual_formal_F2_five",
+      "actual_formal_seedV_five",
+      "constant_source_five",
+      "first_coefficient_five",
+      "resonant_A_five"
+    ],
+    "bytes": 12050
+  },
+  {
+    "module": "P10LargePencil",
+    "declarations": [
+      "square_corner_five",
+      "actual_formal_P2_five",
+      "actual_formal_operator_five"
+    ],
+    "bytes": 7453
+  },
+  {
+    "module": "P10LargeCases",
+    "declarations": [
+      "repeat_source_coeffs_five",
+      "repeated_guards_five",
+      "distinct_local_five",
+      "distinct_guards_five"
+    ],
+    "bytes": 18540
+  },
+  {
+    "module": "P10LargeRecurrence",
+    "declarations": [
+      "adjacent_ann_five",
+      "pairBlocks_ann10_five",
+      "feature_ann10_five",
+      "projected_recurrence10_five",
+      "original_nonzero10_given_words_five",
+      "original10_given_words_five",
+      "original10_given_original_words_five"
+    ],
+    "bytes": 14461
+  },
+  {
+    "module": "P10LargeOriginal",
+    "declarations": [
+      "guards_from_actual_pencil_five",
+      "normalized_chart_guards_five",
+      "actual_chart_guards_five",
+      "original_generator_guards_five",
+      "original_plenary_rank_at_most_ten_five",
+      "original_nonzero_plenary_annihilator_ten_five"
+    ],
+    "bytes": 10468
+  }
+]

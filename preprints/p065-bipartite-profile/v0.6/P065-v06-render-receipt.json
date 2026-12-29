@@ -1,0 +1,81 @@
+{
+  "version": "v0.6",
+  "proof_pin_latest": "879c2b1382b1520b15f4487bc389dd579d83e504",
+  "static_master_sha256": "640cc4183f3ca1cb95dc23c6362913a7df1c050ac9870ebd4a584426d7482630",
+  "layout_only_edit": "wrap one overfull formula",
+  "pages": 42,
+  "pdf_links": 54,
+  "distinct_latest_pin_urls": 2,
+  "visual_review": "All 42 pages in contact sheets inspected",
+  "outside_page": 0,
+  "empty_pages": 0,
+  "log_errors_warnings_overfull": 0,
+  "label_count": 31,
+  "missing_labels": 0,
+  "duplicate_labels": 0,
+  "native_runs": [
+    {
+      "stage": "pass1",
+      "elapsed_s": 2.654,
+      "returncode": 0,
+      "maxrss_kib_children": 24544
+    },
+    {
+      "stage": "bib",
+      "elapsed_s": 0.016,
+      "returncode": 0,
+      "maxrss_kib_children": 24544
+    },
+    {
+      "stage": "pass2",
+      "elapsed_s": 1.852,
+      "returncode": 0,
+      "maxrss_kib_children": 24628
+    },
+    {
+      "stage": "final",
+      "elapsed_s": 1.69,
+      "returncode": 0,
+      "maxrss_kib_children": 24628
+    }
+  ],
+  "layout_final_two_pass_seconds": [
+    1.764,
+    1.675
+  ],
+  "preparation_checks": [
+    "oversized combined scratch command refused; bounded writes used",
+    "short default note reads discarded; verified complete source SHA before render",
+    "installed font maps enumerated and reused; no dependency installation"
+  ],
+  "qa_negative_controls": {
+    "nonexistent_pin_absent": true,
+    "wrong_sha_detected": true
+  },
+  "files": {
+    "paper.tex": {
+      "sha256": "d787e52fb2983f06dd9c65522e517107be23003857aa18216f0d7d9a03f9af98",
+      "bytes": 122428
+    },
+    "references.bib": {
+      "sha256": "35827f111c40b0c014ff82a5c35e5d744d35ac270c56391b6a09287c4cd40c8a",
+      "bytes": 482
+    },
+    "paper.pdf": {
+      "sha256": "a783c5dce6c05094a9746d4684fa7ef351aa64fe4d4f496374e5bf31cb6f2b65",
+      "bytes": 436030
+    },
+    "qa-pages.json": {
+      "sha256": "f87da03fb6df5204bbd5c09cfd7b43f71a98ca073c5def0cf901c83d5a8bfd84",
+      "bytes": 3647
+    },
+    "run.json": {
+      "sha256": "3b9f7a8e4868751b5a25e1bf9e821b99157815ea8da4c1dbd8b8d0633ed34dd3",
+      "bytes": 435
+    },
+    "paper.log": {
+      "sha256": "8bca6c142f530ede35f079c1d0230c4bf305f9e9059b5ab4758c94dd85cd158a",
+      "bytes": 16838
+    }
+  }
+}

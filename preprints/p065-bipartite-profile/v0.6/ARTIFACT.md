@@ -1,0 +1,26 @@
+# Manuscript proof artifacts
+
+[Immutable latest native proof](https://github.com/zycxfyh/math-public/tree/879c2b1382b1520b15f4487bc389dd579d83e504/lean/p065-bipartite-profile). Lean 4.35.0 eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Finite bipartite graphs only. Exact finite real p>=1 quota profile; executable integer-power specialization, positive norm complete extremizers, saturation, fixed k=3 p=3 exact central tail622 (adverse621), general k>=4 p>=3 eventual outer maximum and all extremizers, low-power central reductions, intermediate p in [2,3] exact global central extreme for even m>=60 or m>=693 (sufficient, not optimal size thresholds), every complete-bipartite inner shore fixed k=3 exact ordered exponent staircase and all ordinary minimizing quota assignments (whole-complement exception only at m=2b, strict tie control). For every k>=1, m>0 and real p>=1, all ordinary minimizing quota vectors and actual balanced assignments on any fixed complete bipartite shore are exactly candidate-row realizations (up to permutation and whole complement) attaining the exact finite minimum, not merely lexicographic minima. For fixed k>=4,p>=3 and sufficiently large m, every outer shore b=min(a,km-a)<=m has all ordinary minimizers exactly rounded or singleton by the two-score comparison; ties include both shapes, not lexicographic. No classification for arbitrary proper spanning subgraphs or general-k inner shores from the latest proof, no full triangle-free or executable arbitrary-real comparison claim.
+
+Exact cumulative proof pins:
+- [01180c6ee6a05feafd8bfe0bb408d715bccd2a88](https://github.com/zycxfyh/math-public/tree/01180c6ee6a05feafd8bfe0bb408d715bccd2a88/lean/p065-bipartite-profile)
+- [5133922c8b8f744b8131b0b471e9f71da3310c19](https://github.com/zycxfyh/math-public/tree/5133922c8b8f744b8131b0b471e9f71da3310c19/lean/p065-bipartite-profile)
+- [5bbcaef5a5ffb2f4441a2dd5b209ecf4558b10e5](https://github.com/zycxfyh/math-public/tree/5bbcaef5a5ffb2f4441a2dd5b209ecf4558b10e5/lean/p065-bipartite-profile)
+- [628651572eb49569be40a2096f0163212a981cdb](https://github.com/zycxfyh/math-public/tree/628651572eb49569be40a2096f0163212a981cdb/lean/p065-bipartite-profile)
+- [64e31da095327fca765fe4fcde7078907429e8c9](https://github.com/zycxfyh/math-public/tree/64e31da095327fca765fe4fcde7078907429e8c9/lean/p065-bipartite-profile)
+- [7255321c54a13326ada6d15278a21a6f3e999f3a](https://github.com/zycxfyh/math-public/tree/7255321c54a13326ada6d15278a21a6f3e999f3a/lean/p065-bipartite-profile)
+- [7af36e2021af56710da61c9fa79647ba057fa325](https://github.com/zycxfyh/math-public/tree/7af36e2021af56710da61c9fa79647ba057fa325/lean/p065-bipartite-profile)
+- [7ee7bb2094c991fe0faae35fc07239d47d67752c](https://github.com/zycxfyh/math-public/tree/7ee7bb2094c991fe0faae35fc07239d47d67752c/lean/p065-bipartite-profile)
+- [879c2b1382b1520b15f4487bc389dd579d83e504](https://github.com/zycxfyh/math-public/tree/879c2b1382b1520b15f4487bc389dd579d83e504/lean/p065-bipartite-profile)
+- [8f67d9d62521361ca032d327f9d3d2f24cf2658a](https://github.com/zycxfyh/math-public/tree/8f67d9d62521361ca032d327f9d3d2f24cf2658a/lean/p065-bipartite-profile)
+- [a6d8c9858b6902a48e5149a7dab3ab33273a915f](https://github.com/zycxfyh/math-public/tree/a6d8c9858b6902a48e5149a7dab3ab33273a915f/lean/p065-bipartite-profile)
+- [aada16ce9724693f7651810f7f3f180b7586f859](https://github.com/zycxfyh/math-public/tree/aada16ce9724693f7651810f7f3f180b7586f859/lean/p065-bipartite-profile)
+- [ca37f1e318cc2009b2cc618fa09627513b401685](https://github.com/zycxfyh/math-public/tree/ca37f1e318cc2009b2cc618fa09627513b401685/lean/p065-bipartite-profile)
+- [d2ed2fba060a7f7b44e75525e939a94a482a6cdc](https://github.com/zycxfyh/math-public/tree/d2ed2fba060a7f7b44e75525e939a94a482a6cdc/lean/p065-bipartite-profile)
+- [d569a7d5d139a134598d5423609a587739ba03a7](https://github.com/zycxfyh/math-public/tree/d569a7d5d139a134598d5423609a587739ba03a7/lean/p065-bipartite-profile)
+- [dc9de75472f4eb74ecfa2a4631406eb1f8f4f52e](https://github.com/zycxfyh/math-public/tree/dc9de75472f4eb74ecfa2a4631406eb1f8f4f52e/lean/p065-bipartite-profile)
+- [e4647504319f4529c98ce1696e0270b8077a0566](https://github.com/zycxfyh/math-public/tree/e4647504319f4529c98ce1696e0270b8077a0566/lean/p065-bipartite-profile)
+
+New [both outer shores original terminal](https://github.com/zycxfyh/math-public/blob/879c2b1382b1520b15f4487bc389dd579d83e504/lean/p065-bipartite-profile/ProfileOuterSymmetric.lean) and [independent audit](https://github.com/zycxfyh/math-public/blob/879c2b1382b1520b15f4487bc389dd579d83e504/lean/p065-bipartite-profile/IndependentOuterOrdinaryAudit.lean); earlier [inner-shore terminal](https://github.com/zycxfyh/math-public/blob/aada16ce9724693f7651810f7f3f180b7586f859/lean/p065-bipartite-profile/ProfileInnerPowerNative.lean) and [intermediate final](https://github.com/zycxfyh/math-public/blob/d569a7d5d139a134598d5423609a587739ba03a7/lean/p065-bipartite-profile/ProfileMiddleGlobalOdd693Native.lean).
+
+[Cloud render receipt](P065-v06-render-receipt.json) and [page QC](qa-pages.json): actual native pdfLaTeX/BibTeX, 42 pages visually inspected, 54 links, final no warning/error/overfull; no Typst produced, no local rerender. Exact raw cloud sealed ZIP SHA256 e2e4adfdfbc96f48dbb43eff4cf1cc36e0fcf667084001fc5b8b7d68ce5aa44a.

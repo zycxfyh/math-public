@@ -1,0 +1,8 @@
+# Manuscript proof artifacts
+
+[Immutable exact native proof](https://github.com/zycxfyh/math-public/tree/de838dddd1e57428584a9715c7ea19101f302492/lean/p036-rank5-squarezero). Lean 4.38.0-rc2, Mathlib b7808c32e98265187e4a9da8ff7380cebbf94efc. Actual 293 native proof modules at this pin. Original rank-five stable square-zero codimension-one structural class over fields of characteristic different from two and three: sharp literal coordinate degree four, smallest W dimension six across the allowed class requiring four, and under the additional weight-one idempotent hypothesis sharp degree three across that subclass. The fixed rational example gives no quadratic literal family in any W basis for fixed original E,N. This is not a literal plenary recurrence-index result, not an unrestricted Q5.13 or Q9.3 solution, and not a claim of sharpness in every individual field. The later standalone 4.35 recurrence work is outside this 293-module 4.38 proof pin.
+
+Exact archived manifest digests at this pin:
+- SHA256SUMS: `27315ae89b2905c333dcc1bcda07345de29bee7374256f96ecf520e08286efbd`
+
+[Original graph theorem and fresh consumer](https://github.com/zycxfyh/math-public/blob/de838dddd1e57428584a9715c7ea19101f302492/lean/p036-rank5-squarezero/IndependentQ1IdempotentAudit.lean). [Cloud render receipt](P036-v06-render-receipt.json) and [page QC](qa-pages.json): actual pdfLaTeX/BibTeX, thirty-six visually inspected pages, no unresolved references or overfull lines. No Typst output was made at this version. Exact raw sealed ZIP SHA256 157151e00cab83c1d1b9d664df56e435fb27c301c2b5e19847fffe717ef3584a. No fresh local rendering or public proof replay asserted.

@@ -1,0 +1,35 @@
+{
+  "scope": "P036 v0.6 293 actual native modules; idempotent stable squarezero q1 sharp coordinate degree3, prior class sharp4/minimum Wdim6 retained",
+  "proof_commit": "de838dddd1e57428584a9715c7ea19101f302492",
+  "render": "actual cloud pdfLaTeX + BibTeX; 36 pages, all inspected via nine four-page contact sheets; no overfull boxes or unresolved refs after formatting-only changes; one PDF bookmark math-token warning",
+  "latex_version": "pdfTeX 1.40.26 TeX Live 2025/dev Debian; local format from existing official tree, no install",
+  "format_seconds": 7.058,
+  "format_peak_KiB": 27224,
+  "final_compile_seconds": [
+    1.719,
+    0.01,
+    1.81,
+    1.792
+  ],
+  "final_compile_peak_KiB": 24668,
+  "visual_qc_peak_KiB": 64812,
+  "typst": "not rendered; executable absent",
+  "files": {
+    "paper.tex": {
+      "bytes": 105807,
+      "sha256": "8df80f4525b245edb3c8a29189060d1946c8e10f762e7e3d69089173c7d50397"
+    },
+    "references.bib": {
+      "bytes": 1430,
+      "sha256": "c867ccd4cb2cff6ab97d094bef2c4aa781ba9b8671657a2b518336151f898593"
+    },
+    "paper.pdf": {
+      "bytes": 410646,
+      "sha256": "c7c6b6a5c7a4f4e162d85808c4132783667ba3f05120d4251dd980b48762c95b"
+    },
+    "qa-pages.json": {
+      "bytes": 5892,
+      "sha256": "8fc7c8f1c9403fee8c07fd6d9533fc4e4a0e6bdbf84b8cbfad55c9f56220e329"
+    }
+  }
+}

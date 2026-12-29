@@ -1,0 +1,2273 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\K}{\mathbb K}
+\newcommand{\Lbar}{\overline{\mathbb K}}
+\newcommand{\End}{\operatorname{End}}
+\title[Geneticity in a square-zero extension]{Geneticity and plenary degree bounds for monogenic rank-five train algebras with stable square-zero ideals}
+\date{29 December 2026, version 0.6}
+\begin{document}
+\begin{abstract}
+We establish Gonshor geneticity for finite-dimensional commutative
+monogenic principal train algebras of rank at most five whose
+weight-zero ideal contains a hyperplane (of codimension one in that ideal)
+which is square-zero, stable under
+multiplication by a generator and containing the square of that ideal.
+There is no restriction on the dimension of the hyperplane. We also
+prove geneticity when the stable square-zero subspace containing the
+weight-zero products has dimension at most three, without prescribing
+its codimension. The proof excludes a Suttles operator pencil and
+constructs a common invariant flag using rank-one and three-dimensional
+nilpotent operator arguments. For the latter split class the plenary
+degrees are at most four over an algebraically closed field; for a
+one-dimensional quotient and a three-dimensional square-zero part,
+the sharper bound three is attained by a monogenic rational rank-five
+example. For arbitrary hyperplane dimension, all literal weight-one plenary polynomial degrees over the original ground field are bounded by four, and this bound is sharp for the stated class. The proof uses exact operator-word identities for both distinct and repeated quadratic roots; an eight-dimensional rational monogenic rank-five witness rules out cubic coordinates in every basis of the square-zero hyperplane.
+We further prove that degree three suffices whenever the hyperplane dimension is at most five, giving the exact minimum dimension six for a quartic example (ambient dimension eight). With the additional hypothesis of a weight-one idempotent, degree three suffices in the one-dimensional quotient class without a dimension restriction, and a four-dimensional rational rank-five algebra attains this degree bound. The key
+reduction is a quartic identity in a one-parameter pencil of two
+endomorphisms. An induction using the kernels of quadratic
+polynomials in the pencil gives a simultaneous triangular flag, with
+one operator strictly triangular. Scalar extension requires only five
+evaluation points, so the theorem holds over all fields of
+characteristic different from two and three. The proof is formalized
+in Lean, including the original bilinear multiplication, the
+algebraic-closure extension and the existence of a canonical basis.
+\end{abstract}
+\maketitle
+\section{Introduction}
+A baric algebra has a nonzero multiplicative linear weight
+$\omega:A\to\K$. We use principal powers $x^1=x$ and
+$x^{j+1}=x^jx$, rather than associative powers. All algebras below
+are finite-dimensional and commutative, with no associativity
+assumption. Following Piontkovski and Zitan \cite[Definition 2.1]{pz},
+a principal train identity of degree $m$ is a monic identity
+\begin{equation}\label{eq:train}
+ x^m+a_1\omega(x)x^{m-1}+\cdots+a_{m-1}\omega(x)^{m-1}x=0
+ \qquad(x\in A),
+\end{equation}
+and the train rank is the least such $m$.
+For $N=\ker\omega$, geneticity in the sense of Gonshor means that an
+algebraic scalar extension has an ordered basis $e,c_1,\ldots,c_d$
+with the weight-one vector $e$ in the original algebra, the $c_i$
+of weight zero, and
+\begin{equation}\label{eq:genetic}
+ ec_i\in\langle c_i,\ldots,c_d\rangle,
+ \qquad c_ic_j\in\langle c_\ell:\ell>\max(i,j)\rangle .
+\end{equation}
+The remaining condition $e^2-e\in N$ follows from multiplicativity of
+the weight. These rules are precisely the canonical-basis conditions
+in \cite[Definition 2.2]{pz}.
+Piontkovski and Zitan disprove Holgate's unrestricted assertion in
+dimension five, using rank-six monogenic examples. Their
+Question 5.13 asks whether every rank-five monogenic principal train
+algebra over an infinite field of characteristic different from two
+and three is genetic. As summarized in their introduction, ranks two
+and three were known to be special train, and the monogenic rank-four
+case was established by L\'opez-S\'anchez and
+Rodr\'iguez Santa Mar\'ia \cite{lsrs}. Their Theorem A addresses a
+different invariant, namely dimension at most four. The present
+criterion allows arbitrary finite dimension but imposes an additional
+condition on the weight-zero multiplication.
+\begin{theorem}\label{thm:main}
+Let $\K$ be a field with $2,3\ne0$, and let $(A,\omega)$ be a
+finite-dimensional commutative baric algebra, generated as a
+nonassociative algebra by a weight-one element $e$. Assume it has
+principal train rank at most five. Suppose there is a hyperplane $W$ in the weight-zero ideal
+$N=\ker\omega$ such that
+\[
+ \dim(N/W)=1,\qquad N^2\subset W,\qquad W^2=0,\qquad eW\subset W.
+\]
+Then $A\otimes_\K\Lbar$ has a Gonshor canonical basis whose first
+element is $e\otimes1$. In particular $A$ is genetic.
+\end{theorem}
+Here $N^2$ is the span of products of pairs of weight-zero elements.
+The hypotheses imply that $W$ is an ideal of $A$, but do not require
+multiplication by $e$ on $W$ to be nilpotent. No hypothesis asserts
+that all monogenic rank-five algebras possess such a hyperplane.
+\section{A single polynomial identity for the pencil}
+Choose $n\in N\setminus W$. Then $A=\K e\oplus\K n\oplus W$,
+and bilinearity gives a table of the form
+\begin{align*}
+ e^2&=e+a n+d,& en&=\epsilon n+v,& ew&=Bw,\\
+ n^2&=w_0,& nw&=Tw,& ww'&=0 ,
+\end{align*}
+where $a,\epsilon\in\K$, $d,v,w_0\in W$, and $T,B\in\End_\K W$.
+The coefficient $a$ is nonzero: if $a=0$ the proper subspace
+$\K e+W$ is a subalgebra containing $e$, contradicting monogenicity.
+Multiplication of a train identity by another copy of its argument
+pads it to degree five. At weight zero it yields $(n+w)^5=0$.
+The table gives
+\[
+ (n+w)^2=w_0+2Tw,\qquad (n+w)^5=T^3w_0+2T^4w .
+\]
+Subtract the instance $w=0$. Since $2\ne0$, it follows that
+\begin{equation}\label{eq:nil}
+ T^4=0.
+\end{equation}
+For a weight-one element $x$ put $M_x=L_x|_N$ and
+$d(x)=x^2-x$. Consecutive principal-power differences satisfy
+$x^{j+1}-x^j=M_x^{j-1}d(x)$ for $j\ge1$. Thus the padded
+degree-five identity yields a monic cubic $Q$ independent of $x$
+such that $Q(M_x)d(x)=0$. This is the consecutive-difference
+reduction of \cite[Lemma 3.4]{pz}; the cubic is obtained simply
+by subtracting adjacent coefficients and using the fact that the
+train polynomial vanishes at one.
+Modulo $W$, $M_e$ acts on $N/W$ as $\epsilon$ and $d(e)$ has
+coefficient $a$. Hence $aQ(\epsilon)=0$. As $a\ne0$,
+\[
+ Q(t)=(t-\epsilon)P(t),\qquad P(t)=t^2+b_1t+b_0.
+\]
+Write $x=e+\beta n+w$ and
+\[
+ D_\beta=B+\beta T,
+ \qquad \alpha_\beta=a+(2\epsilon-1)\beta .
+\]
+For every $y=u n+z\in N$, the $n$ and $W$ coordinates of $M_xy$
+are respectively $\epsilon u$ and
+$u(v+\beta w_0+Tw)+D_\beta z$.
+The coordinates of $d(x)$ are
+\[
+ \alpha_\beta,\qquad
+ d+2\beta v+\beta^2w_0+(2D_\beta-I)w .
+\]
+After applying $M_x-\epsilon I$, the $n$-coordinate vanishes;
+on $W$, $M_x$ acts by $D_\beta$. Subtracting the resulting
+$P(D_\beta)$ equation at $w=0$ therefore gives, in the native
+endomorphism ring,
+\begin{equation}\label{eq:pencil}
+ P(D_\beta)
+ \left[\alpha_\beta T+
+          (D_\beta-\epsilon I)(2D_\beta-I)\right]=0
+ \qquad(\beta\in\K).
+\end{equation}
+Only the degree-five identity and the multiplication table have
+been used to obtain \eqref{eq:nil} and \eqref{eq:pencil}.
+\section{The common flag lemma}
+\begin{lemma}\label{lem:flag}
+Over an algebraically closed field of characteristic different from
+two and three, suppose $T,B\in\End W$, $T^4=0$, $a\ne0$, and
+\eqref{eq:pencil} holds for fixed scalars
+$a,\epsilon,b_1,b_0$. There is a full flag
+$0=W_0\subset W_1\subset\cdots\subset W_s=W$,
+$\dim W_i=i$, with
+\[
+ B W_i\subset W_i,\qquad T W_i\subset W_{i-1}.
+\]
+\end{lemma}
+\begin{proof}
+We first obtain a nonzero common eigenline annihilated by $T$,
+using strong induction on the dimension of a nonzero $W$.
+Call $\beta$ generic when $\alpha_\beta\ne0$. The affine scalar
+function $\alpha$ has at most one zero and $0$ is generic.
+Put $C_\beta=(D_\beta-\epsilon I)(2D_\beta-I)$.
+If $P(D_\beta)$ is injective for some generic $\beta$, then
+\eqref{eq:pencil} implies $T=-C_\beta/\alpha_\beta$.
+In particular $T$ commutes with $D_\beta$, hence with $B$.
+The nonzero kernel of the nilpotent operator $T$ is invariant under
+$B$ and contains a $B$-eigenvector.
+If no generic quadratic pencil operator is injective, but one,
+$P(D_\beta)$, is nonzero, its kernel $U$ is a proper nonzero
+subspace. The kernel is invariant under $D_\beta$. Because the
+two polynomials $P(D_\beta)$ and $C_\beta$ commute,
+\eqref{eq:pencil} gives $P(D_\beta)Tz=0$ for $z\in U$.
+Thus both $T$ and $B=D_\beta-\beta T$ preserve $U$.
+The restrictions inherit exactly \eqref{eq:nil} and
+\eqref{eq:pencil}, with unchanged scalars. The induction hypothesis
+on $U$ supplies the required common eigenline.
+In the remaining case $P(D_\beta)=0$ for every generic $\beta$.
+The point $0$ and at least two distinct nonzero generic points
+$b,c$ from $\{1,-1,2\}$ are available under the characteristic
+assumptions. Subtraction from $P(B)=0$ and division by $b,c$ gives
+\[
+ BT+TB+b_1T+bT^2=0,qquad
+ BT+TB+b_1T+cT^2=0.
+\]
+Consequently $T^2=0$ and $BT+TB+b_1T=0$. Again $B$ preserves
+$\ker T$, so a $B$-eigenline in it exists. This exhausts the
+three cases.
+Finally, let $U$ be the resulting one-dimensional common invariant
+subspace with $TU=0$. Both identities descend to $W/U$.
+Induction on the quotient and inverse images of the quotient flag,
+preceded by $0\subset U$, prove the full flag assertion.
+The zero-dimensional case is empty.
+\end{proof}
+\section{Base change and the canonical basis}
+The left side of \eqref{eq:pencil} is a polynomial in the scalar
+$\beta$ of degree at most four, with coefficients in $\End_\K W$.
+It is a polynomial with vector coefficients; no commutativity
+between $T$ and $B$ is needed. The five values $0,1,-1,2,-2$ are
+distinct in characteristic different from two and three. Their
+evaluation equations imply that all five coefficients vanish:
+the Vandermonde matrix is invertible. Equivalently, subtract the
+values at opposite points to extract the odd terms, and add them
+to extract the even terms. The denominators can be taken to be
+$2,12,24$. This step proves the scalar-extension invariance even
+over a finite base field, without assuming that arbitrary
+polynomial identities extend from finite fields.
+Choose a basis of $W$ and extend the table coefficients through
+$\K\hookrightarrow\Lbar$. The multiplication is the bilinear
+extension of the original one, and the resulting semilinear
+embedding is injective, multiplicative, weight-preserving,
+spanning over $\Lbar$, and preserves the original dimension. The induced $\Lbar$-linear
+map $A\otimes_\K\Lbar\to X$ is surjective by spanning; since both
+spaces have the same finite dimension, it is an isomorphism. It
+respects multiplication by bilinearity and therefore realizes the
+scalar extension as an algebra.
+The identities \eqref{eq:nil} and \eqref{eq:pencil} hold on the
+extended endomorphism space. Applying Lemma~\ref{lem:flag} gives
+a basis $w_1,\ldots,w_s$ of the extended $W$ adapted to the ascending
+flag; $B w_i$ lies in the span through $w_i$, while $Tw_i$
+lies in the strictly earlier span.
+Read the basis in the order
+\[
+         e,\ n,\ w_s,\ldots,w_1 .
+\]
+The table gives $en\in\Lbar n+W$ and $n^2\in W$.
+Products with a weight-zero vector on $W$ are scalar multiples
+of $T|_W$ because $W^2=0$. Hence every such product moves strictly
+later in the displayed order. Multiplication by $e$ is weakly
+triangular there. Together with $e^2-e\in N$ these are precisely
+\eqref{eq:genetic}, proving Theorem~\ref{thm:main}.
+\section{Two controls and the original boundary}
+\begin{example}
+Take the basis $e,n,p,q,r$, with $\omega(e)=1$ and weight zero on
+the other vectors. Specify the nonzero products
+\[
+ e^2=e+n,\quad en=p,\quad ep=q,\quad eq=q,\quad n^2=r,
+\]
+and extend commutatively and bilinearly. Unspecified products are
+zero. With $W=\langle p,q,r\rangle$, the hypotheses on $W$ hold,
+and $e$ generates the algebra by the displayed products.
+Direct expansion gives
+\[
+ x^5-2\omega(x)x^4+\omega(x)^2x^3=0 .
+\]
+There is no degree-four train identity because the $q$-coordinate
+of $e^4$ is one, while that of its three preceding powers is zero.
+Thus the rank is exactly five. The operator $B=L_e|_W$ is not
+nilpotent, since $Bq=q\ne0$. This verifies that the argument
+does not depend on a nilpotent $e$-multiplication pencil.
+\end{example}
+The prior negative example $A_5(0)$ of \cite[Theorem 5.4]{pz}
+has, on the same basis, nonzero products
+\[
+ e^2=e+n,\quad en=p,\quad ep=q,\quad eq=r,
+ \quad nq=p,\quad nr=-q .
+\]
+It obeys the same square-zero hyperplane geometry but has
+rank six. In fact $L_nL_e(p)=p$, which is incompatible with
+a canonical flag, as its weight-zero left factor would
+strictly advance that flag. These rank-five and rank-six
+identities, rank-minimality witnesses, generation and the
+non-genetic obstruction have exact formal controls.
+\section{An obstruction in codimension two}
+The preceding flag argument uses a one-dimensional quotient
+$N/W$. The following obstruction concerns a two-dimensional
+quotient and a specific three-dimensional operator pencil. It does
+not imply that every pencil in codimension two is triangularizable.
+Assume split coordinates $A=\K e\oplus U\oplus W$, with
+$N=U\oplus W$, $\dim U=2$, and $N^2\subset W$, $W^2=0$,
+$eW\subset W$. Write the full multiplication table using
+$a\in U$, $d\in W$, $E\in\End U$, $B\in\End W$,
+$C:U\to W$, a linear map $T:U\to\End W$, and the symmetric
+bilinear map $\mu:U\times U\to W$:
+\[
+ \begin{gathered}e^2=e+a+d,\quad eu=Eu+Cu,\quad ew=Bw,\\
+ uv=\mu(u,v),\quad uw=T_uw,\quad ww'=0.\end{gathered}
+\]
+For a weight-one input $x=e+u+w$ put
+$D=B+T_u$ and $\alpha=a+2Eu-u$.
+Then multiplication by $x$ on $N=U\oplus W$ has the block form
+\[
+ M_x=\begin{pmatrix}E&0\\
+ C+\mu(u,-)+T_{(-)}w&D
+ \end{pmatrix},
+\]
+and $d(x)=x^2-x$ has $U$-coordinate $\alpha$ and
+$W$-coordinate $d+2Cu+\mu(u,u)+(2D-I)w$.
+The same monic cubic $Q(t)=t^3+q_2t^2+q_1t+q_0$ derived
+from the padded principal train relation acts on $d(x)$.
+Subtract the $w=0$ equation from the arbitrary $w$ equation.
+The lower block of $M_x^j$ is a finite sum of products of $D$
+and $E$; its part linear in $w$ is given by $T_{E^i\alpha}$.
+Thus the precise endomorphism identity is
+\begin{equation}\label{eq:delta}
+\begin{split}
+0={}&Q(D)(2D-I)+D^2T_\alpha+DT_{E\alpha}+T_{E^2\alpha}\\
+ &+q_2(DT_\alpha+T_{E\alpha})+q_1T_\alpha.
+\end{split}
+\end{equation}
+In particular, the maps $C$ and $\mu$ have disappeared. The
+operator identity descends along any common invariant subspace and
+quotient for $B$ and all $T_u$, since every constituent endomorphism
+descends, with the same $E,a,q_2,q_1,q_0$. Here $E$ acts on $U$,
+not on the subquotient of $W$.
+\begin{theorem}[Exclusion of a Suttles subquotient]\label{thm:suttles}
+Suppose $2,3\ne0$ in $\K$, the above split algebra is generated by
+$e$, and it has principal train rank at most five. There is no
+common invariant subquotient of $W$ for $B$ and all $T_u$ having
+dimension three and, in suitable coordinates $u=(x,y)$ on $U$,
+the action
+\[
+       T_{(x,y)}=S(x,y):=
+       \begin{pmatrix}0&x&0\\ y&0&-x\\0&y&0\end{pmatrix}.
+\]
+\end{theorem}
+\begin{proof}
+Work on a hypothetical subquotient and denote its induced
+operators by $B,T$. They obey \eqref{eq:delta}. The displayed
+matrix pencil has $X^3=0$ for $X=T_u$, as direct multiplication
+shows. Replace $u$ by $tu$ in \eqref{eq:delta}. Then $D=B+tX$
+and $T_\alpha=T_a+t(2T_{Eu}-X)$; the two other terms involving
+$E\alpha,E^2\alpha$ are also affine in $t$. Because $X^3=0$,
+the polynomial $Q(B+tX)$ has degree at most two in $t$, with
+quadratic coefficient $BX^2+XBX+X^2B+q_2X^2$. The coefficient of
+$t^3$ in \eqref{eq:delta} is therefore
+\[
+      2(X^2BX+XBX^2+X^2T_{Eu}).
+\]
+It is zero, for example by evaluating at $0,\pm1,\pm2$ and extracting
+coefficients as above. Dividing by two yields the necessary identity
+\begin{equation}\label{eq:suttles-coeff}
+          X^2BX+XBX^2+X^2T_{Eu}=0 .
+\end{equation}
+Write $E=(E_{ij})_{i,j=0}^1$ and $B=(B_{ij})_{i,j=0}^2$,
+with zero-based indices. At $u=(1,0)$, the $(1,2)$ and $(0,1)$
+entries of \eqref{eq:suttles-coeff} give $B_{20}=0$ and
+$-B_{20}-E_{10}=0$. At $u=(0,1)$, the $(1,0)$ and $(2,1)$
+entries give $B_{02}=0$ and $B_{02}+E_{01}=0$.
+At $u=(1,1)$, the $(1,0)$ and $(0,1)$ entries give
+\[
+ b=0,\qquad b+E_{00}+E_{01}-E_{10}-E_{11}=0,
+ \qquad b=B_{00}+B_{02}-B_{20}-B_{22}.
+\]
+Consequently $E_{10}=E_{01}=0$ and $E_{00}=E_{11}$, so
+$E$ is scalar. But then $\K e\oplus\K a\oplus W$ is a
+subalgebra containing $e$: modulo $W$, all products of vectors
+from $U$ vanish, $e^2-e$ contributes $a$, and the $e$-action
+preserves $\K a$. Since $\dim U=2$, this is a proper subalgebra,
+contradicting the assumed generation. The subquotient is excluded.
+\end{proof}
+The terminology comes from the classical five-dimensional
+nilalgebra of Suttles, as described in Abraham \cite{abraham}
+and Piontkovski--Zitan \cite[Proposition 5.2]{pz}. The
+weight-zero multiplication in that example is not nilpotent
+despite the nilpotent pencil on its square-zero part. The
+present assertion excludes the displayed pencil under the
+additional rank-five and monogenicity hypotheses, even when it
+appears only on a common invariant subquotient. It does not
+classify all codimension-two pencils.
+The exact native statement is
+\texttt{RankFiveSuttlesOriginal.}\linebreak[4]\texttt{no\_suttles\_subquotient}.
+Its input is the complete split bilinear multiplication formula
+on $\K\oplus\K^2\oplus W$, actual monogenicity and rank at most
+five, with explicit injective and surjective linear
+intertwining maps for the subquotient. The split coordinates
+are part of the native input, rather than an independently
+formalized transport theorem from an arbitrary ambient algebra.
+The six-module increment, including an independent import,
+establishes 29 standard-axiom reports and two matrix controls.
+\section{The complementary small-ideal theorem}
+A different argument removes the restriction on the quotient in
+Theorem~\ref{thm:main}, provided the square-zero ideal itself is small.
+\begin{theorem}\label{thm:dim-three}
+Let $\K$, $A$, $\omega$, and the weight-one monogenic generator $e$
+satisfy the field, finiteness, commutativity, baric and rank hypotheses
+of Theorem~\ref{thm:main}. Suppose that there is a subspace
+$W\subset N=\ker\omega$ with
+\[
+               \dim W\le3,\qquad N^2\subset W,\quad
+               W^2=0,\quad eW\subset W .
+\]
+Then $A\otimes_\K\Lbar$ has a Gonshor canonical basis beginning with
+the original generator. There is no prescribed codimension of $W$ in
+$N$.
+\end{theorem}
+\subsection{Cyclic quotient and the operator identities}
+Choose an arbitrary complement $U$ to $W$ in $N$. The full bilinear
+table and notation of the preceding section apply, now with $U$ of
+arbitrary dimension. In particular, $\alpha=a+(2E-I)u$,
+$D=B+T_u$, and the operator identity \eqref{eq:delta} holds.
+The weight-zero degree-five relation applied to $u+w$ and to $u$
+and subtracted gives $2T_u^4w=0$, hence
+\[
+                       T_u^4=0\qquad(u\in U).
+\]
+This uses the actual powers: the contribution of $w$ to the
+square is $2T_uw$, and each following multiplication applies
+$T_u$ on $W$.
+Project the cubic consecutive-difference identity at $x=e$
+onto $U$. It gives $Q(E)a=0$. Thus
+$\langle a,Ea,E^2a\rangle$ is $E$-invariant. In the quotient
+algebra $A/W$, the subspace generated by the weight-one element
+is contained in
+$\K e+\langle a,Ea,E^2a\rangle$ (using the images of the named vectors).
+Monogenicity therefore forces
+\begin{equation}\label{eq:cyclic}
+                       U=\langle a,Ea,E^2a\rangle .
+\end{equation}
+In particular $Q(E)=0$ on $U$. The key point is that no cyclicity
+hypothesis on the quotient has been added: it follows from the original
+generation and train relations.
+We first work over an algebraically closed field. We seek a complete
+ascending flag of $W$ preserved by $B$ and strictly lowered by every
+$T_u$. Afterward an ordinary $E$-invariant flag of $U$ can be appended.
+\subsection{The square-zero pencil case}
+If $T_u^2=0$ for every $u$, then
+$\operatorname{im}T_u\subset\ker T_u$ and $\dim W\le3$ imply
+$\operatorname{rank}T_u\le1$. The following argument for this rank-one
+case works in arbitrary dimension under the rank-one hypothesis and
+the same operator identities.
+Write a nonzero rank-one operator as $z\varphi$, meaning
+$v\mapsto\varphi(v)z$. A linear space of operators of rank at most one
+either has a common image line or annihilates the kernel of one
+nonzero functional. Indeed for two rank-one operators with independent
+image vectors, their sum has rank at most one only if the two
+functionals are proportional: otherwise restricting the sum to two
+vectors on which their values are independent gives rank two.
+Fixing one such pair and comparing every other operator to one
+of its two members proves the dichotomy. Nilpotency also gives
+$\varphi(z)=0$ for each nonzero tensor.
+If the whole pencil is zero, take any eigenline of $B$ in nonzero $W$.
+Otherwise in the common-image case choose its nonzero image
+generator $z$. All $T_v$ kill $z$, by nilpotency. For every $u$
+write $T_u=z\varphi_u$. In the common-functional case choose a
+nonzero member $T_{u_0}=z\varphi$ of the pencil. Then
+$z\in\ker\varphi$ and again all $T_v$ kill $z$.
+In either case, set
+\[
+ f(t)=Q(t)(2t-1)
+     =2t^4+(2q_2-1)t^3+(2q_1-q_2)t^2+(2q_0-q_1)t-q_0 .
+\]
+When acting on $z$, all additional terms of \eqref{eq:delta}
+vanish, so $f(B+T_u)z=0$ for every $u$. For a tensor
+$T_u=z\psi$ with $\psi(z)=0$, let $D_t=B+t z\psi$.
+With $\rho_j=\psi(B^jz)$, direct iteration gives
+\begin{align*}
+ D_tz&=Bz,\\
+ D_t^2z&=B^2z+t\rho_1z,\\
+ D_t^3z&=B^3z+t(\rho_1Bz+\rho_2z),\\
+ D_t^4z&=B^4z+t(\rho_1B^2z+\rho_2Bz+\rho_3z)
+                       +t^2\rho_1^2z.
+\end{align*}
+The quadratic coefficient of $f(D_t)z=0$ is $2\rho_1^2z$.
+Evaluation at $t=0,\pm1$ extracts the coefficients, since $2\ne0$.
+Thus $\rho_1=0$. The linear coefficient then reads
+\[
+ 2\rho_2Bz+\bigl(2\rho_3+(2q_2-1)\rho_2\bigr)z=0 .
+\]
+Applying $\psi B$ gives $2\rho_2^2=0$, so $\rho_2=0$;
+the vector equality then gives $\rho_3=0$.
+The constant coefficient is $f(B)z=0$; its leading coefficient
+is two, so
+\[
+                    V_z=\langle z,Bz,B^2z,B^3z\rangle
+\]
+is $B$-invariant. It is contained in $\ker\psi$.
+In the common-image case apply this reasoning to every functional
+$\varphi_u$, and in the common-functional case apply it to the
+single chosen nonzero member $z\varphi$. In both cases $V_z$ is a
+nonzero $B$-invariant subspace annihilated by the entire pencil.
+Since the field is algebraically closed, $B|_{V_z}$ has an
+eigenline, giving the first desired flag step. Pass to the quotient
+by this line. The identities descend, and every induced pencil member
+still has rank at most one. Induction in the dimension and preimages
+of the quotient flag produce the claimed full flag of $W$.
+\subsection{The regular three-dimensional pencil case}
+It remains to consider a member $T_{u_0}$ with $T_{u_0}^2\ne0$.
+Since $T_u^4=0$ and $\dim W\le3$, every $T_u^3=0$; now $\dim W=3$.
+A Jordan chain supplies a basis in which
+\[
+ J=T_{u_0}=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}.
+\]
+We give the elementary classification needed here, avoiding any
+classification of all nilpotent algebras. Nilpotent matrix spaces and
+triangularizability have an established literature, including
+Mathes, Omladi\'c and Radjavi \cite{mor}; the entry calculations below
+are specific to the required cube-zero pencil.
+For the linear space of cube-zero matrices containing $J$, each
+member $X$ satisfies
+$J^2X+JXJ+XJ^2=0$ and $JX^2+XJX+X^2J=0$ by expanding
+$(J\pm X)^3=0$ and using $2\ne0$.
+With entries numbered $0,1,2$, the first identity gives
+$X_{20}=0$, $X_{21}=-X_{10}$, and
+$X_{00}+X_{11}+X_{22}=0$. If every $X_{10}=0$, all matrices
+are upper triangular and their cube-zero diagonal entries are zero.
+Otherwise choose $X$ with $f_0=X_{10}\ne0$.
+The $(0,0)$ entry of the second mixed identity gives
+$f_0(2X_{00}+X_{11})=0$, hence $X_{00}=X_{22}$.
+Conjugation by
+\[
+ P=I+sJ,\qquad s=-X_{00}/f_0
+\]
+fixes $J$, makes the new $(0,0)$ entry of $X$ zero, and
+does not change its $(1,0)$ entry. The resulting corresponding
+matrix has the form
+$\left(\begin{smallmatrix}0&b&c\\f_0&0&g\\0&-f_0&0\end{smallmatrix}\right)$.
+The $(1,0)$ and $(0,0)$ entries of its cube force $b=g$ and $c=0$.
+Thus the transformed linear space contains both $J$ and
+\[
+ L=\begin{pmatrix}0&0&0\\1&0&0\\0&-1&0\end{pmatrix}.
+\]
+For an arbitrary member $Y$, the same mixed identities with $J$
+and $L$ give $Y_{20}=0$, $Y_{21}=-Y_{10}$,
+$Y_{02}=0$, $Y_{01}=Y_{12}$, and zero trace. If $Y_{10}$ is
+zero, use $Y+L$ in the equal-diagonal calculation; otherwise
+use $Y$ directly. It follows that $Y_{00}=Y_{22}$ and
+$Y_{11}=-2Y_{00}$. The $(0,0)$ cube entry is then $Y_{00}^3$,
+so $Y_{00}=0$. This proves that the non-triangular space
+is precisely $\langle J,L\rangle$, up to the single common
+conjugation. A diagonal sign change converts its pencil to the
+Suttles pencil displayed in the preceding section.
+The non-triangular possibility is excluded even though $U$
+need not itself have dimension two. In that possibility there is
+a surjective linear parameter map $\ell:U\to\K^2$ with
+$T_u=S(\ell(u))$. The cubic coefficient
+\eqref{eq:suttles-coeff} applies to every $u$, since $T_u^3=0$
+and \eqref{eq:delta} holds. Choose $u_1,u_2$ with
+$\ell(u_1)=(1,0)$, $\ell(u_2)=(0,1)$.
+The same three matrix tests as in the obstruction theorem yield
+\[
+ \ell(Eu_1)_2=0,\quad \ell(Eu_2)_1=0,\quad
+ \ell(Eu_1)_1=\ell(Eu_2)_2 .
+\]
+For $v\in\ker\ell$, use the first two tests with $u_1+v$ and
+$u_2+v$; by linearity they give $\ell(Ev)=0$. Decomposing
+arbitrary $u$ along those two representatives and the kernel
+now gives $\ell E=\lambda\ell$ for some scalar $\lambda$.
+But \eqref{eq:cyclic} implies that the image of $\ell$ is
+spanned by $\ell(a),\lambda\ell(a),\lambda^2\ell(a)$,
+contradicting its dimension two.
+Thus every $T_u$ is strictly upper triangular in the same
+basis where $T_{u_0}=J$. We still need $B$ to preserve the
+first basis line. The cubic coefficient at $u_0$ is
+$J^2BJ+JBJ^2+J^2T_{Eu_0}=0$. Its $(0,1)$ and $(0,2)$
+entries give $B_{20}=0$ and $B_{21}=-B_{10}$.
+Suppose $B_{10}\ne0$. Set
+\[
+ R=B^2T_a+BT_{Ea}+T_{E^2a}
+                +q_2(BT_a+T_{Ea})+q_1T_a .
+\]
+The identity at $u=0$ reads $f(B)+R=0$.
+Since all the $T$ matrices have first column zero, $f(B)$
+kills the first basis vector $v$. It commutes with $B$,
+so it also kills $Bv$ and $B^2v$. These three vectors span
+the space: the second coordinate of $Bv$ is $B_{10}$,
+and the third coordinate of $B^2v$ is $-B_{10}^2$,
+both nonzero. Hence $f(B)=0$ and $R=0$.
+The $(2,1),(1,1),(0,1)$ entries of $R=0$, taken in this order,
+give
+\[
+          (T_a)_{01}=(T_{Ea})_{01}=(T_{E^2a})_{01}=0.
+\]
+Indeed the first has coefficient $-B_{10}^2$ on the first
+unknown, the next has $B_{10}$ on the second after the first
+vanishes, and the last has coefficient one on the third.
+By \eqref{eq:cyclic}, $(T_u)_{01}$ would then vanish for every
+$u$, contradicting $T_{u_0}=J$.
+Consequently $B_{10}=0$ and the first line is preserved by
+$B$ and killed by all $T_u$. Its quotient has dimension at most
+two, so the nilpotent induced pencil is square-zero and the
+previous rank-one flag argument applies.
+\subsection{Assembling the native genetic basis}
+In both cases there is a complete flag of $W$ preserved by
+$B$ and strictly lowered by $T_u$. Since the field is algebraically
+closed, $E$ preserves a complete flag of $U$ (take an eigenline
+and then iterate on quotients). Append its preimages in $N$ to
+the flag of $W$. On the appended steps multiplication by an
+element of $N$ has image contained in $W$, by $N^2\subset W$.
+Multiplication by $e$ preserves the combined flag, by the block
+table. Each step adds one independent vector. Choosing such vectors
+and reversing their ascending order therefore gives exactly the
+canonical-basis conditions \eqref{eq:genetic}, beginning with
+the chosen $e$.
+For a general ground field, the same proof may be applied over
+$\Lbar$ once the structural hypotheses and train identity
+are transported. Extend the structure constants in any ground-field
+basis by the embedding $\K\hookrightarrow\Lbar$. The resulting
+bilinear operation on $\Lbar^{\dim A}$ is an actual scalar
+extension, with an injective semilinear map from $A$ whose image
+spans and whose ambient dimension equals $\dim A$. It preserves
+multiplication and weight. Extend $W$ by taking the span of its
+embedded vectors; it remains inside the weight-zero ideal, its
+dimension is at most $\dim_\K W$, and the square-zero, stability
+and $N^2$ containment relations extend by bilinearity.
+Here the extended weight-zero ideal is the span of embedded
+weight-zero vectors, as follows from the original direct
+decomposition $A=\K e\oplus N$ and $\omega(e)=1$.
+Monogenicity survives: the generated subalgebra over $\Lbar$
+contains the embedded original generated algebra, hence
+contains its whole span.
+There is a finite-field issue with transporting a polynomial
+identity from its values, which must not be ignored.
+The padded train relation is homogeneous of degree five in
+all coordinates of $x$: its $a$th-power term has weight exponent
+$5-a$, and principal powers are homogeneous by bilinearity.
+Each coordinate is thus a homogeneous scalar polynomial of
+degree five. Over an infinite field it is the zero polynomial
+if it vanishes on every point. Over a finite field of order
+$q\ge5$ the same holds in this particular homogeneous degree.
+A polynomial of total degree at most five with degree strictly
+less than $q$ in each variable is determined by its values.
+If $q=5$, the only monomials of homogeneous degree five violating
+this condition are the pure fifth powers; reducing each $x_i^5$
+to $x_i$ on field points gives distinct degree-one monomials,
+which cannot cancel any of the other homogeneous degree-five
+terms. Hence vanishing still implies all coefficients zero.
+The characteristic hypotheses ensure at least five distinct
+field elements, and this includes the boundary field $\mathbb F_5$.
+Thus the actual homogeneous rank-five identity, in coefficient
+form, extends to $\Lbar$. Applying the algebraically closed case
+proves Theorem~\ref{thm:dim-three}. These steps are verified by
+the five native arbitrary-ground-field extension modules using the
+Mathlib homogeneous polynomial vanishing theorem.
+The degree-six polynomial $x^5 y-xy^5$, nonzero but zero at all
+$\mathbb F_5$ points, is a negative control for extending the
+finite-field reasoning without a degree condition.
+\section{A degree bound for the signed split squaring map}
+The flag on $W$ also gives a numerical consequence about
+plenary degrees, even when the structure constants have arbitrary signs.
+The original companion paper \cite[Question 9.3]{companion}
+asks for a bound in terms of the dimension and principal train
+rank. Here the small-ideal theorem gives a restricted bound
+independent of the dimension of $U$.
+\begin{theorem}\label{thm:plenary-bound}
+In a split algebra $A=\K e\oplus U\oplus W$ with the bilinear
+table above, suppose $\K$ is algebraically closed of characteristic
+different from two and three, $\dim W\le3$, $e$ generates and
+the principal train rank is at most five. There exist bases of
+$U,W$ in which every polynomial coordinate of the weight-one
+plenary iteration has total degree at most four.
+More generally, whenever a complete flag of a $w$-dimensional
+$W$ is preserved by $B$ and strictly lowered by all $T_u$, the
+bound in the corresponding flag basis is $w+1$.
+\end{theorem}
+\begin{proof}
+Repeated squaring on weight one is the polynomial recurrence
+\[
+ (u,v)\longmapsto
+ \bigl(a+2Eu,\ d+2Cu+\mu(u,u)+2Bv+2T_uv\bigr).
+\]
+The quotient coordinates of $u$ remain affine and thus have
+degree at most one. Take the ascending flag basis of $W$,
+numbered $0,\ldots,w-1$. In that basis, output coordinate $i$
+of $Bv$ only involves input coordinates $j\ge i$, and output
+coordinate $i$ of $T_uv$ only involves $j>i$.
+Assign to each quotient variable weight one and to $v_i$ weight
+$w+1-i$. Every monomial of the recurrence has weighted degree
+no greater than its output weight: the terms in $u$ have
+degree at most two, $B$ has weak triangular dependencies,
+and each bilinear term uses one quotient variable plus a
+strictly smaller weight on $W$. Starting with identity
+coordinates, induction bounds the actual degree of every
+iterated coordinate by its weight. No nonnegativity is needed
+for this upper bound. The maximum weight is $w+1$ if $W$ is
+nonzero, and the affine quotient alone has bound one.
+Theorem~\ref{thm:dim-three}, in its algebraically closed split
+flag form, gives $w\le3$ in the stated application.
+\end{proof}
+The exponential-weight technique has classical precedent for
+triangular genetic maps in Abraham \cite{abrahamlinear}.
+The bound here uses the stronger absence of products of
+two $W$ variables and the affine quotient. The auxiliary
+recurrence control
+\[
+       u'=u,\qquad v_2'=u^2,\qquad
+       v_1'=u v_2,\qquad v_0'=u v_1
+\]
+on three $W$ coordinates has $v_0^{(3)}=u^4$.
+This shows that the generic flag recurrence bound cannot
+be reduced to three without additional hypotheses. It is
+not a sharpness claim for monogenic rank-five algebras:
+monogenicity of this recurrence control is not established.
+The native degree-bound theorem has the explicit split
+and algebraically closed field hypotheses, and uses actual
+polynomial coordinates whose evaluations coincide with the
+repeated native square. The arbitrary-ground-field
+geneticity theorem of the preceding section is a separate
+formal statement, not an implicit extension of those
+degree-bound premises.
+\section{Sharp degree three in codimension one}
+The flag bound four improves when $N/W$ is
+one-dimensional and $W$ has dimension exactly three.
+\begin{theorem}\label{thm:sharp-three}
+Assume the split one-dimensional quotient table of
+Theorem~\ref{thm:main} over an algebraically closed field of
+characteristic different from two and three, and suppose
+$\dim W=3$. If $e$ generates and the principal train rank is
+at most five, then $T^2w_0=0$ and, in a suitable flag basis,
+all weight-one plenary coordinates have degree at most three.
+The bound is attained by a rational five-dimensional
+monogenic algebra of exact principal rank five.
+\end{theorem}
+\begin{proof}
+By the proved flag theorem $T^3=0$. Suppose $T^2w_0\ne0$.
+Replace $n$ by the generator defect $e^2-e=an+d$. This is a valid
+new quotient lift because $a\ne0$. The new table has $a=1,d=0$;
+its new operator and square are $aT$ and
+$a^2w_0+2aTd$. Consequently their double action is
+$a^4T^2w_0\ne0$. Thus, renaming the normalized data, the orbit
+basis $(w_0,Tw_0,T^2w_0)$ exists.
+In that basis $T$ is the lower shift, and the full flag shows
+that $B$ preserves $\ker T$ and $\ker T^2$, so $B$ is lower
+triangular. Write its diagonal as $b_1,b_2,b_3$, and lower entries
+as $\ell,m,t$ in positions $(2,1),(3,2),(3,1)$.
+Write $v=(a_1,a_2,a_3)$ for the $W$ part of $en$ and
+$\beta$ for the quotient coordinate of a weight-one element.
+Set $r=\ell+\beta$, $s=m+\beta$, $\alpha=1+(2\epsilon-1)\beta$,
+and $c_i=(b_i-\epsilon)(2b_i-1)$.
+In this basis $D=B+\beta T$ is lower triangular with lower
+entries $r,s,t$.
+By the scalar root factorization $Q(\lambda)=(\lambda-\epsilon)P(\lambda)$
+already used in the one-dimensional quotient argument, with $P$
+monic quadratic, the actual cubic defect relation gives
+\[
+                       P(D)Y=0,
+\]
+where $Y$ is the $W$ component of $(M_x-\epsilon I)d(x)$.
+Both $Y$ and this equality can be treated as polynomials in $\beta$
+over the infinite algebraically closed field. For $w=(w_1,w_2,w_3)$,
+the three components of $Y$ are given directly by the normalized
+multiplication table. We only need $Y_1$ and the effects of changing
+each $w_i$:
+\[
+       Y_1=a_1+\beta(1+(2b_1-1)a_1)
+                  +\beta^2(b_1+\epsilon-1)+c_1w_1 .
+\]
+At $w=0$ this is not the zero polynomial: a vanishing constant
+coefficient forces $a_1=0$, leaving linear coefficient one.
+The first row of $P(D)Y=0$ therefore gives $P(b_1)=0$.
+Let $z=(D-b_1 I)Y$. Its first coordinate is zero and the
+second is $z_2=rY_1+(b_2-b_1)Y_2$.
+If $b_2=b_1$ then at $w=0$ this is nonzero.
+Otherwise the differences of $z_2$ between $w=0$ and adding
+one in coordinates two and one, respectively, are
+\[
+            (b_2-b_1)c_2,\qquad
+            r c_2+(b_2-b_1)\alpha .
+\]
+They cannot both vanish because $\alpha$ has constant
+coefficient one. Thus $z_2$ is nonzero for at least one fixed
+choice of $w$. Factoring out the first root, the second row of
+$(D+p+b_1 I)z=0$, where $P(X)=X^2+pX+q$, gives
+$b_2+p+b_1=0$. This includes coincident roots: the second factor
+is exactly $D-b_2 I$. Hence $(D-b_2 I)z=0$ for every $w$.
+Its third coordinate is
+\[
+ \begin{gathered}H=g_1Y_1+g_2Y_2+g_3Y_3,\\
+ g_1=rs+t(b_3-b_2),\quad
+ g_2=s(b_3-b_1),\\ g_3=(b_3-b_1)(b_3-b_2).\end{gathered}
+\]
+The differences of $H$ on adding one in coordinates three, two,
+and one, respectively, to $w=0$ are
+\[
+         c_3g_3,\qquad \alpha g_3+c_3g_2,\qquad
+                         \alpha g_2+c_3g_1 .
+\]
+If $c_3\ne0$, their vanishing implies successively $g_3=g_2=g_1=0$,
+impossible because $g_1$ is monic quadratic in $\beta$.
+If $c_3=0$, their vanishing yields $g_3=g_2=0$ since
+$\alpha\ne0$; then $H$ at $w=0$ is $g_1Y_1\ne0$.
+This contradiction proves the required $T^2w_0=0$.
+In an ascending flag basis for $W$, the only route by which a
+term of degree four can arise is the quadratic source in coordinate
+two followed by the two strict consecutive bilinear steps
+$2\to1\to0$, numbering coordinates $0,1,2$.
+The product of their three coefficients is a scalar multiple of
+the component of $T^2w_0$, hence zero. To obtain a uniform
+bound, if the quadratic source vanishes, assign weights
+$(3,2,1)$ to the three coordinates in ascending order.
+If the $2\to1$ coefficient vanishes, weights $(3,2,2)$ suffice;
+if the $1\to0$ coefficient vanishes, weights $(3,3,2)$ suffice.
+All affine and weak-triangular terms respect the weights,
+as do the remaining strict bilinear dependencies. Induction
+bounds every iterated coordinate by its weight, hence by three.
+For sharpness, over $\mathbb Q$ take basis $e,u,w_1,w_2,w_3$
+with $e$ of weight one and the other vectors of weight zero;
+the only nonzero products, up to commutativity, are
+\[
+ e^2=e+u,\quad eu=u/2,\quad u^2=w_1,\quad
+ uw_1=w_2/2,\quad ew_1=w_3.
+\]
+Generation follows directly in that order from $e$.
+The weight-zero ideal and square-zero subspace satisfy the
+displayed hypotheses. This table obeys the homogeneous
+identity
+$x^5-\tfrac32\omega(x)x^4+\tfrac12\omega(x)^2x^3=0$.
+At $x=e+u$, the weight, $u,w_1,w_3$ coordinates of any
+hypothetical monic degree-four relation are inconsistent.
+Indeed, writing its coefficients as $c_0,c_1,c_2$ multiplying
+the first, second and third normalized powers, respectively,
+the four coordinate residuals $h_e,h_u,h_{w_1},h_{w_3}$ obey
+$4h_u-4h_e-4h_{w_1}+2h_{w_3}=1$.
+No relation of degree at most four exists, by padding.
+The squaring map in coordinates $(u,v_2,v_1,v_0)$
+corresponding to $(u,w_1,w_2,w_3)$ is
+\[
+         (u+1,\ u^2,\ u v_2,\ 2v_2).
+\]
+The second iterate has $v_1=u^3+u^2$, of degree three.
+Thus the exact rank-five, monogenic rational witness attains
+degree three; it also extends by its literal rational multiplication
+table to the algebraic closure of $\mathbb Q$.
+\end{proof}
+The native upper theorem is
+\texttt{RankFiveSharpThreeBound.}\linebreak[4]\texttt{monogenic\_dim\_three\_degree}
+on the actual split table, algebraically closed field,
+rank at most five and $\dim W=3$. The independent native
+rational witness checks actual generation, exact rank, the
+square-zero geometry, the literal polynomial iterates and
+degree-three equality. The proof does not assert a degree-three
+bound in higher-dimensional $W$ or for arbitrary codimension.
+\section{A dimension-free plenary bound for the hyperplane case}
+We return to the original hyperplane hypothesis on the stable
+square-zero ideal. In contrast to the small-ideal bounds proved
+above, the following estimate has no restriction on the dimension
+of the ideal.
+\begin{theorem}
+Let \(K\) be any field of characteristic different from two and three,
+and let \(V\) be a finite-dimensional commutative baric
+nonassociative algebra generated by a weight-one element \(e\),
+of principal train rank at most five. Suppose a subspace
+\(W\) of the weight-zero ideal \(N_0\) is a hyperplane of
+\(N_0\), is stable under multiplication by \(e\), satisfies
+\(W^2=0\), and contains \(N_0^2\).
+For any complement vector \(n\in N_0\setminus W\), there is a fixed
+basis \((w_i)\) of \(W\) and, for each \(k\ge0\), polynomials
+\(f_k,g_{ki}\) over \(K\) in the coordinates \((u,z)\)
+of total degree at most seven, such that the literal
+\(k\)-fold repeated squaring of \(e+un+\sum_i z_iw_i\) equals
+\[
+  e+f_k(u,z)n+\sum_i g_{ki}(u,z)w_i.
+\]
+Thus the weight-one plenary polynomial degrees are uniformly
+bounded by seven, independently of the dimension.
+\end{theorem}
+\subsection*{A square relation for the quadratic spectral polynomial}
+First work over an algebraically closed field. Use the hyperplane
+coordinates of the first part of the paper, writing
+\[
+ \begin{gathered}e^2=e+an+d_0,\quad en=\varepsilon n+v,\quad ew=Bw,\\
+ n^2=w_0,\quad nw=Aw,\quad W^2=0.\end{gathered}
+\]
+Generation forces \(a\ne0\). Replace \(n\) by \(an+d_0=e^2-e\),
+obtaining a new coordinate table with \(a=1,d_0=0\).
+This linear change fixes \(e\) and \(W\); the operators on \(W\)
+become \(aA,B\). It preserves both the original generation and
+the rank identity. Vanishing of any operator word with a
+specified number of \(A\)'s in the normalized table implies
+its vanishing in the old table, by division by the corresponding
+power of \(a\).
+We use the train-derived identities established in the hyperplane
+argument: \(A^4=0\), and, for a monic quadratic
+\(P(T)=T^2+pT+q\), the affine identity
+\[
+ P(B+tA)\bigl([1+(2\varepsilon-1)t]A+
+       (B+tA-\varepsilon I)(2B+2tA-I)\bigr)=0
+       \qquad(t\in K).
+\tag{D1}
+\]
+Here the quadratic arises after the cubic train polynomial
+is factored by \(T-\varepsilon\).
+Write \(P_0=P(B)\), \(C=(B-\varepsilon I)(2B-I)\), and
+\(M=BA+AB+pA\). At \(t=0\), (D1) gives
+\[
+ P_0A=-CP_0,\qquad P_0B=BP_0.
+\tag{D2}
+\]
+Hence both \(\ker P_0\) and \(\ker P_0^2\) are invariant under
+\(A,B\).
+For completeness the constant and linear coefficients of the
+train tail provide the extra information that uses generation,
+rather than just a flag. The normalized tail of the cubic
+relation at zero \(W\)-coordinate has the form
+\[
+ v+t(2Bv-v+w_0)+t^2(Bw_0+(\varepsilon-1)w_0+2Av)
+       +t^3Aw_0 .
+\]
+Applying \(P(B+tA)\) gives zero. Comparison of the constant and
+linear coefficients yields
+\[
+ P_0v=0,\qquad P_0(2Bv-v+w_0)+Mv=0.
+\]
+Since \(v\in\ker P_0\), invariance gives
+\(Mv\in\ker P_0\) as well. Applying \(P_0\) to the second
+equality shows \(P_0^2w_0=0\).
+The subspace \(S=\ker P_0^2\) of \(W\) is invariant under
+\(A,B\) and contains \(v,w_0\). Then
+\(Ke+Kn+S\) is a subalgebra containing \(e\), by the
+normalized multiplication table. Monogenicity forces
+\(S=W\). In particular
+\[
+                       P_0^2=0.
+\tag{D3}
+\]
+\subsection*{Two letters enter the quadratic kernel}
+Equation (D2) and \(A^4=0\) imply \(C^4P_0=0\).
+On the image of \(P_0\), equation (D3) says that \(P(B)=0\).
+If the two roots of \(P\) are distinct, the spectral
+projections split this image into the two eigenspaces for
+\(B\). On each of these \(C\) acts by a scalar, so
+\(C^4=0\) implies \(C=0\).
+If the root is repeated, say \(b\), then \(B=bI+J\) on
+the image, with \(J^2=0\).
+Thus \(C=(b-\varepsilon)(2b-1)I+(4b-2\varepsilon-1)J\).
+If the scalar part is nonzero this operator is invertible;
+otherwise its square is zero. In either case the identity
+\(C^4=0\) implies \(C^2=0\) on the image. We have proved
+\(C^2P_0=0\).
+It follows from (D2), since \(C\) commutes with \(B\), that
+the image of any word in \(A,B\) containing at least two
+letters \(A\) lies in \(\ker P_0\).
+\subsection*{Four letters annihilate the quadratic kernel}
+Set \(L=\ker P_0\), and restrict both operators to this
+invariant space. Thus \(P(B)=0\) on \(L\). We claim that
+every word containing at least four \(A\)'s is zero on
+\(L\).
+For distinct roots \(r,s\), let \(E,F\) be the respective
+spectral projections. Put \(X=EAE\), \(Y=FAF\),
+\(U=EAF\), \(T=FAE\).
+The linear coefficient of (D1) on \(L\) is
+\(M(A+C)=0\).
+Since \(p=-(r+s)\), we have
+\(M=(r-s)X+(s-r)Y\). Projecting onto its two output blocks gives
+\[
+ XA=-c_rX,quad YA=-c_sY,\qquad
+ c_j=(j-\varepsilon)(2j-1).
+\]
+In particular \(XU=YT=0\) and \(XA=X^2\), \(YA=Y^2\).
+As \(A^4=0\), \(X^5=XA^4=0\) and likewise \(Y^5=0\).
+Combined with \(X^2=-c_rX\), \(Y^2=-c_sY\), this gives
+\(X^2=Y^2=0\), whether or not the respective scalar is zero.
+Therefore
+\[
+ AEA=TA,\quad AFA=UA,\quad U^2=T^2=0.
+\]
+A term \(AE_iAE_jAE_kA\), with each projector in \(\{E,F\}\),
+is the product of the corresponding three letters \(T,U\)
+followed by \(A\). Adjacent equal letters kill the term.
+The two alternating terms sum to \(A^4=0\) by \(E+F=I\).
+Left multiplication by \(E\) separates them, since
+\(ET=0\) and \(EU=U\), so each term is zero.
+As every power of \(B\) is a linear combination of the
+two projectors, the claimed four-letter vanishing follows.
+For a repeated root \(b\), put \(J=B-bI\) and
+\(R=JA+AJ\). We have \(J^2=0\) and \(A^4=0\).
+Set
+\[
+ \Delta=(b-\varepsilon)(2b-1),\quad s=4b-2\varepsilon-1,
+ \quad d=4b-2.
+\]
+The coefficients of degrees one, two and three in (D1)
+restricted to \(L\) give, respectively,
+\[
+\begin{aligned}
+ R(A+\Delta I+sJ)&=0,\\
+ R(2R+dA)+A^2(A+\Delta I+sJ)&=0,\\
+ 2RA^2+A^2(2R+dA)&=0.
+\end{aligned}
+\tag{D4}
+\]
+If \(\Delta\ne0\), the earlier common invariant flag for
+\(A,B\) gives a simultaneous triangular basis on \(L\).
+Both \(A\) and \(J\) are nilpotent, hence strictly triangular
+in that basis. The first equation gives \(R=0\), as
+\(A+\Delta I+sJ\) is invertible. Now \(JA=-AJ\) and
+\(A^4=0\) imply the claim.
+If \(\Delta=0\), equation (D4) may be rewritten as
+\[
+ RA=-sRJ,\quad
+ A^3+sA^2J-sdRJ+2R^2=0,\quad
+ 2A^2R-2sR^2+dA^3=0.
+\tag{D5}
+\]
+Here \(JA=R-AJ\) and \(JR=RJ\). These give
+\(RAJ=0\), \(RJA=R^2\), and \(RA^2=-sR^2\).
+Right multiplication of the middle equality in (D5) by \(J\)
+gives \(A^3J=-2R^2J\).
+Left multiplication by \(J\), substituting
+\[
+ JA^2=RA-AR+A^2J,\quad
+ JA^3=RA^2-ARA+A^2R-A^3J,
+\]
+and the last equality in (D5), gives
+\(-dA^3/2+4R^2J=0\).
+Right multiplying again by \(J\) gives \(dR^2J=0\).
+If \(d=0\), the former equation directly gives \(R^2J=0\);
+otherwise the latter does. Thus \(A^3J=0\) and
+\(A^2RJ=0\). Also the last relation in (D5) gives
+\(A^3R=sAR^2\). If \(d=0\), multiply the middle relation
+by \(A\) on the left to get \(2AR^2=0\). If \(d\ne0\),
+then \(A^3=0\), and \(s=2b-1\ne0\) because
+\(\Delta=0\) forces \(b=\varepsilon\) in this case.
+Again \(AR^2=0\). We have established
+\[
+ AR^2=A^3R=A^2RJ=A^3J=R^2J=0.
+\tag{D6}
+\]
+Equations (D5)--(D6), together with \(JA=R-AJ\), kill every
+length-five word in the letters \(A,J\). In detail, words
+with \(JJ\) or \(AAAA\) vanish immediately; the remaining
+patterns
+\[
+\begin{gathered}
+ AJAAA,\ AAJAA,\ JAJAA,\ AAAJA,\ JAAJA,\\
+ AJAJA,\ JAAAJ,\ AJAAJ,\ AAJAJ,\ JAJAJ
+\end{gathered}
+\]
+are respectively reduced by moving \(J\) to the right using
+\(JA=R-AJ\), \(JR=RJ\), \(RA=-sRJ\), and (D6).
+For example, \(JA^2J=-ARJ\) and
+\(ARJA=AR^2-ARAJ=0\), which kill \(JAAJA\) and
+\(AJAJA\); \(JAJAJ=R^2J=0\).
+The full set of ten reductions is the native ring lemma
+\texttt{fiveWords\_}\allowbreak\texttt{from\_}\allowbreak\texttt{reduced}, with (D6) verified by
+\texttt{reduced\_}\allowbreak\texttt{from\_}\allowbreak\texttt{coefficients}.
+Any word of length at least five has a zero length-five
+factor. Words containing four \(A\)'s of length four are
+\(A^4\). Replacing powers of \(B\) by polynomials in \(J\)
+therefore completes the repeated-root proof.
+Combining the two-letter entry into \(L\) with the four-letter
+vanishing there proves that every word containing at least
+six letters \(A\) annihilates \(W\). This annihilation
+also holds in the original, unnormalized coordinates.
+\subsection*{Literal polynomial degrees and arbitrary ground field}
+In the original table, write the \(k\)-th square iterate as
+\(e+u_k n+z_k\), where \(z_k\in W\).
+The actual bilinear multiplication gives the polynomial recursion
+\[
+\begin{aligned}
+ u_{k+1}&=a+2\varepsilon u_k,\\
+ z_{k+1}&=d_0+2u_kv+u_k^2w_0+2Bz_k+2u_kAz_k .
+\end{aligned}
+\]
+The scalar coordinate has degree at most one. Expand the
+second recursion into a sum of vectors obtained by operator
+words in \(A,B\) applied to basis vectors or to the three
+source vectors \(d_0,v,w_0\). Each source coefficient has
+degree at most two (initial coordinates at most one).
+A left multiplication by \(B\) does not increase this degree,
+and a left multiplication by \(A\) increases it by at most
+one. All words containing six \(A\)'s vanish. The surviving
+terms have at most five such letters, and hence total degree
+at most \(2+5=7\). This argument counts literal polynomial
+degrees, not only values of polynomial functions.
+For a general field \(K\), use the actual splitting
+\(V=Ke\oplus Kn\oplus W\). Extend the chosen basis and table
+coefficients injectively to the algebraic closure. The
+rank-at-most-five polynomial relation is homogeneous of
+degree at most five after its weight factors are restored.
+As proved in the earlier field-extension section, it is a
+polynomial identity also when \(K\) is finite: a homogeneous
+polynomial of degree at most the field cardinality cannot
+vanish on every vector without being zero. In characteristic
+different from two and three a finite field has at least five
+elements. Thus its coefficient identity survives scalar
+extension. The algebra generated by the extended \(e\)
+contains the scalar-extended span of the original generated
+algebra, so it is the entire extension.
+The preceding annihilation applies to the lifted operators.
+Matrix entry extension in a fixed basis commutes with
+composition, and it is injective. Each six-\(A\) word
+therefore already vanishes over \(K\).
+The original recursion over \(K\) gives the same degree
+bound; no descent of a triangular basis is required.
+Transporting back along the actual split linear equivalence
+proves the displayed identity for every weight-one vector
+of the original ambient algebra.
+\subsection*{Native statement}
+The split-coordinate result is
+\par\noindent\texttt{RankFiveQ1OriginalDegree.}\linebreak[3]
+\texttt{original\_}\allowbreak\texttt{degree\_}\allowbreak\texttt{seven}.
+Its core uses the exact word annihilation theorems
+\texttt{spectral\_}\allowbreak\texttt{square}, \texttt{two\_}\allowbreak\texttt{A\_}\allowbreak\texttt{image},
+\texttt{kernel\_}\allowbreak\texttt{four\_}\allowbreak\texttt{words}, and \texttt{original\_}\allowbreak\texttt{six\_}\allowbreak\texttt{words}.
+The native theorem
+\par\noindent\texttt{RankFiveQ1AnyFieldDegree.}\par\noindent
+\texttt{ambient\_}\allowbreak\texttt{degree\_}\allowbreak\texttt{seven\_}\allowbreak\texttt{any\_}\allowbreak\texttt{field}
+has the actual original multiplication, weight map, generator
+and hyperplane ideal data, without a preassigned split table
+or infinitude assumption. It constructs one fixed basis,
+sequences of genuine multivariate polynomials of total degree
+at most seven, and exact equality of their evaluations
+with the ambient repeated squares. The field-extension proof
+includes an actual nonzero-ideal example over the field
+with five elements. These results do not assert that seven
+is optimal, nor that the unrestricted plenary-degree question
+for signed train algebras is settled.
+\subsection*{A genuine degree-four example}
+For a lower bound on the optimal degree, the following example
+shows that the dimension-three conclusion cannot be extended
+unchanged to all hyperplane dimensions.
+Over \(\mathbb Q\), take the basis
+\(e,n,v,w,a,p,q,z\), with weight one on \(e\) and zero on
+the other basis vectors. Set
+\[
+ e^2=e+n,\quad en=\tfrac12 n+v,\quad n^2=w,
+\]
+and let \(W=\langle v,w,a,p,q,z\rangle\), with \(W^2=0\).
+The two actions on \(W\) are \(B=I/2+J\), \(A\), where
+\[
+ Jv=p,\quad Jw=q,\quad Jq=a,\qquad
+ Aw=a,\quad Ap=-a,\quad Aa=z.
+\]
+All unspecified actions of \(J,A\) vanish. The whole table
+is extended bilinearly and commutatively. The weight-zero
+ideal is \(\mathbb Qn\oplus W\).
+The required geometry is immediate from this table.
+It is monogenic, since starting at \(e\) we recover
+\[
+ \begin{gathered}
+ n=e^2-e,\quad v=en-n/2,\quad w=n^2,\quad a=nw,\\
+ p=ev-v/2,\quad q=ew-w/2,\quad z=na .
+ \end{gathered}
+\]
+The actions do not commute, as
+\((AB-BA)v=-a\).
+The table satisfies the homogeneous principal train identity
+\[
+ x^5-\tfrac52\omega(x)x^4+
+ \tfrac94\omega(x)^2x^3-\tfrac78\omega(x)^3x^2+
+ \tfrac18\omega(x)^4x=0 .
+\]
+Equivalently its weight-one polynomial is
+\(T(T-1)(T-1/2)^3\).
+This identity is verified by substituting the displayed
+bilinear table in the recursive principal powers and
+expanding the eight coordinate residuals; the native
+\texttt{RankFiveSharpFourRank1} through
+\texttt{RankFiveSharpFourRank4} modules check all eight
+polynomial identities by exact ring algebra.
+No degree-four monic train identity can hold: at \(x=e\)
+the \(p\)-coordinate of \(e^4\) is one whereas its
+coordinates in \(e,e^2,e^3\) are zero. A smaller identity
+would pad to degree four. Thus the rank is exactly five.
+On the weight-one hyperplane write the coordinates after
+the initial \(e\) as \((u,V,W_1,A_1,P_1,Q_1,Z)\),
+in the displayed basis order. Literal squaring sends
+these coordinates to
+\[
+\begin{aligned}
+ u'&=u+1, & V'&=V+2u, & W_1'&=W_1+u^2,\\
+ P_1'&=P_1+2V, & Q_1'&=Q_1+2W_1,\\
+ A_1'&=A_1+2Q_1+2u(W_1-P_1),
+ & Z'&=Z+2uA_1 .
+\end{aligned}
+\]
+The degree caps
+\(1,1,2,3,1,2,4\) in the order
+\((u,V,W_1,A_1,P_1,Q_1,Z)\)
+are preserved by this recursion; all initial coordinates
+have degree one. The first, second and third square
+iterates are actual polynomial substitutions, not principal
+powers. At the third square the \(Z\)-coordinate is
+\[
+                         4u^4+R(u,V,W_1,A_1,P_1,Q_1,Z),
+\]
+with \(\deg R\le3\). For example, the pure term follows by
+setting all six initial ideal coordinates to zero:
+after the first square \(W_1=u^2\) and \(A_1=Z=0\);
+after the second square \(A_1=2(u+1)u^2\), \(Z=0\);
+after the third square the pure term is
+\(4(u+2)(u+1)u^2\).
+The degree caps show that the terms containing an initial
+ideal coordinate have degree at most three: their contributions
+to \(V,W_1,P_1,Q_1\) remain linear in those coordinates,
+their contributions to \(A_1\) have degree at most two,
+and their contributions to \(Z\) at most three.
+This gives the stated nonzero quartic coefficient.
+Since \(\mathbb Q\) is infinite, polynomial functions on
+this affine space have unique polynomial representatives:
+a polynomial agreeing everywhere with the third
+\(Z\)-coordinate must coincide with the displayed polynomial.
+In particular no polynomial of degree at most three
+represents this coordinate. Changing linear basis cannot
+make every output coordinate cubic, since an old coordinate
+is a fixed linear combination of new coordinates after a
+linear substitution of inputs.
+The exact native statements include\par\noindent\texttt{exact\_}\allowbreak\texttt{rank\_}\allowbreak\texttt{five},
+\texttt{witness\_}\allowbreak\texttt{dimensions}, \texttt{witness\_}\allowbreak\texttt{global\_}\allowbreak\texttt{degree},\linebreak[4]
+and \texttt{literal\_}\allowbreak\texttt{degree\_}\allowbreak\texttt{four} verify these claims.
+The final theorems
+\par\noindent\texttt{RankFiveSharpFourOriginalLower.}\par\noindent
+\texttt{literal\_}\allowbreak\texttt{minimum\_}\allowbreak\texttt{degree}
+and \texttt{no\_}\allowbreak\texttt{cubic\_}\allowbreak\texttt{literal} establish the lower bound
+for any polynomial representing the same actual output,
+rather than just the chosen formula.
+A negative control removes the signed product \(np=-a\),
+and the exact rank-identity residual then fails at \(e+n\).
+Together with the general theorem this proves that the
+optimal universal hyperplane-case degree bound is at least four. No minimality of this example's dimension is asserted. The next sections attain this lower bound uniformly.
+\section{Degree four for a split distinct-root quadratic tail}
+The general bound can be lowered to four when the quadratic
+tail has distinct roots in the coefficient field. This is a
+statement about a specified split table and a chosen cubic
+relation; it does not assert that every allowable relation
+has this root pattern.
+\begin{theorem}
+Let \(K\) be an infinite field of characteristic different
+from two, and let the split hyperplane table, generator,
+and principal rank at most five satisfy the hypotheses used
+above. Suppose the chosen actual cubic relation for its train
+tail has coefficients \(q_2,q_1,q_0\) and the associated
+quadratic splits as
+\[
+ P(T)=T^2+(q_2+\varepsilon)T+
+       q_1+\varepsilon(q_2+\varepsilon)=(T-r)(T-s),
+ \qquad r\ne s\in K.
+\]
+Then the literal repeated-square polynomial coordinates in
+a fixed basis have total degree at most four at every iterate.
+\end{theorem}
+\begin{proof}
+Use the normalized table \(a=1,d_0=0\) as before, abbreviating
+\(P_0=P(B)\), \(L=\ker P_0\), and
+\(C=(B-\varepsilon I)(2B-I)\).
+From the preceding section \(P_0^2=0\), \(A^4=0\), and
+\(P_0A=-CP_0\). In the distinct-root case the proof of
+the two-letter kernel entry actually gave \(CP_0=0\).
+Hence \(A(W)\subseteq L\).
+The generalized spectral projections \(E,F\) onto
+\(\ker(B-rI)^2,\ker(B-sI)^2\) satisfy
+\(E+F=I, EF=FE=0\). Write
+\(B=rE+sF+J\) with \(J^2=0\), \(J\) commuting with
+the projections and \(\ker J=L\). In particular \(JA=0\).
+Put
+\[
+ \begin{gathered} X=EAE,\quad Y=FAF,\quad U=EAF,\quad V=FAE,\\ M=BA+AB-(r+s)A.\end{gathered}
+\]
+As operators on the whole space,
+\(M=(r-s)(X-Y)+AJ\).
+On \(L\) the earlier restricted alternating identities
+give \(XA=YA=0\), \(AEA=VA\), \(AFA=UA\).
+On the whole space this implies \(XA^2=YA^2=0\), since
+\(A(W)\subseteq L\); thus \(MA^2=0\).
+The degree-three coefficient of the affine identity, divided
+by two, is
+\[
+ MA^2+A^2M+(r+s-1)A^3=0.
+\]
+Consequently \(A^2M=-(r+s-1)A^3\) and \(A^3M=0\).
+Expanding \(A^3M=0\) using the formula for \(M\) and
+\(A^4=0\) gives \(A^3X=A^3Y\). Right multiplication
+by \(E\) shows that both sides vanish. Since
+\(A=X+Y+U+V\), we then have \(A^3U+A^3V=0\), and right
+multiplication by \(E\) again separates the two terms.
+Thus
+\[
+                         A^3EA=A^3FA=0.
+\tag{S1}
+\]
+On \(L\), every word \(AE_iAE_jA\) is a product of
+two letters chosen from \(U,V\) followed by \(A\).
+The same letters square to zero, and the two alternating
+products have opposite projection ranges. Hence if
+\(A^3x=0\) for \(x\in L\), each projected path is zero
+on \(x\). Apply this to \(E_kAx\) for arbitrary \(x\in W\),
+using (S1). Every projected four-letter path on \(W\)
+vanishes, so expanding each power of \(B\) between the
+\(A\)'s in the two spectral projections gives vanishing of
+every word with at least four occurrences of \(A\).
+It remains to improve the count for the quadratic source
+\(w_0\), because its initial polynomial degree is two.
+The actual coefficients zero, one, three and five of the
+normalized train tail give
+\[
+\begin{gathered}
+ P_0v=0,\quad P_0 w_0+Mv=0,\quad A^3w_0=0,\\
+ P_0Aw_0+M(Bw_0+(\varepsilon-1)w_0+2Av)
+       +A^2(2Bv-v+w_0)=0.
+\end{gathered}
+\tag{S2}
+\]
+Since \(P_0=(r-s)(E-F)J\), the first two equations imply
+\[
+ EJw_0=-EA E v,\qquad FJw_0=-FA F v.
+\tag{S3}
+\]
+Each of these nil-part source terms contains one extra
+\(A\); accordingly all ensuing three-letter projected paths
+on them vanish by the four-letter result.
+For the remaining projected source terms, we show
+\(A^2E_iAE_jw_0=0\) for each \(i,j\in\{E,F\}\).
+Write \(c=r+s-1\). From (S3), (S1) implies
+\(A^3JEw_0=A^3JFw_0=0\).
+The identity \(A^2M=-cA^3\), evaluated on \(Ew_0,Fw_0\),
+therefore gives the two diagonal equalities
+\[
+ (r-s)A^2EAEw_0=-c A^3Ew_0,\qquad
+ -(r-s)A^2FAFw_0=-c A^3Fw_0.
+\]
+If \(c\ne0\), apply \(A^2\) to the final relation in (S2)
+and use \(A^4=0\), \(P_0A=0\) and \(A^3w_0=0\);
+this gives \(A^3Bw_0=0\).
+Because \(B=rE+sF+J\) and \(A^3Jw_0=0\), the two
+relations \(A^3Ew_0+A^3Fw_0=0\) and
+\(rA^3Ew_0+sA^3Fw_0=0\) imply that each summand vanishes.
+It follows that both diagonal and both off-diagonal paths
+are zero.
+If \(c=0\), the same displayed diagonal equalities already
+give zero, and \(A^3w_0=0\) implies that the two off-diagonal
+paths sum to zero. At least one of
+\((r-\varepsilon)(2r-1)\), \((s-\varepsilon)(2s-1)\)
+is nonzero: \(r+s=1\) and distinctness exclude either root
+being \(1/2\), and at most one root equals \(\varepsilon\).
+On \(L\), suppose the first scalar \(c_r\) is nonzero,
+the other case being symmetric. The first affine coefficient
+\(M(A+C)=0\) and \(MA=0\) on \(L\) give
+\(X=0\) there by evaluating on the \(r\)-eigenspace.
+Also \(M^2=0\) on \(L\) from the restricted diagonal squares.
+As \(r+s=1\), the second affine coefficient becomes
+\(2M^2+A^2(A+C)=0\), giving
+\(A^3E+c_rA^2E=0\).
+The identities \(X=0\) and \(YA=0\) imply that
+\(A^2E\) takes values in the \(r\)-eigenspace and
+\(A^3E\) in the complementary eigenspace. Project onto
+the former to obtain \(A^2E=0\) on \(L\).
+In particular \(A^2EAFw_0=0\), and the other off-diagonal
+path vanishes by their sum. This covers the exceptional
+case as well.
+For each \(x=E_iA E_jw_0\in L\), we have just shown \(A^2x=0\) by the four branch identities.
+The two-term identity
+\(A^2=VA+UA\) on \(L\) separates its opposite projection
+ranges. Thus every path
+\(AE_iAE_jAE_kw_0\) vanishes individually.
+Finally every power of \(B\) expands into a linear combination
+of \(E,F,EJ,FJ\), since \(J^2=0\).
+The projected source paths and (S3) then show that every
+word with at least three letters \(A\) annihilates \(w_0\).
+This uses the actual coefficient constraints, including
+the exceptional root sum one, rather than assuming that a
+Jordan basis is sufficient for the stronger degree bound.
+Transport the four-letter operator annihilation through the
+normalization by scaling the \(A\)-letters. For the source
+annihilation, the normalized seed is
+\(a^2w_0+2aA d_0\). Three-letter words annihilate this
+combination, and their application to \(Ad_0\) vanishes
+by the already transported four-letter result. Since \(a\ne0\),
+the original \(w_0\) is also annihilated by the three-letter words.
+In the literal polynomial recurrence, terms from \(d_0,v\)
+and initial basis coordinates start at degree at most one,
+and surviving terms have at most three \(A\)-letters.
+Terms from \(w_0\) start at degree at most two and have
+at most two such letters. Both bounds give degree at most four.
+\end{proof}
+The native theorem
+\par\noindent\texttt{RankFiveQ1DistinctDegree.}\linebreak[4]
+\texttt{original\_}\allowbreak\texttt{distinct\_}\allowbreak\texttt{degree\_}\allowbreak\texttt{four}
+has the explicit split table, actual generation and principal
+rank assumptions, an infinite field with two nonzero, and
+the actual chosen cubic relation with two distinct split
+quadratic roots. It constructs fixed-basis polynomial
+coordinates and their exact literal square evaluations.
+Its intermediary \texttt{original\_distinct\_words} proves
+both word-annihilation bounds.
+A genuine monogenic rational three-dimensional model checks
+the exceptional root sum one and the ordinary root sum two
+using valid chosen cubic tails; a changed constant coefficient
+fails the actual vector identity at the weight-one generator.
+These controls do not assert that the quadratic tail is unique,
+or that the universal hyperplane bound is four when roots
+coalesce.
+\section{The repeated quadratic root and the sharp uniform degree}
+We now remove the split distinct-root hypothesis of the preceding
+refinement. The original-ground-field assertion is as follows.
+\begin{theorem}\label{thm:sharpfour}
+Let a finite-dimensional commutative baric algebra over a field \(K\)
+of characteristic different from two and three satisfy the geometric
+hyperplane hypotheses of the first theorem: a weight-one monogenic
+generator \(e\), principal train rank at most five, and a subspace
+\(W\subseteq\ker\omega\) of codimension one in \(\ker\omega\) with
+\(W^2=0\), \(eW\subseteq W\), and \((\ker\omega)^2\subseteq W\).
+For the chosen lift \(n\) of a basis vector of \(\ker\omega/W\),
+there is a single basis \((w_i)\) of \(W\) and, for every
+\(k\ge0\), polynomials \(f_k,g_{k,i}\) over \(K\) of total degree
+at most four such that the actual \(k\)-fold repeated square of
+\(e+un+\sum_i z_iw_i\) is
+\[
+ e+f_k(u,\mathbf z)n+\sum_i g_{k,i}(u,\mathbf z)w_i.
+\]
+The bound four is sharp for this class of literal weight-one
+iteration maps, already over \(\mathbb Q\).
+\end{theorem}
+As before we may begin over the algebraic closure and use the actual
+normalized table \(e^2=e+n\), with the linear actions
+\(A(w)=nw\) and \(B(w)=ew\). The associated cubic train tail has
+a monic quadratic factor \(P\); choose its roots in the algebraic
+closure. The preceding distinct-root proof gives the following two
+identities when its roots differ:
+\[
+\begin{array}{ll}
+\text{every word in }A,B\text{ containing at least four }A
+  &\text{is the zero operator},\\
+\text{every word in }A,B\text{ containing at least three }A
+  &\text{annihilates }w_0=n^2.
+\end{array}
+\tag{U1}
+\]
+To complete the upper bound it suffices to establish both for
+a repeated root.
+\subsection*{The nonzero-cross branch}
+Let \(P(T)=(T-b)^2\), put \(J=B-bI\), \(R=JA+AJ\), and write
+\[
+\Delta=(b-\varepsilon)(2b-1),\quad
+s=4b-2\varepsilon-1,\quad d=4b-2 .
+\]
+The quadratic spectral-square identity gives \(P(B)^2=0\),
+and \(P(B)A=-CP(B)\) with \(C=(B-\varepsilon I)(2B-I)\).
+Using \(A^4=0\) yields \(C^4P(B)=0\).
+When \(\Delta\ne0\), the action of \(C\) is invertible on
+\(\ker(B-bI)^2\): there it is \(\Delta I\) plus a nilpotent
+operator. Since the image of \(P(B)\) is contained in that
+kernel, we obtain \(P(B)=J^2=0\) throughout \(W\).
+The common invariant flag from the geneticity proof makes
+both \(A\) and \(J\) strictly triangular. The operator
+\(A+\Delta I+sJ\) is therefore invertible.
+The first two coefficient identities (D4) imply
+\[
+R(A+\Delta I+sJ)=0,\qquad
+R(2R+dA)+A^2(A+\Delta I+sJ)=0.
+\]
+Thus \(R=0\), then \(A^2=0\). As \(JA=-AJ\), every word
+having two or more occurrences of \(A\) vanishes, which is
+stronger than (U1).
+\subsection*{Zero-cross branch: seven-letter truncation}
+Suppose now \(\Delta=0\). Let \(L=\ker P(B)\).
+It is an invariant subspace for \(A,B,J\). On the full space,
+\[
+P(B)A=-sJP(B),\qquad P(B)J=JP(B),\qquad J^2P(B)=0.
+\]
+Hence any two letters in \(A,J\), in either order, send
+\(W\) into \(L\). The restricted repeated-root calculation
+(D5)--(D6) established that every word of length five
+in \(A,J\) annihilates \(L\). Consequently every word of
+length at least seven in the full space vanishes: apply its
+rightmost two letters first, then the remaining five or more.
+This is an actual operator identity; it is not a cutoff
+assumed for a finite search.
+\subsection*{Full coefficient relations and source rows}
+On the original full space (not merely \(L\)), put
+\(L_0=A+sJ+2J^2\), \(L_1=2R+dA\).
+The affine pencil identity (D1) expands as
+\[
+ (J^2+tR+t^2A^2)(L_0+tL_1+2t^2A^2)=0.
+\]
+Together with \(A^4=0\) and \(P(B)^2=0\), its coefficients
+give the six operator equations
+\[
+\begin{array}{ll}
+r_0=J^4=0,&r_1=A^4=0,\\
+r_2=J^2L_0=0,&r_3=J^2L_1+RL_0=0,\\
+r_4=2J^2A^2+RL_1+A^2L_0=0,&
+r_5=2RA^2+A^2L_1=0.
+\end{array}
+\tag{U2}
+\]
+Write \(v\) for the defect of \(en\) in the normalized table and
+\(w=w_0\). With \(\kappa=2b-1\), \(\lambda=b+\varepsilon-1\), let
+\[
+ \begin{split}
+ y_0&=v,\qquad y_1=\kappa v+2Jv+w,\\
+ y_2&=2Av+\lambda w+Jw,\qquad y_3=Aw.
+ \end{split}
+\]
+The actual cubic train tail gives the vector identity
+\[
+ (J^2+t R+t^2 A^2)\sum_{i=0}^3 t^i y_i=0.
+\]
+Its coefficients are
+\[
+ h_i=J^2y_i+Ry_{i-1}+A^2y_{i-2}=0
+ \quad(0\le i\le5),
+\tag{U3}
+\]
+with \(y_j=0\) outside \(0\le j\le3\).
+These are source identities, not arbitrary additional
+assumptions on the vectors.
+\subsection*{Three scalar normal forms}
+If \(s=0\), the equation \(\Delta=0\) implies
+\(b=\varepsilon=1/2\). Thus
+\((s,d,\kappa,\lambda)=(0,0,0,0)\).
+If \(s\ne0\), set \(a=s^{-2}A\), \(j=s^{-1}J\),
+and \(z=s^{-1}w\). Equations (U2) are homogeneous for this
+weighted scaling and become the same equations with \(s=1\)
+and \(d\) replaced by \(d/s\). In (U3) divide the \(i\)-th
+row by \(s^{i+2}\), leaving \(\kappa/s,\lambda/s\) and
+the seeds \(v,z\). There are exactly two possibilities:
+\[
+\begin{array}{c|ccc}
+\text{case}&d/s&\kappa/s&\lambda/s\\ \hline
+2b=1&0&0&-1/2\\
+2b\ne1,\ b=\varepsilon&2&1&1
+\end{array}
+\]
+For the scaled cases we double the vector rows, so their
+coefficients are integers; this is legitimate because
+two is invertible. Thus the full problem reduces to
+three exact finite relation systems. Word-length vanishing
+is preserved by scaling, and replacing \(B=bI+J\)
+by its expansion preserves the number of occurrences of \(A\).
+\subsection*{Exact word certificates}
+It remains to check words of length at most six in each
+of the three normal forms.
+The operator targets contain at least four \(A\)'s (three
+in the last, stronger case), and the vector targets contain
+at least three \(A\)'s on \(w\) (two in the last case).
+For this paragraph we use \(A,J,w\) also for their rescaled
+counterparts. Reduce words modulo the length-at-least-seven
+identity, not modulo commutativity.
+A certificate for an operator target \(T\) is an identity
+\[
+ 2^eT=\sum_\nu c_\nu U_\nu r_{i_\nu}V_\nu ,
+\tag{U4}
+\]
+modulo words of length at least seven, with integer
+coefficients \(c_\nu\), words \(U_\nu,V_\nu\) and
+\(e\in\{0,1,2\}\).
+For a source target \(Tw\), the corresponding right side
+consists of the same operator rows applied to either \(v\)
+or \(w\), together with left-word multiples of the source
+rows (U3) (doubled in the two scaled cases).
+This gives an elementary linear identity in the noncommuting
+word symbols. Every term on its right is zero, and the
+nonzero powers of two are invertible over the field.
+For example, in the unscaled \(s=0\) case the operator
+certificate for \(AAJAJA\) is
+\[
+ A^2 J r_3-A^2 r_2 A=A^2 J A J A
+ \quad\pmod{\text{words of length at least seven}},
+\]
+obtained by expanding \(R=JA+AJ\) in (U2).
+A source certificate is
+\[
+  (A^2 r_2-2A^2 r_0)w=A^2J^2Aw.
+\]
+These illustrate why the full coefficient identities and the
+long-word cutoff, rather than commuting polynomial
+identities, are necessary.
+The full exact certificate inventory is:
+\[
+\begin{array}{c|rr|rr}
+\text{normal form}&\text{operator targets}&\text{terms}
+                   &\text{source targets}&\text{terms}\\ \hline
+s=0&10&32&20&159\\
+s\ne0,\ d/s=0&10&199&20&791\\
+s\ne0,\ d/s=2&10&490&15&1168\\ \hline
+\text{total}&30&721&55&2118
+\end{array}
+\]
+There are 85 target identities and 2839 sparse contextual
+relation terms. The accepted Lean source supplies the
+integer identities directly; every contextual row is proved
+using (U2), (U3), linearity and the already established
+long-word vanishing, and the combination is checked by the
+native module normalization tactic. There is no assumption
+that a numerical row-space test is valid in the coefficient
+field. The six coverage lemmas consider all
+\(1+2+\cdots+64=127\) binary words of length at most six
+for their respective target predicate, discarding inadmissible
+counts and using a certified zero factor for the nonminimal
+patterns. For source targets the zero source word is a suffix,
+or an already-zero operator factor occurs. The final three
+normal-form results therefore cover every relevant word,
+including arbitrary length by the proven truncation. The
+coefficients and exact expanded identities, with their coverage
+lemmas, are provided in the formal source.
+This proves (U1) for the normalized repeated-root table.
+Returning to the original table scales \(A\) by a nonzero
+scalar and replaces the normalized seed by
+\(a_0^2w_0+2a_0A d_0\), where \(a_0\ne0\) was the
+coefficient of \(n\) in \(e^2-e\). The extra term is
+annihilated by every word with three \(A\)'s, by the
+four-letter operator identity. Dividing by the nonzero
+scalars gives exactly (U1) for the original seed.
+\subsection*{Polynomial degree and descent}
+The previous recurrence expresses the current weight-zero
+coordinate as a sum of operator words multiplied by scalar
+polynomials. The initial vector, \(d_0\) and \(v\) have
+initial scalar degree at most one; the quadratic source
+\(w_0\) has initial scalar degree at most two. Each
+\(A\)-letter adds at most one degree, and a \(B\)-letter
+does not add degree. By (U1) at most three \(A\)'s
+survive on a degree-one source and at most two on \(w_0\).
+The quotient coordinate is affine, so all literal output
+coordinates have degree at most four.
+The earlier scalar-extension theorem lifts the actual
+homogeneous principal identity and monogenicity to the
+algebraic closure, including the original finite-field
+cases of characteristic different from two and three.
+Over that closure the quadratic has either distinct or
+repeated roots. The word identities just proved descend
+by injectivity of the lifted linear maps; this includes
+the annihilator of the actual quadratic seed. Thus the
+word expansion and its degree estimate hold over \(K\)
+in a fixed basis of \(W\), and the actual split equivalence
+transports the repeated-square evaluation to the original
+ambient algebra. This proves the upper assertion.
+\subsection*{Sharpness, independent of the basis of \(W\)}
+Use the rational eight-dimensional example already
+constructed in the preceding section, with \(W\) of
+dimension six. On the line \(e+tn\), the \(z\)-coordinate
+of the third repeated square is
+\[
+                 4(t+2)(t+1)t^2 .
+\]
+Its fourth forward difference at zero is 96:
+\[
+p(4)-4p(3)+6p(2)-4p(1)+p(0)=96 .
+\]
+Every polynomial of degree at most three on that line
+has fourth difference zero, as follows by evaluating
+the monomials of degrees zero to three. If any basis
+of \(W\), with \(e,n\) fixed, furnished a cubic polynomial
+coordinate description of this iterate, applying the
+original linear \(z\)-coordinate to its output would give
+a linear combination of cubics on the same line. The actual
+difference 96 rules this out. This argument is also checked
+in the native algebra and proves sharpness as asserted.
+The example has no weight-one idempotent over \(\mathbb Q\)
+since its quotient coordinate evolves by \(u\mapsto u+1\).
+In particular sharpness here concerns the stated structural
+hyperplane class of literal iteration maps; it is not a
+claim about an extra idempotent-restricted class or the
+unrestricted companion question. This completes
+Theorem~\ref{thm:sharpfour}.
+\section{The minimum dimension for quartic plenary degree}
+The sharp uniform degree bound now admits an exact dimensional
+refinement. We retain the original hypotheses of
+Theorem~\ref{thm:sharpfour}, including the fixed original generator
+and the chosen lift of the one-dimensional quotient.
+\begin{theorem}\label{thm:min-six}
+If in addition \(\dim_K W\le5\), all the literal polynomial
+coordinates in that theorem can be chosen of degree at most three,
+in a single basis of \(W\) over the original field.
+The rational example of dimension eight has \(\dim W=6\)
+and requires degree four in every basis of \(W\).
+Consequently the minimum possible dimension of \(W\) at which
+the uniform degree-four bound is attained in the stated class
+is six, and the minimum corresponding ambient dimension is eight.
+This is a minimum over the stated class, not a claim of attainment
+over every field.
+\end{theorem}
+A further case admits a dimension-independent cubic bound:
+if the chosen quadratic factor \(P(T)=(T-r)(T-s)\) has distinct
+roots in the infinite ground field, \(2\ne0\), and \(P(B)=0\)
+in the normalized table, every literal output coordinate has
+degree at most three. The latter assertion does not require
+commutation of \(A,B\).
+We prove the theorem by sharpening (U1) to
+\begin{equation}
+\begin{split}
+\text{all words with at least three }A&\text{ vanish on }W,\\
+\text{all words with at least two }A&\text{ annihilate }w_0.
+\end{split}\tag{M1}
+\end{equation}
+As in the preceding argument we may work over the algebraic
+closure in the actual normalized table \(a=1,d_0=0\), with
+\(v,w=w_0\) as generators of \(W\) under \(A,B\).
+\subsection*{Repeated roots: triangular tests for independence}
+Use the notation of (U2)--(U3), with \(J=B-bI\).
+In the nonzero-cross case all two-\(A\) words vanish already.
+The scaled case \(d/s=2\) has the stronger three-\(A\) operator
+and two-\(A\) source coverage in the preceding exact certificate
+inventory. It remains to refine the other two normal forms.
+The common invariant flag makes both \(A,J\) strictly triangular
+in the repeated-root case. Since \(W\) has dimension at most five,
+every word of length at least five in \(A,J\) is zero.
+The contextual relations (U2)--(U3) now have a shorter
+truncation than in the preceding universal bound.
+We use a simple independence test. Given vectors \(V_1,\ldots,V_h\)
+and linear maps \(L_i\) to any fixed vector space, if
+\(L_i(V_i)\ne0\) and \(L_i(V_j)=0\) for \(j>i\), then the vectors
+are independent. Indeed applying the first map to a relation
+forces the first coefficient to zero, and iteration forces all
+coefficients to zero. Thus \(\dim W\ge h\).
+Put \(z=A^2w\) and suppose \(z\ne0\).
+In the central form \(s=d=\kappa=\lambda=0\), put \(h=Jz\).
+The contextual relations imply \(Jh=0\); hence
+\(\pi z\ne0\) for the quotient \(\pi:W\to W/\langle h\rangle\):
+if \(z\) were a multiple of \(h\), then \(Jz=h=0\) and \(z=0\).
+Consider the following ordered vectors and maps, where juxtaposition
+denotes composition:
+\[
+\begin{array}{c|ll}
+ &\pi JAJw\ne0&\pi JAJw=0\\\hline
+ V_1&v&v\\
+ V_2&w&w\\
+ V_3&Jv&Jv\\
+ V_4&Av&Jw\\
+ V_5&AJv&AJv\\
+ V_6&z&z\\\hline
+ L_1&\pi A^2J&\pi A^2J\\
+ L_2&\pi JAJ&\pi AJ^2\\
+ L_3&\pi A^2&\pi A^2\\
+ L_4&\pi AJ&\pi AJ\\
+ L_5&\pi A&\pi A\\
+ L_6&\pi&\pi
+\end{array}
+\]
+The contextual relations yield nonzero diagonal and zero entries
+strictly above the diagonal in both columns of this construction.
+In particular the first diagonal is nonzero after applying
+\(\pi A^2J\) to \(v\), and the second diagonal is either the
+nonzero branch test or the corresponding nonzero multiple
+of \(\pi z\) in the zero branch. The last diagonal is
+precisely \(\pi z\).
+The full triangular certificates are proved over the coefficient
+field, not by a numerical rank computation.
+For the scaled \(d/s=0\) form we instead use the normalization
+of the preceding section (writing \(A,J,w\) for the scaled data).
+The operator coefficient parameters are \((s,d)=(1,0)\),
+and the integer source rows have parameters \((0,-1)\).
+The seven vectors and tests are
+\[
+\begin{array}{c|l|l}
+i&V_i&L_i\\\hline
+1&v&4A^3\\
+2&w&2AJ^2\\
+3&Av&4AJ\\
+4&Jv&4A^2\\
+5&Aw&2J^2\\
+6&A^2v&4A\\
+7&z&I
+\end{array}
+\]
+All diagonal entries are \(z\) or \(-z\), and entries above
+the diagonal are zero. We give the exact verification structure:
+the operator rows (U2) can be multiplied on either side by
+words and applied to the two generators, the vector rows (U3)
+can be multiplied on the left by words, and every term of length
+at least five can be discarded. The resulting contextual
+integer relations prove the required entries and the generator
+annihilators below. The two new inventories are
+\[
+\begin{array}{c|rrr}
+ &\text{contextual rows}&\text{targets}&\text{terms}\\\hline
+ \text{central}&48&46&318\\
+ \text{scaled }d/s=0&48&48&670
+\end{array}
+\]
+The two six-module identity families supply the individual exact identities, and the diagonal/zero claims by
+\texttt{MinCentralDimension} and \texttt{MinD0Dimension}
+(with the common prefix \texttt{RankFiveQ1}).
+For example, the central-form identity \(J^2A^2w=0\)
+gives the quotient test used above. The native proof uses
+only powers of two as invertible integer factors.
+Each identity is an exact contextual linear combination,
+checked in the field module by normalization.
+The two tables contradict \(\dim W\le5\), forcing \(A^2w=0\).
+In each normal form the target identities now give every
+word of length at most four with three \(A\)'s on \(v\),
+and every such word with two \(A\)'s on \(w\), equal to
+zero. The short words are covered by explicit binary-word
+case analysis in \texttt{MinCentralCoverage} and
+\texttt{MinD0Coverage}; all longer words vanish by the flag.
+Since \(v,w\) generate \(W\) under \(A,J\), concatenating
+a word with a generator word proves the operator assertion.
+Scaling and replacing \(J\) by \(B-bI\) preserve the required
+counts. This proves (M1) in both remaining repeated-root cases.
+\subsection*{Distinct roots: at most one nonsemisimple root}
+Let \(P(T)=(T-r)(T-s)\), \(r\ne s\), \(\delta=r-s\),
+and put \(\lambda_i=i+\varepsilon-1\),
+\(c_i=(i-\varepsilon)(2i-1)\).
+From the earlier distinct-root argument we have
+\(P(B)^2=0\), \(A(W)\subseteq L=\ker P(B)\), \(v\in L\).
+The generalized root spaces \(G_r,G_s\) have nilpotent parts
+\(J_i=B-iI\) with \(J_i^2=0\). Write \(L_i=\ker J_i\).
+On \(L\) denote the diagonal blocks of \(A\) by \(X,Y\)
+and the off-diagonal blocks by \(U:L_s\to L_r\),
+\(V:L_r\to L_s\). The restricted coefficient identities give
+\[
+ X^2=Y^2=XU=YV=0,\qquad c_rX=c_sY=0.
+\]
+On the whole space write \(J=J_r\oplus J_s\) and
+\(C_1=BA+AB-(r+s)A\). In block notation
+\(C_1=\delta(X_{\rm full}-Y_{\rm full})+AJ\).
+In particular \(C_1A|_L=0\), hence \(C_1A^2=0\) on \(W\), and
+\[
+ A^2 C_1=-(r+s-1)A^3,\qquad
+ C_1[A+(B-\varepsilon I)(2B-I)]=0,
+\]
+using the cubic and linear operator coefficients.
+The source polynomial coefficients are those of
+\[
+ P(B+tA)(y_0+t y_1+t^2y_2+t^3y_3)=0 ,
+\]
+where
+\[
+ y_0=v,\quad y_1=(2B-I)v+w,\quad
+ y_2=(B+(\varepsilon-1)I)w+2Av,\quad y_3=Aw.
+\]
+The first vector coefficient gives
+\(J_r w_r=-Xv_r\), \(J_s w_s=-Yv_s\).
+If \(J_i\ne0\), monogenicity implies \(G_i/L_i\) is
+generated by the residue of \(w_i\): \(A(W)\subseteq L\),
+\(v\in L\), and \(B\) acts scalarly on the quotient.
+Consequently \(J_iw_i\ne0\), \(\operatorname{rank}J_i=1\),
+and \(L_i\) has dimension at least two since the nonzero
+nilpotent diagonal block acts there. A nonsemisimple root
+therefore requires at least three dimensions.
+When both roots are semisimple, \(P(B)=0\); the exact
+restricted source calculation gives (M1) without
+any dimension bound (the additional six native modules
+for this case establish the dimension-independent
+refinement above).
+Indeed let \(P_r,P_s\) be the two eigenspace projections.
+Then \(C_1=\delta(X-Y)\), \(C_1A=0\) everywhere,
+\(C_1 B=B C_1\), and the second restricted coefficient
+is \(A^2(A+C)=0\), with
+\(C=(B-\varepsilon I)(2B-I)\).
+On a root of nonzero \(c_i\), the first coefficient and
+\(C_1A=0\) force the diagonal block to vanish, and the
+second implies \(A^2P_i=0\).
+On a zero-\(c_i\) root the second directly gives
+\(A^3P_i=0\); hence \(A^3=0\).
+Also \(C_1v=0\), and the second source coefficient
+gives \(C_1w+A^2v=0\).
+Applying \(A\) yields \(AXw=AYw\).
+The block relations put the two sides in opposite
+root spaces, so both vanish. It follows that
+\(A^2P_iw\) lies in its own root space.
+The fourth source coefficient now gives
+\(\lambda_i A^2P_iw=0\) separately for each root.
+If \(\lambda_i=0\) and \(c_i=0\), then
+\(i=\varepsilon=1/2\), and the other root has nonzero
+cross. The third source coefficient in this exceptional
+case reduces to \(A^2P_iw=0\), using \(2i-1=0\)
+and the vanishing square at the other root.
+Thus \(A^2P_rw=A^2P_sw=0\).
+The restricted alternating block identities and the
+vanishing cube and these two squares give all four
+projection-inserted three-\(A\) operator paths and all
+four two-\(A\) seed paths equal to zero. Expanding
+\(B^j=r^jP_r+s^jP_s\) in arbitrary words then gives
+(M1), as checked by the corresponding native gate
+lemmas.
+
+Otherwise \(\dim W\le5\) permits only one nonsemisimple
+root, say \(r\). Put \(u=v_r\), \(t=Xu\ne0\).
+Then \(Jw_r=-t\), \(Yv_s=0\).
+If \(G_s=0\), the diagonal condition gives \(A^2L=0\).
+The second source coefficient gives
+\(\delta Aw+\delta(r-\varepsilon)Av=0\).
+Thus \(A^2w=0\), and inserting \(B=rI+J\) in words
+does not change the conclusion, since \(JA=0\) and
+\(A^2Jw=-A^3v=0\).
+The only remaining splits of dimensions are \((3,1)\),
+\((4,1)\), and \((3,2)\) for \(G_r,G_s\).
+Their detailed coefficient eliminations are as follows.
+\paragraph{The one-dimensional second root.}
+Use a basis vector \(q\) of \(G_s\), so \(Y=0\), and
+write \(v=u+\nu q,\ w=w_r+\gamma q\).
+Let \(Au=t+\alpha q,\ At=\beta q,\ Aq=p\in\ker X\).
+Nilpotence \(A^4=0\) applied to \(q\) implies \(Vp=0\),
+hence \(Ap=0\). The second coefficient gives
+\[
+ Aw_r=(\varepsilon-r)t-\alpha p/\delta+\eta q .
+\]
+The fourth and fifth source coefficients imply
+\[
+ \lambda_r[(\varepsilon-r)\beta q+\eta p]+\beta p=0,
+ \qquad(\varepsilon-r)\beta p=0.
+\]
+If \(\beta p\ne0\), the latter gives \(\varepsilon=r\).
+The \(r\)-component of the third coefficient is
+\(\lambda_r\delta X_{\rm full}w_r+(2r-1)\alpha p+\eta p=0\);
+with the second coefficient this forces \(\eta p=0\),
+contradicting the fourth coefficient. Thus \(\beta p=0\).
+Using \(c_r=0\) and the fourth coefficient gives
+\((\varepsilon-r)\beta=0\) when \(\beta\ne0\).
+When \(p\ne0\) it gives \(\eta p=0\), except possibly
+\(\lambda_r=0\); in that case \(c_r=0\) implies
+\(r=\varepsilon=1/2\), and the third coefficient
+again gives \(\eta p=0\).
+Every two-\(A\) root path on \(w\) now vanishes.
+All three-\(A\) paths vanish as well: \(X^2=0\) and
+\(\dim L_r\le3\) imply \(\operatorname{im}X=Kt\);
+the first image from \(L_r\) lies in \(Kt+Kq\),
+and subsequent images lie in the span of \(\beta q,p\)
+which \(A\) annihilates. The initial \(A\)-image of \(w_r\)
+is also contained in the span of \(t,p,q\).
+The nil part of a \(B\) factor can only introduce \(-t\)
+from \(w_r\), and \(A^2t=0\).
+These arguments cover both dimension splits \((3,1),(4,1)\).
+\paragraph{The two-dimensional second root.}
+Here \(L_r=\langle u,t\rangle\).
+Write \(Uq=f(q)t\) for a linear functional \(f\) on \(G_s\),
+and use \(Au=t+z_1,\ At=z_2,\ Aq=f(q)t+Yq\).
+Then \(Yz_1=Yz_2=0\), \(f(z_2)=0\) by \(A^4t=0\).
+Put \(h=f(z_1)\). The second source coefficient gives
+\[
+ Aw_r=b t+c,\quad
+ b=\varepsilon-r-h/\delta,\quad
+ f(v_s)z_2=\delta Yw_s .
+\]
+The third through fifth coefficients in root components give
+\begin{align*}
+ \lambda_r\delta b+(2r-1)h+f(c)+f(Yw_s)&=0,\\
+ [(r-\varepsilon+b)+(2s-1)f(v_s)+f(w_s)]z_2
+        +Yc-\delta\lambda_sYw_s&=0,\\
+ \lambda_rf(c)+\lambda_sf(Yw_s)&=0,\\
+ [\lambda_rb+\lambda_sf(w_s)+2h]z_2+\lambda_sYc&=0,\\
+ f(Yc)=0,\qquad [f(c)+f(Yw_s)]z_2&=0 .
+\end{align*}
+For \(Y\ne0\), the two scalar crosses vanish, so
+the distinct roots are \(\varepsilon\) and \(1/2\);
+both \(\lambda_r,\lambda_s\) are nonzero.
+The linear operator coefficient evaluated at \(w_r\)
+gives \(Yc=0\). If \(z_2=0\), the second and fourth
+coefficients force \(Yw_s=0,f(c)=0\).
+If \(z_2\ne0\), then \(\operatorname{im}Y=\ker Y=Kz_2\)
+and \(f(z_2)=0\). Thus \(h=f(v_s)=0\),
+\(Yw_s=f(w_s)=0\); the fifth and fourth coefficients
+give \(f(c)=b=0\).
+For \(Y=0,z_2=0\), the fourth coefficient gives
+\(\lambda_rf(c)=0\). If \(\lambda_r=0\), the third
+coefficient and \(c_r=0\) give the same conclusion
+\(f(c)=0\). For \(Y=0,z_2\ne0\) the second and third
+coefficients give \(f(v_s)=0,f(w_s)=h/\delta\);
+the fourth gives \(h=(r-\varepsilon)\lambda_r\).
+If \(h\ne0\), this forces \(r=1/2\) and
+\(\lambda_r\ne0\), so \(f(c)=b=0\).
+Then \(\delta=r-\varepsilon\), that is \(s=\varepsilon\).
+The cubic operator identity applied to \(u\) would give
+\(0=-(r+s-1)h z_2\), impossible because
+\(\varepsilon\ne1/2\). Hence \(h=0\), and the same
+coefficients give \(f(w_s)=b=f(c)=0\).
+These exhaust the cases.
+In every case the two-\(A\) root components on \(w\)
+vanish: from \(w_r\) the first \(A\) gives \(bt+c\)
+with \(bz_2=f(c)=Yc=0\), whereas from \(w_s\) it gives
+\(f(w_s)t+Yw_s\), whose two-\(A\) components also
+vanish. All three-\(A\) components vanish on
+\(u,t,G_s\), by \(Yz_1=Yz_2=f(z_2)=hz_2=0\) and
+the conclusions on \(f(Yq)\) when \(z_2\ne0\).
+The extra generalized-root term \(Jw_r=-t\) is harmless
+because \(A^2t=0\). Between \(A\)'s, \(B\) acts scalarly
+on the root components, so the conclusions hold for all
+words and not just for successive powers of \(A\).
+This proves (M1) in the final distinct-root case.
+\subsection*{Descent and exactness}
+The word-to-degree argument after (U1) now gives degree at most
+three: sources of degree at most one admit at most two surviving
+\(A\)'s, and the quadratic seed at most one.
+Undoing the normalization replaces the normalized quadratic
+seed by \(a_0^2w_0+2a_0Ad_0\); the extra term is killed by
+the three-\(A\) operator assertion. The proven homogeneous
+scalar extension preserves rank and generation even for
+finite ground fields of characteristic different from two
+and three. Word annihilation descends by injectivity of
+the extension, so the polynomial representation over the
+original field follows. The degree-four rational example and
+its nonzero fourth difference on \(e+tn\) from the preceding
+section attain the bound at \(\dim W=6\), proving the minimum.
+Its quotient coordinate is a translation and it has no
+weight-one idempotent; in particular we do not assert sharpness
+for an additional idempotent hypothesis in the companion paper.
+The native terminal and the independent witness are
+\begin{quote}\ttfamily RankFiveQ1MinUniversalDegree.\\ambient\_degree\_three\_small\_any\_field\\IndependentQ1MinUniversalAudit.\\exact\_six\_witness.\end{quote} The 55 new native modules
+(191 standard/subset axiom reports, ten in the final
+independent audit) incorporate the earlier repeated-root
+subset unchanged. The preceding six semisimple modules
+also have their own independent import audit. The combined
+formal source comprises 281 modules, not a separate claim
+about arbitrary train algebras.
+
+\section{A weight-one idempotent forces the sharp cubic bound}
+The non-idempotent rational quartic example shows that the uniform
+degree-four bound in Theorem~\ref{thm:sharpfour} cannot be
+improved without additional hypotheses. The idempotent assumption
+in the related plenary theory is a meaningful restriction: under
+this assumption, no dimension bound on the square-zero hyperplane
+is needed for cubic degree.
+
+\begin{theorem}\label{thm:idempotent-cubic}
+Under the original hypotheses of Theorem~\ref{thm:sharpfour},
+assume that the algebra contains a weight-one idempotent \(p\).
+Then all literal weight-one repeated-square coordinates over
+the original field admit polynomials of total degree at most
+three in one fixed basis of \(W\), for the original generator
+\(e\) and original quotient lift \(n\). There is no restriction
+on \(\dim W\). The degree-three bound is sharp in this class,
+already in a rational monogenic rank-five example.
+\end{theorem}
+
+The idempotent need not itself generate the algebra. As before
+normalize using the actual generating element \(e\):
+the nonzero quotient coefficient in \(e^2-e\) allows the
+frame change \(n'=e^2-e\), preserving \(e\) and transporting
+multiplication and the idempotent under the inverse frame.
+In this normalized table, write \(e^2=e+n\),
+\(en=\varepsilon n+v\), \(n^2=w\), and \(A,B\) for the
+actions of \(n,e\) on \(W\).
+
+Write the idempotent as \(p=e+u_*n+z_*\), \(z_*\in W\).
+The quotient fixed-point equation gives
+\[
+     \sigma u_*=1,\qquad \sigma=1-2\varepsilon\ne0 .
+\]
+The weight-zero ideal component, multiplied by \(\sigma^2\),
+then gives
+\[
+ w+2\sigma v=-2\sigma^2(B-\tfrac12 I)z_*-2\sigma A z_* .
+\]
+With \(T=-2\sigma^2z_*\) this becomes the additional image
+relation
+\[
+             w+2\sigma v=(B-\tfrac12 I)T+\sigma^{-1}AT.
+             \tag{I1}
+\]
+This relation follows from the actual idempotent, not from an
+assumed solution of a coefficient system. We prove the stronger
+word identities (M1), now without the dimension bound, using
+(I1).
+
+\subsection*{The repeated root}
+Let \(P(t)=(t-b)^2\) be the chosen quadratic tail; use the
+notation of (U2)--(U3). The nonzero-cross case and the scaled
+\(d/s=2\) case already give (M1). The central zero-scale
+case would require \(\varepsilon=b=1/2\), impossible since
+\(\sigma\ne0\). Only the zero-cross case \(b=1/2\ne\varepsilon\)
+remains. Its scale is \(\sigma\), so put
+\[
+        a=A/\sigma^2,\qquad j=(B-\tfrac12 I)/\sigma,\qquad
+        z=w/\sigma .
+\]
+Then (I1) gives \(z+2v=(j+a)T\).
+The scaled \(d/s=0\) operator relations and doubled source rows
+are those of the earlier universal sharp-four proof.
+At this stage all words of length at least seven vanish as
+previously proved, with no dimension restriction.
+
+We descend inductively for \(k=6,5,4,3\), assuming that every
+word of length at least \(k+1\) vanishes as an operator.
+For each word \(f\) of length \(k-2\) in \(a,j\), the first
+three doubled source coefficients reduce to
+\[
+\begin{split}
+ 2f(j^2v)&=0,\\
+ 2f(j^2z)+2f((ja+aj)v)&=0,\\
+ -f(j^2z)+2f((ja+aj)z)+2f(a^2v)&=0 .
+\end{split}
+\]
+For any two-letter word \(u\) the image relation yields
+\(f(uz)+2f(uv)=0\), because the right side \(fu(j+a)T\)
+has length at least \(k+1\).
+Successively substituting in the three source equations
+therefore gives
+\[
+ f(j^2z)=f((ja+aj)z)=f(a^2z)=0. \tag{I2}
+\]
+For any word \(g\) of length \(k-3\), the operator rows
+\(r_2,r_4\) of (U2), in the scaled \(s=1,d=0\) form,
+reduce on \(z\) to
+\[
+              g((j^2a+j^3)z)=0,\qquad
+              g((a^3+a^2j)z)=0. \tag{I3}
+\]
+Use (I2) first with \(f=gj\), then with \(f=ga\).
+This kills the four words \(gj^3z,gja^2z,gaj^2z,ga^3z\),
+and gives the two equalities
+\[
+ g(j^2a+jaj)z=0,\qquad g(aja+a^2j)z=0.
+\]
+By (I3) the first and last mixed terms \(gj^2az,ga^2jz\)
+vanish; the two other mixed terms then vanish by these
+equalities. Thus all eight possible length-three suffixes
+give zero, so every length-\(k\) word \(L\) kills \(z\).
+Applying \(L\) to \(z+2v=(j+a)T\) now gives \(2Lv=0\).
+All longer words are zero by induction.
+The subspace annihilated by all words of length at least
+\(k\) is invariant under \(a,j\), and contains the two
+monogenic seeds \(v,z\). It must be all of \(W\), so the
+operator vanishing descends from length \(k+1\) to \(k\).
+This proves the claim through length three.
+Finally the same source reduction with empty prefix
+(\(k=2\)) gives \(a^2z=0\).
+Hence the three-\(A\) operator and two-\(A\) seed word
+annihilations hold after undoing the nonzero scale and shift.
+This is an exact length descent by operator identities,
+not a bound on a guessed nilpotency index.
+
+\subsection*{Distinct roots}
+Work over the algebraic closure, with \(P(t)=(t-r)(t-s)\)
+and \(r\ne s\). The previous argument shows \(v\in L=\ker P(B)\),
+\(A(W)\subseteq L\), \(P(B)^2=0\), and, on root spaces,
+\(J_iw_i=-D_i v_i\), with \(D_i\) the diagonal \(A\)-block.
+If \(J_i\ne0\), the monogenicity argument says that
+\(w_i\) generates \(G_i/L_i\), and \(D_i v_i\ne0\);
+hence \(c_i=(i-\varepsilon)(2i-1)=0\).
+Project (I1) onto the quotient at root \(i=1/2\), if
+present. The right side vanishes there because \(A(W)\subseteq L\)
+and \(B-1/2\) carries that generalized root space into \(L_i\).
+The residue of \(v\) is zero as well. Consequently \(w_{1/2}\)
+has zero residue, and monogenicity implies that the half-root is
+semisimple. The only possible nonsemisimple root is thus
+\(r=\varepsilon\ne1/2\). When both roots are semisimple the
+already proved dimension-independent cubic statement applies.
+
+In the remaining case orient the roots so \(r=\varepsilon\)
+and \(J_s=0\). Write \(X,Y,U,V\) for the restricted diagonal
+and off-diagonal blocks on \(L=L_r\oplus L_s\),
+\(\delta=r-s\), and \(t=Xv_r\); then \(J_rw_r=-t\).
+On \(L\) the restricted semisimple operator calculation gives
+all three-\(A\) root paths zero, as in the preceding section.
+Let \(h_r,h_s\) be the two root components of \(Aw_r\).
+The second source coefficient in the original normalized
+table gives
+\[
+       \delta h_r+UVv_r=0,\qquad
+       Yw_s=VUv_s/\delta .
+\]
+Both \(Ah_r=0\) and \(A(Yw_s)=0\) follow from the restricted
+three-\(A\) annihilation.
+The first operator coefficient
+\(C_1[A+(B-\varepsilon I)(2B-I)]=0\), applied to \(w_r\),
+uses \((B-\varepsilon I)(2B-I)w_r=-(2r-1)t\)
+and \(C_1t=0\). Thus \(C_1Aw_r=0\), which on the two
+root components gives \(Yh_s=0\).
+Also \(C_1Aw_s=0\) since \(w_s\in L\).
+The fourth source coefficient reduces to
+\[
+      (2r-1)A^2w_r+(r+s-1)A^2w_s=0 .
+\]
+The two terms lie in the \(r\)- and \(s\)-root spaces
+respectively: \(A^2w_r=Ah_s\) and the \(s\)-diagonal
+component of \(Ah_s\) vanishes, while the two-\(A\)
+paths on \(w_s\in L_s\) return to \(L_s\).
+The first scalar \(2r-1\) is nonzero. If \(c_s\ne0\),
+the restricted nonzero-cross result already gives \(A^2w_s=0\).
+Otherwise \(s=1/2\), and the two scalar factors are
+\(2\delta,\delta\), both nonzero. In either case the
+two squares vanish separately. Together with \(Ah_r=0\),
+\(A(Yw_s)=0\), this kills every projected two-\(A\) root path
+on \(w=w_r+w_s\). Inserting \(B\)'s between the \(A\)'s
+does not alter the conclusion: they are scalar on the
+root spaces of \(L\), and the only possible additional
+nil contribution is \(J_rw_r=-t\), with \(A^2t=0\)
+by the restricted three-letter identity. The same restricted
+identity on \(L\) and the two-\(A\) root paths on \(w_r\)
+give all three-\(A\) operator paths on \(W\), since
+\(G_r/L_r\) is spanned by \(w_r\). This proves (M1).
+
+\subsection*{Original field and original coordinates}
+The homogeneous rank identity, generation, structural
+conditions and the actual weight-one idempotent extend through
+the previously verified injective scalar extension into the
+algebraic closure. The preceding two root cases exhaust the
+quadratic factor. Word annihilation descends along the
+injective maps, and undoing the frame change uses exactly the
+same scale and seed transport as the previous theorem.
+Thus the degree budget (linear sources with at most two
+surviving \(A\)'s, quadratic source with at most one) yields
+the literal polynomial evaluation identities over the original
+field and in the original fixed \(e,n\) chart.
+No change of origin to the idempotent, or assumption that it
+is monogenic, is required.
+
+\subsection*{An exact rational rank-five example}
+Take the rational algebra with basis \(p,n,w_1,w_2\),
+weight \(\omega(p)=1\) and all other basis weights zero.
+The symmetric nonzero products are
+\[
+ p^2=p,\quad pn=n,\quad pw_i=\tfrac12 w_i,\quad
+ n^2=w_1,\quad nw_1=w_2 .
+\]
+Every other product is zero. In particular \(W=\langle w_1,w_2\rangle\)
+is stable and square-zero, \(p\) is a weight-one idempotent, and
+\(N^2\subseteq W\), where \(N=\ker\omega\).
+Choose the original generator \(E=p+n\). With \(g=E^2-E=n+w_1\)
+and \(h=g^2=w_1+2w_2\), one has \(gh=w_2\);
+then \(w_1=h-2w_2\), \(n=g-w_1\), and \(p=E-n\).
+So \(E\) generates the algebra.
+The exact homogeneous principal train identity is
+\[
+ x^5-3\omega(x)x^4+\tfrac{13}{4}\omega(x)^2x^3
+ -\tfrac32\omega(x)^3x^2+\tfrac14\omega(x)^4x=0.
+\]
+It is verified by component expansion over all rational \(x\).
+At \(E\), the first four principal powers have coordinates
+\[
+(1,1,0,0),\quad(1,2,1,0),\quad
+(1,3,\tfrac52,1),\quad(1,4,\tfrac{17}{4},3).
+\]
+Their determinant is \(1/4\ne0\); hence no monic train identity
+of degree at most four exists. Thus the rank is exactly five.
+For the line \(E+tn=p+(1+t)n\), the first square is
+\(p+2(1+t)n+(1+t)^2w_1\). In the second square, the
+\(w_2\)-coordinate is \(4(1+t)^3\).
+Its third forward difference at zero is \(24\ne0\).
+Any polynomial of degree at most two has zero third finite
+difference on this line, regardless of the basis of \(W\)
+used to describe the coordinate evaluation, because the original
+\(w_2\)-coordinate is a linear functional of those coordinates.
+This gives the claimed basis-independent obstruction to degree two.
+The example has \(\dim W=2\), ambient dimension four.
+It establishes sharpness over the stated subclass, not over
+every field; the earlier non-idempotent quartic example remains
+valid for the class without the additional assumption.
+
+The native ambient theorem is
+\begin{quote}\ttfamily ambient\_degree\_three\_\\idempotent\_any\_field\end{quote}
+It uses the original \texttt{RankFiveOriginal.Conditions} plus
+existence of a weight-one idempotent and \(2,3\ne0\).
+For every actual original \(u,w,k\) the native conclusion is
+the equality for the repeated-square evaluation on
+\(E+uN+w\) in a fixed basis of the stable square-zero subspace,
+with polynomial total degrees at most three. The twelve new
+modules and 38 standard/subset reports (11 independent) extend
+the previous 281-module development without changing it.
+
+\paragraph{Source of the formal proof.}
+The immutable source version is available at
+\href{https://github.com/zycxfyh/math-public/tree/de838dddd1e57428584a9715c7ea19101f302492/lean/p036-rank5-squarezero}{Immutable Lean source and replay instructions}.
+
+\section{Formal statements}
+The final native statement is
+\texttt{RankFiveCanonical.}\allowbreak\texttt{original\_}\allowbreak\texttt{gonshor\_}\allowbreak\texttt{}\allowbreak\texttt{after\_}\allowbreak\texttt{algebraicClosure}.
+It accepts an arbitrary finite-dimensional module over a field,
+with multiplication represented as a bilinear map, a
+multiplicative linear weight, a weight-one monogenic generator,
+the geometric splitting and the original train identity of
+degree at most five. The result constructs a multiplication on
+the official algebraic closure with an injective, spanning,
+dimension-preserving semilinear embedding preserving the weight,
+products and original generator, and an actual
+\texttt{Module.Basis} satisfying the canonical-basis conditions.
+The internal ascending order of its weight-zero vectors is
+reversed to obtain \eqref{eq:genetic}. The 19-module development
+includes a fresh import audit of 20 declarations and 11 exact
+algebraic controls. The checked toolchain is Lean 4.38.0-rc2,
+Mathlib commit \texttt{b7808c32e98265187e4a9da8ff7380cebbf94efc}.
+The audits report only the standard foundational axioms of Lean.
+The 42 subsequent modules bring the development to 61 native sources: six
+for the explicit Suttles-subquotient obstruction, eighteen for the
+dimension-three square-zero ideal geneticity theorem, five for the
+actual arbitrary-ground-field extension, four for the signed flag
+plenary bound and nine for the sharp degree-three refinement.
+The principal added terminal declarations are
+\texttt{RankFiveSuttlesOriginal.}\allowbreak\texttt{no\_}\allowbreak\texttt{suttles\_}\allowbreak\texttt{subquotient},\linebreak[4]
+\texttt{RankFiveDimThreeOriginal.}\allowbreak\texttt{original\_}\allowbreak\texttt{genetic\_}\allowbreak\texttt{closed},\linebreak[4]
+\texttt{RankFiveFieldOriginal.}\allowbreak\texttt{original\_}\allowbreak\texttt{dim\_}\allowbreak\texttt{three\_}\allowbreak\texttt{after\_}\allowbreak\texttt{algebraicClosure},\linebreak[4]
+\texttt{RankFivePlenaryBridge.}\allowbreak\texttt{flag\_}\allowbreak\texttt{plenary\_}\allowbreak\texttt{degree},\linebreak[4]
+\texttt{RankFivePlenaryBound.}\allowbreak\texttt{rank\_}\allowbreak\texttt{five\_}\allowbreak\texttt{dim\_}\allowbreak\texttt{three\_}\allowbreak\texttt{plenary\_}\allowbreak\texttt{bound},\linebreak[4]
+\texttt{RankFiveSharpThreeObstruction.}\allowbreak\texttt{monogenic\_}\allowbreak\texttt{dim\_}\allowbreak\texttt{three\_}\allowbreak\texttt{square},\linebreak[4]
+\texttt{RankFiveSharpThreeBound.}\linebreak[4]\texttt{monogenic\_}\allowbreak\texttt{dim\_}\allowbreak\texttt{three\_}\allowbreak\texttt{degree},\linebreak[4]
+and the exact rational witness in \texttt{RankFiveSharpThreeWitness}. The next 25 modules prove the six-letter operator-word annihilation and its ambient arbitrary-field transport, and eleven more modules verify the dimension-six ideal lower example, bringing the native closure to 97 sources.
+The final ambient plenary result is\par\noindent \texttt{RankFiveQ1AnyFieldDegree.}\linebreak[3]\texttt{ambient\_}\allowbreak\texttt{degree\_}\allowbreak\texttt{seven\_}\allowbreak\texttt{any\_}\allowbreak\texttt{field}.
+The additional 17 distinct-root and 106 repeated-root modules (including transport and lower bound) bring the complete checked development to 220 native sources. The final sharp upper theorem is
+\par\noindent \texttt{RankFiveQ1SharpFourDegree.}\linebreak[3]\texttt{ambient\_}\allowbreak\texttt{degree\_}\allowbreak\texttt{four\_}\allowbreak\texttt{any\_}\allowbreak\texttt{field},
+and the lower theorem is\par\noindent \texttt{RankFiveQ1SharpFourLineLower.}\linebreak[3]\texttt{no\_}\allowbreak\texttt{cubic\_}\allowbreak\texttt{any\_}\allowbreak\texttt{basis}. The repeated-root increment contains 165 standard/subset axiom reports, including 37 fresh independent checks. The branch controls are literal rational monogenic tables for the nonzero-cross, central, scaled-zero and scaled-two cases.
+\noindent\emph{Proof artifact.} \href{https://github.com/zycxfyh/math-public/tree/09147ee6772aae3827e81d1aaedcf01cbe706aa7/lean/p036-rank5-squarezero}{Immutable Lean source and replay instructions.}
+
+The two geneticity theorems answer the cited Question 5.13 for the
+classes satisfying the stated square-zero geometry. The degree bounds
+likewise answer restricted instances of the companion Question 9.3;
+neither general question is implied by these results.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

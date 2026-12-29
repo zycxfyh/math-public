@@ -3389,6 +3389,62 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: AbelianCayleyBound.two_color_requests
+    file: p059-abelian-cayley/TwoColorShift.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.two_block_product_paths
+    file: p059-abelian-cayley/TwoBlockPaths.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.tree_path_two_blocks
+    file: p059-abelian-cayley/RootedTree.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.rooted_tree_routes
+    file: p059-abelian-cayley/RootedTree.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.cartesian_connected_factor
+    file: p059-abelian-cayley/TreeProductTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.cartesian_tree_radius
+    file: p059-abelian-cayley/TreeProductTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.leaf_product_degree
+    file: p059-abelian-cayley/TreeProductTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.odd_cartesian_leaf_factor
+    file: p059-abelian-cayley/TreeProductTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

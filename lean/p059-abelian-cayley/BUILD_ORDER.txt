@@ -16,3 +16,8 @@ CubeArithmetic.lean
 CubeGraph.lean
 CubeTerminal.lean
 AuditGeneralProduct.lean
+TwoColorShift.lean
+TwoBlockPaths.lean
+RootedTree.lean
+TreeProductTerminal.lean
+AuditTreeProduct.lean

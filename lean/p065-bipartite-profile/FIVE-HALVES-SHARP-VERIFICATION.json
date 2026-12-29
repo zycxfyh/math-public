@@ -1,0 +1,527 @@
+{
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "scope": "Uniform exponent threshold for exact allShoreScore, real p>=1, all k>=3,m>=1,a<=km; iff p>=5/2. Fixed lower p eventual native balanced graph counterexample.",
+  "scope_file_sha256": "55c41a228a96fed29d520a9a64bd781935723590ef3741fb10fc58059d8578fa",
+  "source_archive_sha256": "b8dd32445e3ea67eed63ea2dbd208da1f70741e61386379e9fa902002b4e40af",
+  "full_archive_sha256": "05e880a61a39fa7f67f928ef8eb4cca1499dda19caa6e059d66a559c04d121da",
+  "original_receipt_sha256": "76d0b47878b6f4e785e9b60052fe038853e2bb415f2e78d18c5e57fe9edf158a",
+  "source_manifest_sha256": "80b5b2ff883227ce155e82743af787ce484ac7c9c75c82681d3b166f288f7160",
+  "full_manifest_sha256": "8ba3796db8ae95f0eb29ae216298a31801e2d4ebca8e44379b345162458a9975",
+  "prior_manifest_sha256": "f4505cf5bdac744dffeee4c8bb2fabbb4a9392ab2d6069a3e5e79abcdaf6a027",
+  "prior_source_object_pairs": 88,
+  "prior_closure": {
+    "IndependentAllShoreFiveHalvesAudit": {
+      "source_sha256": "968fa50e0dd59837550498530772872334a2f277a7f9c336a161e50a6d2e4211",
+      "object_sha256": "73c201bba964a78b23abf987007888e4154171807181c4636b26af9854fe7066"
+    },
+    "ProfileAllShoreInner": {
+      "source_sha256": "c102986fc5bce7b73a59111630ac407663e6211809610eb8b0db8d8a14c8e719",
+      "object_sha256": "b25e5847bf91ade5ccfc98c239756dc62c31e27fbc82656ff7fa416fed8eb790"
+    },
+    "ProfileAllShoreProfiles": {
+      "source_sha256": "419880b0078332f86a2a4ad57f087389294bc8d7a91739c365a301eb5b77c5c4",
+      "object_sha256": "a1f20d3d34a7a2fec96c2d4c43bace1165a4c3456e77823235d446937103acf3"
+    },
+    "ProfileOuterNoCutoff": {
+      "source_sha256": "291e96209a87aa1b67bc608fb86da1fb2d30b43989f90ac880298560da3f2440",
+      "object_sha256": "96ded6dd87d1da84f7ec949f657d8514472f10f8af6be544a7e4b6bcb9304696"
+    },
+    "ProfilePureResidual": {
+      "source_sha256": "f3f41fe5672b5b0ee3aa508334b97f8e86b6c1f05afd828a8cea8c2602405f1f",
+      "object_sha256": "6abf11c5a1bde2a7527bc9227499b5d7a4a3658b863ada67babaca4f7d5f1727"
+    },
+    "IndependentInnerPowerAudit": {
+      "source_sha256": "b7df3bf0d801651bcd866b827af812ac0dc3d57a08692742589f442ef6764d1c",
+      "object_sha256": "663e9aecc810d21cb5c09ae35ac705ed7aff9543c13f0d0743a6ef142ac3b6fa"
+    },
+    "IndependentMiddlePowerAudit": {
+      "source_sha256": "0a3ae8603c2b779280b6d8001b35d4a35367ab929ee1d0d452c03510934ee316",
+      "object_sha256": "6b416426101d0d5fd41c2630a6abd1bfa4183a904afef71fa688b5320e1e9a13"
+    },
+    "ProfileAlgorithm": {
+      "source_sha256": "8f28c1c47a55ea2b1dfb7a6f5ec22d096597ff50ed2270da4f0e512e02761884",
+      "object_sha256": "22ec46bd9fc1c957afb2cd19a1b256244ee25178ecd9f24e8b8e507ca5495b48"
+    },
+    "ProfileAllOrdinaryRows": {
+      "source_sha256": "6acba992a9200af79ab97d3058afda609d6792cca39ae43bb67d7a551ae69d6a",
+      "object_sha256": "3beafe84d5562808baa5483467910f336ec93fe3af66ab4d7364064754d3e680"
+    },
+    "ProfileAnalyticBase": {
+      "source_sha256": "95f66f6ff9c27ae42a89fbf1e33114bbe50ff1619e8ac3deac7d0545bffbb39e",
+      "object_sha256": "ed18bf25ca95e36de7b0e483cbfe700d7cb60df6a768a951e0cb5934b3d7285e"
+    },
+    "ProfileArithmetic": {
+      "source_sha256": "60f92b52f6b8a9b9ee867f768585aa39b00069d5c825399763f1058fa7dccb8e",
+      "object_sha256": "be8d3575e1bd0b105c3387f96d585a894a28040f649c4e2b5020c9ae92602ecd"
+    },
+    "ProfileBipartite": {
+      "source_sha256": "11f0b994b3584515af1276d824b7ef5a45835adbdaeb4dfb62cf985f93534725",
+      "object_sha256": "47003411398ec9d7b16e45db02a698689ca60014fff2edd5da5c13c8a614e9ab"
+    },
+    "ProfileCostOnlyMinimal": {
+      "source_sha256": "a7f0fb637d0878a7f991ab8e5aaf19656412b94389345641d127708c9c5a5e73",
+      "object_sha256": "46414039f87ad077e6f3072aa9a7cb7799fe72c636ee924044bd0ae73e028cf2"
+    },
+    "ProfileCostOnlyTail": {
+      "source_sha256": "570ba9b4aa838e6c2f73ba74704f3adc415d1086f3bdc6c66e4ef9a8aeae41b2",
+      "object_sha256": "b1d38027483d5bf669986bc7ce5b4d1b76d3553ca547d3d99323092957a8a0a9"
+    },
+    "ProfileCubicCentral": {
+      "source_sha256": "a2d045e0db15df4158605acdf0aead2776debf630c280c0dd6ef57d89719df27",
+      "object_sha256": "5e703fe1f791af88d9b8007a850fbee0566767c18b18378f409a42549a7f2199"
+    },
+    "ProfileCubicControl": {
+      "source_sha256": "e044d1591feb85775bd46d955c4a1135c67a25df5ef80fe1a1a0746a02b876e0",
+      "object_sha256": "56fc7da46cbcbaec940d1f780530366a83abb152399016a1d395c2aec650bf3b"
+    },
+    "ProfileCubicEvenCert": {
+      "source_sha256": "531e2cd6f606e72c494508c7a6bba6433f5d42a6fcd46c2e177489b18af2e572",
+      "object_sha256": "a505d282eb43988a60ab1aa32e3ccd3860f4fd2ff74af701f952d1df0547c9d1"
+    },
+    "ProfileCubicLarge": {
+      "source_sha256": "3c606e6a54787d97fbc87e2b3a8323bc8901aca6044a924b00dccb4eb44b478e",
+      "object_sha256": "09ff7b136b1e2fec3305b97e691fe5ebeecffa8bbb9be1e0d164ea7963c68145"
+    },
+    "ProfileCubicOddCert": {
+      "source_sha256": "1bc29ae7b2553a7533e7d35d6bec437acf9fc9548e630b1e28731d0cb345b73e",
+      "object_sha256": "18744e5c812f11b109aa27400ac72ff47809098adcf5d1822fbb6e2006b3fa22"
+    },
+    "ProfileCubicOuter": {
+      "source_sha256": "94d17cc2a592eb29aabcc5624175addb3c73bfdb9d0283b82ca30642dd58850a",
+      "object_sha256": "05e6b660731243cc46340f195f4332fb96f7565f52426a2324a71798ea09340a"
+    },
+    "ProfileCubicPair": {
+      "source_sha256": "a35a6b9c7bd69724033f6ca279aa2078f1b7ac8f7bf8787922b674c55c7ff34a",
+      "object_sha256": "993d5cfba8ba1ec559790ae3a1dccb0d614f1573776fd70535bf7273779991d8"
+    },
+    "ProfileCubicTaylor": {
+      "source_sha256": "7e91770e5714a767d01c4ceae0821a9f02e96890c4a3dcc223d5c9538c7c17de",
+      "object_sha256": "efa4e4aa4afad8d672743833a341c969270f9d75b25bf4115b99482a29a9db6f"
+    },
+    "ProfileCubicTerminal": {
+      "source_sha256": "55be53a31b704432f7b4a7006586849bf154a4d63d89c03a7c1f9f379b3110a4",
+      "object_sha256": "2b09caefa0509235377898d60eedc189379a629a46feb89bc11430ba8225a565"
+    },
+    "ProfileEven": {
+      "source_sha256": "a403cd21650210c9a62850db04d8e2b47fb847bad08083a8ffac3e3731433b67",
+      "object_sha256": "a8eebdf61b4688a4614ff0ccdef34200d1ea8a5c845807476136172094a02876"
+    },
+    "ProfileExact": {
+      "source_sha256": "6b9c183b0a82f85c68d2499f064b8d69e39cdc90c3fd2e5fb7275c92f5c7540a",
+      "object_sha256": "4a3dbdbd0df77d241626c5268f7dc11ea4cb93014cf9eee6a6fb8e22415d4042"
+    },
+    "ProfileFormula": {
+      "source_sha256": "68f39634cfe56cdc440e8d33904312d128eaf4ef71bb774961e252b32c12ab89",
+      "object_sha256": "7de48ac33428d9dfec119408a29c49ba7da92e57872e9388fe18a48b17cc2085"
+    },
+    "ProfileGeneralKArgmaxBridge": {
+      "source_sha256": "f595b578b86164234fe9007734ba2eb5f156ccb4659c55e94b110220c638551f",
+      "object_sha256": "7b36893ca7226da559e2d9b3addbfd1c19415a27192398738b9b7e1f555a9623"
+    },
+    "ProfileGeneralKArgmaxStrict": {
+      "source_sha256": "27712ec312d33b6f1323518a04e93ff1f3b53fdb657235069660aa5a64759318",
+      "object_sha256": "963f74cd6e17e6f182beae5261a9d112ab6832dde84ce1ff1db42eea44bcfc6d"
+    },
+    "ProfileGeneralKBounds": {
+      "source_sha256": "46604c096a1eb08c33b971726785ffdcf7bc123657fe0a15cdfb1fe09603d31f",
+      "object_sha256": "bee7cf636170c8b32a302a508fa04f9131fa7111ef6ff6c68dd3ef82de123f29"
+    },
+    "ProfileGeneralKCross": {
+      "source_sha256": "6c2130ad33e6dd4ff58a0bb26f9dc782daa8b832058e9b3da216eb429e3e299c",
+      "object_sha256": "4bcf1271238d9bc0e4e7f6a4beb915a7b207c772b29e8e4b824f76f8e132060c"
+    },
+    "ProfileGeneralKEndpointGap": {
+      "source_sha256": "b6538ec93d7b9472fb9ddb4626573c686d588affd43829c6dc22f89d7487facc",
+      "object_sha256": "5d5a44ca87a7c356187a2a48ddb04fc4e23e10a6d0f04d928de917c6228c2ab7"
+    },
+    "ProfileGeneralKGrid": {
+      "source_sha256": "be648083fb4cffd01321e4a5630a2b0c76644b87dbc7d4ed48879ab6af9dda09",
+      "object_sha256": "deafdeea5c1bf21532ab70e7305c79197b772b7e63c833920f1e80c87d859759"
+    },
+    "ProfileGeneralKInteriorCore": {
+      "source_sha256": "8be0f5091c4577bc896e176f223ed3e22c4d09f0456c54b2a8231fc988d7815e",
+      "object_sha256": "c58bb676d14196b4a2848049d62fa1d7551bb0494227225d9316c27cbfd9c37b"
+    },
+    "ProfileGeneralKMiddle": {
+      "source_sha256": "54588b7160a6b41b0ead92755ccc104d5962596f1096d2266f7f5caba9d99cfa",
+      "object_sha256": "70e74b418a56163e0ae095820f823485e13f701d971f330addd431b093064203"
+    },
+    "ProfileGeneralKRoundedQuota": {
+      "source_sha256": "271de76929228e17279322f1a4f21cf92ceaacd78bdf94efa3a4f0f32db374c3",
+      "object_sha256": "822faf54335f807ce7ee6c03bf44820ca4d61ac1649b6054db0f787e780ba18f"
+    },
+    "ProfileGeneralKSmallGap": {
+      "source_sha256": "6051c196ecf046f9f09d8455ef83751ec9b7eeb4a98fa58ac101e43ab985e53b",
+      "object_sha256": "c504d95a2154e060389289ef352a92b4d895c07c1d9e2ea614f5feb40e306556"
+    },
+    "ProfileGeneralKSupport": {
+      "source_sha256": "8ae6bb1e69b6c458a2333ae371c90f4e594861cabafeb2683da42bb863dd54cb",
+      "object_sha256": "e0fb70697f264ea87f3f1f1d3687eaf6a04afc97df8cf84e8a04673f2e4c8812"
+    },
+    "ProfileGeneralKTerminal": {
+      "source_sha256": "3b86886d966a475d5a046c14afac4dfd9d973e0d6e1b324d3d4b98f6d6fb994c",
+      "object_sha256": "8f4c9098cf1c2bee5c023bdb3c5e86745b4c3c792676c0e42463791fc227808b"
+    },
+    "ProfileGraph": {
+      "source_sha256": "6b0af8eb1d3d41967097d59e93ddc4e3f4341914867bfc6f13c10b7c688a4005",
+      "object_sha256": "856795531d3a30881440d37802de6f170e587ef9840603b1b216f71a3a462f2b"
+    },
+    "ProfileInnerPowerLog": {
+      "source_sha256": "19ff8b955b78c40e3861f083f4324156e2fab575b4fb405c5c76ab6b8d7c0e13",
+      "object_sha256": "31c0709fd7240c78536f44ada779213135bc36f75c0bf54825be7b75b4cc1a99"
+    },
+    "ProfileInnerPowerNative": {
+      "source_sha256": "cad80631360c5c25ac3d0006f66867d85919526d4540c473743103b6377175b7",
+      "object_sha256": "d8c3ee0a25ef328e885e94f0de1dae3722d5f0663f58e86a9720e99b35edd3d5"
+    },
+    "ProfileInnerPowerPair": {
+      "source_sha256": "eea0dadf1f743e29541497156ff9efa3f3bd9840d3e813b283a967f013f8851d",
+      "object_sha256": "56b9d2e0871df0b3762dea92e8b15b59b58bbf941b6de5ac9248215959a62a0e"
+    },
+    "ProfileInnerPowerThreshold": {
+      "source_sha256": "f2e0791f047c38c5d1135d6740fe28bd9e24a89f4bdedc190914baab35e464db",
+      "object_sha256": "2802f3a6e3c24bc52ad58d0a124ba24a9387d1fdefc51e450543cf81c2b4275d"
+    },
+    "ProfileK3AsymptoticSix": {
+      "source_sha256": "3c8c9bbe7181ea221bfa2dd147a12ddb278522610ce9e6522c9b47b18c73f759",
+      "object_sha256": "c6930fa40b61555405afdc5cfa4236f5af77b49b3989495f66037aae33eaea5d"
+    },
+    "ProfileK3CrossSix": {
+      "source_sha256": "31f047eae698c403a2a79ff39d74548618304b900a360bc65f62648fbb4a9b75",
+      "object_sha256": "26652f30dbb1224c474449ee6fad3e1faf1f71b3124fc1bb676d8e032ef16d72"
+    },
+    "ProfileK3GapSix": {
+      "source_sha256": "9ff909f38ade3a50033def78c6df4848a91be76e5125bf659870beb4e6cebee4",
+      "object_sha256": "7dc75b7aee576ad94c83d9ea7e73d43a20e2dcf80262bd40de85b17d8c76c187"
+    },
+    "ProfileK3GridSix": {
+      "source_sha256": "71ad8f7d03e0c4728c8961e4bd2e8f5973ee1c826ef38237bc148eacbaf0dde1",
+      "object_sha256": "e0c3545dc2fa4f3c906bfc7630f53f9c48c7eebdba09bac52d44562106be05bd"
+    },
+    "ProfileK3LargeSix": {
+      "source_sha256": "d7896bb407523fff951819017f4b616bdfc1c7f465b9a885c8ab818dd7dbf118",
+      "object_sha256": "a143dbc2da4e9314cd09f2fabbb1b34f045d683f8589cca6e1358fb427ceca55"
+    },
+    "ProfileK3OuterSix": {
+      "source_sha256": "2b461ae5a889f7b787b66daa6d524701cdbbfd57ef59134600037e22f3d6ec7e",
+      "object_sha256": "d13a38f6f2c8c07d529af0eac3d41f6d76d7da87ee46b3ded3b1d445e1313abc"
+    },
+    "ProfileK3SupportSix": {
+      "source_sha256": "576dd71f862c728768bdeb81e3a027f05f75fd70915976312d165b1525d50dd3",
+      "object_sha256": "c0a675e114a996aace25f51fc5e7e8ccf2f63d24495b9b3f03962f13ee96a2d5"
+    },
+    "ProfileMiddleGlobalBounds": {
+      "source_sha256": "2a3c329b846bf1cc012c3037856d92afb0588372684871c413da51e5dd423279",
+      "object_sha256": "4b9f728da1b46099ad964c6780927e07d2f10194a4e081aa8b61483161a3b79f"
+    },
+    "ProfileMiddleGlobalQuota": {
+      "source_sha256": "a7bc31fc5add24c0bb9f94ee460494a622937649373dafc3880325dc4fe4b69d",
+      "object_sha256": "5f0e74e485d364f850da177cde62bf34a8936c2b83f77082438729e1ee1b0cb2"
+    },
+    "ProfileMiddleGlobalRound": {
+      "source_sha256": "f1273e6ef1bec16f498c17934230f13a972f26528bd4492d8a8dd10fe2719da9",
+      "object_sha256": "9c591a47300a3fbf14ac2ee41a26af45e1d29e09ad6c5a56454d5494179dc452"
+    },
+    "ProfileMiddleGlobalScalar": {
+      "source_sha256": "1e4a965a81e2accdf777af08cdf5f1213a637c991528f5c8f23bf8f18276bebf",
+      "object_sha256": "118a795a38e9694bc0d1f326f76d6bcdbf6e2d75c296ed4758852def6c9de0c3"
+    },
+    "ProfileMiddlePowerNative": {
+      "source_sha256": "5af6cbdbfb468d309ea4ee8f9fd3511758a245e014a1d4a4790368b02160e96c",
+      "object_sha256": "7e7d1f99b973172fa8a189dfe7c8ca1a3cfbb20ba11824c23a8d76268b368eae"
+    },
+    "ProfileMiddlePowerPair": {
+      "source_sha256": "8a7588859208ad1b53867d9b5cf66e424003a08f187a6f99df4b133a257bb6f2",
+      "object_sha256": "ac44db536bb56b41e4ba3a130ed9bdf0a479caca24254201f3083ab187773005"
+    },
+    "ProfileMiddlePowerSelection": {
+      "source_sha256": "3994d6beb9fdc3dcf283099b30a71c2bd624d3f9329da5147a83d3d4f854bc05",
+      "object_sha256": "5ae3ebaa2075b2472be3fee5eafe2452a4d6a02731da6c483a3dccb179ab0587"
+    },
+    "ProfileMiddlePowerSign": {
+      "source_sha256": "7446ea3b616d8598e42349bfe20f7bb0a36db710edaa0d4fd990b3767ff28da2",
+      "object_sha256": "da618b2b4aa5daf4e007bc218ccb60688acf2b404cc5d215f094cedbaa12d39a"
+    },
+    "ProfileMiddlePowerThreshold": {
+      "source_sha256": "37ad1f3e7c5520c87ccfe6ec0b821c47019fa1a5e1299b59f232cd9dda9a01c3",
+      "object_sha256": "8eba120d705a3e3f8459b456656cc79bfdf9a09ea42c0fca3addde5e5f84fd59"
+    },
+    "ProfileNormalize": {
+      "source_sha256": "efd7a30ef01a0a5f5ee8f1fcc1c500b33e413d109086886304c9b5ec7503ee01",
+      "object_sha256": "b6275abb3567682636537e46e69cbad040147c4c9625296660bccf805171d0b6"
+    },
+    "ProfileOddCore": {
+      "source_sha256": "4f45d65923042d200e9412661352c42b63d9ab61ce6e83113439b9807fd11a1f",
+      "object_sha256": "cdf24a314339ab68ab62565fc19208c96d95a8fd665569cfd992f420dbc91bb7"
+    },
+    "ProfileOddFinal": {
+      "source_sha256": "2222bf3e248c62fdc067dc5009daf1a4ce8cd8bb932fa1a21cbd816729c7a0be",
+      "object_sha256": "bca2615190f8694732148a97cb361aa94c7bcc3b65aba852fdf6776ab9d08f0d"
+    },
+    "ProfileOddTriple": {
+      "source_sha256": "72622ec9999b07c18df750b7991d625d00bfcd897d1973cbea7750899d56a105",
+      "object_sha256": "34a530b50ffa69dea6070684e88368bc67449be600a1f78feffa7677c62f61fc"
+    },
+    "ProfileOuterAffineEquality": {
+      "source_sha256": "70c40e564258870737afa4ca7ed1e4ee74d8ed80cd4362797f22d682e8aac829",
+      "object_sha256": "bad87026cd35190afc619bec98ae812010a1fd867a500b8b780e7c415b4399d1"
+    },
+    "ProfileOuterOrdinary": {
+      "source_sha256": "3f168c7c5382db4dc9e24c5a48f30b220612bf1b670aa2e50aca58c120ff4e21",
+      "object_sha256": "3ee29159a052034f7f8d87bdba7f9d2faa8511b5e3e0ecfa86d12c84ee41cac6"
+    },
+    "ProfileOuterPrimary": {
+      "source_sha256": "7a591d72ad4b9655df500d4a27eec8b9d056a4b15fa5d4108859aa278e20f69d",
+      "object_sha256": "6144de930c9a5d132669292cdd3938ecca76c2ee6a4643a14e7a4d88d43fc6a4"
+    },
+    "ProfileOuterStrictSupport": {
+      "source_sha256": "86d16ab0841ac88a0e8e9c554b2c4a1f2e433fcc5c8def7fbe45b682d952a373",
+      "object_sha256": "50ecbf588f878d27e403691d95cefde6c8b294c307f2375b62a498a31ae16e87"
+    },
+    "ProfileOuterTrim": {
+      "source_sha256": "8068a2f2d4e6949b003904cd7b8fc398ee9b044dbf1ca61155804fa67469056c",
+      "object_sha256": "53186723bc2053b325413a56c0d42c240df61b5355133bf88e297768b35c055c"
+    },
+    "ProfilePhaseCenter": {
+      "source_sha256": "716fb3009b21fb4a2076a6ddc1de0e186e3d357b0e6c0e36a1ecb109ccb3e9a1",
+      "object_sha256": "873683a9cb7bde36b7b79b4bf751d2ec3fa2ba99d258c0987a0c5f79b31047bd"
+    },
+    "ProfilePhaseExact": {
+      "source_sha256": "9b3268bbd5129f3d6576bf957a4e908a5af275b8316272645ce3c33d8063a991",
+      "object_sha256": "17126a0c02b482bbfce62ae62db3f11bdccacbcd4adb2b2b154c668794b6bbbf"
+    },
+    "ProfilePhaseGrid": {
+      "source_sha256": "fc477342b0de8e7113382097c9d96ee990a135caffc379de09ce0e36b3647987",
+      "object_sha256": "654b596789ccdc2072ec37af20d3fd22436e8e62ecbff34525c681ae477d1535"
+    },
+    "ProfilePhaseLarge": {
+      "source_sha256": "c8db7e16dd8cf0a0b3f850df617d847d478b1681aaf045015e57f0dd524bd55c",
+      "object_sha256": "c465b28097a604471c81a2fa4c1022379ae72206b19fa2ad1a9acb0676960c42"
+    },
+    "ProfilePhaseRatio": {
+      "source_sha256": "f12987b2b916943ac7d40648a8f96773b334906db7b34b637cd61286d6306c9b",
+      "object_sha256": "2a8164e8777c3ec0d680bcb4e6b2d5c8abc36fd09d42f2b89d7d9d615ef75bb6"
+    },
+    "ProfilePhaseSupport": {
+      "source_sha256": "97a57a051e88b002d6b884b2d39f8f86e53610e58bd2a08c4e491c3c56f52297",
+      "object_sha256": "71e5a3daba226b1e12aa28a9ce6d90860c4ea9020da07906c1cad584bac97cab"
+    },
+    "ProfileQuota": {
+      "source_sha256": "8c0ad4ab5a1edd54045266febb48516bba3d5e576266ec8969d98778272baea9",
+      "object_sha256": "bc30be3655099fc0b23768e82454f8d2df716686e7486f4fb46e46cc4ca8c525"
+    },
+    "ProfileRealPower": {
+      "source_sha256": "0a7262908c8e3abae7bb14465519dad5f4ed7f82f9e608b022e6a86d163280d3",
+      "object_sha256": "68065da4af44242a73963946f01ec5e86cf1bda9d539772afadd3337af78e33e"
+    },
+    "ProfileRealPowerExtremizers": {
+      "source_sha256": "dc2e038c0b51f9ee42d4f8bbb9954a6722cb118321403a176822f7b7a45b353c",
+      "object_sha256": "3690822321760078f36aa8a94f06991db7e3ed9ddd792542464b9b6199cacb04"
+    },
+    "ProfileRealPowerFormula": {
+      "source_sha256": "95536e2ac1df5df83d50e2e35ff885d310d0062e0285579e4165bd2f8f945a39",
+      "object_sha256": "9ad760fb2c3c50f5aa982878bae153f0b05517dd8369a28a04b1a96e909cf8ae"
+    },
+    "ProfileRealPowerInteger": {
+      "source_sha256": "4054943d0ece1373a134e66811673ba361de59745559fac02abe96e58a344ae0",
+      "object_sha256": "6ffa4439af4a036095f7ace1f6f1127e5a4c192c82ebd154c973a76cb9761375"
+    },
+    "ProfileRealPowerNative": {
+      "source_sha256": "087416ab1175745cf2915ec2a061d5b04f5eb647cdddbc8fae5653890890aff1",
+      "object_sha256": "fb732c988b48927b4f37a03439d595ecdde3907c916f1d67e7484b1334f115e2"
+    },
+    "ProfileRealPowerNorm": {
+      "source_sha256": "67764734511bd00d68c6cc285939e9e9e4e9b9447fe9cce0f2274788da8cb1f2",
+      "object_sha256": "daa87269048184e0932ad14d81da2614369f5568159e82edfd92b78c90620f0d"
+    },
+    "ProfileRealPowerQuota": {
+      "source_sha256": "8943c5b5cdaa5b2ca1cb3b34683659039ffd282919340a5e4788ba6ef6be4818",
+      "object_sha256": "0ed8bd180c39841e09f7f2e9840c65b3dd8a58605c929ac485b693512fee39cd"
+    },
+    "ProfileSaturationMain": {
+      "source_sha256": "def0571b2ceb94ebbcc5f483a9b1323afe3b473ac6d4f6df651f875aa1fcce9e",
+      "object_sha256": "c288c13b5ffdd198659d0152edcab504b49ce10b1e48d7ce54a33eb8fb96884d"
+    },
+    "ProfileSaturationRate": {
+      "source_sha256": "6da4d610b9972fcf079c1340eed051576e6c27e9364ce4736c6745039d357491",
+      "object_sha256": "fa2e479cd5b94f936fbd137777b93007d185870c8a29632a000b9fc5098f60f8"
+    },
+    "ProfileSaturationRows": {
+      "source_sha256": "3318b829e92b28aa06555fa615aa41957d8894d2a8dbd31071da1c0e7fa628ea",
+      "object_sha256": "00d1f1bb2502aecadb3f2ee2f5d888b0481af43243a6bc01357696db9f0ef0cd"
+    },
+    "ProfileStrictGraph": {
+      "source_sha256": "75b214376f7d2c5a0fa0d5335358e27fd24e043bcf9b266c782448b71f0d1c85",
+      "object_sha256": "705b06cd27f08bc539963cb2f808852077232c57fe8d55db4a8a46a30b370e9e"
+    },
+    "ProfileStrictQuotaDelta": {
+      "source_sha256": "443c87731ee10043f7d6ba32ce9528d79c5121b0277a987daba4c968c580b24f",
+      "object_sha256": "8b3a5ebc20ae4bf4c49fe4704c3998b12494c7395a843d846ea3b875d74c2896"
+    },
+    "ProfileThreeClosed": {
+      "source_sha256": "1f841e09c8bc309191ecb6c012c99734cde13d1d293d889b9268860282c16220",
+      "object_sha256": "a3eb542ffa8c762dd7faed18a6bd304509a289a9a25a4cd99ac71288c1bf9b3f"
+    }
+  },
+  "accepted": [
+    {
+      "module": "ProfileFiveHalvesSharp",
+      "source_sha256": "a8d649a66429f6903bf48aef1a39f111d7947ee8a6d40024743fc727bb56df46",
+      "object_sha256": "2dc5d4b4a17b3f2b680c933c5481a0348276c7058894f181d0628349eae11df4",
+      "exit": 0,
+      "wall_s": 3.255600081,
+      "peak_rss_kib": 2936756,
+      "log_sha256": "565f39d2ba52559f5324c8f0412940b7ad1530feae23e0dfe80705f0acd3770a"
+    },
+    {
+      "module": "IndependentFiveHalvesSharpAudit",
+      "source_sha256": "cce8a372bbc1cb88a3061e8fcf36a0b847b8a5638d5b2b0df190d062b85b4f01",
+      "object_sha256": "400f2ed94e8cbab37dec5dd30b2fd13d2dd3fb4ecb6af4dd874f80c9f631aac1",
+      "exit": 0,
+      "wall_s": 2.550187324,
+      "peak_rss_kib": 2904456,
+      "log_sha256": "3bf1ea6ab30b01ce66e7def9305c95357e519e1b208c8fee37c31a554f42e781"
+    }
+  ],
+  "rejected_attempts": [
+    {
+      "module": "ProfileFiveHalvesSharp",
+      "source_sha256": "d64578263701780945ba5288ef0cb4a95f5dda2245839776353919db6240d5f5",
+      "exit": 1,
+      "log_sha256": "d7f3c6f1ecd2751c156955d34d70d3f3628357fa40d66254a810be63eff85c85"
+    },
+    {
+      "module": "ProfileFiveHalvesSharp",
+      "source_sha256": "aab778eefa823a01edd6ae94a41ba98dd9f08b0cb235d45ed8136a53ce1af2a4",
+      "exit": 1,
+      "log_sha256": "735dc23826fa2d7778215ee6f1bb10fe42b14cb378abcb81889c7b7bc7abbe62"
+    }
+  ],
+  "independent_audit_log_sha256": "3bf1ea6ab30b01ce66e7def9305c95357e519e1b208c8fee37c31a554f42e781",
+  "axiom_reports": 13,
+  "axioms": [
+    {
+      "decl": "SparsePartition.RealPower.fiveHalves_ratio_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "decl": "SparsePartition.RealPower.fiveHalves_log_positive_near_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "decl": "SparsePartition.RealPower.fiveHalves_central_step_positive",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "decl": "SparsePartition.RealPower.fiveHalvesAdverse_feasible",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "decl": "SparsePartition.RealPower.fiveHalves_central_profile",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "decl": "SparsePartition.RealPower.fiveHalves_fixed_p_eventual_counterexample",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "decl": "SparsePartition.RealPower.fiveHalves_uniform_threshold_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "decl": "SparsePartition.RealPower.sharp_audit_two_exact_counterexample",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "decl": "SparsePartition.RealPower.sharp_audit_one_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "decl": "SparsePartition.RealPower.sharp_audit_fixed_two_eventual",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "decl": "SparsePartition.RealPower.sharp_audit_at_boundary",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "decl": "SparsePartition.RealPower.sharp_audit_boundary_step_reverses",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "decl": "SparsePartition.RealPower.sharp_audit_reject_uniform_at_two",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "controls": [
+    "p2 actual graph274<288 formula",
+    "p1 exact quota22<24 formula",
+    "p2 eventual failure",
+    "p5/2 whole threshold valid",
+    "p5/2 central step negative",
+    "reject p2 uniform formula"
+  ],
+  "old_recompiled": 0,
+  "build_order": [
+    "ProfileFiveHalvesSharp.lean",
+    "IndependentFiveHalvesSharpAudit.lean"
+  ],
+  "terminal": "SparsePartition.RealPower.fiveHalves_uniform_threshold_iff",
+  "projection": "Exact two accepted sources; prior 88 public source digests and original prior object digests matched existing public qualification metadata. No rejected code, private raw log or compiled object projected."
+}

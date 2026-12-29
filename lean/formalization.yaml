@@ -6034,6 +6034,97 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: SparsePartition.RealPower.fiveHalves_ratio_one
+    file: p065-bipartite-profile/ProfileFiveHalvesSharp.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.fiveHalves_log_positive_near_zero
+    file: p065-bipartite-profile/ProfileFiveHalvesSharp.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.fiveHalves_central_step_positive
+    file: p065-bipartite-profile/ProfileFiveHalvesSharp.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.fiveHalvesAdverse_feasible
+    file: p065-bipartite-profile/ProfileFiveHalvesSharp.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.fiveHalves_central_profile
+    file: p065-bipartite-profile/ProfileFiveHalvesSharp.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.fiveHalves_fixed_p_eventual_counterexample
+    file: p065-bipartite-profile/ProfileFiveHalvesSharp.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.fiveHalves_uniform_threshold_iff
+    file: p065-bipartite-profile/ProfileFiveHalvesSharp.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.sharp_audit_two_exact_counterexample
+    file: p065-bipartite-profile/IndependentFiveHalvesSharpAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.sharp_audit_one_exact
+    file: p065-bipartite-profile/IndependentFiveHalvesSharpAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.sharp_audit_fixed_two_eventual
+    file: p065-bipartite-profile/IndependentFiveHalvesSharpAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.sharp_audit_at_boundary
+    file: p065-bipartite-profile/IndependentFiveHalvesSharpAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.sharp_audit_boundary_step_reverses
+    file: p065-bipartite-profile/IndependentFiveHalvesSharpAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.sharp_audit_reject_uniform_at_two
+    file: p065-bipartite-profile/IndependentFiveHalvesSharpAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

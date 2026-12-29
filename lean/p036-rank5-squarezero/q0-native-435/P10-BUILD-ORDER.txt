@@ -91,3 +91,7 @@ P036F3PointwiseShortKernel
 P036F3PointwiseShortLift
 P036F3PointwiseShortOriginal
 P036F3PointwiseShortAudit
+P036F3PointwiseNilSide
+P036F3PointwiseNilLift
+P036F3PointwiseNilOriginal
+P036F3PointwiseNilAudit

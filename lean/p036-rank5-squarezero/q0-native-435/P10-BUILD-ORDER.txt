@@ -77,3 +77,13 @@ P10LargeCases
 P10LargeRecurrence
 P10LargeOriginal
 P10LargeAudit
+P036F3PointwiseCert
+P036F3PointwiseSound
+P036F3PointwiseTransport
+P036F3PointwiseSide
+P036F3PointwiseKernel
+P036F3PointwiseRestrict
+P036F3PointwiseSequence
+P036F3PointwiseChart
+P036F3PointwiseOriginal
+P036F3PointwiseAudit

@@ -168,3 +168,7 @@ Explicit eight-dimensional ZMod3 baric algebra with true original Conditions, we
 ## Universal literal recurrence ten with five field points
 
 Original baric monogenic rank-at-most-five stable square-zero codimension-one class with actual weight-one idempotent. Every field with 2 nonzero and at least five distinct field elements admits literal PlenaryAt10 (including characteristic three fields other than F3). Actual native generator guards and nonzero quotient degree-ten monic recurrence; F3 excluded, no new sharpness or unrestricted Q9.3/Q5.13. [Actual witness](../../lean/p036-rank5-squarezero/q0-native-435/P10LargeOriginal.lean), [qualification](../../lean/p036-rank5-squarezero/q0-native-435/FIVEPOINTS-VERIFICATION.json). No new manuscript version at this source release.
+
+## F3 uniform literal recurrence twenty
+
+For exactly ZMod3, every algebra satisfying the original Conditions and having an actual weight-one idempotent admits literal PlenaryAt20. All nine finite noncommuting row certificates and affine-chart actual recurrence, all weight-one vectors and no dimension restriction. Earlier exact-eight witness gives a lower bound, not sharpness of twenty or unrestricted Q9.3/Q5.13. [Actual witness](../../lean/p036-rank5-squarezero/q0-native-435/P036F3PointwiseOriginal.lean), [qualification](../../lean/p036-rank5-squarezero/q0-native-435/F3UPPER20-VERIFICATION.json). No new manuscript version at this source release.

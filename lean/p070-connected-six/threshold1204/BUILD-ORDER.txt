@@ -1,0 +1,7 @@
+Conjectures/ConnectedEdgePartitions/Horton.lean
+Conjectures/ConnectedEdgePartitions/Skeleton.lean
+Conjectures/ConnectedEdgePartitions/EdgeGraph.lean
+Conjectures/ConnectedEdgePartitions/Blocks.lean
+Conjectures/ConnectedEdgePartitions/Graph.lean
+Conjectures/ConnectedEdgePartitions.lean
+ThresholdAudit.lean

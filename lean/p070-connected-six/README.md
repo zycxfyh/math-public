@@ -15,3 +15,7 @@ The nine native Lean sources and build order retain their exact qualified bytes 
 ## Separate threshold strengthening (MIT derivative)
 
 [Threshold 2008 and stronger residue-specific sufficient bounds](threshold2008/README.md): seven exact modules (four unchanged MIT upstream, two modified, one new audit), prior nine Section 6 sufficiency sources unchanged. The combined P070 group now contains sixteen tracked native sources. This development has its own pinned replay and exact license, patch and attribution.
+
+## Subsequent threshold 1204
+
+[Threshold 1204](threshold1204/README.md) sharpens the same MIT derivative without changing the earlier threshold2008 source tree or unrelated Section6 proof. Seven versioned sources (four byte-identical prior sources, three modified; four actual dependent rechecks). The threshold proof remains a separate sufficient bound, 1206/1072/938 by residue, not an optimum or first refutation.

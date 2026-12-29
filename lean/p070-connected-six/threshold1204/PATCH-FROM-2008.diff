@@ -1,0 +1,241 @@
+--- threshold2008/Conjectures/ConnectedEdgePartitions/Blocks.lean
++++ threshold1204/Conjectures/ConnectedEdgePartitions/Blocks.lean
+@@ -166,9 +166,9 @@
+   two_le : 2 ≤ n
+   cubic : ∀ a, #{p : C × Fin 3 | nb p.1 p.2 = a} = 3
+   size_eq : ∀ c, d c + size M c = 2 * s
+-  low : ∀ c, 14 ≤ d c
++  low : ∀ c, 10 ≤ d c
+   sum_eq : ∑ c, d c = s + 3 * n
+-  small : ∀ c i, 3 * (M c i + 1) + 10 ≤ s
++  small : ∀ c i, 3 * (M c i + 1) + 7 ≤ s
+   large : 3 * n < s
+   part : ∀ p, #{e | own e = p} = s
+   tool : ∀ (Z : BEdge C M → Prop) e e', own e = own e' → Z e → ¬ Z e' →
+@@ -396,15 +396,45 @@
+ theorem inside_degree {p : Q} (hp : ∀ a, ¬ Cross nb own p a) {e : BEdge C M}
+     (he : own e = p) : ∃ k, ¬ Link nb own e.block k := by
+   classical
++  by_contra hlinks
++  push Not at hlinks
++  have hmiss : ∀ k : Fin 3, ∃ j : Fin 2, own (hub e.block k j) ≠ p := by
++    intro k
++    obtain ⟨hx, j, hj⟩ := hlinks k
++    refine ⟨j, ?_⟩
++    intro ho
++    exact hp _ ((hj.symm.trans ho) ▸ hx)
++  choose miss hmiss using hmiss
++  let P : Finset (BEdge C M) := univ.filter fun f => own f = p
++  let E : Finset (BEdge C M) := univ.image fun k : Fin 3 => hub e.block k (miss k)
++  have hcardP : #P = s := H.part p
++  have hinj : Function.Injective (fun k : Fin 3 => hub (M := M) e.block k (miss k)) := by
++    intro a b hab
++    let key : BEdge C M → Fin 3
++      | hub _ k _ => k
++      | _ => 0
++    exact congrArg key hab
++  have hcardE : #E = 3 := by
++    change #(univ.image (fun k : Fin 3 => hub e.block k (miss k))) = 3
++    rw [card_image_of_injective _ hinj, card_univ, Fintype.card_fin]
++  have hdisj : Disjoint P E := by
++    rw [disjoint_left]
++    intro f hf hg
++    obtain ⟨k, _, rfl⟩ := mem_image.mp hg
++    exact hmiss k (mem_filter.mp hf).2
+   have hinner : ∀ i, ∃ f, own f = p ∧ Inner e.block i f := by
+     intro i
+     by_contra hno
+     push Not at hno
+-    have : #{f | own f = p} ≤ #{f : BEdge C M | f.block = e.block ∧ ¬ Inner e.block i f} :=
+-      card_le_card fun f hf => by
+-        simp only [mem_filter, mem_univ, true_and] at hf ⊢
+-        exact ⟨H.inside_block hp he hf, hno f hf⟩
+-    rw [H.part, card_side] at this
++    have hsub : P ∪ E ⊆ (univ.filter fun f : BEdge C M => f.block = e.block ∧ ¬ Inner e.block i f) := by
++      intro f hf
++      rcases mem_union.mp hf with hf | hf
++      · have ho : own f = p := (mem_filter.mp hf).2
++        exact mem_filter.mpr ⟨mem_univ _, H.inside_block hp he ho, hno f ho⟩
++      · obtain ⟨k, _, rfl⟩ := mem_image.mp hf
++        exact mem_filter.mpr ⟨mem_univ _, rfl, by exact not_false⟩
++    have hh := card_le_card hsub
++    rw [card_union_of_disjoint hdisj, hcardP, hcardE, card_side] at hh
+     have := H.small e.block (1 - i)
+     omega
+   obtain ⟨f0, o0, h0⟩ := hinner 0
+@@ -441,8 +471,7 @@
+   obtain ⟨c, k, h2, h3⟩ := hboth
+   have hc : c = e.block := H.inside_block hp he h2
+   subst hc
+-  refine ⟨k, ?_⟩
+-  rintro ⟨hx, i, hi⟩
++  obtain ⟨hx, i, hi⟩ := hlinks k
+   have : own (port e.block k) = p := by
+     rw [← hi]
+     fin_cases i <;> assumption
+@@ -507,10 +536,10 @@
+     simpa only [filter_filter,mem_compl,and_comm] using h
+   have hsz : ∑ c ∈ S, d c + ∑ c ∈ S, size M c = 2 * s * #S := by
+     rw [← sum_add_distrib, sum_congr rfl fun c _ => H.size_eq c, sum_const, smul_eq_mul, mul_comm]
+-  have hlow : 14 * #S ≤ ∑ c ∈ S, d c := by
++  have hlow : 10 * #S ≤ ∑ c ∈ S, d c := by
+     rw [mul_comm,←smul_eq_mul,←sum_const]
+     exact sum_le_sum fun c _ => H.low c
+-  have hlow' : 14 * #Sᶜ ≤ ∑ c ∈ Sᶜ, d c := by
++  have hlow' : 10 * #Sᶜ ≤ ∑ c ∈ Sᶜ, d c := by
+     rw [mul_comm,←smul_eq_mul,←sum_const]
+     exact sum_le_sum fun c _ => H.low c
+   have hSpos : 0 < #S := card_pos.mpr ⟨c,by simpa [hS] using hc⟩
+--- threshold2008/Conjectures/ConnectedEdgePartitions.lean
++++ threshold1204/Conjectures/ConnectedEdgePartitions.lean
+@@ -74,21 +74,21 @@
+ 
+ /-! ### The numbers -/
+ 
+-/-- Residue-sensitive threshold with both baseline hubs at most s-10.
+-For residues 0,1,2 the minimum baseline deficit is respectively 18,14,16. -/
++/-- Residue-sensitive threshold with both baseline hubs at most s-7.
++For residues 0,1,2 the minimum baseline deficit is respectively 12,11,10. -/
+ def Enough (s : ℕ) : Prop :=
+-  (s % 3 = 0 ∧ 2010 ≤ s) ∨ (s % 3 = 1 ∧ 1474 ≤ s) ∨ (s % 3 = 2 ∧ 1742 ≤ s)
+-
+-theorem enough_of_ge {s : ℕ} (hs : 2008 ≤ s) : Enough s := by
++  (s % 3 = 0 ∧ 1206 ≤ s) ∨ (s % 3 = 1 ∧ 1072 ≤ s) ∨ (s % 3 = 2 ∧ 938 ≤ s)
++
++theorem enough_of_ge {s : ℕ} (hs : 1204 ≤ s) : Enough s := by
+   unfold Enough
+   omega
+ 
+-theorem enough_min {s : ℕ} (hs : Enough s) : 1474 ≤ s := by
++theorem enough_min {s : ℕ} (hs : Enough s) : 938 ≤ s := by
+   unfold Enough at hs
+   omega
+ 
+ /-- The common value of all deficits but one. -/
+-def dBase (s : ℕ) : ℕ := if s % 3 = 0 then 18 else if s % 3 = 1 then 14 else 16
++def dBase (s : ℕ) : ℕ := if s % 3 = 0 then 12 else if s % 3 = 1 then 11 else 10
+ 
+ /-- The deficits of Section 3. -/
+ def deficit (s : ℕ) (c : Fin 134) : ℕ :=
+@@ -100,7 +100,7 @@
+   else (2 * s - deficit s c - 6) / 3 - (2 * s - deficit s c - 6) / 3 / 2 - 1
+ 
+ theorem deficit_spec {s : ℕ} (hs : Enough s) (c : Fin 134) :
+-    14 ≤ deficit s c ∧ deficit s c < s ∧ (2 * s - deficit s c - 6) % 3 = 0 := by
++    10 ≤ deficit s c ∧ deficit s c < s ∧ (2 * s - deficit s c - 6) % 3 = 0 := by
+   unfold deficit dBase Enough at *
+   split_ifs <;> omega
+ 
+@@ -124,7 +124,7 @@
+   split_ifs <;> omega
+ 
+ theorem rungs_small {s : ℕ} (hs : Enough s) (c : Fin 134) (i : Fin 2) :
+-    3 * (rungs s c i + 1) + 10 ≤ s := by
++    3 * (rungs s c i + 1) + 7 ≤ s := by
+   obtain ⟨h1, h2, h3⟩ := deficit_spec hs c
+   have hb := deficit_ge_base hs c
+   unfold dBase at hb
+@@ -273,10 +273,10 @@
+ theorem conjecture_false_all :
+     ¬ ∀ (V : Type) [Finite V] (G : SimpleGraph V), G.IsEdgeConnected 3 →
+       ∀ s : ℕ, 0 < s → HasSPartition G s :=
+-  fun h => conjecture_false 2008 (enough_of_ge le_rfl) fun V _ G hG => h V G hG 2008 (by norm_num)
++  fun h => conjecture_false 1204 (enough_of_ge le_rfl) fun V _ G hG => h V G hG 1204 (by norm_num)
+ 
+ /-- Uniform strengthened threshold on the original native graph theorem. -/
+-theorem exists_cubic_graph_without_partition_ge2008 (s : ℕ) (hs : 2008 ≤ s) :
++theorem exists_cubic_graph_without_partition_ge1204 (s : ℕ) (hs : 1204 ≤ s) :
+     ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (_ : DecidableRel G.Adj),
+       G.IsRegularOfDegree 3 ∧ IsVertexConnected 3 G ∧ G.IsEdgeConnected 3 ∧
+         G.edgeSet.ncard = 267 * s ∧ ¬ HasSPartition G s :=
+--- threshold2008/ThresholdAudit.lean
++++ threshold1204/ThresholdAudit.lean
+@@ -4,31 +4,37 @@
+ 
+ -- Explicit boundary/residue controls: these verify the construction guard,
+ -- not nonexistence of counterexamples below it.
+-theorem residue0_boundary : Enough 2010 := by unfold Enough; decide
+-theorem residue1_boundary : Enough 1474 := by unfold Enough; decide
+-theorem residue2_boundary : Enough 1742 := by unfold Enough; decide
+-theorem uniform_boundary : Enough 2008 := by unfold Enough; decide
+-theorem reject_0_before : ¬ Enough 2007 := by unfold Enough; decide
+-theorem reject_1_before : ¬ Enough 1471 := by unfold Enough; decide
+-theorem reject_2_before : ¬ Enough 1739 := by unfold Enough; decide
+-theorem base_deficits : dBase 2010 = 18 ∧ dBase 1474 = 14 ∧ dBase 1742 = 16 := by decide
+-theorem first_hubs : 3 * (rungs 1474 0 0 + 1) + 10 ≤ 1474 ∧
+-    3 * (rungs 1474 0 1 + 1) + 10 ≤ 1474 :=
++theorem residue0_boundary : Enough 1206 := by unfold Enough; decide
++theorem residue1_boundary : Enough 1072 := by unfold Enough; decide
++theorem residue2_boundary : Enough 938 := by unfold Enough; decide
++theorem uniform_boundary : Enough 1204 := by unfold Enough; decide
++theorem reject_0_before : ¬ Enough 1203 := by unfold Enough; decide
++theorem reject_1_before : ¬ Enough 1069 := by unfold Enough; decide
++theorem reject_2_before : ¬ Enough 935 := by unfold Enough; decide
++theorem base_deficits : dBase 1206 = 12 ∧ dBase 1072 = 11 ∧ dBase 938 = 10 := by decide
++theorem first_hubs : 3 * (rungs 1072 0 0 + 1) + 7 ≤ 1072 ∧
++    3 * (rungs 1072 0 1 + 1) + 7 ≤ 1072 :=
+   ⟨rungs_small residue1_boundary 0 0,rungs_small residue1_boundary 0 1⟩
+ 
+ -- Concrete instances consume the fully native theorem without graph enumeration.
+-theorem counterexample_1474 : ¬ HasSPartition (bigGraph 1474) 1474 :=
++theorem counterexample_1072 : ¬ HasSPartition (bigGraph 1072) 1072 :=
+   bigGraph_no_partition residue1_boundary
+-theorem counterexample_1742 : ¬ HasSPartition (bigGraph 1742) 1742 :=
++theorem counterexample_938 : ¬ HasSPartition (bigGraph 938) 938 :=
+   bigGraph_no_partition residue2_boundary
+-theorem counterexample_2008 : ¬ HasSPartition (bigGraph 2008) 2008 :=
++theorem counterexample_1204 : ¬ HasSPartition (bigGraph 1204) 1204 :=
+   bigGraph_no_partition uniform_boundary
+-theorem counterexample_2010 : ¬ HasSPartition (bigGraph 2010) 2010 :=
++theorem counterexample_1206 : ¬ HasSPartition (bigGraph 1206) 1206 :=
+   bigGraph_no_partition residue0_boundary
+-theorem count_1474 : (bigGraph 1474).edgeSet.ncard = 393558 :=
++theorem count_938 : (bigGraph 938).edgeSet.ncard = 250446 :=
++  bigGraph_card residue2_boundary
++
++theorem count_1204 : (bigGraph 1204).edgeSet.ncard = 321468 :=
++  bigGraph_card uniform_boundary
++
++theorem count_1072 : (bigGraph 1072).edgeSet.ncard = 286224 :=
+   bigGraph_card residue1_boundary
+ 
+-#check exists_cubic_graph_without_partition_ge2008
++#check exists_cubic_graph_without_partition_ge1204
+ #check exists_cubic_graph_without_partition
+ #check exists_cubic_graph_without_exact_partition
+ #check Setup.port_bound
+@@ -46,6 +52,7 @@
+ #print axioms cutThree
+ #print axioms Setup.exists_link_A
+ #print axioms Setup.port_bound
++#print axioms Setup.inside_degree
+ #print axioms Setup.block_unique
+ #print axioms Setup.link_connected
+ #print axioms Setup.exists_near_cycle
+@@ -59,7 +66,7 @@
+ #print axioms IsSPartition.exact
+ #print axioms bigGraph_no_partition
+ #print axioms exists_cubic_graph_without_partition
+-#print axioms exists_cubic_graph_without_partition_ge2008
++#print axioms exists_cubic_graph_without_partition_ge1204
+ #print axioms exists_cubic_graph_without_exact_partition
+ #print axioms conjecture_false
+ #print axioms conjecture_false_all
+@@ -72,10 +79,12 @@
+ #print axioms reject_2_before
+ #print axioms base_deficits
+ #print axioms first_hubs
+-#print axioms counterexample_1474
+-#print axioms counterexample_1742
+-#print axioms counterexample_2008
+-#print axioms counterexample_2010
+-#print axioms count_1474
++#print axioms counterexample_1072
++#print axioms counterexample_938
++#print axioms counterexample_1204
++#print axioms counterexample_1206
++#print axioms count_938
++#print axioms count_1204
++#print axioms count_1072
+ 
+ end ConnectedEdgePartitions

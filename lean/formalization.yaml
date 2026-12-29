@@ -3873,6 +3873,34 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: ConnectedEdgePartitions.Setup.inside_degree
+    file: p070-connected-six/threshold1204/Conjectures/ConnectedEdgePartitions/Blocks.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.exists_cubic_graph_without_partition_ge1204
+    file: p070-connected-six/threshold1204/Conjectures/ConnectedEdgePartitions.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.counterexample_938
+    file: p070-connected-six/threshold1204/ThresholdAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.count_938
+    file: p070-connected-six/threshold1204/ThresholdAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

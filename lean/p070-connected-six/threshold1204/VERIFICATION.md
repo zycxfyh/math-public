@@ -1,0 +1,9 @@
+# Threshold 1204: verified increment
+
+The native theorem is `ConnectedEdgePartitions.exists_cubic_graph_without_partition_ge1204`. It asserts a sufficient threshold, not a minimum. The native `IsSPartition` definition retains the smaller final part, and connectivity/regularity/edge count are exactly the previous graph construction.
+
+Residue thresholds modulo 3 are 1206, 1072, 938. The three negative controls only refute the sufficient guard at 1203, 1069, 935; no assertion about other possible counterexamples. At 938 the graph has 250446 edges; at 1204 it has 321468.
+
+The 2008 version is preserved. The original construction, theorem and prior refinements are credited in prior2008-UPSTREAM_PROVENANCE.md; original upstream MIT license is unchanged (Copyright (c) 2026 Repository contributors). Upstream Hossain/Claude PR #3728, exact commit 27a25a7c8ba67ad65224e7c9cd0cb7f1d24b3b16, is not our first refutation. The new proof changes only deficit/hub limits and the local inside_degree proof: if all three ports link, three disjoint hub edges are absent from a non-crossing part; if one hub's interior is absent, the side cardinality is at most s+2, whereas the owner fiber plus these three edges has size s+3. The old connectivity proof then forces a blocked port.
+
+Exact compiler Lean 4.35.0 eb6cafb and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Three prior objects reused, four dependent checks newly green including independent ThresholdAudit. 45 fresh axiom reports standard subset or none. Two genuine elaboration failures were fixed by explicit Finset type and member proof; no oracle or sorry. The formal theorem was established without rerunning original Horton/Skeleton/EdgeGraph. For clean source replay use lake env with the pinned manifest, compile all BUILD-ORDER entries in listed order. A consumed same-pin verified old object may be reused only when its identity and source digest match the receipt.

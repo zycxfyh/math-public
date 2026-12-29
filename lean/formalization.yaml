@@ -3333,6 +3333,62 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: RankFiveQ1FullCoefficient.cubic_coefficient
+    file: p036-rank5-squarezero/RankFiveQ1FullCoefficient.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1GeneralizedProjection.construct
+    file: p036-rank5-squarezero/RankFiveQ1GeneralizedProjection.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1DistinctOneA.one_A_into_kernel
+    file: p036-rank5-squarezero/RankFiveQ1DistinctOneA.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1DistinctGlobalWords.distinct_full_four_words
+    file: p036-rank5-squarezero/RankFiveQ1DistinctGlobalWords.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1DistinctExceptional.nonzero_root_square
+    file: p036-rank5-squarezero/RankFiveQ1DistinctExceptional.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1DistinctSeedWords.seed_three_runs
+    file: p036-rank5-squarezero/RankFiveQ1DistinctSeedWords.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1DistinctWordTheorem.original_distinct_words
+    file: p036-rank5-squarezero/RankFiveQ1DistinctWordTheorem.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1DistinctDegree.original_distinct_degree_four
+    file: p036-rank5-squarezero/RankFiveQ1DistinctDegree.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

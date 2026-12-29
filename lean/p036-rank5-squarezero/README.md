@@ -28,3 +28,5 @@ The 21-module broad codimension-one dimension-independent degree-seven increment
 Four actual native ambient and arbitrary-field transfer modules extend the degree-seven theorem, for 86 exact accepted native modules. See the new verification section.
 
 Eleven exact native modules give a rational monogenic rank-five W-dimension-six witness of minimum literal polynomial degree four, for 97 exact accepted native modules. See the new verification section.
+
+Seventeen exact native modules establish the conditional distinct-quadratic-root degree-four bound, for 114 exact accepted native modules. See the new verification section.

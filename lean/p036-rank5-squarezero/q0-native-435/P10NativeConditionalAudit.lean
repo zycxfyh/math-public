@@ -1,0 +1,18 @@
+import P10NativeConditionalOriginal
+#check P10NativeConditionalOriginal.original_nonzero10_given_words
+#check P10NativeConditionalOriginal.original10_given_words
+#check P10NativeConditionalOriginal.original10_given_original_words
+#check P10NativeCore.projected_recurrence10
+#print axioms P10NativeConditionalOriginal.original_nonzero10_given_words
+#print axioms P10NativeConditionalOriginal.original10_given_words
+#print axioms P10NativeConditionalOriginal.original10_given_original_words
+#print axioms P10NativeCore.projected_recurrence10
+#print axioms RankFiveQ1IdempotentTenAnnihilator.upper_shared
+#print axioms RankFiveQ1IdempotentTenAnnihilator.adjacent_ann
+#print axioms RankFiveQ1IdempotentTenAnnihilator.pairBlocks_ann10
+#print axioms RankFiveQ1IdempotentTenAnnihilator.explicit_monic10
+#print axioms P10NativeTrainBridge.actual_cubic
+#print axioms P10NativeTrainBridge.actual_operator
+#print axioms P10NativeTrainBridge.actual_source
+#print axioms P10NativeTrainBridge.actual_tail
+#print axioms Q0Native.q0_upper

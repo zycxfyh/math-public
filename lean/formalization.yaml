@@ -4256,6 +4256,27 @@ status:
     axioms:
     - propext
     - Quot.sound
+  - declaration: P10NativeGuardOriginal.original_plenary_rank_at_most_ten
+    file: p036-rank5-squarezero/q0-native-435/P10NativeGuardOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P10NativeGuardOriginal.original_nonzero_plenary_annihilator_ten
+    file: p036-rank5-squarezero/q0-native-435/P10NativeGuardOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P10NativeGuardOriginal.original_generator_guards
+    file: p036-rank5-squarezero/q0-native-435/P10NativeGuardOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

@@ -153,3 +153,10 @@ MatchWeightProgress.lean
 MatchWeightPath.lean
 MatchWeightTerminal.lean
 AuditWeightFinal.lean
+MatchCountMode.lean
+MatchCountModeExact.lean
+MatchWeightGeneralMass.lean
+MatchWeightGeneralGain.lean
+MatchWeightGeneralPath.lean
+MatchWeightGeneralTerminal.lean
+AuditAllRankWeighted.lean

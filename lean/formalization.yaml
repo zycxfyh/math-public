@@ -2338,6 +2338,83 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: MatchingCount.DenseMode.mode_largest
+    file: p020-matchcount/MatchCountMode.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.DenseMode.mode_tie_exact
+    file: p020-matchcount/MatchCountMode.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.DenseMode.legalSets_exact
+    file: p020-matchcount/MatchCountModeExact.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.DenseMode.mode_maximizes_legalSets
+    file: p020-matchcount/MatchCountModeExact.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.DenseMode.fresh_gain_general
+    file: p020-matchcount/MatchWeightGeneralGain.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.DenseMode.mode_adversary
+    file: p020-matchcount/MatchWeightGeneralPath.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.DenseMode.mode_weighted_bound
+    file: p020-matchcount/MatchWeightGeneralTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.DenseMode.mode_worst_bound
+    file: p020-matchcount/MatchWeightGeneralTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.DenseMode.mode_worst_log_lower
+    file: p020-matchcount/MatchWeightGeneralTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.DenseMode.dense_bonus
+    file: p020-matchcount/MatchWeightGeneralTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.DenseMode.mode_lower_exists
+    file: p020-matchcount/AuditAllRankWeighted.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

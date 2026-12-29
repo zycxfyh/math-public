@@ -105,7 +105,7 @@ The matching-count result additionally has a native full-pair lower C+2 for r>=2
 
 ## Twenty-first result
 
-- [Connected six-edge partitions of inflated bipartite cubic skeletons](preprints/p070-connected-six/README.md): native sufficient direction for the precise Section 6 replacement family; prior necessary direction linked, not re-proved. Separate MIT derivative strengthens the earlier general counterexample threshold from 53868 to 2008, 1204, 936, 802, and now every s>=658 with 219s edges; a separate four-copy refinement gives 215s edges for s>=648 with 3|s. No firstness or optimality claim.
+- [Connected six-edge partitions of inflated bipartite cubic skeletons](preprints/p070-connected-six/README.md) proves sufficiency for the Section 6 replacement family. A separate [MIT construction](lean/p070-connected-six/threshold658/MIXED.md) gives cubic 3-connected counterexamples for every s ≥ 646 with 215s edges if 3 divides s and 219s otherwise. The optimal threshold remains open.
 
 ## Twenty-second result
 

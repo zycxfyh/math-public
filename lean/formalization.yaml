@@ -309,7 +309,7 @@ sources:
   - Cinna Davis and Claude
   - Farzan Ahmed Hossain and Claude Opus 5.6
   id: https://github.com/1337isnot1337/solved-conjectures/tree/27a25a7c8ba67ad65224e7c9cd0cb7f1d24b3b16/lean/Conjectures/ConnectedEdgePartitions
-  location: "Exact MIT derivative, four unchanged Lean sources, two modified, one new audit. Prior sufficient threshold 53868 improved to 2008 and residue-sensitive bounds."
+  location: "The initial MIT derivative improves 53868 to 2008. Later versions reach 658 with 219s edges. Combining the 216- and 220-vertex skeletons gives every s >= 646 with 215s or 219s edges according to its residue modulo three."
   relationship: builds-on
   author_endorsement: not-contacted
 - title: Find more sparse subsets and balanced partitions in K3-free graphs
@@ -4581,6 +4581,58 @@ status:
     - Quot.sound
   - declaration: ConnectedEdgePartitions.edge_count_mod_compatible
     file: p070-connected-six/threshold658/ThresholdAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.ModZero.exists_cubic_graph_without_partition
+    file: p070-connected-six/threshold658/ZeroGraph.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.exists_cubic_graph_without_partition_mixed
+    file: p070-connected-six/threshold658/Combined646.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.exists_cubic_graph_without_partition_ge646
+    file: p070-connected-six/threshold658/Combined646.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.conjecture_false_ge646
+    file: p070-connected-six/threshold658/Combined646.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.Audit646.explicit_counterexample
+    file: p070-connected-six/threshold658/Audit646.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.mixed_guard_tail_iff
+    file: p070-connected-six/threshold658/Combined646.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.Audit646.boundary
+    file: p070-connected-six/threshold658/Audit646.lean
+    sorry_count: 0
+    axioms: []
+  - declaration: ConnectedEdgePartitions.Audit646.reject_constant_215
+    file: p070-connected-six/threshold658/Audit646.lean
     sorry_count: 0
     axioms:
     - propext

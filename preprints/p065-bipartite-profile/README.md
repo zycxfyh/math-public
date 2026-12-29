@@ -67,3 +67,7 @@ For all k>=1,m>=2,p>=1 real finite, the positive original global bipartite norm 
 ## Exact low-real-power tripartition
 
 For k=3, every real p in [1,2], every m>=2, h=floor(m/2), L=h(m-h), central minimum C is L^p for even m or h<=1 and otherwise min(L^p,(2h)^p+(L-2)^p). Even global maximum L^p; odd h<=10 global L^p, odd h>=69 central C attains global. Arbitrary odd m global exact max(C,H(m,p,h+1)) with H actual original-profile minimum. No simpler phase classification for h11..68, no threshold optimality or unrestricted triangle-free. Native original graph bound and attainment. [Original native theorem](../../lean/p065-bipartite-profile/ProfileLowPowerNative.lean), [scope](../../lean/p065-bipartite-profile/LOWPOWER-SCOPE.md). Earlier paper versions unchanged.
+
+## Central even tripartition intermediate-power staircase
+
+For k3, m=2h with h>=1, actual CENTRAL complete bipartite K_{3h,3h}, real p>=1, exact normalized central row has all minimizing smaller integer indices z classified by ordered adjacent thresholds theta_i∈(2,5/2), ties only adjacent at theta_i and unique off thresholds. For p>=5/2 balanced pair minimizes. Native original graphCost witness; h16,p9/4 unique normalized interior z=1, z0,z8 false. Not other shores, not arbitrary original partition minimizer classification, not triangle-free or an executable arbitrary-real oracle. [Original native theorem](../../lean/p065-bipartite-profile/ProfileMiddlePowerNative.lean), [scope](../../lean/p065-bipartite-profile/MIDDLEPOWER-SCOPE.md). Earlier paper versions unchanged.

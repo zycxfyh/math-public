@@ -19,11 +19,28 @@ GitHub-hosted Ubuntu VMs. The heavy entry point refuses local execution.
   or `p070-connected-six/threshold1204`. A new PR revision supersedes the
   previous run.
 
+## Scheduling
+
+GitHub assigns matrix jobs according to available hosted capacity. Within
+each VM, the [scheduler](scheduler.py) releases a module as soon as all of its
+imports have compiled. It prioritizes the longest remaining dependency path,
+estimating each module's cost from a startup allowance and source size.
+Independent modules can compile concurrently. A narrow dependency chain
+can use the remaining threads inside a single Lean process.
+
+At each completion the scheduler samples CPU affinity, cgroup v2 limits,
+available memory and the maximum child RSS observed so far. It reserves
+20% of memory (at least 1 GiB) and budgets at least 2 GiB per compiler
+thread, increasing that estimate to 125% of the observed child peak when
+needed. These are admission estimates, not hard limits on individual
+processes. Low memory delays new launches. If no job can start for a minute
+while the queue is idle, the check fails with a resource diagnostic.
+
 ## What a successful job establishes
 
 Each VM verifies a pinned Lean release archive and compiler commit, obtains
 the pinned Mathlib sources and the needed official cache entries, and compiles
-the repository modules serially in a fresh directory. For P059 it compares
+the repository modules in a fresh directory. For P059 it compares
 two copies of Mathlib sources against the upstream revision. The Hughes and
 Wang–Wu jobs compile the reachable prerequisites from their pinned projects.
 The script resolves source imports directly and leaves the published replay

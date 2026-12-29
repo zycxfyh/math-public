@@ -29,7 +29,8 @@ class Selection(TestCase):
             a, b = root / "A.lean", root / "B.lean"
             a.write_text("import B\npublic import Mathlib.Data.Set.Basic\n")
             b.write_text("import Init\n")
-            self.assertEqual(dependencies({"A": a, "B": b}), (["B", "A"], {"Mathlib.Data.Set.Basic"}))
+            self.assertEqual(dependencies({"A": a, "B": b}),
+                             ({"A": ["B"], "B": []}, {"Mathlib.Data.Set.Basic"}))
             with self.assertRaises(ValueError):
                 dependencies({"A": a})
 

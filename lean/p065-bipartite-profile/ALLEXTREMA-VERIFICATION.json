@@ -1,0 +1,79 @@
+{
+  "pin": {
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "scope": "For all k>=1,m>=2,p>=1 real finite, the positive original global bipartite norm extremizers are exactly complete bipartite graphs on a maximizing shore. For m=1 the global norm is zero and proper graphs can attain. For fixed k>=4,p>=3 and all sufficiently large m, every original attaining bipartite norm extremizer is complete with smaller shore j or cut and optimal score: an exact iff, extending the previous necessary-only subgraph condition. No unrestricted triangle-free or optimal size threshold.",
+  "source_archive_sha256": "20edc1aef85044da4fa59d308477dade9d751c51f471378ac7b4c4b34bbe7bbf",
+  "full_archive_sha256": "54120b38df5a2b92b066e27a2a6878703e01b362f39323147152711f34a56b01",
+  "original_receipt_sha256": "eadbbc4c994934ecf37659d6bc6bc371c401bf6b5594a53233603906787c32ce",
+  "source_manifest_sha256": "407889394785dfb716c3881ae2991021a393f67217251497a1ff3ab70aeafea2",
+  "full_manifest_sha256": "279ea31ee3dec79fdc72bc73f49fead1a42b0b31aa3becb15f909eb661b27d9c",
+  "prior_manifest_sha256": "3093ae8b0d9fae613c97e0fa43d4bc8f9c58ad96f95dfd0c805cc6a864344c1b",
+  "prior_source_object_pairs": 61,
+  "accepted_source_hashes": {
+    "ProfileRealPowerExtremizers.lean": "dc2e038c0b51f9ee42d4f8bbb9954a6722cb118321403a176822f7b7a45b353c",
+    "ProfileGeneralKAllExtremizers.lean": "2d1f4e0e942c7979f140b145a267610e494b0e6c729dbf1c10c1411d106edf1b",
+    "IndependentGeneralKAllExtremizersAudit.lean": "010e2775ba49ba43708393da08b7ec4a295ea9d877c2d815206fb7538658054e"
+  },
+  "accepted_object_hashes": {
+    "ProfileRealPowerExtremizers.olean": "3690822321760078f36aa8a94f06991db7e3ed9ddd792542464b9b6199cacb04",
+    "ProfileGeneralKAllExtremizers.olean": "8c575f37cd5e4a6318dff178c14a9d04aa4daed3c4d615b26ddfc58500d4f893",
+    "IndependentGeneralKAllExtremizersAudit.olean": "9350b51b8085624027ca64769406e12f94c94c684167c6d3c0e589253f8f532a"
+  },
+  "accepted_modules": [
+    {
+      "module": "ProfileRealPowerExtremizers",
+      "attempt": 1,
+      "exit": 0,
+      "seconds": 8.991242731000057,
+      "peakKiB": 2861772,
+      "baselineAvailableKiB": 9342220,
+      "launchAvailableKiB": 9341308,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "srcSHA": "dc2e038c0b51f9ee42d4f8bbb9954a6722cb118321403a176822f7b7a45b353c",
+      "logSHA": "c938ce8ab3fe17288364e709f00ac282aab67cfe6f6f83ad88a7408408f88ceb",
+      "oleanSHA": "3690822321760078f36aa8a94f06991db7e3ed9ddd792542464b9b6199cacb04"
+    },
+    {
+      "module": "ProfileGeneralKAllExtremizers",
+      "attempt": 1,
+      "exit": 0,
+      "seconds": 2.421227295000108,
+      "peakKiB": 2901856,
+      "baselineAvailableKiB": 9329108,
+      "launchAvailableKiB": 9329108,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "srcSHA": "2d1f4e0e942c7979f140b145a267610e494b0e6c729dbf1c10c1411d106edf1b",
+      "logSHA": "9f2e04ec25699f25ff155a6f3a4a78b65417e4f334b611c5bca23e640f3062c0",
+      "oleanSHA": "8c575f37cd5e4a6318dff178c14a9d04aa4daed3c4d615b26ddfc58500d4f893"
+    },
+    {
+      "module": "IndependentGeneralKAllExtremizersAudit",
+      "attempt": 1,
+      "exit": 0,
+      "seconds": 2.6232288050000534,
+      "peakKiB": 2884004,
+      "baselineAvailableKiB": 9324776,
+      "launchAvailableKiB": 9324776,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "srcSHA": "010e2775ba49ba43708393da08b7ec4a295ea9d877c2d815206fb7538658054e",
+      "logSHA": "e4fc2cb45b613f93dd5fa5cd3e3f78830934814f055c4de3a7bf1a2eebd261e6",
+      "oleanSHA": "9350b51b8085624027ca64769406e12f94c94c684167c6d3c0e589253f8f532a"
+    }
+  ],
+  "rejected_diagnostics": [],
+  "independent_audit_sha256": "e4fc2cb45b613f93dd5fa5cd3e3f78830934814f055c4de3a7bf1a2eebd261e6",
+  "axiom_reports": 8,
+  "controls": 2,
+  "old_recompiled": 0,
+  "build_order": [
+    "ProfileRealPowerExtremizers.lean",
+    "ProfileGeneralKAllExtremizers.lean",
+    "IndependentGeneralKAllExtremizersAudit.lean"
+  ],
+  "projection": "Exact ordinary Lean kernel accepted sources. No raw rejected diagnostic logs or .olean, no fresh public replay."
+}

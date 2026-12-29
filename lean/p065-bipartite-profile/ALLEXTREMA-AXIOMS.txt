@@ -1,0 +1,8 @@
+'SparsePartition.RealPower.singleton_shore_cost_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePartition.RealPower.bipartite_maximum_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePartition.RealPower.singleton_parts_cost_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePartition.RealPower.singleton_parts_maximum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePartition.RealPower.bipartite_norm_extremizer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePartition.RealPower.generalK_all_norm_extremizers_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePartition.RealPower.audit_zero_proper_extremizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparsePartition.RealPower.audit_positive_small' depends on axioms: [propext, Classical.choice, Quot.sound]

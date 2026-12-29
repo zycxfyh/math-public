@@ -59,3 +59,7 @@ For fixed integer k>=4 and finite real p>=3, all sufficiently large m, the exact
 ## All maximizing general-k shores
 
 For fixed k>=4 and p>=3, all sufficiently large m and native balanced bipartite graphs, every complete-bipartite maximizing shore is exactly the last crossing j or cut=min(j+1,kq) with equal optimal powered value. The actual smaller shore b is in sigma*m-k < b <= sigma*m+1, and at least k*floor(u*m). Native necessary condition on an attaining arbitrary bipartite subgraph; complete-graph iff, not yet missing-edge sufficiency in this increment, no unrestricted triangle-free or optimal size threshold. [Original native theorem](../../lean/p065-bipartite-profile/ProfileGeneralKArgmaxNative.lean), [scope](../../lean/p065-bipartite-profile/ARGMAX-SCOPE.md). Earlier paper versions unchanged.
+
+## All original norm extremizers
+
+For all k>=1,m>=2,p>=1 real finite, the positive original global bipartite norm extremizers are exactly complete bipartite graphs on a maximizing shore. For m=1 the global norm is zero and proper graphs can attain. For fixed k>=4,p>=3 and all sufficiently large m, every original attaining bipartite norm extremizer is complete with smaller shore j or cut and optimal score: an exact iff, extending the previous necessary-only subgraph condition. No unrestricted triangle-free or optimal size threshold. [Original native theorem](../../lean/p065-bipartite-profile/ProfileGeneralKAllExtremizers.lean), [scope](../../lean/p065-bipartite-profile/ALLEXTREMA-SCOPE.md). Earlier paper versions unchanged.

@@ -4930,6 +4930,20 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: SparsePartition.RealPower.generalK_all_norm_extremizers_eventual
+    file: p065-bipartite-profile/ProfileGeneralKAllExtremizers.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.bipartite_norm_extremizer_iff
+    file: p065-bipartite-profile/ProfileRealPowerExtremizers.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

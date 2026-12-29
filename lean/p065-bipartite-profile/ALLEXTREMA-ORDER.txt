@@ -1,0 +1,3 @@
+ProfileRealPowerExtremizers.lean
+ProfileGeneralKAllExtremizers.lean
+IndependentGeneralKAllExtremizersAudit.lean

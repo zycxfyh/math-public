@@ -130,3 +130,12 @@ MatchDenseBits.lean
 MatchDenseSensitivity.lean
 MatchDenseLower.lean
 IndependentDense.lean
+MatchLeafAddress.lean
+MatchLeafPrune.lean
+MatchLeafFamily.lean
+MatchLeafRealize.lean
+MatchLeafCount.lean
+MatchLeafMedian.lean
+MatchLeafTerminal.lean
+IndependentDenseLeaf.lean
+AuditDenseLeafFinal.lean

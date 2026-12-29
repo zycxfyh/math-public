@@ -2086,6 +2086,48 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: MatchingCount.DenseLeaf.same_address_top
+    file: p020-matchcount/MatchLeafAddress.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.DenseLeaf.combinatorial_bound
+    file: p020-matchcount/MatchLeafCount.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.DenseLeaf.median_cost_lower
+    file: p020-matchcount/MatchLeafTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.DenseLeaf.median_path_exact_lower
+    file: p020-matchcount/MatchLeafTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.DenseLeaf.median_worst_lower_exists
+    file: p020-matchcount/IndependentDenseLeaf.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.DenseLeaf.eight_key_exact_exists_lower
+    file: p020-matchcount/AuditDenseLeafFinal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

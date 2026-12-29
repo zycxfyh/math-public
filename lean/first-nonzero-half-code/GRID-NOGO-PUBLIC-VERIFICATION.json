@@ -1,0 +1,472 @@
+{
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "scope": "Actual finite-grid and affine-path obstruction for the original simultaneous two-row exchange Coding n. For every n>=2, column-sum preservation, exact global row-exchange fibers, fixed-length onto Int^n x Nat^n and integer C>=0,D>0 two-sided quotient-L1 bounds are incompatible. At n=1 the actual one-column coding has both constants 2. The intermediate real-vector no-go assumes positive lower, finite nonnegative upper signed-orbit L1 bounds, origin, nonnegative range and onto the orthant. No arbitrary maps, one-sided/nononto restrictions or separate coordinate-sign flips. Finite-grid proof does not require path lifting or the conditional covering theorem.",
+  "source_archive_sha256": "d7e7cac0b121fbf31d22d4ab93b17db2d98594f132bd06ad967d1c202cf22ceb",
+  "full_archive_sha256": "50db1a58aeee4fd706a9697a9653c812d7ad42e5ecb1bf11e60f46ade7674ae9",
+  "original_receipt_sha256": "59ac78da9e4e764616416b27a84d7094c8e4e621b3e8ad9b7e80ea78616657b1",
+  "original_verification_sha256": "016f65c816f57a6252ba599221a419643dff2fe4482481531d4e0959a329b2b1",
+  "source_manifest_sha256": "1d136ebccd7ad84b1358430369e97794a1081ff89b1bef7b564bfbb76c7753df",
+  "full_manifest_sha256": "5acdd8129fc3a0e1efd2866c196bea40d33377961e25d5532d6ced97fb2f0cdd",
+  "accepted": [
+    {
+      "module": "HLOrbitGridLift",
+      "source_sha256": "7c459dc5c219e65e01b1857f46a0e1f7f43892697e54cc4106f3ee717ce4cb6d",
+      "object_sha256": "abcdde1753ef4bd49e42731907fd70733c66ea03b1a4647d46820f744d8498f6",
+      "log_sha256": "54c70b6a710435a9af331254398e7d0ca8ceba5fc71d36ac18c4bd16ea4db462",
+      "exit": 0,
+      "wall_s": 9.658,
+      "peak_kib": 2142844
+    },
+    {
+      "module": "HLOrbitGridAffine",
+      "source_sha256": "702fd26480adeac8900e0648895b8d2b2a19a61eff3f05383e20b8b69084080d",
+      "object_sha256": "d4e30b443d70ba016393bfb23fe2deca2d1053ae3cfaee1138f90cb81cd3f371",
+      "log_sha256": "823adec71c5814af3561d1ca294e4371fb6ba27d1dcfa502a98b8b17aba02daa",
+      "exit": 0,
+      "wall_s": 2.656,
+      "peak_kib": 2141584
+    },
+    {
+      "module": "HLOrbitGridNoGo",
+      "source_sha256": "fe4d06a7168fd502df4382827a2c36ece299350e2591d60cd97c8f857b9d4d66",
+      "object_sha256": "5f761b223a3bcea53ebed918e7ebd864ba645693b3327a084cc42b04d649cd33",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "wall_s": 4.674,
+      "peak_kib": 2146980
+    },
+    {
+      "module": "HLOrbitGridOriginal",
+      "source_sha256": "bf14fb657bf83fc225c1dc3508123a42ab125de56450737f20a327943141c197",
+      "object_sha256": "cfc242fd9894fc88c9341804f5ead9c373e1d6685801bb4de95b33e1230c86f7",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "wall_s": 2.741,
+      "peak_kib": 2301060
+    },
+    {
+      "module": "HLOrbitGridAudit",
+      "source_sha256": "fab19ba4102d0998e96db80fea66c0b56e6f1aff43d5ec54b62b39817e2055b0",
+      "object_sha256": "bd3799c974554a35032429ad80a2ee6cb63e0ea427b2e0fc8f1022fd72b6b5c3",
+      "log_sha256": "b36ae616485399a945d33aad38b280a6ab492abd8aebf5fbb376c741044a2b9b",
+      "exit": 0,
+      "wall_s": 1.933,
+      "peak_kib": 2296912
+    }
+  ],
+  "build_order": [
+    "HLOrbitGridLift",
+    "HLOrbitGridAffine",
+    "HLOrbitGridNoGo",
+    "HLOrbitGridOriginal",
+    "HLOrbitGridAudit"
+  ],
+  "build_directory": "grid-nogo-435",
+  "replay_scope": "Use an isolated new output directory with this build_directory and existing exact prior Lean objects on LEAN_PATH. The earlier root HLOrbitGridAudit.lean is an independent historical mesh audit with a different digest; do not replace its file or object.",
+  "prior_source_object_pairs": 15,
+  "prior_verified_source_object_pairs": 22,
+  "prior_exact_dependencies": [
+    {
+      "module": "HLHalfCompare",
+      "source_sha256": "bbc1e5593accd775960e3fad317a359a9f275202811645513e0c9592be85ccac",
+      "object_sha256": "6317593999f6b032cee83fee0a919f59eb2d5d53de3fafc81ca0cbed89d9cac9"
+    },
+    {
+      "module": "HLHalfCore",
+      "source_sha256": "fcbc1b893883780b531f4da66906921b2ab157a4f245729b7c830aab5e00e24e",
+      "object_sha256": "e441fd47e6c0586bd8a919335028194980169b62410075cd4e72af3b4fdc7c51"
+    },
+    {
+      "module": "HLHalfInverse",
+      "source_sha256": "65bed4479abec7eedf74c85d8887f32f55bebc0c94e0d7d4747947581b08c95d",
+      "object_sha256": "18ed526966ac700925db95a42b1a4db064b3e8b51d3bb6f76a7cfd588183c2c3"
+    },
+    {
+      "module": "HLHalfMetric",
+      "source_sha256": "2d6d74b04c2a1dbfbdeb4a5c0d1b504cbca97b64e1a5005f3f1ca706db726005",
+      "object_sha256": "0d90906f7bc3d7e3e888e56d1895ab2061345f09fcc30b5fc157e6e39868cef4"
+    },
+    {
+      "module": "HLHalfResult",
+      "source_sha256": "2be7b76ac6515aa627753f98bf81b10d31b0f24554dde1222ce40bc3242ed5ff",
+      "object_sha256": "af7d5e2c3fe90a3c62c4839314cc1d597841826290d25e5ae530d0ded2895d38"
+    },
+    {
+      "module": "HLOrbitCommonLimit",
+      "source_sha256": "50b4fcd8b69e22771a22b6d5c4dca4081662b98c3527f780bc5d0490061c3135",
+      "object_sha256": "318fae01f85f731b8a395a3d52f176e5112614d1df52915cf8557a3bb943781e"
+    },
+    {
+      "module": "HLOrbitFiber",
+      "source_sha256": "b3dec6f65f77b89fa46e0192071a8000174363157fd41b9ca2f235d90a20178a",
+      "object_sha256": "ee2099d4d194151c478aa5c153212340acea2c47c4554145726c377eb909b34c"
+    },
+    {
+      "module": "HLOrbitLattice",
+      "source_sha256": "b3dd3a045e5fe037dc592f711bdb577c181591aeb9b9ac6ddeeeb82b9993bcc1",
+      "object_sha256": "23ce195de9bb1bda44caa50cc58b4c54e953700747909e563816ad8ed07ffb64"
+    },
+    {
+      "module": "HLOrbitLimitBounds",
+      "source_sha256": "b565fd5e98bcdcc2faf5c0b40831bd02b0f052cb20fa947e4cbdbcb9810e9e96",
+      "object_sha256": "65aff4a5eb25f01d4de0feb8bdf2b2f0f8707146daf6a76ae478359eb347c5cc"
+    },
+    {
+      "module": "HLOrbitLimitOnto",
+      "source_sha256": "e5144145aa3a1eeabfd7129d40ef436f8ab23ea2854a11e03e884c1b18efed4b",
+      "object_sha256": "4eec8cc6ea397327adf7aca990f3de2da77075da45eb380a285f0dc76b90d5a4"
+    },
+    {
+      "module": "HLOrbitPreimage",
+      "source_sha256": "b9d00d093e49f34e4d8f8516f3ce3fc95df522a9add96235bc54409673a31418",
+      "object_sha256": "96ebd404bf3fddc55b0b8fccf1585d9a0fb46f83dad5bcadf43bae8a88a04ae3"
+    },
+    {
+      "module": "HLOrbitRound",
+      "source_sha256": "26d2cfd5b7df18819dbfd7f89fde1efc73a45755dffd1447313f155896eb55c5",
+      "object_sha256": "2b7c083d9a18f5eaf4ba82c351000de68eedd648f72676ab3d688efbe3324019"
+    },
+    {
+      "module": "HLOrbitScaled",
+      "source_sha256": "9fb9a8847f704aede4dbef85879a0e3bc785805880cbf0618e95e4b7a3e970b0",
+      "object_sha256": "8de2402d463dcb5870837e2d3614f216369714e84037a39f14372be1d91bf9da"
+    },
+    {
+      "module": "HLOrbitSheets",
+      "source_sha256": "90628f9cf500e0ac0158e81077e6b731af9e54eb0796ee696696fd3b3fa1c99b",
+      "object_sha256": "494f97d6a4e33afcec7fa816701d077f5ac09f7167cc45d12e1183cef88e34ec"
+    },
+    {
+      "module": "HLOrbitTupleLimit",
+      "source_sha256": "d6b149b01b0524a34f8a88704bd81fb75558f95c3a799abf2c4675be63716a25",
+      "object_sha256": "943069d95206ba081df1e11c43a118740c4c216650aee02937623f971c2b4b7e"
+    }
+  ],
+  "old_recompiled": 0,
+  "fresh_axiom_reports": 32,
+  "axioms": [
+    {
+      "declaration": "HLHalf.GridLift.edgeLift_spec",
+      "file": "grid-nogo-435/HLOrbitGridLift.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridLift.same_fiber_close",
+      "file": "grid-nogo-435/HLOrbitGridLift.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridLift.rowLift_hit",
+      "file": "grid-nogo-435/HLOrbitGridLift.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridLift.rowLift_step",
+      "file": "grid-nogo-435/HLOrbitGridLift.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridLift.finite_grid_obstruction",
+      "file": "grid-nogo-435/HLOrbitGridLift.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridAffine.l1_axes",
+      "file": "grid-nogo-435/HLOrbitGridAffine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridAffine.axes_zero",
+      "file": "grid-nogo-435/HLOrbitGridAffine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridAffine.axes_neg",
+      "file": "grid-nogo-435/HLOrbitGridAffine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridAffine.axisPath_zero",
+      "file": "grid-nogo-435/HLOrbitGridAffine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridAffine.axisPath_end",
+      "file": "grid-nogo-435/HLOrbitGridAffine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridAffine.axisPath_norm",
+      "file": "grid-nogo-435/HLOrbitGridAffine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridAffine.axisPath_step",
+      "file": "grid-nogo-435/HLOrbitGridAffine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridAffine.axisPath_end_ne",
+      "file": "grid-nogo-435/HLOrbitGridAffine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridAffine.blend_zero",
+      "file": "grid-nogo-435/HLOrbitGridAffine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridAffine.blend_one",
+      "file": "grid-nogo-435/HLOrbitGridAffine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridAffine.blend_same",
+      "file": "grid-nogo-435/HLOrbitGridAffine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridAffine.blend_nonneg",
+      "file": "grid-nogo-435/HLOrbitGridAffine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridAffine.blend_norm",
+      "file": "grid-nogo-435/HLOrbitGridAffine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridAffine.blend_horiz",
+      "file": "grid-nogo-435/HLOrbitGridAffine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridAffine.blend_vert",
+      "file": "grid-nogo-435/HLOrbitGridAffine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridAffine.self_neg_l1",
+      "file": "grid-nogo-435/HLOrbitGridAffine.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridNoGo.no_positive_orbit_orthant",
+      "file": "grid-nogo-435/HLOrbitGridNoGo.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridNoGo.no_two_sided_coding_with_mesh",
+      "file": "grid-nogo-435/HLOrbitGridNoGo.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridOriginal.reciprocalMesh_pos",
+      "file": "grid-nogo-435/HLOrbitGridOriginal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridOriginal.reciprocalMesh_le_one",
+      "file": "grid-nogo-435/HLOrbitGridOriginal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridOriginal.reciprocalMesh_tendsto",
+      "file": "grid-nogo-435/HLOrbitGridOriginal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridOriginal.no_two_sided_vector_code",
+      "file": "grid-nogo-435/HLOrbitGridOriginal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridOriginal.no_two_sided_list_coding",
+      "file": "grid-nogo-435/HLOrbitGridOriginal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridAudit.oneColumnCoding",
+      "file": "grid-nogo-435/HLOrbitGridAudit.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridAudit.one_column_forward",
+      "file": "grid-nogo-435/HLOrbitGridAudit.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridAudit.one_column_reverse",
+      "file": "grid-nogo-435/HLOrbitGridAudit.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.GridAudit.one_column_full_coding",
+      "file": "grid-nogo-435/HLOrbitGridAudit.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "independent_audit_sha256": "b36ae616485399a945d33aad38b280a6ab492abd8aebf5fbb376c741044a2b9b",
+  "positive_control": "HLHalf.GridAudit.one_column_full_coding",
+  "negative_guard": {
+    "module": "HLOrbitGridRed",
+    "exit": 1,
+    "object_created": false,
+    "source_sha256": "2e30649dfeb633d2ac92a1c286233679336a2c6974be62602c56fc0d06384de8",
+    "log_sha256": "40e3a1749a52b25962a8fd861cd5b566e5949406bcd0b2e9844a785b5fe1a61a",
+    "rejection": "decide proves 2 ≤ 1 false"
+  },
+  "diagnostic_failures": [
+    {
+      "module": "HLOrbitGridAffine",
+      "source_sha256": "a962402b98abf05d7ef12ff0d4bcbf2745531a36e895a44f59a9de80b0c45467",
+      "log_sha256": "e7797bb91c2b28c0f425c837a1e4b9feeb2a911b327e5ad1e387e6064e90cb79",
+      "exit": 1
+    },
+    {
+      "module": "HLOrbitGridAffine",
+      "source_sha256": "b450c5797de4e81d61ecd5e5c3f3c144f735623e2ff1e09ab366b48cc45ef791",
+      "log_sha256": "8ea6ec149079650c59efb32d3fa11d0c6178dc29d4b28562e1fda62e79e52cd2",
+      "exit": 1
+    }
+  ],
+  "source_remarks": "Historical candidate or UNCOMPILED comments are preserved byte-for-byte; this accepted native receipt supersedes them for these exact sources only.",
+  "terminal": [
+    "HLHalf.GridOriginal.no_two_sided_list_coding",
+    "HLHalf.GridNoGo.no_positive_orbit_orthant",
+    "HLHalf.GridAudit.one_column_full_coding"
+  ],
+  "projection": "Five exact accepted project sources and public qualification metadata only; no rejected source, raw private logs, compiled artifacts, historical private experiment data or fresh public replay."
+}

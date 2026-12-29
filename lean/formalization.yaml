@@ -6447,6 +6447,615 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: LovaszMin.ElevenFinal.eleven_high_at_most_four
+    file: lovasz-deletion-matchings/LovaszElevenFinal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.FullPair.full_pair_two_discard
+    file: p020-matchcount/MatchFullStrong.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.FullPair.reverse_true_control
+    file: p020-matchcount/IndependentStrong.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.FullPair.reverse_false_control
+    file: p020-matchcount/IndependentStrong.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.FullPair.reversed_mutant_rejected
+    file: p020-matchcount/IndependentStrongNegative.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.GeneralLower.charge_original_bound
+    file: p020-matchcount/MatchGeneralOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.GeneralLower.odd_worst_lower
+    file: p020-matchcount/MatchGeneralParity.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.GeneralLower.even_worst_lower
+    file: p020-matchcount/MatchGeneralParity.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.GeneralLower.smallest_odd_control
+    file: p020-matchcount/IndependentGeneral.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.GeneralLower.smallest_even_control
+    file: p020-matchcount/IndependentGeneral.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.GeneralLower.smallest_star_control
+    file: p020-matchcount/IndependentGeneral.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.GeneralLower.promise_omission_negative
+    file: p020-matchcount/IndependentGeneral.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.Reversal.pen_count
+    file: p020-matchcount/MatchOrdinaryReversal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.Reversal.pen_announcement_unique
+    file: p020-matchcount/MatchOrdinaryReversal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.Reversal.four_key_penultimate
+    file: p020-matchcount/IndependentReversal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.Reversal.orientation_announcement_negative
+    file: p020-matchcount/IndependentReversal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyLeafAttachment.leaf_contains
+    file: p062-wild-matching-stability/WildRamseyLeafAttachment.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyLeafAttachment.single_attachment_iff
+    file: p062-wild-matching-stability/WildRamseyLeafAttachment.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyLeafAttachment.extend_seed
+    file: p062-wild-matching-stability/WildRamseyLeafAttachment.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyLeafAttachment.peel_core
+    file: p062-wild-matching-stability/WildRamseyLeafAttachment.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyLeafAttachment.sparse_leaf
+    file: p062-wild-matching-stability/WildRamseyLeafAttachment.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyLeafTransfer.same_colour_leaf
+    file: p062-wild-matching-stability/WildRamseyLeafTransfer.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyLeafTransfer.copy_numbers
+    file: p062-wild-matching-stability/WildRamseyLeafTransfer.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyLeafLimit.univ_same_numbers
+    file: p062-wild-matching-stability/WildRamseyLeafLimit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyLeafAudit.paw_order
+    file: p062-wild-matching-stability/WildRamseyLeafAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyLeafAudit.seed_no_iso
+    file: p062-wild-matching-stability/WildRamseyLeafAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyLeafAudit.paw_chord_illegal
+    file: p062-wild-matching-stability/WildRamseyLeafAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyLeafAudit.seed_number_equal
+    file: p062-wild-matching-stability/WildRamseyLeafAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyLeafAudit.triangle_pointwise_original
+    file: p062-wild-matching-stability/WildRamseyLeafAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyUniversalStrip.root_edges
+    file: p062-wild-matching-stability/WildRamseyUniversalStrip.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyUniversalStrip.stripH
+    file: p062-wild-matching-stability/WildRamseyUniversalStrip.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyUniversalRoles.universal_swap
+    file: p062-wild-matching-stability/WildRamseyUniversalRoles.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyUniversalRoles.fresh_copy
+    file: p062-wild-matching-stability/WildRamseyUniversalRoles.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyUniversalAmalgam.role_inclusion
+    file: p062-wild-matching-stability/WildRamseyUniversalAmalgam.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyUniversalAmalgam.partial_amalgam
+    file: p062-wild-matching-stability/WildRamseyUniversalAmalgam.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyUniversalAmalgam.sparse_amalgam
+    file: p062-wild-matching-stability/WildRamseyUniversalAmalgam.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyUniversalAudit.diamond_not_u2
+    file: p062-wild-matching-stability/WildRamseyUniversalAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyUniversalAudit.diamond_apex
+    file: p062-wild-matching-stability/WildRamseyUniversalAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyUniversalAudit.diamond_immune
+    file: p062-wild-matching-stability/WildRamseyUniversalAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyUniversalAudit.chain_amalgam
+    file: p062-wild-matching-stability/WildRamseyUniversalAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyUniversalAudit.nonuniversal_role_excluded
+    file: p062-wild-matching-stability/WildRamseyUniversalAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1SharpFourDegree.degree_four_any_field
+    file: p036-rank5-squarezero/RankFiveQ1SharpFourDegree.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1SemisimpleDegree.original_semisimple_degree_three
+    file: p036-rank5-squarezero/RankFiveQ1SemisimpleDegree.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1SemisimpleSeed.exceptional_root
+    file: p036-rank5-squarezero/RankFiveQ1SemisimpleSeed.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1IdempotentRepeated.normalized_repeated_three_idempotent
+    file: p036-rank5-squarezero/RankFiveQ1IdempotentRepeated.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1IdempotentDistinct.normalized_distinct_three_idempotent
+    file: p036-rank5-squarezero/RankFiveQ1IdempotentDistinct.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1IdempotentD0.sharp_three_words
+    file: p036-rank5-squarezero/RankFiveQ1IdempotentD0.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1IdempotentDistinctOriented.oriented
+    file: p036-rank5-squarezero/RankFiveQ1IdempotentDistinctOriented.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1IdempotentWitness.idempotent
+    file: p036-rank5-squarezero/RankFiveQ1IdempotentWitness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1IdempotentWitness.witness_conditions
+    file: p036-rank5-squarezero/RankFiveQ1IdempotentWitness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.splitting_inter
+    file: p059-abelian-cayley/CayleySplitting.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.splitting_union
+    file: p059-abelian-cayley/CayleySplitting.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.splitting_generates
+    file: p059-abelian-cayley/CayleySplitting.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.conjecture_false
+    file: p070-connected-six/threshold2008/Conjectures/ConnectedEdgePartitions.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.conjecture_false_all
+    file: p070-connected-six/threshold2008/Conjectures/ConnectedEdgePartitions.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridLift.edgeLift_spec
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridLift.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridLift.same_fiber_close
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridLift.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridLift.rowLift_hit
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridLift.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridLift.rowLift_step
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridLift.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridLift.finite_grid_obstruction
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridLift.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridAffine.l1_axes
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridAffine.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridAffine.axes_zero
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridAffine.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridAffine.axes_neg
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridAffine.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridAffine.axisPath_zero
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridAffine.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridAffine.axisPath_end
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridAffine.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridAffine.axisPath_norm
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridAffine.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridAffine.axisPath_step
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridAffine.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridAffine.axisPath_end_ne
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridAffine.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridAffine.blend_zero
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridAffine.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridAffine.blend_one
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridAffine.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridAffine.blend_same
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridAffine.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridAffine.blend_nonneg
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridAffine.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridAffine.blend_norm
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridAffine.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridAffine.blend_horiz
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridAffine.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridAffine.blend_vert
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridAffine.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridAffine.self_neg_l1
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridAffine.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridNoGo.no_positive_orbit_orthant
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridNoGo.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridNoGo.no_two_sided_coding_with_mesh
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridNoGo.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridOriginal.reciprocalMesh_pos
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridOriginal.reciprocalMesh_le_one
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridOriginal.reciprocalMesh_tendsto
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridOriginal.no_two_sided_vector_code
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridOriginal.no_two_sided_list_coding
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridAudit.oneColumnCoding
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridAudit.one_column_forward
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridAudit.one_column_reverse
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.GridAudit.one_column_full_coding
+    file: first-nonzero-half-code/grid-nogo-435/HLOrbitGridAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

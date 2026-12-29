@@ -4867,6 +4867,27 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: P10SharpField.every_field_sharp10
+    file: p036-rank5-squarezero/q0-native-435/P10SharpFieldResult.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: field13_actual_q2
+    file: p036-rank5-squarezero/q0-native-435/P10SharpFieldAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: field5_actual_q3
+    file: p036-rank5-squarezero/q0-native-435/P10SharpFieldAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

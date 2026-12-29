@@ -43,3 +43,13 @@ P10SharpWitnessGeneration
 P10SharpWitnessRank
 P10SharpWitnessRecurrence
 P10SharpWitnessAudit
+P10SharpFieldTable
+P10SharpFieldGenCore
+P10SharpFieldSeedValues
+P10SharpFieldGenTable
+P10SharpFieldGeneration
+P10SharpFieldRank
+P10SharpFieldOrbit2
+P10SharpFieldOrbit3
+P10SharpFieldResult
+P10SharpFieldAudit

@@ -159,3 +159,7 @@ P036F3SplitDimAudit
 P036F3SingleZeroTransfer
 P036F3SingleZeroOriginal
 P036F3SingleZeroAudit
+P036F3SplitFullAlgebra
+P036F3SplitFullOriginal
+P036F3SplitFullWitness
+P036F3SplitFullAudit

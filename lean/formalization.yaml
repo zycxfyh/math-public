@@ -5238,6 +5238,27 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: P036F3SplitNine.actual_split_exact_nine
+    file: p036-rank5-squarezero/q0-native-435/P036F3SplitNineExact.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P036F3SplitNine.exact9
+    file: p036-rank5-squarezero/q0-native-435/P036F3SplitNineExact.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P036F3SplitNine.no_plenary8
+    file: p036-rank5-squarezero/q0-native-435/P036F3SplitNineExact.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

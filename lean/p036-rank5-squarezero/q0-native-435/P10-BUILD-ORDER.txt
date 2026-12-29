@@ -140,3 +140,9 @@ P036F3EpsilonLiteralEight
 P036F3EpsilonOriginalEight
 P036F3EpsilonLower
 P036F3EpsilonAudit
+P036F3SplitNineTable
+P036F3SplitNineGeneration
+P036F3SplitNineRank
+P036F3SplitNineOrbit
+P036F3SplitNineExact
+P036F3SplitNineAudit

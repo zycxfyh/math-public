@@ -1,0 +1,193 @@
+{
+  "scope": "A concrete six-dimensional ZMod3 example (V=F3 \u00d7 (F3 \u00d7 (Fin 4 \u2192 F3)), square-zero stable W dimension four) has the actual original Conditions, a weight-one idempotent, chosen split principal defect row X\u00b2\u22121, exact principal rank five and least literal plenary recurrence index nine. An actual affine-fourth-difference identity proves upper nine; a combination of five linear observations of four actual weight-one inputs vanishes at indices <8 and equals 2 at index8, ruling out any common monic recurrence of index8 or less. Thus the optimal universal bound for the specified original idempotent F3 class is now between nine and fourteen, not proved exact; the different fixed repeated-epsilon row sharp8 remains valid. Not unrestricted Q9.3/Q5.13 or all split-row sharpness.",
+  "terminal": "P036F3SplitNine.actual_split_exact_nine",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "source_archive_sha256": "aa68459d410359d256e8ca2f9b1dc75735737a67204d8c9431319f97e280c813",
+  "full_archive_sha256": "a92e8bf53fb5e2a2e114a852d96de37da1b34734c2553982208e07a0303ce13c",
+  "original_receipt_sha256": "57593c54bf2c162cdb0f969735e6cbcc8168d9de5a1140158674f1affed16460",
+  "source_manifest_sha256": "71aa97862f3404e291d21f52ab1a62f8bab9a96d12f339f8e45c4d2ab9ad8727",
+  "full_manifest_sha256": "98d042692fc510c8d313d57df9fa0234f827e0c86922044e004a19733875b4bc",
+  "accepted_modules": [
+    {
+      "module": "P036F3SplitNineAudit",
+      "attempt": "attempt1",
+      "exit": 0,
+      "wall_s": 1.804,
+      "sampled_peak_kib": 2049308,
+      "peak_kib": 2064172,
+      "min_available_kib": 9281604,
+      "stop": "",
+      "source_sha256": "b9275f39c3d6b345cb2440436c05fb1bd4764544f479c8c3c66c2ebbd5c22f97",
+      "log_sha256": "5cf03f295e6805a3965be79bc4a178c8271a358665488b76418a91410ea275f8",
+      "object_sha256": "79239c93f3cb40e7096454afe85ca7ed49bfaa3e51d5545e62bf1716eb5d3aee"
+    },
+    {
+      "module": "P036F3SplitNineExact",
+      "attempt": "attempt2",
+      "exit": 0,
+      "wall_s": 5.21,
+      "sampled_peak_kib": 2138600,
+      "peak_kib": 2142892,
+      "min_available_kib": 9205320,
+      "stop": "",
+      "source_sha256": "f1aac419dde3d59da4317fb9f25175363b6eb65dae86be24c337c330e90d1561",
+      "log_sha256": "2efefaa3e17bf18401ba416e72a64b2fcf1a2649f0560146db0f9f3b0aa2c326",
+      "object_sha256": "89fa4c65f7c4fb0f7a0ececbe5445be0a08058b15ccbdb8e289693277d9ab883"
+    },
+    {
+      "module": "P036F3SplitNineGeneration",
+      "attempt": "attempt1",
+      "exit": 0,
+      "wall_s": 3.211,
+      "sampled_peak_kib": 2081560,
+      "peak_kib": 2090256,
+      "min_available_kib": 9256372,
+      "stop": "",
+      "source_sha256": "ca0946a018f790aafed6d7e6a35b5500bc2aac23c40e89333322fb62e2cd4554",
+      "log_sha256": "460dcfd4325a0a62928dce9d2bf0a00e67f5bc58b9f0df72c7e7e84cff6b1a4d",
+      "object_sha256": "3f42051ff88efcf008b23b967f71ef516d69bb4591b92b8ca12802bfdf64a983"
+    },
+    {
+      "module": "P036F3SplitNineOrbit",
+      "attempt": "attempt2",
+      "exit": 0,
+      "wall_s": 5.611,
+      "sampled_peak_kib": 2110408,
+      "peak_kib": 2123128,
+      "min_available_kib": 9220780,
+      "stop": "",
+      "source_sha256": "1da864b6ca66592e4b2e8e5f9ff446014cb771202ef2c597e1ed04f90ec178ce",
+      "log_sha256": "0bd659fa6bede45bde21725058edaf1ff721fb0514c2881a8a59d5476e0447cb",
+      "object_sha256": "685e1599c1df5b2397d7faffed54161ccef6cee8c2d70fa2a2d2389e3a320615"
+    },
+    {
+      "module": "P036F3SplitNineRank",
+      "attempt": "attempt4",
+      "exit": 0,
+      "wall_s": 9.419,
+      "sampled_peak_kib": 2127404,
+      "peak_kib": 2130588,
+      "min_available_kib": 9200076,
+      "stop": "",
+      "source_sha256": "ad00b2704f3f70e011f8d7b49139c90ce8722673fe6c581e3e27033c8240e835",
+      "log_sha256": "835a0a3b251691f6e4426cc94a789f1523cfcf0a6f1dac5fc357a96706a62d95",
+      "object_sha256": "db6db578746d60f4aa45f118f5a30d72979df053e678457ee73bb5a7b6c39405"
+    },
+    {
+      "module": "P036F3SplitNineTable",
+      "attempt": "attempt1",
+      "exit": 0,
+      "wall_s": 6.412,
+      "sampled_peak_kib": 2076836,
+      "peak_kib": 2086052,
+      "min_available_kib": 9277280,
+      "stop": "",
+      "source_sha256": "bc741097fdd4189237a9630a6161ef9e452e99cca4d93b22dc6dfad4f366751f",
+      "log_sha256": "fb4183f67d446987690f1997656ec7bdbd4126e45039c32bd190b76937fcf3bb",
+      "object_sha256": "25f9f74ed576826cbedd8da9768fbaa3a803590a18f3a8801766a4c4a33b5c8d"
+    }
+  ],
+  "restored_dependencies": {
+    "Q0NativeUpper.lean": "166518f4236ac321474df5febe281578f8583938dea1ac7a91996510fce71a2a",
+    "Q0NativeUpper.olean": "913264d2329a18d2be51bd097d6b0fd8567d1e4def82df0b4e097831a9eacc0a"
+  },
+  "accepted_axiom_reports": 29,
+  "unique_declarations": 20,
+  "independent_audit": {
+    "reports": 20,
+    "log_sha256": "5cf03f295e6805a3965be79bc4a178c8271a358665488b76418a91410ea275f8"
+  },
+  "rejected_diagnostics": [
+    {
+      "module": "P036F3SplitNineExact",
+      "attempt": "attempt1",
+      "exit": 1,
+      "wall_s": 3.408,
+      "sampled_peak_kib": 2101364,
+      "peak_kib": 2108048,
+      "min_available_kib": 9233300,
+      "stop": "",
+      "source_sha256": "05778f723b997d5493d99e8055ae9d2c8fb62b9a2b178ac940a20f7c99e19f59",
+      "log_sha256": "9359e0f3600d25f722c99e7204026f44e33199554a06424e13414363fb90c089",
+      "object_sha256": null
+    },
+    {
+      "module": "P036F3SplitNineOrbit",
+      "attempt": "attempt1",
+      "exit": 1,
+      "wall_s": 5.823,
+      "sampled_peak_kib": 2108836,
+      "peak_kib": 2108660,
+      "min_available_kib": 9233948,
+      "stop": "",
+      "source_sha256": "6cc2afe9998117ae5f2ccd3dca5e8c8045c142f82665841c674e93f8a18c959a",
+      "log_sha256": "2762cf6040823a9b04f446b52a57ada0845d1056dccab05f4fddd66b611c7a68",
+      "object_sha256": null
+    },
+    {
+      "module": "P036F3SplitNineRank",
+      "attempt": "attempt1",
+      "exit": 1,
+      "wall_s": 9.622,
+      "sampled_peak_kib": 2127528,
+      "peak_kib": 2127272,
+      "min_available_kib": 9217828,
+      "stop": "",
+      "source_sha256": "8931aede16d7e77e23937f72d584876888799c1e041b60ffe52129f6a8baffd5",
+      "log_sha256": "a122add8193b6b1a8939674bfc7a0a35192b4dee6ce652c6a6b555c3d126af29",
+      "object_sha256": null
+    },
+    {
+      "module": "P036F3SplitNineRank",
+      "attempt": "attempt2",
+      "exit": 1,
+      "wall_s": 9.821,
+      "sampled_peak_kib": 2117784,
+      "peak_kib": 2119820,
+      "min_available_kib": 9220616,
+      "stop": "",
+      "source_sha256": "7f817070fcf6c492947493fe61f9597ccf98988945105b89f61188f1fc99b2d1",
+      "log_sha256": "7fc05289434cbe71b5823527248bcacb2a16283682b90642f682a1d2436553a9",
+      "object_sha256": null
+    },
+    {
+      "module": "P036F3SplitNineRank",
+      "attempt": "attempt3",
+      "exit": 1,
+      "wall_s": 9.621,
+      "sampled_peak_kib": 2127564,
+      "peak_kib": 2127324,
+      "min_available_kib": 9212136,
+      "stop": "",
+      "source_sha256": "72ccb11abc34b2ac270256f60a7645bc30ce6e568e48f824d1e7479c20198635",
+      "log_sha256": "49bd3556165000e3c59a3e30f17acb251d80c742e7ed6af9be474878dfab4cb0",
+      "object_sha256": null
+    }
+  ],
+  "intentional_false_control": {
+    "module": "P036F3SplitNineRed",
+    "attempt": "attempt1",
+    "exit": 1,
+    "wall_s": 1.604,
+    "sampled_peak_kib": 2033932,
+    "peak_kib": 2049664,
+    "min_available_kib": 9295240,
+    "stop": "",
+    "source_sha256": "0476432b20d7f440f427351944e5b0d57cecedef3bd69edbc982fef053ad60e6",
+    "log_sha256": "deae642fa8f3e0068bcc07bab0e33265dba70a140dcba239cc87dc89046735be",
+    "object_sha256": null
+  },
+  "build_order": [
+    "P036F3SplitNineTable",
+    "P036F3SplitNineGeneration",
+    "P036F3SplitNineRank",
+    "P036F3SplitNineOrbit",
+    "P036F3SplitNineExact",
+    "P036F3SplitNineAudit"
+  ],
+  "source_projection": "Six actual accepted source modules, unchanged bytes; historical UNCOMPILED draft comments superseded by actual native acceptance. Source and accepted actual objects/receipt preserved; no raw logs, red code or private objects projected. One prior Q0NativeUpper source/object pair matches earlier immutable public verification and actual full archive, no old rebuild."
+}

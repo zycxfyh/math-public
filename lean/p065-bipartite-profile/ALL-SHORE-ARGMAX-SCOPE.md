@@ -1,0 +1,15 @@
+# All-size global shore argmax at p >= 5/2
+
+Lean 4.35.0 (eb6cafb7290e8bd5f2937522d8d804f58f02bafc), Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. This is a new consequence of the already verified exact all-shore score and actual generic bisection, not a replay of either proof.
+
+For integers k >= 3 and m >= 2 and real p >= 5/2, define F(x)=[x(m-x)]^p and B_s(b) as the balanced s-coordinate quota score. Let h=floor(m/2), l=floor(k/2). In the outer block r=0 find the last integer j_0 in [h,m] with B_k(j_0)<=F(j_0). For each r=1,...,l-1 find the last integer j_r in [0,m] with B_(k-r)(j_r)<=B_(r+1)(m-j_r). In both cases j_r<m. The smaller-shore candidate set consists of r*m+j_r and r*m+j_r+1 for these l blocks, with l*m+h added if k is odd. Its cardinality is at most k.
+
+The native minimumValue and maximumValue functions have exactly the following relationship: the maximum c is positive and is attained on the candidate set; a shore a (0<=a<=km) has minimumValue=some c iff min(a,km-a) lies in this candidate set and its verified allShoreScore equals c. Every tie is retained. For an actual bipartite graph represented on Fin a + Fin(km-a) as a subgraph of the complete bipartite graph, every balanced partition has norm >= c^(1/p) iff the graph is the complete bipartite graph and the shore satisfies this exact criterion. At m=1 the separate true zero theorem applies to all subgraphs, with no completeness requirement.
+
+Actual native midpoint-test count of the reused bracketSearch calls, plus twice the candidate cardinality, is bounded by floor(k/2)*d+2*k whenever m<=2^d. This permits one minimum-score comparison and one maximum-scan comparison per candidate. This is an exact real arithmetic/comparison model, not bit complexity, measured runtime, or an executable oracle for arbitrary real comparisons. No arbitrary-real computability or triangle-free graph theorem is asserted.
+
+The independent import proves k=5,m=8,p=3 has unique shore a=20 and value 2414, rejects restricting to the outer and first proper interior blocks, verifies the odd-m B_2 final equality countercontrol, and proves all odd shores optimal and all pure even shores nonoptimal for m=2, any k>=3, p>=5/2.
+
+Prior source group P065-bipartite-profile: original Li et al. arXiv:2612.40887v1 Problem 1.5 and Theorem 1.7 (triangle-free reduction only under its sufficiently large exponent and size hypotheses). Prior separate k=3,p>=3 finite theorem 9f470dc2b3a95d6a3367e70ab9db2c97a5f6d0f0, prior all-k sufficiently-large-size and saturation results. This delta handles all finite sizes and k>=3 over the stated exponent range, with all extrema and comparison budget. The earlier accepted all-shore five-halves exact-score archive and saturation archive are the mathematical prerequisites; no previously denied terminal or other owner's object is used.
+
+Terminal: SparsePartition.RealPower.all_shore_global_argmax; graph consumer shoreArgmax_original_graph; zero-size case shoreArgmax_unit_m; comparison bound shoreSearchTotal_comparison_bound. Four accepted modules and separate independent import axiom reports use only propext, Classical.choice, Quot.sound.

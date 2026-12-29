@@ -6272,6 +6272,181 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: SparsePartition.RealPower.allShore_balanced_strict
+    file: p065-bipartite-profile/ProfileAllShoreCross.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.allShore_outer_strict
+    file: p065-bipartite-profile/ProfileAllShoreCross.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.allShore_balanced_weak
+    file: p065-bipartite-profile/ProfileAllShoreCross.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.allShore_B_end_pos
+    file: p065-bipartite-profile/ProfileAllShoreCross.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.allShore_outer_half
+    file: p065-bipartite-profile/ProfileAllShoreCross.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.allShore_cross_local
+    file: p065-bipartite-profile/ProfileAllShoreCross.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.shoreBlock_value
+    file: p065-bipartite-profile/ProfileAllShoreBlock.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.shoreBlock_cross_of_adjacent
+    file: p065-bipartite-profile/ProfileAllShoreBlock.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.shoreBlock_search_correct
+    file: p065-bipartite-profile/ProfileAllShoreBlock.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.shoreBlock_search_steps
+    file: p065-bipartite-profile/ProfileAllShoreBlock.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.shoreBlock_local
+    file: p065-bipartite-profile/ProfileAllShoreBlock.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.shoreCandidates_card
+    file: p065-bipartite-profile/ProfileAllShoreArgmax.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.shoreCandidates_half
+    file: p065-bipartite-profile/ProfileAllShoreArgmax.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.shoreCandidates_cover
+    file: p065-bipartite-profile/ProfileAllShoreArgmax.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.shoreArgmax_from_cross
+    file: p065-bipartite-profile/ProfileAllShoreArgmax.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.shoreArgmax_original_graph
+    file: p065-bipartite-profile/ProfileAllShoreArgmax.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.shoreSearchTotal_bound
+    file: p065-bipartite-profile/ProfileAllShoreArgmax.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.shoreSearchTotal_comparison_bound
+    file: p065-bipartite-profile/ProfileAllShoreArgmax.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.all_shore_global_argmax
+    file: p065-bipartite-profile/ProfileAllShoreArgmax.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.shoreArgmax_unit_m
+    file: p065-bipartite-profile/ProfileAllShoreArgmax.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.allShore_audit_five_eight_global
+    file: p065-bipartite-profile/IndependentAllShoreArgmaxAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.reject_allShore_only_outer_or_first_inner
+    file: p065-bipartite-profile/IndependentAllShoreArgmaxAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.allShore_audit_odd_last_step
+    file: p065-bipartite-profile/IndependentAllShoreArgmaxAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.sizeTwo_shore_score
+    file: p065-bipartite-profile/IndependentAllShoreArgmaxAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.allShore_audit_two_many_ties
+    file: p065-bipartite-profile/IndependentAllShoreArgmaxAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

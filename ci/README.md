@@ -1,0 +1,50 @@
+# Lean checks on GitHub
+
+The [Lean proof replay workflow](../.github/workflows/lean.yml) checks the
+prospective merge on pull requests. It reads repository contents with a
+read-only token and does not retain checkout credentials. Jobs run on fresh
+GitHub-hosted Ubuntu VMs. The heavy entry point refuses local execution.
+
+## What runs
+
+- Every PR verifies current source checksums and reads the main results in
+  [the catalogue](../lean/formalization.yaml). Documentation outside the proof
+  and CI trees needs no Lean job.
+- Changes inside a proof directory select that group. Height-three changes
+  also select height four. The two P070 threshold trees use separate VMs
+  because they have overlapping names. Changes to CI or shared metadata
+  select every group.
+- From **Actions → Lean proof replay → Run workflow**, leave the input at
+  `all` or enter a directory relative to `lean/`, such as `erdos962-finite`
+  or `p070-connected-six/threshold1204`. A new PR revision supersedes the
+  previous run.
+
+## What a successful job establishes
+
+Each VM verifies a pinned Lean release archive and compiler commit, obtains
+the pinned Mathlib sources and the needed official cache entries, and compiles
+the repository modules serially in a fresh directory. For P059 it compares
+two copies of Mathlib sources against the upstream revision. The Hughes and
+Wang–Wu jobs compile the reachable prerequisites from their pinned projects.
+The script resolves source imports directly and leaves the published replay
+scripts and evidence unchanged.
+
+A separate Lean file imports the listed modules and checks each declared name
+and its axiom set. In the metadata only, a missing value under `axioms` means
+an empty set and `choice` abbreviates `Classical.choice`. Lean must report
+the exact expected set, contained in `propext`, `Classical.choice` and
+`Quot.sound`.
+
+The final step calls `leanexport` with those explicit declarations, then
+`leanchecker --from-export` on their dependency closure. This uses Lean's
+own kernel. It checks the formal statements recorded in the catalogue.
+Mathematical scope, correspondence with the papers and originality require
+separate review. Job summaries show the group, counts and export size.
+
+## Lightweight tests
+
+With Python 3.11 or later and PyYAML, use `python -B -m unittest discover -s ci`
+and `python -B ci/catalog.py` from the repository root. Neither command starts
+Lean. When adding an independent proof group, include current source checksums,
+a pinned toolchain and main results. Add new upstream revisions to
+[toolchain.py](toolchain.py) and verify the corresponding release digests.

@@ -1,0 +1,141 @@
+"""Select isolated proof trees, verify published checksums and read main results."""
+from dataclasses import dataclass, field
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+LEAN = ROOT / "lean"
+AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+COPIES = "native-mathlib-cache-source"
+NCI3, NCI4 = "nci-height3", "nci-height4"
+HUGHES = "hughes-normal65-onset"
+WANG = "wang-wu-ore-trees"
+MANIFESTS = {"SHA256SUMS", "SHA256SUMS.txt", "SOURCE-SHA256SUMS.txt",
+             "COMBINED-SOURCE-SHA256SUMS", "ANALYTIC-SHA256SUMS", "REALPOWER-SHA256SUMS"}
+
+
+@dataclass
+class Group:
+    name: str
+    files: dict[str, Path] = field(default_factory=dict)
+    results: dict[str, frozenset[str]] = field(default_factory=dict)
+    imports: set[str] = field(default_factory=set)
+    copies: list[Path] = field(default_factory=list)
+
+
+def tree(path):
+    parts = path.relative_to(LEAN).parts
+    # The two P070 derivatives intentionally reuse module and declaration names.
+    depth = 2 if len(parts) > 1 and parts[1].startswith("threshold") else 1
+    name = "/".join(parts[:depth])
+    if not re.fullmatch(r"[a-z0-9-]+(?:/threshold[0-9]+)?", name):
+        raise ValueError(f"Unexpected proof tree {name}")
+    return name
+
+
+def catalog():
+    groups = {}
+    index = {}
+    covered = set()
+    for f in sorted(LEAN.rglob("*")):
+        if ".lake" in f.parts or not f.is_file():
+            continue
+        if f.name in MANIFESTS:
+            for line in f.read_text(encoding="utf-8-sig").splitlines():
+                if not line.strip():
+                    continue
+                digest, filename = line.split(maxsplit=1)
+                source = (f.parent / filename.lstrip("*")).resolve()
+                if not source.is_relative_to(LEAN) or sha256(source.read_bytes()).hexdigest() != digest:
+                    raise ValueError(f"Checksum mismatch in {f.name} for {filename}")
+                covered.add(source)
+        if f.suffix != ".lean":
+            continue
+        name = tree(f)
+        g = groups.setdefault(name, Group(name))
+        rel = f.relative_to(LEAN / name)
+        if rel.parts[0] == COPIES:
+            g.copies.append(f)
+            continue
+        if rel.parts[0] in ("n6", "proof"):
+            rel = Path(*rel.parts[1:])
+        module = ".".join(rel.with_suffix("").parts)
+        if module in g.files or not re.fullmatch(r"\w+(?:\.\w+)*", module):
+            raise ValueError(f"Invalid or duplicate module {f}")
+        g.files[module] = f
+        index[f.relative_to(LEAN).as_posix()] = (g, module)
+    missing = [p for g in groups.values() for p in [*g.files.values(), *g.copies] if p not in covered]
+    if missing:
+        raise ValueError(f"Lean sources missing from current checksums: {missing[:5]}")
+
+    rows = yaml.safe_load((LEAN / "formalization.yaml").read_text(encoding="utf8"))["status"]["main_results"]
+    for row in rows:
+        g, module = index[row["file"]]
+        name = row["declaration"]
+        # A legacy empty YAML field is accepted only if Lean also reports no axioms.
+        # Some historical rows abbreviate Classical.choice. Only translate
+        # metadata. The consumer must still print fully qualified axiom names.
+        axioms = frozenset("Classical.choice" if a == "choice" else a for a in row["axioms"] or [])
+        if (name in g.results or not re.fullmatch(r"\w+(?:\.\w+)*", name)
+                or row["sorry_count"] != 0 or not axioms <= AXIOMS):
+            raise ValueError(f"Invalid result {name} in {g.name}")
+        g.results[name] = axioms
+        g.imports.add(module)
+    if not groups or any(not g.results for g in groups.values()):
+        raise ValueError("Every group must have explicit checker targets")
+    return groups
+
+
+def select(groups, changed):
+    chosen = set()
+    for path in changed:
+        if path.startswith("ci/") or path == ".github/workflows/lean.yml":
+            return set(groups)
+        if not path.startswith("lean/"):
+            continue
+        # Treat unknown, removed or shared files conservatively.
+        if path.count("/") < 2:
+            return set(groups)
+        name = tree(ROOT / path)
+        if name not in groups:
+            return set(groups)
+        chosen.add(name)
+    if NCI3 in chosen:
+        chosen.add(NCI4)
+    return chosen
+
+
+def plan(groups):
+    if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
+        base = os.environ["BASE_SHA"]
+        if not re.fullmatch("[0-9a-f]{40}", base):
+            raise ValueError("Missing PR base")
+        delta = subprocess.check_output(["git", "diff", "--name-only", "-z", "--no-renames",
+                                         base, "HEAD"], cwd=ROOT)
+        chosen = select(groups, delta.decode("utf8").split("\0"))
+    else:
+        target = os.environ.get("PROOF_GROUP") or "all"
+        chosen = set(groups) if target == "all" else {target}
+        if not chosen <= groups.keys():
+            raise ValueError("Choose all or a proof tree listed by the plan")
+    # Give both the small controls and long-running proof trees an early slot.
+    order = sorted(chosen, key=lambda name: (name not in {NCI3, "p077-pfree-without-integers"},
+                                             -len(groups[name].files), name))
+    print(f"Verified {sum(len(g.files) + len(g.copies) for g in groups.values())} sources, "
+          f"{sum(len(g.results) for g in groups.values())} declarations across {len(groups)} groups")
+    for name in order:
+        print(f"{name} ({len(groups[name].files)} modules, {len(groups[name].results)} results)")
+    if "GITHUB_OUTPUT" in os.environ:
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as output:
+            print("groups=" + json.dumps(order), file=output)
+
+
+if __name__ == "__main__":
+    plan(catalog())

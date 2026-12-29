@@ -154,3 +154,27 @@ Qualified increment archives and actual receipt hashes (SHA-256):
 - bipartite-high-sharp: 7 new source/object pairs, 13 accepted axiom reports, 19.300 s successful native compilation, peak 2519756 KiB; full `dbffbbfa203efd87b6a38b0266e394bfadc50720156d391b014e899a597e024a`; source `102e659e93111505421e11c348ff20aa2506c05dc1ea234f98b6cbb401d7533b`; receipt `2b0a8a6f9121c6b5239755dc861c493f1b244a50b0459c317098acc80694ebde`.
 - bipartite-greg-basis: 13 new source/object pairs, 45 accepted axiom reports, 31.853 s successful native compilation, peak 2539820 KiB; full `a437776bc10a58a5864a015d28d4c48fa6dfd324e9fc7f3ab58460de6cbb933c`; source `013587725b79f8725a29147725d109033c71065ca48f49334400ec5fbc7c7768`; receipt `1d5fa04dbbe0f497343ab6c9373f4f99ffdaeae749cdac0bde1740f178d1c7da`.
 - Combined 901-module public source manifest `06fcee00dce1bb9cf46227f10f568a709c87766670e557d64a31758d2852c281`; all old source bytes preserved.
+
+## Restricted four-arm exact classification
+
+Restricted original finite native 13-vertex graphs with four distinct marked singleton roots, each a leaf with degree-two neighbor. Original Mathlib admissibility and edge-minimality with >4 high vertices imply a unique root-fixed canonical pairing. Pairing cardinality 3, all three realized with five high vertices and nonbipartite, and a single class up to root permutation. This is not the classification of all 13-vertex minimum counterexamples. Three distinct-pair forbidden iso controls, three nonbipartite and one pairing count controls. 18 standard independent audit reports.
+
+All modules were actually kernel checked at the exact pin above. Historical comments saying candidate/uncompiled describe their initial state only.
+
+Actual six new accepted sources, 756 inherited object/source bindings, no old module rebuilt. 18 standard/subset reports, successful 16.455 s. Source SHA 02c5201166280fc65bdc47d747ba9d15af929b0be4ae708e57c2da73c45d093f; full SHA ebfd5c755599295392eaaf3271bf9c18bdd828516521369ea6420ce1640778d1; original receipt SHA 1daa5b945f73ff9ffbce737054ec82c0c1da91798042c1cf2a853185b44acc89; independent audit SHA 0d0334d11a2f2dce76dc276cb7efc59990a7c6918319b5ac0c87c2f2b126d91f; source manifest be1730733121187253e4503cff7c56d54e1be06ff6b0936a8652f22813cfad0f; full manifest 2fdf365d2fe6493b2aba042951aff63120883934e2c2fbe5deb0ce6dfe54597d.
+
+## Partial development: reduced-single-chord
+
+Graph-independent exact reduced-mate structural lemma on Fin (2*m+1). Given mate involution excluding deletion vertex, path-step-or-same-parity and actual opposite-parity chord noninterlacing, explicit path-only or a single actual even-even spanning chord replacement exists. Not yet the arbitrary graph extraction, offpath common-pair paths, disjoint lifting or bound on actual extra edges. Three positive and one forbidden interlacing control. 17 standard axiom reports incl arithmetic and independent audit.
+
+All modules were actually kernel checked at the exact pin above. Historical comments saying candidate/uncompiled describe their initial state only.
+
+Actual six new accepted sources, 0 inherited object/source bindings, no old module rebuilt. 17 standard/subset reports, successful 12.898 s. Source SHA cc80ab6581f0b8df387ab70a4047d79097fb2d31f54f248f74d6bf6ee515e8ae; full SHA b83d64cb501387e247ee3c263992e7a61efd955adc3bc48a1f5e92a48097a0d1; original receipt SHA fce565cd149e354586d824be007e6e186439227fae6010db4ece12394e32d2ec; independent audit SHA 11a6df49c8839b07a0c16f9f68fbd33be78539da1e87931ff22f0afa01245159; source manifest 46564ae00791a0cda4b853de419fe1e5494a4daecd66d352185039454ae9ab92; full manifest 156c8a5c6f59c6c49f8608d652dd693753884469cee56d658ca768265aa9f175.
+
+## Partial development: shared-boundary-compression-lift
+
+Actual generic native graph bridge. Unique near-perfect matching pair yields even alternating path and shared complement involution; component endpoint pairing and compression of any third original root matching; lift of any compatible replacement using actual component-closed selected union, common complement restored. Parity/noninterlacing of compressed mates and edge-count theorem remain open obligations; no final dense bound or n13 global high bound claim.
+
+Actual six new accepted sources, 734 inherited object/source bindings, no old module rebuilt. 23 standard/subset reports, successful 14.138 s. Source SHA 433c83402042727da1e931f2e497e20053488672eff1dc37f4d3193861dda08a; full SHA ee4706de818c634f9a9ea48fdc9c0b4073f9d098699c8ad0bfc9bb35d1ce91a6; original receipt SHA b82a9143dea326b9bbd86ca825dbbf39c7a2da27f0e1002adaa543036bcd6d2d; independent audit SHA 7a6453d673afc4cbd0da056e0a27680f6ab2d51524bbd487e75f35a1c09655be; source manifest 3a46a93f7d2d4979d403c2c720cef442cb4c2a00edf4cb26fb283f07848db2c8; full manifest 5d6d06ea188c449f75980fefc85dd6a46dd5d30948d5a4b171d1ad5f86479160.
+
+The 919-source combined manifest SHA ea309d34420e039c5bff8a569624a7f1487ad278f7527b5241de41fce987d063 preserves the old 901 exact sources. The final restricted classification is distinct from the 12 additional partial development modules. No full dense bound, general h13 classification or public fresh replay is asserted.

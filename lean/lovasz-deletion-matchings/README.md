@@ -21,7 +21,7 @@ modules and 603 are the newly verified proof-closure modules. Shared
 proof dependencies are included once. Further verified increments add 31
 strong small-order modules, 132 minimum-thirteen modules, and three
 sharp-count/nonisomorphism modules, for 871 unique public modules. A further 10+7+13 verified bipartite
-structure, exact high-count and original basis modules give 901 total. The driver checks the exact Mathlib
+structure, exact high-count and original basis modules give 901 total. Six complete four-marked-leaf-arm classification modules and twelve partial reduced-mate/boundary-compression development modules give 919 total. The driver checks the exact Mathlib
 pin and source digests, then compiles the native modules with a
 single Lean process per module. The earlier qualification used
 separately compiled base objects; this driver requalifies those

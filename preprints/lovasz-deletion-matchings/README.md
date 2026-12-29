@@ -85,3 +85,13 @@ For arbitrary finite bipartite simple G with t>0 deletion tests of size at most 
 - [Small counterexamples and rooted bases for vertex-deletion perfect matchings, v0.2 (PDF)](v0.2/paper.pdf) · [version and sources](v0.2/VERSION.md).
 
 - [Sharp degree bounds and tree structure for bipartite singleton-deletion perfect matchings, v0.1 (PDF)](bipartite-v0.1/paper.pdf) · [version and sources](bipartite-v0.1/VERSION.md).
+
+## Exact four-marked-leaf-arm classification at order thirteen
+
+For any 13-vertex finite simple graph with four distinct marked singleton roots, every root a leaf whose unique neighbour has degree two, actual complement perfect matchings and original edge-minimality, and more than four high-degree vertices, the unique fixed-root isomorphism signature is a pairing of the four labels. There are exactly three pairings, all three realized by native nonbipartite graphs with exactly five high-degree vertices, and these constitute a single class up to root permutation. This is a complete result only for this leaf-arm subclass, not a classification of all thirteen-vertex minimum counterexamples.
+
+- [Original four-arm classification and root relabeling](../../lean/lovasz-deletion-matchings/LovaszThirteenArmAudit.lean), [actual realizations](../../lean/lovasz-deletion-matchings/LovaszThirteenArmRealize.lean).
+
+## Additional partial formal development (not a terminal dense bound)
+
+Six graph-independent reduced-mate modules verify a path-only or single even-even spanning chord replacement given the reduced-mate parity and noninterlacing hypotheses. Six native graph modules prove an alternating path, endpoint components, compression of third root matchings and conditional lifting of compatible replacements. Parity/noninterlacing transfer and the counting bridge remain open; no actual dense-edge upper bound or general h13 maximum follows yet. [Reduced mate](../../lean/lovasz-deletion-matchings/LovaszReducedSingleChord.lean), [native conditional lift](../../lean/lovasz-deletion-matchings/LovaszBoundaryLift.lean), [audit](../../lean/lovasz-deletion-matchings/LovaszBoundaryAudit.lean).

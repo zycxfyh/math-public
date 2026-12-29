@@ -1875,6 +1875,55 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: LovaszMin.ThirteenArmAudit.original_four_arm_classification
+    file: lovasz-deletion-matchings/LovaszThirteenArmAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LovaszMin.ThirteenArmAudit.one_unlabelled_class
+    file: lovasz-deletion-matchings/LovaszThirteenArmAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LovaszMin.ThirteenArmRealize.every_signature_realized
+    file: lovasz-deletion-matchings/LovaszThirteenArmRealize.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LovaszMin.ThirteenArmSignatures.pairing_count
+    file: lovasz-deletion-matchings/LovaszThirteenArmSignatures.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LovaszMin.ReducedIntervalMate.single_chord_replacement
+    file: lovasz-deletion-matchings/LovaszReducedSingleChord.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LovaszMin.BoundaryComponents.original_compressed_boundary
+    file: lovasz-deletion-matchings/LovaszBoundaryCompression.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LovaszMin.BoundaryComponents.lift_selected_components
+    file: lovasz-deletion-matchings/LovaszBoundaryLift.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

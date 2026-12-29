@@ -163,3 +163,7 @@ P036F3SplitFullAlgebra
 P036F3SplitFullOriginal
 P036F3SplitFullWitness
 P036F3SplitFullAudit
+P036F3SplitSmallDimLinear
+P036F3SplitSmallDimRecurrence
+P036F3SplitSmallDimOriginal
+P036F3SplitSmallDimAudit

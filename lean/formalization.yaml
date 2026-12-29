@@ -4062,6 +4062,41 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: RankFiveQ1IdempotentDegree.ambient_degree_three_idempotent_any_field
+    file: p036-rank5-squarezero/RankFiveQ1IdempotentDegree.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1IdempotentWords.original_three_words_idempotent_any_field
+    file: p036-rank5-squarezero/RankFiveQ1IdempotentWords.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1IdempotentWitness.exact_rank_five
+    file: p036-rank5-squarezero/RankFiveQ1IdempotentWitness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: IndependentQ1IdempotentAudit.witness_cubic
+    file: p036-rank5-squarezero/IndependentQ1IdempotentAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: IndependentQ1IdempotentAudit.witness_no_quadratic
+    file: p036-rank5-squarezero/IndependentQ1IdempotentAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

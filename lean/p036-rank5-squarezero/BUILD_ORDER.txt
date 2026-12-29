@@ -279,3 +279,15 @@ RankFiveQ1MinDistinctFinal.lean
 RankFiveQ1MinUniversalWords.lean
 RankFiveQ1MinUniversalDegree.lean
 IndependentQ1MinUniversalAudit.lean
+RankFiveQ1IdempotentWitness.lean
+RankFiveQ1IdempotentLower.lean
+RankFiveQ1IdempotentD0.lean
+RankFiveQ1IdempotentImage.lean
+RankFiveQ1IdempotentRepeated.lean
+RankFiveQ1IdempotentRestricted.lean
+RankFiveQ1IdempotentDistinctSource.lean
+RankFiveQ1IdempotentDistinctOriented.lean
+RankFiveQ1IdempotentDistinct.lean
+RankFiveQ1IdempotentWords.lean
+RankFiveQ1IdempotentDegree.lean
+IndependentQ1IdempotentAudit.lean

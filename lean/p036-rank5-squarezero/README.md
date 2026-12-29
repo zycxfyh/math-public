@@ -36,3 +36,5 @@ Seventeen exact native modules establish the conditional distinct-quadratic-root
 Six more exact native modules establish the conditional distinct-root unsquared-tail cubic limit, for 226 exact accepted native modules. Earlier universal sharp-four theorem and rational lower witness remain unchanged.
 
 Unified 55-module minimum-dimension increment (281 exact accepted native modules in total) proves cubic degree for dim W<=5 over arbitrary allowed fields, hence the minimum dimension for attaining quartic degree is six. No separate duplicate repeated-only source projection.
+
+Twelve-module idempotent-subclass increment (293 exact accepted native modules in total) proves sharp cubic degree for every allowed field and arbitrary W dimension when a weight-one idempotent exists. The earlier broad-class quartic lower remains unchanged.

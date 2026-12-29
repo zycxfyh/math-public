@@ -5063,6 +5063,27 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: P036F3Epsilon.original_eps_row_eight
+    file: p036-rank5-squarezero/q0-native-435/P036F3EpsilonOriginalEight.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P036F3Epsilon.witness_repeated_epsilon
+    file: p036-rank5-squarezero/q0-native-435/P036F3EpsilonLower.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P036F3Epsilon.witness_epsilon_exact_eight
+    file: p036-rank5-squarezero/q0-native-435/P036F3EpsilonLower.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

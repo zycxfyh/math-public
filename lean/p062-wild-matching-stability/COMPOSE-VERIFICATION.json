@@ -1,0 +1,52 @@
+{
+  "pin": {
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "source_archive_sha256": "205f59f9e60ec1316413300edeff2b0116dc01850d77a07ed51a65ecac5836c6",
+  "full_archive_sha256": "f03183e4c4d2962581b867d97ba7f9e1c44fd5fe613e4044a1d78436cb78a229",
+  "original_receipt_sha256": "795148bd8c543e5dc0f64aa1e589f836cff312037ac1a9f25a648c02ca2bd311",
+  "scope": "Sequential actual sparse edge deletion on the same native host graph is exactly union of the bounded outgoing deletion covers. Therefore budgets c,d add, with the same palette, giving one factor 2k(c+d)+1 rather than the product of two transfer factors, strictly smaller when k,c,d>0; not a claim of optimality. For a native seed H with at least two vertices and a universal vertex, an explicit induced intermediate C formed by permitted universal-role amalgamations of copies of H, followed by actual LeafTail in target G, yields R_H(n)<=R_G(n)<=[2(n+1)b+1](R_H(n)-1)+1, b=(|G|-2)+(|C|-|H|)(|H|-1), at n+1 colours. The genuine Amalgam construction supplies the intermediate nonemptiness, size and no-isolate premises. If seed is nonbipartite and matching-immune, deleting one vertex produces a forest of at least two vertices, original log W/log R tends to one pointwise through both extensions. General stable seeds with native exponential ordinary lower bound also transfer. Target need not remain matching-immune. Not unrestricted original conjecture or all block-cut gluing.",
+  "prior_reused_module_count": 27,
+  "prior_manifest_sha256": "3107240d190a876573ed9e30c4dc04153e4cf1ded18b6518406dc4afa4d972ac",
+  "prior_universal_full_sha256": "71f7050e33638ece36962f22eeed4904270f3801c8538e64e91577b296001da3",
+  "official_cache": {
+    "module": "Mathlib.Combinatorics.SimpleGraph.Acyclic",
+    "downloaded": 13,
+    "already_decompressed": 1213,
+    "old_proof_recompiled": 0
+  },
+  "axiom_reports": 22,
+  "independent_audit_reports": 10,
+  "elapsed_s": 9.041,
+  "peak_rss_bytes_sampled": 2675273728,
+  "modules": {
+    "WildRamseyDeletionCompose": {
+      "exit": 0,
+      "seconds": 3.216,
+      "source_sha256": "c29cbe534402269857348f1618d9124db239103f3662e6402331bbd82d223f9e",
+      "object_sha256": "d12d921d5d3a79db9029ec09eb067428112c951c631b6641405bf016506aebaa",
+      "log_sha256": "b8ddb8894482e020a3241aec0aecc1642b7e451cc8e589c7c44d8f055adb8ef6",
+      "receipt_sha256": "7af19350d84715bcf1c426905df872ffb33c2a43729d891818fa02ac1641af87",
+      "axiom_reports": 8
+    },
+    "WildRamseyDeletionComposeFinal": {
+      "exit": 0,
+      "seconds": 2.512,
+      "source_sha256": "d2c6090eeab964be365943c1a974c6aefbf64d1911c57f25b43b04036f721eb7",
+      "object_sha256": "0abb48cfcf3ca8d446e4c0d89f88a278748bd65799869a7b13b771c37af82834",
+      "log_sha256": "35ecb7f3c12f450bdc9bbf0a05678ba86d112a4a704ff9350681f0107ffba595",
+      "receipt_sha256": "c8ce584a9af0d27c213ab9ffec54310e218b13ca80bd0ee70f6240c4cec41cd0",
+      "axiom_reports": 4
+    },
+    "WildRamseyDeletionComposeAudit": {
+      "exit": 0,
+      "seconds": 3.313,
+      "source_sha256": "82eec15085255ec34db0b9d89d06107b67c0c0b8b26a82b9434bbf7e2ba0e04e",
+      "object_sha256": "def88d56a1a7e97a5fae8ed043f91f3f77392e9f5e02dbfcf7e271c535068d76",
+      "log_sha256": "7c63386515ba3a50212c9df91b966b4ba245d9e627d043fec9ba1a66e8372b1d",
+      "receipt_sha256": "d46e3eb95bc049206435c562dc683f33031bab2f5f44e8d5b60bcf926d8c2ccd",
+      "axiom_reports": 10
+    }
+  }
+}

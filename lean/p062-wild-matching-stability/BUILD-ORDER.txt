@@ -28,3 +28,6 @@ WildRamseyUniversalRoles.lean
 WildRamseyUniversalAmalgam.lean
 WildRamseyUniversalLimit.lean
 WildRamseyUniversalAudit.lean
+WildRamseyDeletionCompose.lean
+WildRamseyDeletionComposeFinal.lean
+WildRamseyDeletionComposeAudit.lean

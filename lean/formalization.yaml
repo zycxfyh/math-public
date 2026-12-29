@@ -3152,6 +3152,54 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: WildRamseyDeletionCompose.survive_union
+    file: p062-wild-matching-stability/WildRamseyDeletionCompose.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyDeletionCompose.compose_deletions
+    file: p062-wild-matching-stability/WildRamseyDeletionCompose.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyDeletionCompose.amalgam_leaf_R_bound_native
+    file: p062-wild-matching-stability/WildRamseyDeletionCompose.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyDeletionCompose.apex_amalgam_leaf_pointwise
+    file: p062-wild-matching-stability/WildRamseyDeletionComposeFinal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyDeletionCompose.additive_factor_strict
+    file: p062-wild-matching-stability/WildRamseyDeletionComposeFinal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: WildRamseyDeletionComposeAudit.mixed_original_pointwise
+    file: p062-wild-matching-stability/WildRamseyDeletionComposeAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: WildRamseyDeletionComposeAudit.mixed_bad_leaf
+    file: p062-wild-matching-stability/WildRamseyDeletionComposeAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

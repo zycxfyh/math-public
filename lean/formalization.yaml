@@ -4216,6 +4216,26 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: ConnectedEdgePartitions.exists_cubic_graph_without_partition_ge648_mod3
+    file: p070-connected-six/threshold648-mod3/Conjectures/ConnectedEdgePartitions.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.counterexample_648
+    file: p070-connected-six/threshold648-mod3/ThresholdAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedEdgePartitions.edge_count_mod_obstruction
+    file: p070-connected-six/threshold648-mod3/ThresholdAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

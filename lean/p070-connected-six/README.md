@@ -27,3 +27,7 @@ The nine native Lean sources and build order retain their exact qualified bytes 
 ## Subsequent threshold 802
 
 [Threshold 802](threshold802/README.md) sharpens the same MIT derivative by exclusion-aware counting. Eleven versioned Lean files including four byte-identical prior sources, three revised and four additional, eight actual checks. Earlier threshold2008/1204/936 trees unchanged. Uniform sufficient 802 and residue 804/670/536, not optimum.
+
+## Smaller residue-zero threshold 648
+
+[648 mod3](threshold648-mod3/README.md) is an independent refinement on a 216-vertex four-copy skeleton, giving 215s edges under s>=648 and 3|s. The uniform 802 result remains unchanged. Twelve physical version sources, six identical to prior802, five revised and one additional; ten actual checks, two reused. No all-residue 648 or optimum claim.

@@ -71,3 +71,7 @@ For k=3, every real p in [1,2], every m>=2, h=floor(m/2), L=h(m-h), central mini
 ## Central even tripartition intermediate-power staircase
 
 For k3, m=2h with h>=1, actual CENTRAL complete bipartite K_{3h,3h}, real p>=1, exact normalized central row has all minimizing smaller integer indices z classified by ordered adjacent thresholds theta_i∈(2,5/2), ties only adjacent at theta_i and unique off thresholds. For p>=5/2 balanced pair minimizes. Native original graphCost witness; h16,p9/4 unique normalized interior z=1, z0,z8 false. Not other shores, not arbitrary original partition minimizer classification, not triangle-free or an executable arbitrary-real oracle. [Original native theorem](../../lean/p065-bipartite-profile/ProfileMiddlePowerNative.lean), [scope](../../lean/p065-bipartite-profile/MIDDLEPOWER-SCOPE.md). Earlier paper versions unchanged.
+
+## Intermediate real powers: global central extremizers
+
+Fixed k=3, real p in [2,3], m even >=140 or m>=4000. Actual bipartite graph norm maximum attained exactly by complete bipartite graphs of central shores a=m+floor(m/2) or 2m-floor(m/2). Exact native graph-cost and extremizer iff. Uniform sufficient thresholds, not optimal thresholds, no new odd staircase and no unrestricted triangle-free conclusion. [Native theorem](../../lean/p065-bipartite-profile/ProfileMiddleGlobalNative.lean), [scope](../../lean/p065-bipartite-profile/MIDDLEGLOBAL-SCOPE.md). Earlier paper versions unchanged.

@@ -1,0 +1,107 @@
+import RankFiveQ1RepeatedScale
+noncomputable section
+namespace RankFiveQ1MinD0
+open RankFiveQ1RepeatedFullFacts RankFiveQ1DoubleWord RankFiveQ1RepeatedScale
+variable {K W:Type*} [Field K] [AddCommGroup W] [Module K W]
+local notation "E" => Module.End K W
+theorem row20 (A N:E)(rel:Relations A N 1 0)
+    (long:∀l:List Bool,5≤l.length→word A N l=0)
+    (v w:W)(hy:∀i:Fin 6,seedRows2 A N 0 (-1) v w i=0) :
+    (1:K) • ((word A N [false,true,true,true]) v) + (1:K) • ((word A N [false,true,false,true]) v) + (1:K) • ((word A N [true,false,true,true]) v) + (1:K) • ((word A N [true,false,false,true]) v)=0 := by
+  have h:=congrArg (fun T:E=>(word A N []) (T ((word A N [true]) v))) rel.R3
+  have hh:(2:K) • ((word A N [false,false,false,true,true]) v) + (2:K) • ((word A N [false,false,true,false,true]) v) + (1:K) • ((word A N [false,true,true,true]) v) + (1:K) • ((word A N [false,true,false,true]) v) + (2:K) • ((word A N [false,true,false,false,true]) v) + (1:K) • ((word A N [true,false,true,true]) v) + (1:K) • ((word A N [true,false,false,true]) v) + (2:K) • ((word A N [true,false,false,false,true]) v)=0:=by
+    simp only [word,letter,ite_true,ite_false,Bool.false_eq_true,Module.End.mul_apply,Module.End.one_apply,LinearMap.add_apply,LinearMap.smul_apply,LinearMap.zero_apply,map_add,map_smul,map_zero,smul_zero,zero_smul,add_zero,zero_add] at h ⊢
+    linear_combination (norm:=module) h
+  simpa only [(show (word A N [false,false,false,true,true]) v=0 from congrArg (fun T:E=>T v) (long [false,false,false,true,true] (by decide))),(show (word A N [false,false,true,false,true]) v=0 from congrArg (fun T:E=>T v) (long [false,false,true,false,true] (by decide))),(show (word A N [false,true,false,false,true]) v=0 from congrArg (fun T:E=>T v) (long [false,true,false,false,true] (by decide))),(show (word A N [true,false,false,false,true]) v=0 from congrArg (fun T:E=>T v) (long [true,false,false,false,true] (by decide))),smul_zero,zero_add,add_zero] using hh
+
+theorem row21 (A N:E)(rel:Relations A N 1 0)
+    (long:∀l:List Bool,5≤l.length→word A N l=0)
+    (v w:W)(hy:∀i:Fin 6,seedRows2 A N 0 (-1) v w i=0) :
+    (1:K) • ((word A N [false,false,true,false]) v) + (1:K) • ((word A N [false,false,false,false]) v)=0 := by
+  have h:=congrArg (fun T:E=>(word A N []) (T ((word A N [false]) v))) rel.R2
+  have hh:(1:K) • ((word A N [false,false,true,false]) v) + (1:K) • ((word A N [false,false,false,false]) v) + (2:K) • ((word A N [false,false,false,false,false]) v)=0:=by
+    simp only [word,letter,ite_true,ite_false,Bool.false_eq_true,Module.End.mul_apply,Module.End.one_apply,LinearMap.add_apply,LinearMap.smul_apply,LinearMap.zero_apply,map_add,map_smul,map_zero,smul_zero,zero_smul,add_zero,zero_add] at h ⊢
+    linear_combination (norm:=module) h
+  simpa only [(show (word A N [false,false,false,false,false]) v=0 from congrArg (fun T:E=>T v) (long [false,false,false,false,false] (by decide))),smul_zero,zero_add,add_zero] using hh
+
+theorem row22 (A N:E)(rel:Relations A N 1 0)
+    (long:∀l:List Bool,5≤l.length→word A N l=0)
+    (v w:W)(hy:∀i:Fin 6,seedRows2 A N 0 (-1) v w i=0) :
+    (1:K) • ((word A N [false,true,true,false]) v) + (1:K) • ((word A N [false,true,false,false]) v) + (1:K) • ((word A N [true,false,true,false]) v) + (1:K) • ((word A N [true,false,false,false]) v)=0 := by
+  have h:=congrArg (fun T:E=>(word A N []) (T ((word A N [false]) v))) rel.R3
+  have hh:(2:K) • ((word A N [false,false,false,true,false]) v) + (2:K) • ((word A N [false,false,true,false,false]) v) + (1:K) • ((word A N [false,true,true,false]) v) + (1:K) • ((word A N [false,true,false,false]) v) + (2:K) • ((word A N [false,true,false,false,false]) v) + (1:K) • ((word A N [true,false,true,false]) v) + (1:K) • ((word A N [true,false,false,false]) v) + (2:K) • ((word A N [true,false,false,false,false]) v)=0:=by
+    simp only [word,letter,ite_true,ite_false,Bool.false_eq_true,Module.End.mul_apply,Module.End.one_apply,LinearMap.add_apply,LinearMap.smul_apply,LinearMap.zero_apply,map_add,map_smul,map_zero,smul_zero,zero_smul,add_zero,zero_add] at h ⊢
+    linear_combination (norm:=module) h
+  simpa only [(show (word A N [false,false,false,true,false]) v=0 from congrArg (fun T:E=>T v) (long [false,false,false,true,false] (by decide))),(show (word A N [false,false,true,false,false]) v=0 from congrArg (fun T:E=>T v) (long [false,false,true,false,false] (by decide))),(show (word A N [false,true,false,false,false]) v=0 from congrArg (fun T:E=>T v) (long [false,true,false,false,false] (by decide))),(show (word A N [true,false,false,false,false]) v=0 from congrArg (fun T:E=>T v) (long [true,false,false,false,false] (by decide))),smul_zero,zero_add,add_zero] using hh
+
+theorem row23 (A N:E)(rel:Relations A N 1 0)
+    (long:∀l:List Bool,5≤l.length→word A N l=0)
+    (v w:W)(hy:∀i:Fin 6,seedRows2 A N 0 (-1) v w i=0) :
+    (1:K) • ((word A N [false,false,false,true]) v) + (1:K) • ((word A N [false,false,false,false]) v)=0 := by
+  have h:=congrArg (fun T:E=>(word A N [false]) (T ((word A N []) v))) rel.R2
+  have hh:(1:K) • ((word A N [false,false,false,true]) v) + (1:K) • ((word A N [false,false,false,false]) v) + (2:K) • ((word A N [false,false,false,false,false]) v)=0:=by
+    simp only [word,letter,ite_true,ite_false,Bool.false_eq_true,Module.End.mul_apply,Module.End.one_apply,LinearMap.add_apply,LinearMap.smul_apply,LinearMap.zero_apply,map_add,map_smul,map_zero,smul_zero,zero_smul,add_zero,zero_add] at h ⊢
+    linear_combination (norm:=module) h
+  simpa only [(show (word A N [false,false,false,false,false]) v=0 from congrArg (fun T:E=>T v) (long [false,false,false,false,false] (by decide))),smul_zero,zero_add,add_zero] using hh
+
+theorem row24 (A N:E)(rel:Relations A N 1 0)
+    (long:∀l:List Bool,5≤l.length→word A N l=0)
+    (v w:W)(hy:∀i:Fin 6,seedRows2 A N 0 (-1) v w i=0) :
+    (1:K) • ((word A N [false,false,true,true]) v) + (1:K) • ((word A N [false,false,true,false]) v) + (1:K) • ((word A N [false,true,false,true]) v) + (1:K) • ((word A N [false,true,false,false]) v)=0 := by
+  have h:=congrArg (fun T:E=>(word A N [false]) (T ((word A N []) v))) rel.R3
+  have hh:(2:K) • ((word A N [false,false,false,false,true]) v) + (2:K) • ((word A N [false,false,false,true,false]) v) + (1:K) • ((word A N [false,false,true,true]) v) + (1:K) • ((word A N [false,false,true,false]) v) + (2:K) • ((word A N [false,false,true,false,false]) v) + (1:K) • ((word A N [false,true,false,true]) v) + (1:K) • ((word A N [false,true,false,false]) v) + (2:K) • ((word A N [false,true,false,false,false]) v)=0:=by
+    simp only [word,letter,ite_true,ite_false,Bool.false_eq_true,Module.End.mul_apply,Module.End.one_apply,LinearMap.add_apply,LinearMap.smul_apply,LinearMap.zero_apply,map_add,map_smul,map_zero,smul_zero,zero_smul,add_zero,zero_add] at h ⊢
+    linear_combination (norm:=module) h
+  simpa only [(show (word A N [false,false,false,false,true]) v=0 from congrArg (fun T:E=>T v) (long [false,false,false,false,true] (by decide))),(show (word A N [false,false,false,true,false]) v=0 from congrArg (fun T:E=>T v) (long [false,false,false,true,false] (by decide))),(show (word A N [false,false,true,false,false]) v=0 from congrArg (fun T:E=>T v) (long [false,false,true,false,false] (by decide))),(show (word A N [false,true,false,false,false]) v=0 from congrArg (fun T:E=>T v) (long [false,true,false,false,false] (by decide))),smul_zero,zero_add,add_zero] using hh
+
+theorem row25 (A N:E)(rel:Relations A N 1 0)
+    (long:∀l:List Bool,5≤l.length→word A N l=0)
+    (v w:W)(hy:∀i:Fin 6,seedRows2 A N 0 (-1) v w i=0) :
+    (1:K) • ((word A N [false,false,true,true]) w) + (1:K) • ((word A N [false,false,false,true]) w)=0 := by
+  have h:=congrArg (fun T:E=>(word A N []) (T ((word A N [true]) w))) rel.R2
+  have hh:(1:K) • ((word A N [false,false,true,true]) w) + (1:K) • ((word A N [false,false,false,true]) w) + (2:K) • ((word A N [false,false,false,false,true]) w)=0:=by
+    simp only [word,letter,ite_true,ite_false,Bool.false_eq_true,Module.End.mul_apply,Module.End.one_apply,LinearMap.add_apply,LinearMap.smul_apply,LinearMap.zero_apply,map_add,map_smul,map_zero,smul_zero,zero_smul,add_zero,zero_add] at h ⊢
+    linear_combination (norm:=module) h
+  simpa only [(show (word A N [false,false,false,false,true]) w=0 from congrArg (fun T:E=>T w) (long [false,false,false,false,true] (by decide))),smul_zero,zero_add,add_zero] using hh
+
+theorem row26 (A N:E)(rel:Relations A N 1 0)
+    (long:∀l:List Bool,5≤l.length→word A N l=0)
+    (v w:W)(hy:∀i:Fin 6,seedRows2 A N 0 (-1) v w i=0) :
+    (1:K) • ((word A N [false,true,true,true]) w) + (1:K) • ((word A N [false,true,false,true]) w) + (1:K) • ((word A N [true,false,true,true]) w) + (1:K) • ((word A N [true,false,false,true]) w)=0 := by
+  have h:=congrArg (fun T:E=>(word A N []) (T ((word A N [true]) w))) rel.R3
+  have hh:(2:K) • ((word A N [false,false,false,true,true]) w) + (2:K) • ((word A N [false,false,true,false,true]) w) + (1:K) • ((word A N [false,true,true,true]) w) + (1:K) • ((word A N [false,true,false,true]) w) + (2:K) • ((word A N [false,true,false,false,true]) w) + (1:K) • ((word A N [true,false,true,true]) w) + (1:K) • ((word A N [true,false,false,true]) w) + (2:K) • ((word A N [true,false,false,false,true]) w)=0:=by
+    simp only [word,letter,ite_true,ite_false,Bool.false_eq_true,Module.End.mul_apply,Module.End.one_apply,LinearMap.add_apply,LinearMap.smul_apply,LinearMap.zero_apply,map_add,map_smul,map_zero,smul_zero,zero_smul,add_zero,zero_add] at h ⊢
+    linear_combination (norm:=module) h
+  simpa only [(show (word A N [false,false,false,true,true]) w=0 from congrArg (fun T:E=>T w) (long [false,false,false,true,true] (by decide))),(show (word A N [false,false,true,false,true]) w=0 from congrArg (fun T:E=>T w) (long [false,false,true,false,true] (by decide))),(show (word A N [false,true,false,false,true]) w=0 from congrArg (fun T:E=>T w) (long [false,true,false,false,true] (by decide))),(show (word A N [true,false,false,false,true]) w=0 from congrArg (fun T:E=>T w) (long [true,false,false,false,true] (by decide))),smul_zero,zero_add,add_zero] using hh
+
+theorem row27 (A N:E)(rel:Relations A N 1 0)
+    (long:∀l:List Bool,5≤l.length→word A N l=0)
+    (v w:W)(hy:∀i:Fin 6,seedRows2 A N 0 (-1) v w i=0) :
+    (1:K) • ((word A N [false,false,true,false]) w) + (1:K) • ((word A N [false,false,false,false]) w)=0 := by
+  have h:=congrArg (fun T:E=>(word A N []) (T ((word A N [false]) w))) rel.R2
+  have hh:(1:K) • ((word A N [false,false,true,false]) w) + (1:K) • ((word A N [false,false,false,false]) w) + (2:K) • ((word A N [false,false,false,false,false]) w)=0:=by
+    simp only [word,letter,ite_true,ite_false,Bool.false_eq_true,Module.End.mul_apply,Module.End.one_apply,LinearMap.add_apply,LinearMap.smul_apply,LinearMap.zero_apply,map_add,map_smul,map_zero,smul_zero,zero_smul,add_zero,zero_add] at h ⊢
+    linear_combination (norm:=module) h
+  simpa only [(show (word A N [false,false,false,false,false]) w=0 from congrArg (fun T:E=>T w) (long [false,false,false,false,false] (by decide))),smul_zero,zero_add,add_zero] using hh
+
+theorem row28 (A N:E)(rel:Relations A N 1 0)
+    (long:∀l:List Bool,5≤l.length→word A N l=0)
+    (v w:W)(hy:∀i:Fin 6,seedRows2 A N 0 (-1) v w i=0) :
+    (1:K) • ((word A N [false,true,true,false]) w) + (1:K) • ((word A N [false,true,false,false]) w) + (1:K) • ((word A N [true,false,true,false]) w) + (1:K) • ((word A N [true,false,false,false]) w)=0 := by
+  have h:=congrArg (fun T:E=>(word A N []) (T ((word A N [false]) w))) rel.R3
+  have hh:(2:K) • ((word A N [false,false,false,true,false]) w) + (2:K) • ((word A N [false,false,true,false,false]) w) + (1:K) • ((word A N [false,true,true,false]) w) + (1:K) • ((word A N [false,true,false,false]) w) + (2:K) • ((word A N [false,true,false,false,false]) w) + (1:K) • ((word A N [true,false,true,false]) w) + (1:K) • ((word A N [true,false,false,false]) w) + (2:K) • ((word A N [true,false,false,false,false]) w)=0:=by
+    simp only [word,letter,ite_true,ite_false,Bool.false_eq_true,Module.End.mul_apply,Module.End.one_apply,LinearMap.add_apply,LinearMap.smul_apply,LinearMap.zero_apply,map_add,map_smul,map_zero,smul_zero,zero_smul,add_zero,zero_add] at h ⊢
+    linear_combination (norm:=module) h
+  simpa only [(show (word A N [false,false,false,true,false]) w=0 from congrArg (fun T:E=>T w) (long [false,false,false,true,false] (by decide))),(show (word A N [false,false,true,false,false]) w=0 from congrArg (fun T:E=>T w) (long [false,false,true,false,false] (by decide))),(show (word A N [false,true,false,false,false]) w=0 from congrArg (fun T:E=>T w) (long [false,true,false,false,false] (by decide))),(show (word A N [true,false,false,false,false]) w=0 from congrArg (fun T:E=>T w) (long [true,false,false,false,false] (by decide))),smul_zero,zero_add,add_zero] using hh
+
+theorem row29 (A N:E)(rel:Relations A N 1 0)
+    (long:∀l:List Bool,5≤l.length→word A N l=0)
+    (v w:W)(hy:∀i:Fin 6,seedRows2 A N 0 (-1) v w i=0) :
+    (1:K) • ((word A N [false,false,false,true]) w) + (1:K) • ((word A N [false,false,false,false]) w)=0 := by
+  have h:=congrArg (fun T:E=>(word A N [false]) (T ((word A N []) w))) rel.R2
+  have hh:(1:K) • ((word A N [false,false,false,true]) w) + (1:K) • ((word A N [false,false,false,false]) w) + (2:K) • ((word A N [false,false,false,false,false]) w)=0:=by
+    simp only [word,letter,ite_true,ite_false,Bool.false_eq_true,Module.End.mul_apply,Module.End.one_apply,LinearMap.add_apply,LinearMap.smul_apply,LinearMap.zero_apply,map_add,map_smul,map_zero,smul_zero,zero_smul,add_zero,zero_add] at h ⊢
+    linear_combination (norm:=module) h
+  simpa only [(show (word A N [false,false,false,false,false]) w=0 from congrArg (fun T:E=>T w) (long [false,false,false,false,false] (by decide))),smul_zero,zero_add,add_zero] using hh
+
+end RankFiveQ1MinD0

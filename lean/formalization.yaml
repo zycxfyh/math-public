@@ -3831,6 +3831,48 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: RankFiveQ1MinRepeated.normalized_repeated_three
+    file: p036-rank5-squarezero/RankFiveQ1MinRepeated.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1MinDistinctFinal.normalized_distinct_three
+    file: p036-rank5-squarezero/RankFiveQ1MinDistinctFinal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1MinUniversalWords.original_three_words_any_field
+    file: p036-rank5-squarezero/RankFiveQ1MinUniversalWords.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1MinUniversalDegree.ambient_degree_three_small_any_field
+    file: p036-rank5-squarezero/RankFiveQ1MinUniversalDegree.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1MinWitnessDimension.dimension_six
+    file: p036-rank5-squarezero/RankFiveQ1MinWitnessDimension.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: IndependentQ1MinUniversalAudit.exact_six_witness
+    file: p036-rank5-squarezero/IndependentQ1MinUniversalAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

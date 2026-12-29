@@ -2008,6 +2008,27 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: LovaszMin.MateEdgeCount.two_unique_edge_bound
+    file: lovasz-deletion-matchings/LovaszTwoUniqueBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LovaszMin.MateEdgeCount.dense13_unique_exact
+    file: lovasz-deletion-matchings/LovaszDenseUnique.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: LovaszMin.MateEdgeCount.native_dense13_reduces
+    file: lovasz-deletion-matchings/LovaszDenseOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

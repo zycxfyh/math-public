@@ -1,0 +1,58 @@
+name: Lean proof replay
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      group:
+        description: "Proof directory under lean/ (including a threshold subdirectory), or all"
+        type: string
+        required: true
+        default: all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      groups: ${{ steps.plan.outputs.groups }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Test selection and failure handling
+        run: /usr/bin/python3 -B -m unittest discover -s ci
+      - name: Verify source manifests and select proof groups
+        id: plan
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PROOF_GROUP: ${{ inputs.group }}
+        run: /usr/bin/python3 -B ci/catalog.py
+
+  replay:
+    needs: plan
+    if: needs.plan.outputs.groups != '[]'
+    name: Replay ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.groups) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build from source, audit axioms and replay the proof export
+        env:
+          HOST_KIND: ${{ runner.environment }}
+          PROOF_GROUP: ${{ matrix.group }}
+        run: /usr/bin/python3 -B -u ci/replay.py "$PROOF_GROUP"

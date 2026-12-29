@@ -1,0 +1,94 @@
+"""Install one pinned Linux compiler and only the Mathlib modules used by a job."""
+from hashlib import file_digest
+from pathlib import Path
+import os
+import subprocess as sp
+import tomllib
+
+from catalog import HUGHES, LEAN, NCI3, WANG
+
+
+# Linux x86_64 release digest, Lean commit, Mathlib commit.
+PINS = {
+    "4.35.0": (
+        "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+        "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+        "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    ),
+    "4.37.0-rc1": (
+        "2e1bbb832870bb81b7131cb70b13aec2cc7ed9f22e2bdbb236b86076ae20382d",
+        "0b77e12952ad39077d80d8bd6b66d601f225c321",
+        "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    ),
+    "4.38.0-rc2": (
+        "b812fbdacc61221f732a61f451e5a67a334e271a634272d4fca2f537a2e4f84a",
+        "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+        "b7808c32e98265187e4a9da8ff7380cebbf94efc",
+    ),
+}
+EXTRA = {
+    HUGHES: ("RunGameZ", "mathdiscoveries/run-game-on-the-integers",
+             "6a5ced7edf8e6040d5bdf36c3a82533d00639279"),
+    WANG: ("OreTree", "ZackaryLoevseth/prescribed-odd-vertices-lean",
+           "f22bd4e2e50ad8d8960b8489687caab82c13e7f5"),
+}
+
+
+def version(group):
+    if group == HUGHES:
+        return "4.35.0"
+    root = LEAN / group
+    v = (root / "lean-toolchain").read_text().strip().removeprefix("leanprover/lean4:v")
+    if group != NCI3:
+        deps = tomllib.loads((root / "lakefile.toml").read_text())["require"]
+        dep, rev = ("OreOddTrees", EXTRA[WANG][2]) if group == WANG else ("mathlib", PINS[v][2])
+        if not any(d["name"] == dep and d["rev"] == rev for d in deps):
+            raise ValueError(f"Check the dependency pins in {group}")
+    return v
+
+
+def install(work, v):
+    digest, commit, _ = PINS[v]
+    archive = work / f"lean-{v}-linux.tar.zst"
+    url = f"https://github.com/leanprover/lean4/releases/download/v{v}/{archive.name}"
+    sp.run(["curl", "-fsSL", "--retry", "4", "-o", archive, url], check=True)
+    with archive.open("rb") as stream:
+        if file_digest(stream, "sha256").hexdigest() != digest:
+            raise ValueError(f"Lean archive mismatch for {v}")
+    sp.run(["tar", "--zstd", "-xf", archive, "-C", work], check=True)
+    archive.unlink()
+    os.environ["PATH"] = str(work / f"lean-{v}-linux/bin") + os.pathsep + os.environ["PATH"]
+    if sp.check_output(["lean", "-g"], text=True).strip() != commit:
+        raise ValueError("Wrong Lean commit")
+    sp.run(["lean", "--version"], check=True)
+
+
+def checkout(repo, rev, dest):
+    print(f"Checking out {repo} at {rev}")
+    sp.run(["git", "init", "-q", dest], check=True)
+    git = ["git", "-C", dest]
+    sp.run([*git, "remote", "add", "origin", f"https://github.com/{repo}.git"], check=True)
+    sp.run([*git, "fetch", "-q", "--depth=1", "--no-tags", "origin", rev], check=True)
+    sp.run([*git, "checkout", "-q", "--detach", rev], check=True)
+    if sp.check_output([*git, "rev-parse", "HEAD"], text=True).strip() != rev:
+        raise ValueError(f"Wrong revision of {repo}")
+
+
+def packages(work, v, roots, copies):
+    if not roots:
+        return []
+    mathlib = work / "mathlib"
+    checkout("leanprover-community/mathlib4", PINS[v][2], mathlib)
+    if (mathlib / "lean-toolchain").read_text().strip() != f"leanprover/lean4:v{v}":
+        raise ValueError("Mathlib expects a different compiler")
+    for f in copies:
+        rel = Path(*f.parts[f.parts.index("Mathlib"):])
+        if f.read_bytes() != (mathlib / rel).read_bytes():
+            raise ValueError(f"Upstream source mismatch for {f}")
+    sp.run(["lake", "exe", "cache", "get", *sorted(roots)], cwd=mathlib, check=True)
+    libs = [mathlib / ".lake/build/lib/lean", *sorted(mathlib.glob(".lake/packages/*/.lake/build/lib/lean"))]
+    for module in roots:
+        path = Path(*module.split(".")).with_suffix(".olean")
+        if not any((lib / path).is_file() for lib in libs):
+            raise FileNotFoundError(f"Missing dependency {module}")
+    return libs

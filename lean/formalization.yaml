@@ -720,7 +720,7 @@ status:
     - Classical.choice
     - Quot.sound
   - declaration: LovaszMin.BipartiteStructure.original_tree
-    file: lovasz-deletion-matchings/LovaszBipartiteStructure.lean
+    file: lovasz-deletion-matchings/LovaszBipartiteLeaves.lean
     sorry_count: 0
     axioms:
     - propext
@@ -1517,14 +1517,14 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
-  - declaration: MatchingCount.RankTwo.AnnZero.ExactCandidate.ordinary_control_m2
+  - declaration: ordinary_control_m2
     file: p020-matchcount/IndependentOrdinaryRank2.lean
     sorry_count: 0
     axioms:
     - propext
     - Classical.choice
     - Quot.sound
-  - declaration: MatchingCount.RankTwo.AnnZero.ExactCandidate.ordinary_control_m3
+  - declaration: ordinary_control_m3
     file: p020-matchcount/IndependentOrdinaryRank2.lean
     sorry_count: 0
     axioms:
@@ -2745,7 +2745,7 @@ status:
   - declaration: PFreeSemantic.pfree_recursion
     file: p077-pfree-without-integers/AuditPFreeSemantic.lean
     sorry_count: 0
-    axioms:
+    axioms: []
   - declaration: PFreeSemantic.testForm
     file: p077-pfree-without-integers/AuditPFreeSemantic.lean
     sorry_count: 0
@@ -2835,126 +2835,126 @@ status:
     sorry_count: 0
     axioms:
     - propext
-    - choice
+    - Classical.choice
     - Quot.sound
   - declaration: LovaszMin.ExactFiveGrowth.resource_growth_exact
     file: lovasz-deletion-matchings/LovaszExactFiveResource.lean
     sorry_count: 0
     axioms:
     - propext
-    - choice
+    - Classical.choice
     - Quot.sound
   - declaration: LovaszMin.ExactFiveGrowth.rich_seed_bowtie
     file: lovasz-deletion-matchings/LovaszExactFiveBowtie.lean
     sorry_count: 0
     axioms:
     - propext
-    - choice
+    - Classical.choice
     - Quot.sound
   - declaration: LovaszMin.ExactFiveGrowth.sharp13_realization
     file: lovasz-deletion-matchings/LovaszExactFiveModelFinal.lean
     sorry_count: 0
     axioms:
     - propext
-    - choice
+    - Classical.choice
     - Quot.sound
   - declaration: LovaszMin.ExactFiveGrowth.canonical_config
     file: lovasz-deletion-matchings/LovaszExactFiveNormalize.lean
     sorry_count: 0
     axioms:
     - propext
-    - choice
+    - Classical.choice
     - Quot.sound
   - declaration: LovaszMin.ExactFiveGrowth.sharp13_canonical_realization
     file: lovasz-deletion-matchings/LovaszExactFiveSlotIso.lean
     sorry_count: 0
     axioms:
     - propext
-    - choice
+    - Classical.choice
     - Quot.sound
   - declaration: LovaszMin.ExactFiveGrowth.native_original_exact_three
     file: lovasz-deletion-matchings/LovaszExactFiveOriginalFinal.lean
     sorry_count: 0
     axioms:
     - propext
-    - choice
+    - Classical.choice
     - Quot.sound
   - declaration: LovaszMin.ExactFiveGrowth.three_classes_of_minimum_counterexamples
     file: lovasz-deletion-matchings/LovaszExactFiveOriginalFinal.lean
     sorry_count: 0
     axioms:
     - propext
-    - choice
+    - Classical.choice
     - Quot.sound
   - declaration: LovaszMin.OrderedRoot.standard_root_action
     file: lovasz-deletion-matchings/LovaszOrderedRootAction.lean
     sorry_count: 0
     axioms:
     - propext
-    - choice
+    - Classical.choice
     - Quot.sound
   - declaration: LovaszMin.OrderedRoot.card_root_group0
     file: lovasz-deletion-matchings/LovaszOrderedRootGroups.lean
     sorry_count: 0
     axioms:
     - propext
-    - choice
+    - Classical.choice
     - Quot.sound
   - declaration: LovaszMin.OrderedRoot.card_root_group1
     file: lovasz-deletion-matchings/LovaszOrderedRootGroups.lean
     sorry_count: 0
     axioms:
     - propext
-    - choice
+    - Classical.choice
     - Quot.sound
   - declaration: LovaszMin.OrderedRoot.card_root_group2
     file: lovasz-deletion-matchings/LovaszOrderedRootGroups.lean
     sorry_count: 0
     axioms:
     - propext
-    - choice
+    - Classical.choice
     - Quot.sound
   - declaration: LovaszMin.OrderedRoot.quotient_group_counts
     file: lovasz-deletion-matchings/LovaszOrderedRootGroups.lean
     sorry_count: 0
     axioms:
     - propext
-    - choice
+    - Classical.choice
     - Quot.sound
   - declaration: LovaszMin.OrderedRoot.same_type_iff_coset
     file: lovasz-deletion-matchings/LovaszOrderedRootRepresentatives.lean
     sorry_count: 0
     axioms:
     - propext
-    - choice
+    - Classical.choice
     - Quot.sound
   - declaration: LovaszMin.OrderedRoot.represented_iso_iff
     file: lovasz-deletion-matchings/LovaszOrderedRootRepresentatives.lean
     sorry_count: 0
     axioms:
     - propext
-    - choice
+    - Classical.choice
     - Quot.sound
   - declaration: LovaszMin.OrderedRoot.card_ordered_class
     file: lovasz-deletion-matchings/LovaszOrderedRootRepresentatives.lean
     sorry_count: 0
     axioms:
     - propext
-    - choice
+    - Classical.choice
     - Quot.sound
   - declaration: LovaszMin.OrderedRoot.native_ordered_cover
     file: lovasz-deletion-matchings/LovaszOrderedRootNative.lean
     sorry_count: 0
     axioms:
     - propext
-    - choice
+    - Classical.choice
     - Quot.sound
   - declaration: LovaszMin.OrderedRoot.exact_ordered_minimum_classes
     file: lovasz-deletion-matchings/LovaszOrderedRootNative.lean
     sorry_count: 0
     axioms:
     - propext
-    - choice
+    - Classical.choice
     - Quot.sound
   - declaration: AbelianCayleyBound.cycle_diameter_exact
     file: p059-abelian-cayley/CayleyCycleTight.lean

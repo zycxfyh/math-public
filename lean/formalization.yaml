@@ -294,6 +294,16 @@ sources:
   location: "Section 6 Hamiltonian minimum-degree conjecture; finite Abelian Cayley graphs with generating inverse-closed D without involutions."
   relationship: builds-on
   author_endorsement: not-contacted
+- title: Simple cubic graphs without connected s-partitions
+  authors:
+  - János Barát
+  - Zoltán L. Blázsik
+  - Edita Máčajová
+  - Ján Mazák
+  id: https://arxiv.org/abs/2612.40746v1
+  location: "Section 6, Lemma 6.2 and Corollary 6.3; native sufficient direction in the exact inflation family."
+  relationship: adapts
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -3440,6 +3450,64 @@ status:
     - Quot.sound
   - declaration: AbelianCayleyBound.odd_cartesian_leaf_factor
     file: p059-abelian-cayley/TreeProductTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedSix.cubic_incidence_converse
+    file: p070-connected-six/ConnectedSixOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedSix.original_bipartite_cubic_converse
+    file: p070-connected-six/ConnectedSixOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedSix.bipartite_cubic_inflation
+    file: p070-connected-six/ConnectedSixFinal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedSix.orientedEdgeEquiv
+    file: p070-connected-six/ConnectedSixAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedSix.splitVertex
+    file: p070-connected-six/ConnectedSixAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+  - declaration: ConnectedSix.flip_vertex_involution
+    file: p070-connected-six/ConnectedSixAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+  - declaration: ConnectedSix.flip_edge_cover
+    file: p070-connected-six/ConnectedSixAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: ConnectedSix.k33_partition
+    file: p070-connected-six/ConnectedSixAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: ConnectedSix.reject_one_edge
+    file: p070-connected-six/ConnectedSixAudit.lean
     sorry_count: 0
     axioms:
     - propext

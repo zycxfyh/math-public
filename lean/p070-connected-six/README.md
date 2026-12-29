@@ -1,0 +1,13 @@
+# Connected six-edge partitions of inflated bipartite cubic skeletons
+
+Exact native Lean 4.35.0 (eb6cafb7290e8bd5f2937522d8d804f58f02bafc), Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.
+
+From this directory:
+
+```sh
+lake update
+lake exe cache get
+bash replay.sh
+```
+
+The nine native Lean sources and build order retain their exact qualified bytes and original names. The driver checks the manifest and dependency pin before sequential compilation. The historical qualification used this exact toolchain; a fresh public-checkout replay has not yet been performed. See [verification](VERIFICATION.md) and [sanitized receipt](VERIFICATION.json).

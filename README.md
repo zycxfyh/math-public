@@ -102,3 +102,7 @@ The matching-count result additionally has a native full-pair lower C+2 for r>=2
 ## Twentieth result
 
 - [Strict oriented diameter of Abelian Cayley graphs without involution generators](preprints/p059-abelian-cayley/README.md): native strong orientation with walks of length l satisfying l*(degree+1)<3n in the specified finite generating inverse-closed Abelian family. Hamiltonian assumption unnecessary here; general conjecture open.
+
+## Twenty-first result
+
+- [Connected six-edge partitions of inflated bipartite cubic skeletons](preprints/p070-connected-six/README.md): native sufficient direction for the precise Section 6 replacement family; prior necessary direction linked, not re-proved. No solution of the general 3-edge-connected conjecture is claimed.

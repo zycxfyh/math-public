@@ -1,0 +1,114 @@
+{
+  "scope": "new sufficient direction only; prior necessity cited",
+  "lean": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "accepted_modules": 9,
+  "accepted_seconds": 24.737,
+  "peak_rss_bytes_sampled": 2070355968,
+  "axiom_reports": 35,
+  "fresh_independent_axiom_reports": 9,
+  "positive_controls": "native K3,3 + exact genuine local tables and reversal symmetry",
+  "negative_controls": 5,
+  "prior_recompiled": 0,
+  "official_narrow_cache_new_files": 2,
+  "diagnostic_red_attempts": 15,
+  "diagnostic_red_seconds": 48.268,
+  "source_archive_sha256": "b78cb209ffcff8f2b3db145327ca98a85762fc0f615dcbe440a858fd804d1922",
+  "full_archive_sha256": "3ddc8be75302d9955c3c8d7b37a84568c114174f77491a7634b58d60a928647b",
+  "original_receipt_sha256": "b215e9111848eb63a213d661f7ed52d9b3da4174b580afc8ca93440780e98709",
+  "source_manifest_sha256": "c78e272386b650f06c30c1639ddb22c6ed9148738ea2cb9a24cb2bac61d2ba4f",
+  "full_manifest_sha256": "df946f68b022fada71467d53412b0f43aafc4739566d804e56bdcfe462668f94",
+  "accepted": {
+    "ConnectedSixLocal": {
+      "module": "ConnectedSixLocal",
+      "exit": 0,
+      "seconds": 3.115,
+      "source_sha256": "d25ba006a2e68a9009294d27ae3c387ed0a948ff7af9376abdc0671d8cfa1a55",
+      "object_sha256": "04a417aef6e14f4505312e897a480665a344d83bb3ad0fddb36e560c61f5ca1c",
+      "log_sha256": "28de0c98172387e89f06ef62263164b3b4cb2c099234ed867d30cc0b691686f4",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean": "4.35.0"
+    },
+    "ConnectedSixGrouping": {
+      "module": "ConnectedSixGrouping",
+      "exit": 0,
+      "seconds": 2.32,
+      "source_sha256": "922c23a44ae78d173c1355ba504d65fca8fe5972eeb6ba87f574e24f02cf0a79",
+      "object_sha256": "231a882e0f3ceb711aaa9de932280806d0cece51b531d5531db7ff4c5bae6768",
+      "log_sha256": "40e4ff6ddad0ee9026a7cd4b301853a8adbb475c7f648053e51510cc3755e510",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean": "4.35.0"
+    },
+    "ConnectedSixNative": {
+      "module": "ConnectedSixNative",
+      "exit": 0,
+      "seconds": 2.716,
+      "source_sha256": "3d23c1795532f1a0338b58582705f6c65d8078d699728eba7ef622acb07165d6",
+      "object_sha256": "ff6eff04789b8bf20aa07dc39a546cd6f86820dcbfdcd5ab7a0c60645ac176ed",
+      "log_sha256": "734d426252c5fd41711150e5c44430990c63096ef4d13eb67d6848d5c8e6c828",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean": "4.35.0"
+    },
+    "ConnectedSixChain": {
+      "module": "ConnectedSixChain",
+      "exit": 0,
+      "seconds": 5.327,
+      "source_sha256": "a97c84730a545bec83a194d5365b5a202160775a5022a4c68f87e6b7145f4c6b",
+      "object_sha256": "9d7f5145da8f73f6982c3e9aa085fdcf1d8fefc27a0d61b6f6417e179ce167c9",
+      "log_sha256": "f5cd9898418e8bef9e2471adf47517e33acc9335785c6a12d897a72ea01668b9",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean": "4.35.0"
+    },
+    "ConnectedSixPartition": {
+      "module": "ConnectedSixPartition",
+      "exit": 0,
+      "seconds": 2.213,
+      "source_sha256": "5cc17d0bfd0220729924b04256c10dcad6e9cff1e168d6c947afbf788624c215",
+      "object_sha256": "0f9ebdbf45d106e4d33a5f4cc8df28de2733bf3a564674cdbf93e8b08777f6db",
+      "log_sha256": "2a6064f9065dac650370a95c8604d99abb1acff45f41dc1c85ac5ce06f596eac",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean": "4.35.0"
+    },
+    "ConnectedSixHall": {
+      "module": "ConnectedSixHall",
+      "exit": 0,
+      "seconds": 2.009,
+      "source_sha256": "3a1d14d13b352d69e6136060d472d84bb21e6bd03afb8cbe09104cc4d78db9bf",
+      "object_sha256": "568790f76ce5d177f28a9e428eefbd2f67ec8cd513907dabdb63ff25b5003ab1",
+      "log_sha256": "0fa97839033218510fa4b695d72aaeac342d77fbb2422736ed6676cb8a826984",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean": "4.35.0"
+    },
+    "ConnectedSixOriginal": {
+      "module": "ConnectedSixOriginal",
+      "exit": 0,
+      "seconds": 2.311,
+      "source_sha256": "001529a27b9cb0d91c63a105a938eed82630e60dea567ed8291d8bd589d2f3be",
+      "object_sha256": "8ec6b9ecb0624e10135ef63b0115319a48fdd955a80296245bc34d0019c40aff",
+      "log_sha256": "035fa43cc8e80f0f39ca4832fffaba038de51a4479d2d57198c94057962574cc",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean": "4.35.0"
+    },
+    "ConnectedSixAudit": {
+      "module": "ConnectedSixAudit",
+      "exit": 0,
+      "seconds": 2.717,
+      "source_sha256": "b4176d78b76b9428dc6d97f679c3e0e7d0b2d8ac475139aace4dd714e415e5f1",
+      "object_sha256": "f2136fc2f981c9bc944e97fe727b74e86d5c9ec47d457e41d780777debc96bb7",
+      "log_sha256": "5c69a84c48910c00dcfa6c903069b2878a7d7ad2b4ecda87fae9d9f5f60c117a",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean": "4.35.0"
+    },
+    "ConnectedSixFinal": {
+      "module": "ConnectedSixFinal",
+      "exit": 0,
+      "seconds": 2.009,
+      "source_sha256": "2c2f60a3e2dbb68464b0789e663a939b5ceb7387014e84d070b052ad0cf38bce",
+      "object_sha256": "82a8dd8b2e8a4f24706abbb3698f450ba3338a6024c261a939bc25995177b6f8",
+      "log_sha256": "1cab6c2923f23dd58424638983701fc7fc65694dccca7949724bc5913216baed",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "lean": "4.35.0"
+    }
+  }
+}

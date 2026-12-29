@@ -26,5 +26,7 @@
 
 | [Strict oriented diameter of Abelian Cayley graphs](preprints/p059-abelian-cayley/README.md) | Finite Abelian generating inverse-closed D excludes zero/involutions; native strict walk bound l*(degree+1)<3n and exact selected directed-cycle sharpness for all q>=3; odd-order G of size>=5 Cartesian K2 nonstrict and independent cube k>=2 strict; general conditional Cartesian path bound, rooted spanning tree additive3 transfer and strict connected leaf-factor m>=4, no general graph conjecture result | [Native terminal](lean/p059-abelian-cayley/AuditCayley.lean) / [Kneser reach](lean/p059-abelian-cayley/CayleyKneser.lean) / [Cycle sharpness](lean/p059-abelian-cayley/AuditCycleTight.lean) / [Cartesian K2](lean/p059-abelian-cayley/AuditRung.lean) / [Independent cube](lean/p059-abelian-cayley/CubeTerminal.lean) / [Rooted tree and leaf factor](lean/p059-abelian-cayley/TreeProductTerminal.lean) |
 
+| [Connected six-edge partitions of inflated bipartite cubic skeletons](preprints/p070-connected-six/README.md) | Native sufficient direction for the exact cubic bipartite inflation; prior necessity external, no general 3-edge-connected claim | [Native graph terminal](lean/p070-connected-six/ConnectedSixFinal.lean) / [Connected line-graph partition](lean/p070-connected-six/ConnectedSixPartition.lean) |
+
 The [source catalogue](lean/formalization.yaml) records the precise
 declarations, dependency pin and historical verification status.

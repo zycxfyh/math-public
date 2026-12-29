@@ -1,0 +1,9 @@
+ConnectedSixLocal.lean
+ConnectedSixGrouping.lean
+ConnectedSixNative.lean
+ConnectedSixChain.lean
+ConnectedSixPartition.lean
+ConnectedSixHall.lean
+ConnectedSixOriginal.lean
+ConnectedSixAudit.lean
+ConnectedSixFinal.lean

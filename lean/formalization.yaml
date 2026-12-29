@@ -2415,6 +2415,62 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: RankFiveSharpThreeObstruction.monogenic_dim_three_square
+    file: p036-rank5-squarezero/RankFiveSharpThreeObstruction.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveSharpThreeBound.monogenic_dim_three_degree
+    file: p036-rank5-squarezero/RankFiveSharpThreeBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveSharpThreeWitness.exact_rank_five
+    file: p036-rank5-squarezero/RankFiveSharpThreeWitness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveSharpThreeWitness.actual_degree_three
+    file: p036-rank5-squarezero/RankFiveSharpThreeWitness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: IndependentSharpThreeAudit.witness_structure
+    file: p036-rank5-squarezero/IndependentSharpThreeAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: IndependentSharpThreeAudit.witness_dimensions
+    file: p036-rank5-squarezero/IndependentSharpThreeAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: IndependentSharpThreeAudit.real_iterate
+    file: p036-rank5-squarezero/IndependentSharpThreeAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: IndependentSharpThreeAudit.witness_global_degree
+    file: p036-rank5-squarezero/IndependentSharpThreeAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

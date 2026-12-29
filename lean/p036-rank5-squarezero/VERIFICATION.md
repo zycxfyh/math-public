@@ -132,3 +132,30 @@ All preceding 48 source bytes unchanged.
 Terminal **RankFivePlenaryBound.rank_five_dim_three_plenary_bound**,
 with generic **RankFivePlenaryBridge.flag_plenary_degree**.
 No fresh public-checkout replay or external kernel qualification claimed.
+
+
+## Monogenic codimension-one, dimension-three square-zero ideal: degree three (nine additional modules)
+
+In the codimension-one split metabelian multiplication table K x (K x W), over an algebraically closed field of characteristic different from two and three, suppose dim W=3, the distinguished weight-one element generates the algebra, and the principal train rank is at most five. With T the action of the quotient lift n on W and w0=n², the native original-table theorem proves T²w0=0. The proof normalizes the generator defect and excludes the regular orbit w0,Tw0,T²w0 using the cubic train relation, actual coordinates in an orbit basis, polynomial factor elimination and the full invariant flag. The second native theorem uses this obstruction to exclude the only possible degree-four chain in the literal squared-coordinate recurrence, and constructs a W basis and actual polynomial coordinates evaluating to every repeated squaring of weight-one elements with all total degrees at most three. No coefficient sign, zero-constant or extra commutation assumption is made. Separately, a five-dimensional rational algebra with e²=e+u, eu=u/2, u²=w1, u w1=w2/2, e w1=w3 and all other products zero has independently checked original Conditions, dim W=3 and dim N/W=1, a genuine monogenic weight-one generator and exact minimal human principal rank five (least zero-based TrainAt parameter four). Its actual squaring recurrence has degree at most three and reaches degree three at the second iterate. This is an explicit rational witness, distinct from the earlier degree-four triangular recurrence control which was not claimed monogenic. The new native upper theorem is closed-field and split q=1, dim W exactly three; arbitrary-ground-field plenary transport, all quotient dimensions, arbitrary W dimension, nonmonogenic degree-three bounds and general companion Question 9.3 are not asserted.
+
+The nine accepted modules use exactly Lean 4.38.0-rc2/
+f0762daa887268d43a6198ba4c4eed7f8e3ad59b and Mathlib
+b7808c32e98265187e4a9da8ff7380cebbf94efc. Actual 34
+standard-or-subset reports include eight final independent import
+statements. Successful worker time 38.562 s
+(all attempts 106.883 s), peak 1147 MiB,
+17 failed diagnostic attempts retained privately.
+All preceding 52 source bytes unchanged.
+
+- Source-only archive ec99216e7ecefee7d2ac3b07e45c4cbe22885d4934c5afd729e50e1f6bab0965; full native qualification 5918f4805151bea29de547f2c8cb6b36dd81adc0f3dd2f56ab5c21dc8a9d3cab; exact qualification receipt 51f7d8c5a30ab52e4b6a612a8434890c3073b6c33b5c84ec260c8ffd7e6c7381.
+- Nine-module source archive manifest 345343ef7ddfd45679733edeed3670a606b2c80decc557ef22d73c5dcc718e6c; full archive manifest 58aea0f3f358abd4891f0b0fc511eafdbb8e93664ba46202dd3adcfc2acdb11a; accepted order cf8ef0ee6eef8ac8c220ed921a3362ce34ab32660334e1bf879ee0373687f957.
+- Original-table obstruction source aab0927693535a4e9c36c4500332e5830dd6b2ab27ccaf03f4359ca738c7e4e2; native object 4d412437f0c18e2803222210da17de2be5530f548972f25eaf980bda336d407b; accepted log f231c16ba7ddbda3fc4304c788fc6d70e8c0aa5168538485566dbee9c2974787.
+- Terminal source c61638606254d14f3d57ad98aaf1a9081602ed1445ba018398306325ffe53033; native object e3137d1e76fca5c73de9def029da468d2c99248351d8b9a85cf51079691936e8; accepted log 70847e30de87c067a011e398ff600e0137d7c40249187d13b68b9e110b8c131c.
+- Rational witness source fc21b7329cd9adbafc5844b3b7984182f43a0862f7f20ab391e86e6cbd85a747; native object 2a71f477e8ae81573a4b05e7f049b4c8a95bf60f54a667e97d5adf39aebe6531; accepted log 05e2cd4d1903cca07778230d92579b4d3713ab66c6eaa4476b2915b6d9af1f97.
+- Original independent audit source 7827675ca4ef693c9b181c6ed3a1938b395229f3cccb6cd27279909cd7161ea0; native object 39f1e2f2b83b29c87cc5911e4940b28d3841d6bccb260fa63bf5f715c83b1843; accepted log 32aa55bd2609c4f2750fcb832aa9bb2883a1ca11c9ea5a2e22a04545733de2c9.
+- Combined precise 61-source public manifest 0959468e3bf2e0dce7a9214340e682fffa6a7ef592c54ebf757aa6af11c98dc3.
+
+Terminal **RankFiveSharpThreeBound.monogenic_dim_three_degree**,
+with **RankFiveSharpThreeObstruction.monogenic_dim_three_square**
+and **RankFiveSharpThreeWitness.actual_degree_three**.
+No fresh public-checkout replay or external kernel qualification claimed.

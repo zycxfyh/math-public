@@ -50,3 +50,12 @@ RankFivePlenaryDegree.lean
 RankFivePlenaryBridge.lean
 RankFivePlenaryBound.lean
 IndependentPlenaryDegreeAudit.lean
+RankFiveSharpThreeCore.lean
+RankFiveSharpThreeLift.lean
+RankFiveSharpThreeNormalize.lean
+RankFiveSharpThreeOrbit.lean
+RankFiveSharpThreeObstruction.lean
+RankFiveSharpThreeDegree.lean
+RankFiveSharpThreeBound.lean
+RankFiveSharpThreeWitness.lean
+IndependentSharpThreeAudit.lean

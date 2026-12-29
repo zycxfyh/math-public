@@ -30,3 +30,5 @@ Four actual native ambient and arbitrary-field transfer modules extend the degre
 Eleven exact native modules give a rational monogenic rank-five W-dimension-six witness of minimum literal polynomial degree four, for 97 exact accepted native modules. See the new verification section.
 
 Seventeen exact native modules establish the conditional distinct-quadratic-root degree-four bound, for 114 exact accepted native modules. See the new verification section.
+
+106 additional exact accepted native modules establish the sharp uniform original q1 degree-four theorem over arbitrary fields of characteristic different from two and three, for 220 exact accepted native modules. Earlier conditional and weaker bounds are preserved as historical proof increments. See the new verification section.

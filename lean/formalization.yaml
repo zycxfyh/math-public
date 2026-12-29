@@ -3570,6 +3570,55 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: RankFiveQ1RepeatedFour.normalized_repeated_words
+    file: p036-rank5-squarezero/RankFiveQ1RepeatedFour.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1RepeatedLongWords.seven_raw_zero
+    file: p036-rank5-squarezero/RankFiveQ1RepeatedLongWords.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1SharpFourWords.original_four_words_any_field
+    file: p036-rank5-squarezero/RankFiveQ1SharpFourWords.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1SharpFourDegree.ambient_degree_four_any_field
+    file: p036-rank5-squarezero/RankFiveQ1SharpFourDegree.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1SharpFourWitnessBridge.witness_conditions
+    file: p036-rank5-squarezero/RankFiveQ1SharpFourWitnessBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1SharpFourLineLower.actual_line_delta
+    file: p036-rank5-squarezero/RankFiveQ1SharpFourLineLower.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1SharpFourLineLower.no_cubic_any_basis
+    file: p036-rank5-squarezero/RankFiveQ1SharpFourLineLower.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

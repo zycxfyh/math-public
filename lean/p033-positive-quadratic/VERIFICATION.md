@@ -65,3 +65,24 @@ Recorded native audit SHA-256: `ca6aabd3d6033101039b37a3499273d2dea20d6daaa106cc
 ```
 
 Fresh public-checkout replay and independent external checker runs have not been performed.
+
+
+## Principal-rank and full homogeneous monic identity (five additional modules)
+
+For the fixed-basis nonnegative rational quadratic and linear coordinate multiplication of the previous artifact (no constants and each output coordinate has nonempty support), actual polarized principal powers admit a monic identity on weight one if and only if there is no quadratic dependency edge inside a strongly connected component, if and only if there is a normalized monic plenary identity. The normalized principal identity is equivalent to the full homogeneous principal identity on all weights, including weight zero. For a monic principal relation of top zero-based index m>0 (human principal degree m+1, and human rank m+1 when minimal), the total degree of every coordinate of every weight-one plenary iterate is bounded by 2^min(n-1,m-1), where n is the number of weight-zero coordinates. Thus for minimal principal rank r=m+1, the rank-only bound is 2^(r-2) and the combined bound is 2^min(dim A-2,r-2) for n>=1. The native argument uses the exact no-cancellation degree recurrence for polarized principal multiplication, shift of the actual polynomial relation in a finite-dimensional degree subspace, attained maximum principal degrees and weights given by powers of two. Homogenization covers the zero-weight fibre via polynomial vanishing on all nonzero rationals. The earlier chain family attains the bound with exact minimal human principal rank n+1 and has a full homogeneous principal identity; the quadratic self-cycle lacks such an identity. This does not cover signed maps in general, constants or coordinates with empty support, or settle unrestricted Question 9.3.
+
+Classical related prior: V. M. Abraham, [Linearizing Quadratic Transformations in Genetic Algebras](https://doi.org/10.1112/plms/s3-40.2.346), Proceedings of the London Mathematical Society (1980), Section 3, Theorem 2 and Proposition 1 on exponential weights for generic triangular genetic transformations. T. Smith, [Infiniteness and Boundedness in 0L, DT0L, and T0L Systems](https://doi.org/10.1007/978-3-642-37064-9_47), LATA 2013, studies boundedness/branching of parallel grammars, related to support-degree recurrences. These are prior on weighting and bounded branching mechanisms, not claims of having the exact present original principal-rank identity theorem. No priority claim. The original companion paper's unrestricted Proposition 3.5 gives the known plenary/local-finiteness equivalence.
+
+Five new accepted modules and 30 exact prior source/object digests, pinned Lean 4.38.0-rc2/f0762daa887268d43a6198ba4c4eed7f8e3ad59b and Mathlib b7808c32e98265187e4a9da8ff7380cebbf94efc. Actual 29 standard-or-subset reports, 17 final independent audit statements; accepted worker time 24.502 s (all attempts 55.837 s), peak 1122 MiB, 7 diagnostic failures retained privately. Prior fifteen source bytes unchanged.
+
+- Source-only archive 9d1aeb350dc5a38a114ed55c1a0cf2928f5c937316c2b0693c3528c0fa37d104; full native qualification b463fa3a0b232b01605ca2f185aa095a87c838fd9918fcbc8214665f4985e16d; exact qualification receipt e8bce3024b286afa7f2a5aff031f138e33cd3bd6e7cbc2ab63506bbd24243bc3.
+- Five-module source archive manifest 0a8302fa8523b753e8f39a186fb6ffb9b513fd739efd3c1e831d4e13b3e8ae85; full archive manifest a78969e17a61bc71b03a62f7fc588460d7371ef80f522ddfffd8b7c907ad8122; inherited source/object manifest 68c07af21a9bc35b2ea09c8bd38d3c883ac1533f4e948b7c683da3ea6a51d906; accepted order 1798b7cdbbad1a5fc1373baab84d9260db1a3a2552b1755adfbd94dfc313e02c.
+- Terminal source 2fa4fdd38f0ff2faad232a6352886ae8eff084665192d4b1b45e0f0ed8718f77; native object 4f3b22d1e1959bbc2fd4a0cfbc0acf0fc66c3cc0275716873cc1d4b3809ed995; accepted log 7787d25d6ed89c1856f49009c71416bb905dbfda7f904831325c76d3b19638a5.
+- Final independent audit source 8adfe97eb5a772f736072ab931139aff7d1049f6c681e4fbeea506607b48feba; native object 644a607bae44017a5c989b10f8b43bae3ebd183d5af228ede74f057c37da6605; accepted log ce2bcf08e54f8a06ecbb9175640ed5679c135834571f4349f34b8ec9ec282139.
+- Combined precise 20-source public manifest 70dbf82a81cb2db111bb1979d4f3247a14b7b4bdabe5f932ea453fc04c68c01b.
+
+Terminal **PositiveQuadratic.System.homogeneous_rank_plenary_degree_bound**,
+with **PositiveQuadratic.System.homogeneous_principal_iff_plenary**,
+**PositiveQuadratic.chain_homogeneous_sharp** and
+**PositiveQuadratic.chain_zero_weight_control**.
+No fresh public-checkout replay or external kernel qualification claimed.

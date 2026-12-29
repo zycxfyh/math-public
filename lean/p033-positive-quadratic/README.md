@@ -11,6 +11,8 @@ bash replay.sh
 ```
 
 The replay checks SHA256SUMS and the Mathlib revision, then follows the
-original single-process BUILD_ORDER.txt, including both independent
+original single-process BUILD_ORDER.txt, including all three independent
 audit imports. A fresh checkout replay has not yet been run. See
 [verification](VERIFICATION.md) for the original native results.
+
+The current project contains exactly 20 accepted source modules, including the five-module principal-rank and full homogeneous identity increment.

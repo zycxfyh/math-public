@@ -13,3 +13,8 @@ PrincipalRank.lean
 OriginalTrainEquivalence.lean
 OriginalTrainAnswer.lean
 AuditRank.lean
+PrincipalDegreeSupport.lean
+PrincipalPolynomialBridge.lean
+PrincipalMonicRelation.lean
+PrincipalHomogeneousBridge.lean
+IndependentPrincipalRankAudit.lean

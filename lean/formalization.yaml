@@ -2282,6 +2282,62 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: PositiveQuadratic.Support.principal_bounded_iff_noQuadraticCycle
+    file: p033-positive-quadratic/PrincipalDegreeSupport.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: PositiveQuadratic.System.principal_rank_plenary_degree_bound
+    file: p033-positive-quadratic/PrincipalPolynomialBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: PositiveQuadratic.System.normalized_principal_iff_plenary
+    file: p033-positive-quadratic/PrincipalMonicRelation.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: PositiveQuadratic.System.normalized_implies_homogeneous
+    file: p033-positive-quadratic/PrincipalHomogeneousBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: PositiveQuadratic.System.homogeneous_principal_iff_plenary
+    file: p033-positive-quadratic/PrincipalHomogeneousBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: PositiveQuadratic.System.homogeneous_rank_plenary_degree_bound
+    file: p033-positive-quadratic/PrincipalHomogeneousBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: PositiveQuadratic.chain_homogeneous_sharp
+    file: p033-positive-quadratic/IndependentPrincipalRankAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: PositiveQuadratic.chain_zero_weight_control
+    file: p033-positive-quadratic/IndependentPrincipalRankAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

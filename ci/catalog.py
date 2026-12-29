@@ -1,5 +1,7 @@
 """Select isolated proof trees, verify published checksums and read main results."""
+from collections import Counter
 from dataclasses import dataclass, field
+from functools import cache
 from hashlib import sha256
 import json
 import os
@@ -18,7 +20,13 @@ NCI3, NCI4 = "nci-height3", "nci-height4"
 HUGHES = "hughes-normal65-onset"
 WANG = "wang-wu-ore-trees"
 MANIFESTS = {"SHA256SUMS", "SHA256SUMS.txt", "SOURCE-SHA256SUMS.txt",
-             "COMBINED-SOURCE-SHA256SUMS", "ANALYTIC-SHA256SUMS", "REALPOWER-SHA256SUMS"}
+             "COMBINED-SOURCE-SHA256SUMS"}
+
+
+def is_manifest(name):
+    # Phase manifests such as K3SIX-SHA256SUMS are active source lists.
+    # Archived *-CANDIDATE-* and *-DEPENDENCIES-* may list private objects.
+    return name in MANIFESTS or re.fullmatch(r"[A-Z0-9]+-SHA256SUMS", name) is not None
 
 
 @dataclass
@@ -30,12 +38,18 @@ class Group:
     copies: list[Path] = field(default_factory=list)
 
 
+@cache
+def independent(root):
+    return ((root / "lean-toolchain").is_file() or
+            ((root / "PIN.txt").is_file() and (root / "SOURCE-SHA256SUMS.txt").is_file()))
+
+
 def tree(path):
     parts = path.relative_to(LEAN).parts
-    # The two P070 derivatives intentionally reuse module and declaration names.
-    depth = 2 if len(parts) > 1 and parts[1].startswith("threshold") else 1
+    # A nested project can select a different compiler or reuse module names.
+    depth = 2 if len(parts) > 2 and independent(LEAN / parts[0] / parts[1]) else 1
     name = "/".join(parts[:depth])
-    if not re.fullmatch(r"[a-z0-9-]+(?:/threshold[0-9]+)?", name):
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*(?:/[a-z0-9][a-z0-9-]*)?", name):
         raise ValueError(f"Unexpected proof tree {name}")
     return name
 
@@ -47,7 +61,7 @@ def catalog():
     for f in sorted(LEAN.rglob("*")):
         if ".lake" in f.parts or not f.is_file():
             continue
-        if f.name in MANIFESTS:
+        if is_manifest(f.name):
             for line in f.read_text(encoding="utf-8-sig").splitlines():
                 if not line.strip():
                     continue
@@ -92,9 +106,40 @@ def catalog():
     return groups
 
 
-def select(groups, changed):
+CATALOGUE = "lean/formalization.yaml"
+
+
+def result_delta(groups, before, after):
+    """Compare multisets of complete rows. Moves affect both owners."""
+    def rows(doc):
+        return Counter((row["file"], json.dumps(row, sort_keys=True))
+                       for row in doc["status"]["main_results"])
+
+    try:
+        old, new = rows(before), rows(after)
+        changed = (old - new) + (new - old)
+        result = set()
+        for filename, _ in changed:
+            path = LEAN / filename
+            if not path.is_file() or not path.resolve().is_relative_to(LEAN):
+                return set(groups)
+            name = tree(path)
+            if name not in groups:
+                return set(groups)
+            result.add(name)
+        return result
+    except (KeyError, TypeError, ValueError, OSError):
+        return set(groups)
+
+
+def select(groups, changed, catalogue_changes=None):
     chosen = set()
     for path in changed:
+        if path == CATALOGUE and catalogue_changes is not None:
+            chosen.update(catalogue_changes)
+            continue
+        if path == "ci/README.md" or re.fullmatch(r"ci/test_\w+\.py", path):
+            continue  # The plan still runs the complete test suite.
         if path.startswith("ci/") or path == ".github/workflows/lean.yml":
             return set(groups)
         if not path.startswith("lean/"):
@@ -118,7 +163,18 @@ def plan(groups):
             raise ValueError("Missing PR base")
         delta = subprocess.check_output(["git", "diff", "--name-only", "-z", "--no-renames",
                                          base, "HEAD"], cwd=ROOT)
-        chosen = select(groups, delta.decode("utf8").split("\0"))
+        changed = delta.decode("utf8").split("\0")
+        owners = None
+        if CATALOGUE in changed:
+            old = subprocess.run(["git", "show", f"{base}:{CATALOGUE}"], cwd=ROOT,
+                                 stdout=subprocess.PIPE)
+            if old.returncode == 0:
+                try:
+                    owners = result_delta(groups, yaml.safe_load(old.stdout),
+                                          yaml.safe_load((ROOT / CATALOGUE).read_bytes()))
+                except yaml.YAMLError:
+                    pass  # A missing or unreadable base catalogue selects all groups.
+        chosen = select(groups, changed, owners)
     else:
         target = os.environ.get("PROOF_GROUP") or "all"
         chosen = set(groups) if target == "all" else {target}

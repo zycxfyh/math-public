@@ -59,7 +59,7 @@ included.
 
 ## Tenth result
 
-- [Erdős #962 at N=10^7](preprints/erdos962-finite/README.md): exact finite maximum 209, unique start and full near-critical histogram.
+- [Erdős #962 and the 209 plateau](preprints/erdos962-finite/README.md): k(N) = 209 exactly from 9,176,328 to 11,687,024, then 238 at 11,687,025. Includes the near-critical histogram at ten million.
 
 ## Eleventh result
 
@@ -79,7 +79,7 @@ included.
 
 ## Fifteenth result
 
-- [Faithful IMM modules over the fixed binary split ring](preprints/p029-imm-split3/README.md): exact classification into 107 ordinary R-linear isomorphism classes for the square-zero radical of dimension three over F₂.
+- [Faithful IMM modules over split rings with three-dimensional radical](preprints/p029-imm-split3/README.md) have an explicit fixed-ring classification over any field. For finite fields of orders 2, 3 and 4 the class counts are 107, 405 and 1,451.
 
 ## Sixteenth result
 
@@ -105,8 +105,8 @@ The matching-count result additionally has a native full-pair lower C+2 for r>=2
 
 ## Twenty-first result
 
-- [Connected six-edge partitions of inflated bipartite cubic skeletons](preprints/p070-connected-six/README.md): native sufficient direction for the precise Section 6 replacement family; prior necessary direction linked, not re-proved. Separate MIT derivative strengthens the earlier general counterexample threshold from 53868 to 2008, 1204, 936, 802, 658 (219s edges), and now every s>=579 with 165s edges; a separate four-copy refinement gives 215s edges for s>=648 with 3|s. No firstness or optimality claim.
+- [Connected six-edge partitions of inflated bipartite cubic skeletons](preprints/p070-connected-six/README.md) proves sufficiency for the Section 6 replacement family. A separate [MIT construction](lean/p070-connected-six/threshold658/MIXED.md) gives cubic 3-connected counterexamples for every s ≥ 646 with 215s edges if 3 divides s and 219s otherwise. The optimal threshold remains open. A new [separate uniform construction](lean/p070-connected-six/threshold579/README.md) gives 165s edges for every s>=579; both previous constructions remain verified.
 
 ## Twenty-second result
 
-- [Exact squared ell-two balanced partitions of bipartite graphs](preprints/p065-bipartite-profile/README.md): all-order all-k exact integer maximum via complete bipartite one-exception quota formula and native graph partition realizations; initial p=2 result on bipartite graphs, not general triangle-free. Subsequent native finite formula for every real p>=1 in the bipartite class, executable integer-power cast equivalence and positive-extremizer completeness, without arbitrary-real executable comparisons or infinity-norm claim. Closed tripartition values, exact extremizer shore lists, and the strict all-k versus tripartition gap at part sizes 6 and >=8 are also proved.
+- [Balanced partitions of bipartite graphs for finite real powers](preprints/p065-bipartite-profile/README.md): all-order all-k exact integer maximum via complete bipartite one-exception quota formula and native graph partition realizations; initial p=2 result on bipartite graphs, not general triangle-free. Subsequent native finite formula for every real p>=1 in the bipartite class, executable integer-power cast equivalence and positive-extremizer completeness, without arbitrary-real executable comparisons or infinity-norm claim. Closed tripartition values, exact extremizer shore lists, and the strict all-k versus tripartition gap at part sizes 6 and >=8 are also proved. For three equal parts the [exact minimum and three-candidate maximum](lean/p065-bipartite-profile/THREEPOWER.md) cover every finite real p ≥ 3 and every m ≥ 2.

@@ -30,4 +30,19 @@ Recorded native audit SHA-256: `8b314941a6e1b06eb23fe8c287d0ec51950785dddfecac84
 'Erdos962Finite.Original.original_histogram' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-Fresh public-checkout replay and independent external checker runs have not been performed.
+## Interval extension
+
+Nine new modules were accepted with the same Lean and Mathlib pins.
+The independent consumer restates the bounded maximum with the original
+interval and divisor predicate. It proves agreement for arbitrary inputs,
+checks both endpoints and their neighbors, and verifies the jump.
+The four new mathematical statements and three consumer declarations
+reported only propext, Classical.choice and Quot.sound. In a separate
+negative control Lean refused the candidate value 209 at 11,687,025
+after rewriting the equality to 238 = 209.
+
+The original manifest above covers the first 40 sources. The
+[extension manifest](PLATEAU-SHA256SUMS) covers the additional sources
+and the combined build order. The GitHub workflow checks the four new
+theorems together with the four original results and replays their
+dependency closure with LeanChecker, using Lean's kernel.

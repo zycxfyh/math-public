@@ -1,8 +1,24 @@
-# Exact squared ell-two balanced partitions of bipartite graphs
+# Balanced partitions of bipartite graphs for finite real powers
+
+## Exact three-part formula for every real p ≥ 3
+
+On 3m vertices with m ≥ 2, the minimum powered cost for a complete
+bipartite graph depends on its smaller shore b. For b ≤ m take the
+better of the rounded three-way split and a single nonzero quota.
+For b > m fill one part and split the remaining b−m in halves with
+integer rounding. The global maximum over bipartite graphs is attained
+at the center or one of the two adjacent crossing shores. The result
+includes all odd sizes below 622.
+
+See the [formula and proof](../../lean/p065-bipartite-profile/THREEPOWER.md),
+[norm theorem and witnesses](../../lean/p065-bipartite-profile/ProfilePowerGraph.lean)
+and [boundary checks](../../lean/p065-bipartite-profile/ProfilePowerAudit.lean).
+
+## Original squared norm result
 
 For every positive k,m, the extremal squared ell-two minimum over bipartite graphs on n=km vertices is obtained by a complete bipartite graph. We give a finite exact one-exception quota formula for each shore size and an executable maximum over all shore sizes. For a shore of size a, choose an optimal allocation with a tie-break maximizing sum of squared quotas. Exchange and complementation arguments yield a low orientation with r=floor(a/m) full bins, one exceptional quota z and k-r-1 residual quotas taking at most two consecutive values. Their total and division remainders determine the candidate formula. Enumerating both shores gives at most 2(floor(m/2)+2) values per shore. Native finite-map quota realization and unordered induced edge-set equivalence instantiate all candidates in actual balanced graph partitions.
 
-This gives exact finite p=2 on the bipartite class, with all positive k,m (the original problem asks k>=2). It is a restricted answer to Li, Li, Wang and Wang, [arXiv:2612.40887v1 Problem 1.5](https://arxiv.org/html/2612.40887v1#S1.Thmthm5); compare their sufficiently-large-p reduction and Wu's earlier [bisection results](https://arxiv.org/html/2610.25902v1). No general triangle-free or arbitrary-p solution and no priority claim. The exact squared integer minimum c corresponds to original ell-two norm sqrt(c).
+This gives exact finite p=2 on the bipartite class, with all positive k,m (the original problem asks k>=2). It is a restricted answer to Li, Li, Wang and Wang, [arXiv:2612.40887v1 Problem 1.5](https://arxiv.org/html/2612.40887v1#S1.Thmthm5); compare their sufficiently-large-p reduction and Wu's earlier [bisection results](https://arxiv.org/html/2610.25902v1). This first result concerns p=2. The later real-power results also concern the bipartite class. No general triangle-free result or priority claim is made. The exact squared integer minimum c corresponds to original ell-two norm sqrt(c).
 
 [Exact native bipartite theorem](../../lean/p065-bipartite-profile/ProfileBipartite.lean), [native complete-graph minimum and executable maximum](../../lean/p065-bipartite-profile/ProfileAlgorithm.lean), [independent native audit](../../lean/p065-bipartite-profile/IndependentAudit.lean), [detailed mathematical scope](../../lean/p065-bipartite-profile/SCOPE.md), [qualification](../../lean/p065-bipartite-profile/VERIFICATION.md), [replay](../../lean/p065-bipartite-profile/README.md).
 
@@ -28,6 +44,6 @@ Fixed three-part bipartite problem (k=3), real finite p>=6. Let f(x)=[x(1−x)]^
 
 ## Exact cubic fixed-three central tail
 
-For the original finite bipartite balanced three-part problem at p=3, write F_m(x)=[x(m−x)]^3 and H_m=F_m(floor(m/4))+F_m(floor((floor(m/2)+1)/2)). The global attained powered maximum equals H_m for every even m>=2 and every m>=622; the attaining example is the central complete bipartite graph with shores m+floor(m/2) and 3m−(m+floor(m/2)). For m=621, K_{384,1479} instead has exact minimum over ALL balanced partitions equal to 753769761472512, strictly above H_621=753672797134000 (difference 96964338512). Thus the least uniform central-tail threshold is exactly 622. Other smaller odd m are not classified; outer upper-only exceedances are not claimed actual counterexamples. Original norm is the cube root via preceding native norm bridge. Not arbitrary p or triangle-free general.
+For the original finite bipartite balanced three-part problem at p=3, write F_m(x)=[x(m−x)]^3 and H_m=F_m(floor(m/4))+F_m(floor((floor(m/2)+1)/2)). The global attained powered maximum equals H_m for every even m>=2 and every m>=622; the attaining example is the central complete bipartite graph with shores m+floor(m/2) and 3m−(m+floor(m/2)). For m=621, K_{384,1479} instead has exact minimum over ALL balanced partitions equal to 753769761472512, strictly above H_621=753672797134000 (difference 96964338512). Thus the least uniform central-tail threshold is exactly 622. This earlier tail theorem left smaller odd sizes unresolved. The three-part formula above covers all of them and proves that the value at 621 is the global maximum. The original norm is the cube root. The graph class remains bipartite.
 
 [Native tail theorem](../../lean/p065-bipartite-profile/ProfileCubicTerminal.lean), [fresh actual graph theorem and adversarial witness](../../lean/p065-bipartite-profile/CubicFreshAudit.lean), [scope](../../lean/p065-bipartite-profile/CUBIC-SCOPE.md). Original manuscripts remain immutable.

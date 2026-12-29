@@ -38,3 +38,12 @@ Lean962Data/Summary04.lean
 Lean962Data/Summary05.lean
 Lean962Data/Result.lean
 Original962.lean
+PlateauRows0.lean
+PlateauRows1.lean
+PlateauRows2.lean
+PlateauRows3.lean
+PlateauRows4.lean
+PlateauRows5.lean
+PlateauData.lean
+Plateau962.lean
+AuditPlateau.lean

@@ -5273,6 +5273,50 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: HLHalf.Fiber.restrict_orbit
+    file: first-nonzero-half-code/HLOrbitFiber.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.Fiber.restrict_onto
+    file: first-nonzero-half-code/HLOrbitFiber.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.Fiber.zeroRows_quotDist
+    file: first-nonzero-half-code/HLOrbitFiber.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.Fiber.restrict_forward
+    file: first-nonzero-half-code/HLOrbitFiber.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.Fiber.restrict_reverse
+    file: first-nonzero-half-code/HLOrbitFiber.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.Round.rounded_signed_two
+    file: first-nonzero-half-code/HLOrbitRound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.Round.rounded_grid_bounds
+    file: first-nonzero-half-code/HLOrbitRound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

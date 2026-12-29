@@ -1,0 +1,113 @@
+{
+  "status": "VERIFIED_NATIVE_INDEPENDENT_IMPORT",
+  "scope": "For any fixed-length abstract sum-preserving onto exchange-orbit coding, its zero-sum fiber induces an onto sign-orbit coding on integer lists; the input quotient L1 distance is exactly twice the integer sign-quotient L1 and the output zero-sum coordinate is exactly natL1. Forward and reverse bound hypotheses transfer with factor two, no existence asserted. Separately for real Fin n vectors and positive mesh h, coordinate-wise floor rounding perturbs the sign-quotient L1 by at most 2*n*h and transfers two-sided inequalities with explicit additive errors; no sign-equivariance or limiting compactness/topology asserted. These are reusable prerequisites for a broader question, not a general nonexistence result or universal impossibility for arbitrary two-row encoders.",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean_binary_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+  "prior_public_commit": "40179ed442ca2af3a1138ffcab60773e7edeef60",
+  "prior_source_object_pairs": {
+    "HLHalfCore": {
+      "source_sha256": "fcbc1b893883780b531f4da66906921b2ab157a4f245729b7c830aab5e00e24e",
+      "object_sha256": "e441fd47e6c0586bd8a919335028194980169b62410075cd4e72af3b4fdc7c51"
+    },
+    "HLHalfInverse": {
+      "source_sha256": "65bed4479abec7eedf74c85d8887f32f55bebc0c94e0d7d4747947581b08c95d",
+      "object_sha256": "18ed526966ac700925db95a42b1a4db064b3e8b51d3bb6f76a7cfd588183c2c3"
+    },
+    "HLHalfMetric": {
+      "source_sha256": "2d6d74b04c2a1dbfbdeb4a5c0d1b504cbca97b64e1a5005f3f1ca706db726005",
+      "object_sha256": "0d90906f7bc3d7e3e888e56d1895ab2061345f09fcc30b5fc157e6e39868cef4"
+    },
+    "HLHalfResult": {
+      "source_sha256": "2be7b76ac6515aa627753f98bf81b10d31b0f24554dde1222ce40bc3242ed5ff",
+      "object_sha256": "af7d5e2c3fe90a3c62c4839314cc1d597841826290d25e5ae530d0ded2895d38"
+    },
+    "HLHalfCompare": {
+      "source_sha256": "bbc1e5593accd775960e3fad317a359a9f275202811645513e0c9592be85ccac",
+      "object_sha256": "6317593999f6b032cee83fee0a919f59eb2d5d53de3fafc81ca0cbed89d9cac9"
+    }
+  },
+  "source_archive_sha256": "fee98793d5a019970ffbc8d71832a35fd335cd3d8818a728a9519d8fe151ab1f",
+  "full_archive_sha256": "4401cdf3f95bf092f0049ce5de992e617218bad83e6d02ee6ec90926e7a0b552",
+  "original_receipt_sha256": "ce909eab88f884ca64df7d41dfd15b7a406bbad322c81dad7a4f64a87151814e",
+  "source_manifest_sha256": "c69b40e8b11096564a0079708ad004fb7a0a67f7b9d82446b12b91509a8ba0eb",
+  "accepted": {
+    "HLOrbitFiber": {
+      "module": "HLOrbitFiber",
+      "attempt": "attempt2",
+      "exit": 0,
+      "wall_s": 1.604,
+      "sampled_peak_kib": 1139760,
+      "peak_kib": 1150456,
+      "min_available_kib": 9292424,
+      "stop": "",
+      "source_sha256": "b3dec6f65f77b89fa46e0192071a8000174363157fd41b9ca2f235d90a20178a",
+      "log_sha256": "768c122c2eaf38422e5a3489739dea36103a8fbb212b9494d85fb7e7ddd863b0",
+      "object_sha256": "ee2099d4d194151c478aa5c153212340acea2c47c4554145726c377eb909b34c"
+    },
+    "HLOrbitRound": {
+      "module": "HLOrbitRound",
+      "attempt": "attempt1",
+      "exit": 0,
+      "wall_s": 4.614,
+      "sampled_peak_kib": 1893260,
+      "peak_kib": 1905760,
+      "min_available_kib": 9229152,
+      "stop": "",
+      "source_sha256": "26d2cfd5b7df18819dbfd7f89fde1efc73a45755dffd1447313f155896eb55c5",
+      "log_sha256": "f21200c45fe2021532542d327a1e02a38ba3d6e1c19b63e6d439049f3380a825",
+      "object_sha256": "2b7c083d9a18f5eaf4ba82c351000de68eedd648f72676ab3d688efbe3324019"
+    },
+    "HLOrbitAudit": {
+      "module": "HLOrbitAudit",
+      "attempt": "attempt1",
+      "exit": 0,
+      "wall_s": 1.604,
+      "sampled_peak_kib": 1878060,
+      "peak_kib": 1891392,
+      "min_available_kib": 9249584,
+      "stop": "",
+      "source_sha256": "c1ad4b211ac7aeedd66ea48f93fbbeaa1f495bf8cf242e1d8d9695a3b28af8a8",
+      "log_sha256": "c03939a5cd4fc7e8be00cd463fb665030f270d68dfbaa3ed2c32c5c990d3f32b",
+      "object_sha256": "f317a964b3e78ce8a509a71eaa251c835458908431e7feab11bf61ec1a59e05d"
+    }
+  },
+  "rejected": {
+    "HLOrbitFiber": {
+      "module": "HLOrbitFiber",
+      "attempt": "attempt1",
+      "exit": 1,
+      "wall_s": 4.414,
+      "sampled_peak_kib": 1132624,
+      "peak_kib": 1135272,
+      "min_available_kib": 9308124,
+      "stop": "",
+      "source_sha256": "a04d8a8f37768affba0af8eb5b37b4eee79d0e88dbca60c36fcb241e884637ae",
+      "log_sha256": "f3c26bbb23641d439fb2a6d8b98d79bf11c0dc6a99eb1d900256dea34471df71",
+      "object_sha256": null
+    },
+    "HLOrbitRed": {
+      "module": "HLOrbitRed",
+      "attempt": "attempt1",
+      "exit": 1,
+      "wall_s": 0.802,
+      "sampled_peak_kib": 996364,
+      "peak_kib": 1120808,
+      "min_available_kib": 9338904,
+      "stop": "",
+      "source_sha256": "dfddcc51ee881fb04ea6c2b6b008965bfad870ad666d6e5b0a475e354ecc6d8d",
+      "log_sha256": "649ebc6f822515825d2df92de51f5d2dd6f7ecabfbdf575422e51b497d381cb1",
+      "object_sha256": null
+    }
+  },
+  "independent_audit_sha256": "c03939a5cd4fc7e8be00cd463fb665030f270d68dfbaa3ed2c32c5c990d3f32b",
+  "fresh_axiom_reports": 11,
+  "positive_controls": 3,
+  "negative_controls": 1,
+  "build_order": [
+    "HLOrbitFiber",
+    "HLOrbitRound",
+    "HLOrbitAudit"
+  ],
+  "projection": "Three accepted source modules, exact raw qualified bytes. Historical static comments superseded by actual native receipt, rejected attempts privately retained, no old recompile, no new public-checkout replay. Source and objects of the five required prior modules match their earlier native verification."
+}

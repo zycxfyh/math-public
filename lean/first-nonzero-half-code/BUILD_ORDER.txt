@@ -5,3 +5,6 @@ HLHalfResult
 HLHalfCompare
 HLHalfInverseMetric
 HLHalfAudit
+HLOrbitFiber
+HLOrbitRound
+HLOrbitAudit

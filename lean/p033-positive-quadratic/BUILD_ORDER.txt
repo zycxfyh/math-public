@@ -18,3 +18,13 @@ PrincipalPolynomialBridge.lean
 PrincipalMonicRelation.lean
 PrincipalHomogeneousBridge.lean
 IndependentPrincipalRankAudit.lean
+BooleanSupportDescent.lean
+IndependentBooleanAudit.lean
+ConstantsPolynomialSupport.lean
+ConstantsStableDegree.lean
+ConstantsPrincipalRank.lean
+ConstantsPrincipalBaric.lean
+ConstantsPrincipalMonic.lean
+ConstantsHomogeneous.lean
+ConstantsPlenaryMonic.lean
+IndependentConstantsAudit.lean

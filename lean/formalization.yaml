@@ -2506,6 +2506,83 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: PositiveQuadratic.ConstantsCandidate.RawSystem.polynomial_support_stabilization
+    file: p033-positive-quadratic/ConstantsPolynomialSupport.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: PositiveQuadratic.ConstantsCandidate.RawSystem.stable_bounded_iff
+    file: p033-positive-quadratic/ConstantsStableDegree.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: PositiveQuadratic.ConstantsCandidate.RawSystem.principal_bounded_iff_raw_noQuadraticCycle
+    file: p033-positive-quadratic/ConstantsPrincipalRank.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: PositiveQuadratic.ConstantsCandidate.RawSystem.homogeneous_principal_iff_raw_noQuadraticCycle
+    file: p033-positive-quadratic/ConstantsHomogeneous.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: PositiveQuadratic.ConstantsCandidate.RawSystem.plenary_monic_iff_live_noQuadraticCycle
+    file: p033-positive-quadratic/ConstantsPlenaryMonic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: PositiveQuadratic.ConstantsCandidate.RawSystem.original_rank_degree_bound
+    file: p033-positive-quadratic/ConstantsPrincipalBaric.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: PositiveQuadratic.ConstantsCandidate.RawSystem.original_plenary_dimension_bound
+    file: p033-positive-quadratic/IndependentConstantsAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: PositiveQuadratic.ConstantsCandidate.example_plenary_monic
+    file: p033-positive-quadratic/IndependentConstantsAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: PositiveQuadratic.ConstantsCandidate.example_no_principal
+    file: p033-positive-quadratic/IndependentConstantsAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: PositiveQuadratic.ConstantsCandidate.actual_zero_control
+    file: p033-positive-quadratic/IndependentConstantsAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: PositiveQuadratic.ConstantsCandidate.original_sharp_chain
+    file: p033-positive-quadratic/IndependentConstantsAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

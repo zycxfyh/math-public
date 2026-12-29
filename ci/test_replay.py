@@ -6,7 +6,7 @@ from unittest.mock import patch
 import subprocess
 
 from catalog import Group, NCI3, NCI4, select
-from replay import audit, dependencies, run_lean, verify_report
+from replay import audit, consumer, dependencies, run_lean, verify_report
 
 
 class Selection(TestCase):
@@ -36,6 +36,14 @@ class Selection(TestCase):
 
 
 class Checks(TestCase):
+    def test_consumer_checks_the_defining_module(self):
+        src = consumer({"Example.a": "Base", "b": "Derived"})
+        self.assertIn("(`Example.a, `Base)", src)
+        self.assertIn("(`b, `Derived)", src)
+        self.assertIn("env.getModuleIdxFor? declName", src)
+        self.assertIn("env.getModuleIdx? modName", src)
+        self.assertIn("unless owner.toNat == expected.toNat", src)
+
     def test_reports(self):
         expected = {"A.t": {"propext"}, "B.z": set()}
         good = "'A.t' depends on axioms: [propext]\n'B.z' does not depend on any axioms\n"
@@ -72,4 +80,4 @@ class Checks(TestCase):
             raise subprocess.CalledProcessError(1, cmd)
         run.side_effect = fake
         with TemporaryDirectory() as tmp, self.assertRaises(subprocess.CalledProcessError):
-            audit(Path(tmp), Group("test", results={"A.t": frozenset()}, imports={"A"}))
+            audit(Path(tmp), Group("test", results={"A.t": frozenset()}, owners={"A.t": "A"}))

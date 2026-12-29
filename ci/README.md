@@ -47,10 +47,10 @@ The script resolves source imports directly and leaves the published replay
 scripts and evidence unchanged.
 
 A separate Lean file imports the listed modules and checks each declared name
-and its axiom set. In the metadata only, a missing value under `axioms` means
-an empty set and `choice` abbreviates `Classical.choice`. Lean must report
-the exact expected set, contained in `propext`, `Classical.choice` and
-`Quot.sound`.
+against the defining module in Lean's environment. This catches stale file
+paths even when a transitive import makes a name visible. Lean must report
+the exact expected axiom set, contained in `propext`, `Classical.choice`
+and `Quot.sound`. Record an empty set as `axioms: []`.
 
 The final step calls `leanexport` with those explicit declarations, then
 `leanchecker --from-export` on their dependency closure. This uses Lean's

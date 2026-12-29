@@ -26,7 +26,7 @@ class Group:
     name: str
     files: dict[str, Path] = field(default_factory=dict)
     results: dict[str, frozenset[str]] = field(default_factory=dict)
-    imports: set[str] = field(default_factory=set)
+    owners: dict[str, str] = field(default_factory=dict)
     copies: list[Path] = field(default_factory=list)
 
 
@@ -79,15 +79,14 @@ def catalog():
     for row in rows:
         g, module = index[row["file"]]
         name = row["declaration"]
-        # A legacy empty YAML field is accepted only if Lean also reports no axioms.
-        # Some historical rows abbreviate Classical.choice. Only translate
-        # metadata. The consumer must still print fully qualified axiom names.
-        axioms = frozenset("Classical.choice" if a == "choice" else a for a in row["axioms"] or [])
+        if not isinstance(row["axioms"], list):
+            raise ValueError(f"An explicit list of axioms is required for {name}")
+        axioms = frozenset(row["axioms"])
         if (name in g.results or not re.fullmatch(r"\w+(?:\.\w+)*", name)
                 or row["sorry_count"] != 0 or not axioms <= AXIOMS):
             raise ValueError(f"Invalid result {name} in {g.name}")
         g.results[name] = axioms
-        g.imports.add(module)
+        g.owners[name] = module
     if not groups or any(not g.results for g in groups.values()):
         raise ValueError("Every group must have explicit checker targets")
     return groups

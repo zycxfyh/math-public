@@ -49,7 +49,10 @@ def run_lean(args, cwd, threads=1):
                     stdout=sp.PIPE, stderr=sp.STDOUT)
     log = result.stdout
     if result.returncode or "declaration uses 'sorry'" in log or "sorryAx" in log:
-        print(log[-12000:])
+        # Long #check outputs can bury early errors well before the log tail.
+        errors = [line for line in log.splitlines() if "error:" in line or "sorry" in line]
+        print(f"Lean exit status {result.returncode}")
+        print("\n".join(errors)[:12000] if errors else log[-12000:])
         raise RuntimeError(f"Lean rejected {args[-1]} or reported an incomplete proof")
     return log
 
@@ -82,16 +85,40 @@ def verify_report(results, log):
         raise ValueError(f"Missing axiom reports: {sorted(results.keys() - observed.keys())}")
 
 
+def consumer(owners):
+    # A group-wide import can make a name visible even when another file
+    # defines it. Check Lean's module index instead of guessing from source text.
+    modules = sorted(set(owners.values()))
+    imports = "".join(f"import {m}\n" for m in modules)
+    pairs = ",\n    ".join(f"(`{n}, `{owners[n]})" for n in sorted(owners))
+    checks = "".join(f"#check @{n}\n#print axioms {n}\n" for n in sorted(owners))
+    return "import Lean\n" + imports + """
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let entries : Array (Name × Name) := #[
+    """ + pairs + """
+  ]
+  for (declName, modName) in entries do
+    let some owner := env.getModuleIdxFor? declName
+      | throwError "Missing declaration {declName}"
+    let some expected := env.getModuleIdx? modName
+      | throwError "Missing module {modName}"
+    unless owner.toNat == expected.toNat do
+      throwError "{declName} is not defined in {modName}"
+
+""" + checks
+
+
 def audit(work, group):
-    modules, names = sorted(group.imports), sorted(group.results)
-    if not modules or not names:
+    modules, names = sorted(set(group.owners.values())), sorted(group.results)
+    if not modules or not names or group.owners.keys() != group.results.keys():
         raise ValueError("Refusing unscoped replay")
     probe = work / "CheckPublicResults.lean"
-    probe.write_text("".join(f"import {m}\n" for m in modules) + "\n" +
-                     "".join(f"#check @{n}\n#print axioms {n}\n" for n in names), encoding="utf8")
+    probe.write_text(consumer(group.owners), encoding="utf8")
     log = run_lean([probe.name], work, int(os.environ.get("LEAN_NUM_THREADS", "1")))
     verify_report(group.results, log)
-    print(f"Checked the names and axiom sets of {len(names)} declarations")
+    print(f"Checked the names, defining modules and axiom sets of {len(names)} declarations")
     # The common CLI across all three pinned compilers. Bare leanchecker on
     # earlier versions can start a wide, parallel search of the module path.
     export = work / "checked.export"

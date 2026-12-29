@@ -1,0 +1,83 @@
+{
+  "pin": {
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "scope": "Fixed k=3, real p in [2,3], m even >=60 or m>=693. Actual bipartite graph norm maximum attained exactly by complete bipartite graphs of central shores a=m+floor(m/2) or 2m-floor(m/2). Certified global derivative <=55/16 reduces odd penalty to 55/(32m), retaining gap 1/400 and normalized rounding 26/(3m^2). Uniform sufficient thresholds, not optimality or unrestricted triangle-free.",
+  "source_archive_sha256": "572b57ee6ba99b7256dfa7dd5ee34f32dce11e5f92acdfcac2c50cd62048c0b4",
+  "full_archive_sha256": "6b8e60050dcb9673072f6a6771f213adf7835e654534a9d2f1f352467a3ba5a4",
+  "original_receipt_sha256": "b6c96ef3d785d581118bfd1de4a2030b6972fdc1dab7fc185ef33e7fa9e1c188",
+  "source_manifest_sha256": "464f881f1aa18ba7d4d71d1f26ea06e82b8f3a8712024439ba71984b9edd3485",
+  "full_manifest_sha256": "cea479c8e30f20179c714ac0743940c59997c805ccb82747e49e3f51f92ac760",
+  "prior_manifest_sha256": "4c74ade0ebd9d3e791aa5a353f99b1c668582611f37cc62f6d99967736885673",
+  "prior_source_object_pairs": 53,
+  "restored_source_object_pairs": 0,
+  "accepted_source_hashes": {
+    "ProfileMiddleGlobalOdd693Derivative.lean": "c403a925377f00897786fb73bb46f120fea5d56bd0dfc09ced65bfa9f3db48c4",
+    "ProfileMiddleGlobalOdd693Native.lean": "c14f079f84490cbca35f9c318a96131fa504949afb46eb7ce931d94127727732",
+    "IndependentMiddleGlobalOdd693Audit.lean": "b37ea49f116f9ecac9b2104a1d41071167ade1f0c121cb48de7720a87f7700ca"
+  },
+  "accepted_object_hashes": {
+    "ProfileMiddleGlobalOdd693Derivative.olean": "3c4054aab29e0b63710b5301ddfd01c42cf4bdd18e2ff6530665b649efc634de",
+    "ProfileMiddleGlobalOdd693Native.olean": "f25afad8530c2991174e9af19117b6be0c11a5a0cc9cc415f6a4bf102b401c3d",
+    "IndependentMiddleGlobalOdd693Audit.olean": "43e9d2f8854a2aaf3898112e1eee1e17172d116857d5de23350bc190cfc27e55"
+  },
+  "accepted_modules": [
+    {
+      "module": "ProfileMiddleGlobalOdd693Derivative",
+      "attempt": 1,
+      "exit": 0,
+      "wall": 16.20871649000037,
+      "peakRSSKiB": 3038804,
+      "quietKiB": 9443544,
+      "launchKiB": 9443544,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "freeBytes": 1667866624,
+      "sourceSHA256": "c403a925377f00897786fb73bb46f120fea5d56bd0dfc09ced65bfa9f3db48c4",
+      "objectSHA256": "3c4054aab29e0b63710b5301ddfd01c42cf4bdd18e2ff6530665b649efc634de"
+    },
+    {
+      "module": "ProfileMiddleGlobalOdd693Native",
+      "attempt": 1,
+      "exit": 0,
+      "wall": 5.10775071199987,
+      "peakRSSKiB": 2940616,
+      "quietKiB": 9438152,
+      "launchKiB": 9438152,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "freeBytes": 1666662400,
+      "sourceSHA256": "c14f079f84490cbca35f9c318a96131fa504949afb46eb7ce931d94127727732",
+      "objectSHA256": "f25afad8530c2991174e9af19117b6be0c11a5a0cc9cc415f6a4bf102b401c3d"
+    },
+    {
+      "module": "IndependentMiddleGlobalOdd693Audit",
+      "attempt": 1,
+      "exit": 0,
+      "wall": 1.8895814420002353,
+      "peakRSSKiB": 2940616,
+      "quietKiB": 9407896,
+      "launchKiB": 9407896,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "freeBytes": 1666555904,
+      "sourceSHA256": "b37ea49f116f9ecac9b2104a1d41071167ade1f0c121cb48de7720a87f7700ca",
+      "objectSHA256": "43e9d2f8854a2aaf3898112e1eee1e17172d116857d5de23350bc190cfc27e55"
+    }
+  ],
+  "rejected_diagnostics": [],
+  "independent_audit_sha256": "ec8ad13ae339465e268c6ea8c7ed8ee3945a22a379cfdacbab1531ec168d2ffc",
+  "axiom_reports": 15,
+  "controls": {
+    "positive": 2,
+    "adverse": 4
+  },
+  "old_recompiled": 0,
+  "build_order": [
+    "ProfileMiddleGlobalOdd693Derivative.lean",
+    "ProfileMiddleGlobalOdd693Native.lean",
+    "IndependentMiddleGlobalOdd693Audit.lean"
+  ],
+  "projection": "Exact ordinary Lean kernel accepted sources. No raw rejected diagnostic logs or .olean, no fresh public replay."
+}

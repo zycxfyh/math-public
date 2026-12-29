@@ -1,0 +1,168 @@
+{
+  "pin": {
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "scope": "For fixed k=3 and complete bipartite smaller shore a=m+b, 0<b and 2b<=m, real p>=1, exact powered minimum and native attainment/universal balanced-partition lower bound iff the normalized slot z<=floor(b/2) satisfies the strictly ordered exponent staircase condition. Adjacent unique thresholds in (1,P), P=1+b(2m-b)/(2(m-b)^2)<=5/2, exact adjacent ties and unique off-threshold slot; scalar sign equivalences for p>0 but original graph uses p>=1. For odd center m=2h+1,b=h,h>=2, first threshold<2 and subsequent thresholds>2; m17,b8,p9/4 unique interior z3 and m9,b4,p2 exact min388, b0 pure cost0. This classifies normalized minimizers of the value, not by itself all quota vectors or all shores/global arbitrary-graph threshold.",
+  "source_archive_sha256": "bab3b8eda500e85580430704a198631a9920eb6946fb230635325226bca54ab3",
+  "full_archive_sha256": "1a518c7080b531a1d64990c23ab267fdb5affa828e72b0482ac14b8a60531694",
+  "original_receipt_sha256": "3fccc74ff71b2a25416d16724137c1e1d474eb30aad1d4198e51706dd58b98c6",
+  "source_manifest_sha256": "6b2b2b4544fe819b3276c2f8d77b95e6690b067360fdf03681b210f778b3d74f",
+  "full_manifest_sha256": "963413fda13fd542633c51143566a535066c9c48b6aeead1dec526e131817511",
+  "prior_manifest_sha256": "f82b04abff9af160bfc787309e96f7caf97fc63fd663a5432b6bb6430e479768",
+  "prior_source_object_pairs": 34,
+  "restored_source_object_pairs": 1,
+  "accepted_source_hashes": {
+    "ProfileInnerPowerLog.lean": "19ff8b955b78c40e3861f083f4324156e2fab575b4fb405c5c76ab6b8d7c0e13",
+    "ProfileInnerPowerPair.lean": "eea0dadf1f743e29541497156ff9efa3f3bd9840d3e813b283a967f013f8851d",
+    "ProfileInnerPowerThreshold.lean": "f2e0791f047c38c5d1135d6740fe28bd9e24a89f4bdedc190914baab35e464db",
+    "ProfileInnerPowerNative.lean": "cad80631360c5c25ac3d0006f66867d85919526d4540c473743103b6377175b7",
+    "IndependentInnerPowerAudit.lean": "b7df3bf0d801651bcd866b827af812ac0dc3d57a08692742589f442ef6764d1c"
+  },
+  "accepted_object_hashes": {
+    "ProfileInnerPowerLog.olean": "31c0709fd7240c78536f44ada779213135bc36f75c0bf54825be7b75b4cc1a99",
+    "ProfileInnerPowerPair.olean": "56b9d2e0871df0b3762dea92e8b15b59b58bbf941b6de5ac9248215959a62a0e",
+    "ProfileInnerPowerThreshold.olean": "2802f3a6e3c24bc52ad58d0a124ba24a9387d1fdefc51e450543cf81c2b4275d",
+    "ProfileInnerPowerNative.olean": "d8c3ee0a25ef328e885e94f0de1dae3722d5f0663f58e86a9720e99b35edd3d5",
+    "IndependentInnerPowerAudit.olean": "663e9aecc810d21cb5c09ae35ac705ed7aff9543c13f0d0743a6ef142ac3b6fa"
+  },
+  "accepted_attempts": [
+    {
+      "module": "IndependentInnerPowerAudit",
+      "attempt": 3,
+      "exit": 0,
+      "wall": 2.846508578999419,
+      "peakRSSKiB": 2885668,
+      "quietKiB": 9488084,
+      "launchKiB": 9488084,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "freeBytes": 1570439168,
+      "sourceSHA256": "b7df3bf0d801651bcd866b827af812ac0dc3d57a08692742589f442ef6764d1c",
+      "objectSHA256": "663e9aecc810d21cb5c09ae35ac705ed7aff9543c13f0d0743a6ef142ac3b6fa"
+    },
+    {
+      "module": "ProfileInnerPowerLog",
+      "attempt": 2,
+      "exit": 0,
+      "wall": 4.335655339998993,
+      "peakRSSKiB": 2957500,
+      "quietKiB": 9493580,
+      "launchKiB": 9493384,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "freeBytes": 1573736448,
+      "sourceSHA256": "19ff8b955b78c40e3861f083f4324156e2fab575b4fb405c5c76ab6b8d7c0e13",
+      "objectSHA256": "31c0709fd7240c78536f44ada779213135bc36f75c0bf54825be7b75b4cc1a99"
+    },
+    {
+      "module": "ProfileInnerPowerNative",
+      "attempt": 2,
+      "exit": 0,
+      "wall": 2.8319930150009895,
+      "peakRSSKiB": 2882360,
+      "quietKiB": 9491940,
+      "launchKiB": 9491832,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "freeBytes": 1570877440,
+      "sourceSHA256": "cad80631360c5c25ac3d0006f66867d85919526d4540c473743103b6377175b7",
+      "objectSHA256": "d8c3ee0a25ef328e885e94f0de1dae3722d5f0663f58e86a9720e99b35edd3d5"
+    },
+    {
+      "module": "ProfileInnerPowerPair",
+      "attempt": 2,
+      "exit": 0,
+      "wall": 3.9350796659982734,
+      "peakRSSKiB": 2910404,
+      "quietKiB": 9469184,
+      "launchKiB": 9469016,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "freeBytes": 1572257792,
+      "sourceSHA256": "eea0dadf1f743e29541497156ff9efa3f3bd9840d3e813b283a967f013f8851d",
+      "objectSHA256": "56b9d2e0871df0b3762dea92e8b15b59b58bbf941b6de5ac9248215959a62a0e"
+    },
+    {
+      "module": "ProfileInnerPowerThreshold",
+      "attempt": 2,
+      "exit": 0,
+      "wall": 3.6046704620002856,
+      "peakRSSKiB": 2881076,
+      "quietKiB": 9481344,
+      "launchKiB": 9481128,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "freeBytes": 1571381248,
+      "sourceSHA256": "f2e0791f047c38c5d1135d6740fe28bd9e24a89f4bdedc190914baab35e464db",
+      "objectSHA256": "2802f3a6e3c24bc52ad58d0a124ba24a9387d1fdefc51e450543cf81c2b4275d"
+    }
+  ],
+  "rejected_diagnostics": [
+    {
+      "module": "IndependentInnerPowerAudit",
+      "attempt": 1,
+      "exit": 1,
+      "source_sha256": "8aaa49b7dd1e8c90526dbefb186b41751bf7e7eecbc5cdd550c3d9c6fbcb9c5d",
+      "actual_failed_log_sha256": "543b2fa8949a8e1baaa2847bbfe2c449f2e623bde143cb6a544e3f0d0aac3d97"
+    },
+    {
+      "module": "IndependentInnerPowerAudit",
+      "attempt": 2,
+      "exit": 1,
+      "source_sha256": "b1ad161e46a528de391433baad74455aaf0b3bc1bcc0fc069daf3579c20016dc",
+      "actual_failed_log_sha256": "defb107249f99c8379e131f8c4efb4550b613c1b8d3e63ac7370bd0f2541e96e"
+    },
+    {
+      "module": "ProfileInnerPowerLog",
+      "attempt": 1,
+      "exit": 1,
+      "source_sha256": "fe2740f2058cbb3c56f3056437ae7a2dd34af2c55a67bd92c57d77beaa1cce20",
+      "actual_failed_log_sha256": "a53f36cd911a563c8b8ae55e9d9918c2c1f83b3b0e991484b09af8a4480e0328"
+    },
+    {
+      "module": "ProfileInnerPowerNative",
+      "attempt": 1,
+      "exit": 1,
+      "source_sha256": "118dfd504cba3aba99342c72cacdc6de10b817530cf7bd49e894e42d3c9418d0",
+      "actual_failed_log_sha256": "c2a7b579a34e5f5a37c95cc36c17b1878eba11997338712a64fabbd971a60aa6"
+    },
+    {
+      "module": "ProfileInnerPowerPair",
+      "attempt": 1,
+      "exit": 1,
+      "source_sha256": "d611f3a70ece3fa0cdf5c46167e1a39d0de9e55163da7df9761de2e971d45c19",
+      "actual_failed_log_sha256": "ffc469d233dd793f97a8bf164b89e8b2df8d33151ff2c286cecb0cc7231a241d"
+    },
+    {
+      "module": "ProfileInnerPowerThreshold",
+      "attempt": 1,
+      "exit": 1,
+      "source_sha256": "7698bf06ba190de81b8cf6b7ea7b8174cf130fddbec116911b51c3f313a82a24",
+      "actual_failed_log_sha256": "4e32dbe2ad6a1ed83a14c751877263d6233235c41a3dabb041aaba176d159b5f"
+    }
+  ],
+  "independent_audit_sha256": "679e1ac022c72408f5491545a0030dcf05c95b644c0f55d882f49cbdb0e2b112",
+  "axiom_reports": 32,
+  "positive_controls": [
+    "m17 b8 p9/4 unique z3",
+    "m9 b4 p2 min388",
+    "m17 b0 p3/2 min0"
+  ],
+  "negative_controls": [
+    "m17 z0 rejected",
+    "m17 z4 rejected",
+    "m9 cost400 rejected",
+    "m9 cost392 rejected"
+  ],
+  "old_recompiled": 0,
+  "build_order": [
+    "ProfileInnerPowerLog.lean",
+    "ProfileInnerPowerPair.lean",
+    "ProfileInnerPowerThreshold.lean",
+    "ProfileInnerPowerNative.lean",
+    "IndependentInnerPowerAudit.lean"
+  ],
+  "projection": "Exact ordinary Lean kernel accepted sources. No private raw diagnostics, .olean or paper draft included; previous source dependency bytes match public projection, archived exact object receipt unchanged; no fresh public replay.",
+  "terminal": "SparsePartition.RealPower.inner_original_cost_iff"
+}

@@ -1,0 +1,99 @@
+{
+  "pin": {
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "scope": "For real p>=1 and any positive finite k,m, ordinary (cost-only) minima satisfy low-or-whole-complement-low orientation, low residual mass <m, full quota count floor(a/m) in that orientation; no lex squares-maximal tiebreak needed. For k=3 complete bipartite smaller shore a=m+b, 0<b and 2b<=m, every actual balanced partition is a global powered-cost minimizer iff its smaller-shore counts permute (m,z,b-z) for a normalized staircase-minimizing slot z, or exactly m=2b its whole complement has that shape. The b=0 pure case also verified. m4,b2 at the exact adjacent threshold has actual ordinary ties (4,0,2), (4,1,1), (0,3,3); the middle vector fails the former squares-maximal lex predicate. m17,b8,p9/4 actual odd minimum (17,3,5); rejects (17,4,4) and (0,14,11). This is all original assignments via actual leftCount, not a count of vertex-labelled partitions, arbitrary proper-subgraph minima, or unrestricted triangle-free result.",
+  "source_archive_sha256": "2dc1f843f6ed5c97ea0221513a3193b9928e6041b1bf28cbc6f8c0aa7c1abe23",
+  "full_archive_sha256": "c303fa0d123b017a94c71f164ebe3a669f3ea801dd04ebade3965930a0a77726",
+  "original_receipt_sha256": "ed59ab132421fededf25342935d8d94e8403955dc3ac6361ea1902425b07bd26",
+  "source_manifest_sha256": "3823c78d5be735f8388884a2d03f28828e4de0ec5c9e7a6343973c666154b5f2",
+  "full_manifest_sha256": "d7e280326c4e10e2dbd309f43cb295468ebf54ff43e50e37318717c45df0c52b",
+  "prior_manifest_sha256": "bd90efc8a83e58fb37c0979491a22044238e166c5e08a3f1f45507a62dbe3c87",
+  "prior_source_object_pairs": 39,
+  "restored_source_object_pairs": 0,
+  "accepted_source_hashes": {
+    "ProfileCostOnlyMinimal.lean": "a7f0fb637d0878a7f991ab8e5aaf19656412b94389345641d127708c9c5a5e73",
+    "ProfileInnerAllQuotas.lean": "8f9ab2ae8f67d04330b11674e213ba3db2eb675044962b029f34ca7e11c22f79",
+    "IndependentInnerAllQuotaAudit.lean": "f4749199a22a37368c31786ad5810951ca086f6ad90d5143a409ac2c86a9230e"
+  },
+  "accepted_object_hashes": {
+    "ProfileCostOnlyMinimal.olean": "46414039f87ad077e6f3072aa9a7cb7799fe72c636ee924044bd0ae73e028cf2",
+    "ProfileInnerAllQuotas.olean": "071d76149112478cc23b6f1323c6eac126c45456fb63fe9189a94051af17f58f",
+    "IndependentInnerAllQuotaAudit.olean": "8ab2bcf2a1ff56412240ac2f3c3153c369de8593e0de74b80d3c9081832a298f"
+  },
+  "accepted_attempts": [
+    {
+      "module": "IndependentInnerAllQuotaAudit",
+      "attempt": 1,
+      "exit": 0,
+      "wall": 2.613690570000472,
+      "peakRSSKiB": 2896020,
+      "quietKiB": 9508316,
+      "launchKiB": 9508100,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "freeBytes": 1564229632,
+      "sourceSHA256": "f4749199a22a37368c31786ad5810951ca086f6ad90d5143a409ac2c86a9230e",
+      "objectSHA256": "8ab2bcf2a1ff56412240ac2f3c3153c369de8593e0de74b80d3c9081832a298f"
+    },
+    {
+      "module": "ProfileCostOnlyMinimal",
+      "attempt": 1,
+      "exit": 0,
+      "wall": 9.762212751998959,
+      "peakRSSKiB": 2882796,
+      "quietKiB": 9485800,
+      "launchKiB": 9485800,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "freeBytes": 1565483008,
+      "sourceSHA256": "a7f0fb637d0878a7f991ab8e5aaf19656412b94389345641d127708c9c5a5e73",
+      "objectSHA256": "46414039f87ad077e6f3072aa9a7cb7799fe72c636ee924044bd0ae73e028cf2"
+    },
+    {
+      "module": "ProfileInnerAllQuotas",
+      "attempt": 2,
+      "exit": 0,
+      "wall": 3.2960796850002225,
+      "peakRSSKiB": 2889824,
+      "quietKiB": 9496720,
+      "launchKiB": 9496504,
+      "budgetKiB": 4194304,
+      "reserveKiB": 3670016,
+      "freeBytes": 1564704768,
+      "sourceSHA256": "8f9ab2ae8f67d04330b11674e213ba3db2eb675044962b029f34ca7e11c22f79",
+      "objectSHA256": "071d76149112478cc23b6f1323c6eac126c45456fb63fe9189a94051af17f58f"
+    }
+  ],
+  "rejected_diagnostics": [
+    {
+      "module": "ProfileInnerAllQuotas",
+      "attempt": 1,
+      "exit": 1,
+      "source_sha256": "7c57cdefc881c5cad6f1cb4f4c398d5add3361c67f862c4365ed75086cdcff28",
+      "actual_failed_log_sha256": "971d8be6f256d2931934acb73f852f1b8e94e14f21dfd73b112bbc2dad8adcc0"
+    }
+  ],
+  "independent_audit_sha256": "51d9e7204f675a379f2cbc71cd30857d1489dfbd5d50bd245c49de697f0d4681",
+  "axiom_reports": 19,
+  "positive_controls": [
+    "m17 b8 p9/4 (17,3,5)",
+    "m4 b2 exact theta (4,0,2)",
+    "m4 b2 exact theta (4,1,1)",
+    "m4 b2 exact theta complement (0,3,3)"
+  ],
+  "negative_controls": [
+    "m17 (17,4,4) not min",
+    "m17 (0,14,11) not min",
+    "m4 theta (4,1,1) not lex squares-maximal minimal"
+  ],
+  "old_recompiled": 0,
+  "build_order": [
+    "ProfileCostOnlyMinimal.lean",
+    "ProfileInnerAllQuotas.lean",
+    "IndependentInnerAllQuotaAudit.lean"
+  ],
+  "projection": "Exact ordinary Lean kernel accepted sources. No private raw diagnostics, .olean or paper draft included; previous source dependency bytes match public projection, archived exact object receipt unchanged; no fresh public replay.",
+  "terminal": "SparsePartition.RealPower.inner_all_original_partitions"
+}

@@ -5168,6 +5168,76 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: SparsePartition.RealPower.inner_original_cost_iff
+    file: p065-bipartite-profile/ProfileInnerPowerNative.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.inner_minimum_iff
+    file: p065-bipartite-profile/ProfileInnerPowerNative.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.inner_pure_minimum
+    file: p065-bipartite-profile/ProfileInnerPowerNative.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.innerPair_minimal_iff
+    file: p065-bipartite-profile/ProfileInnerPowerThreshold.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.inner_all_original_partitions
+    file: p065-bipartite-profile/ProfileInnerAllQuotas.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.inner_all_quota_iff
+    file: p065-bipartite-profile/ProfileInnerAllQuotas.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.costOnly_low_orientation
+    file: p065-bipartite-profile/ProfileCostOnlyMinimal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.costOnly_minimum_iff
+    file: p065-bipartite-profile/ProfileCostOnlyMinimal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.inner_pure_all_quota
+    file: p065-bipartite-profile/IndependentInnerAllQuotaAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.reject_even_tie_lex_assumption
+    file: p065-bipartite-profile/IndependentInnerAllQuotaAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

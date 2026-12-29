@@ -1,0 +1,35 @@
+{
+  "scope": "P065 v0.3 52 verified source modules; real-power/saturation/highpower/cubic622; bipartite only",
+  "proof_commit": "01180c6ee6a05feafd8bfe0bb408d715bccd2a88",
+  "render": "actual cloud pdfLaTeX + BibTeX; 20 pages, all inspected via 5 four-page contact sheets; no overfull boxes after formatting-only changes; no unresolved citations or references; two PDF bookmark math-token warnings only",
+  "latex_version": "pdfTeX 1.40.26 TeX Live 2025/dev Debian; local format from existing official tree, no install",
+  "format_seconds": 7.058,
+  "format_peak_KiB": 27224,
+  "final_compile_seconds": [
+    1.694,
+    0.012,
+    1.817,
+    1.776
+  ],
+  "final_compile_peak_KiB": 24540,
+  "visual_qc_peak_KiB": 60348,
+  "typst": "not rendered; executable absent",
+  "files": {
+    "paper.tex": {
+      "bytes": 55493,
+      "sha256": "e20777de7b14cc233fc2f95ce8ff0fb6b7c20e40c44bcfb069eb5fc3ee3f9d2b"
+    },
+    "references.bib": {
+      "bytes": 482,
+      "sha256": "35827f111c40b0c014ff82a5c35e5d744d35ac270c56391b6a09287c4cd40c8a"
+    },
+    "paper.pdf": {
+      "bytes": 328058,
+      "sha256": "4e0c26a7724eb567717bba64611cef0a147e59903efd9086fa1262496954c236"
+    },
+    "qa-pages.json": {
+      "bytes": 3281,
+      "sha256": "1cc672cbec5ef9d07f157233eaa5c99726fb5c03b60067cae7f7e033eb2e7e50"
+    }
+  }
+}

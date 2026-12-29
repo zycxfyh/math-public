@@ -1,0 +1,1350 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Exact balanced bipartite profiles]{Exact balanced bipartite partition profiles for finite real powers}
+\date{29 December 2026, version 0.3}
+\begin{document}
+\begin{abstract}
+For finite bipartite graphs of order \(km\), we obtain an exact
+one-exception quota profile for the maximum minimum balanced
+internal-edge \(\ell_p\) norm for every finite real \(p\ge1\).
+For integer exponents this gives an executable finite arithmetic
+algorithm; the real formula is a finite mathematical minimization.
+We retain the exact squared-norm three-part formula, its extremizers
+and the comparison with four or more parts. When \(k\ge m-2\)
+the profile saturates and has a simple two-curve formula, with
+an exact ceiling criterion and logarithmic integer-power search.
+For three parts and \(p\ge6\) we prove explicit sufficient large-size
+gates and locate the maximizing shore among adjacent integers;
+the exponent condition is not claimed optimal. At \(p=3\),
+the central formula is exact for every even \(m\ge2\) and every
+\(m\ge622\), and the least uniform central-tail threshold is
+exactly 622. A complete bipartite graph at \(m=621\) is a strict
+counterexample to the central formula. All the stated finite
+results are verified in Lean, including the original graph
+partitions and norm. The scope throughout is bipartite graphs,
+not all triangle-free graphs.
+\end{abstract}
+\maketitle
+\section{The bipartite profile}
+For integers \(k,m>0\) and a finite simple graph \(G\) on
+\(km\) vertices, define the squared balanced objective
+\[
+ M_{k,m}(G)=\min_{\substack{V(G)=V_1\dot\cup\cdots\dot\cup V_k\\
+                      |V_i|=m}}
+                   \sum_{i=1}^k e_G(V_i)^2,
+\]
+where \(e_G(V_i)\) denotes the number of edges induced by
+\(V_i\). Its square root is the balanced \(\ell_2\) quantity
+\(D_{k,2}^b(G)\) in the notation of Li, Li, Wang and Wang
+\cite{llww}, whose Problem 1.5 asks for the corresponding
+maximum over triangle-free graphs for sufficiently large
+order and also other exponents. They establish the
+infinity-norm result and a reduction to their complete
+bipartite quantity for sufficiently large fixed exponents.
+For bisections, Wu \cite{wu} gives the sufficiently-large
+triangle-free upper bound for \(1\le p\le2\) and, again for sufficiently large even order, exact extremal
+values and graphs for each fixed \(p>2\).
+Here we use an integer exchange argument to address
+arbitrary \(k\), finite order, and the bipartite class at
+\(p=2\).
+Write \(G_a=K_{a,km-a}\), with \(0\le a\le km\), and
+\[
+ f_m(x)=x^2(m-x)^2 .
+\]
+If a part contains \(x\) vertices of the first shore, its
+internal edge count is \(x(m-x)\). Thus
+\begin{equation}\label{eq:quota}
+ M_{k,m}(G_a)=\min\left\{\sum_{i=1}^k f_m(x_i):
+           x_i\in\mathbb Z,\ 0\le x_i\le m,           \sum_{i=1}^k x_i=a\right\}.
+\end{equation}
+Conversely each such quota allocation is realized by
+partitioning the first shore into sets of sizes \(x_i\)
+and the other into sets of sizes \(m-x_i\).
+There is no relaxation or rounding error in
+\eqref{eq:quota}.
+\begin{theorem}[One-exception profile]\label{thm:profile}
+For \(0\le a\le km\), an optimal quota allocation exists
+such that, possibly after replacing every quota by its
+complement \(m-x_i\) and replacing \(a\) by \(km-a\),
+the following holds. If \(a=km\), the optimal score is
+zero. Otherwise let \(r=\lfloor a/m\rfloor<k\).
+There are \(r\) full quotas equal to \(m\); all other
+quotas are at most \(\lfloor m/2\rfloor\). Among these
+remaining quotas, all but at most one differ pairwise
+by at most one.
+\end{theorem}
+\begin{proof}
+Select among the minimizers of \eqref{eq:quota} one
+maximizing the secondary sum \(\sum_i x_i^2\).
+First, a nonzero low mixed quota \(x\le m/2\) and a
+nonfull high mixed quota \(y\ge m/2\) cannot coexist in
+different positions. The replacement \((x,y)\mapsto
+(x-1,y+1)\) preserves feasibility and strictly decreases
+both costs: \(x(m-x)\) strictly increases on the integer
+low half, and strictly decreases on the integer high half
+as moved outward. Thus all mixed quotas lie in a common
+half, allowing a midpoint, and we may complement the
+allocation if necessary. Complementation leaves each
+cost unchanged and changes the secondary sum by the
+constant \(km^2-2ma\), so it preserves the tie-breaking
+criterion.
+In this orientation let \(r\) be the number of full quotas
+and \(b\) the sum of the remaining (low) quotas.
+If \(b\ge m\), choose one positive low quota \(x\)
+and increase it to \(m\), reducing others by a total of
+\(m-x\). This is possible because the other low quotas
+sum to at least \(m-x\): trim them successively until
+that amount has been removed. Each trimmed quota stays
+in the low half and cannot increase its cost, while the
+chosen quota changes a positive cost to zero. This
+contradicts optimality. Therefore \(b<m\) and
+\(r=\lfloor a/m\rfloor\).
+It remains to study the low quotas. With forward
+difference \(D(x)=f_m(x+1)-f_m(x)\), direct expansion gives
+\begin{equation}\label{eq:curv}
+ D(x)-D(x-1)=2\bigl(m^2+1-6x(m-x)\bigr).
+\end{equation}
+For integer \(x\) between 1 and \(\lfloor m/2\rfloor\),
+the right side strictly decreases as \(x\) increases.
+Call a low quota central if this second difference is
+nonpositive, and call the remaining low quotas tail
+quotas, including zero. The central positions form a
+terminal interval of the low integer range.
+Suppose two quotas \(x\ge y\) both belong to that
+central interval. Both are positive and strictly below
+\(m\), so the outward exchange \((x,y)\mapsto
+(x+1,y-1)\) is feasible. Its change in cost is
+\[
+ D(x)-D(y-1)
+ =\sum_{j=y}^{x}\bigl(D(j)-D(j-1)\bigr)\le0
+\]
+by \eqref{eq:curv}. Strict decrease contradicts
+minimality, while equality increases the secondary sum
+by \(2(x-y)+2>0\), also impossible.
+Consequently there is at most one central quota.
+If two tail quotas satisfy \(x\ge y+2\), move one
+unit from \(x\) to \(y\). The cost change equals
+\[
+ D(y)-D(x-1)
+ =-\sum_{j=y+1}^{x-1}\bigl(D(j)-D(j-1)\bigr)<0,
+\]
+because the entire intermediate interval has strictly
+positive second differences. This is again impossible.
+All tail quotas thus differ pairwise by at most one.
+Choosing the central quota as exceptional, or any one
+remaining quota if there is none, proves the theorem.
+The pure case \(a=km\) has no remaining quotas and is
+already separated.
+\end{proof}
+\section{An exact finite candidate list}
+Let \(k,m>0\). For an oriented shore count \(a<km\),
+put
+\[
+ r=\lfloor a/m\rfloor,\quad b=a-rm,\quad t=k-r-1.
+\]
+For every integer \(z\) with \(0\le 2z\le m\)
+and \(z\le b\), choose the exception \(z\). If \(t>0\)
+write
+\[
+ b-z=td+e,\qquad d=\left\lfloor\frac{b-z}{t}\right\rfloor,
+ \quad 0\le e<t .
+\]
+If \(t=0\), take \(d=e=0\) and require \(b=z\).
+In both cases require
+\[
+ 2d\le m,qquad e>0\ \Longrightarrow\ 2(d+1)\le m .
+\]
+The candidate allocation comprises \(r\) full quotas,
+one \(z\), then \(t-e\) copies of \(d\) and \(e\)
+copies of \(d+1\). Its score is
+\begin{equation}\label{eq:formula}
+ f_m(z)+(t-e)f_m(d)+e f_m(d+1).
+\end{equation}
+Every retained allocation has mass \(a\) and exactly
+\(k\) quotas, all feasible. Let \(L_{k,m}(a)\) be the
+list of these scores, with the pure case \(a=km\)
+represented by the list \([0]\).
+\begin{theorem}[Exact bipartite extremum]\label{thm:max}
+For all positive \(k,m\) define
+\[
+ H_{k,m}(a)=\min\bigl(L_{k,m}(a)\cup L_{k,m}(km-a)\bigr),
+ \qquad C_{k,m}=\max_{0\le a\le km} H_{k,m}(a).
+\]
+Then \(H_{k,m}(a)=M_{k,m}(K_{a,km-a})\) for every
+feasible \(a\), and \(C_{k,m}\) is exactly the maximum
+of \(M_{k,m}(G)\) over all bipartite graphs of order
+\(km\). The associated norm, rather than its square,
+has maximum \(\sqrt{C_{k,m}}\).
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:profile} supplies an optimal quota
+allocation in one of the two orientations.
+Every tail quota other than the exceptional one is
+equal to either \(d\) or \(d+1\); mass conservation
+determines their multiplicities by the quotient and
+remainder. It therefore appears among the listed scores.
+Conversely each score is realized by an actual allocation
+in the indicated orientation, and complementing
+returns an allocation for the original shore count
+with the same score. Thus the minimum of the list
+is the exact graph minimum by \eqref{eq:quota}.
+In particular for feasible shore counts the combined
+list is nonempty.
+If \(G\) is bipartite with shore sizes \(a,km-a\),
+then it is a spanning subgraph of \(G_a\).
+For every balanced partition each induced-edge count is
+no greater in \(G\) than in \(G_a\), so the same holds
+for their squared sum. Taking an optimal partition of
+\(G_a\) gives \(M_{k,m}(G)\le H_{k,m}(a)\le C_{k,m}\).
+A shore count maximizing the finite list yields a
+complete bipartite graph with optimum exactly \(C_{k,m}\).
+\end{proof}
+Each oriented list requires at most \(\lfloor m/2\rfloor+1\)
+trials and an optional pure value. Thus the combined list
+has length at most \(2(\lfloor m/2\rfloor+2)\).
+Each trial requires a bounded number of integer arithmetic
+operations and comparisons, independent of \(k\).
+Scanning the \(km+1\) shore counts yields an
+\(O(km^2)\) arithmetic-operation algorithm. This is a
+count of arithmetic operations, not a bit-complexity
+or measured runtime bound.
+\section{Closed tripartition values and extremizers}
+Write $B_k(m)=C_{k,m}$ for the squared extremum from
+Theorem~\ref{thm:max}; thus its square root is the norm
+extremum. The following formulas supplement the arbitrary-part
+algorithm with exact structural results.
+\begin{theorem}\label{thm:closed}
+For every positive $m$,
+\[
+ B_3(m)=
+ \begin{cases}
+ u^4,&m=2u,\\
+ u^2(u+1)^2,&m=2u+1, 0\le u\le10,\\
+ u^2(u+1)^2-4(u-1),&m=2u+1, u\ge11.
+ \end{cases}
+\]
+For $m\ge2$ a bipartite graph of order $3m$ is an
+extremizer if and only if it is complete bipartite and its
+ordered first-shore size belongs to the following list:
+\[
+\begin{array}{c|c|l}
+m&u&\text{shore sizes}\\\hline
+2u&1,2&u,3u,5u\\
+2u&\ge3&3u\\
+2u+1&1&1,2,4,5,7,8\\
+2u+1&2\text{--}10&u+1,5u+2\\
+2u+1&\ge11&3u+1,3u+2
+\end{array}
+\]
+For $m=1$ every graph has zero objective. In the list the
+two shore orders need not represent different unlabelled graphs.
+\end{theorem}
+\begin{proof}
+A pure-plus-one allocation always bounds a shore minimum
+above by $f_m(a\bmod m)$. We use the normalization of
+Theorem~\ref{thm:profile} in both shore orientations.
+For $m=2u$, this bound is at most $u^4$, strictly below
+it unless the residual is $u$. At shore size $3u$ both
+orientations have one full quota and two remaining quotas
+$x+y=u$. The identity
+\[
+ f_{2u}(x)+f_{2u}(y)=u^4+2(xy)^2
+\]
+establishes the minimum $u^4$, attained with a zero quota.
+For $u\ge3$ the approximately equal three-way split of
+$u=3v+s$, with $s=0,1,2$, $v\ge1$, has deficit from
+$u^4$ given respectively by
+\[
+ 6v^4,\qquad 6v^4+8v^3,\quad
+ 6v^4+16v^3+12v^2-2.
+\]
+All are positive. Thus the outer critical shores $u,5u$
+cannot maximize, since one orientation admits this split.
+The two exceptional even sizes are covered below.
+Now let $m=2u+1$, $u\ge11$, and put
+$H=f_m(u)-4(u-1)$.
+Outside the two critical residuals $u,u+1$ the pure
+witness is strictly below $H$: the integer product
+$x(m-x)$ is at most $u(u+1)-2$ there.
+At the central shore $3u+1$ the normalized allocations
+have one full quota and two low quotas summing to $u$
+or $u+1$, according to orientation. For $x+y=u$,
+\[
+ f_m(x)+f_m(y)-f_m(u)=2xy(xy-u-1).
+\]
+If $xy=0$, the lower bound $H$ is immediate. Otherwise
+$(x-1)(y-1)\ge0$ gives $xy\ge u-1$, and the gap from
+$H$ factors as $2(xy-u+1)(xy-2)\ge0$.
+The pair $(1,u-1)$ attains $H$. For $x+y=u+1$
+the difference from $f_m(u)$ equals
+$2xy(xy+u)\ge0$. Hence the central shore and its
+complement have exact minimum $H$.
+At a critical residual, two available low bins of total
+mass $u$ suffice to attain $H$. If they are unavailable
+in that orientation, the complementary orientation admits
+three low bins of total mass $u+1$, for tripartition.
+The balanced triple of $u+1=3v+s$, where $v\ge4$,
+has deficits from $H$, on writing $t=v-4\ge0$, given by
+\[
+\begin{array}{c|l}
+s& H-\text{triple cost}\\\hline
+0&6t^4+72t^3+294t^2+420t+56\\
+1&6t^4+80t^3+366t^2+612t+180\\
+2&6t^4+88t^3+450t^2+880t+412
+\end{array}
+\]
+Each is strictly positive. Reducing one positive quota by
+one gives a feasible three-way split for mass $u$ with
+no greater cost, since the split is in the low half.
+Thus any outer critical shore admits a strict improvement
+in at least one orientation, leaving just the two central
+shore sizes.
+For completeness the following finite arithmetic table
+checks the remaining cases directly from the proven
+candidate list \eqref{eq:formula}. It gives the maximum
+and the entire maximizing shore list, in the indicated
+finite residue ranges:
+\[
+\begin{array}{c|l|l}
+m&B_3(m)&\text{shore sizes}\\\hline
+2,4&u^4&u,3u,5u\\
+1&0&0,1,2,3\\
+3&4&1,2,4,5,7,8\\
+2u+1\ (2\le u\le10)&f_m(u)&u+1,5u+2
+\end{array}
+\]
+These finite statements are evaluated by ordinary kernel
+decision on the min--max list, rather than by an assumption
+about all graph partitions.
+Finally, a positive extremum forces completeness, by the
+following argument (which in fact applies for all $k$).
+For a bipartite graph $G\subseteq G_a$, take an optimal
+balanced partition of $G_a$ with positive score.
+Some part contains vertices in both shores. If $G$
+omits a cross edge, permute the two shores independently
+so its endpoints lie in this mixed part. The quotas and
+complete-graph cost remain unchanged, but the corresponding
+induced edge count in that part is strictly smaller in $G$.
+All other actual counts are no greater than those of
+$G_a$. Squaring the nonnegative counts strictly reduces
+the sum. Thus no proper spanning subgraph of a maximizing
+complete bipartite graph can attain a positive maximum.
+The zero case $m=1$ is excluded from this assertion.
+\end{proof}
+\section{The gap for four or more parts}
+\begin{theorem}\label{thm:gap}
+At fixed positive $m$, $B_\ell(m)\le B_k(m)$ whenever
+$1\le k\le\ell$. For every $k\ge4$,
+\[
+\begin{aligned}
+ B_k(m)<B_3(m)&\iff m=6\ \text{or}\ m\ge8,\\
+ B_k(m)=B_3(m)&\iff m\le5\ \text{or}\ m=7.
+\end{aligned}
+\]
+\end{theorem}
+\begin{proof}
+The monotonicity follows by reserving a pure part of size
+$m$ on a shore of a complete bipartite graph on
+$(k+1)m$ vertices, and optimizing the remaining $km$
+vertices. Such a shore always exists for $k\ge1$.
+It is enough for strictness to treat four parts.
+At a nonzero residual $b$ the low-bin capacities of the
+two complementary orientations sum to $k+1$:
+if $a=rm+b$, the complement is
+$(k-r-1)m+(m-b)$. For $k\ge4$ one orientation has
+at least three available bins. If $m=2u\ge6$, only
+the critical residual $u$ needs consideration; its
+three-way split above gives strictness. For odd
+$m=2u+1\ge23$, noncritical residuals already give a
+strict pure bound, while critical residuals are $u,u+1$;
+three bins in at least one orientation give the strictly
+smaller balanced-triple score from the preceding proof.
+For odd $m=9,11,\ldots,21$, direct evaluation of
+the exact four-part formula gives $f_m(u)-4(u-1)$,
+strictly less than $B_3(m)=f_m(u)$.
+These are seven finite evaluations of the proven formula.
+For the remaining part sizes (except $m=1$), the
+following small-shore lower certificates work for
+arbitrary $k\ge3$:
+\[
+\begin{array}{c|rrrrr}
+m&2&3&4&5&7\\\hline
+a&1&2&2&3&4\\
+w&1&4&8&16&36
+\end{array}
+\]
+For each column $f_m(x)\ge wx$ throughout the integer
+low half, and $wa\ge B_3(m)$. In the orientation
+with shore size $a<m$, every low candidate therefore
+has score at least $B_3(m)$. In the complementary
+orientation the normalized full quotas leave a sole
+residual of $m-a$, and $f_m(m-a)\ge B_3(m)$.
+Consequently the minimum of the feasible candidates is
+at least $B_3(m)$, attaining equality by monotonicity.
+For $m=1$ all parts are singletons and all scores
+are zero. The cases exhaust the positive integers.
+\end{proof}
+The native terminal statements
+\begin{quote}\ttfamily tripartition\_closed\_maximum\\tripartition\_extremizer\_iff\end{quote}
+in the \texttt{SparsePartition} namespace use the
+literal induced unordered edge cardinalities of finite
+simple graphs on the two shores.
+The general positive-score completeness statement is
+\texttt{extremizer\_complete}, and
+\texttt{fourplus\_gap\_exact} compares exact finite
+maxima with no upper bound on $k$ or $m$.
+Eleven additional Lean modules preserve all nine original
+modules. An independent import checks 37 standard/subset
+axiom reports, including the actual $K_{9,9}$ graph
+with one missing edge, the transition at $m=21,23$,
+and the excluded outer shore and attained central shores
+at $m=23$. Neither the new closed formula nor the
+gap depends on the corroborating dynamic program.
+\section{Exact controls and formal scope}
+For example the complete bipartite graph \(K_{4,14}\)
+has \(k=2,m=9\). Placing all four vertices of the
+smaller shore together gives score 400; splitting them
+equally gives 392. The asymmetric allocation \((1,3)\)
+gives \(8^2+18^2=388\), the exact minimum.
+Thus restricting the candidates to either an all-in-one
+or an equal-split pattern is not correct even in a
+bisection. The native computation also gives:
+\[
+\begin{array}{c|r|r}
+k&m&C_{k,m}\\\hline
+3&6&81\\
+4&6&75\\
+5&12&1200\\
+7&10&499
+\end{array}
+\]
+The actual native graph proof represents a balanced
+partition by a function to \(\mathrm{Fin}\,k\) with
+all fibers of cardinality \(m\). The induced edge sets
+in the complete bipartite graph are in bijection with
+pairs of chosen opposite-shore vertices, with the
+unordered edges represented in Mathlib.
+The converse allocation construction uses finite
+fiber equivalences, and edge-set inclusion proves
+the monotonicity for spanning subgraphs.
+The terminal \texttt{SparsePartition.original\_bipartite\_maximum}
+quantifies over every feasible shore count and every
+native spanning subgraph of the corresponding complete
+bipartite graph, and supplies an actual maximizing
+complete bipartite graph. The exact minimum for each
+shore count is \texttt{native\_minimum}; the native
+candidate length bound is \texttt{linear\_candidate\_bound}.
+The executable \texttt{minimumValue} explicitly rejects
+infeasible shore counts, rather than depending on
+truncated natural-number subtraction.
+The original nine Lean modules were compiled, including a fresh
+import audit with 34 standard/subset axiom reports.
+The concrete controls above, infeasible mass, pure quotas,
+and one-part quota behavior are checked by ordinary
+kernel decision. An additional independent exact integer
+dynamic-program comparison found agreement in 16,980
+rows for \(1\le k\le8\), \(1\le m\le30\) and every
+feasible shore count. That computation corroborates
+the formula but is not used to prove either theorem.
+The combined native proof of the preceding squared results has twenty research modules. The subsequent sections extend the finite profile to real powers while retaining the bipartite hypothesis.
+\noindent\emph{Proof artifact.} \href{https://github.com/zycxfyh/math-public/tree/d2ed2fba060a7f7b44e75525e939a94a482a6cdc/lean/p065-bipartite-profile}{Immutable Lean source and replay instructions.}
+\section{Every finite real exponent \(p\ge1\)}
+For positive integers \(k,m\), let \(G\) have \(km\) vertices.
+For real \(p\ge1\), define the powered balanced-partition objective
+\[
+ M_{k,m,p}(G)=
+ \min_{\substack{V(G)=V_1\dot\cup\cdots\dot\cup V_k\\|V_i|=m}}
+ \sum_{i=1}^k e_G(V_i)^p .
+\]
+The minimum balanced \(\ell_p\) norm is \(M_{k,m,p}(G)^{1/p}\).
+Write \(C_{k,m,p}=\max_G M_{k,m,p}(G)\), where the maximum
+is restricted to bipartite graphs. The preceding squared
+objective is \(M_{k,m,2}\).
+For the complete bipartite graph with ordered shore sizes
+\(a,km-a\), the quota formula holds with
+\[
+                     F(x)=[x(m-x)]^p.
+\]
+The earlier finite \(p=2\) profile admits the following
+real-power extension. Wu \cite{wu} treats the bisection
+profile and sufficiently large order in the general
+triangle-free extremal problem; here the part number
+and finite order are arbitrary, but the graph class
+is restricted to bipartite graphs.
+
+\begin{theorem}\label{thm:real-profile}
+Let \(0\le a\le km\), \(k,m>0\), and \(1\le p<\infty\).
+The exact minimum for the complete bipartite graph
+\(K_{a,km-a}\) is the minimum over the two low orientations
+of the finite candidate list of Theorem~\ref{thm:max},
+with \(F\) in place of \(f_m\).
+In a low orientation with \(a<km\), put
+\[
+ r=\lfloor a/m\rfloor,\quad b=a-rm,\quad t=k-r-1.
+\]
+For each feasible exception \(0\le z\le\lfloor m/2\rfloor\),
+\(z\le b\), write \(b-z=td+e\) with \(0\le e<t\) if
+\(t>0\); for \(t=0\) require \(z=b\) and use \(d=e=0\).
+Require \(2d\le m\), and \(2(d+1)\le m\) when \(e>0\).
+The corresponding candidate is
+\[
+      F(z)+(t-e)F(d)+eF(d+1).
+\]
+The pure case contributes zero. Both orientations together
+give at most \(2(\lfloor m/2\rfloor+2)\) candidates.
+The exact bipartite powered maximum is the maximum of the
+shore minima over \(0\le a\le km\), and its \(1/p\) power
+is the exact bipartite norm maximum. If the maximum is positive,
+every extremizer is complete bipartite, with a maximizing
+shore profile.
+\end{theorem}
+
+\begin{proof}
+The quota realization, shore complementation and
+strict increase of \(F\) on the integer low half
+are unchanged. Select a minimum-cost quota allocation
+maximizing the sum of squared quotas among all minimizers.
+As before, mixed quotas cannot occupy opposite halves:
+an outward transfer decreases both costs. By complementation
+we may use a low orientation. If the non-full quotas
+have total at least \(m\), fill any positive low quota
+and trim the others to preserve mass, strictly lowering
+the total cost. Therefore the normalized full quota
+count is exactly \(r=\lfloor a/m\rfloor\).
+
+We need an exact integer difference statement, not
+merely the sign of a continuous second derivative.
+Let \(\delta_i=F(i+1)-F(i)\). For nonnegative integer
+indices \(i<j\le\ell\) with \(\ell+1\le m/2\),
+\begin{equation}
+    \delta_j\le\delta_i\quad\Longrightarrow\quad
+    \delta_\ell\le\delta_j . \tag{R1}
+\end{equation}
+To prove it, put \(g(x)=x(m-x)\).
+On the open positive low half,
+\[
+ F''(x)=p\,g(x)^{p-2}
+  \big[(p-1)m^2-(4p-2)g(x)\big].
+\]
+The prefactor is positive and the bracket decreases
+as \(x\) increases. The mean value theorem for \(F\)
+on the integer intervals produces \(u<v<w\)
+with \(F'(u)=\delta_i\), \(F'(v)=\delta_j\) and
+\(F'(w)=\delta_\ell\) (the case \(j=\ell\) is trivial).
+The samples are interior points, including when \(i=0\).
+By the mean value theorem on \(F'\) between \(u,v\),
+there is a point at which \(F''\le0\). At all later
+points in the low half the bracket remains nonpositive.
+Applying the mean value theorem on \(F'\) between
+\(v,w\) gives (R1). This also holds for \(p=1\).
+
+Choose a largest low quota \(z\). If two other low
+quotas \(x,y\) satisfy \(x+2\le y\le z\), the inward
+transfer \((x,y)\mapsto(x+1,y-1)\) is feasible.
+Optimality implies
+\(\delta_{y-1}\le\delta_x\).
+If \(z+1\le m/2\), use (R1) to get
+\(\delta_z\le\delta_{y-1}\).
+Otherwise \(z=\lfloor m/2\rfloor\) and the symmetry
+and low-half monotonicity give
+\(\delta_z\le0\le\delta_{y-1}\).
+In both cases the distinct positions \(y,z\) can be
+changed to \(y-1,z+1\) in the full quota domain.
+This preserves mass and does not increase the cost,
+but increases the secondary sum by \(2(z-y+1)>0\),
+a contradiction. Hence all low quotas except one
+maximum differ pairwise by at most one. Their
+quotient-remainder multiplicities give the displayed
+candidate formula. Conversely every retained candidate
+is an actual feasible allocation. Complementation
+returns the candidates to the original shore count
+with the same cost.
+
+The graph quota realization and the maximum over shores
+are identical to the proof of Theorem~\ref{thm:max}:
+any bipartite graph is a spanning subgraph of the
+complete bipartite graph on its actual shores;
+raising the induced nonnegative edge counts to \(p\)
+preserves inequalities, as does taking the \(1/p\) root.
+For a positive extremum, the missing-cross-edge
+argument of the tripartition extremizer theorem works
+for every \(k\) and \(p>0\), since deleting a positive
+number of induced edges in one mixed part strictly
+decreases its powered cost. Therefore every positive
+extremizer is complete bipartite with a maximizing
+shore count. No classification of zero-valued
+extremizers follows from this argument.
+\end{proof}
+
+The finite mathematical candidate comparison is valid
+at every real \(p\ge1\); it is not an executable exact
+comparison of arbitrary real numbers. For positive
+integer \(p\), all costs are natural-number powers,
+and the exact executable list minima and maxima have
+native cast-equivalence proofs with the real objective.
+There are \(O(m)\) arithmetic evaluations per shore,
+hence \(O(km^2)\) over all shores, counting a power
+evaluation as an arithmetic evaluation; bit complexity
+depends on the sizes of its operands and the exponent.
+
+The seven new verified Lean modules, including their
+fresh independent consumer, preserve the preceding
+twenty sources. In namespace \texttt{SparsePartition.RealPower},
+the terminal \texttt{original\_norm\_maximum} uses the
+literal balanced finite \(\ell_p\) norm, and the powered
+version is \texttt{original\_bipartite\_maximum}.
+The graph cost is the actual induced unordered
+\texttt{SimpleGraph.edgeSet.ncard}.
+The declarations \texttt{native\_minimum},
+\texttt{linear\_candidate\_bound},
+\texttt{minimumNat\_cast}, \texttt{maximumNat\_cast}
+and \texttt{norm\_extremizer\_complete} verify the
+other assertions.
+There are 31 fresh standard/subset axiom reports,
+including actual graph controls at \(p=3,3/2\)
+and six ordinary kernel-decided integer assertions.
+A bounded, independent exact-integer dynamic-program
+control over 37,800 rows and 392,112 transitions
+found zero discrepancies for \(p=1,3,4,5,6,7\),
+\(1\le k\le8\), \(1\le m\le18\); it also detects
+the failure of the no-exception profile at
+\(p=1,k=3,m=4,a=6\) (actual minimum four rather
+than six). This computation is corroborative only.
+The theorem does not settle the general triangle-free
+question or the infinite-exponent result of Li et al.
+
+\paragraph{Source of the formal proof.}
+The immutable source version is available at
+\href{https://github.com/zycxfyh/math-public/tree/ca37f1e318cc2009b2cc618fa09627513b401685/lean/p065-bipartite-profile}{Immutable Lean source and replay instructions}.
+
+\section{An exact saturated profile with many parts}
+The real-power formula simplifies when the part number is large
+relative to the part size. Throughout this section \(m\ge2\),
+\(p\ge1\) is finite, and we use
+\[
+ w=F(1)=(m-1)^p,\qquad h=\lfloor m/2\rfloor,\qquad
+ t=\lceil m/2\rceil=m-h .
+\]
+The pure assignment (full parts, empty parts, and one residual part)
+gives the uniform ceiling \(F(h)\) on the powered maximum
+\(C_{k,m,p}\), for every \(k\).
+
+\begin{theorem}\label{thm:saturation}
+For every \(k\ge1\) satisfying \(k\ge m-2\),
+\[
+          C_{k,m,p}
+          =\max_{0\le b<m}\min\{bw,F(b)\}. \tag{S1}
+\]
+In particular the exact powered maximum is independent of \(k\)
+in this regime. The inequality \(k\ge m-2\) is sufficient,
+not asserted to be the earliest saturation threshold.
+
+The maximum in (S1) equals \(F(h)\) if and only if
+\[
+                       F(h)\le tw. \tag{S2}
+\]
+Condition (S2) in fact suffices for \(C_{k,m,p}=F(h)\)
+for every \(k\ge1\), even outside the saturated regime.
+For \(m\ge4\), the exact ceiling phase in the saturated
+regime is therefore
+\[
+         p\le \frac{\log t}{\log\big(h(m-h)/(m-1)\big)} .
+         \tag{S3}
+\]
+The cases \(m=2,3\) attain the ceiling for every finite \(p\ge1\).
+\end{theorem}
+
+\begin{proof}
+Put \(g(x)=x(m-x)\).
+For \(1\le x\le h\) consider the cost per unit mass
+\(\rho(x)=F(x)/x\). On the positive low half its derivative is
+\[
+ \rho'(x)
+ =x^{p-2}(m-x)^{p-1}\big[(p-1)m-(2p-1)x\big].
+\]
+The prefactor is positive and the bracket is decreasing.
+Therefore \(\rho(x)\) cannot be strictly below both endpoint
+values on \([1,h]\): otherwise the mean value theorem gives
+a negative derivative before a positive derivative, which
+the displayed sign cannot permit. This proves, including \(h=1\),
+\[
+ F(x)\ge x\min\{w,F(h)/h\}
+ \quad(0\le x\le h,\ x\text{ integer}). \tag{S4}
+\]
+
+First suppose \(w\le F(h)/h\), so every low quota has
+cost at least \(wx\). At a general shore count
+\(a=rm+b\) with \(0<b<m\), the two low orientations
+have \(k-r\) and \(r+1\) slots after filling their full
+quotas, with residual masses \(b,m-b\), respectively.
+Their capacities sum to \(k+1\ge m-1\).
+If both capacities were insufficient to distribute their
+residuals in unit quotas, their sum would be at most
+\((b-1)+(m-b-1)=m-2\), impossible.
+Thus one orientation realizes unit quotas of total cost
+\(bw\) or \((m-b)w\), respectively.
+The pure assignment always gives \(F(b)=F(m-b)\).
+Hence the shore minimum is bounded above by
+\(\min\{cw,F(c)\}\) for one of the two residues
+\(c=b,m-b\), and therefore by the maximum in (S1).
+For the zero residual the shore minimum is zero.
+
+For the matching lower bound choose a shore size \(a=b<m\).
+Every low candidate in the original orientation has
+residual mass \(b\), hence cost at least \(bw\).
+The complementary orientation, if feasible, has exactly
+\(k-1\) full quotas and a single residual \(m-b\), with
+cost \(F(b)\). Thus the actual shore minimum is at least
+\(\min\{bw,F(b)\}\). Choosing a maximizing residue
+establishes (S1). This lower-bound argument does not
+require sufficient capacity for unit quotas on the
+small shore.
+
+If \(F(h)/h\le w\), use the lower rate \(F(h)/h\)
+in (S4), and choose the small shore \(a=h\).
+The original orientation has cost at least \(F(h)\);
+the complementary orientation, when feasible, has
+a single residual \(m-h\) of the same cost.
+This obtains \(F(h)\) for every \(k\ge1\), matching the
+pure upper bound. The scalar formula (S1) also equals
+\(F(h)\), since \(hw\ge F(h)\).
+The two rate cases exhaust all real \(p\ge1\).
+
+The only residues with \(F(b)=F(h)\) are \(h\) and \(t\),
+by symmetry and strict low-half monotonicity.
+Consequently (S1) reaches \(F(h)\) exactly when
+one of those residues satisfies \(bw\ge F(h)\),
+equivalently (S2). To prove sufficiency outside saturation,
+use the central-rate argument just given or, in the
+unit-rate case, apply the small-shore lower bound at
+\(b=t\) to get \(F(h)\).
+For \(m\ge4\), \(g(h)>g(1)>0\), so (S2)
+is equivalent to \([g(h)/g(1)]^p\le t\), and
+taking logarithms proves (S3). For \(m=2,3\) the
+ratio is one and the ceiling always holds.
+\end{proof}
+
+\subsection*{A logarithmic integer algorithm}
+For positive integer \(p\) all relevant comparisons
+are exact integer-power comparisons, unlike the finite
+mathematical comparison for arbitrary real \(p\).
+If (S2) holds, return the ceiling.
+Otherwise \(bw\le F(b)\) holds at \(b=h\) and fails
+at \(b=m\). On \(h\le b\le m\) the function \(bw\)
+increases and \(F(b)\) is nonincreasing, including the
+possible odd-size tie at the midpoint.
+A binary search in this bracket finds the last true
+integer \(T\) of this predicate.
+The maximum in (S1) is the larger of the two adjacent
+scores at \(T,T+1\): up to \(T\) the score is \(bw\),
+and after \(T\) it is \(F(b)\).
+Every residue below \(h\) has score at most \(hw\)
+(and the score at \(h\) equals \(hw\)).
+The sentinel \(b=m\) contributes zero and therefore
+does not alter the maximum.
+
+The executable recurrence maintains a true lower endpoint
+and a false upper endpoint, tests their integer midpoint,
+and shrinks the interval width by at least a factor
+two rounded upwards. Its independently verified step
+bound is at most \(d\) midpoint tests when the initial
+width is at most \(2^d\). Thus the exact saturated
+integer computation uses \(O(\log m)\) arithmetic
+power/comparison evaluations, with bit costs depending
+on exponent and operand sizes.
+The native executable \texttt{saturatedFast} is
+proved equal to \(C_{k,m,p}\), and the independent
+consumer \texttt{saturated\_fast\_original\_norm} proves
+the actual norm maximum equals the \(1/p\) power of
+this result: every finite bipartite graph has a suitable
+balanced partition, and a complete bipartite witness
+attains it. This is not an exact arbitrary-real
+comparison algorithm.
+
+\subsection*{An explicit finite asymptotic estimate}
+Assume \(p\ge2,\ k\ge m-2,\ m\ge64\), and set
+\(q=2(\lfloor\sqrt m\rfloor+1)\).
+Then \(0<q\le m/2\), \(q^2\ge2m\).
+For \(b=m-q\) one has \(bq^2\ge(m-1)^2\) because
+\(b\ge m/2\). Also
+\(g(b)=bq\ge m-1\) since
+\(bq-(m-1)=(b-1)(q-1)\ge0\).
+Hence
+\[
+       \big(g(b)/g(1)\big)^p
+       \ge \big(g(b)/g(1)\big)^2
+       \ge b ,
+\]
+so \(F(b)\ge bw\). Using (S1) yields the exact finite bounds
+\[
+               (m-q) w\le C_{k,m,p}\le(m-1)w. \tag{S5}
+\]
+In particular, for every positive integer \(D\) and
+\(m\ge64D^2\), the native finite estimate is
+\[
+          1-\frac1D \le
+        \frac{C_{k,m,p}}{(m-1)w}\le1 . \tag{S6}
+\]
+This follows also from (S5) and the elementary bound
+\(D(q-1)\le m-1\), using \(q\le2\sqrt m+2\)
+and \(\sqrt m\ge8D\).
+The explicit inequality (S6) is formally proved.
+As its mathematical consequence, for fixed \(p\ge2\)
+and \(m\to\infty,\ k\ge m-2\), the actual
+bipartite norm maximum is asymptotic to \(m^{1+1/p}\).
+This regime lets the part number grow with part size;
+it says nothing about fixed \(k\) and large \(m\).
+
+\paragraph{Verified scope.}
+The eight new native source modules include an exact
+arithmetical algorithm and the fresh consumer of the
+original graph norm theorem, with 39 independent
+standard/subset axiom reports. The preceding 27 sources
+were kept unchanged. The independent import includes
+a noninteger \(p=3/2\) saturation instance, the case
+\(p=2,m=4\) (the universal unit-rate assertion is false
+but the actual ceiling is 16), a finite epsilon instance,
+the exact integer \(p=3,m=12\) output 11979 and actual
+binary-search result \((9,2)\), \(p=2,m=26\) output
+12500 and bracket result \((20,4)\), the integer
+output 486 at \(p=2,m=10\), and a negative saturation
+guard \(k=7,m=10\). The last control rejects only the
+sufficient threshold, not a claim of nonsaturation below
+it. The auxiliary exact BigInt dynamic-program check
+over 392 instances for \(2\le p\le5\), \(2\le m\le26\)
+and 5,754,140 transitions found zero discrepancies;
+this is not a proof dependency.
+All results are restricted to bipartite graphs and finite
+real exponents; the general triangle-free extremum and
+the infinite-norm theorem of the original paper are not
+claimed here.
+
+\paragraph{Source of the formal proof.}
+The immutable source version is available at
+\href{https://github.com/zycxfyh/math-public/tree/628651572eb49569be40a2096f0163212a981cdb/lean/p065-bipartite-profile}{Immutable Lean source and replay instructions}.
+
+\section{The fixed three-part regime at high powers}
+The preceding saturation formula concerns a part number
+which may grow with the part size. We next hold \(k=3\)
+fixed and let the finite real exponent satisfy \(p\ge6\).
+The exact real-power profile still applies to every shore;
+we simplify it by a supporting-line property and derive
+an exact two-neighbor maximum under explicit finite-size
+conditions.
+
+Put \(F(x)=[x(m-x)]^p\), \(f(x)=[x(1-x)]^p\) on \([0,1]\),
+\(q=\lfloor m/4\rfloor\), and \(T=3q\). For a smaller
+shore of integer size \(a\), write \(a=3d+e\), \(0\le e<3\),
+and define the balanced and single-residual scores
+\[
+ B(a)=(3-e)F(d)+eF(d+1),\qquad S(a)=F(a).
+\]
+The following formula is for the actual minimum over
+all balanced partitions, not just the rounded ones.
+
+\begin{theorem}\label{thm:outer-high}
+For \(p\ge6\), \(m>0\) and \(0\le a\le T\), the actual powered
+minimum on \(K_{a,3m-a}\) is exactly
+\[
+                      \min\{B(a),S(a)\}. \tag{H1}
+\]
+On the range \(\lfloor m/2\rfloor\le a\le T\),
+\(B(a)\) is nondecreasing and \(S(a)\) is nonincreasing.
+Suppose \(T\ge\lfloor m/2\rfloor\) and \(S(T)\le B(T)\).
+Let \(j\) denote the largest integer in this range with
+\(B(j)\le S(j)\) (the crossing set is nonempty),
+and put \(j'=\min(j+1,T)\). Define
+\[
+ \begin{gathered}
+ C_*=\max\{\min(B(j),S(j)),\min(B(j'),S(j'))\},\\
+ H=F(q)+F\big(\lfloor(\lfloor m/2\rfloor+1)/2\rfloor\big).
+ \end{gathered}
+\]
+If \(H\le C_*\), then the exact powered bipartite maximum
+\(C_{3,m,p}\) is \(C_*\).
+\end{theorem}
+
+\begin{proof}
+First establish a global support property for the low half
+of the normalized cost \(f\). Write \(g(x)=x(1-x)\),
+\(D=f'\), and \(D'=f''\) on the open interval \((0,1)\).
+The earlier derivative identity gives
+\[
+ f''(x)=p\,g(x)^{p-2}\big[(p-1)-(4p-2)g(x)\big].
+\]
+On \((0,1/4]\) we have \(g(x)\le3/16\), so the bracket is
+at least \((4p-10)/16>0\) for \(p\ge6\).
+In particular the tangent at any \(\mu\in[0,1/4]\)
+supports \(f\) on \([0,1/4]\).
+The derivative at zero exists and equals zero because
+\(p>1\). The value at \(1/2\) of this tangent is at most
+the value there of the tangent at \(1/4\): by convexity
+on the quarter interval the slope and the value at \(1/2\)
+are bounded by the latter line.
+It remains below \(f(1/2)\), since the required inequality is
+\[
+                 (4/3)^p\ge1+2p/3.
+\]
+Indeed at \(p=6\) the left side is \(4096/729>5\).
+For \(p\ge6\), write
+\((4/3)^p=(4/3)^6\exp((p-6)\log(4/3))\).
+Since \(\log(4/3)\ge1/4\) and \(\exp z\ge1+z\),
+this is at least
+\((4096/729)(1+(p-6)/4)\ge1+2p/3\).
+
+If such a tangent at \(\mu\) failed to support \(f\)
+somewhere between \(1/4\) and \(1/2\), the difference
+from \(f\) would be nonnegative at both endpoints and
+negative inside. Two applications of the mean value
+theorem would find \(\mu<u<v<1/2\) with
+\(D(u)<D(\mu)<D(v)\). This is impossible by the
+one-sided sign propagation of the second derivative:
+once a decreasing pair of derivative values occurs,
+a mean value point between them has \(f''<0\);
+the decreasing bracket above then keeps \(f''\le0\)
+at all later points up to \(1/2\).
+Thus the tangent at every \(\mu\le1/4\) supports \(f\)
+on the entire low half.
+
+For adjacent integer-grid points \(d/m,(d+1)/m\)
+both at most \(1/4\), their secant supports \(f\)
+at every other low integer-grid point. This follows
+because its slope lies between the endpoint derivatives:
+on the left of the first endpoint it lies below the
+first supporting tangent, and on the right of the
+second endpoint below the second supporting tangent.
+There are no integer-grid points strictly between
+the chosen adjacent points. We assert grid support,
+not support between the two endpoints.
+
+When \(a\le T\), its rounded balanced-three allocation
+has \(d,d+1\le q\) whenever \(e>0\).
+Summing the supporting secant for \(e>0\), or the
+supporting tangent for \(e=0\), over the three low
+integer quotas of total mass \(a\) yields the rounded
+lower bound \(B(a)\); that allocation realizes it.
+By the proved all-real profile normalization, the actual
+minimum has a low orientation. In the original
+orientation no full quota is needed (since \(a<m\));
+in the complementary orientation two full quotas leave
+the single residual \(m-a\), when that low orientation
+is feasible. Its score is \(F(m-a)=S(a)\).
+Both the rounded score and the single-residual score
+are actual admissible allocations even when a particular
+low orientation is unavailable. This proves (H1).
+
+The low-half portion of the exact outer profile satisfies
+\(B(a)\le S(a)\) for \(a\le\lfloor m/2\rfloor\).
+Indeed \(a=0,1\) is immediate. For \(a\ge2\) every
+positive rounded quota \(x\) satisfies \(x/a\le1/2\).
+Putting \(z=x/a\) and using \(a/m\le1/2\),
+\[
+    \frac{x(m-x)}{a(m-a)}\le z(2-z)
+             \le\min(2z,3/4).
+\]
+Its \(p\)-th power is at most \(2z(3/4)^5\le z\)
+because \(p\ge6\). Summing the quota mass fractions
+proves \(B(a)\le S(a)\). In particular there is a true
+endpoint for the crossing, as also certified in the native
+\texttt{three\_outer\_low\_half} lemma.
+Increasing the balanced mass by one increases a lowest
+rounded coordinate by one. Since all these coordinates
+are at most \(q\le m/4\), \(B\) is nondecreasing on the
+outer range. The single score is nonincreasing from
+\(\lfloor m/2\rfloor\) onward, including the possible
+midpoint tie. Hence the outer maximum is attained at
+one of the two adjacent crossing indices \(j,j'\).
+Below the crossing the minimum is the increasing
+balanced score, and above it the decreasing single
+score. Shores smaller than \(\lfloor m/2\rfloor\)
+cannot have a larger value, since their balanced scores
+are no greater than at that endpoint.
+
+For \(T<a<m\), use the decreasing single-residual
+assignment \(S(a)\le S(T)\), and \(S(T)\le B(T)\)
+implies \(S(T)\le C_*\).
+For \(m\le a\le\lfloor3m/2\rfloor\), one full pure
+part and two rounded residual quotas give cost at most
+\(H\): the smaller rounded quota is at most \(q\)
+and the other is at most \(\lfloor(\lfloor m/2\rfloor+1)/2\rfloor\).
+Both are in the low half where \(F\) is increasing.
+The central gate \(H\le C_*\) and shore symmetry finish
+the upper bound. Attainment follows from (H1).
+\end{proof}
+
+\subsection*{An explicit finite size threshold}
+Put
+\[
+ \alpha=3^{1/p},\qquad
+ \sigma=\frac{9-3\alpha}{9-\alpha}.
+\]
+For \(p\ge6\) we have \(1<\alpha\le5/4\),
+\(1/2<\sigma<3/4\), and direct evaluation gives
+\(f(\sigma)=3f(\sigma/3)\).
+The strict separation from the central score is crucial:
+\begin{equation}
+                        f(\sigma)>2f(1/4). \tag{H2}
+\end{equation}
+For a direct algebraic proof, let
+\[
+ R=\frac{32\alpha(3-\alpha)}{(9-\alpha)^2}
+   =\frac{g(\sigma)}{g(1/4)}.
+\]
+Writing \(v=\alpha-1\in[0,1/4]\), expansion gives
+\[
+\begin{split}
+32^3\alpha(3-\alpha)^3-(9-\alpha)^6
+=v(&65536-258048v+174080v^2-33728v^3\\
+   &+48v^4-v^5)\ge0.
+\end{split}
+\]
+The bracket is positive even after dropping its two
+positive nonconstant terms and replacing the absolute
+values of the negative terms by their bounds at \(1/4\):
+\(65536-64512-527-1/1024>0\).
+Thus \(R^3\ge\alpha^2\); raising to the positive
+power \(p\) gives \((R^p)^3\ge9>8\).
+As \(R^p=f(\sigma)/f(1/4)\), this proves (H2).
+
+\begin{theorem}\label{thm:high-large}
+Let \(p\ge6\), and let \(m\) satisfy the following explicit
+sufficient conditions:
+\[
+ m\ge8,\qquad
+ 1\le(1/4-\sigma/3)m,\qquad
+ \frac{5p}{m}\le f(\sigma)-2f(1/4). \tag{H3}
+\]
+Then both finite endpoint and central gates in
+Theorem~\ref{thm:outer-high} hold, and its exact
+two-neighbor formula determines \(C=C_{3,m,p}\).
+Moreover
+\[
+ \left|\frac{C}{(m^2)^p}-f(\sigma)\right|\le\frac{3p}{m}.
+ \tag{H4}
+\]
+For each fixed real \(p\ge6\) and \(\eta>0\), there exists
+an integer \(M\) such that every \(m\ge M\) has its actual
+powered maximum within \(\eta\) of \(f(\sigma)\) after
+normalization by \((m^2)^p\).
+\end{theorem}
+\begin{proof}
+The derivative bound \(|f'(x)|\le p\) gives the Lipschitz
+bound \(|f(x)-f(y)|\le p|x-y|\) on \([0,1]\).
+The first numerical condition involving \(\sigma\) in
+(H3) ensures \(q/m\ge\sigma/3\), and therefore
+\[
+    \frac{g(3q/m)}{g(q/m)}\le\alpha,
+\]
+because \(3(1-3x)/(1-x)\) decreases up to \(x=1/4\)
+and equals \(\alpha\) at \(x=\sigma/3\).
+This is the endpoint gate \(S(T)\le B(T)\);
+also \(T\ge\lfloor m/2\rfloor\) for \(m\ge8\).
+Choose \(d=\lfloor\sigma m/3\rfloor\), \(a=3d\le T\).
+By the Lipschitz estimate, both normalized scores at
+this shore are at least \(f(\sigma)-3p/m\):
+the balanced score uses three copies of \(f(d/m)\);
+the single score uses \(f(3d/m)\).
+The two-neighbor \(C_*\) is the outer maximum, so
+it has the same lower bound.
+Each of the two coordinates in the central bound \(H\)
+is within \(1/m\) of \(1/4\) after normalization.
+Consequently
+\[
+ \frac{H}{(m^2)^p}\le 2f(1/4)+2p/m
+       \le f(\sigma)-3p/m
+       \le \frac{C_*}{(m^2)^p},
+\]
+using the gap condition in (H3). This is the central gate.
+
+For the upper bound on the outer profile, if \(a/m\le\sigma\),
+its balanced coordinates are at most \(\sigma/3+1/m\)
+and are in the low half. Monotonicity and the Lipschitz
+bound give \(B(a)/(m^2)^p\le f(\sigma)+3p/m\).
+If \(a/m\ge\sigma\), the single score is no greater
+than \(f(\sigma)\) after normalization.
+This proves (H4) for the exact maximum.
+The strict gap (H2) and \(\sigma<3/4\) make all finite-size
+conditions nonvacuous for each fixed \(p\ge6\).
+Taking \(m\) sufficiently large that \(3p/m<\eta\)
+proves the stated epsilon theorem.
+\end{proof}
+
+\subsection*{An exact central value and why the gates matter}
+For every integer \(d\ge1\), \(m=4d\), \(a=6d\) and \(p\ge6\),
+the actual minimum on the central graph \(K_{6d,6d}\)
+is exactly \(2F(d)\).
+Indeed both orientations have one pure full quota and
+two low quotas of total mass \(2d\); the supporting tangent
+at normalized mean \(1/4\) gives the lower bound
+\(2F(d)\), and choosing both residuals \(d\) attains it.
+This does not assert that the central shore maximizes the
+global problem. In particular the exact numerical controls
+illustrate why the central gate is needed:
+\[
+\begin{array}{c|r|r|r}
+p&m&\text{outer crossing index}&\text{exact powered maximum}\\\hline
+6&8&5&6089617\\
+6&16&10&27680640625
+\end{array}
+\]
+At \(p=6,m=24\), the outer two-neighbor candidate
+\(3057058104194\) is strictly below the actual central
+minimum \(3173748645888\) at shore 36. Hence that outer
+candidate is not the global maximum. The endpoint
+size condition also fails at \(m=5,p=6\).
+These controls reject the sufficient gates only.
+
+\paragraph{Native scope.}
+The new eight modules, including the terminal independent
+control consumer, were checked on the same Lean 4.35
+and Mathlib pin with the previous 35 modules unchanged.
+The fresh audit imports and reports 67 named declarations
+with standard foundational axioms or subsets.
+The native declarations \texttt{three\_outer\_exact},
+\texttt{three\_cross\_exact}, \texttt{three\_large\_exact},
+\texttt{three\_large\_normalized},
+\texttt{three\_high\_power\_asymptotic}, and
+\texttt{center\_exact\_six} are in the namespace
+\texttt{SparsePartition.RealPower}.
+The exact two-neighbor comparison is a mathematical
+comparison of the real powered values, not an executable
+arbitrary-real comparison algorithm.
+The asymptotic statement formally concerns the powered
+maximum normalized by \((m^2)^p\); the earlier norm
+bridge then gives the corresponding original norm by the
+positive \(1/p\) power.
+This is fixed \(k=3\) and \(p\ge6\) in the bipartite class
+only. It neither classifies \(2<p<6\), claims an optimal
+exponent/size threshold, nor extends to general
+triangle-free graphs.
+
+\paragraph{Source of the formal proof.}
+The immutable source version is available at
+\href{https://github.com/zycxfyh/math-public/tree/7af36e2021af56710da61c9fa79647ba057fa325/lean/p065-bipartite-profile}{Immutable Lean source and replay instructions}.
+
+\section{The exact central-tail threshold for cubic cost}
+\label{sec:cubic-tail}
+
+The case of three parts and cubic cost admits a second, independent
+transition theorem. Unlike the high-power result above, this theorem
+uses exponent exactly three. Write
+\[
+ F_m(x)=[x(m-x)]^3,\qquad h=\lfloor m/2\rfloor,\qquad
+ H_m=F_m(\lfloor h/2\rfloor)+F_m(\lceil h/2\rceil).
+\]
+Here \(C_{3,3}(m)\) denotes the maximum, over bipartite graphs of
+order \(3m\), of the minimum sum of cubed internal edge counts
+over balanced three-part partitions (not the cube root of that
+quantity).
+
+\begin{theorem}[Exact uniform central tail]
+For \(m\geq 2\), the minimum powered cost on
+\(K_{m+b,\,2m-b}\), \(0\leq b\leq h\), is
+\[
+ F_m(\lfloor b/2\rfloor)+F_m(\lceil b/2\rceil).
+\]
+In particular \(H_m\) is the exact maximum among central shores.
+For every even \(m\geq2\) and every \(m\geq622\),
+\[
+ C_{3,3}(m)=H_m.
+\]
+At \(m=621\) the complete bipartite graph \(K_{384,1479}\)
+has minimum powered cost \(753769761472512\), strictly greater
+than \(H_{621}=753672797134000\).
+Consequently the least uniform threshold for equality with the
+central formula is exactly \(622\). This assertion does not
+classify all smaller odd part sizes.
+\end{theorem}
+
+\paragraph{Two low quotas.}
+Put \(f(x)=[x(1-x)]^3\). For \(x,y\geq0\),
+\(s=x+y\leq1/2\), \(t=xy\), expansion gives
+\begin{align}
+ f(x)+f(y)
+ ={}&[s(1-s)]^3+3s(1-s)^2(2s-1)t \notag\\
+    &+3(1-s)(3s-2)t^2+2t^3. \label{eq:cubic-pair}
+\end{align}
+The right side is nonincreasing in \(t\in[0,s^2/4]\).
+Indeed, the linear coefficient is nonpositive, the quadratic
+coefficient is at most \(-3/4\), and for
+\(0\leq t\leq t'\leq1/16\) the positive contribution
+\(2(t'^2+t't+t^2)\) to the difference quotient is at most
+\((t'+2t)/8\). Thus the quadratic contribution dominates it.
+The largest product of two integer quotas with sum \(b\) occurs
+at the floor and ceiling of \(b/2\). By the earlier low-profile
+normalization, a mixed central shore has one full quota in
+each applicable orientation; the other two quotas have total
+\(b\), or total \(m-b\) in the complemented orientation.
+In the latter orientation they can be trimmed to total \(b\)
+while staying in the low half, without increasing cost.
+Equation \eqref{eq:cubic-pair} therefore supplies the lower
+bound in both orientations. The floor--ceiling quotas realize
+it, including the pure case \(b=0\). Monotonicity of \(F_m\)
+on the low half gives the central maximum at \(b=h\).
+
+\paragraph{An upper envelope outside the center.}
+By shore complementation it remains to consider \(a<m\).
+Two realizable profiles are a single quota \(a\), and the
+rounded split of \(a\) over three parts. Write their costs as
+\(S(a)=F_m(a)\) and \(B(a)\), respectively. The minimum
+for shore \(a\) is at most \(\min\{S(a),B(a)\}\); no
+claim of equality with this upper envelope is needed.
+
+Set \(g(x)=x(1-x)\). Since
+\[
+ f''(x)=6g(x)-30g(x)^2,\qquad
+ \tfrac3{10}-f''(x)=30(g(x)-\tfrac1{10})^2,
+\]
+the function \(f(x)-3x^2/20\) is concave on \([0,1]\).
+Its tangent inequality, or the mean value theorem applied
+twice, yields
+\[
+ f(x)\leq f(u)+f'(u)(x-u)+\tfrac3{20}(x-u)^2 .
+\]
+For \(a=3d+e\), \(0\leq e<3\), the rounded split uses
+\(3-e\) quotas \(d\) and \(e\) quotas \(d+1\). The normalized
+deviations from \(u=a/(3m)\) sum to zero and their squared
+sum is \(e(3-e)/(3m^2)\leq2/(3m^2)\). Hence
+\begin{equation}
+ \frac{B(a)}{m^6}
+ \leq 3f(a/(3m))+\frac1{10m^2}. \label{eq:cubic-round-upper}
+\end{equation}
+For any cut \(r\in[1/2,1]\), if \(a/m\leq r\) then
+\(f(a/(3m))\leq f(r/3)\). If \(a/m\geq r\), the single
+quota instead gives \(S(a)/m^6\leq f(r)\). It suffices
+to bound these two rational envelopes.
+
+\paragraph{All even sizes.}
+For even \(m\), the two central normalized quotas sum to
+\(1/2\). Their cost is minimized at equal real quotas by
+\eqref{eq:cubic-pair}, so
+\(H_m/m^6\geq 2f(1/4)=27/2048\).
+Take \(r=309/500\). The exact inequalities at \(m=44\) are
+\[
+ \begin{gathered}
+ 3f(r/3)+\frac1{10\cdot44^2}
+ =\frac{24916972873673473}{1890625000000000000}
+ <\frac{27}{2048},\\
+ f(r)=\frac{205577480903859}{15625000000000000}
+ <\frac{27}{2048}.
+ \end{gathered}
+\]
+They persist for \(m\geq44\), proving the result on that
+even tail.
+
+\paragraph{The full tail.}
+For \(|u|\leq1/16\), expansion around the quarter gives
+\begin{align*}
+ &f(1/4+u)-f(1/4)-27u/512\\
+ &\quad=u^2\bigl(9/256-7u/16-3u^2/16
+             +3u^3/2-u^4\bigr)\geq0 .
+\end{align*}
+For the last inequality one may replace \(u,u^2,u^4\)
+in the negative terms by their corresponding upper bounds
+and \(u^3\) by its lower bound; the resulting bracket is
+positive. If \(m\geq16\), both central normalized quotas
+are within \(1/m\) of the quarter. Their sum is \(h/m\),
+giving
+\[
+ H_m/m^6\geq 27/2048-27/(1024m).
+\]
+Use now \(r=30917/50000\). At \(m=667\) the lower
+bound is \(17955/1366016\). The exact upper bounds
+\[
+ \begin{gathered}
+ \frac{22202426139474739730654787709710959}
+ {1689187921875000000000000000000000000},\\
+ \frac{205367628827168177057774631}
+ {15625000000000000000000000000}
+ \end{gathered}
+\]
+for the rounded and single profiles, respectively, are
+both strictly less than this lower bound. For increasing
+\(m\) the rounded upper decreases and the lower increases.
+This proves the full tail from \(667\).
+
+\paragraph{The finite bridges.}
+For integer \(a\) on the outer interval, \(B(a)\) is
+nondecreasing, and \(S(a)\) is nonincreasing after the
+middle of the shore interval. Thus if an integer cut \(j\)
+has \(j+1\geq m/2\), \(B(j)\leq H_m\), and
+\(S(j+1)\leq H_m\), all outer shores are bounded.
+The exact cuts checked in the proof are listed below:
+each adjacent pair of cost inequalities is an integer
+polynomial comparison, not a graph search.
+\[
+\begin{array}{c|l}
+ m&j\text{ in increasing order of }m\\ \hline
+ 2,4,\ldots,42&
+ 1,2,3,4,6,7,8,9,11,12,13,\\
+ &14,16,17,18,19,21,22,23,24,25\\
+ 623,625,\ldots,665&
+ 385,386,387,388,390,391,392,393,395,396,397,398,\\
+ &400,401,402,403,405,406,407,408,409,411
+\end{array}
+\]
+These 43 checks fill all gaps between the analytic tails.
+In particular, all even \(m\geq2\) and all \(m\geq622\)
+are covered. The earlier graph-to-quota correspondence
+and edge inclusion transfer the bounds to every bipartite
+graph, and the actual central complete bipartite graph
+provides equality.
+
+\paragraph{Why the threshold cannot be reduced.}
+At \(m=621\), \(a=384<m\), the single-quota profile has
+cost \(F_{621}(384)=753769761472512\).
+For the reverse bound, use the exact one-exception
+profile theorem, rather than only the two-profile upper
+envelope. In the primary low orientation its exceptional
+quota satisfies \(0\leq z\leq310\); each legal row has cost
+\[
+ \begin{gathered}
+ F_{621}(z)+(2-e)F_{621}(d)+eF_{621}(d+1),\\
+ d=\lfloor(384-z)/2\rfloor,\quad e=(384-z)\bmod2 .
+ \end{gathered}
+\]
+The row constraints are those of the earlier candidate
+theorem. The native proof checks all 311 indices, with
+invalid rows vacuous, in twenty blocks of sixteen
+(the final nine indices are padding). Each valid row is
+at least \(F_{621}(384)\). The complementary orientation
+reduces to the same single cost by the earlier
+complementary-profile lemma. The exact row realization
+and integer-power cast therefore establish the minimum
+\(F_{621}(384)\), not merely a lower bound on a selected
+partition. Its excess over \(H_{621}\) is \(96964338512\).
+Any putative uniform threshold \(N<622\) would include
+\(621\), so equality could not hold throughout that tail.
+This proves the sharp uniform threshold. \qed
+
+\paragraph{Formal evidence.}
+The nine new Lean modules extend the previously verified
+43-module bipartite profile development at Lean 4.35.0,
+Mathlib commit \texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.
+The native terminal
+\texttt{SparsePartition.RealPower.cubic\_central\_tail\_iff}
+states the equivalence of the uniform tail equality and
+\(622\leq N\); \texttt{cube621\_original\_minimum}
+establishes the exact adverse value. The separately checked
+fresh consumer \texttt{CubicFreshAudit.lean} includes
+\texttt{cubic\_original\_graph\_exact} and
+\texttt{cubic\_original\_621\_adverse} with the original
+finite graph and balanced partition semantics. The fresh
+audit reports 75 declarations with standard axioms or
+subsets, with two positive and three adverse controls.
+The row checks use ordinary Lean \texttt{decide}, not
+an external oracle. The result is restricted to bipartite
+graphs and cubic powered cost; the corresponding
+\(\ell_3\) norm is its cube root.
+
+\paragraph{Source of the formal proof.}
+The immutable 52-module source version (with two additional fresh audit consumers) is available at
+\href{https://github.com/zycxfyh/math-public/tree/01180c6ee6a05feafd8bfe0bb408d715bccd2a88/lean/p065-bipartite-profile}{Immutable Lean source and replay instructions}.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

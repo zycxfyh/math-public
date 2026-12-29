@@ -126,3 +126,7 @@ MatchEndpointGap.lean
 MatchEndpointEpsilon.lean
 MatchWorstExact.lean
 IndependentLinear.lean
+MatchDenseBits.lean
+MatchDenseSensitivity.lean
+MatchDenseLower.lean
+IndependentDense.lean

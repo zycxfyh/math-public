@@ -1980,6 +1980,34 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: MatchingCount.DenseAnnouncement.sensitive_unique
+    file: p020-matchcount/MatchDenseSensitivity.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.DenseAnnouncement.sensitive_path_lower
+    file: p020-matchcount/MatchDenseLower.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.DenseAnnouncement.announcement_count_lower
+    file: p020-matchcount/MatchDenseLower.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.DenseAnnouncement.announcement_zero_test_lower
+    file: p020-matchcount/MatchDenseLower.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

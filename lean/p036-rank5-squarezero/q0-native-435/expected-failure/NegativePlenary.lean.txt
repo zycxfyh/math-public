@@ -1,0 +1,5 @@
+import Q0NativeWitnessRecurrence
+open Q0Native Q0NativeWitness Q0NativeWitnessRecurrence
+example : obs (seq E 4)=0 := by
+  rw [obs_four]
+  norm_num

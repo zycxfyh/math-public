@@ -1,0 +1,4 @@
+import Q0NativeWitness
+open Q0Native Q0NativeWitness
+example : (pp m E 3).2.2 3 = 0 := by
+  norm_num [pp,m,product,E,p,n0,Pi.add_apply]

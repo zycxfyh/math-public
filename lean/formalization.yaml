@@ -4174,6 +4174,27 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: Q0Native.q0_upper
+    file: p036-rank5-squarezero/q0-native-435/Q0NativeUpper.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Q0NativeWitness.rank_exact
+    file: p036-rank5-squarezero/q0-native-435/Q0NativeWitness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Q0NativeWitnessRecurrence.exact_plenary_rank
+    file: p036-rank5-squarezero/q0-native-435/Q0NativeWitnessRecurrence.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

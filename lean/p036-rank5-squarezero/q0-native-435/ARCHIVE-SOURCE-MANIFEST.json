@@ -1,0 +1,44 @@
+{
+  "files": [
+    {
+      "file": "Q0NativeUpper.lean",
+      "bytes": 11202,
+      "sha256": "166518f4236ac321474df5febe281578f8583938dea1ac7a91996510fce71a2a"
+    },
+    {
+      "file": "Q0NativeWitness.lean",
+      "bytes": 8122,
+      "sha256": "6e30c0f810f0fdd4fed76c36a0cf49601e45cbbdbaf1e0c30f4ca55e2b25e7d8"
+    },
+    {
+      "file": "Q0NativeWitnessRecurrence.lean",
+      "bytes": 3234,
+      "sha256": "1628a5ac20cefe0b61ae5826d46cc428ca4b33be3d1795acc776718902734733"
+    },
+    {
+      "file": "IndependentAudit.lean",
+      "bytes": 1104,
+      "sha256": "c1c9ed39fbf566158261b6fee1ba2c24bbf283f14bc74edf2eb67f61e51674a9"
+    },
+    {
+      "file": "NegativePrincipal.lean",
+      "bytes": 136,
+      "sha256": "18dc321fb67562173c67ee1466bd6a3207f38f438e357f5f44214143bef6d999"
+    },
+    {
+      "file": "NegativePlenary.lean",
+      "bytes": 148,
+      "sha256": "93d8c38b5ae881d5cacb8029dead92ea74e928d05d24728b7a81a5bd4d0bc5d1"
+    },
+    {
+      "file": "REPRODUCE.md",
+      "bytes": 922,
+      "sha256": "ee94ede15b15c02ac72f00bb35d6f76930668982a6c13767bb24ccc344faaf8e"
+    },
+    {
+      "file": "VERIFIED-RECEIPT.json",
+      "bytes": 5944,
+      "sha256": "66a6b82deb801507c57cbabf79511a804be80befb3390cf0f496a217f8788273"
+    }
+  ]
+}

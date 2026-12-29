@@ -38,3 +38,7 @@ Six more exact native modules establish the conditional distinct-root unsquared-
 Unified 55-module minimum-dimension increment (281 exact accepted native modules in total) proves cubic degree for dim W<=5 over arbitrary allowed fields, hence the minimum dimension for attaining quartic degree is six. No separate duplicate repeated-only source projection.
 
 Twelve-module idempotent-subclass increment (293 exact accepted native modules in total) proves sharp cubic degree for every allowed field and arbitrary W dimension when a weight-one idempotent exists. The earlier broad-class quartic lower remains unchanged.
+
+## Separate 4.35 zero quotient multiplier recurrence theorem
+
+[Standalone native projection](q0-native-435/README.md) uses independent exact Lean4.35.0/Mathlib56a0058 literal original-equivalent definitions, three proof modules plus independent audit; no cross-version import or old object reuse. Sharp plenary recurrence index 5 under zero quotient multiplier and actual weight-one idempotent, with rational six-coordinate witness. Not a coordinate degree result or 4.38 namespace bridge.

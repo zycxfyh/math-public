@@ -1,0 +1,179 @@
+{
+  "status": "VERIFIED native Lean 4.35.0, standalone literal original-semantic projection; no 4.38 integration or P10 proof claimed",
+  "lean_version": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "lean_binary_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_inputs": [
+    {
+      "file": "Q0NativeUpper.lean",
+      "bytes": 11202,
+      "sha256": "166518f4236ac321474df5febe281578f8583938dea1ac7a91996510fce71a2a"
+    },
+    {
+      "file": "Q0NativeWitness.lean",
+      "bytes": 8122,
+      "sha256": "6e30c0f810f0fdd4fed76c36a0cf49601e45cbbdbaf1e0c30f4ca55e2b25e7d8"
+    },
+    {
+      "file": "Q0NativeWitnessRecurrence.lean",
+      "bytes": 3234,
+      "sha256": "1628a5ac20cefe0b61ae5826d46cc428ca4b33be3d1795acc776718902734733"
+    },
+    {
+      "file": "IndependentAudit.lean",
+      "bytes": 1104,
+      "sha256": "c1c9ed39fbf566158261b6fee1ba2c24bbf283f14bc74edf2eb67f61e51674a9"
+    },
+    {
+      "file": "NegativePrincipal.lean",
+      "bytes": 136,
+      "sha256": "18dc321fb67562173c67ee1466bd6a3207f38f438e357f5f44214143bef6d999"
+    },
+    {
+      "file": "NegativePlenary.lean",
+      "bytes": 148,
+      "sha256": "93d8c38b5ae881d5cacb8029dead92ea74e928d05d24728b7a81a5bd4d0bc5d1"
+    }
+  ],
+  "objects": [
+    {
+      "file": "Q0NativeUpper.olean",
+      "bytes": 1335880,
+      "sha256": "913264d2329a18d2be51bd097d6b0fd8567d1e4def82df0b4e097831a9eacc0a"
+    },
+    {
+      "file": "Q0NativeWitness.olean",
+      "bytes": 1340760,
+      "sha256": "bb576ede1b6034e304f70a340023d5f556cf36717d283a106f3b4d47b6b067f9"
+    },
+    {
+      "file": "Q0NativeWitnessRecurrence.olean",
+      "bytes": 513928,
+      "sha256": "de97f427ad76478531ac69d57caf07cac36bc9d855262b82ac8e75942b13197c"
+    },
+    {
+      "file": "IndependentAudit.olean",
+      "bytes": 1552,
+      "sha256": "3170d354bfd144cafeefecad4a98b09ca6ed3b5612adc6f7a447e9fb1a27fddc"
+    }
+  ],
+  "accepted_module_receipts": [
+    {
+      "exit": 0,
+      "wall_s": 7.388067615999944,
+      "peak_rss_kib": 2051764,
+      "user_s": 6.5282789999999995,
+      "system_s": 0.842335
+    },
+    {
+      "exit": 0,
+      "wall_s": 10.704808680999918,
+      "peak_rss_kib": 2058712,
+      "user_s": 9.867024,
+      "system_s": 0.816986
+    },
+    {
+      "exit": 0,
+      "wall_s": 3.6270040609999796,
+      "peak_rss_kib": 2014096,
+      "user_s": 2.861464,
+      "system_s": 0.765135
+    }
+  ],
+  "failed_module_receipts": [
+    {
+      "exit": 1,
+      "wall_s": 14.52297881100003,
+      "peak_rss_kib": 2022664,
+      "user_s": 5.386135,
+      "system_s": 3.034255
+    },
+    {
+      "exit": 1,
+      "wall_s": 8.046480022000082,
+      "peak_rss_kib": 2037172,
+      "user_s": 7.195457,
+      "system_s": 0.887176
+    },
+    {
+      "exit": 1,
+      "wall_s": 10.703995383000006,
+      "peak_rss_kib": 2060812,
+      "user_s": 9.920113,
+      "system_s": 0.8002539999999999
+    },
+    {
+      "exit": 1,
+      "wall_s": 3.2295113050001873,
+      "peak_rss_kib": 2009264,
+      "user_s": 2.533779,
+      "system_s": 0.728715
+    }
+  ],
+  "independent_audit_and_negatives": [
+    {
+      "name": "IndependentAudit",
+      "exit": 0,
+      "wall_s": 1.9712545310001133,
+      "cumulative_peak_rss_kib": 1992616,
+      "user_s": 1.236145,
+      "system_s": 0.731193,
+      "expected_success": true
+    },
+    {
+      "name": "NegativePrincipal",
+      "exit": 1,
+      "wall_s": 1.619419649000065,
+      "cumulative_peak_rss_kib": 1992616,
+      "user_s": 1.2034880000000001,
+      "system_s": 0.3794040000000001,
+      "expected_success": false
+    },
+    {
+      "name": "NegativePlenary",
+      "exit": 1,
+      "wall_s": 1.4189714460001142,
+      "cumulative_peak_rss_kib": 1992616,
+      "user_s": 1.0103549999999997,
+      "system_s": 0.37671599999999983,
+      "expected_success": false
+    }
+  ],
+  "standard_axiom_reports": 13,
+  "negative_controls": {
+    "principal": "false z coordinate of fourth principal power rejected, unsolved False",
+    "plenary": "false separating functional on fifth plenary term rejected, unsolved False",
+    "objects_absent": true
+  },
+  "scope": {
+    "upper": "Q0Native.q0_upper: arbitrary field, arbitrary V, literal original structural Conditions, m E N∈S and exists true weight-one idempotent -> PlenaryAt m ω 5",
+    "lower": "Q0NativeWitnessRecurrence.exact_plenary_rank: IsLeast {r | Q0Native.PlenaryAt m weight r} 5 in rational dimension-six actual original-equivalent model",
+    "principal": "Q0NativeWitness.rank_exact: TrainAt 4 and no lower r<4; genuine E generation, actual stable square-zero S and quotient action zero",
+    "consumer": "Q0NativeWitnessRecurrence.witness_upper_from_general",
+    "boundary": "q=0 literal recurrence rank, not canonical coordinate degree and not entire P036 original conjecture; exact previously recorded structural definitions projected independently; 4.38 namespace bridge pending kernel. No P10/P12/P15 actual proof."
+  },
+  "audit_log": {
+    "file": "IndependentAudit.log",
+    "bytes": 2075,
+    "sha256": "98421081a22a9c99a729e7bdd1a64d0a210db23a561d4564f366f3f02839c5f6"
+  },
+  "source_archive_sha256": "e9638aaba88d6b3a9b1eae72ff0a674a2cfa2f7a1eb9001ef0454828c0bddb88",
+  "full_archive_sha256": "5833fd1a4d93e4302abb3c3cefb8c2c1a14780f132b6d86cf4fc1e3054d6673a",
+  "original_receipt_sha256": "66a6b82deb801507c57cbabf79511a804be80befb3390cf0f496a217f8788273",
+  "source_manifest_sha256": "d89c37a2011b230fd6f9f8eeb201f48eecc918865c39ddd0b56737ea95957fbc",
+  "full_manifest_sha256": "3a7a8eafffe2adbcf96064d7edbf5721cf5d308f7f458de4363fd5c4e6449e0f",
+  "compiled_proof_modules": 3,
+  "independent_audit_object": 1,
+  "negative_fixture_mapping": {
+    "Q0NativeUpper.lean": "Q0NativeUpper.lean",
+    "Q0NativeWitness.lean": "Q0NativeWitness.lean",
+    "Q0NativeWitnessRecurrence.lean": "Q0NativeWitnessRecurrence.lean",
+    "IndependentAudit.lean": "IndependentAudit.lean",
+    "NegativePrincipal.lean": "expected-failure/NegativePrincipal.lean.txt",
+    "NegativePlenary.lean": "expected-failure/NegativePlenary.lean.txt"
+  },
+  "accepted_wall_sum_s": 21.71988035799984,
+  "independent_wall_s": 1.9712545310001133,
+  "peak_rss_KiB": 2060812
+}

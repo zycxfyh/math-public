@@ -3668,6 +3668,41 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: RankFiveQ1SemisimpleCore.cube_zero
+    file: p036-rank5-squarezero/RankFiveQ1SemisimpleCore.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1SemisimpleSeed.source_square
+    file: p036-rank5-squarezero/RankFiveQ1SemisimpleSeed.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1SemisimpleWords.normalized
+    file: p036-rank5-squarezero/RankFiveQ1SemisimpleWords.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1SemisimpleDegree.original_words
+    file: p036-rank5-squarezero/RankFiveQ1SemisimpleDegree.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: RankFiveQ1SemisimpleAmbient.ambient_semisimple_degree_three
+    file: p036-rank5-squarezero/RankFiveQ1SemisimpleAmbient.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

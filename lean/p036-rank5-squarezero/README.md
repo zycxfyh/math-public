@@ -32,3 +32,5 @@ Eleven exact native modules give a rational monogenic rank-five W-dimension-six 
 Seventeen exact native modules establish the conditional distinct-quadratic-root degree-four bound, for 114 exact accepted native modules. See the new verification section.
 
 106 additional exact accepted native modules establish the sharp uniform original q1 degree-four theorem over arbitrary fields of characteristic different from two and three, for 220 exact accepted native modules. Earlier conditional and weaker bounds are preserved as historical proof increments. See the new verification section.
+
+Six more exact native modules establish the conditional distinct-root unsquared-tail cubic limit, for 226 exact accepted native modules. Earlier universal sharp-four theorem and rational lower witness remain unchanged.

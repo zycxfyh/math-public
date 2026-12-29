@@ -218,3 +218,9 @@ RankFiveQ1SharpFourWitnessBridge.lean
 RankFiveQ1RepeatedBranchControls.lean
 RankFiveQ1SharpFourLineLower.lean
 IndependentQ1UniversalSharpFourAudit.lean
+RankFiveQ1SemisimpleCore.lean
+RankFiveQ1SemisimpleSeed.lean
+RankFiveQ1SemisimpleWords.lean
+RankFiveQ1SemisimpleDegree.lean
+RankFiveQ1SemisimpleAmbient.lean
+IndependentQ1SemisimpleThreeAudit.lean

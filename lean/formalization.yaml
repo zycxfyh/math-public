@@ -2795,6 +2795,62 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: LovaszMin.ExactFiveGrowth.loss_one_types
+    file: lovasz-deletion-matchings/LovaszExactFiveGrowth.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - choice
+    - Quot.sound
+  - declaration: LovaszMin.ExactFiveGrowth.resource_growth_exact
+    file: lovasz-deletion-matchings/LovaszExactFiveResource.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - choice
+    - Quot.sound
+  - declaration: LovaszMin.ExactFiveGrowth.rich_seed_bowtie
+    file: lovasz-deletion-matchings/LovaszExactFiveBowtie.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - choice
+    - Quot.sound
+  - declaration: LovaszMin.ExactFiveGrowth.sharp13_realization
+    file: lovasz-deletion-matchings/LovaszExactFiveModelFinal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - choice
+    - Quot.sound
+  - declaration: LovaszMin.ExactFiveGrowth.canonical_config
+    file: lovasz-deletion-matchings/LovaszExactFiveNormalize.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - choice
+    - Quot.sound
+  - declaration: LovaszMin.ExactFiveGrowth.sharp13_canonical_realization
+    file: lovasz-deletion-matchings/LovaszExactFiveSlotIso.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - choice
+    - Quot.sound
+  - declaration: LovaszMin.ExactFiveGrowth.native_original_exact_three
+    file: lovasz-deletion-matchings/LovaszExactFiveOriginalFinal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - choice
+    - Quot.sound
+  - declaration: LovaszMin.ExactFiveGrowth.three_classes_of_minimum_counterexamples
+    file: lovasz-deletion-matchings/LovaszExactFiveOriginalFinal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

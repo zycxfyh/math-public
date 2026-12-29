@@ -79,7 +79,7 @@ included.
 
 ## Fifteenth result
 
-- [Faithful IMM modules over the fixed binary split ring](preprints/p029-imm-split3/README.md): exact classification into 107 ordinary R-linear isomorphism classes for the square-zero radical of dimension three over F₂.
+- [Faithful IMM modules over split rings with three-dimensional radical](preprints/p029-imm-split3/README.md) have an explicit fixed-ring classification over any field. For finite fields of orders 2, 3 and 4 the class counts are 107, 405 and 1,451.
 
 ## Sixteenth result
 

@@ -33,3 +33,15 @@ SplitThreeDualAcceptance.lean
 SplitThreeFinalCatalog.lean
 SplitThreeOriginalFinal.lean
 AuditOriginalP029.lean
+FieldOrbitCounts.lean
+FieldMarkTransport.lean
+FieldMiddle.lean
+FieldRadical.lean
+FieldCatalog.lean
+FieldCoordinates.lean
+FieldPlanes.lean
+FieldTraceFrame.lean
+FieldTrace.lean
+FieldUnordered.lean
+FieldGeometry.lean
+FieldAudit.lean

@@ -1,0 +1,4 @@
+HLOrbitCover.lean: 'HLHalf.Cover.nonzero_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+HLOrbitCover.lean: 'HLHalf.Cover.punctured_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+HLOrbitMetricTopology.lean: 'HLHalf.MetricTopology.continuous_orbit_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+HLOrbitLimitOnto.lean: 'HLHalf.LimitOnto.common_rounded_limit_onto' depends on axioms: [propext, Classical.choice, Quot.sound]

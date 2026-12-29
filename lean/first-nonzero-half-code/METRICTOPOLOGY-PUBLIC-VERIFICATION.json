@@ -1,0 +1,120 @@
+{
+  "status": "VERIFIED_NATIVE_INDEPENDENT_IMPORT",
+  "scope": "Coordinate-topology convergence equivalent to finite L1 convergence, open L1 balls, continuity from uniform L1 control and orbit upper-bound continuity; not a covering map or topological obstruction by itself.",
+  "pin": {
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "source_archive_sha256": "da54b8bb2b922e2d54350a4de4fbb2b4aa51ed926d623e14c69ff78fef31fca9",
+  "full_archive_sha256": "119d30201540ef0c85108473dd05a7b02470a0d7a89a782d1d0b14939d3fedbb",
+  "original_receipt_sha256": "5a562d00ed81e06e40b9dc8e5a6dc59d4db7b94b7d3feb91fda54b66d3c60f78",
+  "source_manifest_sha256": "dbf0f039b122670b6e4f335df304a2596f819e6c41712faad781275dc4c40c85",
+  "full_manifest_sha256": "33f4ba721c049e2996221c30d99f8d9e5c45329af150dd2e3537f3a9e64d9375",
+  "prior": {
+    "source_receipt_sha256": "5174d215c0894dd3fa62136dcc98e838fb5045096214143dc50e2a0229a14ee2",
+    "source_sha256": "90628f9cf500e0ac0158e81077e6b731af9e54eb0796ee696696fd3b3fa1c99b",
+    "object_sha256": "494f97d6a4e33afcec7fa816701d077f5ac09f7167cc45d12e1183cef88e34ec"
+  },
+  "accepted": {
+    "HLOrbitMetricTopology": {
+      "module": "HLOrbitMetricTopology",
+      "attempt": "a1",
+      "exit": 0,
+      "wall_s": 11.423,
+      "sampled_peak_kib": 2115324,
+      "peak_kib": 2123352,
+      "min_available_kib": 9229828,
+      "stop": "",
+      "source_sha256": "106f2a6a8060e87aca7df5d73dcbd0cc2f5743cc256a8dac7a6463f51631e97c",
+      "log_sha256": "b777bc674b5c35f0629b43f5f08bf1aa550ebb5dc643188a5152562dcfb8a0e1",
+      "object_sha256": "384fb1fc8fbae08ef413fdcbed341f7e91243749a12d88e6eb99d934565b797b"
+    },
+    "HLOrbitMetricTopologyAudit": {
+      "module": "HLOrbitMetricTopologyAudit",
+      "attempt": "a1",
+      "exit": 0,
+      "wall_s": 2.006,
+      "sampled_peak_kib": 2104712,
+      "peak_kib": 2129768,
+      "min_available_kib": 9226888,
+      "stop": "",
+      "source_sha256": "bc8a16c3c3b8ce8fa4c5bad8d24a48644ccf5f116709cbef3e244d446a01ea7a",
+      "log_sha256": "562a2b987a810575a2cff8768ef6a8f2452c6a8c9c4bb019cda49412ea8b48fa",
+      "object_sha256": "4686eb8a6072762140961d1204122988d52784dd6474ac2a01347a1e5d3e1a26"
+    }
+  },
+  "rejected": [
+    {
+      "module": "HLOrbitMetricTopologyRed",
+      "exit": 1,
+      "source_sha256": "b08abfbdcd66ae7eda8378a78c6c267b50d66dadb1ca059817adce42d25d7a0c",
+      "log_sha256": "890932d45e27a9dd655fda7533c17fa05db1f3496929b66fbf281c87e2604220",
+      "object_sha256": null
+    }
+  ],
+  "independent_audit_sha256": "562a2b987a810575a2cff8768ef6a8f2452c6a8c9c4bb019cda49412ea8b48fa",
+  "fresh_axiom_reports": 6,
+  "axioms": [
+    {
+      "declaration": "HLHalf.MetricTopology.coord_dist_le_l1",
+      "file": "HLOrbitMetricTopology.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.MetricTopology.tendsto_iff_l1_zero",
+      "file": "HLOrbitMetricTopology.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.MetricTopology.continuous_l1_const",
+      "file": "HLOrbitMetricTopology.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.MetricTopology.isOpen_l1_ball",
+      "file": "HLOrbitMetricTopology.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.MetricTopology.continuous_of_l1_control",
+      "file": "HLOrbitMetricTopology.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.MetricTopology.continuous_orbit_map",
+      "file": "HLOrbitMetricTopology.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "build_order": [
+    "HLOrbitMetricTopology",
+    "HLOrbitMetricTopologyAudit"
+  ],
+  "old_project_recompiled": 0,
+  "official_dependencies": [],
+  "projection": "Exact accepted independently authored raw Lean sources and sanitized qualification; existing accepted project dependencies reused. Source-only release; no raw logs, rejected code, generated objects, or upstream source files projected."
+}

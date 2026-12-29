@@ -31,3 +31,11 @@ For an abstract fixed-length Coding n, any real positive mesh sequence h with h<
 ## Same-ultrafilter conditional surjectivity and local metric sheets
 
 Same fixed ultrafilter common rounded limit is onto the closed nonnegative orthant under positive lower and finite upper lattice comparisons; independently exact local sign-orbit sheets, ordinary L1 lower/upper on small balls and unique nearby preimage in one sheet under onto. No topological covering map or global nonexistence. [Onto theorem](HLOrbitLimitOnto.lean), [local metric sheets](HLOrbitSheets.lean), [independent audit](HLOrbitOntoSheetsAudit.lean), [qualification](ONTO-SHEETS-VERIFICATION.json), [axiom reports](ONTO-SHEETS-AXIOMS.txt). Two mathematical modules and one fresh consumer, 13 qualified standard-three reports and separate unused axiom-free existing generic report; deliberately false control rejected, 19 exact old source/object pairs unchanged.
+
+## L1 coordinate topology
+
+Coordinate-topology convergence equivalent to finite L1 convergence, open L1 balls, continuity from uniform L1 control and orbit upper-bound continuity; not a covering map or topological obstruction by itself. [Native theorem](HLOrbitMetricTopology.lean), [independent audit](HLOrbitMetricTopologyAudit.lean), [qualification](METRICTOPOLOGY-PUBLIC-VERIFICATION.json). Two newly accepted modules, 6 standard-three reports.
+
+## Conditional punctured covering map
+
+Actual conditional Mathlib IsCoveringMap of the punctured map from nonzero real tuples to the punctured nonnegative orthant under positive lower/nonnegative upper two-sided orbit L1 bounds, zero origin, nonnegative image and onto orthant. Explicit Bool local sheet homeomorphisms. No path lifting or global nonexistence conclusion. [Native theorem](HLOrbitCover.lean), [independent audit](HLOrbitCoverAudit.lean), [qualification](COVER-PUBLIC-VERIFICATION.json). Two newly accepted project modules and four standard-three reports (including two prior imported declarations); eight necessary upstream Mathlib modules were restored by compiling their unchanged exact pinned official sources, not reauthored or copied here. Earlier results and technical note v0.1 remain unchanged.

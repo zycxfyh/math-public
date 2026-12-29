@@ -1,0 +1,177 @@
+{
+  "status": "VERIFIED_NATIVE_INDEPENDENT_IMPORT",
+  "scope": "Actual conditional Mathlib IsCoveringMap of the punctured map from nonzero real tuples to the punctured nonnegative orthant under positive lower/nonnegative upper two-sided orbit L1 bounds, zero origin, nonnegative image and onto orthant. Explicit Bool local sheet homeomorphisms. No path lifting or global nonexistence conclusion.",
+  "pin": {
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "source_archive_sha256": "e41af0c09034d9d5d6346c82a80f32309ae4d14926029a058b8ff64a760296b9",
+  "full_archive_sha256": "f0ee7080156da57fd05ad825a2ef2adabdd4d42775f324e40b53472372cce6b7",
+  "original_receipt_sha256": "1ffc1809e193330e0aae2c4e3ea30daca7deb171c600225bc1bf572cab6968fc",
+  "source_manifest_sha256": "3d0c5f4e136cd54b2376d23ae2177bd3f1ff7f525455b855a6e92cc087884a8b",
+  "full_manifest_sha256": "4fd21a14be5523ddd26ccee69df0c912801a83f4e567a9ab17dcb98d10ec6f48",
+  "prior": {
+    "metric_source_sha256": "106f2a6a8060e87aca7df5d73dcbd0cc2f5743cc256a8dac7a6463f51631e97c",
+    "metric_olean_sha256": "384fb1fc8fbae08ef413fdcbed341f7e91243749a12d88e6eb99d934565b797b",
+    "onto_source_sha256": "e5144145aa3a1eeabfd7129d40ef436f8ab23ea2854a11e03e884c1b18efed4b",
+    "onto_object_sha256": "4eec8cc6ea397327adf7aca990f3de2da77075da45eb380a285f0dc76b90d5a4"
+  },
+  "accepted": {
+    "HLOrbitCover": {
+      "module": "HLOrbitCover",
+      "attempt": "a1",
+      "exit": 0,
+      "wall_s": 3.217,
+      "sampled_peak_kib": 2169528,
+      "peak_kib": 2177148,
+      "min_available_kib": 9199996,
+      "stop": "",
+      "source_sha256": "a953e7f7c7a6434f8ff968ad8b68a3e2b114c3a7a4a3c3054a3eba4ac81a0013",
+      "log_sha256": "aa788dc2b0862c1bb5b26a0c8ca7ebccfd1ee66dc910155e080fd6cb3edafb6e",
+      "object_sha256": "baf3113db7ab8c80dd7c93a722086daa5f1b272d1af06d3237bdf1c6ba9852f1"
+    },
+    "HLOrbitCoverAudit": {
+      "module": "HLOrbitCoverAudit",
+      "attempt": "a1",
+      "exit": 0,
+      "wall_s": 2.007,
+      "sampled_peak_kib": 2143704,
+      "peak_kib": 2154120,
+      "min_available_kib": 9201528,
+      "stop": "",
+      "source_sha256": "5ba2686e6c0e181fee3cbee3d44b048e7ca67859edf0946b4d22e63ae6b33730",
+      "log_sha256": "4aa219ba7c38ab570484e60257d9ab85866d0c39e8878a272d45cbf4276bff3b",
+      "object_sha256": "987ea876e5f363ca70e82174f526c4b95f419cc02296c0bbcd0d103e0a46c24c"
+    }
+  },
+  "rejected": [
+    {
+      "module": "HLOrbitCoverRed",
+      "exit": 1,
+      "source_sha256": "275c159b7559b806951770d320aac0c2d6c5acb1808f0b61c12b359eaf917804",
+      "log_sha256": "8b88f73138f49b82069b656a6f66ebb635404244fac5dba5953e21133e357d0a",
+      "object_sha256": null
+    }
+  ],
+  "independent_audit_sha256": "4aa219ba7c38ab570484e60257d9ab85866d0c39e8878a272d45cbf4276bff3b",
+  "fresh_axiom_reports": 4,
+  "axioms": [
+    {
+      "declaration": "HLHalf.Cover.nonzero_image",
+      "file": "HLOrbitCover.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.Cover.punctured_cover",
+      "file": "HLOrbitCover.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.MetricTopology.continuous_orbit_map",
+      "file": "HLOrbitMetricTopology.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.LimitOnto.common_rounded_limit_onto",
+      "file": "HLOrbitLimitOnto.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "build_order": [
+    "HLOrbitCover",
+    "HLOrbitCoverAudit"
+  ],
+  "old_project_recompiled": 0,
+  "official_dependencies": [
+    {
+      "module": "Mathlib.Data.Bundle",
+      "official_source_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Bundle.lean",
+      "source_sha256": "1e83f1d81c235d911376aded67319afc87afcfc50c6fc50cd301b70ff815afda",
+      "generated_object_sha256": "4fcc1f17821d9965af5bf0663b676472338cbb582cb63a1c6b1d1569da832fdb",
+      "exit": 0,
+      "wall_s": 1.204,
+      "peak_kib": 703616
+    },
+    {
+      "module": "Mathlib.Topology.Covering.Basic",
+      "official_source_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Covering/Basic.lean",
+      "source_sha256": "74c51cd2009aafd9f05889cf2c64966786126f5336172c92dbd33e1e259b9b51",
+      "generated_object_sha256": "7adc2d238e7f0719be29fdb4b46910081809b885fb44fd506a068e83caaa89d9",
+      "exit": 0,
+      "wall_s": 6.011,
+      "peak_kib": 1059460
+    },
+    {
+      "module": "Mathlib.Topology.FiberBundle.Basic",
+      "official_source_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/FiberBundle/Basic.lean",
+      "source_sha256": "bd37af190377797a11806509d0e65230748bcd7de6dfd32911fafb5d360b991e",
+      "generated_object_sha256": "944a8ad6f3175f2f7ee54f8443457f0b8a6c30a8fedf55e820a9e0c0fb8aea04",
+      "exit": 0,
+      "wall_s": 3.206,
+      "peak_kib": 1031056
+    },
+    {
+      "module": "Mathlib.Topology.FiberBundle.Trivialization",
+      "official_source_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/FiberBundle/Trivialization.lean",
+      "source_sha256": "1140c3aff1259d527bde131b9732e34b05a0b0de03661058ffcc3882e9e2ce89",
+      "generated_object_sha256": "527be773a42228fcb411c3d44a22dd95ad99ab58ce1f704868bf15c1eadfa814",
+      "exit": 0,
+      "wall_s": 5.611,
+      "peak_kib": 1056940
+    },
+    {
+      "module": "Mathlib.Topology.IsLocalHomeomorph",
+      "official_source_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/IsLocalHomeomorph.lean",
+      "source_sha256": "8496e09f532c252aeea27b6ce9b406377694248df9baf3b6b6dd64f2d57edb06",
+      "generated_object_sha256": "2b386fc12188360348bdddcdc88d302a6bde9716068000da70ac0708f045bde0",
+      "exit": 0,
+      "wall_s": 1.804,
+      "peak_kib": 992544
+    },
+    {
+      "module": "Mathlib.Topology.OpenPartialHomeomorph.Composition",
+      "official_source_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/OpenPartialHomeomorph/Composition.lean",
+      "source_sha256": "4c63724f9c51fe1b5d0ecdbb0ed4ff5783d2f4213418c7e6b781e3ee518207b8",
+      "generated_object_sha256": "f0e56d789f5bf5d22f2d2a2c9796ec1094193aa6e2c9002b67e29ddccb84d507",
+      "exit": 0,
+      "wall_s": 2.207,
+      "peak_kib": 983892
+    },
+    {
+      "module": "Mathlib.Topology.OpenPartialHomeomorph.Constructions",
+      "official_source_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/OpenPartialHomeomorph/Constructions.lean",
+      "source_sha256": "93d321b3145f14bd1794b62e6808302042f58167689877fee78c088a900ad999",
+      "generated_object_sha256": "85c37a8626d3c26a322b3cfe672dae51cb15af673de66e54d68b475cb2623d05",
+      "exit": 0,
+      "wall_s": 2.607,
+      "peak_kib": 998320
+    },
+    {
+      "module": "Mathlib.Topology.SeparatedMap",
+      "official_source_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/SeparatedMap.lean",
+      "source_sha256": "c94aa978348cd18d41c14b53a63fcff1adf95c7f31d4c14928f2ba5d2392dff5",
+      "generated_object_sha256": "82a5d171aacce5bf4a253dda790f341ad3514d0f12da60b66c21a12092fbb559",
+      "exit": 0,
+      "wall_s": 1.804,
+      "peak_kib": 971428
+    }
+  ],
+  "projection": "Exact accepted independently authored raw Lean sources and sanitized qualification; existing accepted project dependencies reused. Source-only release; no raw logs, rejected code, generated objects, or upstream source files projected.",
+  "official_dependency_license": "Apache-2.0; Mathlib4 exact immutable pinned upstream sources and generated object hashes checked privately; eight missing dependencies rebuilt, one prior missing-object attempt rejected. No official source or objects redistributed."
+}

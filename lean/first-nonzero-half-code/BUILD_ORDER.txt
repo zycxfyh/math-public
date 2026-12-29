@@ -20,3 +20,7 @@ HLOrbitLimitAudit
 HLOrbitLimitOnto
 HLOrbitSheets
 HLOrbitOntoSheetsAudit
+HLOrbitMetricTopology
+HLOrbitMetricTopologyAudit
+HLOrbitCover
+HLOrbitCoverAudit

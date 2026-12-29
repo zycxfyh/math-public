@@ -27,3 +27,7 @@ Same fixed ultrafilter common rounded limit is onto the closed nonnegative ortha
 ## Technical note v0.1
 
 [PDF](v0.1/paper.pdf), [AMS source](v0.1/paper.tex), [artifact](v0.1/ARTIFACT.md). Concrete fixed-length integer row coding, exact orbit fibers and metric obstructions for the specific code; conditional common-ultrafilter rounded-limit surjectivity onto the closed nonnegative orthant and local metric sheets. No global topological covering theorem or universal impossibility. Actual 8-page managed-cloud seal, not a newly claimed research manuscript or new proof.
+
+## Subsequent source increments (after technical note v0.1)
+
+Coordinate-topology convergence equivalent to finite L1 convergence, open L1 balls, continuity from uniform L1 control and orbit upper-bound continuity; not a covering map or topological obstruction by itself. Actual conditional Mathlib IsCoveringMap of the punctured map from nonzero real tuples to the punctured nonnegative orthant under positive lower/nonnegative upper two-sided orbit L1 bounds, zero origin, nonnegative image and onto orthant. Explicit Bool local sheet homeomorphisms. No path lifting or global nonexistence conclusion. [Metric-topology qualification](../../lean/first-nonzero-half-code/METRICTOPOLOGY-PUBLIC-VERIFICATION.json), [cover qualification](../../lean/first-nonzero-half-code/COVER-PUBLIC-VERIFICATION.json). This source-only increment does not update the PDF; no universal nonexistence theorem or topological contradiction is asserted.

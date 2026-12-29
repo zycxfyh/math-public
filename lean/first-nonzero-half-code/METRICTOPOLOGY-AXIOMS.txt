@@ -1,0 +1,6 @@
+HLOrbitMetricTopology.lean: 'HLHalf.MetricTopology.coord_dist_le_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+HLOrbitMetricTopology.lean: 'HLHalf.MetricTopology.tendsto_iff_l1_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+HLOrbitMetricTopology.lean: 'HLHalf.MetricTopology.continuous_l1_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+HLOrbitMetricTopology.lean: 'HLHalf.MetricTopology.isOpen_l1_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+HLOrbitMetricTopology.lean: 'HLHalf.MetricTopology.continuous_of_l1_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+HLOrbitMetricTopology.lean: 'HLHalf.MetricTopology.continuous_orbit_map' depends on axioms: [propext, Classical.choice, Quot.sound]

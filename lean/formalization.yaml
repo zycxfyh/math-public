@@ -6216,6 +6216,62 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: HLHalf.MetricTopology.coord_dist_le_l1
+    file: first-nonzero-half-code/HLOrbitMetricTopology.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.MetricTopology.tendsto_iff_l1_zero
+    file: first-nonzero-half-code/HLOrbitMetricTopology.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.MetricTopology.continuous_l1_const
+    file: first-nonzero-half-code/HLOrbitMetricTopology.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.MetricTopology.isOpen_l1_ball
+    file: first-nonzero-half-code/HLOrbitMetricTopology.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.MetricTopology.continuous_of_l1_control
+    file: first-nonzero-half-code/HLOrbitMetricTopology.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.MetricTopology.continuous_orbit_map
+    file: first-nonzero-half-code/HLOrbitMetricTopology.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.Cover.nonzero_image
+    file: first-nonzero-half-code/HLOrbitCover.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.Cover.punctured_cover
+    file: first-nonzero-half-code/HLOrbitCover.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

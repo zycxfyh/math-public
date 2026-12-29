@@ -165,3 +165,5 @@ The general uniform all-target-rank Conjecture 7.3 remains open.
 ## Strengthened full-pair result
 
 For r>=2, k=2r<=m, if ordinary rank-r selection on the m representatives has exact worst feasible-path cost C, the original announced full-pair selection cost lies in [C+2,C+r]. This strengthens the earlier lower C+1. For r=2 (rank four) the interval is exact C+2; the eight-key instance has exact cost six. For r>=3, general exactness is not claimed. [Native strengthened proof](../../lean/p020-matchcount/MatchFullStrong.lean) and [independent exact rank-four result and controls](../../lean/p020-matchcount/IndependentStrong.lean).
+
+- [Exact small matching-count selection depths and rank-two comparison bounds, v0.3 (PDF)](v0.3/paper.pdf) · [version and sources](v0.3/VERSION.md).

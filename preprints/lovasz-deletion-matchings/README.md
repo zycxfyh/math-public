@@ -81,3 +81,7 @@ For arbitrary finite bipartite simple G with t>0 deletion tests of size at most 
 
 - [All-order maximum](../../lean/lovasz-deletion-matchings/LovaszBipartiteFinal.lean), [original basis iff Greg tree and sharp order](../../lean/lovasz-deletion-matchings/LovaszBipartiteBasisFinal.lean).
 - Prior: Lovasz (1978) bipartite finite basis and He (2026), Lemma 4.1; Greg trees were introduced by C. Flight (1990), see [Randazzo, Definition 2.1](https://arxiv.org/pdf/1905.02083#page=3) and [OEIS A005263](https://oeis.org/A005263). The tree count is classical and not an additional formal enumeration result. Extra marked vertices outside the tests, nonsingleton deletion requirements and the general nonbipartite case are outside this characterization.
+
+- [Small counterexamples and rooted bases for vertex-deletion perfect matchings, v0.2 (PDF)](v0.2/paper.pdf) · [version and sources](v0.2/VERSION.md).
+
+- [Sharp degree bounds and tree structure for bipartite singleton-deletion perfect matchings, v0.1 (PDF)](bipartite-v0.1/paper.pdf) · [version and sources](bipartite-v0.1/VERSION.md).

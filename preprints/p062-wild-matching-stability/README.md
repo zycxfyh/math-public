@@ -14,3 +14,5 @@ Original problem: Crawford, Dawkins, Heath, Henderschedt and Schwieder, [Wild-ma
 - [Original apex-forest pointwise theorem](../../lean/p062-wild-matching-stability/WildRamseyApexForest.lean) and [nonuniversal six-vertex qualification](../../lean/p062-wild-matching-stability/WildRamseyApexAudit.lean).
 - [Ordinary finite same-colour transfer](../../lean/p062-wild-matching-stability/WildRamseySameColour.lean).
 - [Pinned replay](../../lean/p062-wild-matching-stability/README.md) and [actual verification](../../lean/p062-wild-matching-stability/VERIFICATION.md).
+
+- [Wild-matching Ramsey stability for graphs with one feedback vertex, and a density-one result, v0.1 (PDF)](v0.1/paper.pdf) · [version and sources](v0.1/VERSION.md).

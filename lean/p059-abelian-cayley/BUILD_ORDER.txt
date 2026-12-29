@@ -3,3 +3,5 @@ CayleyKneser.lean
 CayleyOrientation.lean
 CayleySplitting.lean
 AuditCayley.lean
+CayleyCycleTight.lean
+AuditCycleTight.lean

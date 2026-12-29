@@ -2921,6 +2921,34 @@ status:
     - propext
     - choice
     - Quot.sound
+  - declaration: AbelianCayleyBound.cycle_diameter_exact
+    file: p059-abelian-cayley/CayleyCycleTight.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.cycle_ratio_tight
+    file: p059-abelian-cayley/CayleyCycleTight.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.cycle_symmetric_generators
+    file: p059-abelian-cayley/AuditCycleTight.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: AbelianCayleyBound.cycle_tight_selected_orientation
+    file: p059-abelian-cayley/AuditCycleTight.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

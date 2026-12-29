@@ -1,0 +1,66 @@
+{
+  "status": "VERIFIED_NATIVE_INDEPENDENT_IMPORT",
+  "scope": "For arbitrary X and topological Y, a family f : Nat -> X -> Y whose individual evaluations each lie in a compact set satisfies simultaneous pointwise convergence along any one prescribed ultrafilter U on Nat. In particular there exists a single U with underlying filter <= atTop and a pointwise limit map. A constant natural-number family is a positive control; the escaping identity sequence cannot have any such compact-limit conclusion along a U <= atTop. This is a standard compactness ingredient, not a simultaneous convergent subsequence for arbitrary X or a novel topological theorem. No instantiation for rounded lattice maps, preservation of surjectivity, covering argument, or general nonexistence of a coding is yet established by this delta.",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean_binary_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+  "prior_project_reference": "HLOrbit grid chain only motivational; CommonLimit does not import or rebuild any old HL objects",
+  "prior_source_object_pairs": 0,
+  "old_recompiled": 0,
+  "source_archive_sha256": "0132459eba8b9e5fd622a62777958f18f316c0b31286751e2d1026821e48fa6a",
+  "full_archive_sha256": "b3012f8cf76c3f5f3f0c730ee330c5147e4cada272d1b976b955ab101769fe57",
+  "original_receipt_sha256": "652a59ad27465da7cd98e63c2ef3bc32c90c9600b1d9b6ea77e45fccd12f4ec3",
+  "source_manifest_sha256": "d2acb614eb0b815e668e6b2d4f837aae82fa2b9dff1b644b80496232e5c77a03",
+  "accepted": {
+    "HLOrbitCommonLimit": {
+      "module": "HLOrbitCommonLimit",
+      "attempt": "attempt1",
+      "exit": 0,
+      "wall_s": 5.011,
+      "sampled_peak_kib": 1786644,
+      "peak_kib": 1796664,
+      "min_available_kib": 9097136,
+      "stop": "",
+      "source_sha256": "50b4fcd8b69e22771a22b6d5c4dca4081662b98c3527f780bc5d0490061c3135",
+      "log_sha256": "607876076dae62b7335162f5db71babd45963ccc279781dcaa9fce75913f11d9",
+      "object_sha256": "318fae01f85f731b8a395a3d52f176e5112614d1df52915cf8557a3bb943781e"
+    },
+    "HLOrbitCommonLimitAudit": {
+      "module": "HLOrbitCommonLimitAudit",
+      "attempt": "attempt1",
+      "exit": 0,
+      "wall_s": 2.205,
+      "sampled_peak_kib": 2015760,
+      "peak_kib": 2031232,
+      "min_available_kib": 9061740,
+      "stop": "",
+      "source_sha256": "44eb67a66141413e33904f1406abd5d80f4bc31fb1a1961a91ab43fed2a7961f",
+      "log_sha256": "54fd2ed6d7323c83218efb7d5bf6c0a0b0428fa27f3d2b570ce085726be90f90",
+      "object_sha256": "269257989bc52b7060f833641328f6f449af17fdd6226a54590b307fb666ba3b"
+    }
+  },
+  "rejected": {
+    "module": "HLOrbitCommonLimitRed",
+    "attempt": "attempt1",
+    "exit": 1,
+    "wall_s": 1.603,
+    "sampled_peak_kib": 2008292,
+    "peak_kib": 2018552,
+    "min_available_kib": 9048592,
+    "stop": "",
+    "source_sha256": "13a2f26397e7d1b9da9a9a38e207e427ca3db41b7694d4963079236042d83cc7",
+    "log_sha256": "c24de781f530d008a8cd79d33f6bd1de1abd4748552f7f8bf690882a09e23a58",
+    "object_sha256": null
+  },
+  "independent_audit_sha256": "54fd2ed6d7323c83218efb7d5bf6c0a0b0428fa27f3d2b570ce085726be90f90",
+  "fresh_axiom_reports": 3,
+  "all_green_axiom_reports": 5,
+  "positive_controls": 1,
+  "negative_theorems": 1,
+  "failed_negative_controls": 1,
+  "build_order": [
+    "HLOrbitCommonLimit",
+    "HLOrbitCommonLimitAudit"
+  ],
+  "projection": "Two accepted source modules, exact raw qualified bytes. Historical candidate comments superseded by actual native receipt. Rejected attempts privately retained; no old dependency recompilation, independent of earlier HL proof imports."
+}

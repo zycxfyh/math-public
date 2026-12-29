@@ -1,0 +1,5 @@
+HLOrbitCommonLimit: 'HLHalf.CommonLimit.common_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+HLOrbitCommonLimit: 'HLHalf.CommonLimit.common_atTop_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+HLOrbitCommonLimitAudit: 'HLHalf.CommonLimit.common_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+HLOrbitCommonLimitAudit: 'HLHalf.CommonLimit.common_atTop_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+HLOrbitCommonLimitAudit: 'no_unbounded_common_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

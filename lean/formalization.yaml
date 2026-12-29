@@ -5658,6 +5658,27 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: HLHalf.CommonLimit.common_limit
+    file: first-nonzero-half-code/HLOrbitCommonLimit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.CommonLimit.common_atTop_limit
+    file: first-nonzero-half-code/HLOrbitCommonLimit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: no_unbounded_common_limit
+    file: first-nonzero-half-code/HLOrbitCommonLimitAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

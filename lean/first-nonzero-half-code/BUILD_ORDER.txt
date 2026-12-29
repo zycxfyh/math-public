@@ -12,3 +12,5 @@ HLOrbitLattice
 HLOrbitScaled
 HLOrbitPreimage
 HLOrbitGridAudit
+HLOrbitCommonLimit
+HLOrbitCommonLimitAudit

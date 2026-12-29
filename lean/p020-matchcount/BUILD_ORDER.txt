@@ -108,3 +108,10 @@ MatchGeneralTerminal.lean
 IndependentGeneral.lean
 MatchOrdinaryReversal.lean
 IndependentReversal.lean
+MatchSubsetLift.lean
+MatchAnnotatedLift.lean
+MatchGroupMin.lean
+MatchCandidateSet.lean
+MatchGroupCompose.lean
+MatchIntervalScreen.lean
+IndependentGroupScreen.lean

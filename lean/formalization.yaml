@@ -1847,6 +1847,34 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: MatchingCount.SelectionLift.group_screening_upper
+    file: p020-matchcount/MatchGroupCompose.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.SelectionLift.linear_screening
+    file: p020-matchcount/MatchIntervalScreen.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.SelectionLift.bound_to_original
+    file: p020-matchcount/MatchIntervalScreen.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MatchingCount.SelectionLift.four_key_group_screen_control
+    file: p020-matchcount/IndependentGroupScreen.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

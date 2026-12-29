@@ -10,7 +10,7 @@ bash replay.sh
 ```
 
 The script checks source digests and the dependency revision, then
-compiles all 110 modules, including the historical 93-module precursor, nine strengthened full-pair modules, six general lower-bound modules and two ordinary-reversal/penultimate modules in the recorded order, including the
+compiles all 117 modules, including the historical 93-module precursor, nine strengthened full-pair modules, six general lower-bound modules, two ordinary-reversal/penultimate modules and seven conditional group-screening modules in the recorded order, including the
 independent native table audit and the legal-path cost proof.
 The optional bounded `node generate.mjs n k ann|none depth NEW-output-directory`
 discovers certificates and is not required for replay. No fresh
@@ -19,4 +19,4 @@ public-checkout replay has yet been performed. See
 
 The subsequent nine native strengthened full-pair modules extend the combined project from 93 to 102 sources. All 93 preceding source bytes are retained; the predecessor source/object digests were matched during qualification without recompile.
 
-Current combined replay covers 110 exact native modules, including six general-announcement lower-bound modules and two ordinary-reversal/penultimate modules. See the separate verification summaries below.
+Current combined replay covers 117 exact native modules, including six general-announcement lower-bound modules and two ordinary-reversal/penultimate modules. See the separate verification summaries below.

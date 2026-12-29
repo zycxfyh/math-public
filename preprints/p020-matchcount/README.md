@@ -175,3 +175,9 @@ For rank 1 <= k < 2m in the extended native model (in particular all original k 
 Outside the original lower-half rank range when m >= 2, native ordinary rank reversal and the unique penultimate announcement m-1 for m>=2: with d the least exponent m<=2^d, both the ordinary and uniquely announced second-largest (penultimate) selection have exact cost 2m+d-1, so saving is zero. The generic ordinary reversal is classical; arbitrary matching-announcement reversal is not claimed. Four-key exact 4 and crossed announcement orientation negative controls.
 
 [Native general lower and star audit](../../lean/p020-matchcount/IndependentGeneral.lean) and [reversal/penultimate final audit](../../lean/p020-matchcount/IndependentReversal.lean).
+
+## Conditional group-screening ordinary upper bound
+
+For a partition of n labels into g nonempty disjoint groups covering all labels, each of size at most b, with 1<=k<=g and k<=n, a certified rank-k selector of cost C on the g group minima and certified rank-k selectors of cost D on restricted candidate sets of sizes s in [k,k*b] yield a genuine ordinary comparison tree of cost at most n-g+C+D. The k smallest keys all lie in the union of the k groups with smallest minima; the lifted comparison tree implements both selectors using actual labels. The interval-block result is conditional on an explicit LinearSelection L hypothesis and gives n-g+L*g+L*(k*b). The original unannounced comparison-tree interface is verified (extended ranks k<=2m, in particular the paper original k<=m). No unconditional BFPRT linear selection construction or general Conjecture 7.3 solution is claimed.
+
+[Actual group-screening comparison tree](../../lean/p020-matchcount/MatchGroupCompose.lean), [linear-screening hypothesis and original interface](../../lean/p020-matchcount/MatchIntervalScreen.lean), [independent checks and hidden-index/wrong-group negatives](../../lean/p020-matchcount/IndependentGroupScreen.lean).

@@ -7217,6 +7217,150 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: HLHalf.ForwardState.step_budget
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardState.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ForwardState.tail_budget
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardState.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ForwardState.head_budget
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardState.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ForwardCode.encode_flip_stable
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardCode.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.ForwardCode.encode_stable_valid
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardCode.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ForwardCode.decode_stable_valid
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardCode.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ForwardCode.encode_decode_stable
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardCode.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ForwardCode.decode_encode_stable
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardCode.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.ForwardCode.encode_stable_eq_iff
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardCode.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.ForwardOriginal.encode_stable_distance
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ForwardOriginal.stableNat_sums
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+  - declaration: HLHalf.ForwardOriginal.stableNat_right
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ForwardOriginal.stableNat_orbit
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ForwardOriginal.stableNat_onto
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ForwardOriginal.stableCoding
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ForwardOriginal.stableCoding_forward
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ForwardSharp.forward_constant_ge_two
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardSharp.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ForwardSharp.sharp_forward_constant
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardSharp.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ForwardSharp.stable_no_reverse
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardSharp.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ForwardSharpAudit.last_state_control
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardSharpAudit.lean
+    sorry_count: 0
+    axioms: []
+  - declaration: HLHalf.ForwardSharpAudit.first_state_mutation_fails
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardSharpAudit.lean
+    sorry_count: 0
+    axioms: []
+  - declaration: HLHalf.ForwardSharpAudit.zero_head_boundary
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardSharpAudit.lean
+    sorry_count: 0
+    axioms: []
+  - declaration: HLHalf.ForwardSharpAudit.last_sign_flip_boundary
+    file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardSharpAudit.lean
+    sorry_count: 0
+    axioms: []
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

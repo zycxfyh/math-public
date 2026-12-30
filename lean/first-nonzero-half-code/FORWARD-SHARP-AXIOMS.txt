@@ -1,0 +1,23 @@
+HLHalf.ForwardState.step_budget: propext, Classical.choice, Quot.sound
+HLHalf.ForwardState.tail_budget: propext, Classical.choice, Quot.sound
+HLHalf.ForwardState.head_budget: propext, Classical.choice, Quot.sound
+HLHalf.ForwardCode.encode_flip_stable: propext, Quot.sound
+HLHalf.ForwardCode.encode_stable_valid: propext, Classical.choice, Quot.sound
+HLHalf.ForwardCode.decode_stable_valid: propext, Classical.choice, Quot.sound
+HLHalf.ForwardCode.encode_decode_stable: propext, Classical.choice, Quot.sound
+HLHalf.ForwardCode.decode_encode_stable: propext, Quot.sound
+HLHalf.ForwardCode.encode_stable_eq_iff: propext, Quot.sound
+HLHalf.ForwardOriginal.encode_stable_distance: propext, Classical.choice, Quot.sound
+HLHalf.ForwardOriginal.stableNat_sums: propext
+HLHalf.ForwardOriginal.stableNat_right: propext, Classical.choice, Quot.sound
+HLHalf.ForwardOriginal.stableNat_orbit: propext, Classical.choice, Quot.sound
+HLHalf.ForwardOriginal.stableNat_onto: propext, Classical.choice, Quot.sound
+HLHalf.ForwardOriginal.stableCoding: propext, Classical.choice, Quot.sound
+HLHalf.ForwardOriginal.stableCoding_forward: propext, Classical.choice, Quot.sound
+HLHalf.ForwardSharp.forward_constant_ge_two: propext, Classical.choice, Quot.sound
+HLHalf.ForwardSharp.sharp_forward_constant: propext, Classical.choice, Quot.sound
+HLHalf.ForwardSharp.stable_no_reverse: propext, Classical.choice, Quot.sound
+HLHalf.ForwardSharpAudit.last_state_control: (none)
+HLHalf.ForwardSharpAudit.first_state_mutation_fails: (none)
+HLHalf.ForwardSharpAudit.zero_head_boundary: (none)
+HLHalf.ForwardSharpAudit.last_sign_flip_boundary: (none)

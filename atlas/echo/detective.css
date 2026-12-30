@@ -120,3 +120,15 @@
   .dt-table tr{break-inside:avoid}
   .dt-table th,.dt-table td{padding:.25rem}
 }
+.dt-text p a{text-decoration:underline}
+#wide-counts{display:none}
+html:lang(zh) .dt-intro h1{word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:620px) {
+  .wide .dt-clock strong{display:none}
+  .wide #wide-counts{display:grid;gap:.35rem}
+  #wide-counts>div{display:flex;align-items:center;justify-content:space-between;gap:.25rem;font:600 clamp(.76rem,3.25vw,1rem) var(--mono)}
+  #wide-counts span{display:block;white-space:pre;text-align:right;padding:.1rem 0}
+  #wide-counts .side-left{color:var(--mint)}
+  #wide-counts .side-right{color:var(--sand)}
+  #wide-counts b{flex:none}
+}

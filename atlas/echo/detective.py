@@ -51,20 +51,21 @@ def page(site):
 <a href="#results">{t("All sizes", "查看全部尺寸")}{icon("down")}</a></div>
 <article class="detective">
 <div class="dt-intro"><div class="eyebrow">{t("Clock detective", "钟面侦探")} <b>/</b> 02</div>
-<h1>{title}</h1>
+<h1>{t(title, "只问一次，<wbr>能认出每只钟吗？")}</h1>
 <p>{t("I hide a clock with two jump sizes. You name a length k. I tell you how many ordered walks from 0 return to 0 after exactly k jumps. Pick k so every type of clock gives a different answer.", "我藏起一只钟，只告诉你它有几格。你选步数 k，我报出从 0 恰走 k 步又回到 0 的走法数。怎样问，才能让每种钟的回答都不同？")}</p></div>
 <noscript><p>{t("The complete test table and method are below. Enable JavaScript to compare individual clocks.", "下方有完整结果表和方法。启用脚本可以逐只对照。")}</p></noscript>
 <section id="board" class="dt-board needs-js" aria-label="{t("Test a question", "测试问题")}">
 <div class="dt-controls">
 <label>{t("Marks", "格数 n")} <select id="size">{sizes}</select></label>
 <label>{t("Length", "步数 k")} <select id="ask">{lengths}</select></label>
-<label>{t("Add a question", "再问一步数")} <select id="extra"><option value="0">{t("None", "不加")}</option>{lengths}</select></label>
+<label>{t("Add a question", "第二问")} <select id="extra"><option value="0">{t("None", "不加")}</option>{lengths}</select></label>
 <span class="dt-stat" id="stat"></span></div>
 <div class="dt-compare">
 <div class="dt-center"><span id="center-title"></span><b id="signal"></b><span id="kind"></span></div>{faces}</div>
+<div id="wide-counts"></div>
 <div class="dt-answer" id="answer" role="status"></div>
 <div class="dt-presets">
-<button id="split" type="button"></button><button id="one" type="button">{t("Find the best single question", "找最短的一问")}</button>
+<button id="split" type="button"></button><button id="try-split" type="button" hidden></button><button id="one" type="button">{t("Find the best single question", "找最短的一问")}</button>
 <button id="two" type="button">{t("Try up to two", "最多问两次呢？")}</button>
 </div>
 <p id="reason" role="status"></p>

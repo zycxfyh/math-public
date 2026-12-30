@@ -44,6 +44,7 @@ def page(site):
 <strong id="returns-{letter}">440</strong><small>{t("return walks", "种走法回到 0")}</small></div>"""
 
     body = f"""<div class="subnav"><a href="cayley{end}" class="back">{icon("prev")}{t("Cayley graphs", "Cayley 图")}</a>
+<a href="film{end}">{t("Watch in 96 seconds", "看 96 秒短片")}{icon("next")}</a>
 <a href="#proof">{t("Jump to proof", "直达证明")}{icon("down")}</a></div>
 <article class="echo">
 <div class="ec-intro"><div class="eyebrow">{t("A puzzle in three acts", "三幕数学实验")} <b> / </b> ℤ / 21ℤ</div>

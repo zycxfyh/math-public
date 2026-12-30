@@ -46,7 +46,15 @@
     draw($("#face-"+side),p);
     const out=$("#count-"+side);
     out.replaceChildren(...counts.map(c=>el("span",fmt(c))));
-    out.dataset.long=String(counts.some(c=>c.length>10));
+    out.dataset.long=String(counts.some(c=>c.length>9));
+    const extra=el("div");
+    extra.className="side-"+side;
+    extra.append(el("b",jumps(p)));
+    const numbers=el("div");
+    counts.forEach((x,i)=>numbers.append(el("span","k="+record.steps[i]+"   "+fmt(x))));
+    extra.append(numbers);
+    $("#wide-counts").append(extra);
+    if(counts.some(c=>c.length>7)) board.classList.add("wide");
   }
   // When there is no collision, show the two closest answer vectors
   // in the sum of absolute differences, with lexicographic tie breaking.
@@ -71,13 +79,16 @@
     board.dataset.solved=String(!w);
     const split=$("#split");
     split.hidden=!w;
+    $("#try-split").hidden=true;
+    $("#wide-counts").replaceChildren();
+    board.classList.remove("wide");
     if(w) {
       setFace("left",w.left,w.same);
       setFace("right",w.right,w.same);
-      $("#answer").textContent=t(
-        "These clocks give the same answer. At length "+w.splitAt+" they give "+w.splitCounts.map(fmt).join(" and ")+".",
-        "这两只钟给出了同样的回答。改问 "+w.splitAt+" 步，就会得到 "+w.splitCounts.map(fmt).join(" 和 ")+"。");
-      split.textContent=t("Try "+w.splitAt+" alone","单独问 "+w.splitAt+" 步");
+      $("#answer").textContent=t("They give the same answer. What is the first length that tells these two apart?",
+        "它们报出了相同的数。你猜，问几步能第一次分清这两只钟？");
+      split.textContent=t("Show the first difference","揭晓首次分歧");
+      split.setAttribute("aria-expanded","false");
     } else {
       const [a,b]=closest(record.readings);
       setFace("left",a.jumps,a.counts);setFace("right",b.jumps,b.counts);
@@ -91,11 +102,12 @@
     for(let i=0;i<LIMIT;i++) {
       const k=i+1,g=values[i],b=buttons[i],active=label.includes(k);
       const text=t(k+" steps, "+g+" groups out of "+rows.length,k+" 步，"+rows.length+" 类分成 "+g+" 组");
-      b.setAttribute("aria-label",text);
+      b.removeAttribute("aria-label");
       b.title=text;
       b.style.setProperty("--h",100*g/rows.length+"%");
       b.setAttribute("aria-pressed",String(active));
       b.querySelector("b").textContent=g;
+      b.querySelector(".sr").textContent=t(" groups for "+rows.length+" types at length ", " 组，共 "+rows.length+" 类，步数为 ");
     }
   }
   function groupList() {
@@ -160,7 +172,7 @@
     groupList();
     $("#reason").textContent=reason||t("Start with 21 marks. Can every type give a different answer?",
       "先试 21 格。能让每一类都报出不同的数吗？");
-    if(!reason&&n!==21)$("#reason").textContent=t("Try another length or add a question. Answers are shown in increasing order of length.",
+    if(!reason&&(n!==21||first!==6||second))$("#reason").textContent=t("Try another length or add a question. Answers are shown in increasing order of length.",
       "换个步数，或再加一问。两项读数按步数从小到大排列。");
     $("#copied").textContent="";
     for(const k of [...params.keys()])if(!["n","k","l"].includes(k))params.delete(k);
@@ -180,7 +192,9 @@
   }
   for(let k=1;k<=LIMIT;k++) {
     const b=el("button");
-    b.append(el("b"),el("i"),el("span",k));
+    const note=el("span");
+    note.className="sr";
+    b.append(el("b"),note,el("i"),el("span",k));
     b.addEventListener("click",()=>jump([k]));
     buttons.push(b);
     $("#bars").append(b);
@@ -191,7 +205,18 @@
   $("#rename").addEventListener("change",rename);
   $("#one").addEventListener("click",()=>askPlan(1));
   $("#two").addEventListener("click",()=>askPlan(2));
-  $("#split").addEventListener("click",()=>jump([record.witness.splitAt]));
+  $("#split").addEventListener("click",()=>{
+    if(!$("#try-split").hidden) {description();return;}
+    const w=record.witness;
+    $("#answer").textContent=t(
+      "First difference at length "+w.splitAt+". The answers are "+w.splitCounts.map(fmt).join(" and ")+". Does that separate all types?",
+      "它们第一次分开是在 "+w.splitAt+" 步，分别报 "+w.splitCounts.map(fmt).join(" 和 ")+"。这一步也能认全其他钟吗？");
+    $("#split").textContent=t("Hide","收起");
+    $("#split").setAttribute("aria-expanded","true");
+    $("#try-split").textContent=t("Try "+w.splitAt+" alone","单独问 "+w.splitAt+" 步");
+    $("#try-split").hidden=false;
+  });
+  $("#try-split").addEventListener("click",()=>jump([record.witness.splitAt]));
   for(const b of UI.all(".dt-try")) b.addEventListener("click",()=>{
     const [m,...ks]=b.dataset.case.split(",").map(Number);
     n=m;jump(ks);
@@ -206,4 +231,5 @@
     } catch {$("#copied").textContent=url;}
   });
   run();
+  document.documentElement.classList.add("interactive");
 })();

@@ -1,41 +1,79 @@
-# Mathematics research
+# Mathematics
 
-An incremental public record of mathematical research, including scoped
-proofs, explicit examples and counterexamples, and manuscripts. We retain
-the original problem statement and prior-work attribution for each result.
-A result proved under additional hypotheses is not a resolution of the
-unrestricted problem.
+[简体中文](README.zh-CN.md) · [Reading guide](preprints/README.md) · [Exact scopes](CONTENTS.md) · [Lean proofs](lean/README.md) · [Proof Atlas](atlas/README.md) · [History](history.md)
 
-## Navigating the collection
+Which graphs have the most edges if you can travel from any edge to any
+other in at most three steps, moving between edges that share a vertex?
 
-The [results catalogue](CONTENTS.md) organizes distinct research families
-by mathematical subject (MSC2020), with proposed arXiv subjects, contribution and method tags, and recorded native Lean qualification. It links the precise scopes and proofs. Research manuscripts, technical notes, and successive PDF versions are counted separately.
+<picture>
+  <source media="(max-width: 600px)" srcset="atlas/figures/cayley-mobile.svg">
+  <img src="atlas/figures/cayley.svg" width="100%" alt="Four extremal Cayley graphs. On 21 vertices, steps ±1 and ±6 or ±8 give 42 edges. On 38 vertices, steps ±1, ±7, ±11 or ±1, ±8, ±12 give 114 edges.">
+</picture>
 
-- [Manuscripts and versions](preprints/): separate research manuscripts and technical notes with versioned
-  PDFs, editable sources, and evidence notes.
-- [Lean source catalogue](lean/formalization.yaml): declarations, exact
-  dependency revisions, and recorded verification status.
-- [Proof directories](lean/): source files, scope and reproducibility
-  instructions, and public verification records.
-- [Attribution and licensing](NOTICE.md): original authors and upstream
-  source credits, with applicable licenses.
+For **connected abelian Cayley graphs** the maximum is **42** edges at
+degree at most four and **114** at degree at most six. The drawings show
+all four maximizing isomorphism classes. The unrestricted Erdős problem
+admits larger examples. [Read the result and prior work](preprints/erdos934-abelian/README.md)
+or inspect the [degree-four](lean/erdos934-abelian/proof/AbelianFourMainCandidate.lean)
+and [degree-six](lean/erdos934-abelian/proof/AbelianSixMainCandidate.lean) proofs.
 
-## How the work was produced and checked
+## Start with a question
 
-AI agents contributed to research, proof development, and manuscript
-preparation. Native Lean acceptance and the accompanying independent
-verification records refer to the indicated source and dependency pins,
-not to independent human review. Archived verification is distinct from
-a fresh public checkout replay; see each result for its actual status.
-Some mathematical applications have a separately identified uncompiled
-original-library interface. No private logs or compiled objects are needed
-to read the published statements.
+| Question | Result | Source |
+| --- | --- | --- |
+| [Which subsets of a four-cube need four hyperplanes?](preprints/p064-exact-cover4/README.md) | Exactly the 16 sets that omit a single vertex. The union must meet the cube in precisely the chosen set. | [Lean](lean/p064-exact-cover4/OriginalCover4.lean) |
+| [When does the first player begin winning?](preprints/hughes-normal65-onset/README.md) | In the finite normal (6,5) game, 18 cards give a draw and every deck of at least 19 gives a first-player win. | [Lean](lean/hughes-normal65-onset/RunGameZ/SharpOnsetFinal.lean) |
+| [Which bipartite graphs are hardest to partition evenly?](preprints/p065-bipartite-profile/README.md) | The maximizing shore sizes can tie. For three equal parts and cubic cost, the answer changes between part sizes 621 and 622. | [Lean](lean/p065-bipartite-profile/ProfileRowArgmax.lean) |
 
-## Versions and citations
+[Browse by subject](CONTENTS.md) for the complete hypotheses, original
+questions, previous results and evidence. The [reading guide](preprints/README.md)
+separates research manuscripts from technical notes and successive versions.
 
-The collection is extended incrementally; earlier proof and manuscript
-versions are retained. Cite the specific paper version and immutable
-proof commit, with the original mathematical sources credited in the
-corresponding notes. The Git history records changes to the collection.
+## Proof Atlas
 
-**Archived research release:** [batch01](https://github.com/zycxfyh/math-public/releases/tag/research-2026.12.30-batch01) ([version DOI](https://doi.org/10.5281/zenodo.25774139), [concept DOI](https://doi.org/10.5281/zenodo.25774138)) preserves exact commit `91e00c65d5067c2d214cc8f310c8dca95d81833b`. Cite the version DOI for this snapshot; later main-branch increments are not included until a separately qualified archival release. Major GitHub releases are archived by the authorized Zenodo integration.
+Search by problem, MSC code or Lean name. Follow a declaration to its
+source line. Try the four graphs, inspect any of 65,536 exact-cover
+certificates or recompute a balanced partition with integer arithmetic.
+
+From a full Git clone with Python 3.11+ and PyYAML, run
+
+```sh
+python -B -m atlas build
+python -B -m atlas find CubeCover4.original_needs_four_iff --json
+```
+
+Open `_site/index.html` or `_site/index.zh.html` directly. The
+[bilingual site](atlas/README.md) works offline and exports a JSON
+catalogue, BibTeX records and a printable reading guide.
+
+**Try a shorter cover.** Select [mask `0357`](atlas/COVERS.md) in the
+four-cube experiment. The Lean row uses three disjoint traces. Two
+planes through the origin give the same seven vertices. The supplemental
+calculation compares the two rules on every subset.
+
+## Verification
+
+The [declaration catalogue](lean/formalization.yaml) records individual
+Lean statements, dependency revisions and historical checks. Consult the
+[proof groups](lean/README.md) and [replay guide](ci/README.md) to check
+a particular commit. The browser experiments compute finite examples
+without running Lean. Some applications have a separately identified,
+uncompiled interface to an original library.
+
+Zihan Xi maintains this collection. ChatGPT contributed to mathematical
+research, proof development, checking and manuscript preparation.
+Recorded Lean acceptance is specific to the stated hypotheses and pins.
+Independent human review, mathematical priority and a fresh public replay
+are separate questions.
+
+## Citation and rights
+
+Cite the manuscript version and exact proof commit, crediting the original
+mathematical sources. [Batch01](history.md#batch01) has
+[version DOI 10.5281/zenodo.25774139](https://doi.org/10.5281/zenodo.25774139)
+and [series DOI 10.5281/zenodo.25774138](https://doi.org/10.5281/zenodo.25774138).
+The version DOI covers only the archived snapshot.
+
+See [CITATION.cff](CITATION.cff) and [attribution and licenses](NOTICE.md).
+Upstream licenses remain in effect. Public access grants no blanket
+redistribution license.

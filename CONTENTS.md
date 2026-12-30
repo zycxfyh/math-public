@@ -1,5 +1,11 @@
 # Results and exact scopes
 
+[Collection](README.md) · [Short reading guide](preprints/README.md) · [Lean groups](lean/README.md) · [Search and experiments](atlas/README.md) · [Citation history](history.md)
+
+**Jump by MSC** · [05 Combinatorics](#05---combinatorics-and-graph-theory) · [06 Order](#06---order-lattices-and-ordered-structures) · [11 Number theory](#11---number-theory) · [13 Commutative algebra](#13---commutative-algebra) · [17 Nonassociative algebra](#17---nonassociative-algebra) · [20 Group theory](#20---group-theory) · [51 Geometry](#51---geometry-and-metric-spaces) · [52 Discrete geometry](#52---discrete-geometry) · [68 Algorithms](#68---computer-science-and-algorithms) · [91 Games](#91---game-theory)
+
+Select a result title for the original question, attribution and qualifications. Where available, the PDF links open the latest versions. Source-only entries link directly to their Lean projects. The last column points to the proof or verification records for each scope.
+
 This snapshot contains 27 research families, 22 distinct research manuscripts and 4 technical notes (26 document identities), with 63 primary PDF versions. The 4 notes document existing proofs; neither notes nor successive versions count as new research manuscripts.
 
 The primary codes below are editorial subject assignments using [MSC2020](https://msc2020.org/MSC_2020.pdf), not journal classifications or research-quality ratings. Where a family has independent manuscripts, their separate codes are identified. Original claims, attribution, and replay limits are recorded in the linked entries. The proposed arXiv categories are editorial suggestions, not submissions. Contributions and methods are non-exclusive descriptive tags; the primary labels are only a navigation aid. Certificate generation/search does not add a proof oracle. The counts of catalogued declarations below are the actual zero-sorry, standard-axiom or subset records in [formalization.yaml](lean/formalization.yaml) (1265 in total, including 55 restored historical declaration records); they are not proof of broader unformalized claims or a guarantee of fresh public or third-party replay.

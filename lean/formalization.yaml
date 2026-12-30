@@ -478,6 +478,26 @@ sources:
   location: Theorem8.1 and Question1. Explicit conditional finite scalar refinements; no native geometry.
   relationship: adapts
   author_endorsement: not-contacted
+- title: Physics Commons problem PC-653
+  authors:
+  - Physics Commons (OpenRSI-Physics)
+  id: https://openrsi.foundation/openrsi-physics/commons/p/PC-000653/
+  location: One-step finite critical four-state Potts Hamming obstruction; no general mixing claim.
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: IAR Math.Schur.S6
+  id: https://iar.center/p/Math.Schur.S6/agent.txt
+  location: Fixed known published seed edit obstruction only.
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Leaps in Bounds publicly recorded Schur 6 lower 545 witness
+  authors:
+  - Onur Eser
+  - Daniel Munro
+  id: https://raw.githubusercontent.com/daniel-munro/leaps-in-bounds/2c31a220eb37ba71a8dc1e6a85135c487e6c778a/certificates/schur/schur-6-lower-545.yml
+  location: Published seed digits at pinned commit; MIT license retained.
+  relationship: adapts
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -11723,6 +11743,641 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+    sorry_count: 0
+  - declaration: PC653Numeric.tv_upper
+    file: pc653-critical-potts-hamming/PC653LocalExact.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC653Numeric.tv_eq_iff
+    file: pc653-critical-potts-hamming/PC653LocalExact.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC653Numeric.coupling_old_marginal
+    file: pc653-critical-potts-hamming/PC653LocalExact.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC653Numeric.coupling_new_marginal
+    file: pc653-critical-potts-hamming/PC653LocalExact.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC653Numeric.coupling_total
+    file: pc653-critical-potts-hamming/PC653LocalExact.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC653Numeric.coupling_mismatch
+    file: pc653-critical-potts-hamming/PC653LocalExact.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC653Numeric.local_gap_control
+    file: pc653-critical-potts-hamming/PC653LocalExact.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: fresh_tv
+    file: pc653-critical-potts-hamming/PC653NumericFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: fresh_tv_false
+    file: pc653-critical-potts-hamming/PC653NumericFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: fresh_old_blue
+    file: pc653-critical-potts-hamming/PC653NumericFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: fresh_new_blue
+    file: pc653-critical-potts-hamming/PC653NumericFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: fresh_unequal
+    file: pc653-critical-potts-hamming/PC653NumericFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC653Numeric.coupling_nonneg
+    file: pc653-critical-potts-hamming/PC653LocalExact.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC653.blue_gap_le_hamming
+    file: pc653-critical-potts-hamming/PC653Moment.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC653.blue_oneStepMoment
+    file: pc653-critical-potts-hamming/PC653Moment.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC653.output_moment_lower
+    file: pc653-critical-potts-hamming/PC653Moment.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC653.moment_obstruction
+    file: pc653-critical-potts-hamming/PC653Moment.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC653.initial_hamming
+    file: pc653-critical-potts-hamming/PC653TorusMoment.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC653.near_card
+    file: pc653-critical-potts-hamming/PC653TorusMoment.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC653.near_prob
+    file: pc653-critical-potts-hamming/PC653TorusMoment.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC653.total_marginal_gap
+    file: pc653-critical-potts-hamming/PC653TorusMoment.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC653.critical_hamming_obstruction
+    file: pc653-critical-potts-hamming/PC653TorusMoment.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC653.fresh_initial
+    file: pc653-critical-potts-hamming/PC653Fresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC653.fresh_n3
+    file: pc653-critical-potts-hamming/PC653Fresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC653.fresh_no_nonexpansion
+    file: pc653-critical-potts-hamming/PC653Fresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.ese545_edit_lower47
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.ese545_edit_lower47_relabel
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.disjoint_hits
+    file: iar-schur6-545-edit47/IARSchurEditCore.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.block_hits
+    file: iar-schur6-545-edit47/IARSchurEditCore.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.pack_sound
+    file: iar-schur6-545-edit47/IARSchurEditCore.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.color_case_bound
+    file: iar-schur6-545-edit47/IARSchurEditCore.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.seed_size
+    file: iar-schur6-545-edit47/IARSchurEditSeed.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.primary_count_control
+    file: iar-schur6-545-edit47/IARSchurEditAudit.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.choice_count_control
+    file: iar-schur6-545-edit47/IARSchurEditAudit.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.known_primary_block
+    file: iar-schur6-545-edit47/IARSchurEditAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.arithmetic_mutation_rejected
+    file: iar-schur6-545-edit47/IARSchurEditAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.duplicate_primary_rejected
+    file: iar-schur6-545-edit47/IARSchurEditAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.fresh_literal_edit47
+    file: iar-schur6-545-edit47/IARSchurEditFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.fresh_near_excluded
+    file: iar-schur6-545-edit47/IARSchurEditFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.case_exists
+    file: iar-schur6-545-edit47/IARSchurEditCore.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC0Part0
+    file: iar-schur6-545-edit47/IARSchurEditC0.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC0
+    file: iar-schur6-545-edit47/IARSchurEditC0.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC1Part0
+    file: iar-schur6-545-edit47/IARSchurEditC1.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC1
+    file: iar-schur6-545-edit47/IARSchurEditC1.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC2APart0
+    file: iar-schur6-545-edit47/IARSchurEditC2A.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC2APart1
+    file: iar-schur6-545-edit47/IARSchurEditC2A.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC2APart2
+    file: iar-schur6-545-edit47/IARSchurEditC2A.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC2APart3
+    file: iar-schur6-545-edit47/IARSchurEditC2A.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC2APart4
+    file: iar-schur6-545-edit47/IARSchurEditC2A.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC2A
+    file: iar-schur6-545-edit47/IARSchurEditC2A.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC2BPart0
+    file: iar-schur6-545-edit47/IARSchurEditC2B.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC2BPart1
+    file: iar-schur6-545-edit47/IARSchurEditC2B.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC2BPart2
+    file: iar-schur6-545-edit47/IARSchurEditC2B.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC2BPart3
+    file: iar-schur6-545-edit47/IARSchurEditC2B.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC2BPart4
+    file: iar-schur6-545-edit47/IARSchurEditC2B.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC2B
+    file: iar-schur6-545-edit47/IARSchurEditC2B.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC3Part0
+    file: iar-schur6-545-edit47/IARSchurEditC3.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC3
+    file: iar-schur6-545-edit47/IARSchurEditC3.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC4APart0
+    file: iar-schur6-545-edit47/IARSchurEditC4A.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC4APart1
+    file: iar-schur6-545-edit47/IARSchurEditC4A.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC4APart2
+    file: iar-schur6-545-edit47/IARSchurEditC4A.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC4APart3
+    file: iar-schur6-545-edit47/IARSchurEditC4A.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC4APart4
+    file: iar-schur6-545-edit47/IARSchurEditC4A.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC4A
+    file: iar-schur6-545-edit47/IARSchurEditC4A.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC4BPart0
+    file: iar-schur6-545-edit47/IARSchurEditC4B.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC4BPart1
+    file: iar-schur6-545-edit47/IARSchurEditC4B.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC4BPart2
+    file: iar-schur6-545-edit47/IARSchurEditC4B.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC4BPart3
+    file: iar-schur6-545-edit47/IARSchurEditC4B.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC4BPart4
+    file: iar-schur6-545-edit47/IARSchurEditC4B.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC4B
+    file: iar-schur6-545-edit47/IARSchurEditC4B.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC5Part0
+    file: iar-schur6-545-edit47/IARSchurEditC5.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.goodC5
+    file: iar-schur6-545-edit47/IARSchurEditC5.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.cover0
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.selectedGood0
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: SchurEdit.terminalGood0
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.bound0
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.cover1
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.selectedGood1
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: SchurEdit.terminalGood1
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.bound1
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.cover2
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.selectedGood2
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: SchurEdit.terminalGood2
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.bound2
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.cover3
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.selectedGood3
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: SchurEdit.terminalGood3
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.bound3
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.cover4
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.selectedGood4
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: SchurEdit.terminalGood4
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.bound4
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.cover5
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.selectedGood5
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: SchurEdit.terminalGood5
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: SchurEdit.bound5
+    file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
     sorry_count: 0
 review:
   status: agent-reviewed

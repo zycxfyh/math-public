@@ -325,3 +325,21 @@ limit = "Finite side and area input assumptions; abstract sharp examples are not
 limit_zh = "前提是有限边数和面积输入；抽象锐界不等于几何实现，未证整体铺砌、拓扑或极限定理。"
 lead = "P045.finite_factor0"
 sources = ["2612.40015v1"]
+
+[pc653-critical-potts-hamming]
+zh = "临界 Potts 单步 Hamming 障碍"
+summary = "Exact finite one-step critical four-state Potts Hamming obstruction for an explicit neighboring configuration pair, every output coupling."
+summary_zh = "有限临界四态 Potts 模型的精确单步 Hamming 障碍，固定相邻配置对、任意输出耦合。"
+limit = "No global W1 equality, continuous-time or mixing result, or full problem PC-653."
+limit_zh = "不声称全局 W1 等式、连续时间或混合结果，也不声称解决完整 PC-653。"
+lead = "PC653.critical_hamming_obstruction"
+sources = ["PC-000653/"]
+
+[iar-schur6-545-edit47]
+zh = "已发表 545 Schur 染色的固定种子编辑障碍"
+summary = "Every Schur-free six-coloring of 1 through 546 differs from the fixed known Eser 545 witness at at least 47 old positions, also up to injective relabeling."
+summary_zh = "任意 546 点六色 Schur-free 染色相对于已知 Eser 545 种子至少修改 47 个旧位置，也适用于单射重标记。"
+limit = "Fixed-seed obstruction, not a new Schur record, global S(6) bound, or sharp edit radius."
+limit_zh = "仅固定种子障碍，不是新 Schur 纪录、全局 S(6) 上界或最优编辑半径。"
+lead = "SchurEdit.ese545_edit_lower47"
+sources = ["Math.Schur.S6/agent.txt", "schur-6-lower-545.yml"]

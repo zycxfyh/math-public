@@ -1,0 +1,56 @@
+{
+  "scope": "For finite uniform-site critical four-state Potts one-step dynamics on an n by n torus (n>=3), there is an initial pair at Hamming distance one for which every nonnegative real output coupling with the specified marginal laws has expected Hamming cost at least 1+23/(40*n^2), in particular 383/360 at n=3. The exact local rational TV maximum is 63/160. The proof uses a finite color-count observable, not restriction to equal update sites. No W1 equality, minimizing coupling, continuous-time semigroup, mixing rate, full PC-653 resolution, or priority claim.",
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+  },
+  "source_archive_sha256": "0ee8a8fdafa92cb57c10b6ae2b06b077e21d887d7da0e83a8b800b247db8b83b",
+  "full_archive_sha256": "3bfddef9aa012b56f5fd90ce03dd9c54b64ba4a3f3270c2f92df38c1b1eaa99f",
+  "original_receipt_sha256": "6f62d7fc5ae601cc427725b95bd6fb13314dcadfee65fea86040d85fdbd68999",
+  "accepted_module_count": 5,
+  "total_axiom_reports": 35,
+  "unique_catalogued_declarations": 25,
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "negative_control": {
+    "status": "rejected_exit1_no_object",
+    "false_propositions": 2,
+    "source_sha256": "5c6fb1f16e253e92c65f3ac7af09e8a6fe8cd23a2fd02f7b48f02fabf81b4718",
+    "log_sha256": "99b5f645eef1c149d4b55e2ca61ce533a0d0ceb1357e0132b99ecc24a5a00745"
+  },
+  "terminal_declarations": [
+    "PC653.critical_hamming_obstruction",
+    "PC653Numeric.tv_upper",
+    "PC653.fresh_n3"
+  ],
+  "independent_actual_review": "recorded",
+  "public_clean_replay": "pending",
+  "accepted_sources": [
+    {
+      "module": "PC653Fresh",
+      "source_sha256": "b18af73ca06313f14be5449cc1f1e43074c01c35b6c85bc9f6bb5e475a2d8caf",
+      "bytes": 1281
+    },
+    {
+      "module": "PC653LocalExact",
+      "source_sha256": "b47063ece0ad87d9a25646f4ca4d8bb978d7be5d30624bba2f535092115fd734",
+      "bytes": 2690
+    },
+    {
+      "module": "PC653Moment",
+      "source_sha256": "e3fdf29311c2f930fc0ed82ae05e79bae17e7b00ffbd7f4c5cd0e341a9c06cdf",
+      "bytes": 5856
+    },
+    {
+      "module": "PC653NumericFresh",
+      "source_sha256": "25b7f1787f5f60721079c4701809064d62fc04ccb8ae62944c6dc1bfc950781e",
+      "bytes": 940
+    },
+    {
+      "module": "PC653TorusMoment",
+      "source_sha256": "483ba8c39ca4f8daeb5febdde63e72ccfd540ba7c5153e5007e331efb556c274",
+      "bytes": 10864
+    }
+  ]
+}

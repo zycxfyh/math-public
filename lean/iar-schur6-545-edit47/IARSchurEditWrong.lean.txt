@@ -1,0 +1,6 @@
+import IARSchurEditSeed
+open SchurEdit
+
+-- Intentional false mutation: 16+529≠546, and 545 is not in the forced assignment.
+example : BlockGood 545 eseOld [(546,2)] ⟨16,529,2,[16,529]⟩ := by
+  decide +kernel

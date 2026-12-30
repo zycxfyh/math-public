@@ -1,0 +1,209 @@
+{
+  "scope": "Finite native SimpleGraph with no induced claw, no induced two disjoint triangles 2K3, every vertex degree at least3: K6-free implies order<=54, equivalently order>=55 yields an actual native 6-clique. No connectivity assumption. True positive complete55 and true countercontrol 14 disjoint K4 of order56, claw-free degree3 K6-free but fails no-two-triangle guard. Structural K6 seed only, prior Hongli Liao arXiv:2612.40510v1 Section4.2 Theorem4.1 first half; no integer 3-flow/Z3-connectivity/general Tutte proof, no sharp threshold or numerical priority claim.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "source_archive_sha256": "9b43a36278d32fccfdac5486fbca9123d6bc1c4e064f0173f7553a4ea2cc7325",
+  "full_archive_sha256": "a8b1d82df78f4b1ab6a0f9bd7e05ec7b3e8a5353aa87f1afc9fa0b13de100ee6",
+  "original_receipt_sha256": "becdf599e5a5419a9b8fae50523bfbe8c5bfa4a63e5b348f7fc14e70aac97fa3",
+  "original_scope_sha256": "c7e6dfdf41a28246dd5884f74bf5114b3611ef570c4a9775a4b309cf867d5a7d",
+  "source_manifest_sha256": "15e11f619f1b21e1062765b55e73be5e16a8af0b443c3dd2bd14e31a2b6df1ce",
+  "full_manifest_sha256": "630ef00cbb1332960846b515d6ae6fe5284c563dd73206a8f199cd950860ce65",
+  "build_order": [
+    "P074BoundaryCore",
+    "P074BoundaryTerminal",
+    "P074BoundaryAudit",
+    "IndependentP074Fresh"
+  ],
+  "accepted_sources": [
+    {
+      "module": "P074BoundaryCore",
+      "source_sha256": "28851da836c6ca2dd1cc4a341075b6283b9554128b6df75cb6cc3168e6c03e7e",
+      "object_sha256": "2967bf2c73cdde78faa72309fd28a29fb0067e31336f48d7d2aa638d5ff33321",
+      "log_sha256": "8d4deff98d55e2cab0ae795da68f189eeb9474de25d1e762098971b3238daf9f"
+    },
+    {
+      "module": "P074BoundaryTerminal",
+      "source_sha256": "5bce18dbea81b947961421400ecd55dfaf3e6e99951a1b6a32036843f17da79d",
+      "object_sha256": "62402d0fd4e48be651bb3bfc65427facbcfe73756871e8aad60c4c8f455dc4bd",
+      "log_sha256": "fb6ce21214247af25c71269f2112e40b79053235d414b4a3260c5e96c78007a4"
+    },
+    {
+      "module": "P074BoundaryAudit",
+      "source_sha256": "bce3d794ef5506ea8429fad9fe1d183414bce463c3aecc4bd71107dbd10c0538",
+      "object_sha256": "d541e54fe950c9b8432672ed685873193006b1a7a4eed923912fc14810ac6a6a",
+      "log_sha256": "e432ab69ace70a4dcb490ece5a538ac0efc6ef76a03adba840af3eb909735b30"
+    },
+    {
+      "module": "IndependentP074Fresh",
+      "source_sha256": "35f9b0e40f7891cdd97fc79bc40088197c5454b76f833725b87af6ba33b7ab58",
+      "object_sha256": "c39d00b3619bcf03dc77d6b546aa3290d8685b5c076ca911ad49355a4f0e8787",
+      "log_sha256": "9c9673300493442a5352aff3b4c341df0a6f2bd28c3e445fb5253f4079520f79"
+    }
+  ],
+  "accepted_research_sources": 3,
+  "fresh_independent_imports": 1,
+  "main_axiom_reports": null,
+  "fresh_axiom_reports": 14,
+  "unique_catalogued_declarations": 14,
+  "axioms": [
+    {
+      "declaration": "P074.clique_card_bound",
+      "file": "p074-claw-seed-bound/P074BoundaryCore.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P074.vertex_in_triangle",
+      "file": "p074-claw-seed-bound/P074BoundaryCore.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P074.triangle_indep_triple_free_card",
+      "file": "p074-claw-seed-bound/P074BoundaryCore.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P074.proper_attach_count",
+      "file": "p074-claw-seed-bound/P074BoundaryCore.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P074.attachment_class_bound",
+      "file": "p074-claw-seed-bound/P074BoundaryTerminal.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P074.common_triangle_bound",
+      "file": "p074-claw-seed-bound/P074BoundaryTerminal.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P074.anticomplete_triangle_free",
+      "file": "p074-claw-seed-bound/P074BoundaryTerminal.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P074.remote_count",
+      "file": "p074-claw-seed-bound/P074BoundaryTerminal.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P074.no_k6_order_le54",
+      "file": "p074-claw-seed-bound/P074BoundaryTerminal.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P074.order_ge55_has_k6",
+      "file": "p074-claw-seed-bound/P074BoundaryTerminal.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P074.two_triangle_guard_essential",
+      "file": "p074-claw-seed-bound/P074BoundaryAudit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P074.complete55_positive",
+      "file": "p074-claw-seed-bound/P074BoundaryAudit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "fresh_positive",
+      "file": "p074-claw-seed-bound/IndependentP074Fresh.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "fresh_guard_failure",
+      "file": "p074-claw-seed-bound/IndependentP074Fresh.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "terminal": [
+    "P074.no_k6_order_le54",
+    "P074.order_ge55_has_k6",
+    "P074.two_triangle_guard_essential",
+    "P074.complete55_positive"
+  ],
+  "negative": {
+    "module": "P074WrongOrder",
+    "exit": 1,
+    "object_exists": false,
+    "source_sha256": "b62912875223031826426d34be3e1c4064a48a1ac5b0b756a4596ae9b1100313",
+    "log_sha256": "09e85228ffb46b4e0bbbdb07b72d7ee5436457844d5ad6e571344fc8a3fe0a69"
+  },
+  "independent_audit_sha256": "9c9673300493442a5352aff3b4c341df0a6f2bd28c3e445fb5253f4079520f79",
+  "old_project_recompiled": 0,
+  "projection": "Only exact accepted Lean sources and narrowed scoped public qualification, no raw private diagnostic data or compiled objects. Earlier source comments UNCOMPILED are superseded only for these exact accepted bytes. No fresh public checkout replay."
+}

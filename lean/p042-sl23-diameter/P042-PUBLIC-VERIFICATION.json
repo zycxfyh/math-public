@@ -1,0 +1,628 @@
+{
+  "scope": "Exact worst word diameter 4 for finite native G=SL(2,F3) over all inverse-closed finite generating sets, identity optional. Actual native list products and ball membership, 24 group elements, all 576 products and 24 inverses verified; quartic subgroup Q proper and noncentral outside, noncommuting pair, native extremal set from enumerated2/5 with actual -I absent at radius3 and present4. SL(2,F3) is not nonabelian finite simple, not a literal Babai conjecture case, not general SL_n or arbitrary generating sets lacking symmetry. Prior GraphSym minimal Cayley census through 511 and arXiv:2512.05406v1 4-valent census credited; no classification of all extremizers or numerical priority claim.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "source_archive_sha256": "e4543f8b306a28d815e102d0232e509b25ccc9323d4707c007f3e6935bd3e25b",
+  "full_archive_sha256": "3263c6adfee8e8701b73b939a7fb6308e71207405ebedceb490f4c844c816674",
+  "original_receipt_sha256": "d2ff81b4c460512874668efd2970921f881119862707d8e80dc5dee358cc359a",
+  "original_scope_sha256": "89f179a6b96aea481d7936d16e89e0aee549d0b24705f774d6bb0936b31a1f66",
+  "source_manifest_sha256": "d146bc4d5c81c5aa21716ade7f05366ef2848cb65fc40434ae4f6a4c248b2e08",
+  "full_manifest_sha256": "093a1c3773276199aaf42ad34bb2cfa3174f1ed67f432a046030877c7800dd82",
+  "build_order": [
+    "P042WordBall",
+    "P042SL23Core",
+    "P042SL23Index",
+    "P042SL23SinglePair",
+    "P042SL23Pairs0",
+    "P042SL23Pairs1",
+    "P042SL23Pairs2",
+    "P042SL23Pairs3",
+    "P042SL23Terminal",
+    "P042SL23Audit",
+    "IndependentP042Audit"
+  ],
+  "accepted_sources": [
+    {
+      "module": "P042WordBall",
+      "source_sha256": "cd41f0b4a39db384098ae23985768c9263cbc02cb86d4f79612d15236c408802",
+      "object_sha256": "b55e26c3f1b7d60cc677c7c6bbc636e137c65917aba8aa00b06eb607da70e7bc"
+    },
+    {
+      "module": "P042SL23Core",
+      "source_sha256": "d5f2b1a2e87697574e1499b4f03748ac9f01b7c6c5993dae635d1c7c8d268476",
+      "object_sha256": "7c7af666adbb0dd36c041e50e4de65d169eb307b8293890e200d7be0a126869f"
+    },
+    {
+      "module": "P042SL23Index",
+      "source_sha256": "6ebced6499797283f3a2591f4e4986789ee154a1205b10cadca951f04ce19326",
+      "object_sha256": "7f30af8a2746a1b28f9068d99acad7c160586ebc68c2fd0ec02d0bd078436392"
+    },
+    {
+      "module": "P042SL23SinglePair",
+      "source_sha256": "d1896edd45667a9bcce9ac968466bbcb7383a33c06f92f3593e867e9f059a34f",
+      "object_sha256": "6650485ce10fab5d46a1482ef59e2e7c238d0a05959b2f81459a5f306bd0af61"
+    },
+    {
+      "module": "P042SL23Pairs0",
+      "source_sha256": "dc727906f73b914760383d1349a00b37714a0dd2ef915b35b15ee36cfef109dc",
+      "object_sha256": "8ee927a73eeb8c75b15cd2b67431ed3d3fbb12eea69fcd9dfb94a5a9e5f48b15"
+    },
+    {
+      "module": "P042SL23Pairs1",
+      "source_sha256": "11311a2687f9672cc9cb3197717cc6649fe86a75d50d60ab6af2e008a4ceab78",
+      "object_sha256": "0824b18f80faf4219a3e36a5628060d5a02118cd541f369347291c84f06d9fc7"
+    },
+    {
+      "module": "P042SL23Pairs2",
+      "source_sha256": "d09e228d08acb6da575fbbc920ed1cddb11e9e9e5cb1c9c77fd919d143b6d5a8",
+      "object_sha256": "6ed7a110dc767721fd8df3bd14e190ba867a6825f7d4db008becb230293ed824"
+    },
+    {
+      "module": "P042SL23Pairs3",
+      "source_sha256": "2fea646a7afbede8fc0ca77e8304e383695aad7dea21e1f9fb8a7c572d34a316",
+      "object_sha256": "e0b893020246ee6f3c3bd5fa975efedbb9eb920180163421457e7deab4700e30"
+    },
+    {
+      "module": "P042SL23Terminal",
+      "source_sha256": "bc67ada8b6712c5515fe9de5cb92052d2d1d9a25df1b000341834b10434322dc",
+      "object_sha256": "cc89f815995028efca7298c6084147b0ee6f53a62654534650f094bddb3aa865"
+    },
+    {
+      "module": "P042SL23Audit",
+      "source_sha256": "baf5fbf6f96e117d84d018f2e1fb594148fdcfcbea117c50ee7aa85d627f812c",
+      "object_sha256": "b9bcae01aafb1d8d0d4648869b8fe1ba3303e1da9a38b00b9225f5e7dd8fb5a9"
+    },
+    {
+      "module": "IndependentP042Audit",
+      "source_sha256": "d18219a898d679aac4e91bb742aef37e55c6da9dca44268dbf2eb2e862dc4bab",
+      "object_sha256": "3bbede9560a670f25cc818233bc401e546dae4e6969734e926f7888585a05282"
+    }
+  ],
+  "accepted_research_sources": 10,
+  "fresh_independent_imports": 1,
+  "main_axiom_reports": 40,
+  "fresh_axiom_reports": 52,
+  "unique_catalogued_declarations": 52,
+  "axioms": [
+    {
+      "declaration": "SL23Research.card_native",
+      "file": "p042-sl23-diameter/P042SL23Core.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.enum_surj",
+      "file": "p042-sl23-diameter/P042SL23Core.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.enum_inj",
+      "file": "p042-sl23-diameter/P042SL23Core.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.Q_size",
+      "file": "p042-sl23-diameter/P042SL23Core.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.q_mul",
+      "file": "p042-sl23-diameter/P042SL23Core.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.outside_noncentral",
+      "file": "p042-sl23-diameter/P042SL23Core.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.idx_one",
+      "file": "p042-sl23-diameter/P042SL23Index.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.idx_inv",
+      "file": "p042-sl23-diameter/P042SL23Index.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.idx_mul",
+      "file": "p042-sl23-diameter/P042SL23Index.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.ballIdx_map",
+      "file": "p042-sl23-diameter/P042SL23Index.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pairIdx_map",
+      "file": "p042-sl23-diameter/P042SL23Index.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.idx_full",
+      "file": "p042-sl23-diameter/P042SL23Index.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pairGoodIdx_sound",
+      "file": "p042-sl23-diameter/P042SL23Index.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.extremal_idx_full",
+      "file": "p042-sl23-diameter/P042SL23SinglePair.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.extremal_idx_missing",
+      "file": "p042-sl23-diameter/P042SL23SinglePair.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.mem_ball_word",
+      "file": "p042-sl23-diameter/P042WordBall.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.word_mem_ball",
+      "file": "p042-sl23-diameter/P042WordBall.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.generates_of_closure",
+      "file": "p042-sl23-diameter/P042WordBall.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.closure_of_generates",
+      "file": "p042-sl23-diameter/P042WordBall.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_good",
+      "file": "p042-sl23-diameter/P042SL23Terminal.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.generating_pair_radius_four",
+      "file": "p042-sl23-diameter/P042SL23Terminal.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.every_symmetric_generating_set_upper_four",
+      "file": "p042-sl23-diameter/P042SL23Terminal.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.negIdentity_matrix",
+      "file": "p042-sl23-diameter/P042SL23Terminal.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.extremal_diameter_four",
+      "file": "p042-sl23-diameter/P042SL23Terminal.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.worst_symmetric_diameter_exact",
+      "file": "p042-sl23-diameter/P042SL23Terminal.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.symmetric_non_generator",
+      "file": "p042-sl23-diameter/P042SL23Audit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.omitted_generator_fails",
+      "file": "p042-sl23-diameter/P042SL23Audit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.exact_witness_anti_vacuity",
+      "file": "p042-sl23-diameter/P042SL23Audit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row0",
+      "file": "p042-sl23-diameter/P042SL23Pairs0.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row1",
+      "file": "p042-sl23-diameter/P042SL23Pairs0.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row2",
+      "file": "p042-sl23-diameter/P042SL23Pairs0.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row3",
+      "file": "p042-sl23-diameter/P042SL23Pairs0.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row4",
+      "file": "p042-sl23-diameter/P042SL23Pairs0.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row5",
+      "file": "p042-sl23-diameter/P042SL23Pairs0.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row6",
+      "file": "p042-sl23-diameter/P042SL23Pairs1.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row7",
+      "file": "p042-sl23-diameter/P042SL23Pairs1.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row8",
+      "file": "p042-sl23-diameter/P042SL23Pairs1.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row9",
+      "file": "p042-sl23-diameter/P042SL23Pairs1.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row10",
+      "file": "p042-sl23-diameter/P042SL23Pairs1.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row11",
+      "file": "p042-sl23-diameter/P042SL23Pairs1.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row12",
+      "file": "p042-sl23-diameter/P042SL23Pairs2.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row13",
+      "file": "p042-sl23-diameter/P042SL23Pairs2.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row14",
+      "file": "p042-sl23-diameter/P042SL23Pairs2.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row15",
+      "file": "p042-sl23-diameter/P042SL23Pairs2.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row16",
+      "file": "p042-sl23-diameter/P042SL23Pairs2.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row17",
+      "file": "p042-sl23-diameter/P042SL23Pairs2.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row18",
+      "file": "p042-sl23-diameter/P042SL23Pairs3.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row19",
+      "file": "p042-sl23-diameter/P042SL23Pairs3.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row20",
+      "file": "p042-sl23-diameter/P042SL23Pairs3.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row21",
+      "file": "p042-sl23-diameter/P042SL23Pairs3.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row22",
+      "file": "p042-sl23-diameter/P042SL23Pairs3.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SL23Research.pair_row23",
+      "file": "p042-sl23-diameter/P042SL23Pairs3.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "terminal": [
+    "SL23Research.worst_symmetric_diameter_exact",
+    "SL23Research.every_symmetric_generating_set_upper_four",
+    "SL23Research.extremal_diameter_four",
+    "SL23Research.negIdentity_matrix",
+    "SL23Research.exact_witness_anti_vacuity"
+  ],
+  "negative": {
+    "module": "WrongP042",
+    "exit": 1,
+    "object_exists": false,
+    "source_sha256": "feaceb751dbf221f7ace60da8690d964e9688e18e480bbe24913e44447a424f0",
+    "log_sha256": "cf2efb456c300f232cf0b601956ef1f48729db7651164f5f336f0e7a614a8107"
+  },
+  "independent_audit_sha256": "da9bf064392a9c25499f089618b7fff3f20b8fe25f9848a92ea1fda57d2275a4",
+  "old_project_recompiled": 0,
+  "projection": "Only exact accepted Lean sources and narrowed scoped public qualification, no raw private diagnostic data or compiled objects. Earlier source comments UNCOMPILED are superseded only for these exact accepted bytes. No fresh public checkout replay."
+}

@@ -346,6 +346,21 @@ sources:
   location: "Conjecture 1.1 and Theorem 2.2, prior vertex-transitive and admissible cross-part scope; here exact complete multipartite finite path-cover criterion."
   relationship: adapts
   author_endorsement: not-contacted
+- title: Diameter of SL_n(F_q) with generating sets containing an element of bounded support
+  authors:
+  - Urban Jezernik
+  - Matevž Miščič
+  id: https://arxiv.org/abs/2612.39918v1
+  location: "Conjecture 1.1 as background; exact fixed SL(2,F3) native inverse-closed set diameter, not general Babai or arbitrary SL_n."
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Forbidden pairs for nowhere-zero 3-flows in 3-edge-connected graphs
+  authors:
+  - Hongli Liao
+  id: https://arxiv.org/abs/2612.40510v1
+  location: "Section 4.2 Theorem 4.1 first half; exact native K6 structural seed only, not flow theorem."
+  relationship: adapts
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -8680,6 +8695,468 @@ status:
     - Quot.sound
   - declaration: bip3_cross_three
     file: p058-multipartite-paired-paths/P058FreshCutoffs.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.card_native
+    file: p042-sl23-diameter/P042SL23Core.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.enum_surj
+    file: p042-sl23-diameter/P042SL23Core.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.enum_inj
+    file: p042-sl23-diameter/P042SL23Core.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.Q_size
+    file: p042-sl23-diameter/P042SL23Core.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.q_mul
+    file: p042-sl23-diameter/P042SL23Core.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.outside_noncentral
+    file: p042-sl23-diameter/P042SL23Core.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.idx_one
+    file: p042-sl23-diameter/P042SL23Index.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.idx_inv
+    file: p042-sl23-diameter/P042SL23Index.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.idx_mul
+    file: p042-sl23-diameter/P042SL23Index.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.ballIdx_map
+    file: p042-sl23-diameter/P042SL23Index.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pairIdx_map
+    file: p042-sl23-diameter/P042SL23Index.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.idx_full
+    file: p042-sl23-diameter/P042SL23Index.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pairGoodIdx_sound
+    file: p042-sl23-diameter/P042SL23Index.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.extremal_idx_full
+    file: p042-sl23-diameter/P042SL23SinglePair.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.extremal_idx_missing
+    file: p042-sl23-diameter/P042SL23SinglePair.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.mem_ball_word
+    file: p042-sl23-diameter/P042WordBall.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.word_mem_ball
+    file: p042-sl23-diameter/P042WordBall.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.generates_of_closure
+    file: p042-sl23-diameter/P042WordBall.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.closure_of_generates
+    file: p042-sl23-diameter/P042WordBall.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_good
+    file: p042-sl23-diameter/P042SL23Terminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.generating_pair_radius_four
+    file: p042-sl23-diameter/P042SL23Terminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.every_symmetric_generating_set_upper_four
+    file: p042-sl23-diameter/P042SL23Terminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.negIdentity_matrix
+    file: p042-sl23-diameter/P042SL23Terminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.extremal_diameter_four
+    file: p042-sl23-diameter/P042SL23Terminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.worst_symmetric_diameter_exact
+    file: p042-sl23-diameter/P042SL23Terminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.symmetric_non_generator
+    file: p042-sl23-diameter/P042SL23Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.omitted_generator_fails
+    file: p042-sl23-diameter/P042SL23Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.exact_witness_anti_vacuity
+    file: p042-sl23-diameter/P042SL23Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row0
+    file: p042-sl23-diameter/P042SL23Pairs0.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row1
+    file: p042-sl23-diameter/P042SL23Pairs0.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row2
+    file: p042-sl23-diameter/P042SL23Pairs0.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row3
+    file: p042-sl23-diameter/P042SL23Pairs0.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row4
+    file: p042-sl23-diameter/P042SL23Pairs0.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row5
+    file: p042-sl23-diameter/P042SL23Pairs0.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row6
+    file: p042-sl23-diameter/P042SL23Pairs1.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row7
+    file: p042-sl23-diameter/P042SL23Pairs1.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row8
+    file: p042-sl23-diameter/P042SL23Pairs1.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row9
+    file: p042-sl23-diameter/P042SL23Pairs1.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row10
+    file: p042-sl23-diameter/P042SL23Pairs1.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row11
+    file: p042-sl23-diameter/P042SL23Pairs1.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row12
+    file: p042-sl23-diameter/P042SL23Pairs2.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row13
+    file: p042-sl23-diameter/P042SL23Pairs2.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row14
+    file: p042-sl23-diameter/P042SL23Pairs2.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row15
+    file: p042-sl23-diameter/P042SL23Pairs2.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row16
+    file: p042-sl23-diameter/P042SL23Pairs2.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row17
+    file: p042-sl23-diameter/P042SL23Pairs2.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row18
+    file: p042-sl23-diameter/P042SL23Pairs3.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row19
+    file: p042-sl23-diameter/P042SL23Pairs3.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row20
+    file: p042-sl23-diameter/P042SL23Pairs3.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row21
+    file: p042-sl23-diameter/P042SL23Pairs3.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row22
+    file: p042-sl23-diameter/P042SL23Pairs3.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SL23Research.pair_row23
+    file: p042-sl23-diameter/P042SL23Pairs3.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P074.clique_card_bound
+    file: p074-claw-seed-bound/P074BoundaryCore.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P074.vertex_in_triangle
+    file: p074-claw-seed-bound/P074BoundaryCore.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P074.triangle_indep_triple_free_card
+    file: p074-claw-seed-bound/P074BoundaryCore.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P074.proper_attach_count
+    file: p074-claw-seed-bound/P074BoundaryCore.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P074.attachment_class_bound
+    file: p074-claw-seed-bound/P074BoundaryTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P074.common_triangle_bound
+    file: p074-claw-seed-bound/P074BoundaryTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P074.anticomplete_triangle_free
+    file: p074-claw-seed-bound/P074BoundaryTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P074.remote_count
+    file: p074-claw-seed-bound/P074BoundaryTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P074.no_k6_order_le54
+    file: p074-claw-seed-bound/P074BoundaryTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P074.order_ge55_has_k6
+    file: p074-claw-seed-bound/P074BoundaryTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P074.two_triangle_guard_essential
+    file: p074-claw-seed-bound/P074BoundaryAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P074.complete55_positive
+    file: p074-claw-seed-bound/P074BoundaryAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: fresh_positive
+    file: p074-claw-seed-bound/IndependentP074Fresh.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: fresh_guard_failure
+    file: p074-claw-seed-bound/IndependentP074Fresh.lean
     sorry_count: 0
     axioms:
     - propext

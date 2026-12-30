@@ -88,6 +88,14 @@ Run `node atlas/tests/preview.mjs` after building to render the 1280 × 640
 link preview under `_print/`. The diagram uses an actual 38-vertex Cayley
 graph. Review its labels before replacing [the static preview](atlas/figures/preview.png).
 
+To change the four-cube model, edit [its construction](atlas/tests/prepare-solid.mjs)
+and run `npm --prefix atlas/tests run mesh`. This regenerates the six
+parts and the GitHub STL. Review both in the same change. Rebuild
+the site and run `npm --prefix atlas/tests test` to check the seams,
+triangle orientation, sample solids and the browser export. The
+[Manifold](https://github.com/elalish/manifold) library is a development
+dependency. The browser and Python builder use the generated parts.
+
 ## Publishing the reader
 
 The [Atlas workflow](.github/workflows/atlas.yml) builds and tests an offline

@@ -83,6 +83,24 @@ def cayley(site):
 <div class="check">{icon("check")}<span id="checked"></span></div>{tools(t)}</div></div>'''
 
 
+def model_tools(t):
+    return f'''<div class="mode display" role="group" aria-label="{t("View", "显示方式")}">
+<button id="slices-view" aria-pressed="true">{t("Two slices", "两个切片")}</button>
+<button id="model-view" aria-pressed="false">{t("Rotate in 3D", "旋转 3D 模型")}</button></div>
+<div id="model-panel" hidden>
+<canvas id="solid" width="960" height="840" role="img" aria-describedby="solid-caption"></canvas>
+<div class="turn" role="group" aria-label="{t("Rotate the model", "旋转模型")}">
+<button data-turn="-15 0" aria-label="{t("Turn left", "向左旋转")}">←</button>
+<button data-turn="15 0" aria-label="{t("Turn right", "向右旋转")}">→</button>
+<button data-turn="0 -15" aria-label="{t("Turn up", "向上旋转")}">↑</button>
+<button data-turn="0 15" aria-label="{t("Turn down", "向下旋转")}">↓</button>
+<button id="home-view">{t("Reset view", "复位")}</button></div>
+<p id="solid-caption" class="help">{t("Drag to rotate. Select beads or use the numbered buttons. Larger beads mark selected vertices. A box marks overlap.", "拖动旋转，点选模型上的节点或下方编号。大球表示选中的顶点，方块表示重叠。")}</p>
+<div class="links"><button class="btn" id="save-solid">{icon("download")}{t("Export STL", "导出 STL")}</button>
+<a href="#projection">{t("How to read it", "模型说明")}{icon("arrow")}</a></div>
+<p id="solid-info" class="help" role="status"></p></div>'''
+
+
 def cube(site):
     t = site.t
     diagrams = ""
@@ -111,11 +129,11 @@ def cube(site):
 <button data-mask="00ff">{t("One face", "一个立方体面")}</button>
 <button data-mask="ffff">{t("Full", "全集")}</button><button data-mask="0000">{t("Empty", "空集")}</button>
 <button id="random">{t("Random set", "随机集合")}</button></div>
-<div class="lab-panel"><div class="canvas">
-<div class="cube-slices">{diagrams}</div>
+<div class="lab-panel"><div class="canvas cube-display">
+{model_tools(t)}<div id="vertex-tools"><div class="cube-slices">{diagrams}</div>
 <div class="mask"><span id="selected"></span><label for="mask">{t("Hex mask", "十六进制掩码")}</label>
 <input id="mask" type="text" maxlength="4" size="4" pattern="[0-9A-Fa-f]{{1,4}}" spellcheck="false" autocomplete="off"></div>
-<p id="vertex" class="help">{t("Vertex i uses the four bits of i, starting with the low bit.", "顶点 i 的坐标从 i 的最低位起依次读取。")}</p></div>
+<p id="vertex" class="help">{t("Vertex i uses the four bits of i, starting with the low bit.", "顶点 i 的坐标从 i 的最低位起依次读取。")}</p></div></div>
 <div class="results">
 <div class="mode" role="group" aria-label="{t("Show a cover", "选择覆盖方案")}">
 <button id="original">{t("Lean certificate", "Lean 原始证书")}</button>
@@ -127,6 +145,11 @@ def cube(site):
 <div class="row-link">{t("Original row", "原始记录")} · <a id="row" href="{blob(site.ref, "lean/p064-exact-cover4/CoverTable.lean")}"></a>
 <a id="local-row" href="reader{site.end}">{t("Read locally", "本地阅读")}</a></div>
 {tools(t)}</div></div>
+<details id="projection"><summary>{t("From four coordinates to a 3D model", "如何把四个坐标画成三维模型")}{icon("down")}</summary>
+<p>{t("The outer cube contains vertices 0–7. The inner cube contains vertices 8–15. Each rod joins vertices that differ in exactly one bit. This Schlegel diagram preserves adjacency. Lengths, angles and the original hyperplane equations must be interpreted in four dimensions.", "外层是顶点 0–7，内层是顶点 8–15。每根连杆连接二进制编号恰好相差一位的两个顶点。这张施莱格尔图保留邻接关系。长度、角度和超平面方程仍需在原来的四维空间中理解。")}</p>
+<p>{t("Export the current state as a monochrome binary STL. Use millimetres. The mesh has one connected shell. Check supports, scale and clearances in a slicer before printing. No physical print has been tested.", "当前状态可导出为单色二进制 STL。请按毫米导入。模型外壳连通，打印前需在切片软件里检查支撑、比例和间隙。尚未实物试打。")}</p>
+<div class="links"><a href="cube{site.end}?mask=0357&amp;mode=minimum&amp;view=3d">{t("Load the 0357 example", "载入 0357 示例")}</a>
+<a href="cube-0357.stl" download>{t("Download the 0357 model", "下载 0357 模型")}</a></div></details>
 <section class="census"><div>
 <div class="eyebrow">{t("Supplemental computation", "补充计算")}</div>
 <h2>{t("When does overlap help?", "哪些集合能少用一个超平面？")}</h2>
@@ -287,7 +310,11 @@ def lab_page(site, lab):
 <div class="links">
 <a href="reader{end}?file={lead["file"]}#L{lead["line"]}">{t("Read locally", "本地阅读")}{icon("arrow")}</a>
 <a href="{blob(site.ref, lead["file"], lead["line"])}">Lean · L{lead["line"]}{icon("out")}</a>{links}</div></div></div>'''
-    scripts = ("math", "cube-data", "covers", "labs") if lab == "cube" else ("math", "labs")
+    scripts = (
+        ("math", "cube-data", "covers", "solid", "cube-parts", "solid-view", "labs")
+        if lab == "cube"
+        else ("math", "labs")
+    )
     if lab == "clique":
         scripts = ("clique", "labs")
     scripts = (*scripts[:-1], "vendor/qrcode", "posters", "labs")

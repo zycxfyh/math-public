@@ -33,6 +33,8 @@ def render(data):
             "journal.js",
             "posters.js",
             "covers.js",
+            "solid.js",
+            "solid-view.js",
             "labs.js",
             "reader.css",
             "paths.js",
@@ -54,6 +56,9 @@ def render(data):
     for path in (ROOT / "licenses").glob("*.txt"):
         files["licenses/" + path.name] = path.read_bytes()
     files["cube-data.js"] = "globalThis.CubeTable=" + embedded(certificates()) + ";\n"
+    parts = json.loads((HERE / "figures/cube-parts.json").read_bytes())
+    files["cube-parts.js"] = "globalThis.CubeParts=" + embedded(parts) + ";\n"
+    files["cube-0357.stl"] = (HERE / "figures/cube-0357.stl").read_bytes()
     files["cube-minima.csv"] = csv_data()
     files["catalog.json"] = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     files["catalog.schema.json"] = (HERE / "catalog.schema.json").read_text(encoding="utf8")

@@ -72,6 +72,8 @@ python -B -m atlas find CubeCover4.original_needs_four_iff --json
 
 **试着少用一个超平面。** 打开四维立方体实验的[掩码 `0357`](https://zycxfyh.github.io/math-public/cube.zh.html?mask=0357&mode=minimum)。Lean 原始证书用 3 个超平面，覆盖的顶点互不重叠。改用两个经过原点的超平面，也能精确覆盖同样的 7 个顶点。网页补充计算比较了所有顶点集在这两种规则下的最小值。[查看方法和数据](atlas/COVERS.md)
 
+[在 GitHub 旋转查看 0357 模型](atlas/figures/cube-0357.stl)，或[在三维视图里选择顶点](https://zycxfyh.github.io/math-public/cube.zh.html?mask=0357&mode=minimum&view=3d)。两个截集各有 3 颗独有的大球，共用的原点用方块表示。改变顶点集后可以导出自己的 STL 模型。
+
 ## 验证范围
 
 [声明目录](lean/formalization.yaml)记录各条 Lean 声明、依赖版本和历史验证信息。复查某次提交时，请同时核对[证明组](lean/README.md)和[回放说明](ci/README.md)。网页实验只计算有限实例，不运行 Lean 内核。部分应用涉及尚未编译的原始库接口，对应研究说明中有单独标注。

@@ -192,6 +192,13 @@ class PublishedCatalogue(unittest.TestCase):
         }.items():
             self.assertEqual(sha256(self.files[name]).hexdigest(), digest)
 
+    def test_solid_witness_uses_the_0357_vertex_set(self):
+        stl = self.files["cube-0357.stl"]
+        self.assertIn(b"mask 0357 / overlap 0001", stl[:80])
+        self.assertEqual(len(stl), 84 + 50 * int.from_bytes(stl[80:84], "little"))
+        self.assertIn('href="cube-0357.stl" download', self.files["cube.zh.html"])
+        self.assertIn('href="cube-0357.stl" download', self.files["cube.html"])
+
     def test_offline_sources_and_papers_are_byte_identical(self):
         self.assertEqual(
             sha256(self.files["formalization.yaml"]).hexdigest(), self.snapshot["registry_sha256"]

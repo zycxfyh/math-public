@@ -23,7 +23,9 @@
     }));
   }
   function exportResult(record) {
+    $('#poster-status').textContent = '';
     $('#download').onclick = () => download({ experiment: page, revision: ref, ...record }, page + '.json');
+    $('#poster').onclick = () => savePoster(record);
   }
 
   function cayley() {

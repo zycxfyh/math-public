@@ -31,6 +31,7 @@ def render(data):
             "math.js",
             "clique.js",
             "journal.js",
+            "posters.js",
             "covers.js",
             "labs.js",
             "reader.css",
@@ -47,6 +48,7 @@ def render(data):
                 path = version["pdf"]
                 files[path] = (ROOT / path).read_bytes()
     files["NOTICE.txt"] = (ROOT / "NOTICE.md").read_bytes()
+    files["vendor/qrcode.js"] = (HERE / "static/vendor/qrcode.js").read_bytes()
     files["formalization.yaml"] = (ROOT / "lean/formalization.yaml").read_bytes()
     for path in (ROOT / "licenses").glob("*.txt"):
         files["licenses/" + path.name] = path.read_bytes()

@@ -178,6 +178,13 @@ class PublishedCatalogue(unittest.TestCase):
             self.assertNotIn("阅读 PDF", page)
             self.assertIn(f["lead"], page)
 
+    def test_qr_assets_match_upstream_release(self):
+        for name, digest in {
+            "vendor/qrcode.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
+            "licenses/qrcode-generator-MIT.txt": "3a850fa5f08101db6f40676c2786e10bd2cd5fff7b12ffdf1e0c434d4e49d90c",
+        }.items():
+            self.assertEqual(sha256(self.files[name]).hexdigest(), digest)
+
     def test_offline_sources_and_papers_are_byte_identical(self):
         self.assertEqual(
             sha256(self.files["formalization.yaml"]).hexdigest(), self.snapshot["registry_sha256"]

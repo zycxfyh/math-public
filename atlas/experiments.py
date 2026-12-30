@@ -2,6 +2,7 @@
 
 from html import escape as esc
 
+from .data import PAGES
 from .view import LABS, anchor, blob, icon, lab_for
 
 PROMPTS = {
@@ -52,7 +53,10 @@ def experiments(site):
 
 def tools(t):
     return f"""<div class="export"><button id="download" class="btn">{icon("download")}{t("Export JSON", "导出 JSON")}</button>
-<button id="share" class="btn">{icon("copy")}{t("Copy link", "复制链接")}</button></div>"""
+<button id="share" class="btn">{icon("copy")}{t("Copy link", "复制链接")}</button>
+<button class="btn" id="poster" data-base="{PAGES}" aria-describedby="poster-note">{icon("download")}{t("Save PNG", "保存图卡")}</button></div>
+<p class="poster-note" id="poster-note">{t("The PNG includes a QR code to reopen these settings online.", "图卡内含二维码，扫码可在线复现当前参数。")}</p>
+<p class="poster-note" id="poster-status" role="status"></p>"""
 
 
 def cayley(site):
@@ -286,4 +290,5 @@ def lab_page(site, lab):
     scripts = ("math", "cube-data", "covers", "labs") if lab == "cube" else ("math", "labs")
     if lab == "clique":
         scripts = ("clique", "labs")
+    scripts = (*scripts[:-1], "vendor/qrcode", "posters", "labs")
     return site.page(lab, title, desc, body, scripts, active="experiments")

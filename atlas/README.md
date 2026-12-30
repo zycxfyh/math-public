@@ -47,6 +47,19 @@ retains the original `planes` alongside the `supplemental` calculation.
 For partitions, exact large integers are decimal strings in the export.
 These finite experiments do not run the Lean kernel.
 
+**Share a worked example.** Choose **Save PNG** to draw the current
+diagram with its parameters, research revision and a QR code. The
+1600 × 900 card is generated locally, even from an offline copy.
+Scanning opens the live edition at the same settings. The QR contains
+only the public site URL, language and validated experiment options.
+Use the JSON export for the numerical data and the Git revision
+for an immutable reference.
+
+The local QR encoder is the unmodified `js/dist/qrcode.js` from
+[qrcode-generator 2.0.4](https://github.com/kazuhikoarase/qrcode-generator/tree/83b7e8fe3fddd3b0368dbafd6ce56995bd25e3c8)
+([MIT](../licenses/qrcode-generator-MIT.txt)). Regression tests decode the
+downloaded PNGs with an independent, test-only reader and replay the parameters.
+
 ## Follow the research
 
 The [research log](https://zycxfyh.github.io/math-public/updates.html)
@@ -171,6 +184,7 @@ and the optional GitHub Pages workflow.
 - 在四维立方体实验中选择“重叠省去一个超平面”，切换“Lean 原始证书”和“最小覆盖”。两种算法逐行核对的结果可导出为 CSV。
 - 在 Cayley 图实验中切换起始边，观察距它最远的边。在平衡分割实验中切换 621 与 622，观察最优位置的变化。
 - 在[六团实验](https://zycxfyh.github.io/math-public/clique.zh.html?five=1&ring=1)中，删去一条假设，检查反例能否连通，导出完整边集。Lean 项目给出的反例由 14 个互不相连的四团组成。55 个顶点的连通例子由网页另行计算。
+- 点击“保存图卡”，即可离线生成带有当前参数、研究版本和二维码的 PNG。扫码会打开在线版并恢复同一组参数。若需长期复核，请保留导出的 JSON 和对应提交。
 - 选择“Lean”可在本地阅读完整模块、跳转到指定行、浏览直接引用和反向引用。这里展示文件之间的关系，不能据此判断某条定理具体依赖了哪些引理。
 - 打开“追踪模块引用”，按步数或声明名选择文件。默认的 `OriginalCover4` 到 `CoverTable` 有 17 条最短路径，均为 4 步。点击行号可核对每条 `import`，也可跳至指定序号、反向查找或导出带有版本和文件摘要的 JSON。
 - 论文 PDF、研究模块、检索和实验均可离线使用。GitHub、外部文献及打印版中的固定链接需要联网。网页计算未运行 Lean 内核。复查证明请核对具体提交、证明组及[回放记录](../ci/README.md)。

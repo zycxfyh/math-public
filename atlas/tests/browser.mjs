@@ -66,6 +66,44 @@ async function download(selector = '#download') {
   return JSON.parse(fs.readFileSync(await file.path(), 'utf8'));
 }
 
+async function checkPosters() {
+  // Decode the actual download in a separate browser page, using an unrelated
+  // decoder. Reopen the QR parameters and compare every exported value.
+  const scanner = await context.newPage();
+  try {
+    await scanner.addScriptTag({ path: require.resolve('jsqr') });
+    for (const name of [
+      'clique.zh.html?five=1&ring=1', 'clique.html?drop=claw',
+      'cube.zh.html?mask=0357&mode=minimum', 'cube.html?mask=0000',
+      'shores.html?k=3&m=622&p=3&a=933', 'shores.zh.html?k=3&m=621&p=3&a=384',
+      'cayley.zh.html?graph=0&edge=8', 'cayley.html?graph=2&edge=7'
+    ]) {
+      await open(name + '&private=do-not-forward#local-notes');
+      const expected = await download();
+      const [file] = await Promise.all([page.waitForEvent('download'), el('#poster').click()]);
+      const data = fs.readFileSync(await file.path()).toString('base64');
+      const decoded = await scanner.evaluate(async payload => {
+        const image = new Image();
+        image.src = 'data:image/png;base64,' + payload;
+        await image.decode();
+        const c = document.createElement('canvas');
+        c.width = image.width;
+        c.height = image.height;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(image,0,0);
+        const pixels = ctx.getImageData(0,0,c.width,c.height).data;
+        return [c.width, c.height, globalThis.jsQR(pixels,c.width,c.height)?.data];
+      },data);
+      assert.deepEqual(decoded,[1600,900,'https://zycxfyh.github.io/math-public/'+name]);
+      await open(decoded[2].split('/math-public/')[1]);
+      assert.deepEqual(await download(), expected);
+    }
+  } finally {
+    await scanner.close();
+  }
+  console.log('Eight offline PNGs decoded and reproduced with the same results and no private query fields.');
+}
+
 try {
   const pages = ['index', 'cube', 'cayley', 'shores', 'clique', 'updates', 'experiments', 'overview', 'verification', 'reader',
     ...built.families.map(f => 'r/' + f.id)];
@@ -366,6 +404,7 @@ try {
   await see('#checked', '6,441');
   assert.deepEqual(errors, []);
   base = directory.href;
+  await checkPosters();
   await open('clique.zh.html?ring=1&five=1');
   assert.deepEqual(await download(),connected);
   await el('.clique-note a').click();

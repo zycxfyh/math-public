@@ -273,6 +273,8 @@ input[type=range] { cursor: pointer; accent-color: var(--teal); margin: 10px 0; 
 .check .icon { width: 19px; height: 19px }
 .export { gap: 12px; margin-top: 20px }
 .export .btn { font-size: .88rem; min-height: 41px; padding: 9px 13px }
+.poster-note { color: var(--muted); font-size: .84rem; margin-top: 9px }
+.poster-note:empty { margin: 0 }
 .explanation { padding-top: 38px; margin-top: 45px; border-top: 1px solid var(--rule); grid-template-columns: 1.4fr 1fr }
 .explanation .links { margin-top: 15px }
 .audit { font-size: .93rem; color: var(--muted); margin-top: 20px }

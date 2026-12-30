@@ -1,0 +1,55 @@
+{
+  "scope": "Actual low-row union/intersection compression preserves degree and incident cardinal information for the original cut incidence. For the specified terminal family, the sharp incidence cover cost is the sum of min(i,s) over i=1 through r; diagonal matching gives the sharp lower bound. An arbitrary subgraph of the compressed domain of maximum degree two has at most 2r incident edges. Chen, Folz and Shan Lemmas 2.4 and 2.5 already give compression and reversal in their proof; this formalizes the stated incidence bounds and sharp cover cost, not reversal of a linear-forest partition, sharp forest edge count or the full linear arboricity conjecture.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+  },
+  "source_archive_sha256": "570f8c59ab2e046fa7cb9035986a2f01b5f736f61462f512a199784602f1a71b",
+  "full_archive_sha256": "eac5a5033af66ace7a75a403157a753c8929cbe4a0a4fcca31ad8309bed28f1f",
+  "original_receipt_sha256": "fbea807c6713b0843fa45cea5bebf8ddd48bf116c5cd77841c5c495363557aae",
+  "accepted_sources": [
+    {
+      "module": "P060CoverBudget",
+      "source_sha256": "20f32c0688d159872c77a4f68e9ecd03c1c01d50613d717db4cad87a7be7151d"
+    },
+    {
+      "module": "P060Compression",
+      "source_sha256": "a0f71e82a5396d201b13454a226ebb18c3d5b60d89711ff78470ab07b2b81b24"
+    },
+    {
+      "module": "P060CutEdges",
+      "source_sha256": "0259888307482176576660d65a3f9b2a40aaa49af6a4895dad25e3e2aa3a4770"
+    },
+    {
+      "module": "P060SharpCost",
+      "source_sha256": "bddad20ee7cf1bb5c6a87abb9b5ec3a2fa26308626a69ffd9a8adf39737abae1"
+    },
+    {
+      "module": "P060Original",
+      "source_sha256": "066902599fcb927d690a51c1aa9da2753c1a9460d65b162b785d6bc1c4c2aea0"
+    },
+    {
+      "module": "P060Audit",
+      "source_sha256": "2cfaa08bd8b71dd746d02922a532daa10a94bfda7b38f23208f43bb3b4ae8315"
+    },
+    {
+      "module": "P060FreshAudit",
+      "source_sha256": "2c234bbe8c779f985104690d46ced69908dd04587f5eea229205ea97d7618385"
+    }
+  ],
+  "accepted_module_count": 7,
+  "fresh_axiom_reports": 6,
+  "reported_primary_or_combined_reports": 23,
+  "unique_catalogued_declarations": 20,
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "negative_control": {
+    "status": "rejected_exit1_no_object",
+    "log_sha256": "ea11d14d409fc9822747ce0aa53f9cae34fd3c8425bfb1ec589efa1cab5c8c43"
+  },
+  "fresh_log_sha256": "e8a537af3f100b19d6f1d79906e6f0e41d07a5e6e5ff571825abc04d2b30f051",
+  "public_clean_replay": "not-established",
+  "terminal": "P060.original_compressed_bound"
+}

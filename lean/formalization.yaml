@@ -379,6 +379,27 @@ sources:
   location: "Lemma 2.1; classical greedy technique."
   relationship: background
   author_endorsement: not-contacted
+- title: Original nonassociative algebra paper, arXiv:2612.39823v1
+  authors:
+  - Naurazbekova
+  - Umirbaev
+  id: https://arxiv.org/abs/2612.39823v1
+  location: 'Naurazbekova and Umirbaev, arXiv:2612.39823v1, eq. 3.11 and 6.1, Lemma 6.1 and Theorem 6.2; Original F15 projective
+    orbit over any field, nonzero parameters: termination iff s has two-power order. Native finite controls; not general Engel,
+    nil or Albert.'
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: A Proof of the Linear Arboricity Conjecture for Graphs with Large Constant Maximum Degree
+  authors:
+  - Chen
+  - Folz
+  - Shan
+  id: https://arxiv.org/abs/2612.40224v1
+  location: Chen, Folz and Shan, arXiv:2612.40224v1, Lemmas 2.4 and 2.5; Exact compression preserves actual cut incidence;
+    sharp terminal incidence cover cost sum min(i,s) and a max-degree-two incident bound. Prior compression/reversal credited;
+    no full linear arboricity claim.
+  relationship: adapts
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -9475,6 +9496,309 @@ status:
     - Quot.sound
   - declaration: P088.Audit.disconnected_guard
     file: p088-tree-host-minor-packing/P088Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P037Orbit.step_scale
+    file: p037-projective-orbit-termination/P037OrbitObs.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: P037Orbit.regular_four_polynomial
+    file: p037-projective-orbit-termination/P037OrbitObs.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: P037Orbit.observe_originalF
+    file: p037-projective-orbit-termination/P037OrbitOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: P037Orbit.observe_liftInitial
+    file: p037-projective-orbit-termination/P037OrbitOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+  - declaration: P037Orbit.next_zero_of_obs_zero
+    file: p037-projective-orbit-termination/P037OrbitOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+  - declaration: P037Orbit.orbit_cycle_nonzero
+    file: p037-projective-orbit-termination/P037OrbitFinite.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: P037Orbit.f7_nonterminating
+    file: p037-projective-orbit-termination/P037OrbitFinite.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: P037Orbit.f3_first_zero_five
+    file: p037-projective-orbit-termination/P037OrbitFinite.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: P037Orbit.f5_first_zero_seven
+    file: p037-projective-orbit-termination/P037OrbitFinite.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: P037Orbit.f17_first_zero_fifteen
+    file: p037-projective-orbit-termination/P037OrbitFinite.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: P037Orbit.regular_four
+    file: p037-projective-orbit-termination/P037OrbitRegular.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P037Orbit.regular_blocks
+    file: p037-projective-orbit-termination/P037OrbitRegular.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P037Orbit.regular_never_zero
+    file: p037-projective-orbit-termination/P037OrbitRegular.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P037Orbit.sigma_pow_eq_one_iff
+    file: p037-projective-orbit-termination/P037OrbitTermination.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P037Orbit.exceptional_neg_one
+    file: p037-projective-orbit-termination/P037OrbitTermination.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: P037Orbit.exceptional_one
+    file: p037-projective-orbit-termination/P037OrbitTermination.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: P037Orbit.original_projective_terminates_iff
+    file: p037-projective-orbit-termination/P037OrbitTermination.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P037Orbit.Audit.lift_projective_iff
+    file: p037-projective-orbit-termination/P037OrbitAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P037Orbit.Audit.f7_not_two_power_order
+    file: p037-projective-orbit-termination/P037OrbitAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P037Orbit.Audit.f5_two_power_order_control
+    file: p037-projective-orbit-termination/P037OrbitAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P037Orbit.step_neg_one
+    file: p037-projective-orbit-termination/P037OrbitObs.lean
+    sorry_count: 0
+    axioms:
+    - propext
+  - declaration: P037Orbit.step_neg_one_two
+    file: p037-projective-orbit-termination/P037OrbitObs.lean
+    sorry_count: 0
+    axioms:
+    - propext
+  - declaration: P037Orbit.step_one_four
+    file: p037-projective-orbit-termination/P037OrbitObs.lean
+    sorry_count: 0
+    axioms:
+    - propext
+  - declaration: P037Orbit.orbit_add
+    file: p037-projective-orbit-termination/P037OrbitFinite.lean
+    sorry_count: 0
+    axioms:
+    - propext
+  - declaration: P037Orbit.orbit_zero
+    file: p037-projective-orbit-termination/P037OrbitFinite.lean
+    sorry_count: 0
+    axioms:
+    - propext
+  - declaration: P037Orbit.four_scale
+    file: p037-projective-orbit-termination/P037OrbitRegular.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: P037Orbit.two_next_zero_of_y_zero
+    file: p037-projective-orbit-termination/P037OrbitTermination.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: P060.count_layers
+    file: p060-cut-compression-incidence-cover/P060CoverBudget.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P060.budget_eq_sum_min
+    file: p060-cut-compression-incidence-cover/P060CoverBudget.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P060.terminal_cover
+    file: p060-cut-compression-incidence-cover/P060CoverBudget.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P060.square_gain
+    file: p060-cut-compression-incidence-cover/P060Compression.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P060.reach_invariants
+    file: p060-cut-compression-incidence-cover/P060Compression.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P060.reach_terminal
+    file: p060-cut-compression-incidence-cover/P060Compression.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P060.compressed_cover
+    file: p060-cut-compression-incidence-cover/P060Compression.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P060.edge_cover_bound
+    file: p060-cut-compression-incidence-cover/P060CutEdges.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P060.native_compressed_bound
+    file: p060-cut-compression-incidence-cover/P060CutEdges.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P060.incident_card
+    file: p060-cut-compression-incidence-cover/P060Original.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P060.mass_eq_incident
+    file: p060-cut-compression-incidence-cover/P060Original.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P060.graph_right_degree
+    file: p060-cut-compression-incidence-cover/P060Original.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P060.original_compressed_bound
+    file: p060-cut-compression-incidence-cover/P060Original.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P060.staircase_cover_lower
+    file: p060-cut-compression-incidence-cover/P060SharpCost.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P060.sharp_terminal_cost
+    file: p060-cut-compression-incidence-cover/P060SharpCost.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P060Audit.singleRows_not_chain
+    file: p060-cut-compression-incidence-cover/P060Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P060Audit.singleRows_no_budget
+    file: p060-cut-compression-incidence-cover/P060Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P060.degree_congr
+    file: p060-cut-compression-incidence-cover/P060Original.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P060.incident_congr
+    file: p060-cut-compression-incidence-cover/P060Original.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P060Fresh.sharp_original_cap
+    file: p060-cut-compression-incidence-cover/P060FreshAudit.lean
     sorry_count: 0
     axioms:
     - propext

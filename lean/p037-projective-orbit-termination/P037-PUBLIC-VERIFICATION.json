@@ -1,0 +1,55 @@
+{
+  "scope": "For any field K, on the specific original F15 projective orbit with nonzero r,s,k,l, starting from the scaled initial state, termination is equivalent to existence of d with s^(2^d)=1. This proves the exact projected orbit criterion in the specified family, with perpetual F7 and finite F3/F5/F17 controls. Not a general Engel, nil, Albert or full original conjecture statement; no generic first-zero timing theorem.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+  },
+  "source_archive_sha256": "2a17e386651869f3197c0dc03afe24cd85c71b73335646eeef6defe3411c31c2",
+  "full_archive_sha256": "7e37aa488cd5afebda0d6636803f758a5bdcb63d0ffeff0a933fdd931807c37f",
+  "original_receipt_sha256": "a5f6ae4f5f1682fb7300b61590bded4b70b5c87d94474c8ae4234476ab7c2ebe",
+  "accepted_sources": [
+    {
+      "module": "P037OrbitObs",
+      "source_sha256": "c33e3158c3848167615dba8da158f7fd220c954945ce0cc2eb0d9cf0abcecc92"
+    },
+    {
+      "module": "P037OrbitOriginal",
+      "source_sha256": "b911e3c96ef2950c66c352d30654d317d9d328dde66fe0ab8ae5c33069374e0c"
+    },
+    {
+      "module": "P037OrbitFinite",
+      "source_sha256": "5d68975ebff14294d0086bd8235b6ea9d35868dc004141cbb52c31c821f575da"
+    },
+    {
+      "module": "P037OrbitRegular",
+      "source_sha256": "99412d7f366babb39b51bf6550bd537f6567e4ed1ed0f0ecdf8259f5571d4ed5"
+    },
+    {
+      "module": "P037OrbitTermination",
+      "source_sha256": "9db324db8945903b86afb7443d9eee2a4e5fd911c231b69846e5fb8ebfc69ac5"
+    },
+    {
+      "module": "P037OrbitAudit",
+      "source_sha256": "3e3ebd6d050183ab58b2c689ab774ca4194572110c0c208b4b45295edb5feddd"
+    },
+    {
+      "module": "IndependentP037Audit",
+      "source_sha256": "7e14b0b98d29c6a049fe84c5523bed84923d72ce720167a82e7500c80efefca8"
+    }
+  ],
+  "accepted_module_count": 7,
+  "fresh_axiom_reports": 27,
+  "reported_primary_or_combined_reports": 21,
+  "unique_catalogued_declarations": 27,
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "negative_control": {
+    "status": "rejected_exit1_no_object",
+    "log_sha256": "1a9aeedf84ffc9a96c0d965472e36a3e51b3cadb29c123d586b2c9a4809b2007"
+  },
+  "fresh_log_sha256": "24f4fa376f55afb2c461e9c32a57faf9cf1b4c714789f483357930feae7c08df",
+  "public_clean_replay": "not-established",
+  "terminal": "P037Orbit.original_projective_terminates_iff"
+}

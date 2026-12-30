@@ -262,3 +262,21 @@ limit = "Only tree hosts and connected patterns are asserted. Every native branc
 limit_zh = "结论仅限树宿主和连通模式，量化全部原生分支集模型；不宣称解决一般平面图问题或半径最优。"
 lead = "P088.tree_host_minor_alternative"
 sources = ["2612.41025v1", "2611.24477v1"]
+
+[p037-projective-orbit-termination]
+zh = "F15 代数射影轨道终止"
+summary = "Original F15 projective orbit over any field, nonzero parameters: termination iff s has two-power order. Native finite controls; not general Engel, nil or Albert."
+summary_zh = "任意域上指定的 F15 射影轨道在非零参数时终止，当且仅当 s 为二幂阶。"
+limit = "For any field K, on the specific original F15 projective orbit with nonzero r,s,k,l, starting from the scaled initial state, termination is equivalent to existence of d with s^(2^d)=1. This proves the exact projected orbit criterion in the specified family, with perpetual F7 and finite F3/F5/F17 controls. Not a general Engel, nil, Albert or full original conjecture statement; no generic first-zero timing theorem."
+limit_zh = "仅此具体轨道，不涉及一般 Engel、nil 或 Albert 问题，也不声称通用首次归零时间。"
+lead = "P037Orbit.original_projective_terminates_iff"
+sources = ["2612.39823v1"]
+
+[p060-cut-compression-incidence-cover]
+zh = "割压缩与终端关联覆盖成本"
+summary = "Exact compression preserves actual cut incidence; sharp terminal incidence cover cost sum min(i,s) and a max-degree-two incident bound. Prior compression/reversal credited; no full linear arboricity claim."
+summary_zh = "原始割关联的并交压缩保持度和关联基数，给出终端关联覆盖的精确成本与最大度二的关联上界。"
+limit = "Actual low-row union/intersection compression preserves degree and incident cardinal information for the original cut incidence. For the specified terminal family, the sharp incidence cover cost is the sum of min(i,s) over i=1 through r; diagonal matching gives the sharp lower bound. An arbitrary subgraph of the compressed domain of maximum degree two has at most 2r incident edges. Chen, Folz and Shan Lemmas 2.4 and 2.5 already give compression and reversal in their proof; this formalizes the stated incidence bounds and sharp cover cost, not reversal of a linear-forest partition, sharp forest edge count or the full linear arboricity conjecture."
+limit_zh = "既有压缩和反转归于原文，不声称线性森林分解反转、精确森林边数或完整线性树荫数猜想。"
+lead = "P060.original_compressed_bound"
+sources = ["2612.40224v1"]

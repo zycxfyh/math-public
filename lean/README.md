@@ -54,6 +54,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p031-faithful-trace`](p031-faithful-trace/) | 4.38.0-rc2 | [Weaver Q5.1 and one-dimensional Q5.2](../preprints/p031-faithful-trace/README.md) |
 | [`p028-imm-localization`](p028-imm-localization/) | 4.35.0 | [IMM localization, Problem 9.2](../preprints/p028-imm-localization/README.md) |
 | [`p029-imm-split3`](p029-imm-split3/) | 4.35.0 | [Faithful IMM modules over a split ring](../preprints/p029-imm-split3/README.md) |
+| [`p032-radical-matrix-signed-words`](p032-radical-matrix-signed-words/) | 4.35.0 | [Radical-matrix exactness and signed-word convolution](../lean/p032-radical-matrix-signed-words/README.md) |
 | [`p033-positive-quadratic`](p033-positive-quadratic/) | 4.38.0-rc2 | [Nonnegative quadratic plenary maps](../preprints/p033-positive-quadratic/README.md) |
 | [`p036-rank5-squarezero`](p036-rank5-squarezero/) | 4.38.0-rc2 | [Monogenic rank-five square-zero ideal subclass](../preprints/p036-rank5-squarezero/README.md) |
 | [`p036-rank5-squarezero/q0-native-435`](p036-rank5-squarezero/q0-native-435/) | 4.35.0 | [Monogenic rank-five square-zero ideal subclass](../preprints/p036-rank5-squarezero/README.md) |
@@ -62,6 +63,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p105-aou-regularity`](p105-aou-regularity/) | 4.35.0 | [Standard Archimedean order unitization and KB regularity](../lean/p105-aou-regularity/README.md) |
 | [`first-nonzero-half-code`](first-nonzero-half-code/) | 4.35.0 | [First-nonzero half coding of integer row pairs](../preprints/first-nonzero-half-code/README.md) |
 | [`p064-exact-cover4`](p064-exact-cover4/) | 4.38.0-rc2 | [Exact covers of the real four-cube](../preprints/p064-exact-cover4/README.md) |
+| [`p045-conditional-honeycomb-factors`](p045-conditional-honeycomb-factors/) | 4.35.0 | [Conditional discrete honeycomb factors](../lean/p045-conditional-honeycomb-factors/README.md) |
 | [`p020-matchcount`](p020-matchcount/) | 4.38.0-rc2 | [Matching-count comparison depths](../preprints/p020-matchcount/README.md) |
 | [`p113-indexed-subword-spectra`](p113-indexed-subword-spectra/) | 4.35.0 | [Indexed subword spectra and original term symmetry](../lean/p113-indexed-subword-spectra/README.md) |
 | [`hughes-normal65-onset`](hughes-normal65-onset/) | 4.35.0 | [Normal (6,5) finite-deck onset](../preprints/hughes-normal65-onset/README.md) |
@@ -105,6 +107,12 @@ Exact compression preserves actual cut incidence; sharp terminal incidence cover
 
 [`P060.original_compressed_bound`](../lean/p060-cut-compression-incidence-cover/P060Original.lean#L150)
 
+### [Radical-matrix exactness and signed-word convolution](../lean/p032-radical-matrix-signed-words/README.md)
+
+Exact adjacent radical matrix ranks and strict-factor dimension filter, explicit split complexes and augmentation, integral signed word and Dynkin convolution identities. Only exact finite matrix models and word coefficient tests; no complete A-infinity/strict Koszul/PBW/Hopf/DGA or rational counterexample.
+
+[`P032.matrix_rank_recurrence`](../lean/p032-radical-matrix-signed-words/P032RadicalMatrix.lean#L112)
+
 ### [Projective orbit termination in the F15 algebra](../lean/p037-projective-orbit-termination/README.md)
 
 Original F15 projective orbit over any field, nonzero parameters: termination iff s has two-power order. Native finite controls; not general Engel, nil or Albert. For any field K, on the specific original F15 projective orbit with nonzero r,s,k,l, starting from the scaled initial state, termination is equivalent to existence of d with s^(2^d)=1. This proves the exact projected orbit criterion in the specified family, with perpetual F7 and finite F3/F5/F17 controls. Not a general Engel, nil, Albert or full original conjecture statement; no generic first-zero timing theorem.
@@ -122,6 +130,12 @@ Over inverse-closed generating sets of the 24-element group SL(2, F₃), the lar
 Explicit standard AOU gauge; for the stated Banach lattice structure KB iff sequential regularity, implies arbitrary directed-net and antitone-infimum-zero convergence. No full Problem7.3. For a complete normed additive commutative lattice group with solid norm and ordered addition, the explicit relation and gauge give the order-unit interval gauge, and correspond to standard Archimedean unitization of real Banach lattices with their standard real scalar structure. KB iff convergence of increasing upper-order-bounded sequences. KB implies convergence of arbitrary nonempty directed increasing upper-bounded nets and gauge convergence to zero for decreasing infimum-zero nets. Actual positive cone distance, interval gauge and real scalar controls. Prior van Dobben de Bruyn construction and Gluck regularity/Levi sequence-net equivalence credited. No order continuity implies KB claim, full JB classification, unitization universal-property construction, or complete Cevik Problem7.3 solution.
 
 [`P105.standard_regular_seq_iff_KB`](../lean/p105-aou-regularity/P105UnitizationRegular.lean#L142)
+
+### [Conditional discrete honeycomb factors](../lean/p045-conditional-honeycomb-factors/README.md)
+
+Explicit finite scalar honeycomb bounds beyond the original radical factor, sharp abstract conditional factors and numerical mean-rate accounting. Finite side and area input assumptions; abstract sharp examples are not geometry, and no tiling, topology or real-limit theorem is claimed.
+
+[`P045.finite_factor0`](../lean/p045-conditional-honeycomb-factors/P045FiniteFactor.lean#L153)
 
 ### [Indexed subword spectra and original term symmetry](../lean/p113-indexed-subword-spectra/README.md)
 

@@ -1,0 +1,126 @@
+{
+  "id": "first-nonzero-half-code",
+  "version": "v0.2",
+  "type": "technical note",
+  "proof_pins": [
+    "75e3aa1cdb0c3befe9706d6e816c40753054675e",
+    "5e4189b3943c2038f67c0933c3a74dccab1e2d68"
+  ],
+  "previous_actual_tex_sha256": "a4227738d760bf3d7660e90ba7c3e1366be740fa0b9fb68ae8e65d8164e821f4",
+  "historical_lean_recompiled": false,
+  "layout_correction": "none",
+  "all_pages_visually_reviewed": 11,
+  "qa": {
+    "pages": 11,
+    "links": 53,
+    "pin_urls": [
+      "https://github.com/zycxfyh/math-public/blob/5e4189b3943c2038f67c0933c3a74dccab1e2d68/lean/first-nonzero-half-code/grid-nogo-435/HLOrbitGridNoGo.lean",
+      "https://github.com/zycxfyh/math-public/blob/5e4189b3943c2038f67c0933c3a74dccab1e2d68/lean/first-nonzero-half-code/grid-nogo-435/HLOrbitGridOriginal.lean",
+      "https://github.com/zycxfyh/math-public/blob/75e3aa1cdb0c3befe9706d6e816c40753054675e/lean/first-nonzero-half-code/HLOrbitCover.lean"
+    ],
+    "outside_page": 0,
+    "empty_pages": 0,
+    "label_count": 11,
+    "missing_labels": 0,
+    "duplicate_labels": 0,
+    "log_errors_warnings_overfull": 0,
+    "rows": [
+      {
+        "page": 1,
+        "chars": 2228,
+        "links": 0,
+        "outside": 0
+      },
+      {
+        "page": 2,
+        "chars": 2287,
+        "links": 0,
+        "outside": 0
+      },
+      {
+        "page": 3,
+        "chars": 2106,
+        "links": 0,
+        "outside": 0
+      },
+      {
+        "page": 4,
+        "chars": 2312,
+        "links": 0,
+        "outside": 0
+      },
+      {
+        "page": 5,
+        "chars": 2038,
+        "links": 1,
+        "outside": 0
+      },
+      {
+        "page": 6,
+        "chars": 2296,
+        "links": 2,
+        "outside": 0
+      },
+      {
+        "page": 7,
+        "chars": 2321,
+        "links": 1,
+        "outside": 0
+      },
+      {
+        "page": 8,
+        "chars": 2304,
+        "links": 2,
+        "outside": 0
+      },
+      {
+        "page": 9,
+        "chars": 2619,
+        "links": 3,
+        "outside": 0
+      },
+      {
+        "page": 10,
+        "chars": 2684,
+        "links": 16,
+        "outside": 0
+      },
+      {
+        "page": 11,
+        "chars": 2470,
+        "links": 28,
+        "outside": 0
+      }
+    ]
+  },
+  "files": {
+    "paper.tex": {
+      "bytes": 31667,
+      "sha256": "e1f7a294f0ed7d0543c8d4f40c2a89e721f2335a659096614f4381ae233ca7cc"
+    },
+    "refs.bib": {
+      "bytes": 799,
+      "sha256": "dc42382a712073b94a56dc9aae17c0b7a432e7c6c8bdea0c05d3330b3adcf6df"
+    },
+    "paper.pdf": {
+      "bytes": 297710,
+      "sha256": "06730444cb636ce2bf90a3dfcd95da0b40e9a963479f38c3b833b38497bc8d5b"
+    },
+    "paper.log": {
+      "bytes": 14563,
+      "sha256": "29c482c68daab8d1f5e6f0d9a17519b9d696448a9c9641d9a20fa6a36f5920ff"
+    },
+    "paper.bbl": {
+      "bytes": 1022,
+      "sha256": "799c7933a2bbd5461f4a2aa5006284a88d3bd47f004fbf476cc819cef5ae8278"
+    },
+    "qa-pages.json": {
+      "bytes": 1642,
+      "sha256": "bbf9eef2f8bc9ca48ef8393a3c0ef5a7b045461dd4716e4c642c448fcbedda8f"
+    },
+    "run.json": {
+      "bytes": 436,
+      "sha256": "17c0e085712cfb99426b8288f5ede3df6190f3c0a554afb3a057bda004e0546a"
+    }
+  }
+}

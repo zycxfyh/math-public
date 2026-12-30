@@ -1,0 +1,83 @@
+{
+  "pages": 11,
+  "links": 53,
+  "pin_urls": [
+    "https://github.com/zycxfyh/math-public/blob/5e4189b3943c2038f67c0933c3a74dccab1e2d68/lean/first-nonzero-half-code/grid-nogo-435/HLOrbitGridNoGo.lean",
+    "https://github.com/zycxfyh/math-public/blob/5e4189b3943c2038f67c0933c3a74dccab1e2d68/lean/first-nonzero-half-code/grid-nogo-435/HLOrbitGridOriginal.lean",
+    "https://github.com/zycxfyh/math-public/blob/75e3aa1cdb0c3befe9706d6e816c40753054675e/lean/first-nonzero-half-code/HLOrbitCover.lean"
+  ],
+  "outside_page": 0,
+  "empty_pages": 0,
+  "label_count": 11,
+  "missing_labels": 0,
+  "duplicate_labels": 0,
+  "log_errors_warnings_overfull": 0,
+  "rows": [
+    {
+      "page": 1,
+      "chars": 2228,
+      "links": 0,
+      "outside": 0
+    },
+    {
+      "page": 2,
+      "chars": 2287,
+      "links": 0,
+      "outside": 0
+    },
+    {
+      "page": 3,
+      "chars": 2106,
+      "links": 0,
+      "outside": 0
+    },
+    {
+      "page": 4,
+      "chars": 2312,
+      "links": 0,
+      "outside": 0
+    },
+    {
+      "page": 5,
+      "chars": 2038,
+      "links": 1,
+      "outside": 0
+    },
+    {
+      "page": 6,
+      "chars": 2296,
+      "links": 2,
+      "outside": 0
+    },
+    {
+      "page": 7,
+      "chars": 2321,
+      "links": 1,
+      "outside": 0
+    },
+    {
+      "page": 8,
+      "chars": 2304,
+      "links": 2,
+      "outside": 0
+    },
+    {
+      "page": 9,
+      "chars": 2619,
+      "links": 3,
+      "outside": 0
+    },
+    {
+      "page": 10,
+      "chars": 2684,
+      "links": 16,
+      "outside": 0
+    },
+    {
+      "page": 11,
+      "chars": 2470,
+      "links": 28,
+      "outside": 0
+    }
+  ]
+}

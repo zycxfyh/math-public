@@ -99,7 +99,13 @@ class PublishedCatalogue(unittest.TestCase):
 
     def test_site_targets(self):
         pages, links = build.check_pages(self.files)
-        self.assertEqual(pages, (len(self.families) + 6 + len(view.LABS)) * 2)
+        self.assertEqual(pages, (len(self.families) + 7 + len(view.LABS)) * 2)
+        companion = data.git("log", "-1", "--format=%H", "--", "atlas/echo")
+        for suffix in (".html", ".zh.html"):
+            story = self.files["echo" + suffix]
+            for name in ("check.py", "TwoClocks.lean", "README.md"):
+                self.assertIn(view.blob(companion, "atlas/echo/" + name), story)
+            self.assertIn('href="echo' + suffix + '"', self.files["index" + suffix])
         self.assertGreater(links, self.snapshot["totals"]["declarations"] * 2)
         for f in self.families:
             for suffix in (".html", ".zh.html"):

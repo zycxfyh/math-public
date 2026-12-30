@@ -192,6 +192,8 @@ class Site:
         assets = "".join(f'<script src="{base}{name}.js" defer></script>' for name in ("site", *scripts))
         if slug == "reader":
             assets = '<link rel="stylesheet" href="reader.css">' + assets
+        if slug == "echo":
+            assets = '<link rel="stylesheet" href="echo.css">' + assets
         return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -262,7 +264,8 @@ class Site:
 <div class="intro"><div class="eyebrow">Zihan Xi <b> / </b> {t("Research collection", "研究集")}</div>
 <h1>{t("Mathematics", "数学研究")}</h1>
 <p>{t("Read a result, inspect its Lean proof, or explore a finite example in your browser.", "阅读研究结论，查看对应的 Lean 证明，在浏览器里动手检验有限实例。")}</p>
-<dl class="stats">{stats}</dl></div>
+<dl class="stats">{stats}</dl>
+<a class="textlink" href="echo{self.end}">{t("Play the two clocks puzzle", "玩一局「两只钟，谁先露馅？」")}{icon("arrow")}</a></div>
 <figure class="hero-figure">
 <a class="graph-link" href="cayley{self.end}" aria-label="{t("Open the Cayley graph experiment", "打开 Cayley 图实验")}">
 <img src="graph-0.svg" width="340" height="340" alt="{t("Cayley graph on 21 vertices", "21 个顶点的 Cayley 图")}" id="hero-graph"></a>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two clocks</title><style>/* STYLES */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:#143533;font:16px/1.5 system-ui,sans-serif;background:#fcfbf7}
+.echo{--ink:#143533;--teal:#00655d;--muted:#485f5e;--mono:Consolas,monospace;--dark-rule:#a3b9b1;margin:0 auto;padding:12px}
+.ec-fold{margin:.5rem auto;padding:10px}
+#mirror{max-width:545px}
+h1{font:600 1.55rem Georgia,"Songti SC",serif;margin:0}
+button,input,select{font:inherit;color:inherit;cursor:pointer}
+header,.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+p{margin:.55rem 0;font-size:.93rem}
+#status{white-space:pre-wrap;overflow-wrap:anywhere}
+#locale{font-size:.9rem;min-height:35px}
+:focus-visible{outline:3px solid #a13c21;outline-offset:2px}
+</style></head>
+<body>
+<main class="echo">
+<header><h1 data-en="Two clocks · Fold a walk" data-zh="两只钟 · 翻折配对">Two clocks</h1>
+<button id="locale">中文</button></header>
+<p data-en="Each sign moves up or down one unit. After the first dashed line, reverse the remaining signs to pair two returns." data-zh="每个符号让折线上下走一格。第一次触到虚线后，把余下的符号全部翻转，给两种回返配对。"></p>
+<div id="board" class="ec-fold" hidden>
+<div class="ec-row">
+<label>P <select id="choose-p"><option value="7">+7</option><option value="-7">−7</option><option value="14">+14</option><option value="-14">−14</option></select></label>
+<button id="pair-prev" aria-label="−1">←</button><label for="pair-number" id="pair-label"></label>
+<button id="pair-next" aria-label="+1">→</button><button id="last-pair"></button>
+</div>
+<input type="range" id="pair-number" min="1" max="43" value="22">
+<p id="fold-rule"></p><svg id="mirror" viewBox="0 0 680 316" role="img"></svg>
+<div class="ec-row" id="hinge"><button id="bend" class="ec-primary"></button>
+<label for="angle"><span data-en="Fold" data-zh="翻折"></span> <span id="angle-label"></span></label>
+<input id="angle" type="range" min="0" max="180" value="0"></div>
+<div class="ec-words"><button id="fold-first"></button><button id="fold-second"></button></div>
+<p id="paired" role="status"></p>
+<p data-en="Steps run horizontally and the second-row sum vertically. Select a string to see its two routes." data-zh="横轴为步数，纵轴为第二行的累计和。点符号串看两只钟的路线。"></p>
+<div class="bottom"><button data-en="Last checked" data-zh="上次复核" id="restore"></button>
+<button id="check" class="ec-primary" data-en="Recheck this row" data-zh="复核这一行"></button></div>
+</div>
+<p id="status" role="status"></p>
+</main>
+<script>/* APP */</script></body></html>

@@ -12,6 +12,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from .cover_census import csv_data
 from .cube import certificates
 from .data import HERE, REPO, ROOT
+from .echo import page as clocks
 from .experiments import experiments, lab_page
 from .figures import EXAMPLES, graph, miniature, svg
 from .history import delta
@@ -43,6 +44,7 @@ def render(data):
             "mark.svg",
         )
     }
+    clocks.install(files)
     module_count = sources(data, files)
     for family in data["families"]:
         for document in family["documents"]:
@@ -88,6 +90,7 @@ def render(data):
         files["verification" + site.end] = site.verification()
         files["overview" + site.end] = site.overview()
         files["experiments" + site.end] = experiments(site)
+        files["echo" + site.end] = clocks.page(site)
         for f in data["families"]:
             files["r/" + f["id"] + site.end] = site.family(f)
         for lab in LABS:

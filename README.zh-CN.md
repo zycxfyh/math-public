@@ -15,6 +15,14 @@
 
 [阅读 Erdős 第 934 题的研究范围和已有工作](preprints/erdos934-abelian/README.md) · [度数上限 4 的证明](lean/erdos934-abelian/proof/AbelianFourMainCandidate.lean) · [度数上限 6 的证明](lean/erdos934-abelian/proof/AbelianSixMainCandidate.lean)
 
+## 两只钟，谁先露馅？
+
+把上面两张 21 点图当作钟面，从 0 出发。A 钟每步走 ±1 或 ±6，B 钟走 ±1 或 ±8，允许走回头路。六步后，两边恰好都有 440 种走法回到 0。**第七步呢？** 选一个答案进入实验。
+
+[A 更多](https://zycxfyh.github.io/math-public/echo.zh.html?k=7&guess=A) · [还是平局](https://zycxfyh.github.io/math-public/echo.zh.html?k=7&guess=tie) · [B 更多](https://zycxfyh.github.io/math-public/echo.zh.html?k=7&guess=B)
+
+[亲手翻折一条路线](https://zycxfyh.github.io/math-public/echo.zh.html?k=7&first=7&pair=22#fold) · [给猜想找反例](https://zycxfyh.github.io/math-public/echo.zh.html#challenge) · [Lean 证明与本地智能体工具](atlas/echo/README.md#中文)
+
 ## 哪条假设被藏起来了？
 
 **先猜对错。** 一张图至少有 55 个顶点，最小度至少为 3，而且没有诱导爪。它一定有六个两两相邻的顶点吗？爪由一个中心和三个互不相邻的邻点组成。

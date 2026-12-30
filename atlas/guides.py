@@ -6,6 +6,7 @@ from pathlib import Path
 from .data import ROOT
 from .echo.plate import fold_plate
 from .figures import challenge_plate, plate
+from .lights.plate import plates as lamp_plates
 
 NOTICE = "<!-- Generated with python -B -m atlas guides. Edit atlas/families.toml or atlas/guides.py. -->"
 PLATES = {"atlas/figures/cayley.svg": 4, "atlas/figures/cayley-mobile.svg": 2}
@@ -111,6 +112,7 @@ def generated(data):
         "lean/README.md": projects(data),
         "atlas/figures/clique.svg": challenge_plate(),
         "atlas/figures/clock-fold.svg": fold_plate(),
+        **lamp_plates(),
         **{file: plate(cols) for file, cols in PLATES.items()},
     }
 
@@ -130,6 +132,7 @@ def sync(data, *, write=False):
             path.exists()
             and name not in PLATES
             and name not in ("atlas/figures/clique.svg", "atlas/figures/clock-fold.svg")
+            and name not in lamp_plates()
             and NOTICE not in path.read_text(encoding="utf8")
         ):
             raise ValueError(f"Refusing to replace a hand-maintained guide: {name}")

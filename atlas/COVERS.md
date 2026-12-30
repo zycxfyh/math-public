@@ -7,6 +7,8 @@ Lean theorem classifies the targets requiring four hyperplanes. The
 minimum counts and multiplicities below come from two separate finite
 calculations. They have no claim of Lean verification or priority.
 
+[Play The Seventh Light](lights/PLAY.md) · [Try the other 17 puzzles](https://zycxfyh.github.io/math-public/lights.html#levels) · [Why the final pair is unique](lights/README.md)
+
 ## A seven-vertex example
 
 Label a vertex by the bits of its integer index, with the first coordinate

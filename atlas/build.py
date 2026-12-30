@@ -14,6 +14,7 @@ from .cube import certificates
 from .data import HERE, REPO, ROOT
 from .echo import beyond, cinema, detective
 from .echo import page as clocks
+from .lights import page as lights
 from .experiments import experiments, lab_page
 from .figures import EXAMPLES, graph, miniature, svg
 from .history import delta
@@ -49,6 +50,7 @@ def render(data):
     detective.install(files)
     cinema.install(files)
     beyond.install(files)
+    lights.install(files)
     module_count = sources(data, files)
     for family in data["families"]:
         for document in family["documents"]:
@@ -99,6 +101,7 @@ def render(data):
         files["detective" + site.end] = detective.page(site)
         files["film" + site.end] = cinema.page(site)
         files["beyond" + site.end] = beyond.page(site)
+        files["lights" + site.end] = lights.page(site)
         for f in data["families"]:
             files["r/" + f["id"] + site.end] = site.family(f)
         for lab in LABS:

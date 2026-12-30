@@ -105,6 +105,50 @@ async function checkPosters() {
   console.log('Nine offline PNGs decoded and reproduced with the same results and no private query fields.');
 }
 
+async function inspectLights() {
+  await open('lights.zh.html?private=do-not-copy');
+  assert.equal(await count('#lamps button'),16);
+  assert.equal(await count('.gl-picks a'),18);
+  assert.equal(new URL(page.url()).searchParams.has('private'),false);
+  await el('#hint').click();
+  assert.equal(await el('.suggest').getAttribute('data-lamp'),'6');
+  await el('[data-lamp="2"]').focus();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Space');
+  assert.equal(await el('#set-b').getAttribute('aria-pressed'),'true');
+  for(const i of [1,8,9])await el('[data-lamp="'+i+'"]').click();
+  const won=await download();
+  assert.ok(won.solved&&won.bonus);
+  assert.deepEqual(won.shared,[0]);
+  assert.equal(await count('#ray-list button'),2);
+  await el('#spin').click();
+  const moved=await download();
+  assert.ok(moved.bonus&&moved.board!==won.board);
+  await el('#undo').click();
+  await el('.lang').click();
+  await el('html.interactive #lamps').waitFor();
+  assert.deepEqual(await download(),won);
+  await el('#trap summary').first().click();
+  await el('[data-vote="4"]').click();
+  assert.equal(await count('#little .auto'),4);
+  await open('lights.html?mask=0357&a=0007&b=0000');
+  assert.deepEqual((await download()).spill,[3]);
+  await open('lights.html?mask=ffff&a=not-a-mask&b=0000');
+  assert.ok(await text('#gl-status'));
+  await el('.gl-picks a').last().click();
+  for(let k=0;k<8;k++) {
+    await el('#hint').click();
+    await el('.suggest').click();
+  }
+  const last=await download();
+  assert.equal(last.board,'3dda');
+  assert.ok(last.bonus&&last.shared.length===2);
+  assert.match(await el('#proof-line').getAttribute('href'),/SeventhLight\.lean#L\d+$/);
+  await el('#gl-solid').click();
+  await el('html.interactive #planes').waitFor();
+  assert.equal((await download()).target,0x3dda);
+}
+
 async function inspectClockSeries() {
   await open('film.zh.html?s=94&private=ignore-me');
   assert.equal(await el('#play').getAttribute('aria-pressed'),'false');
@@ -277,7 +321,7 @@ async function inspectSolid() {
 }
 
 try {
-  const pages = ['index', 'cube', 'cayley', 'echo', 'film', 'detective', 'beyond', 'shores', 'clique', 'updates', 'experiments', 'overview', 'verification', 'reader',
+  const pages = ['index', 'cube', 'cayley', 'echo', 'film', 'detective', 'beyond', 'lights', 'shores', 'clique', 'updates', 'experiments', 'overview', 'verification', 'reader',
     ...built.families.map(f => 'r/' + f.id)];
   let checked = 0, scans = 0;
   for (const name of pages) for (const suffix of ['.html', '.zh.html']) {
@@ -303,7 +347,7 @@ try {
         await audit();
         scans++;
       }
-    } else if (['index', 'cube', 'cayley', 'echo', 'film', 'detective', 'beyond', 'shores', 'clique', 'updates', 'experiments', 'overview', 'verification', 'reader',
+    } else if (['index', 'cube', 'cayley', 'echo', 'film', 'detective', 'beyond', 'lights', 'shores', 'clique', 'updates', 'experiments', 'overview', 'verification', 'reader',
       'r/p065-bipartite-profile', 'r/p070-connected-six', 'r/erdos934-abelian'].includes(name)) {
       if (suffix === '.zh.html') await page.setViewportSize({width: 390, height: 844});
       await audit();
@@ -340,6 +384,7 @@ try {
   await inspectSolid();
   await inspectClocks();
   await inspectClockSeries();
+  await inspectLights();
   if (built.archive.payload_verified) {
     await open('updates.zh.html');
     const events = await count('.event');
@@ -589,6 +634,7 @@ try {
   base = directory.href;
   await inspectClocks();
   await inspectClockSeries();
+  await inspectLights();
   await inspectSolid();
   await checkPosters();
   await open('clique.zh.html?ring=1&five=1');

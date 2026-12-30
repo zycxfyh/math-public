@@ -224,6 +224,15 @@ tbody th { font-weight: 400 }
 
 /* Experiments */
 .clock-series { display: grid; grid-template-columns: 42% 1fr; gap: 6%; padding: 34px 0; border-bottom: 1px solid var(--dark-rule); align-items: center }
+.lamp-series { display:grid;grid-template-columns:minmax(120px,196px) 1fr;gap:5%;align-items:center;padding:32px 0;border-bottom:1px solid var(--dark-rule) }
+.lamp-open img { width:100%;height:auto;display:block }
+.lamp-series h2 { margin:.55rem 0 .86rem }
+.lamp-series h2 a { color:var(--ink) }
+.lamp-series p { font-size:1.06rem;max-width:55ch;color:var(--muted);margin-bottom:1rem }
+@media(max-width:620px){
+  .lamp-series { grid-template-columns:1fr;gap:1rem;padding-block:24px }
+  .lamp-open { max-width:195px;justify-self:center }
+}
 .clock-series h2 { margin: .65rem 0 1.2rem; font-size: clamp(1.8rem,3.2vw,2.5rem) }
 .clock-watch { display: block; font-size: .96rem; font-weight: 600 }
 .clock-watch img { width: 100%; height: auto; display: block }

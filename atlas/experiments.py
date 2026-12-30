@@ -51,7 +51,14 @@ def experiments(site):
 <ol><li><a href="echo{end}"><span>01</span>{t("Tied after six steps. What about seven?", "六步打平。第七步呢？")}{icon("arrow")}</a></li>
 <li><a href="detective{end}?n=25&amp;k=7#board"><span>02</span>{t("Can a single question identify a clock?", "只问一次，能认出每只钟吗？")}{icon("arrow")}</a></li>
 <li><a href="beyond{end}"><span>03</span>{t("Pass all 22 tests. Can you still be wrong?", "22 次全对，还能找出反例吗？")}{icon("arrow")}</a></li></ol>
-</section><div class="experiments">"""
+</section>
+<section class="lamp-series" aria-labelledby="lamp-title">
+<a href="lights{end}" class="lamp-open" aria-label="{t("Play The Seventh Light", "玩第七盏灯")}"><img src="seventh-light.svg" width="378" height="378" alt=""></a>
+<div><div class="eyebrow">{t("Four-cube", "四维立方体")} <b>/</b> {t("18 puzzles", "18 道题")}</div>
+<h2 id="lamp-title"><a href="lights{end}">{t("The Seventh Light", "第七盏灯")}</a></h2>
+<p>{t("Three corners in one colour light the fourth. Can you make lamp 0 glow in both colours without touching it?", "同色点亮矩形的三个角，第四个角就会自己亮。你能一次也不碰 0 号灯，却让它亮两种颜色吗？")}</p>
+<a class="textlink" href="lights{end}">{t("Play on the four-cube", "点亮第一盏灯")}{icon("arrow")}</a></div></section>
+<div class="experiments">"""
     for i, lab in enumerate(LABS, 1):
         f = lab_for(site.data, lab)
         body += f'''<article><a href="{lab}{end}">
@@ -310,6 +317,8 @@ def lab_page(site, lab):
         )
         links += f'<a href="{trail}">{t("Trace imports to the plane table", "从定理追踪到超平面表")}{icon("arrow")}</a>'
     story = ""
+    if lab == "cube":
+        story = f'<p><a class="textlink" href="lights{end}">{t("Play The Seventh Light", "玩一局「第七盏灯」")}{icon("arrow")}</a></p>'
     if lab == "cayley":
         story = f'<p><a class="textlink" href="echo{end}">{t("Try the two clocks puzzle", "玩一局「两只钟，谁先露馅？」")}{icon("arrow")}</a></p>'
     body = f'''<div class="subnav"><a href="experiments{end}" class="back">{icon("prev")}{t("Experiments", "交互实验")}</a>

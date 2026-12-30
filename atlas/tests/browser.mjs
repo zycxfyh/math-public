@@ -54,8 +54,8 @@ async function audit() {
   });
   if (issues.length) errors.push([page.url(), ...issues]);
 }
-async function download() {
-  const [file] = await Promise.all([page.waitForEvent('download'), el('#download').click()]);
+async function download(selector = '#download') {
+  const [file] = await Promise.all([page.waitForEvent('download'), el(selector).click()]);
   return JSON.parse(fs.readFileSync(await file.path(), 'utf8'));
 }
 
@@ -93,6 +93,17 @@ try {
         await audit();
         scans++;
       }
+    }
+  }
+  const target = 'lean/p064-exact-cover4/CoverTable.lean';
+  for (const suffix of ['.html','.zh.html']) {
+    await open('reader'+suffix+'?to='+target+'&route=17');
+    await el('#path-steps li').first().waitFor();
+    for (const width of [320,390,768,1024,1440]) {
+      await page.setViewportSize({width,height:900});
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      checked++;
+      if (width === 320 || width === 1440) { await audit(); scans++; }
     }
   }
   console.log(checked, 'layout checks,', scans, 'accessibility scans. Axe reports and page errors:', errors.length);
@@ -162,6 +173,67 @@ try {
   await see('#reader-error', 'absent');
   console.log('Pinned source lines, declaration navigation, module imports, search and invalid file passed.');
 
+  await open('reader.html');
+  await el('#paths summary').click();
+  await el('#path-search').fill('CoverTable');
+  await see('#path-result','4 steps · 17 shortest paths');
+  await el('#path-next').click();
+  await el('#path-prev').click();
+  assert.equal(await el('#path-rank').inputValue(),'1');
+  await el('#path-rank').fill('18');
+  await el('#path-go').click();
+  assert.equal(await el('#path-rank').evaluate(input => input.validity.valid),false);
+  await el('#path-rank').fill('17');
+  await el('#path-rank').press('Enter');
+  await el('.lang').click();
+  await el('#source .selected').waitFor();
+  await see('#path-result','4 步 · 17 条最短路径');
+  assert.equal(await el('#path-rank').inputValue(),'17');
+  const trail = await download('#path-save');
+  assert.equal(trail.revision,built.revision);
+  assert.equal(trail.direction,'imports');
+  assert.equal(trail.target,target);
+  assert.equal(trail.path_number,'17');
+  assert.equal(trail.route.length,5);
+  await el('#path-steps a.import-line').nth(1).click();
+  await see('#source .selected code','import '+trail.route[2].module);
+  await open('reader.html?file='+target+'&to='+trail.start);
+  assert.equal((await download('#path-save')).direction,'imported_by');
+  await el('#path-depth').selectOption('4');
+  await el('#path-search').fill('original_needs_four_iff');
+  assert.equal(await count('#path-choices li'),1);
+  await el('#path-search').fill('unknown-file-333777');
+  await see('#path-error','No matching file');
+  await el('#path-deps').click();
+  await see('#path-result','1 step · one shortest path');
+  await el('#paths summary').click();
+  await page.waitForFunction(()=>!UI.params.has('to'));
+  await open('reader.html?to=missing');
+  await see('#path-error','No import path');
+  await open('reader.html?to='+target+'&route=999999999999999999');
+  await see('#path-error','Unknown path number');
+  await el('#path-choices button').first().click();
+  await see('#path-result','4 steps');
+  const files = JSON.parse(fs.readFileSync(new URL('modules.json',directory),'utf8')).modules;
+  const modulePath = name => files.find(m => m.module === name).path;
+  const source = modulePath('LovaszElevenFinal'), endpoint = modulePath('LovaszFourNineUnionOrbitData');
+  await page.setViewportSize({ width:320, height:800 });
+  await open('reader.zh.html?file='+source+'&to='+endpoint);
+  await el('#path-more').click();
+  assert.equal(await count('#path-choices li'),120);
+  const total = (await download('#path-save')).shortest_paths;
+  assert.ok(BigInt(total)>1000000n);
+  await el('#path-rank').fill(total);
+  await el('#path-go').click();
+  const last = await download('#path-save');
+  assert.equal(last.path_number,total);
+  assert.equal(last.route.at(-1).file,endpoint);
+  assert.ok(await el('#path-next').isDisabled());
+  assert.equal(await el('#path-next').evaluate(b=>b.offsetTop),await el('#path-prev').evaluate(b=>b.offsetTop));
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);
+  await page.setViewportSize({width:1366,height:900});
+  console.log('Shortest paths, import lines, large ranks, reverse lookup, share state and JSON passed.');
+
   await open('cube.html?mask=FE00');
   await see('#row', 'ProbeBlock.lean#L6');
   await el('[data-mask="0357"]').click();
@@ -225,6 +297,9 @@ try {
   await see('#checked', '6,441');
   assert.deepEqual(errors, []);
   base = directory.href;
+  await open('reader.zh.html?to='+target+'&route=17');
+  await see('#path-copy','复制参数');
+  assert.deepEqual(await download('#path-save'),trail);
   await open('index.zh.html');
   await el('#search').fill('934');
   assert.ok(await el('#erdos934-abelian').isVisible());
@@ -245,6 +320,11 @@ try {
   assert.equal(await el('#source .selected').getAttribute('id'), 'L6');
   assert.ok(await el('#wrap-lines').isVisible());
   await see('#hash-status','SHA-256');
+  await open('cube.zh.html');
+  await el('a[href*="to=lean/p064-exact-cover4/CoverTable.lean"]').click();
+  await el('#source .selected').waitFor();
+  await see('#path-result','4 步 · 17 条最短路径');
+  await see('#source .selected code','original_needs_four_iff');
   await open('shores.zh.html?k=3&m=622&p=3');
   await see('#winners', '933');
   await open('cayley.html?graph=2');

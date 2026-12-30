@@ -78,3 +78,72 @@
   #hash-status { margin-left:0 }
   .source-foot { gap:6px }
 }
+
+/* One selected import path, with a compact list of reachable files. */
+#paths { margin-bottom:24px; border:1px solid var(--rule); background:white; border-radius:8px; font-size:.93rem }
+#paths summary { padding:13px 20px; color:var(--teal); background:var(--wash); border-radius:7px }
+#paths[open] summary { border-radius:7px 7px 0 0 }
+#path-summary { font-size:.85rem; color:var(--muted); margin-right:auto; margin-left:8px }
+.path-tools, .path-tabs, .path-filter, .path-actions, #path-number { display:flex; align-items:center; gap:10px }
+.path-tools, .path-actions { justify-content:space-between; flex-wrap:wrap }
+.path-tools { padding:18px 20px 0 }
+.path-tools p { color:var(--muted); font-size:.88rem; overflow-wrap:anywhere }
+.path-tools code { color:var(--ink); font-size:.9rem }
+.path-tabs { gap:5px; flex-wrap:wrap }
+.path-tabs button { min-height:38px; padding:5px 13px; border-radius:5px; color:var(--teal); font-weight:600 }
+.path-tabs button[aria-pressed=true] { color:white; background:var(--teal) }
+.path-tabs button:disabled { color:var(--muted) }
+.path-grid { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,5fr); padding:18px 20px 20px; gap:24px }
+.path-filter .select { width:142px; flex-shrink:0 }
+.path-filter .select select, .path-filter input { height:40px; font-size:.89rem }
+.path-caption { color:var(--muted); font-size:.83rem; margin:11px 0 5px }
+#path-choices { list-style:none; padding:0; max-height:263px; overflow:auto; position:relative; overscroll-behavior:contain }
+#path-choices button { padding:9px 10px; width:100%; justify-content:space-between; text-align:left }
+#path-choices button:focus-visible { outline-offset:-3px }
+#path-choices button:hover, #path-choices button[aria-pressed=true] { color:var(--teal); background:var(--wash) }
+#path-choices button[aria-pressed=true] { box-shadow:inset 3px 0 var(--teal) }
+#path-choices span { font: .85rem/1.4 var(--mono); overflow-wrap:anywhere }
+#path-choices small { flex-shrink:0; color:var(--muted); font-size:.82rem }
+#path-more { margin-top:10px }
+.path-output { border-left:1px solid var(--rule); padding-left:24px }
+#path-result { font: 1.42rem/1.4 var(--serif); margin:4px 0 14px }
+#path-steps { padding:0; margin:0; list-style:none; max-height:320px; overflow:auto; position:relative }
+#path-steps li { position:relative; display:flex; align-items:baseline; gap:12px; padding:10px 10px 10px 26px }
+#path-steps li::before { content:""; width:9px; height:9px; border-radius:50%; position:absolute; left:4px; top:16px;
+  background:white; border:2px solid var(--teal); box-sizing:border-box; z-index:1 }
+#path-steps li:first-child::before { background:var(--teal) }
+#path-steps li:last-child::before { background:var(--rust); border-color:var(--rust) }
+#path-steps li:not(:last-child)::after { content:""; position:absolute; top:19px; left:8px; bottom:-19px; width:1px; background:var(--teal) }
+#path-steps a { font:.91rem/1.4 var(--mono) }
+#path-steps .import-line { font-size:.84rem; margin-left:auto; color:var(--rust); flex-shrink:0; text-decoration:underline }
+.path-actions { padding-top:15px; border-top:1px solid var(--rule); margin-top:15px; font-size:.85rem }
+.path-actions button { min-height:32px }
+#path-number { gap:6px; flex-wrap:wrap }
+#path-rank { border:1px solid var(--dark-rule); border-radius:4px; padding:3px; text-align:center; max-width:8em; font-family:var(--mono) }
+#path-number button { min-width:30px; color:var(--teal) }
+#path-go { padding:0 9px; background:var(--wash); border-radius:4px }
+#path-number button:disabled { color:var(--dark-rule) }
+#path-error { color:var(--rust); padding:6px 0 }
+.path-info { color:var(--muted); font-size:.87rem; border-top:1px solid var(--rule); padding:12px 20px }
+@media (max-width:920px) {
+  .path-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px }
+  .path-output { padding-left:16px }
+  .path-filter { flex-wrap:wrap }
+  .path-filter .select, .path-filter .search { width:100% }
+}
+@media (max-width:760px) {
+  #paths summary { padding:11px 13px; flex-wrap:wrap; gap:2px 8px }
+  #path-summary { font-size:.81rem; margin:0; order:3; flex:1 0 100% }
+  .path-tools { padding:14px 12px 0 }
+  .path-tabs button { font-size:.86rem; padding:5px 8px }
+  .path-grid { grid-template-columns:minmax(0,1fr); padding:12px }
+  .path-output { border:none; padding:0 }
+  #path-choices { max-height:155px }
+  .path-info { padding:12px }
+  #path-steps a { font-size:.82rem }
+  #path-number { font-size:.8rem; gap:3px }
+  #path-number button { min-width:25px }
+  #path-total { overflow-wrap:anywhere }
+  #path-number #path-go { padding:0 6px }
+  #path-result { font-size:1.2rem }
+}

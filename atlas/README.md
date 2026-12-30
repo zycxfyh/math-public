@@ -54,6 +54,24 @@ Mathlib comparison copies stay outside the module index. When Web Crypto
 is available, the reader compares the loaded bytes with their SHA-256
 in the index. This consistency check does not authenticate the index.
 
+Open **Trace module imports** in the reader to find files that a module
+imports, directly or indirectly, or to follow imports in reverse.
+Filter by minimum hop count, file or declaration. For example,
+`reader.html?to=lean/p064-exact-cover4/CoverTable.lean&route=17` starts
+at the default `OriginalCover4` module. There are 17 shortest paths to the
+table. Each passes through four explicit imports. Select a line number
+to open the corresponding statement or export the path as JSON.
+
+The browser counts shortest paths with exact integers during a
+breadth-first search. To display path number *n*, it skips whole groups
+of paths ending in the same predecessor, without listing those paths.
+Paths are displayed in import order even in the reverse view. The
+one-based number depends on the snapshot, starting file and direction.
+For a durable citation, use the JSON record with its revision, paths,
+line numbers and file digests. Upstream packages stay outside the graph.
+The [test](tests/imports.test.mjs) compares the distances and counts
+against a separate recurrence over the acyclic module graph.
+
 ```sh
 python -B -m atlas find "Erdos 934"
 python -B -m atlas find "四维立方体"
@@ -71,7 +89,7 @@ declaration matches the query literally. Use the full catalogue for bulk work.
 | `catalog.json` | [JSON Schema, draft 2020-12](catalog.schema.json) with schema version 1. Group and declaration name together identify a result. Source lines are one-based. |
 | `formalization.yaml` | An exact copy of the [source registry](../lean/formalization.yaml). Its file digest is `registry_sha256` in the catalogue. |
 | `citations.bib` | One minimal BibTeX record per version. Titles and PDF digests come from version records. Credit the original sources listed in the research notes. |
-| `modules.json` | For each module, its group, path, source SHA-256, declaration locations and imports. Each integer in `imports` is a zero-based position in the same `modules` array. Use the path as a stable link. |
+| `modules.json` | For each module, its group, path, source SHA-256, declarations and imports. Each `imports[i]` is a zero-based position in `modules`. The corresponding `import_lines[i]` is a one-based line in the importing file. Use the path as a stable link. |
 | `changes.json` | New PDF versions, new or changed Lean files and the declaration records that differ from batch01. A record is keyed by file path and name. Moving a statement removes one record and adds another. |
 | `cube-minima.csv` | A row for every hexadecimal target mask. Minimum, number of optimal trace families and minimum with disjoint traces. |
 | `overview.html`, `overview.zh.html` | Printable reading guides in English and Chinese. |
@@ -122,4 +140,5 @@ and the optional GitHub Pages workflow.
 - 在四维立方体实验中选择“重叠省去一个超平面”，切换“Lean 原始证书”和“最小覆盖”。两种算法逐行核对的结果可导出为 CSV。
 - 在 Cayley 图实验中切换起始边，观察距它最远的边。在平衡分割实验中切换 621 与 622，观察最优位置的变化。
 - 选择“Lean”可在本地阅读完整模块、跳转到指定行、浏览直接引用和反向引用。这里展示文件之间的关系，不能据此判断某条定理具体依赖了哪些引理。
+- 打开“追踪模块引用”，按步数或声明名选择文件。默认的 `OriginalCover4` 到 `CoverTable` 有 17 条最短路径，均为 4 步。点击行号可核对每条 `import`，也可跳至指定序号、反向查找或导出带有版本和文件摘要的 JSON。
 - 论文 PDF、研究模块、检索和实验均可离线使用。GitHub、外部文献及打印版中的固定链接需要联网。网页计算未运行 Lean 内核。复查证明请核对具体提交、证明组及[回放记录](../ci/README.md)。

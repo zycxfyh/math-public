@@ -5,7 +5,7 @@ from graphlib import TopologicalSorter
 from hashlib import sha256
 from html import escape
 
-from .data import ROOT, direct_imports, proofs, toolchain
+from .data import ROOT, import_locations, proofs, toolchain
 from .view import anchor, embedded, icon
 
 CHUNK_BYTES = 256 * 1024
@@ -35,13 +35,15 @@ def sources(data, files):
             chunk, size = {}, 0
         chunk[i] = text
         size += len(raw)
-        direct, external = [], []
-        for imp in direct_imports(text):
+        direct, lines, external = [], [], []
+        locations = import_locations(text)
+        for imp in sorted(locations):
             key = group, imp
             if group == proofs.NCI4 and (proofs.NCI3, imp) in ids:
                 key = proofs.NCI3, imp
             if key in ids:
                 direct.append(ids[key])
+                lines.append(locations[imp])
             else:
                 prefix = imp.split(".", 1)[0]
                 if prefix not in BUILTINS and prefix != toolchain.EXTRA.get(group, (None,))[0]:
@@ -57,6 +59,7 @@ def sources(data, files):
                 "sha256": sha256(raw).hexdigest(),
                 "chunk": len(chunks),
                 "imports": direct,
+                "import_lines": lines,
                 "lines": text.count("\n") + int(not text.endswith("\n")),
                 "external": external,
                 "declarations": sorted(decls.pop(rel, [])),
@@ -75,12 +78,64 @@ def sources(data, files):
     return len(modules)
 
 
+def path_picker(site):
+    t = site.t
+    return f'''<details id="paths" class="needs-js" hidden>
+<summary><strong>{t("Trace module imports", "追踪模块引用")}</strong>
+<span id="path-summary"></span>{icon("down")}</summary>
+<div class="path-tools">
+<div class="path-tabs">
+<button id="path-deps" aria-pressed="true">{t("Imports", "引用了")} <span></span></button>
+<button id="path-users" aria-pressed="false">{t("Imported by", "被引用于")} <span></span></button>
+</div>
+<p>{t("Current module", "当前模块")} <code id="path-root"></code></p>
+</div>
+<div class="path-grid">
+<div class="path-picker">
+<div class="path-filter">
+<label class="search">{icon("search")}<span class="sr">{t("Find a connected file", "查找相连的文件")}</span>
+<input type="search" id="path-search" autocomplete="off"
+ placeholder="{t("Module or declaration…", "模块或声明名…")}"></label>
+<label class="select"><span class="sr">{t("Number of imports", "最少引用次数")}</span>
+<select id="path-depth"></select>{icon("down")}</label>
+</div>
+<div class="path-caption" role="status" id="path-count"></div>
+<ul id="path-choices"></ul>
+<button class="textlink" id="path-more">{t("Show more", "加载更多")}</button>
+</div>
+<div class="path-output">
+<p id="path-error" role="alert" hidden></p>
+<div id="path-display">
+<div id="path-result" role="status"></div>
+<ol id="path-steps"></ol>
+<div class="path-actions">
+<form id="path-number">
+<button id="path-prev" type="button" aria-label="{t("Previous path", "上一条路径")}">{icon("prev")}</button>
+<label><span class="sr">{t("Path number", "路径序号")}</span>
+<input inputmode="numeric" pattern="[1-9][0-9]*" id="path-rank" required></label>
+<span id="path-total"></span>
+<button type="submit" id="path-go">{t("Go", "跳转")}</button>
+<button id="path-next" type="button" aria-label="{t("Next path", "下一条路径")}">{icon("next")}</button>
+</form>
+<div class="links"><button id="path-save" class="textlink">{icon("download")}JSON</button>
+<button id="path-copy" class="copy textlink">{icon("copy")}{t("Copy link", "复制链接")}</button></div>
+</div>
+</div>
+</div></div>
+<p class="path-info">{
+        t(
+            "Each step opens an explicit import line. The order follows the source files. These paths do not identify the lemmas used by an individual theorem.",
+            "每一步都按源码中的 import 方向排列。点击行号即可打开相应语句。模块之间的引用关系不能说明某条定理具体用了哪些引理。",
+        )
+    }</p></details>'''
+
+
 def reader(site, count):
     t, end = site.t, site.end
     title = t("Lean source reader", "Lean 源码阅读器")
     intro = t(
-        "Inspect a source file, its declarations and its immediate module imports.",
-        "查看源文件、已登记声明和模块之间的直接引用。",
+        "Inspect declarations and trace the shortest import paths between Lean files.",
+        "阅读已登记声明，追踪 Lean 文件之间最短的引用路径。",
     )
     groups = sorted(g["id"] for f in site.families for g in f["groups"])
     options = "".join(f"<option>{escape(g)}</option>" for g in groups)
@@ -98,6 +153,7 @@ def reader(site, count):
         )
     }</noscript>
 <p role="alert" id="reader-error" hidden></p>
+{path_picker(site)}
 <div class="reader needs-js">
 <div class="rail">
 <div class="lookup">
@@ -156,4 +212,4 @@ def reader(site, count):
         )
     }</p>
 <a href="verification{end}">{t("Verification", "验证与归档")}{icon("arrow")}</a></div>'''
-    return site.page("reader", title, intro, body, ("module-index", "reader"))
+    return site.page("reader", title, intro, body, ("module-index", "paths", "path-ui", "reader"))

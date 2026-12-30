@@ -36,8 +36,20 @@ def read(path):
     return (ROOT / path).read_text(encoding="utf-8-sig")
 
 
+def import_locations(text):
+    """Use the replay parser and keep the first source line for each explicit import."""
+    text = text.removeprefix("\ufeff")
+    offsets = {}
+    previous, line = 0, 1
+    for match in replay.IMPORT.finditer(text):
+        line += text.count("\n", previous, match.start())
+        offsets.setdefault(match[1], line)
+        previous = match.start()
+    return offsets
+
+
 def direct_imports(text):
-    return sorted(set(replay.IMPORT.findall(text.removeprefix("\ufeff"))))
+    return sorted(import_locations(text))
 
 
 def git(*args):

@@ -34,7 +34,9 @@ python -B -m atlas build
 python -B -m atlas find CubeCover4.original_needs_four_iff --json
 ```
 
-直接打开 `_site/index.zh.html` 即可离线阅读全部论文 PDF 和 Lean 研究模块。阅读器可沿着模块引用双向跳转。目录支持中英文切换、查看归档后新增的声明、导出 JSON 和 BibTeX。详见[使用说明](atlas/README.md)。[中文](overview.zh-CN.pdf)和[英文](overview.pdf)导读的页脚均标有对应的研究版本。
+打开 `_site/index.zh.html` 即可离线阅读全部论文 PDF 和 Lean 研究模块。在“追踪模块引用”中，从 `OriginalCover4` 到 `CoverTable` 有 17 条最短路径。点击行号可核对每一步的 `import`，也能反向查找哪些文件引用了这张表。
+
+目录支持中英文切换、查看归档后新增的声明、导出 JSON 和 BibTeX。详见[使用说明](atlas/README.md)。[中文](overview.zh-CN.pdf)和[英文](overview.pdf)导读的页脚均标有对应的研究版本。
 
 **试着少用一个超平面。** 在四维立方体实验中选择[掩码 `0357`](atlas/COVERS.md)。Lean 原始证书用 3 个超平面，覆盖的顶点互不重叠。改用两个经过原点的超平面，也能精确覆盖同样的 7 个顶点。网页补充计算比较了所有顶点集在这两种规则下的最小值。
 

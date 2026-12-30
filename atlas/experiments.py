@@ -216,6 +216,11 @@ def lab_page(site, lab):
         ],
     }[lab]
     links = "".join(site.resource(path, name) for path, name in sources)
+    if lab == "cube":
+        trail = (
+            f"reader{end}?file={lead['file']}&amp;to=lean/p064-exact-cover4/CoverTable.lean#L{lead['line']}"
+        )
+        links += f'<a href="{trail}">{t("Trace imports to the plane table", "从定理追踪到超平面表")}{icon("arrow")}</a>'
     body = f'''<div class="subnav"><a href="experiments{end}" class="back">{icon("prev")}{t("Experiments", "交互实验")}</a>
 <a href="r/{f["id"]}{end}">{t("Research family", "研究专题")}{icon("arrow")}</a></div>
 <div class="lab-head"><div class="eyebrow">{f["msc"][0][0]} <b> / </b> {t(*LABS[lab])}</div>

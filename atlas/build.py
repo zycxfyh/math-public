@@ -31,6 +31,8 @@ def render(data):
             "covers.js",
             "labs.js",
             "reader.css",
+            "paths.js",
+            "path-ui.js",
             "reader.js",
             "mark.svg",
         )
@@ -132,9 +134,21 @@ def verify_pins(links):
 def check_pages(files):
     local = defaultdict(set)
     external = set()
-    locations = {
-        m["path"]: m["lines"] for m in json.loads(files.get("modules.json", '{"modules":[]}'))["modules"]
-    }
+    modules = json.loads(files.get("modules.json", '{"modules":[]}'))["modules"]
+    locations = {m["path"]: m["lines"] for m in modules}
+    local_imports = {m["path"]: [modules[i]["path"] for i in m["imports"]] for m in modules}
+
+    def reaches(start, target):
+        stack, seen = [start], {start}
+        while stack:
+            for dependency in local_imports.get(stack.pop(), []):
+                if dependency == target:
+                    return True
+                if dependency not in seen:
+                    seen.add(dependency)
+                    stack.append(dependency)
+        return False
+
     total = 0
     pages = {}
     for name, source in files.items():
@@ -156,10 +170,15 @@ def check_pages(files):
             if path not in files:
                 raise ValueError(f"Missing target in {name}: {link}")
             if path in ("reader.html", "reader.zh.html") and "file=" in parsed.query:
-                source = parse_qs(parsed.query)["file"][0]
+                query = parse_qs(parsed.query, keep_blank_values=True)
+                source = query.get("file", [""])[0]
                 line = re.fullmatch(r"L(\d+)", parsed.fragment)
                 if not line or not 1 <= int(line[1]) <= locations.get(source, 0):
                     raise ValueError(f"Missing source location in {name}: {link}")
+                if "to" in query:
+                    end = query["to"][0]
+                    if not (reaches(source, end) or reaches(end, source)):
+                        raise ValueError(f"Missing import path in {name}: {link}")
             elif parsed.fragment:
                 local[path].add(unquote(parsed.fragment))
     for name, targets in local.items():

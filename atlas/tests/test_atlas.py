@@ -152,6 +152,10 @@ class PublishedCatalogue(unittest.TestCase):
                 data.direct_imports(raw.decode("utf-8")),
                 [modules[n]["module"] for n in record["imports"]] + record["external"],
             )
+            lines = raw.decode("utf-8-sig").splitlines()
+            for dep, line in zip(record["imports"], record["import_lines"], strict=True):
+                self.assertTrue(1 <= line <= len(lines))
+                self.assertEqual(data.direct_imports(lines[line - 1]), [modules[dep]["module"]])
             for line, name, key in record["declarations"]:
                 self.assertIn(name.rsplit(".", 1)[-1], raw.decode("utf8").splitlines()[line - 1])
                 self.assertIn('id="' + key + '"', self.files["r/" + record["family"] + ".html"])
@@ -161,6 +165,10 @@ class PublishedCatalogue(unittest.TestCase):
             for doc in family["documents"]:
                 for version in doc["versions"]:
                     self.assertEqual(sha256(self.files[version["pdf"]]).hexdigest(), version["sha256"])
+
+    def test_import_line_numbers_are_one_based_and_stable(self):
+        text = "\ufeffimport Foo\r\n-- import Example\r\n\r\npublic import Bar.Baz\r\nimport Foo"
+        self.assertEqual(data.import_locations(text), {"Foo": 1, "Bar.Baz": 4})
 
     @unittest.skipUnless(Draft202012Validator, "Optional dependency: jsonschema")
     def test_schema_and_invalid_records(self):
@@ -223,6 +231,19 @@ class FailClosed(unittest.TestCase):
             build.verify_pins({f"{data.REPO}/blob/{data.ARCHIVE_REF}/lean/formalization.yaml"})
         with self.assertRaisesRegex(ValueError, "Missing source location"):
             build.check_pages({"reader.html": '<a href="reader.html?file=absent.lean#L12">file</a>'})
+        with self.assertRaisesRegex(ValueError, "Missing import path"):
+            build.check_pages(
+                {
+                    "reader.html": '<a href="reader.html?file=x.lean&amp;to=y.lean#L1">path</a>',
+                    "modules.json": json.dumps(
+                        {
+                            "modules": [
+                                {"path": name, "lines": 1, "imports": []} for name in ("x.lean", "y.lean")
+                            ]
+                        }
+                    ),
+                }
+            )
 
     def test_ambiguous_source_location(self):
         path = "lean/p064-exact-cover4/OriginalCover4.lean"

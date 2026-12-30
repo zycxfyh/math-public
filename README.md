@@ -44,7 +44,11 @@ python -B -m atlas find CubeCover4.original_needs_four_iff --json
 
 Open `_site/index.html` or `_site/index.zh.html` directly. The
 [bilingual site](atlas/README.md) includes the PDFs and a local Lean
-reader with direct imports, reverse links and line numbers. It exports a
+reader. Open **Trace module imports** to explore the 17 shortest paths
+from `OriginalCover4` to `CoverTable`. Each step links to the exact
+`import` line. Reverse the search to find files that import the table.
+
+The site exports a
 JSON catalogue, version-specific BibTeX and [changes since batch01](history.md).
 The printable [English](overview.pdf) and [Chinese](overview.zh-CN.pdf)
 guides show their research revision in the footer.

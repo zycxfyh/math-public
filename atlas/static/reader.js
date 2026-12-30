@@ -36,6 +36,7 @@
       '当前快照没有这份源码。请从顶部导航重新进入 Lean 阅读器。'));
     return;
   }
+  const graph = ImportPaths.index(modules);
   const family = 'r/' + current.family + end;
   const github = 'https://github.com/zycxfyh/math-public/blob/' + revision + '/' + current.path;
   $('#reader-back').href = $('#family-link').href = family;
@@ -54,7 +55,7 @@
   }
   const moduleLink = m => link(m.module, fileLink(m));
   section('deps', current.imports.map(i => moduleLink(modules[i])));
-  section('users', modules.filter(m => m.imports.includes(id)).map(moduleLink));
+  section('users', graph.incoming[id].map(i => moduleLink(modules[i])));
   section('external', current.external.map(name => el('code', name)));
   section('names', current.declarations.map(([line, name, anchor]) => {
     const box = el('div'), label = link(name, '#L' + line);
@@ -204,6 +205,7 @@
     $('#hash-status').title = current.sha256;
     set('#raw-code', raw);
     sourceLines(raw);
+    mountImportPaths(graph, id, revision, { el, link, fileLink, set });
     document.documentElement.classList.add('interactive');
     reflow();
   }

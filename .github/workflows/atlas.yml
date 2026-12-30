@@ -26,8 +26,8 @@ jobs:
         run: /usr/bin/python3 -B -m unittest discover -s atlas/tests
       - name: Build the bilingual site and the independent cube census
         run: /usr/bin/python3 -B -m atlas build
-      - name: Compare finite computations
-        run: node --test atlas/tests/math.test.mjs
+      - name: Compare finite computations and all reachable module pairs
+        run: node --test atlas/tests/math.test.mjs atlas/tests/imports.test.mjs
       - name: Install the browser test libraries
         run: npm --prefix atlas/tests ci --ignore-scripts --no-audit --no-fund
       - name: Check the site over loopback and from local files

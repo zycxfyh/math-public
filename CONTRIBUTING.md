@@ -58,7 +58,7 @@ only generated files. The builder refuses unrelated files.
 For the computation and browser tests, use Node.js 20+ and Chrome.
 
 ```sh
-node --test atlas/tests/math.test.mjs
+node --test atlas/tests/math.test.mjs atlas/tests/imports.test.mjs
 npm --prefix atlas/tests ci --ignore-scripts --no-audit --no-fund
 npm --prefix atlas/tests test
 ```

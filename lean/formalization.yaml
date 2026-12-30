@@ -7921,6 +7921,258 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: HLHalf.RealConstants.quot_nonneg
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfRealConstants.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.RealConstants.natout_nonneg
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfRealConstants.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.RealConstants.no_two_sided_real
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfRealConstants.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.RealConstants.restrict_reverse_real
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfRealConstants.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.RealConstants.oneCoding
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfRealConstants.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.RealConstants.oneCoding_both
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfRealConstants.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.RealForward.force_same_codes_real
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfRealForward.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.RealForward.forward_real_ge_two
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfRealForward.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.RealForward.sharp_forward_real
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfRealForward.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.RealReverse.inverse_real_ge_four
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfRealReverse.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.RealReverse.sharp_inverse_real_two
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfRealReverse.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.RealReverse.inverse_real_ge_two_one
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfRealReverse.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.RealReverse.sharp_inverse_real_one
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfRealReverse.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.RealReverse.upper_inverse_real_eight
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfRealReverse.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.RealAudit.one_fractional_failure
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfRealAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.RealAudit.two_fractional_failure
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfRealAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseUnit.code_up_strict_first
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfReverseUnit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseUnit.code_up_extra
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfReverseUnit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseUnit.code_up_head_budget
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfReverseUnit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseUnit.sum_up_decode
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfReverseUnit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseUnit.code_up_decode
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfReverseUnit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseUnitPath.row_triangle
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfReverseUnitPath.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseUnitPath.step_towards
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfReverseUnitPath.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseUnitPath.decode_reverse_distance_six
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfReverseUnitPath.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseSix.decodedNat_six
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfReverseSix.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseSix.reverseCoding_six
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfReverseSix.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseSix.constructed_three_sharp
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfReverseSix.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseSixWitness.decode_outX
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfReverseSixWitness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseSixWitness.decode_outY
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfReverseSixWitness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseSixWitness.encode_paddedX
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfReverseSixWitness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseSixWitness.encode_paddedY
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfReverseSixWitness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseSixWitness.output_pad_dist
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfReverseSixWitness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseSixWitness.input_pad_dist
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfReverseSixWitness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseSixWitness.constructed_sharp_from_three
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfReverseSixWitness.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseSixAudit.reverseCoding_six_real
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfReverseSixAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseSixAudit.constructed_real_sharp_from_three
+    file: first-nonzero-half-code/real-and-reverse-six-435/HLHalfReverseSixAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

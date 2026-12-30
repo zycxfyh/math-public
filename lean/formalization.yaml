@@ -7361,6 +7361,181 @@ status:
     file: first-nonzero-half-code/forward-sharp-435/HLHalfForwardSharpAudit.lean
     sorry_count: 0
     axioms: []
+  - declaration: SparsePartition.RealPower.cutDefect_loss
+    file: p065-bipartite-profile/ProfileCutDefectScalar.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutDefect_gain
+    file: p065-bipartite-profile/ProfileCutDefectScalar.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutDefect_part_bound
+    file: p065-bipartite-profile/ProfileCutDefectScalar.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutDefect_finite_orbit
+    file: p065-bipartite-profile/ProfileCutDefectScalar.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutPart_card_native
+    file: p065-bipartite-profile/ProfileCutDefectGraph.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutPart_edge_balance
+    file: p065-bipartite-profile/ProfileCutDefectGraph.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutPart_sum_le_edges
+    file: p065-bipartite-profile/ProfileCutDefectGraph.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutPart_choose_bound
+    file: p065-bipartite-profile/ProfileCutDefectGraph.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutMissing_part_native
+    file: p065-bipartite-profile/ProfileCutDefectGraph.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutMissing_part_le
+    file: p065-bipartite-profile/ProfileCutDefectGraph.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutRotate_balanced
+    file: p065-bipartite-profile/ProfileCutDefectOrbit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutRotate_complete
+    file: p065-bipartite-profile/ProfileCutDefectOrbit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutRotate_cross_count
+    file: p065-bipartite-profile/ProfileCutDefectOrbit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutRotate_missing_sum
+    file: p065-bipartite-profile/ProfileCutDefectOrbit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.finite_cut_defect_bound
+    file: p065-bipartite-profile/ProfileCutDefectNative.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.finite_cut_defect_strict
+    file: p065-bipartite-profile/ProfileCutDefectNative.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.finite_cut_defect_below_bipartite_max
+    file: p065-bipartite-profile/ProfileCutDefectNative.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.defectPos_no_two_color
+    file: p065-bipartite-profile/IndependentCutDefectAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.defectPos_no_triangle
+    file: p065-bipartite-profile/IndependentCutDefectAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.defectPos_missing
+    file: p065-bipartite-profile/IndependentCutDefectAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.defectPos_internal
+    file: p065-bipartite-profile/IndependentCutDefectAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.defectPos_exists
+    file: p065-bipartite-profile/IndependentCutDefectAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.defectNeg_missing
+    file: p065-bipartite-profile/IndependentCutDefectAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.defectNeg_every_partition
+    file: p065-bipartite-profile/IndependentCutDefectAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.defectNeg_reference
+    file: p065-bipartite-profile/IndependentCutDefectAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

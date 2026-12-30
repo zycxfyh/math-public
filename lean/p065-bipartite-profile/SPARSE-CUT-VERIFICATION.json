@@ -1,0 +1,549 @@
+{
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "scope": "Sparse-cut graph cover / local degree / original finite exclusion; only conditional triangle-free scope",
+  "scope_file_sha256": "8326ea85c6e8750273f5c0a04a3cc0cf0cb38676ec8f59d3ad1b8d5fe487bd7d",
+  "source_archive_sha256": "ca2b39fafefc322e98c24fbe889f5dd7c32e52e50c2b6d5fc6bceaffc3fd9ef7",
+  "full_archive_sha256": "c0d05b522cb7cbf4637c9bf2113176b099e1cca8c7f2890bfada88c6058e61e9",
+  "original_receipt_sha256": "24574b2a36d4ec987fca3dac7dbadb6de5f94fc9f1bb6d2618581c534dbf7c29",
+  "source_manifest_sha256": "affd0da20082916ab288c506579ba48774ccb1748ec928a2bb1b71816ba0a6d3",
+  "full_manifest_sha256": "57570e78dcfb806bb6285c6487624ac2a327626ab60fa6a594c87b556059c621",
+  "prior_manifest_sha256": "4555120ba77158f5e62ad665e9f43cc735ad32cb1f3700c412252456137d8879",
+  "prior_source_object_pairs": 24,
+  "prior_closure": {
+    "IndependentCutDefectAudit": {
+      "source_sha256": "a10f6fa10ad2194404ddc1f212f9d9935d75209b67e8996ccaf44b17c10680d3",
+      "object_sha256": "dc4fbfb5e6df49611b3b0293abd9381849892b28d2ed7f6c0889ba4eeab42d22"
+    },
+    "ProfileAlgorithm": {
+      "source_sha256": "8f28c1c47a55ea2b1dfb7a6f5ec22d096597ff50ed2270da4f0e512e02761884",
+      "object_sha256": "22ec46bd9fc1c957afb2cd19a1b256244ee25178ecd9f24e8b8e507ca5495b48"
+    },
+    "ProfileAnalyticBase": {
+      "source_sha256": "95f66f6ff9c27ae42a89fbf1e33114bbe50ff1619e8ac3deac7d0545bffbb39e",
+      "object_sha256": "ed18bf25ca95e36de7b0e483cbfe700d7cb60df6a768a951e0cb5934b3d7285e"
+    },
+    "ProfileArithmetic": {
+      "source_sha256": "60f92b52f6b8a9b9ee867f768585aa39b00069d5c825399763f1058fa7dccb8e",
+      "object_sha256": "be8d3575e1bd0b105c3387f96d585a894a28040f649c4e2b5020c9ae92602ecd"
+    },
+    "ProfileBipartite": {
+      "source_sha256": "11f0b994b3584515af1276d824b7ef5a45835adbdaeb4dfb62cf985f93534725",
+      "object_sha256": "47003411398ec9d7b16e45db02a698689ca60014fff2edd5da5c13c8a614e9ab"
+    },
+    "ProfileCutDefectGraph": {
+      "source_sha256": "9b7f816a53210ff224992ce9afe9920acf6192157f4a78bca89fe5f1b415289e",
+      "object_sha256": "b3cea5a8c555041ecb6593b6fcdc748082b7eb95e7fdf1d43669784678b0bd01"
+    },
+    "ProfileCutDefectNative": {
+      "source_sha256": "06d8cf199e092c4d9b3efc2501e802e24daad290f974d6fa44af904597afeee0",
+      "object_sha256": "3d5c3b94ecac73380c8c54c02d0ce23461e54321bff913e6a51a2f06578ed502"
+    },
+    "ProfileCutDefectOrbit": {
+      "source_sha256": "ec7ac4d30aead6bbe27751e37a66b871059f1e07674aafc6f9b53800509bd55f",
+      "object_sha256": "819ca8d85e6015b4ee328cc159503bca54b592b52764abf3f17678f7a35c9a32"
+    },
+    "ProfileCutDefectScalar": {
+      "source_sha256": "737e440f7ba30636ada583da429c48622e96d282f769d6a0b4119eaa4cbf6bff",
+      "object_sha256": "70262194d71b256cdf70b09f1d2fdcdc308b52d2e1e3c0a6c87afd705c4996be"
+    },
+    "ProfileEven": {
+      "source_sha256": "a403cd21650210c9a62850db04d8e2b47fb847bad08083a8ffac3e3731433b67",
+      "object_sha256": "a8eebdf61b4688a4614ff0ccdef34200d1ea8a5c845807476136172094a02876"
+    },
+    "ProfileExact": {
+      "source_sha256": "6b9c183b0a82f85c68d2499f064b8d69e39cdc90c3fd2e5fb7275c92f5c7540a",
+      "object_sha256": "4a3dbdbd0df77d241626c5268f7dc11ea4cb93014cf9eee6a6fb8e22415d4042"
+    },
+    "ProfileFormula": {
+      "source_sha256": "68f39634cfe56cdc440e8d33904312d128eaf4ef71bb774961e252b32c12ab89",
+      "object_sha256": "7de48ac33428d9dfec119408a29c49ba7da92e57872e9388fe18a48b17cc2085"
+    },
+    "ProfileGraph": {
+      "source_sha256": "6b0af8eb1d3d41967097d59e93ddc4e3f4341914867bfc6f13c10b7c688a4005",
+      "object_sha256": "856795531d3a30881440d37802de6f170e587ef9840603b1b216f71a3a462f2b"
+    },
+    "ProfileNormalize": {
+      "source_sha256": "efd7a30ef01a0a5f5ee8f1fcc1c500b33e413d109086886304c9b5ec7503ee01",
+      "object_sha256": "b6275abb3567682636537e46e69cbad040147c4c9625296660bccf805171d0b6"
+    },
+    "ProfileOddCore": {
+      "source_sha256": "4f45d65923042d200e9412661352c42b63d9ab61ce6e83113439b9807fd11a1f",
+      "object_sha256": "cdf24a314339ab68ab62565fc19208c96d95a8fd665569cfd992f420dbc91bb7"
+    },
+    "ProfileOddFinal": {
+      "source_sha256": "2222bf3e248c62fdc067dc5009daf1a4ce8cd8bb932fa1a21cbd816729c7a0be",
+      "object_sha256": "bca2615190f8694732148a97cb361aa94c7bcc3b65aba852fdf6776ab9d08f0d"
+    },
+    "ProfileOddTriple": {
+      "source_sha256": "72622ec9999b07c18df750b7991d625d00bfcd897d1973cbea7750899d56a105",
+      "object_sha256": "34a530b50ffa69dea6070684e88368bc67449be600a1f78feffa7677c62f61fc"
+    },
+    "ProfileQuota": {
+      "source_sha256": "8c0ad4ab5a1edd54045266febb48516bba3d5e576266ec8969d98778272baea9",
+      "object_sha256": "bc30be3655099fc0b23768e82454f8d2df716686e7486f4fb46e46cc4ca8c525"
+    },
+    "ProfileRealPower": {
+      "source_sha256": "0a7262908c8e3abae7bb14465519dad5f4ed7f82f9e608b022e6a86d163280d3",
+      "object_sha256": "68065da4af44242a73963946f01ec5e86cf1bda9d539772afadd3337af78e33e"
+    },
+    "ProfileRealPowerFormula": {
+      "source_sha256": "95536e2ac1df5df83d50e2e35ff885d310d0062e0285579e4165bd2f8f945a39",
+      "object_sha256": "9ad760fb2c3c50f5aa982878bae153f0b05517dd8369a28a04b1a96e909cf8ae"
+    },
+    "ProfileRealPowerNative": {
+      "source_sha256": "087416ab1175745cf2915ec2a061d5b04f5eb647cdddbc8fae5653890890aff1",
+      "object_sha256": "fb732c988b48927b4f37a03439d595ecdde3907c916f1d67e7484b1334f115e2"
+    },
+    "ProfileRealPowerQuota": {
+      "source_sha256": "8943c5b5cdaa5b2ca1cb3b34683659039ffd282919340a5e4788ba6ef6be4818",
+      "object_sha256": "0ed8bd180c39841e09f7f2e9840c65b3dd8a58605c929ac485b693512fee39cd"
+    },
+    "ProfileStrictGraph": {
+      "source_sha256": "75b214376f7d2c5a0fa0d5335358e27fd24e043bcf9b266c782448b71f0d1c85",
+      "object_sha256": "705b06cd27f08bc539963cb2f808852077232c57fe8d55db4a8a46a30b370e9e"
+    },
+    "ProfileThreeClosed": {
+      "source_sha256": "1f841e09c8bc309191ecb6c012c99734cde13d1d293d889b9268860282c16220",
+      "object_sha256": "a3eb542ffa8c762dd7faed18a6bd304509a289a9a25a4cd99ac71288c1bf9b3f"
+    }
+  },
+  "accepted": [
+    {
+      "module": "ProfileSparseCutCover",
+      "status": 0,
+      "source_sha": "eb272d4159359148843cf27e40aaf1ecc55f4dd26e8e1d2194e6f9fb241e6c41",
+      "log_sha": "655aa87530886c48b633c4edf483a20a64c8664a0c66b34c5b273cec652c9bb6",
+      "wall_s": 2.9621283480000784,
+      "peak_rss_kib": 2906400,
+      "olean_sha": "37ad7ade5430241e0155b3f2559826fb57335dc9bcba33e02b159f53668da6e2",
+      "source_sha256": "eb272d4159359148843cf27e40aaf1ecc55f4dd26e8e1d2194e6f9fb241e6c41",
+      "object_sha256": "37ad7ade5430241e0155b3f2559826fb57335dc9bcba33e02b159f53668da6e2"
+    },
+    {
+      "module": "ProfileSparseCutRectangle",
+      "status": 0,
+      "source_sha": "d802277c94c304c9d08c728e7d6da9680c98238c3c90c03f7519bd107b6d0469",
+      "log_sha": "ca0ed7943f4675437307d5e6f045968dbf39bd56c31b174e014f7a27fda65bbc",
+      "wall_s": 2.8209900760000437,
+      "peak_rss_kib": 2916984,
+      "olean_sha": "6c11fc753c9b06fd28ce025d4c1ca8fc65e8edc2cb858f052f35ac452d8b9a65",
+      "source_sha256": "d802277c94c304c9d08c728e7d6da9680c98238c3c90c03f7519bd107b6d0469",
+      "object_sha256": "6c11fc753c9b06fd28ce025d4c1ca8fc65e8edc2cb858f052f35ac452d8b9a65"
+    },
+    {
+      "module": "ProfileSparseCutTerminal",
+      "status": 0,
+      "source_sha": "2f5c98915fe2db79b3dd01400b7b21cd200181ad904ec1b8dcff02b5af491a1c",
+      "log_sha": "cea611c1ddfe5d7040d96fa598c35c4aea3170266ab051591d1cb838560b60b2",
+      "wall_s": 2.6850531069999306,
+      "peak_rss_kib": 2910724,
+      "olean_sha": "6b737ea6e8c092e6c7ebf6e414af6d066c131f51f5b113ea542dbfbc7da96d35",
+      "source_sha256": "2f5c98915fe2db79b3dd01400b7b21cd200181ad904ec1b8dcff02b5af491a1c",
+      "object_sha256": "6b737ea6e8c092e6c7ebf6e414af6d066c131f51f5b113ea542dbfbc7da96d35"
+    },
+    {
+      "module": "IndependentSparseCutAudit",
+      "status": 0,
+      "source_sha": "fa83d170011bdcc4547d9818844b60164fbd386ab0a0069b7685fceb7dcc20a1",
+      "log_sha": "f0ea79bb6a965b5fc0b367087c9021a60b731e14267742c887c65dc2fe1d34f1",
+      "wall_s": 2.5659315350000043,
+      "peak_rss_kib": 2902456,
+      "olean_sha": "33b4238567dadd812b4b79c7c8f749371fde5dea9ff5406c00fe02c098d450b7",
+      "source_sha256": "fa83d170011bdcc4547d9818844b60164fbd386ab0a0069b7685fceb7dcc20a1",
+      "object_sha256": "33b4238567dadd812b4b79c7c8f749371fde5dea9ff5406c00fe02c098d450b7"
+    }
+  ],
+  "rejected_attempts": [
+    {
+      "module": "ProfileSparseCutCover",
+      "status": 1,
+      "source_sha": "f905206f9f38ea24e4588c05caab1f44775f54521bcf049c0ea7d937fff3e321",
+      "log_sha": "735271acec83673f6db64ba83f16a62defab5febe155b55ad7dbf4435b3e2f4b",
+      "wall_s": 28.064122258999987,
+      "peak_rss_kib": 3112272
+    },
+    {
+      "module": "ProfileSparseCutCover",
+      "status": 1,
+      "source_sha": "f10fec07d14610af754f7c6fcc766055cf9aa38a714a14049f07d6e5631a2e9d",
+      "log_sha": "57189c3e3986da1b20b0d01eaa6ebc762b9d5b24290478c5078dfcbe9ed23b18",
+      "wall_s": 21.44964952099997,
+      "peak_rss_kib": 3117148
+    },
+    {
+      "module": "ProfileSparseCutCover",
+      "status": 1,
+      "source_sha": "134f5e984e677e729ad6afb37192ca9f897189149d9d94b8567fbfc26b0b30e2",
+      "log_sha": "41481c36a4209905ad93c1bda0b2a78594cf3d834ac63e86b3563f3a7b4f61fc",
+      "wall_s": 2.8279908719999867,
+      "peak_rss_kib": 2900276
+    },
+    {
+      "module": "ProfileSparseCutRectangle",
+      "status": 1,
+      "source_sha": "d215f39b2ed7f05e9a86f78e72cdb64656e14c357425ac4f9734245670046ed3",
+      "log_sha": "b6b527c5182a09c51f15bc3e673999250938c3d2d36e837fb6eae241b190d91c",
+      "wall_s": 2.5522329479999826,
+      "peak_rss_kib": 2894640
+    },
+    {
+      "module": "IndependentSparseCutAudit",
+      "status": 1,
+      "source_sha": "561bf3ab5f7ad9def51f0f426b737a49695a6e64c76578c1281707d9ca0c8f15",
+      "log_sha": "133f9f0e27543602018c8da19d0726f9a697139f02ad32a17ef6c464e0f91428",
+      "wall_s": 2.479832246000001,
+      "peak_rss_kib": 2896324
+    },
+    {
+      "module": "RejectedNonlocalOwnDegree",
+      "status": 1,
+      "source_sha": "cde103659d7fbf98052a2e29fe96e8cf8c1a93cb8f00634a5115c8133d3d2bee",
+      "log_sha": "9cf3dd4bddfcce626e0f9b563dec8a151d24f036141f028de58dd478c8caf1e9",
+      "wall_s": 2.0147802399999364,
+      "peak_rss_kib": 2860344
+    }
+  ],
+  "independent_audit": {
+    "module": "FreshSparseCutImport",
+    "status": 0,
+    "source_sha": "305d8bac3adc413b77e30635ffe39e6da7b9de6e9897ee41c52514c60f66eed0",
+    "log_sha": "4a9cb10fd31175ca2ad1964ad5b6c10e486037dc08a7ab829d034c9d4341bd44",
+    "wall_s": 2.3312385940000695,
+    "peak_rss_kib": 2865936
+  },
+  "negative": {
+    "module": "RejectedNonlocalOwnDegree",
+    "status": 1,
+    "source_sha": "cde103659d7fbf98052a2e29fe96e8cf8c1a93cb8f00634a5115c8133d3d2bee",
+    "log_sha": "9cf3dd4bddfcce626e0f9b563dec8a151d24f036141f028de58dd478c8caf1e9",
+    "wall_s": 2.0147802399999364,
+    "peak_rss_kib": 2860344
+  },
+  "independent_audit_log_sha256": "4a9cb10fd31175ca2ad1964ad5b6c10e486037dc08a7ab829d034c9d4341bd44",
+  "axiom_reports": 25,
+  "fresh_independent_reports": 11,
+  "unique_catalogued_declarations": 18,
+  "axioms": [
+    [
+      "SparsePartition.RealPower.cutMissing_left_sum",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutMissing_right_sum",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutInner_small_cover",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cut_cover_edges_le",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutInner_edges_floor",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutDegree_split",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutNeighbor_rectangle",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutOwn_degree_square",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutOwn_degree_cap",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutLocal_edges_floor",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutLocal_edges_factor_one",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutBelowMin_no_inner",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutZero_complete",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.finite_sparse_cut_floor_exclusion",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.finite_sparse_cut_factor_one_exclusion",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutInner_small_cover",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutInner_edges_floor",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutOwn_degree_cap",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutLocal_edges_factor_one",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.finite_sparse_cut_floor_exclusion",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.finite_sparse_cut_factor_one_exclusion",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutZero_complete",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.sparsePos_actual_cover",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.sparseNeg_local_guard_essential",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.sparseGate_arithmetic",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ]
+  ],
+  "fresh_axioms": [
+    [
+      "SparsePartition.RealPower.cutInner_small_cover",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutInner_edges_floor",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutOwn_degree_cap",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutLocal_edges_factor_one",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutBelowMin_no_inner",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.cutZero_complete",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.finite_sparse_cut_floor_exclusion",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.finite_sparse_cut_factor_one_exclusion",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.sparsePos_actual_cover",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.sparseNeg_local_guard_essential",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ],
+    [
+      "SparsePartition.RealPower.sparseGate_arithmetic",
+      [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    ]
+  ],
+  "old_recompiled": 0,
+  "build_order": [
+    "ProfileSparseCutCover.lean",
+    "ProfileSparseCutRectangle.lean",
+    "ProfileSparseCutTerminal.lean",
+    "IndependentSparseCutAudit.lean"
+  ],
+  "terminals": [
+    "SparsePartition.RealPower.cutInner_small_cover",
+    "SparsePartition.RealPower.cutLocal_edges_factor_one",
+    "SparsePartition.RealPower.cutBelowMin_no_inner",
+    "SparsePartition.RealPower.cutZero_complete",
+    "SparsePartition.RealPower.finite_sparse_cut_floor_exclusion",
+    "SparsePartition.RealPower.finite_sparse_cut_factor_one_exclusion",
+    "SparsePartition.RealPower.sparseNeg_local_guard_essential"
+  ],
+  "official_cache": {
+    "roots": [
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Deriv"
+    ],
+    "decompressed_files": 2302,
+    "clique_present": true,
+    "rotate_present": true,
+    "log_sha": "1ca0cf0752728b31c60ecbb74582b274b6e6a4e6e3a4bef0c14685e7eab8530a"
+  },
+  "projection": "Four accepted project sources, native scoped evidence only. No private raw logs, rejected source, prior or official compiled objects, or fresh public replay."
+}

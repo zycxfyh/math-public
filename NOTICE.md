@@ -152,3 +152,5 @@ The sharp integer forward-constant result is a new independently authored standa
 The finite cut-defect increment credits Li et al. arXiv:2612.40887v1, Section 7.2, for random quota averaging and asymptotic cut stability. Five newly authored accepted Lean sources and scoped provenance only; no new blanket license, no optional eq.20 bridge or general triangle-free theorem. Earlier manuscripts unchanged.
 
 The independently authored reverse-only coding and dimension-two sharp integer inverse-constant increments use earlier native orbit, forward-code and original two-sided obstruction sources; only nine accepted project Lean sources and scoped qualification data are projected. No universal higher-dimensional inverse optimum, general real-valued multiplier, or priority claim. Earlier manuscript and immutable archive versions unchanged.
+
+The sparse-cut increment credits Li et al. arXiv:2612.40887v1 Section 7.2 and Eq.20 for earlier random-quota averaging and factor-two cut estimate. Four new independently authored accepted Lean sources and scoped provenance only; no universal triangle-free theorem or existence of a suitable cut claim, no change to earlier papers.

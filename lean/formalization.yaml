@@ -7795,6 +7795,132 @@ status:
     file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwoLowerAudit.lean
     sorry_count: 0
     axioms: []
+  - declaration: SparsePartition.RealPower.cutMissing_left_sum
+    file: p065-bipartite-profile/ProfileSparseCutCover.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutMissing_right_sum
+    file: p065-bipartite-profile/ProfileSparseCutCover.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutInner_small_cover
+    file: p065-bipartite-profile/ProfileSparseCutCover.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cut_cover_edges_le
+    file: p065-bipartite-profile/ProfileSparseCutCover.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutInner_edges_floor
+    file: p065-bipartite-profile/ProfileSparseCutCover.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutDegree_split
+    file: p065-bipartite-profile/ProfileSparseCutRectangle.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutNeighbor_rectangle
+    file: p065-bipartite-profile/ProfileSparseCutRectangle.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutOwn_degree_square
+    file: p065-bipartite-profile/ProfileSparseCutRectangle.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutOwn_degree_cap
+    file: p065-bipartite-profile/ProfileSparseCutRectangle.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutLocal_edges_floor
+    file: p065-bipartite-profile/ProfileSparseCutRectangle.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutLocal_edges_factor_one
+    file: p065-bipartite-profile/ProfileSparseCutRectangle.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutBelowMin_no_inner
+    file: p065-bipartite-profile/ProfileSparseCutTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.cutZero_complete
+    file: p065-bipartite-profile/ProfileSparseCutTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.finite_sparse_cut_floor_exclusion
+    file: p065-bipartite-profile/ProfileSparseCutTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.finite_sparse_cut_factor_one_exclusion
+    file: p065-bipartite-profile/ProfileSparseCutTerminal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.sparsePos_actual_cover
+    file: p065-bipartite-profile/IndependentSparseCutAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.sparseNeg_local_guard_essential
+    file: p065-bipartite-profile/IndependentSparseCutAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.sparseGate_arithmetic
+    file: p065-bipartite-profile/IndependentSparseCutAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

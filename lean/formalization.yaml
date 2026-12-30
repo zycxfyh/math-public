@@ -8173,6 +8173,167 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: Zelinsky.NineDraft.q11_third_candidates
+    file: zelinsky-nine-prime/Q11PartialCertificates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.q11_13_fourth_candidates
+    file: zelinsky-nine-prime/Q11PartialCertificates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.q11_17_fourth_candidates
+    file: zelinsky-nine-prime/Q11PartialCertificates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.q11_19
+    file: zelinsky-nine-prime/Q11PartialCertificates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.q11_29
+    file: zelinsky-nine-prime/Q11PartialCertificates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.q11_31
+    file: zelinsky-nine-prime/Q11PartialCertificates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.q11_37
+    file: zelinsky-nine-prime/Q11PartialCertificates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.q11_13_29
+    file: zelinsky-nine-prime/Q11PartialCertificates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.q11_13_31
+    file: zelinsky-nine-prime/Q11PartialCertificates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.q11_13_37
+    file: zelinsky-nine-prime/Q11PartialCertificates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.q11_13_41
+    file: zelinsky-nine-prime/Q11PartialCertificates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.q11_13_43
+    file: zelinsky-nine-prime/Q11PartialCertificates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.q11_13_47
+    file: zelinsky-nine-prime/Q11PartialCertificates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.q11_17_29
+    file: zelinsky-nine-prime/Q11PartialCertificates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.q11_17_31
+    file: zelinsky-nine-prime/Q11PartialCertificates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.q11_17_37
+    file: zelinsky-nine-prime/Q11PartialCertificates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.q11_17_41
+    file: zelinsky-nine-prime/Q11PartialCertificates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.q11_17_43
+    file: zelinsky-nine-prime/Q11PartialCertificates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.q11_17_47
+    file: zelinsky-nine-prime/Q11PartialCertificates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.head_mem_of_partial_closed
+    file: zelinsky-nine-prime/Q11Refinement.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.p3q11_prefix_refinement
+    file: zelinsky-nine-prime/Q11Refinement.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.nine_prime_remaining_refined
+    file: zelinsky-nine-prime/Q11Refinement.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Zelinsky.NineDraft.partial_head_negative_control
+    file: zelinsky-nine-prime/IndependentQ11Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

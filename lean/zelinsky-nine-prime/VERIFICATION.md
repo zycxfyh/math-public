@@ -56,3 +56,7 @@ Tail independent audit:
 
 Fresh public-repository replay, an external independent checker, and
 Lean 4.38 requalification of this source closure remain unperformed.
+
+## Subsequent partial gap-three (3,11) refinement
+
+Original primitive non-deficient natural n with exactly nine distinct prime factors and no prime factor p satisfying p^(v_p(n)+1)<2*rad(n): actual increasing support and exact value/prime membership/coverage start (3,5), (3,7) with gap3, or (3,11) with gap3 and fourth-prime prefixes (3,11,13,17), (3,11,13,19), (3,11,17,19). Sixteen small child continuations certified empty, three exact next-prime lists, generic partial head rule; three large retained prefixes not certified empty or realizable. No full nine-factor conjecture, earlier (3,5)/(3,7) retained. Prior Mittal-Newton arXiv2612.40701v1 Sections 2-3. Three actually accepted modules (in order: Q11PartialCertificates, Q11Refinement, IndependentQ11Audit), 29 accepted reports and 23 fresh distinct standard-three reports, 28 exact inherited source/object pairs with no old theorem recompilation. Intentional false emptiness was rejected. [Exact new source manifest](Q11-SHA256SUMS), [native qualification](Q11-PUBLIC-VERIFICATION.json) and [scope](Q11-SCOPE.md). Reuse the exact pinned previous objects on LEAN_PATH for this increment. Fresh public repository replay remains unperformed.

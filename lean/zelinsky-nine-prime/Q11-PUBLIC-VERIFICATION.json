@@ -1,0 +1,447 @@
+{
+  "scope": "Original primitive non-deficient natural n with exactly nine distinct prime factors and no prime factor p satisfying p^(v_p(n)+1)<2*rad(n): actual increasing support and exact value/prime membership/coverage start (3,5), (3,7) with gap3, or (3,11) with gap3 and fourth-prime prefixes (3,11,13,17), (3,11,13,19), (3,11,17,19). Sixteen small child continuations certified empty, three exact next-prime lists, generic partial head rule; three large retained prefixes not certified empty or realizable. No full nine-factor conjecture, earlier (3,5)/(3,7) retained. Prior Mittal-Newton arXiv2612.40701v1 Sections 2-3.",
+  "source_archive_sha256": "936879567653ad819466e6cab20b30a8c7adf838025f399bd3e5d8c537abad2b",
+  "full_archive_sha256": "dca8740da8221cf3b4b441b6786064b2b14e6bd88acd8fd107e7a6cb7b9fce96",
+  "original_receipt_sha256": "40c27597b141281fb8497a7f5478e7ea92e8685d8e356cd191a10158e4fff4a3",
+  "scope_file_sha256": "f29ea9eb1bb54f17edecedd175bce1500496b9e47631a86256f03169c57374e8",
+  "source_manifest_sha256": "4e2ffeaa3c1c81d706e856827fee2185cb914e4a8094b205372c6641035139b2",
+  "full_manifest_sha256": "b5ff7d4e021adb81eccfc285602454ed4b056152ba4ae0e98f3b179209be6c76",
+  "prior_exact_manifest_sha256": "6535396179fcbbf694c919aa7c009294acbcc114962e6ea82c3d76e4e80e8f15",
+  "prior_public_manifest_sha256": "5013619717ec0a896c2e0e6e3556f1867c3c02c743b97e8831e68ce4b9dd802f",
+  "prior_public_pin": "91e00c65d5067c2d214cc8f310c8dca95d81833b",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "build_order": [
+    "Q11PartialCertificates",
+    "Q11Refinement",
+    "IndependentQ11Audit"
+  ],
+  "accepted": [
+    {
+      "module": "Q11PartialCertificates",
+      "status": 0,
+      "wall_s": 27.91613807500005,
+      "peak_rss_kib": 4169700,
+      "source_sha": "846e070d79734ddbe212c85a5df7ac1d0aee8818338a9d319c156b85448e042c",
+      "olean_sha": "0da5ce4e6faa8c597290f0d32888dcf066dfd1ce27f1466dc3596363dfc7e4cd",
+      "log_sha": "1960fad5b4394a65ab27d972f2f9be046a4c50dbb2415f36b5b9848b0eb191de",
+      "standard_axiom_reports": 19
+    },
+    {
+      "module": "Q11Refinement",
+      "status": 0,
+      "wall_s": 11.956373400000075,
+      "peak_rss_kib": 3485848,
+      "source_sha": "6a2959257aebed8942212b63689cf8d04c57b6498517e28ff330a49fb3cf1ca2",
+      "olean_sha": "800ef27c6322b483c9e2d5ba0ce12931a06619b3a767123cbac37a1b4d687012",
+      "log_sha": "a62bb6503caba3e0e435c7fd934f3cf91bbcdf064304b78402850b64bb8dab87",
+      "standard_axiom_reports": 3
+    },
+    {
+      "module": "IndependentQ11Audit",
+      "status": 0,
+      "wall_s": 2.782471586999918,
+      "peak_rss_kib": 3455664,
+      "source_sha": "6582d8e621abc69638638f2c1512712fba6d76725162c8b64387a79072a35442",
+      "olean_sha": "32f97beacd1c1a0207a79972816d241a11a5e41d615346de4e1992847cc2816d",
+      "log_sha": "717228c9dd0a613df64bd4383d160d0ab6b5910c6b80c9e95b1890163c2d297e",
+      "standard_axiom_reports": 7
+    }
+  ],
+  "prior_source_object_pairs": 28,
+  "prior_exact_dependencies": [
+    {
+      "file": "BaseResult.lean",
+      "source_sha256": "03ae59e730da97fac7e77eb7ea24b61dc97915ccac6546e2016072239679f584",
+      "object_sha256": "5eccea8ce3be43b9e39449864249cd4503129747cd7c5415cd9c2a7e6c14cda8"
+    },
+    {
+      "file": "BaseRootG1.lean",
+      "source_sha256": "717825aff9c7345404b5555d0e7282f88b82431821e4010e55db4cf7181cf2fe",
+      "object_sha256": "403a3e90fd9da165881011b0932b9276f6f918e2b7dabf70e5c7422e49305ef8"
+    },
+    {
+      "file": "BaseRootG3.lean",
+      "source_sha256": "5da1ae0bfb98448a3d090bd8a6e894898ceb49854064a8531ba108555ec69238",
+      "object_sha256": "fc30291afd7857d56371e832224edef75f5f9250c6e4abd41bbda5aa162e088c"
+    },
+    {
+      "file": "BaseRootG5.lean",
+      "source_sha256": "4264379a462daa995ae4ee8cb18d625c55bd406c6e5fd45a174242df2793de8d",
+      "object_sha256": "6362aa34769c64bcc0b3c88dd01d764821afe7b23d88c144e5d0eda78571d6c3"
+    },
+    {
+      "file": "TailResult.lean",
+      "source_sha256": "8787cb7918883ed72197381d5d422b8c6e7acc642fcd2c580625d29761a0fc89",
+      "object_sha256": "e7877644a798561d8492779563bf47b7f9501e2b1394c9ba20fbafc2c727b74c"
+    },
+    {
+      "file": "TailRootG3Q13.lean",
+      "source_sha256": "7cc1428ef1f5c9035c1d937c4f0faf6da700c585c1711f04168994455af37754",
+      "object_sha256": "e84e4d02f82beb0fbabe46a5554b5e00d964bce0a32bdc76a355227e45dac4f7"
+    },
+    {
+      "file": "TailRootG3Q13Child17.lean",
+      "source_sha256": "bf6cfb495e962d1048334de613b55b750182fcca956f62a3e9ad5da79208dd37",
+      "object_sha256": "573285bc02ef3624ea57c494296fb8259e1fe77268e48af37ee4136384894a05"
+    },
+    {
+      "file": "TailRootG3Q13Child19.lean",
+      "source_sha256": "efb88f0fc996a1485e1a81df091eded2c3f9fd16197cbb5796c027e499bb53bb",
+      "object_sha256": "85586930836f188f40a48be193f89fd5b7f914734656f79444e12d32723f2244"
+    },
+    {
+      "file": "TailRootG3Q13Child23.lean",
+      "source_sha256": "750ae4e100734aa055b4d81324d92ff9b2840fbf05d60e8d0cc0ba12ab8cc42b",
+      "object_sha256": "8f6d1f11a2584cf0e62e6e9e8760ec24e21b6ae2c6a7836e687c03178409121e"
+    },
+    {
+      "file": "TailRootG3Q13Child29.lean",
+      "source_sha256": "a1ee2bcc7f1d73570ad4c0cca99e22c6c7b67c652e5d95acdadc3e51e5f68979",
+      "object_sha256": "a4ca66d2b31550ee26711f3ae41a4d8ee7509e7833a20e0af16faebf8e062882"
+    },
+    {
+      "file": "TailRootG3Q13Child31.lean",
+      "source_sha256": "7fde7644dc143eaaab7faffb4896fc77b9f5b7114704bbf00442b992dc897bb4",
+      "object_sha256": "e45ece9b56ac9cbac3cce2da02adb0231dfe57c4b48b2149a419fc0a651a3386"
+    },
+    {
+      "file": "TailRootG3Q13Child37.lean",
+      "source_sha256": "07a8121cfe029458d0360dfc75089ed201ec9e1f2278bd299c2e1bac71f8f450",
+      "object_sha256": "93c2fbd97831296ef60520b1805c444d73786b5991b78a06b1d93c7324fbe4fa"
+    },
+    {
+      "file": "TailRootG3Q17.lean",
+      "source_sha256": "f03d224abffd35247b7001d8830e3e6d360d37b9ce37453eb2c5248c85f08534",
+      "object_sha256": "6ead28bdf98af4e61e16ac50110fbdbd41af4a543b184835b41c5af2032a63ee"
+    },
+    {
+      "file": "TailRootG3Q19.lean",
+      "source_sha256": "bec902dddfb1043e99a98a79a1998e11ecbd414b045267426eb9962fd6f9420f",
+      "object_sha256": "1a135618c74ea751086e23229f507fe633714bfc6516f6f9e968b5a3cc5eea2f"
+    },
+    {
+      "file": "TailRootG3Q23.lean",
+      "source_sha256": "a2579778c1d38be25ab5ce179dc08a41e5a9f793df0b6a376312f981c44d30ae",
+      "object_sha256": "3d79919d562c6ba69ecea561d359e8b7f281cac494c3e5133b8e47e747778b7f"
+    },
+    {
+      "file": "TailRootG3Q29.lean",
+      "source_sha256": "0dc507956390b5b4cef21ceba596cf2cf51dcee55429fd9bb7ad8dfe5414ee06",
+      "object_sha256": "e17e19f7826b869321959368a650c7da81310b61d25c66ef7710c318b9585c45"
+    },
+    {
+      "file": "TailRootG3Q31.lean",
+      "source_sha256": "82aecf1df169388af01fa7bc1dd4d867d74387488ffc93fceae7710a4533859e",
+      "object_sha256": "6f8fc5571c67baef60ea86ac7ed056b562b023dfd8b43b23b2b732c8862b08ae"
+    },
+    {
+      "file": "TailRootG5Q11.lean",
+      "source_sha256": "94de500980d73a2667d4e5a99e312d0b64cd7a3808e3df4a63e2bc2571b28e10",
+      "object_sha256": "6e7618986d62d96d687f1232f4bb5cba5f0e86ac37178a5a1446d70a01af1f8d"
+    },
+    {
+      "file": "TailRootG5Q17.lean",
+      "source_sha256": "1c0425f0d33fe36c4c73e1f3d344ba1eabee16ba47ed1f2d24c1ed56382da926",
+      "object_sha256": "5ba68345bb9269bbe88c77da858f101dd111dcb48b66666e7b039041b94f897c"
+    },
+    {
+      "file": "TailRootG5Q23.lean",
+      "source_sha256": "d4ac0485bf64d4935e4604b0e7a0c8668800e2f1cbbe038b3c3db16392ef3adc",
+      "object_sha256": "2b19e6860758a26fda46da40308dbd1928faa3b9c7b44f137ff4798cd3dab37e"
+    },
+    {
+      "file": "TailRootG5Q29.lean",
+      "source_sha256": "d8d8ebdaace8ec7bd9f39cba316283e42238872ebdeb0d39efa35e0f78053183",
+      "object_sha256": "dcb944b0df251f90b5a9d07abe2c85adf181a8b3d0dac2de49cb274b2d76aaaa"
+    },
+    {
+      "file": "ZelinskyCutoffDraft.lean",
+      "source_sha256": "6c26771298ff3520a6ff8a5bbf29223d9a46c790ee759973282c84efd560c68a",
+      "object_sha256": "0097e7ee37d86e01fb747ecbb077df12abf13f391b472ff11549f4905b89031d"
+    },
+    {
+      "file": "ZelinskyFiniteCertificateDraft.lean",
+      "source_sha256": "6d8af1d8e80d244c4252e9974498f36080c846b025e9fbf3c68638159dce8084",
+      "object_sha256": "6f522a996e55f441c64c3a9086180e564b0389b9449a8ba795741c59c9955aa3"
+    },
+    {
+      "file": "ZelinskyNativeCore.lean",
+      "source_sha256": "2e1518fec78de4908eeeea61eaf3b4fe0938c3151447d2e83175315d88b38f24",
+      "object_sha256": "256616a10984e6557b13dd22f6ff098f28f3cfb56bed8eb635b3619c95ab40ad"
+    },
+    {
+      "file": "ZelinskyNineBranchesDraft.lean",
+      "source_sha256": "e9b7e5ab3ea477fd066f51b7c205f8ddaff8579a44804143f6ddaba476a03e5b",
+      "object_sha256": "9919ba288053d9b0a2fc94d0c7fa5a19ee56b82fda1cdf4df74cefc9428cf9bc"
+    },
+    {
+      "file": "ZelinskyPrimitiveBridgeDraft.lean",
+      "source_sha256": "cbebe4d378602b2d1c9b9fe926f6d6559a3f91aac071888f33eca699fcc6bb1f",
+      "object_sha256": "165ec43d7ced238c28d6800767dd9bd1c196ca00f133af067714179796cd24fa"
+    },
+    {
+      "file": "ZelinskyRootProofsDraft.lean",
+      "source_sha256": "a4fc84ccd9fb31bb89cd66832f06c561ae7d33ffd6ba4fe1f874552d1d187273",
+      "object_sha256": "b6a019005656f2df5ceade9a06a48a5ab5865bfd43e79b398881db0a644defd3"
+    },
+    {
+      "file": "ZelinskySearchDraft.lean",
+      "source_sha256": "5fa1051c7fe5c6cf6894b43a6c6b6b2c0b48a2558cff82360fd74dc657ae6358",
+      "object_sha256": "5a2842c7dace7b11f57a4e5b29ada3dbc70562c8b39ff21e55f17c67f02fe4b6"
+    }
+  ],
+  "old_project_recompiled": 0,
+  "accepted_axiom_reports": 29,
+  "fresh_audit_reports": 23,
+  "axioms": [
+    {
+      "declaration": "Zelinsky.NineDraft.q11_third_candidates",
+      "file": "zelinsky-nine-prime/Q11PartialCertificates.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.q11_13_fourth_candidates",
+      "file": "zelinsky-nine-prime/Q11PartialCertificates.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.q11_17_fourth_candidates",
+      "file": "zelinsky-nine-prime/Q11PartialCertificates.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.q11_19",
+      "file": "zelinsky-nine-prime/Q11PartialCertificates.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.q11_29",
+      "file": "zelinsky-nine-prime/Q11PartialCertificates.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.q11_31",
+      "file": "zelinsky-nine-prime/Q11PartialCertificates.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.q11_37",
+      "file": "zelinsky-nine-prime/Q11PartialCertificates.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.q11_13_29",
+      "file": "zelinsky-nine-prime/Q11PartialCertificates.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.q11_13_31",
+      "file": "zelinsky-nine-prime/Q11PartialCertificates.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.q11_13_37",
+      "file": "zelinsky-nine-prime/Q11PartialCertificates.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.q11_13_41",
+      "file": "zelinsky-nine-prime/Q11PartialCertificates.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.q11_13_43",
+      "file": "zelinsky-nine-prime/Q11PartialCertificates.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.q11_13_47",
+      "file": "zelinsky-nine-prime/Q11PartialCertificates.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.q11_17_29",
+      "file": "zelinsky-nine-prime/Q11PartialCertificates.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.q11_17_31",
+      "file": "zelinsky-nine-prime/Q11PartialCertificates.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.q11_17_37",
+      "file": "zelinsky-nine-prime/Q11PartialCertificates.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.q11_17_41",
+      "file": "zelinsky-nine-prime/Q11PartialCertificates.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.q11_17_43",
+      "file": "zelinsky-nine-prime/Q11PartialCertificates.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.q11_17_47",
+      "file": "zelinsky-nine-prime/Q11PartialCertificates.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.head_mem_of_partial_closed",
+      "file": "zelinsky-nine-prime/Q11Refinement.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.p3q11_prefix_refinement",
+      "file": "zelinsky-nine-prime/Q11Refinement.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.nine_prime_remaining_refined",
+      "file": "zelinsky-nine-prime/Q11Refinement.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zelinsky.NineDraft.partial_head_negative_control",
+      "file": "zelinsky-nine-prime/IndependentQ11Audit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "terminal": [
+    "Zelinsky.NineDraft.nine_prime_remaining_refined",
+    "Zelinsky.NineDraft.p3q11_prefix_refinement",
+    "Zelinsky.NineDraft.head_mem_of_partial_closed",
+    "Zelinsky.NineDraft.partial_head_negative_control"
+  ],
+  "independent_audit_sha256": "719358088958a87606be0f4523dda8ada3c3e245f238a4269dc6a922f934178f",
+  "negative_guard": {
+    "module": "RejectedOmitViableHead",
+    "status": 1,
+    "source_sha256": "9e388a0c23b96faa40d9d2706228c0f57bf748f13100bc8a70cbdb2736d4ac3a",
+    "log_sha256": "995b78792f1eb501812ebfc641c79aea6cdbb1e029390af62f22affd2f85e699",
+    "object_sha256": null
+  },
+  "projection": "Only accepted Lean sources and exact scope/qualification data; no raw diagnostics, objects or private logs. Historical UNCOMPILED source comments superseded by actual successful receipts for these files. No fresh public repository replay."
+}

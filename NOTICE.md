@@ -156,3 +156,5 @@ The independently authored reverse-only coding and dimension-two sharp integer i
 The sparse-cut increment credits Li et al. arXiv:2612.40887v1 Section 7.2 and Eq.20 for earlier random-quota averaging and factor-two cut estimate. Four new independently authored accepted Lean sources and scoped provenance only; no universal triangle-free theorem or existence of a suitable cut claim, no change to earlier papers.
 
 The independently authored real-constant and fixed-map reverse-six increments use earlier native exact coding, forward and reverse proofs; only nine accepted project sources and scoped qualification data are projected. No universal higher-dimensional inverse optimum, different metric, or priority claim. Earlier manuscript and immutable archive versions unchanged.
+
+Zelinsky gap-three (3,11) partial refinement: original bounds and envelopes from Mittal and Newton arXiv:2612.40701v1 §§2–3; independently authored incremental Lean code and exact qualification. Earlier result and version archive unchanged; no complete conjecture or priority claim.

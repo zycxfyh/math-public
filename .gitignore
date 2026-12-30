@@ -6,3 +6,5 @@ __pycache__/
 _site/
 _print/
 atlas/tests/node_modules/
+atlas/echo/chat/node_modules/
+atlas/echo/chat/dist/

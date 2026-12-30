@@ -93,6 +93,7 @@ footer { margin-top: 90px; padding: 30px 0 46px; border-top: 1px solid var(--rul
 html:lang(zh) .intro h1 { font-size: clamp(3.2rem, 5.5vw, 4.45rem); font-weight: 600; margin-block: 10px }
 .intro p { max-width: 28em; font-size: clamp(1.07rem, 1.46vw, 1.23rem); line-height: 1.6; color: var(--muted) }
 .stats { margin-top: 32px; display: flex; align-items: stretch }
+.stats + .textlink { margin-top: 1.55rem }
 .stats div { display: flex; flex-direction: column-reverse; justify-content: end; padding: 0 clamp(20px, 2.3vw, 34px); border-left: 1px solid var(--rule) }
 .stats div:first-child { padding-left: 0; border: none }
 .stats div:last-child { padding-right: 0 }

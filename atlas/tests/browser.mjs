@@ -105,6 +105,55 @@ async function checkPosters() {
   console.log('Nine offline PNGs decoded and reproduced with the same results and no private query fields.');
 }
 
+async function inspectClocks() {
+  await open('echo.zh.html?private=ignore-me');
+  await see('#returns-A','440');
+  assert.equal(await text('#steps'),'6');
+  await el('[data-pick=tie]').click();
+  await see('#returns-A','86');
+  await see('#returns-B','84');
+  await see('#answer','出乎预料');
+  assert.equal(new URL(page.url()).searchParams.has('private'),false);
+  await el('#next-k').click();
+  await see('#returns-A','6,020');
+  await see('#returns-B','6,020');
+  await el('#claim button[type=submit]').click();
+  await see('#verdict','第 14 步');
+  await el('#see-witness').click();
+  assert.equal(await text('#steps'),'14');
+  await see('#margin','−2');
+  await el('#bend').click();
+  await page.waitForFunction(()=>document.querySelector('#angle').value==='180');
+  await el('#fold-second').click();
+  assert.equal(await text('#steps'),'7');
+  await see('#end-B','回到 0');
+  await el('[data-col="1"] [data-side=q]').click();
+  await el('#last-pair').click();
+  await see('#paired','没有碰到虚线');
+  await el('#choose-p').selectOption('-14');
+  const saved=await download();
+  assert.equal(saved.fold.other,null);
+  assert.equal(saved.fold.p,-14);
+  assert.equal(saved.observation.a,'86');
+  assert.equal(saved.claim.firstFailure,14);
+  assert.equal(saved.counterexample.gap,'-2');
+  await el('.lang').click();
+  assert.deepEqual(await download(),saved);
+  await el('#start').selectOption('14');
+  await el('#claim-rule').selectOption('B');
+  await el('#claim button[type=submit]').click();
+  await see('#verdict','True for all');
+  assert.equal((await download()).counterexample,null);
+  await open('echo.html?k=28&first=9&pair=100000&p=z&q=%3Cscript%3E');
+  const high=await download();
+  assert.equal(high.observation.words,'72057594037927936');
+  assert.equal(high.path.p.length,28);
+  assert.equal(high.fold.index,22);
+  await open('echo.html?k=0');
+  assert.equal((await download()).path.p,'');
+  assert.ok(await el('#play-route').isDisabled());
+}
+
 async function inspectSolid() {
   await open('cube.zh.html?mask=0357&mode=minimum&view=3d');
   const turn = el('[data-turn="15 0"]'), canvas = el('#solid');
@@ -157,7 +206,7 @@ async function inspectSolid() {
 }
 
 try {
-  const pages = ['index', 'cube', 'cayley', 'shores', 'clique', 'updates', 'experiments', 'overview', 'verification', 'reader',
+  const pages = ['index', 'cube', 'cayley', 'echo', 'shores', 'clique', 'updates', 'experiments', 'overview', 'verification', 'reader',
     ...built.families.map(f => 'r/' + f.id)];
   let checked = 0, scans = 0;
   for (const name of pages) for (const suffix of ['.html', '.zh.html']) {
@@ -183,7 +232,7 @@ try {
         await audit();
         scans++;
       }
-    } else if (['index', 'cube', 'cayley', 'shores', 'clique', 'updates', 'experiments', 'overview', 'verification', 'reader',
+    } else if (['index', 'cube', 'cayley', 'echo', 'shores', 'clique', 'updates', 'experiments', 'overview', 'verification', 'reader',
       'r/p065-bipartite-profile', 'r/p070-connected-six', 'r/erdos934-abelian'].includes(name)) {
       if (suffix === '.zh.html') await page.setViewportSize({width: 390, height: 844});
       await audit();
@@ -218,6 +267,7 @@ try {
   assert.deepEqual(errors.slice(0, 5), []);
   await page.setViewportSize({ width: 1366, height: 900 });
   await inspectSolid();
+  await inspectClocks();
   if (built.archive.payload_verified) {
     await open('updates.zh.html');
     const events = await count('.event');
@@ -465,6 +515,7 @@ try {
   await see('#checked', '6,441');
   assert.deepEqual(errors, []);
   base = directory.href;
+  await inspectClocks();
   await inspectSolid();
   await checkPosters();
   await open('clique.zh.html?ring=1&five=1');

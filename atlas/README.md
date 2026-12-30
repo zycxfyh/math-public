@@ -29,6 +29,11 @@ No Lean installation or Node packages are needed to read or build.
 
 ## Four experiments
 
+The [Two clocks puzzle](https://zycxfyh.github.io/math-public/echo.html)
+adds a guided story to the Cayley graph experiment. The [companion](echo/README.md)
+includes a separate Lean proof about the two walk recurrences, a record
+checker and optional local MCP tools.
+
 | File in the built site | Try this | What is checked |
 | --- | --- | --- |
 | `cayley.html?graph=1` | Switch between the 21-vertex examples. | From zero they have 84 and 86 closed walks of length seven. Select an edge to see distances in the line graph. |

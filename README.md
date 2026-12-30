@@ -19,6 +19,16 @@ admits larger examples. [Read the result and prior work](preprints/erdos934-abel
 or inspect the [degree-four](lean/erdos934-abelian/proof/AbelianFourMainCandidate.lean)
 and [degree-six](lean/erdos934-abelian/proof/AbelianSixMainCandidate.lean) proofs.
 
+### Two clocks, one walk
+
+Start at 0 on either 21-mark clock above. On **A** move ±1 or ±6, on **B**
+move ±1 or ±8. Backtracking is allowed. Both have 440 ways home in six
+steps. **Who has more after seven?** Pick one to play.
+
+[A has more](https://zycxfyh.github.io/math-public/echo.html?k=7&guess=A) · [Still tied](https://zycxfyh.github.io/math-public/echo.html?k=7&guess=tie) · [B has more](https://zycxfyh.github.io/math-public/echo.html?k=7&guess=B)
+
+[Fold a walk](https://zycxfyh.github.io/math-public/echo.html?k=7&first=7&pair=22#fold) · [Test your own rule](https://zycxfyh.github.io/math-public/echo.html#challenge) · [Lean and local agent tools](atlas/echo/README.md)
+
 ## Find the missing hypothesis
 
 **True or false?** A graph with at least 55 vertices, minimum degree at

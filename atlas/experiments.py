@@ -40,6 +40,7 @@ def experiments(site):
     )
     body = f"""<div class="family-head"><div class="eyebrow">Proof Atlas <b> / </b> {t("Interactive", "可交互")}</div>
 <h1>{title}</h1><p class="dek">{desc}</p>
+<p><a class="textlink" href="echo{end}">{t("Cayley graph story · Two clocks, one walk", "Cayley 图番外 · 两只钟，谁先露馅？")}{icon("arrow")}</a></p>
 <p><a href="{t("challenges.pdf", "challenges.zh-CN.pdf")}">{t("Four printable question cards", "打印四张实验题卡")} {icon("download")}</a>
  · {t("A4 PDF, print on both sides and flip on the long edge.", "A4 双面 PDF，沿长边翻页。")}</p>
 </div><div class="experiments">"""
@@ -300,10 +301,13 @@ def lab_page(site, lab):
             f"reader{end}?file={lead['file']}&amp;to=lean/p064-exact-cover4/CoverTable.lean#L{lead['line']}"
         )
         links += f'<a href="{trail}">{t("Trace imports to the plane table", "从定理追踪到超平面表")}{icon("arrow")}</a>'
+    story = ""
+    if lab == "cayley":
+        story = f'<p><a class="textlink" href="echo{end}">{t("Try the two clocks puzzle", "玩一局「两只钟，谁先露馅？」")}{icon("arrow")}</a></p>'
     body = f'''<div class="subnav"><a href="experiments{end}" class="back">{icon("prev")}{t("Experiments", "交互实验")}</a>
 <a href="r/{f["id"]}{end}">{t("Research family", "研究专题")}{icon("arrow")}</a></div>
 <div class="lab-head"><div class="eyebrow">{f["msc"][0][0]} <b> / </b> {t(*LABS[lab])}</div>
-<h1>{title}</h1><p class="dek">{desc}</p></div>
+<h1>{title}</h1><p class="dek">{desc}</p>{story}</div>
 <noscript>{t("Enable JavaScript to run the experiment. The explanation and proof links below work without it.", "运行实验需要启用 JavaScript。下方说明和证明链接无需脚本。")}</noscript>
 <p id="failure" role="alert" hidden></p><div id="experiment" class="needs-js">{controls}</div>
 <div class="explanation"><div><h2>{t("How it works", "计算方法")}</h2><p>{explanation}</p><p>{caution}</p></div>

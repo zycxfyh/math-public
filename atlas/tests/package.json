@@ -3,7 +3,7 @@
   "private": true,
   "description": "Optional browser and accessibility checks for a built proof catalogue",
   "scripts": {
-    "test": "node --test solid.test.mjs echo.test.mjs dials.test.mjs && node cards.mjs --check && node browser.mjs",
+    "test": "node --test solid.test.mjs echo.test.mjs dials.test.mjs lights.test.mjs && node cards.mjs --check && node browser.mjs",
     "cards": "node cards.mjs",
     "mesh": "node prepare-solid.mjs --write",
     "print": "node print.mjs"

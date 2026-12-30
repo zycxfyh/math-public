@@ -29,6 +29,11 @@ No Lean installation or Node packages are needed to read or build.
 
 ## Four experiments
 
+In [The Seventh Light](https://zycxfyh.github.io/math-public/lights.html)
+two colours can reach the same vertex without a pin. Play the
+[Markdown edition](lights/PLAY.md), try the other 17 boards and inspect
+the [uniqueness proof and local tools](lights/README.md).
+
 The [96-second film](https://zycxfyh.github.io/math-public/film.html) has a
 synthesized score, a transcript and eight jumps into the
 [two clocks puzzle](https://zycxfyh.github.io/math-public/echo.html).
@@ -206,6 +211,7 @@ and the optional GitHub Pages workflow.
 
 - 按 `/` 搜索问题编号、分类号、中文关键词或 Lean 声明。点开研究专题后，可查看精确范围、论文各版本、依赖版本及源码节选。
 - 在[研究动态](https://zycxfyh.github.io/math-public/updates.zh.html)中按专题或文件类型筛选，点提交标题可看逐行差异。Atom 订阅保留最近至多 50 次涉及研究材料的非合并提交。
+- 在[《第七盏灯》](https://zycxfyh.github.io/math-public/lights.zh.html)里用两种颜色点灯，也能直接[在 GitHub 上解第一题](lights/PLAY.zh-CN.md)。[独立附录](lights/README.md#中文)列出 18 道题的唯一性证明和复算方法。
 - 在四维立方体实验中选择“重叠省去一个超平面”，切换“Lean 原始证书”和“最小覆盖”。两种算法逐行核对的结果可导出为 CSV。
 - 选择“旋转 3D 模型”，拖动旋转或点击方向按钮。点选节点或编号即可改变顶点集，当前模型可以导出为 STL，按毫米导入。大小和形状区分选中、未选中和重叠的顶点。实物打印前需检查支撑和尺寸。
 - 看[两只钟的短片](https://zycxfyh.github.io/math-public/film.zh.html)，从任意章节跳到可操作的走法。试试[钟面侦探](https://zycxfyh.github.io/math-public/detective.zh.html)，再[同时测试 22 种尺寸](https://zycxfyh.github.io/math-public/beyond.zh.html)。用[独立程序](echo/README.md#中文)复算浏览器导出的 JSON。

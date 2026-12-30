@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 378" width="378" height="378">
+<title>0357 · six. Mint pins [2, 4, 6], amber pins [1, 9].</title>
+<defs><linearGradient id="bg" x2=".8" y2="1"><stop stop-color="#10404a"/><stop offset=".65" stop-color="#0b2236"/><stop offset="1" stop-color="#302534"/></linearGradient>
+<linearGradient id="split" x2="1" y2="1"><stop offset=".49" stop-color="#78f1cd"/><stop offset=".51" stop-color="#ffad74"/></linearGradient></defs>
+<rect width="378" height="378" rx="17" fill="url(#bg)"/>
+<polygon points="148,148 230,148 230,230 148,230" fill="#78f1cd" opacity=".12"/>
+<path d="M148 148L230 148" stroke="#78f1cd" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 6"/>
+<path d="M230 148L230 230" stroke="#78f1cd" stroke-width="3" stroke-linecap="round"/>
+<path d="M230 230L148 230" stroke="#78f1cd" stroke-width="3" stroke-linecap="round"/>
+<path d="M148 230L148 148" stroke="#78f1cd" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 6"/>
+<g transform="translate(66 66)" data-lamp="9">
+<circle r="31" stroke="#ffad74" stroke-width="2" fill="#0b283d" stroke-opacity=".55"/>
+<circle r="26" fill="#ffad74" stroke="#fff9ea" stroke-width="2"/>
+<path d="M0 -32l8 8-8 8-8-8z" fill="white" stroke="#10293b" stroke-width="2"/>
+<text fill="#081e32" font-family="monospace" font-size="21" font-weight="bold" text-anchor="middle" y="7">9</text></g>
+<g transform="translate(148 66)" data-lamp="8">
+<circle r="26" fill="#10293b" stroke="#ffe096" stroke-width="2"/>
+<text fill="#fff" font-family="monospace" font-size="21" font-weight="bold" text-anchor="middle" y="7">8</text></g>
+<g transform="translate(230 66)" data-lamp="10">
+<circle r="20" fill="#10293b" stroke="#497180" stroke-width="2"/>
+<text fill="#a7c5d1" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle" y="6">10</text></g>
+<g transform="translate(312 66)" data-lamp="11">
+<circle r="20" fill="#10293b" stroke="#497180" stroke-width="2"/>
+<text fill="#a7c5d1" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle" y="6">11</text></g>
+<g transform="translate(66 148)" data-lamp="1">
+<circle r="31" stroke="#ffad74" stroke-width="2" fill="#0b283d" stroke-opacity=".55"/>
+<circle r="26" fill="#ffad74" stroke="#fff9ea" stroke-width="2"/>
+<path d="M0 -32l8 8-8 8-8-8z" fill="white" stroke="#10293b" stroke-width="2"/>
+<text fill="#081e32" font-family="monospace" font-size="21" font-weight="bold" text-anchor="middle" y="7">1</text></g>
+<g transform="translate(148 148)" data-lamp="0">
+<circle r="31" stroke="#78f1cd" stroke-width="2" fill="#0b283d" stroke-opacity=".55"/>
+<circle r="26" fill="#78f1cd" stroke="#fff9ea" stroke-width="2"/>
+<circle r="22" stroke="#10293b" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+<text fill="#081e32" font-family="monospace" font-size="21" font-weight="bold" text-anchor="middle" y="7">0</text></g>
+<g transform="translate(230 148)" data-lamp="2">
+<circle r="31" stroke="#78f1cd" stroke-width="2" fill="#0b283d" stroke-opacity=".55"/>
+<circle r="26" fill="#78f1cd" stroke="#fff9ea" stroke-width="2"/>
+<circle cy="-24" r="6" fill="white" stroke="#10293b" stroke-width="2"/>
+<text fill="#081e32" font-family="monospace" font-size="21" font-weight="bold" text-anchor="middle" y="7">2</text></g>
+<g transform="translate(312 148)" data-lamp="3">
+<circle r="20" fill="#10293b" stroke="#497180" stroke-width="2"/>
+<text fill="#a7c5d1" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle" y="6">3</text></g>
+<g transform="translate(66 230)" data-lamp="5">
+<circle r="20" fill="#10293b" stroke="#497180" stroke-width="2"/>
+<text fill="#a7c5d1" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle" y="6">5</text></g>
+<g transform="translate(148 230)" data-lamp="4">
+<circle r="31" stroke="#78f1cd" stroke-width="2" fill="#0b283d" stroke-opacity=".55"/>
+<circle r="26" fill="#78f1cd" stroke="#fff9ea" stroke-width="2"/>
+<circle cy="-24" r="6" fill="white" stroke="#10293b" stroke-width="2"/>
+<text fill="#081e32" font-family="monospace" font-size="21" font-weight="bold" text-anchor="middle" y="7">4</text></g>
+<g transform="translate(230 230)" data-lamp="6">
+<circle r="31" stroke="#78f1cd" stroke-width="2" fill="#0b283d" stroke-opacity=".55"/>
+<circle r="26" fill="#78f1cd" stroke="#fff9ea" stroke-width="2"/>
+<circle cy="-24" r="6" fill="white" stroke="#10293b" stroke-width="2"/>
+<text fill="#081e32" font-family="monospace" font-size="21" font-weight="bold" text-anchor="middle" y="7">6</text></g>
+<g transform="translate(312 230)" data-lamp="7">
+<circle r="20" fill="#10293b" stroke="#497180" stroke-width="2"/>
+<text fill="#a7c5d1" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle" y="6">7</text></g>
+<g transform="translate(66 312)" data-lamp="13">
+<circle r="20" fill="#10293b" stroke="#497180" stroke-width="2"/>
+<text fill="#a7c5d1" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle" y="6">13</text></g>
+<g transform="translate(148 312)" data-lamp="12">
+<circle r="20" fill="#10293b" stroke="#497180" stroke-width="2"/>
+<text fill="#a7c5d1" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle" y="6">12</text></g>
+<g transform="translate(230 312)" data-lamp="14">
+<circle r="20" fill="#10293b" stroke="#497180" stroke-width="2"/>
+<text fill="#a7c5d1" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle" y="6">14</text></g>
+<g transform="translate(312 312)" data-lamp="15">
+<circle r="20" fill="#10293b" stroke="#497180" stroke-width="2"/>
+<text fill="#a7c5d1" font-family="monospace" font-size="16" font-weight="bold" text-anchor="middle" y="6">15</text></g>
+</svg>

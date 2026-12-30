@@ -91,6 +91,14 @@ python -B -m atlas find CubeCover4.original_needs_four_iff --json
 
 目录支持中英文切换、查看归档后新增的声明、导出 [JSON](https://zycxfyh.github.io/math-public/catalog.json) 和 BibTeX。详见[使用说明](atlas/README.md)。[中文](overview.zh-CN.pdf)和[英文](overview.pdf)导读的页脚均标有对应的研究版本。
 
+### 第七盏灯
+
+2 和 4 号灯已经亮起青色。同色点亮矩形的三个角，第四个角会自己亮。**下一枚钉子插在哪，才能不碰 0 就让它亮？**
+
+<a href="atlas/lights/PLAY.zh-CN.md"><img src="atlas/lights/boards/start.svg" width="268" alt="青色钉在 2 和 4，方块的另外两个角是 0 和 6。点击进入 GitHub 版谜题。"></a>
+
+**[选 1](atlas/lights/PLAY.zh-CN.md#one)** · **[选 6](atlas/lights/PLAY.zh-CN.md#six)** · [自由挑战 18 题](https://zycxfyh.github.io/math-public/lights.zh.html) · [这些解怎样验证](atlas/lights/README.md#中文)
+
 **试着少用一个超平面。** 打开四维立方体实验的[掩码 `0357`](https://zycxfyh.github.io/math-public/cube.zh.html?mask=0357&mode=minimum)。Lean 原始证书用 3 个超平面，覆盖的顶点互不重叠。改用两个经过原点的超平面，也能精确覆盖同样的 7 个顶点。网页补充计算比较了所有顶点集在这两种规则下的最小值。[查看方法和数据](atlas/COVERS.md)
 
 [在 GitHub 旋转查看 0357 模型](atlas/figures/cube-0357.stl)，或[在三维视图里选择顶点](https://zycxfyh.github.io/math-public/cube.zh.html?mask=0357&mode=minimum&view=3d)。两个截集各有 3 颗独有的大球，共用的原点用方块表示。改变顶点集后可以导出自己的 STL 模型。

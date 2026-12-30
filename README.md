@@ -129,6 +129,15 @@ version-specific BibTeX and [changes since batch01](history.md).
 The printable [English](overview.pdf) and [Chinese](overview.zh-CN.pdf)
 guides show their research revision in the footer.
 
+### The Seventh Light
+
+Two mint pins are on lamps 2 and 4. Three corners of a rectangle light the fourth.
+**Which pin would turn on 0 without touching it?**
+
+<a href="atlas/lights/PLAY.md"><img src="atlas/lights/boards/start.svg" width="268" alt="Mint pins at 2 and 4, with 0 and 6 at the other corners of a square. Open the GitHub puzzle."></a>
+
+**[Pin 1](atlas/lights/PLAY.md#one)** · **[Pin 6](atlas/lights/PLAY.md#six)** · [Play all 18 puzzles](https://zycxfyh.github.io/math-public/lights.html) · [How each solution is checked](atlas/lights/README.md)
+
 **Try a shorter cover.** Open [mask `0357`](https://zycxfyh.github.io/math-public/cube.html?mask=0357&mode=minimum) in the
 four-cube experiment. The Lean row uses three disjoint traces. Two
 planes through the origin give the same seven vertices. The supplemental

@@ -99,11 +99,20 @@ class PublishedCatalogue(unittest.TestCase):
 
     def test_site_targets(self):
         pages, links = build.check_pages(self.files)
-        roots = ("index", "overview", "updates", "verification", "reader", "experiments", "echo", "film", "detective", "beyond")
+        roots = ("index", "overview", "updates", "verification", "reader", "experiments", "echo", "film", "detective", "beyond", "lights")
         self.assertEqual(pages, (len(self.families) + len(roots) + len(view.LABS)) * 2)
         for name in roots:
             for suffix in (".html", ".zh.html"):
                 self.assertIn(name + suffix, self.files)
+        lighting = data.git("log", "-1", "--format=%H", "--", "atlas/lights")
+        for suffix in (".html", ".zh.html"):
+            game = self.files["lights" + suffix]
+            for name in ("puzzle.py", "SeventhLight.lean", "server.py", "README.md"):
+                self.assertIn(view.blob(lighting, "atlas/lights/" + name), game)
+            for name in ("experiments", "cube"):
+                self.assertIn('href="lights' + suffix + '"', self.files[name + suffix])
+        self.assertEqual(self.files["SeventhLight.lean.txt"], (data.HERE / "lights/SeventhLight.lean").read_bytes())
+        self.assertEqual(self.files["seventh-light.svg"], (data.HERE / "lights/boards/start.svg").read_bytes())
         companion = data.git("log", "-1", "--format=%H", "--", "atlas/echo")
         for suffix in (".html", ".zh.html"):
             for page, source in [("beyond", "Horizon.lean"), ("film", "film.js"), ("detective", "dials.py")]:

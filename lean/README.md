@@ -43,6 +43,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p111-forbidden-sum-matching`](p111-forbidden-sum-matching/) | 4.35.0 | [Two-torsion forbidden-sum matching proximity](../lean/p111-forbidden-sum-matching/README.md) |
 | [`p058-multipartite-paired-paths`](p058-multipartite-paired-paths/) | 4.35.0 | [Prescribed spanning path covers](../lean/p058-multipartite-paired-paths/README.md) |
 | [`p074-claw-seed-bound`](p074-claw-seed-bound/) | 4.35.0 | [Claw-free K6 seed](../lean/p074-claw-seed-bound/README.md) |
+| [`p088-tree-host-minor-packing`](p088-tree-host-minor-packing/) | 4.35.0 | [Finite tree-host far-apart minor packing](../lean/p088-tree-host-minor-packing/README.md) |
 | [`nci-height3`](nci-height3/) | 4.35.0 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`nci-height4`](nci-height4/) | 4.35.0 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`zelinsky-nine-prime`](zelinsky-nine-prime/) | 4.35.0 | [Zelinsky’s nine-prime cases](../preprints/zelinsky-nine-prime/README.md) |
@@ -80,6 +81,12 @@ Three inequalities characterize disjoint spanning paths with prescribed pairs of
 At least 55 vertices and minimum degree three force a six-clique when the graph has no induced claw or induced pair of disjoint triangles. This reproves a structural step of Liao’s argument. Sharpness and the flow theorem remain outside its scope.
 
 [`P074.order_ge55_has_k6`](../lean/p074-claw-seed-bound/P074BoundaryTerminal.lean#L216)
+
+### [Finite tree-host far-apart minor packing](../lean/p088-tree-host-minor-packing/README.md)
+
+For a finite tree host and a finite connected pattern H, either k native H-minor models are pairwise strictly farther than d, or fewer than k centers of radius ceil(d/2) hit every such model. Only tree hosts and connected patterns are asserted. Every native branch-set model is quantified; the general planar problem and radius optimality are not claimed.
+
+[`P088.tree_host_minor_alternative`](../lean/p088-tree-host-minor-packing/P088MinorOriginal.lean#L49)
 
 ### [Exact symmetric generating diameter of SL(2,F3)](../lean/p042-sl23-diameter/README.md)
 

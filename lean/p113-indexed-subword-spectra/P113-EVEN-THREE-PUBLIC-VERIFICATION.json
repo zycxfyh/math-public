@@ -1,0 +1,41 @@
+{
+  "scope": "Actual original constant-free B_h terms: for h≥3, even r≥8, no order-three global modular symmetry (every positive original N, native statement under its own convention). This extends the order-three obstruction to r8,10,12 and higher even arities using six explicit comparison rows, prior eventual result. No odd9/11/13 or full higher-order exclusion.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+  },
+  "source_archive_sha256": "8f4fffd19bf7300d74f6a585a3a68bb2e296b450ebc49ddb0b2d07801805db65",
+  "full_archive_sha256": "e0c595572017ddef1985e3828473f610d01c10e0984c6c0e79b05314db7b7be9",
+  "original_receipt_sha256": "16c67be3e4fe2492c778cf742d81b336c78a6b4f4c8b17ca770a8e0629c27637",
+  "original_scope_sha256": "2995fe5eb48ecb491425e7cd5eb1b0ab78cd69cfeac1a85bb552dcaaaf06df44",
+  "accepted_sources": [
+    {
+      "module": "P113GlobalThreeEven",
+      "source_sha256": "8e3dc26fdf9e945919c3261a6762b9c6d57a6aba2779bedc076e5b6373ce9ec6"
+    },
+    {
+      "module": "IndependentP113EvenThreeFresh",
+      "source_sha256": "9a380211babfdb22f065e68541aa18b028fb25b1bd2ad8232d5611ea210fed7d"
+    }
+  ],
+  "accepted_module_count": 2,
+  "total_axiom_reports": 14,
+  "fresh_axiom_reports": 8,
+  "unique_catalogued_declarations": 8,
+  "prior_reused_source_object_members": 22,
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "negative_controls": [
+    {
+      "status": "rejected_exit1_no_object",
+      "log_sha256": "4168c08dcaa9784a5c4c382733f163fcb98f069279e5838a0f14a72c2a32784e"
+    }
+  ],
+  "fresh_log_sha256": "338347431807d61ef06dd9d692c2f2757e8ed2e6dc6413cc2e9dc084c306a6be",
+  "terminal_declarations": [
+    "P113Ternary.original_order3_even"
+  ],
+  "public_clean_replay": "not-established"
+}

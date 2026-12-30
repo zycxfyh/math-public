@@ -1,0 +1,42 @@
+{
+  "scope": "At arity7 and N≥36 the middle projection is genuinely order-three globally modular symmetric for original B_h, any h, using finite indexed-deck middle-letter recovery and arbitrary alphabet map. First projection is not globally symmetric for any N over a nontrivial decidable alphabet; distinct words with equal indexed decks demonstrate the limitation. No universal sharp onset, no result for N<36, no odd9/11/13 classification or main CSP Question1.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+  },
+  "source_archive_sha256": "b8e56d2a851ed0a804efbec41b4b574c210dad35dfbb1d2946e00ee038156285",
+  "full_archive_sha256": "c80e850da3d0b9d42e1703a1d85ba24b5d807c582cc82d5c26a496d195057350",
+  "original_receipt_sha256": "ffb0329d5dca765e7486ca5e82e08a209d52f7139ade3ff50478fbfe8b2003b6",
+  "original_scope_sha256": "6e637f8832ab2b1e7e7a1d90889486a0d1bbe347a47551bb22d75e824dac9aab",
+  "accepted_sources": [
+    {
+      "module": "P113GlobalThreeSeven",
+      "source_sha256": "2e7ea4d82e7eb162553e25b2f4084c48ad3754248ba5cf739aadcd52cd0d0028"
+    },
+    {
+      "module": "IndependentP113SevenFresh",
+      "source_sha256": "09026e88f6532f7578f58c38a31a214006be1753c83e508972346272b938b9df"
+    }
+  ],
+  "accepted_module_count": 2,
+  "total_axiom_reports": 18,
+  "fresh_axiom_reports": 13,
+  "unique_catalogued_declarations": 13,
+  "prior_reused_source_object_members": 20,
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "negative_controls": [
+    {
+      "status": "rejected_exit1_no_object",
+      "log_sha256": "a62a677c4077d3a0b48165cd8dbb846808406ee51e8701894a7dcd2dd47b8244"
+    }
+  ],
+  "fresh_log_sha256": "9b6722764d6bbe5cd476bb6fe5a6b21b6665cb6edfc0b69afc3ea8402b323915",
+  "terminal_declarations": [
+    "P113Ternary.original_order3_middle_seven",
+    "P113Ternary.first_projection_not_global_seven"
+  ],
+  "public_clean_replay": "not-established"
+}

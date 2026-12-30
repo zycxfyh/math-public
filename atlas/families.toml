@@ -298,3 +298,12 @@ limit = "For a complete normed additive commutative lattice group with solid nor
 limit_zh = "不是一般序连续推出 KB、完整 JB 分类或原问题7.3全解；现有构造与 Levi 结论注明先行。"
 lead = "P105.standard_regular_seq_iff_KB"
 sources = ["2612.38015v1", "2204.13688v2", "2409.19768v1"]
+
+[p113-indexed-subword-spectra]
+zh = "索引子词谱与原始项对称性"
+summary = "Exact binary indexed-subword low-order length spectra and divisibility, ternary support parity, and effective original constant-free term arity/modulus symmetry results including the exact order-two spectrum."
+summary_zh = "精确二值低阶索引子词长度谱与整除、三值支撑奇偶性，以及原始无常量项的阶数、元数和模数对称结果。"
+limit = "Third order fails for even arity at least eight and all arity at least fourteen for height at least three; arity seven middle projection succeeds for modulus at least 36. No odd9/11/13 or full CSP Question1/general order spectrum."
+limit_zh = "高度至少三时三阶对称在偶数元数至少八及全部至少十四时失败；元数七中间投影在模数至少36时可行。不声称奇数9/11/13、完整阶谱或CSP原问题一。"
+lead = "P113Ternary.original_global_order_two_exact"
+sources = ["2612.39321v2"]

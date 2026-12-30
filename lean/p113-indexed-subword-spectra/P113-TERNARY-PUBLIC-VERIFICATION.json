@@ -1,0 +1,53 @@
+{
+  "scope": "For arbitrary integer coefficients f, an indexed third-order exact ternary deck symmetric under the specified flip at every length-r word, with occupied support sums divisible by eight, forces the total coefficient sum even when r≥14. Native separate r14/r15 and period-four reduction for r≥16. This is a support-observation linear implication, not an arbitrary vanishing statement, complete term bridge (separate scope), sharp onset or full CSP result. Prior Zhuk A.10/A.11.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+  },
+  "source_archive_sha256": "de190758d329b53a4e4486008e7f06ab58cebc2df95b404a358649d7c1ec57cb",
+  "full_archive_sha256": "2003647ee3695c6ff1ef764cf9fd14a95613541114f4377a7f292cd7e10924fb",
+  "original_receipt_sha256": "387eaa50e2c007ab1d70755d2826f2cbd650166bb4a0b8f7577632e979b0e398",
+  "original_scope_sha256": "75c4f6ed37cecff99bb5755226c67636ac4abf4d0fcf4de3fbbc54084761c8ae",
+  "accepted_sources": [
+    {
+      "module": "IndependentP113TernaryFresh",
+      "source_sha256": "d3f7a3c59cb7e82b143de2349759512c2738eb4e6bb862149047965d917ab416"
+    },
+    {
+      "module": "P113TernaryAudit",
+      "source_sha256": "31eed7a005af88a86fb05793c15c36cb30ec1a07690fcb46c6b0aa30c500c074"
+    },
+    {
+      "module": "P113TernaryDeck",
+      "source_sha256": "427155050fad8fc6e8d8df50952674e3a0a6002e9efad7cf18f2dcf73bd9632b"
+    },
+    {
+      "module": "P113TernaryUpper",
+      "source_sha256": "73d324ad0de9b865ebede237a09fce84d2c6c36a38d44afdea4256783d87f1bd"
+    },
+    {
+      "module": "P113TernaryWindows",
+      "source_sha256": "f4e54180ccb6b1a846c36c9aaaa6ce4100578a5a57ac8746c15e91829997a0b9"
+    }
+  ],
+  "accepted_module_count": 5,
+  "total_axiom_reports": 25,
+  "fresh_axiom_reports": 12,
+  "unique_catalogued_declarations": 12,
+  "prior_reused_source_object_members": 0,
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "negative_controls": [
+    {
+      "status": "rejected_exit1_no_object",
+      "log_sha256": "561ac98adf54bb88a8fb3675a2470c0626b88a882cae5e38f8257af9725279be"
+    }
+  ],
+  "fresh_log_sha256": "56789580e44149fcfdc9d8afd0a53e6c180421d3370b9ea9f5c22192064aef0e",
+  "terminal_declarations": [
+    "P113Ternary.native_observation_even"
+  ],
+  "public_clean_replay": "not-established"
+}

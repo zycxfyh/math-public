@@ -453,6 +453,14 @@ sources:
   location: Theorem 2.1; prior sequence-net regularity/Levi.
   relationship: background
   author_endorsement: not-contacted
+- title: Universal algorithms for the Constraint Satisfaction Problem
+  authors:
+  - Dmitriy Zhuk
+  id: https://arxiv.org/abs/2612.39321v2
+  location: Section2.2, Appendix A.3.1–3.3, A.8(1)–(3), A.9–A.11; exact binary/ternary indexed-deck and original term symmetry,
+    small orders and specified arities. Main CSP Question1 remains outside scope.
+  relationship: adapts
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -10510,6 +10518,526 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+    sorry_count: 0
+  - declaration: P113Binary.occ_native
+    file: p113-indexed-subword-spectra/P113BinaryDeck.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Binary.sym_native_iff
+    file: p113-indexed-subword-spectra/P113BinaryDeck.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Binary.even_choose_succ
+    file: p113-indexed-subword-spectra/P113BinaryDeck.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Binary.sym_append
+    file: p113-indexed-subword-spectra/P113BinaryConcat.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Binary.sym_double
+    file: p113-indexed-subword-spectra/P113BinaryConcat.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Binary.tm_symmetric
+    file: p113-indexed-subword-spectra/P113BinaryConcat.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Binary.power_dvd_len
+    file: p113-indexed-subword-spectra/P113BinaryParity.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Binary.word12_sym
+    file: p113-indexed-subword-spectra/P113BinarySpectrum.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Binary.unattainable_four
+    file: p113-indexed-subword-spectra/P113BinarySpectrum.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Binary.length_spectrum_one
+    file: p113-indexed-subword-spectra/P113BinarySpectrum.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Binary.length_spectrum_two
+    file: p113-indexed-subword-spectra/P113BinarySpectrum.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Binary.length_spectrum_three
+    file: p113-indexed-subword-spectra/P113BinarySpectrum.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Binary.native_spectrum_three
+    file: p113-indexed-subword-spectra/P113BinaryAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Binary.native_power_necessary
+    file: p113-indexed-subword-spectra/P113BinaryAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.sym_padLeft
+    file: p113-indexed-subword-spectra/P113TernaryDeck.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.sym_padRight
+    file: p113-indexed-subword-spectra/P113TernaryDeck.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.t10_sym
+    file: p113-indexed-subword-spectra/P113TernaryDeck.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.t15_sym
+    file: p113-indexed-subword-spectra/P113TernaryDeck.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.observed_blocks
+    file: p113-indexed-subword-spectra/P113TernaryWindows.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.four_period
+    file: p113-indexed-subword-spectra/P113TernaryWindows.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.small14
+    file: p113-indexed-subword-spectra/P113TernaryUpper.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.small15
+    file: p113-indexed-subword-spectra/P113TernaryUpper.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.normalized_observation_even
+    file: p113-indexed-subword-spectra/P113TernaryUpper.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.native_observation_even
+    file: p113-indexed-subword-spectra/P113TernaryUpper.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.occ_native
+    file: p113-indexed-subword-spectra/P113TernaryDeck.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.sym_native_iff
+    file: p113-indexed-subword-spectra/P113TernaryDeck.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113ModTwoTriple.maltsev_triple_good_modulus
+    file: p113-indexed-subword-spectra/P113ModTwoTriple.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113ModTwoTriple.maltsev_triple_mod_two
+    file: p113-indexed-subword-spectra/P113ModTwoTriple.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113ModTwoTriple.triple_perm
+    file: p113-indexed-subword-spectra/P113ModTwoTriple.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.OriginalBh.fixed_iff
+    file: p113-indexed-subword-spectra/P113OriginalBh.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.OriginalBh.maltsev_left
+    file: p113-indexed-subword-spectra/P113OriginalBh.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.OriginalBh.maltsev_right
+    file: p113-indexed-subword-spectra/P113OriginalBh.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.OriginalBh.nu_eq_height
+    file: p113-indexed-subword-spectra/P113OriginalBh.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.OriginalBh.sigma_commutes
+    file: p113-indexed-subword-spectra/P113OriginalBh.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.basic_global_three
+    file: p113-indexed-subword-spectra/P113GlobalTwoExact.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.bh3_distinct_letters
+    file: p113-indexed-subword-spectra/P113OriginalArity.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.bh3_projection_control
+    file: p113-indexed-subword-spectra/P113OriginalArity.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.bool_mod_two_trade
+    file: p113-indexed-subword-spectra/P113GlobalTwoExactAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.five_extra_observation
+    file: p113-indexed-subword-spectra/P113GlobalOrderTwo.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.five_global_total_even
+    file: p113-indexed-subword-spectra/P113GlobalOrderTwo.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.five_linear_counter
+    file: p113-indexed-subword-spectra/P113SmallArityAudit.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.five_total_odd
+    file: p113-indexed-subword-spectra/P113SmallArityAudit.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: P113Ternary.no_order1_term
+    file: p113-indexed-subword-spectra/P113TermBridge.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.no_order2_term
+    file: p113-indexed-subword-spectra/P113TermBridge.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.no_order2_term_five
+    file: p113-indexed-subword-spectra/P113GlobalOrderTwo.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.no_order3_term
+    file: p113-indexed-subword-spectra/P113TermBridge.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.no_three_mod_three
+    file: p113-indexed-subword-spectra/P113GlobalTwoExact.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.observations_from_global
+    file: p113-indexed-subword-spectra/P113TermBridge.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.order_one_total_even
+    file: p113-indexed-subword-spectra/P113SmallArity.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.order_two_four_even
+    file: p113-indexed-subword-spectra/P113SmallArity.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.order_two_total_even
+    file: p113-indexed-subword-spectra/P113SmallArity.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.original_global_order_two_exact
+    file: p113-indexed-subword-spectra/P113GlobalTwoExact.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.original_order1
+    file: p113-indexed-subword-spectra/P113OriginalArity.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.original_order2
+    file: p113-indexed-subword-spectra/P113OriginalArity.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.original_order2_onset_four
+    file: p113-indexed-subword-spectra/P113GlobalOrderTwo.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.original_order3
+    file: p113-indexed-subword-spectra/P113OriginalArity.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.sym_deck_map
+    file: p113-indexed-subword-spectra/P113TermBridge.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.trade_deck_perm
+    file: p113-indexed-subword-spectra/P113GlobalOrderTwo.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.Tm.coeff_sum
+    file: p113-indexed-subword-spectra/P113TermCoefficients.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.trialD8_deck
+    file: p113-indexed-subword-spectra/P113GlobalThreeEven.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.trialD70_deck
+    file: p113-indexed-subword-spectra/P113GlobalThreeEven.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.trialD72_deck
+    file: p113-indexed-subword-spectra/P113GlobalThreeEven.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.global_three_comparison
+    file: p113-indexed-subword-spectra/P113GlobalThreeEven.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.no_order3_ten
+    file: p113-indexed-subword-spectra/P113GlobalThreeEven.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.original_order3_even
+    file: p113-indexed-subword-spectra/P113GlobalThreeEven.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.no_order3_eight
+    file: p113-indexed-subword-spectra/P113GlobalThreeEven.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.no_order3_twelve
+    file: p113-indexed-subword-spectra/P113GlobalThreeEven.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.sevenGuess_correct
+    file: p113-indexed-subword-spectra/P113GlobalThreeSeven.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: P113Ternary.seven_middle_of_mod
+    file: p113-indexed-subword-spectra/P113GlobalThreeSeven.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.original_order3_middle_seven
+    file: p113-indexed-subword-spectra/P113GlobalThreeSeven.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.seven_trade_perm
+    file: p113-indexed-subword-spectra/P113GlobalThreeSeven.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.first_projection_not_global_seven
+    file: p113-indexed-subword-spectra/P113GlobalThreeSeven.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.sevenGuess_false
+    file: p113-indexed-subword-spectra/P113GlobalThreeSeven.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: P113Ternary.sevenGuess_true
+    file: p113-indexed-subword-spectra/P113GlobalThreeSeven.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: P113Ternary.sevenSignature_of_perm
+    file: p113-indexed-subword-spectra/P113GlobalThreeSeven.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.seven_of_length
+    file: p113-indexed-subword-spectra/P113GlobalThreeSeven.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: P113Ternary.seven_count_bound
+    file: p113-indexed-subword-spectra/P113GlobalThreeSeven.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.seven_perm_of_mod
+    file: p113-indexed-subword-spectra/P113GlobalThreeSeven.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.middle_projection_global_seven
+    file: p113-indexed-subword-spectra/P113GlobalThreeSeven.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P113Ternary.seven_trade_distinct
+    file: p113-indexed-subword-spectra/P113GlobalThreeSeven.lean
+    axioms: []
     sorry_count: 0
 review:
   status: agent-reviewed

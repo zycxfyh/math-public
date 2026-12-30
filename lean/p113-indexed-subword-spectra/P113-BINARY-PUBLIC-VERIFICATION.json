@@ -1,0 +1,58 @@
+{
+  "scope": "For actual indexed binary subword decks using List.sublistsLen/count, native length spectra at orders one, two and three: for order three exactly n=0 or n=4r with r≥2, and for any k with 2^r≤k length divisible by 2^(r+1). Exact length-four exclusion and length12 witness; no dedup of equal subwords. Prior Zhuk Appendix A.3.2/A.9 and Thue–Morse concatenation credited. Not a full higher-order spectrum or original CSP Question1.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+  },
+  "source_archive_sha256": "e09b66b180c9040d545c653d6760ed2228be8e7611d6a379e9a40b188574a1db",
+  "full_archive_sha256": "561449ae31c0f6d6d07b4648311fcfbc6333b4c8acf8b1dc68fd7d6dd02ee944",
+  "original_receipt_sha256": "1c57c98637ff8645d4e7e8fd656234a3173fddf711c192e13acdbb6f41fad3dd",
+  "original_scope_sha256": "71676b6fdab6ed47d2e2ba5742194c37b82c061e5e47413765180bb6982da855",
+  "accepted_sources": [
+    {
+      "module": "P113BinaryAudit",
+      "source_sha256": "efcfa22b07bce8738011d82e9dfb3b364bbbe2ef778c0798a3521911be6cdb60"
+    },
+    {
+      "module": "P113BinaryConcat",
+      "source_sha256": "ad2f7cbcf682fb0431984a4d851d2cbef67e0d9574bdf07bfa4d9ce27665e79e"
+    },
+    {
+      "module": "P113BinaryDeck",
+      "source_sha256": "e333feaa9ab8fbcdb96ce803c2d7a3c17aae134aa4690ca9ac9acc79c830f1e4"
+    },
+    {
+      "module": "P113BinaryParity",
+      "source_sha256": "5630984d613039b4bf8e640ed3c8ed7a86b4b0da27e9005fd5e0d0eb5c7650bd"
+    },
+    {
+      "module": "P113BinarySpectrum",
+      "source_sha256": "44522e918ff7dad4605a75719dc65e71529799a4bfe1a4550fc8ba39fbc1edf8"
+    },
+    {
+      "module": "IndependentP113BinaryFresh",
+      "source_sha256": "f3e8551b1256bb36fef0c3945d32a1c217aac90b2e8eeeb3d04a6c4bea814da9"
+    }
+  ],
+  "accepted_module_count": 6,
+  "total_axiom_reports": 28,
+  "fresh_axiom_reports": 14,
+  "unique_catalogued_declarations": 14,
+  "prior_reused_source_object_members": 0,
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "negative_controls": [
+    {
+      "status": "rejected_exit1_no_object",
+      "log_sha256": "dc8022b44492a0f0c66e467d86025073c0a1901d8fbe4114d693c9a2720e7bca"
+    }
+  ],
+  "fresh_log_sha256": "988754ffcdd494139486200c07bed644d2c22fcfc1b9d2196aaffd7f65b3d65b",
+  "terminal_declarations": [
+    "P113Binary.native_spectrum_three",
+    "P113Binary.native_power_necessary"
+  ],
+  "public_clean_replay": "not-established"
+}

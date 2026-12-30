@@ -67,3 +67,45 @@ class ClockCensus(unittest.TestCase):
             dials.plan(25, True)
         with self.assertRaises(ValueError):
             dials.plan(25, 3)
+
+    def test_first_uniform_length(self):
+        self.assertEqual(next(k for k in range(1, 29) if dials.sweep(k)["solved"] == 22), 17)
+        for k in range(18):
+            counts = [dials.returns(51, (1, a), k) for a in (16, 18)]
+            if k == 17:
+                self.assertEqual(counts, [87380, 87382])
+            else:
+                self.assertEqual(counts[0], counts[1])
+        for ks in [(7,), (17,), (6, 5)]:
+            record = dials.sweep(*ks)
+            result = dials.verify(json.dumps(record))
+            self.assertEqual(result["solved"], record["solved"])
+            self.assertEqual(result["tested"], 22)
+            self.assertTrue(result["replay"]["zh"].endswith("#sweep"))
+            record["scores"][0]["groups"] += 1
+            with self.assertRaises(ValueError):
+                dials.verify(json.dumps(record))
+
+    def test_first_difference(self):
+        for cap, m in [(0, 7), (6, 7), (7, 13), (17, 19), (18, 19), (19, 25), (126, 127)]:
+            row = dials.horizon(cap)
+            self.assertEqual(row["splitAt"], m)
+            self.assertEqual(row["jumps"], [[1, m-1], [1, m+1]])
+            self.assertEqual(row["n"], 3*m)
+            self.assertEqual(row["splitCounts"], [str(2*sum(math.comb(m, j) for j in range(i, m+1, 3)))
+                                                  for i in (1, 2)])
+            self.assertEqual(len(row["tiedCounts"]), m)
+            result = dials.verify(json.dumps(row))
+            self.assertTrue(result["replay"]["en"].endswith(f"limit={cap}&at={m}#horizon"))
+            row["splitCounts"].reverse()
+            with self.assertRaises(ValueError):
+                dials.verify(json.dumps(row))
+        self.assertEqual(dials.horizon(17)["tiedCounts"][-1], "4248512840")
+        for cap in [-1, True, 127, "17", 1.0]:
+            with self.assertRaises(ValueError):
+                dials.horizon(cap)
+        for bad in [dict(dials.horizon(0), limit=False), dict(dials.horizon(17), n=57.0),
+                    dict(dials.sweep(7), solved=True), dict(dials.sweep(7), steps="7"),
+                    dict(dials.sweep(7), schema="foreign"), dict(dials.sweep(7), extra=1)]:
+            with self.assertRaises(ValueError):
+                dials.verify(json.dumps(bad))

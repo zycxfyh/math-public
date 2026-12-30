@@ -167,6 +167,7 @@
     size.value=n;ask.value=first;extra.value=second;
     for(const o of extra.options)o.disabled=Number(o.value)===first;
     record=probe(n,second?[first,second]:[first]);
+    $("#test-sizes").href="beyond"+(UI.zh?".zh.html":".html")+"?k="+first+(second?"&l="+second:"")+"#sweep";
     description();
     updateBar();
     groupList();

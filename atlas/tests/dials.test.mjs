@@ -77,3 +77,35 @@ test('Python binomial counts agree with every JavaScript entry and both optimize
     assert.deepEqual(optimal,[plan(n,1).steps,plan(n,2).steps]);
   }
 });
+
+test('All 406 cross-size tests and 127 counterexamples agree with independent binomial sums',()=>{
+  const {sweep,horizon,piles}=ClockDetective;
+  const src=[
+    'import json',
+    'from atlas.echo.dials import candidates, sweep, horizon',
+    'print(json.dumps([[sweep(*ks) for ks in candidates(2)],',
+    '   [horizon(i) for i in range(127)]]))'
+  ].join('\n');
+  const exe=process.env.ATLAS_PYTHON || (process.platform==='win32'?'python':'python3');
+  const r=spawnSync(exe,['-B','-c',src],{cwd:root,encoding:'utf8',windowsHide:true,maxBuffer:8000000});
+  assert.equal(r.status,0,r.stderr||String(r.error));
+  const [scores,examples]=JSON.parse(r.stdout);
+  assert.equal(scores.length,406);
+  for(const row of scores) assert.deepEqual(sweep(row.steps),row);
+  assert.equal(examples.length,127);
+  const bins=piles(127);
+  for(const [k,[a,b,c]] of bins.entries()) {
+    assert.equal(a+b+c,2n**BigInt(k));
+    assert.equal(b-c,[0n,1n,1n,0n,-1n,-1n][k%6]);
+  }
+  for(const [limit,expected] of examples.entries()) {
+    const row=horizon(limit),m=row.splitAt;
+    assert.deepEqual(row,expected);
+    assert.ok(m>limit && m%6===1 && m>=7 && (m===7 || m-6<=limit));
+    assert.deepEqual(row.splitCounts,bins[m].slice(1).map(x=>String(2n*x)));
+    assert.equal(row.tiedCounts.length,m);
+  }
+  for(const bad of [-1,127,1.5,null,true,'7',NaN,Infinity]) assert.throws(()=>horizon(bad));
+  for(const bad of [-1,128,false,'6']) assert.throws(()=>piles(bad));
+  for(const bad of [[7,7],[0],[29],[true,17],[],null]) assert.throws(()=>sweep(bad));
+});

@@ -81,7 +81,8 @@ def page(site):
 <button class="dt-try" data-case="45,9,10">{t("45 marks · try 9 and 10", "45 格，试问 9 和 10 步")}</button>
 <button id="share">{icon("copy")}{t("Copy link", "复制链接")}</button>
 <button id="download">{icon("download")}JSON</button>
-</div><p role="status" id="copied"></p></section>
+</div><p role="status" id="copied"></p>
+<p><a class="textlink" id="test-sizes" href="beyond{end}">{t("Test these lengths on all 22 sizes", "用这套问法挑战全部 22 种尺寸")}{icon("arrow")}</a></p></section>
 <details class="dt-fold needs-js" id="answers"><summary>{t("Look inside every group", "拆开每一组，看所有钟面的回答")}{icon("down")}</summary>
 <p>{t("Two jump sets in the same answer group may still give different answers at another length. Each row represents one graph up to renaming. Expand it for an explicit renaming of each jump set.", "这一次报出相同数字的两只钟，换个步数可能就能区分。下面一行是一种图。展开每一行，可以看哪些步长组合只差一次重新编号。")}</p>
 <div id="groups"></div></details>
@@ -112,6 +113,7 @@ def ending(t, end, ref):
 <p>{t("At 25 marks, (1, 7) and (1, 10) both answer 140 at length 7. At length 5 their answers are 0 and 2. One question needs length 9 to identify all eight types. Ask for 5 and 6 together and the longest walk drops to 6.", "25 格时，步长 (1, 7) 与 (1, 10) 的钟在第七步都报 140，第五步却报 0 和 2。若只问一次，认全八类最短要九步。同时问五步和六步，最长就只需六步。")}</p>
 <p>{t("The score is the largest length asked. Two questions are chosen in advance. We try lengths 1–28 in order of increasing score, preferring fewer questions and then a smaller first length. This measures the longest walk needed, not the total or the time to compute it.", "评分只看问题里的最大步数。两个问题须事先选好。搜索 1 到 28 步，先让最大步数尽量小，再优先少提问，最后选较小的首个步数。这项指标只衡量最长走法，另算总步数或计算用时会改变问题。")}</p>
 <p><strong>{t("Try to beat a fixed strategy.", "试试挑战固定策略。")}</strong> {t("Of these 22 known sizes, asking for 7 works on 10. Asking for 17 works separately on every size. Allowing a second question reduces the best maximum length at 11 sizes. The 2,596 pairs include disconnected examples. This finite computation is separate from the paper and from the Lean proof for two specific recurrences.", "22 种尺寸中，固定问七步在 10 种尺寸上成功。已知格数后，固定问十七步在每种尺寸上都能认全。容许多问一次，11 种尺寸能再缩短最长步数。2,596 种步长组合含不连通的例子。这是另外的有限计算，与论文及两只特定钟的 Lean 递推证明分开。")}</p>
+<p><a href="beyond{end}?k=17#sweep">{t("Can a perfect score survive a larger clock?", "全对的问法，遇上更大的钟还管用吗？")}{icon("arrow")}</a></p>
 {census(t, end)}
 </section>
 <details class="dt-fold" id="tools"><summary>{t("Run the checker or an agent", "自己复算，或让智能体挑战")}{icon("down")}</summary>

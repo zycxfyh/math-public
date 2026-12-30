@@ -129,12 +129,13 @@ def outlast_clocks(limit: Annotated[int, Field(strict=True, ge=0, le=126)]) -> d
     The record includes every tied count and the first different counts.
     This instance generator checks integers. It does not run Lean.
     """
-    return {"record": dials.horizon(limit), "command": dials.horizon_command(limit)}
+    return {"record": dials.horizon(limit), "command": dials.horizon_command(limit),
+            "replay": dials.replay("horizon", limit=limit)}
 
 
 @app.tool(structured_output=True, annotations=read_only)
 def verify_clocks(receipt: Annotated[str, Field(strict=True, max_length=32768)]) -> dict[str, object]:
-    """Recompute clock-detective/v1 or clock-horizon/v1 from JSON text. A valid
+    """Check a clock-detective, clock-sweep or clock-horizon v1 JSON record. A valid
     record may describe a failing question. Never pass a file path.
     """
     try:

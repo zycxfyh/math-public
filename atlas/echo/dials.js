@@ -102,7 +102,18 @@
       const rows=family(n);
       return {n,groups:buckets(rows,ks).size,classes:rows.length};
     });
-    return {steps:ks,tested:scores.length,solved:scores.filter(s=>s.groups===s.classes).length,scores};
+    return {schema:"clock-sweep/v1",steps:ks,tested:scores.length,solved:scores.filter(s=>s.groups===s.classes).length,scores};
+  }
+
+  // A long jump either occupies the new position or leaves it unused.
+  function piles(m) {
+    if(!Number.isInteger(m)||m<0||m>127)throw new RangeError("positions outside 0..127");
+    const rows=[[1n,0n,0n]];
+    while(rows.length<=m) {
+      const [a,b,c]=rows.at(-1);
+      rows.push([a+c,b+a,c+b]);
+    }
+    return rows;
   }
 
   function horizon(limit) {
@@ -113,5 +124,5 @@
     return {schema:"clock-horizon/v1",limit,n,jumps,tiedCounts:u.slice(0,m).map(String),splitAt:m,
       splitCounts:[String(u[m]),String(v[m])],scope:"ClockHorizon.different_clocks"};
   }
-  globalThis.ClockDetective = {LIMIT,SIZES,family,questions,relabel,powers,buckets,probe,plan,sweep,horizon};
+  globalThis.ClockDetective = {LIMIT,SIZES,family,questions,relabel,powers,buckets,probe,plan,sweep,horizon,piles};
 })();

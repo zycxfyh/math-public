@@ -62,7 +62,7 @@ def page(site):
 <noscript><p>{t("Use the transcript below or enable JavaScript to watch.", "可直接阅读下方文字版。启用脚本可观看短片。")}</p></noscript>
 <div class="fm-screen needs-js" id="screen">
 <canvas id="movie" width="1600" height="900" role="img" aria-label="{t('Animated graphs, signs and the reflection of a walk. Transcript below.', '钟面、符号和走法翻折动画。下方有完整文字版。')}"></canvas>
-<div class="fm-control"><button type="button" id="play">{t("Play", "播放")}</button>
+<div class="fm-control"><button type="button" aria-pressed="false" id="play">{t("Play", "播放")}</button>
 <label class="sr" for="seek">{t("Time in seconds", "时间，单位秒")}</label>
 <input type="range" min="0" max="96" step="0.1" value="0" id="seek">
 <span id="elapsed"></span>

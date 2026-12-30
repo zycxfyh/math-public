@@ -51,9 +51,14 @@ async def test_stdio():
         win = await run("probe_clocks", n=25, k=plan["steps"][0], second=plan["steps"][1])
         assert (await run("verify_clocks", receipt=json.dumps(win["record"])))["separates"]
         assert (await run("sweep_clocks", k=7))["solved"] == 10
-        assert (await run("sweep_clocks", k=17))["solved"] == 22
+        sweep = await run("sweep_clocks", k=17)
+        assert sweep["solved"] == 22
+        check = await run("verify_clocks", receipt=json.dumps(sweep))
+        assert check["valid"] and check["replay"]["zh"].endswith("k=17#sweep")
+        sweep["scores"].pop()
         beyond = await run("outlast_clocks", limit=17)
         assert beyond["record"]["splitAt"] == 19
+        assert beyond["replay"]["zh"].endswith("limit=17&at=19#horizon")
         assert (await run("verify_clocks", receipt=json.dumps(beyond["record"])))["valid"]
         beyond["record"]["tiedCounts"][0] = "2"
         trial["record"]["witness"] = None
@@ -69,11 +74,13 @@ async def test_stdio():
             ("plan_clocks", {"n": 25, "budget": True}),
             ("verify_clocks", {"receipt": json.dumps(trial["record"])}),
             ("sweep_clocks", {"k": 7, "second": 7}),
+            ("verify_clocks", {"receipt": json.dumps(sweep)}),
+            ("outlast_clocks", {"limit": True}),
             ("outlast_clocks", {"limit": 127}),
             ("verify_clocks", {"receipt": json.dumps(beyond["record"])}),
         ]:
             assert (await client.call_tool(name, args)).is_error
-        print("All nine local tools and twelve rejection cases passed. App available:", view.is_file())
+        print("All nine local tools and fourteen rejection cases passed. App available:", view.is_file())
 
 
 if __name__ == "__main__":

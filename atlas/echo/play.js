@@ -16,7 +16,7 @@
   const now=()=>usingClock?ctx.currentTime:performance.now()/1000;
   const current=()=>playing?time(offset+now()-start):pos;
 
-  function draw(s,poster=false) {
+  function draw(s,poster=s===0&&!playing) {
     drawClocks(poster?4.5:s);
     seek.value=s;
     seek.setAttribute("aria-valuetext",stamp(s)+" / 1:36");
@@ -102,6 +102,7 @@
     offset=next=pos;
     start=now();
     playing=true;
+    $("#copied").textContent="";
     lastDraw=-1;
     play.textContent=t("Pause","暂停");
     play.setAttribute("aria-pressed","true");
@@ -109,6 +110,7 @@
   }
   function go(s) {
     stop();pos=time(s);
+    $("#copied").textContent="";
     draw(pos);sync();
     play.textContent=pos>=duration?t("Replay","重播"):t("Play","播放");
   }
@@ -157,7 +159,8 @@
   }
   document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)stop();});
   window.addEventListener("pagehide",()=>{if(playing)stop();});
-  draw(pos,pos===0);
-  if(pos>0)sync();
+  draw(pos);
+  if(pos>=duration)play.textContent=t("Replay","重播");
+  sync();
   document.documentElement.classList.add("interactive");
 })();

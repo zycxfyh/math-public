@@ -99,13 +99,15 @@ class PublishedCatalogue(unittest.TestCase):
 
     def test_site_targets(self):
         pages, links = build.check_pages(self.files)
-        roots = ("index", "overview", "updates", "verification", "reader", "experiments", "echo", "film", "detective")
+        roots = ("index", "overview", "updates", "verification", "reader", "experiments", "echo", "film", "detective", "beyond")
         self.assertEqual(pages, (len(self.families) + len(roots) + len(view.LABS)) * 2)
         for name in roots:
             for suffix in (".html", ".zh.html"):
                 self.assertIn(name + suffix, self.files)
         companion = data.git("log", "-1", "--format=%H", "--", "atlas/echo")
         for suffix in (".html", ".zh.html"):
+            for page, source in [("beyond", "Horizon.lean"), ("film", "film.js"), ("detective", "dials.py")]:
+                self.assertIn(view.blob(companion, "atlas/echo/" + source), self.files[page + suffix])
             story = self.files["echo" + suffix]
             for name in ("check.py", "TwoClocks.lean", "README.md"):
                 self.assertIn(view.blob(companion, "atlas/echo/" + name), story)

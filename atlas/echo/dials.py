@@ -149,8 +149,8 @@ def sweep(*steps: int) -> dict:
     for n in SIZES:
         row = probe(n, *ks)
         scores.append(dict(n=n, groups=row["groups"], classes=row["classes"]))
-    return dict(steps=ks, tested=len(scores), solved=sum(s["groups"] == s["classes"] for s in scores),
-                scores=scores, command="python -B atlas/echo/dials.py sweep " + " ".join(map(str, ks)))
+    return dict(schema="clock-sweep/v1", steps=ks, tested=len(scores), solved=sum(s["groups"] == s["classes"] for s in scores),
+                scores=scores)
 
 
 def horizon(limit: int) -> dict:
@@ -167,6 +167,21 @@ def horizon(limit: int) -> dict:
                 scope="ClockHorizon.different_clocks")
 
 
+def replay(panel, *, steps=(17,), limit=None):
+    """Link to exactly the questions or the first difference of a counterexample."""
+    ks = _questions(steps)
+    args = dict(k=ks[0])
+    if len(ks) == 2:
+        args["l"] = ks[1]
+    if panel == "horizon":
+        example = horizon(limit)
+        args.update(limit=limit, at=example["splitAt"])
+    elif panel != "sweep":
+        raise ValueError("unknown panel")
+    return {lang: BASE.removesuffix("detective") + "beyond" + suffix + "?" + urlencode(args) + "#" + panel
+            for lang, suffix in (("en", ".html"), ("zh", ".zh.html"))}
+
+
 def horizon_command(limit):
     return f"python -B atlas/echo/dials.py horizon {limit}"
 
@@ -176,12 +191,22 @@ def verify(text: str) -> dict:
         raise ValueError("expected at most 32 KiB of JSON")
     try:
         obj = json.loads(text, object_pairs_hook=unique)
+        if obj["schema"] == "clock-sweep/v1":
+            ks = obj["steps"]
+            if not isinstance(ks, list):
+                raise ValueError("expected a list of lengths")
+            expected = sweep(*ks)
+            if json.dumps(obj, sort_keys=True) != json.dumps(expected, sort_keys=True):
+                raise ValueError("record differs from the recomputed result")
+            return dict(valid=True, tested=expected["tested"], solved=expected["solved"],
+                        replay=replay("sweep", steps=ks))
         if obj["schema"] == "clock-horizon/v1":
             expected = horizon(obj["limit"])
             if json.dumps(obj, sort_keys=True) != json.dumps(expected, sort_keys=True):
                 raise ValueError("record differs from the recomputed result")
             return dict(valid=True, limit=expected["limit"], splitAt=expected["splitAt"],
-                        command=horizon_command(expected["limit"]))
+                        command=horizon_command(expected["limit"]),
+                        replay=replay("horizon", limit=expected["limit"]))
         n, ks = obj["n"], obj["steps"]
         if not isinstance(ks, list):
             raise ValueError("expected a list of lengths")

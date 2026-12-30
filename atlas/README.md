@@ -47,6 +47,23 @@ retains the original `planes` alongside the `supplemental` calculation.
 For partitions, exact large integers are decimal strings in the export.
 These finite experiments do not run the Lean kernel.
 
+## Follow the research
+
+The [research log](https://zycxfyh.github.io/math-public/updates.html)
+and [Atom feed](https://zycxfyh.github.io/math-public/updates.atom) cover
+up to 50 recent non-merge commits that touch Lean sources, project READMEs,
+public verification records or files in manuscript projects. The web page
+filters by project, file type and search terms. A match for a file type
+includes a mixed commit. Counts include deletions, with renames counted
+as a removal and an addition. Commit timestamps are displayed in UTC.
+
+Use a full Git clone. A shallow copy omits the historical entries and feed.
+The source links use the original public GitHub repository. Language
+alternates, canonical links, the feed and `sitemap.xml` refer to the public
+edition at `https://zycxfyh.github.io/math-public/`. A fork that publishes
+its own collection should review the URLs in [data.py](data.py) and both
+READMEs, plus the independent archive and attribution bindings.
+
 ## Search and reuse
 
 Press `/` to focus the search field. Combine the search with subject,
@@ -150,6 +167,7 @@ and the optional GitHub Pages workflow.
 解压完整的 `proof-atlas` 文件夹，打开 `index.zh.html`。若从源码构建，在完整 Git 克隆的根目录运行 `python -B -m atlas build`，随后直接打开 `_site/index.zh.html`。构建需要 Python 3.11 或以上版本和 PyYAML。
 
 - 按 `/` 搜索问题编号、分类号、中文关键词或 Lean 声明。点开研究专题后，可查看精确范围、论文各版本、依赖版本及源码节选。
+- 在[研究动态](https://zycxfyh.github.io/math-public/updates.zh.html)中按专题或文件类型筛选，点提交标题可看逐行差异。Atom 订阅保留最近至多 50 次涉及研究材料的非合并提交。
 - 在四维立方体实验中选择“重叠省去一个超平面”，切换“Lean 原始证书”和“最小覆盖”。两种算法逐行核对的结果可导出为 CSV。
 - 在 Cayley 图实验中切换起始边，观察距它最远的边。在平衡分割实验中切换 621 与 622，观察最优位置的变化。
 - 在[六团实验](https://zycxfyh.github.io/math-public/clique.zh.html?five=1&ring=1)中，删去一条假设，检查反例能否连通，导出完整边集。Lean 项目给出的反例由 14 个互不相连的四团组成。55 个顶点的连通例子由网页另行计算。

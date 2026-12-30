@@ -2,6 +2,10 @@
 
 [Collection](README.md) · [Current results](CONTENTS.md) · [Git history](https://github.com/zycxfyh/math-public/commits/main/) · [Releases](https://github.com/zycxfyh/math-public/releases)
 
+Use the [research log](https://zycxfyh.github.io/math-public/updates.html)
+to filter recent commits by project and file type. Subscribe to the
+[Atom feed](https://zycxfyh.github.io/math-public/updates.atom) to follow changes.
+
 ## Citing one result
 
 1. Open its [research notes](preprints/README.md). Check the hypotheses and credit the original problem authors.

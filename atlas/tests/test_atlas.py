@@ -7,10 +7,11 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+from xml.etree import ElementTree as ET
 
 import yaml
 
-from atlas import build, cube, data, guides, history, view
+from atlas import build, cube, data, guides, history, journal, view
 from atlas.__main__ import find
 
 try:
@@ -98,7 +99,7 @@ class PublishedCatalogue(unittest.TestCase):
 
     def test_site_targets(self):
         pages, links = build.check_pages(self.files)
-        self.assertEqual(pages, (len(self.families) + 5 + len(view.LABS)) * 2)
+        self.assertEqual(pages, (len(self.families) + 6 + len(view.LABS)) * 2)
         self.assertGreater(links, self.snapshot["totals"]["declarations"] * 2)
         for f in self.families:
             for suffix in (".html", ".zh.html"):
@@ -107,6 +108,49 @@ class PublishedCatalogue(unittest.TestCase):
                     self.assertIn('id="' + view.anchor(d) + '"', html)
                     self.assertIn(view.blob(self.snapshot["revision"], d["file"], d["line"]), html)
                 self.assertNotIn('src="https:', html)
+
+    def test_canonical_pages_and_atom_discovery(self):
+        urls = set()
+        for file, html in self.files.items():
+            if not file.endswith(".html"):
+                continue
+            url = data.PAGES + ("" if file == "index.html" else file)
+            urls.add(url)
+            self.assertIn(f'<link rel="canonical" href="{url}">', html)
+            stem = file.removesuffix(".html").removesuffix(".zh")
+            for lang, suffix in (("en", ".html"), ("zh-Hans", ".zh.html")):
+                alt = data.PAGES + ("" if stem + suffix == "index.html" else stem + suffix)
+                self.assertIn(f'hreflang="{lang}" href="{alt}">', html)
+            self.assertEqual('type="application/atom+xml"' in html, "updates.atom" in self.files)
+        root = ET.fromstring(self.files["sitemap.xml"])
+        self.assertCountEqual([e.text for e in root.findall(".//{*}loc")], urls)
+
+    def test_research_feed_is_pinned_and_escapes_commit_titles(self):
+        if self.snapshot["archive"]["payload_verified"]:
+            rows = journal.recent(self.snapshot)
+            self.assertTrue(0 < len(rows) <= journal.LIMIT)
+            root = ET.fromstring(self.files["updates.atom"])
+            entries = root.findall("{http://www.w3.org/2005/Atom}entry")
+            self.assertEqual(len(entries), len(rows))
+            self.assertEqual(root.findtext("{*}updated"), max(row["time"] for row in rows))
+            for entry, row in zip(entries, rows, strict=True):
+                link = data.REPO + "/commit/" + row["sha"]
+                self.assertEqual(entry.findtext("{*}id"), link)
+                self.assertEqual(entry.findtext("{*}title"), row["title"])
+                self.assertIn(link, self.files["updates.zh.html"])
+                self.assertGreater(sum(row["kinds"].values()), 0)
+        fake = {**self.snapshot, "archive": {"payload_verified": False}}
+        self.assertEqual(journal.recent(fake), [])
+        log = "\0" + "a" * 40 + " 2026-01-01T08:30:00+08:00 A <script> & title\0\n"
+        log += "lean/nci-height3/Name.lean\0preprints/nci-height-boundary/v0.1/paper.pdf\0"
+        fake["archive"]["payload_verified"] = True
+        with patch("atlas.journal.git", return_value=log):
+            rows = journal.recent(fake)
+        self.assertEqual(rows[0]["time"], "2026-01-01T00:30:00Z")
+        self.assertEqual(rows[0]["kinds"], {"lean": 1, "pdf": 1})
+        self.assertEqual(rows[0]["families"], ["nci-height-boundary"])
+        self.assertIn(b"A &lt;script&gt; &amp; title", journal.feed(rows))
+        self.assertIn("A &lt;script&gt; &amp; title", journal.journal(view.Site(fake), rows))
 
     def test_bibliographic_source_vocabulary(self):
         registry = yaml.safe_load(self.files["formalization.yaml"])

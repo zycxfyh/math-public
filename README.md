@@ -85,8 +85,12 @@ reader. Open **Trace module imports** to explore the 17 shortest paths
 from `OriginalCover4` to `CoverTable`. Each step links to the exact
 `import` line. Reverse the search to find files that import the table.
 
-The site exports a
-JSON catalogue, version-specific BibTeX and [changes since batch01](history.md).
+Follow the [research log](https://zycxfyh.github.io/math-public/updates.html)
+or subscribe to [Atom](https://zycxfyh.github.io/math-public/updates.atom).
+Filter by project, [PDF edits](https://zycxfyh.github.io/math-public/updates.html?kind=pdf)
+or [Lean files](https://zycxfyh.github.io/math-public/updates.html?kind=lean).
+The site also exports a [JSON catalogue](https://zycxfyh.github.io/math-public/catalog.json),
+version-specific BibTeX and [changes since batch01](history.md).
 The printable [English](overview.pdf) and [Chinese](overview.zh-CN.pdf)
 guides show their research revision in the footer.
 

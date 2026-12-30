@@ -6,7 +6,7 @@ from html import escape as esc
 from pathlib import Path
 from urllib.parse import quote
 
-from .data import REPO
+from .data import PAGES, REPO
 
 DISCIPLINES = {
     "05": "组合数学与图论",
@@ -174,6 +174,12 @@ class Site:
         home = base + "index" + end
         lang = t("en", "zh-Hans")
         other = slug.split("/")[-1] + t(".zh.html", ".html")
+        english = PAGES + (slug + ".html" if slug != "index" else "")
+        chinese = PAGES + slug + ".zh.html"
+        canonical = t(english, chinese)
+        feed_link = ""
+        if self.data["archive"]["payload_verified"]:
+            feed_link = f'<link rel="alternate" type="application/atom+xml" href="{base}updates.atom" title="Proof Atlas · Research updates">'
         nav = ""
         for key, name in [
             ("index", t("Catalogue", "研究目录")),
@@ -196,7 +202,13 @@ class Site:
 <meta name="description" content="{esc(description)}">
 <meta property="og:title" content="{esc(title)} · Proof Atlas">
 <meta property="og:description" content="{esc(description)}">
-<link rel="alternate" hreflang="{t("zh-Hans", "en")}" href="{other}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{canonical}">
+<link rel="canonical" href="{canonical}">
+<link rel="alternate" hreflang="en" href="{english}">
+<link rel="alternate" hreflang="zh-Hans" href="{chinese}">
+<link rel="alternate" hreflang="x-default" href="{english}">
+{feed_link}
 <link rel="alternate" type="application/json" href="{base}catalog.json" title="Research catalogue">
 <link rel="icon" type="image/svg+xml" href="{base}mark.svg">
 <link rel="stylesheet" href="{base}site.css">
@@ -215,7 +227,8 @@ class Site:
 <footer><div class="wrap foot">
 <div><strong>Proof Atlas</strong> <span> / </span> {t("A mathematics collection maintained by Zihan Xi.", "Zihan Xi 维护的数学研究集。")}
 <br>{t("AI-assisted research. Verification applies to specific statements.", "AI 辅助研究。验证范围限于各条具体声明。")}</div>
-<div class="footlinks"><a href="{base}overview{end}">{t("Print guide", "打印导读")}</a>
+<div class="footlinks"><a href="{base}updates{end}">{t("Updates", "研究动态")}</a>
+<a href="{base}overview{end}">{t("Print guide", "打印导读")}</a>
 <a href="{base}catalog.json">JSON</a><a href="{REPO}/tree/{self.ref}">{t("Sources", "研究源码")} · {self.ref[:7]}</a>
 <a href="{base}NOTICE.txt">{t("Credits & rights", "署名与许可")}</a></div></div></footer>
 </body></html>
@@ -289,7 +302,8 @@ class Site:
             self.hero()
             + f"""<section class="library" id="catalogue">
 <div class="section-head"><h2>{t("Catalogue", "研究目录")}</h2>
-<a class="textlink" href="overview{end}">{icon("print")}{t("Print guide", "打印导读")}</a></div>
+<div class="links"><a class="textlink" href="updates{end}">{t("Updates", "研究动态")}{icon("arrow")}</a>
+<a class="textlink" href="overview{end}">{icon("print")}{t("Print guide", "打印导读")}</a></div></div>
 <div class="needs-js">
 <div class="searchbar">{self.search(t("Search the catalogue", "检索目录"), t("Title, problem, MSC, Lean name…", "标题、问题、MSC、Lean 声明名…"))}
 {"".join(filters)}</div>

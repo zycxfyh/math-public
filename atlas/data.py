@@ -24,6 +24,8 @@ import replay
 import toolchain
 
 REPO = "https://github.com/zycxfyh/math-public"
+PAGES = "https://zycxfyh.github.io/math-public/"
+RESEARCH_PATHS = ("lean/**/*.lean", "lean/*/README.md", "lean/*/*PUBLIC-VERIFICATION.json", "preprints/*/*")
 ARCHIVE_REF = "91e00c65d5067c2d214cc8f310c8dca95d81833b"
 LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 DECL = re.compile(
@@ -282,10 +284,9 @@ def bibliography(keys, sources):
 
 def collect():
     # Pin links only to committed source bytes. A docs-only commit need not change proof URLs.
-    paths = ("lean/**/*.lean", "lean/*/README.md", "lean/*/*PUBLIC-VERIFICATION.json", "preprints/*/*")
-    if git("status", "--porcelain", "--", *paths, "lean/formalization.yaml"):
+    if git("status", "--porcelain", "--", *RESEARCH_PATHS, "lean/formalization.yaml"):
         raise ValueError("Commit the research files before assigning immutable source links")
-    revision = git("log", "-1", "--format=%H", "--", *paths)
+    revision = git("log", "-1", "--format=%H", "--", *RESEARCH_PATHS)
     archived, old, prior = archive()
     docs = papers(old, revision)
     guides = tomllib.loads(read("atlas/families.toml"))

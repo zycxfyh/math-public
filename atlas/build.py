@@ -15,6 +15,7 @@ from .data import HERE, REPO, ROOT
 from .experiments import experiments, lab_page
 from .figures import EXAMPLES, graph, miniature, svg
 from .history import delta
+from .journal import feed, journal, recent, sitemap
 from .reader import reader, sources
 from .view import LABS, Site, bibtex, embedded
 
@@ -29,6 +30,7 @@ def render(data):
             "declarations.js",
             "math.js",
             "clique.js",
+            "journal.js",
             "covers.js",
             "labs.js",
             "reader.css",
@@ -65,9 +67,13 @@ def render(data):
         )
     for lab in LABS:
         files[f"mini-{lab}.svg"] = miniature(lab)
+    rows = recent(data)
+    if rows:
+        files["updates.atom"] = feed(rows)
     for lang in (False, True):
         site = Site(data, lang)
         files["index" + site.end] = site.catalogue()
+        files["updates" + site.end] = journal(site, rows)
         files["reader" + site.end] = reader(site, module_count)
         files["verification" + site.end] = site.verification()
         files["overview" + site.end] = site.overview()
@@ -76,6 +82,7 @@ def render(data):
             files["r/" + f["id"] + site.end] = site.family(f)
         for lab in LABS:
             files[lab + site.end] = lab_page(site, lab)
+    files["sitemap.xml"] = sitemap(files)
     return files
 
 

@@ -11,7 +11,8 @@ const directory = new URL('../../_site/', import.meta.url);
 const built = JSON.parse(fs.readFileSync(new URL('catalog.json', directory), 'utf8'));
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
   '.svg': 'image/svg+xml', '.json': 'application/json', '.bib': 'text/plain', '.csv': 'text/csv',
-  '.txt': 'text/plain', '.pdf': 'application/pdf', '.yaml': 'application/yaml' };
+  '.txt': 'text/plain', '.pdf': 'application/pdf', '.yaml': 'application/yaml',
+  '.xml': 'application/xml', '.atom': 'application/atom+xml' };
 const assets = new Map(fs.readdirSync(directory, { recursive: true, withFileTypes: false })
   .filter(name => Object.hasOwn(mime, extname(name)))
   .map(name => ['/math-public/' + name.split(sep).join('/'), new URL(name.split(sep).join('/'), directory)]));
@@ -66,7 +67,7 @@ async function download(selector = '#download') {
 }
 
 try {
-  const pages = ['index', 'cube', 'cayley', 'shores', 'clique', 'experiments', 'overview', 'verification', 'reader',
+  const pages = ['index', 'cube', 'cayley', 'shores', 'clique', 'updates', 'experiments', 'overview', 'verification', 'reader',
     ...built.families.map(f => 'r/' + f.id)];
   let checked = 0, scans = 0;
   for (const name of pages) for (const suffix of ['.html', '.zh.html']) {
@@ -92,7 +93,7 @@ try {
         await audit();
         scans++;
       }
-    } else if (['index', 'cube', 'cayley', 'shores', 'clique', 'experiments', 'overview', 'verification', 'reader',
+    } else if (['index', 'cube', 'cayley', 'shores', 'clique', 'updates', 'experiments', 'overview', 'verification', 'reader',
       'r/p065-bipartite-profile', 'r/p070-connected-six', 'r/erdos934-abelian'].includes(name)) {
       if (suffix === '.zh.html') await page.setViewportSize({width: 390, height: 844});
       await audit();
@@ -118,6 +119,29 @@ try {
   console.log(checked, 'layout checks,', scans, 'accessibility scans. Axe reports and page errors:', errors.length);
   assert.deepEqual(errors.slice(0, 5), []);
   await page.setViewportSize({ width: 1366, height: 900 });
+  if (built.archive.payload_verified) {
+    await open('updates.zh.html');
+    const events = await count('.event');
+    assert.ok(events && events <= 50);
+    const category = (await el('.event').first().getAttribute('data-kinds')).split(' ')[0];
+    await el('#kind').selectOption(category);
+    const area = await el('#area option').nth(1).getAttribute('value');
+    await el('#area').selectOption(area);
+    assert.equal(await count('.event:visible'), await count('.event[data-areas~="'+area+'"][data-kinds~="'+category+'"]'));
+    await el('.lang').click();
+    await timeout();
+    assert.equal(await el('#area').inputValue(), area);
+    assert.equal(await el('#kind').inputValue(), category);
+    await el('#search').fill('zzznosuchcommitzzz');
+    assert.ok(await el('#nothing').isVisible());
+    await el('#reset').click();
+    assert.equal(await count('.event:visible'),events);
+    const short = await el('.event code').first().innerText();
+    await el('#search').fill(short);
+    assert.equal(await count('.event:visible'),1);
+    assert.ok((await el('.event:visible h2 a').getAttribute('href')).includes('/commit/'+short));
+    assert.equal(await el('.feed .copy').getAttribute('data-name'),'https://zycxfyh.github.io/math-public/updates.atom');
+  }
   await open('index.html');
   await page.keyboard.press('/');
   assert.ok(await el('#search').evaluate(i => i === document.activeElement));
@@ -380,6 +404,11 @@ try {
   await see('#geometry', '38 vertices');
   assert.deepEqual(errors, []);
   const plain = await browser.newPage({ javaScriptEnabled: false });
+  if (built.archive.payload_verified) {
+    await plain.goto(new URL('updates.zh.html',base).href);
+    assert.ok(await plain.locator('article.event:visible').count());
+    assert.equal(await plain.locator('.search:visible').count(), 0);
+  }
   await plain.goto(new URL('index.html',base).href);
   assert.equal(await plain.locator('article.item:visible').count(), built.families.length);
   assert.equal(await plain.locator('.search:visible').count(), 0);

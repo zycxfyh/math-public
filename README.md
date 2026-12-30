@@ -5,10 +5,12 @@
 Which graphs have the most edges if you can travel from any edge to any
 other in at most three steps, moving between edges that share a vertex?
 
+<p>
 <a href="https://zycxfyh.github.io/math-public/cayley.html"><picture>
   <source media="(max-width: 600px)" srcset="atlas/figures/cayley-mobile.svg">
   <img src="atlas/figures/cayley.svg" width="100%" alt="Four extremal Cayley graphs. On 21 vertices, steps ±1 and ±6 or ±8 give 42 edges. On 38 vertices, steps ±1, ±7, ±11 or ±1, ±8, ±12 give 114 edges.">
 </picture></a>
+</p>
 
 For **connected abelian Cayley graphs** the maximum is **42** edges at
 degree at most four and **114** at degree at most six. The drawings show

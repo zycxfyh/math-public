@@ -4,10 +4,12 @@
 
 沿着图的边走，每一步只能换到一条有公共端点的边。如果从任意一条边出发，最多走三步就能到达其他所有边，这张图最多能有多少条边？
 
+<p>
 <a href="https://zycxfyh.github.io/math-public/cayley.zh.html"><picture>
   <source media="(max-width: 600px)" srcset="atlas/figures/cayley-mobile.svg">
   <img src="atlas/figures/cayley.svg" width="100%" alt="四个极值 Cayley 图。前两个有 21 个顶点、42 条边，后两个有 38 个顶点、114 条边。图下标出了各自的生成元。">
 </picture></a>
+</p>
 
 在**有限连通阿贝尔 Cayley 图**中，若顶点度数至多为 4，最多有 **42** 条边。若度数至多为 6，最多有 **114** 条边。图中画出了这两种限制下全部四个极值同构类。放宽到一般图后，已有更大的例子。
 

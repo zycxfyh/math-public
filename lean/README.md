@@ -44,6 +44,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p058-multipartite-paired-paths`](p058-multipartite-paired-paths/) | 4.35.0 | [Prescribed spanning path covers](../lean/p058-multipartite-paired-paths/README.md) |
 | [`p074-claw-seed-bound`](p074-claw-seed-bound/) | 4.35.0 | [Claw-free K6 seed](../lean/p074-claw-seed-bound/README.md) |
 | [`p088-tree-host-minor-packing`](p088-tree-host-minor-packing/) | 4.35.0 | [Finite tree-host far-apart minor packing](../lean/p088-tree-host-minor-packing/README.md) |
+| [`p060-cut-compression-incidence-cover`](p060-cut-compression-incidence-cover/) | 4.35.0 | [Cut compression and sharp terminal incidence cover cost](../lean/p060-cut-compression-incidence-cover/README.md) |
 | [`nci-height3`](nci-height3/) | 4.35.0 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`nci-height4`](nci-height4/) | 4.35.0 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`zelinsky-nine-prime`](zelinsky-nine-prime/) | 4.35.0 | [Zelinsky’s nine-prime cases](../preprints/zelinsky-nine-prime/README.md) |
@@ -55,6 +56,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p033-positive-quadratic`](p033-positive-quadratic/) | 4.38.0-rc2 | [Nonnegative quadratic plenary maps](../preprints/p033-positive-quadratic/README.md) |
 | [`p036-rank5-squarezero`](p036-rank5-squarezero/) | 4.38.0-rc2 | [Monogenic rank-five square-zero ideal subclass](../preprints/p036-rank5-squarezero/README.md) |
 | [`p036-rank5-squarezero/q0-native-435`](p036-rank5-squarezero/q0-native-435/) | 4.35.0 | [Monogenic rank-five square-zero ideal subclass](../preprints/p036-rank5-squarezero/README.md) |
+| [`p037-projective-orbit-termination`](p037-projective-orbit-termination/) | 4.35.0 | [Projective orbit termination in the F15 algebra](../lean/p037-projective-orbit-termination/README.md) |
 | [`p042-sl23-diameter`](p042-sl23-diameter/) | 4.35.0 | [Exact symmetric generating diameter of SL(2,F3)](../lean/p042-sl23-diameter/README.md) |
 | [`first-nonzero-half-code`](first-nonzero-half-code/) | 4.35.0 | [First-nonzero half coding of integer row pairs](../preprints/first-nonzero-half-code/README.md) |
 | [`p064-exact-cover4`](p064-exact-cover4/) | 4.38.0-rc2 | [Exact covers of the real four-cube](../preprints/p064-exact-cover4/README.md) |
@@ -87,6 +89,18 @@ At least 55 vertices and minimum degree three force a six-clique when the graph 
 For a finite tree host and a finite connected pattern H, either k native H-minor models are pairwise strictly farther than d, or fewer than k centers of radius ceil(d/2) hit every such model. Only tree hosts and connected patterns are asserted. Every native branch-set model is quantified; the general planar problem and radius optimality are not claimed.
 
 [`P088.tree_host_minor_alternative`](../lean/p088-tree-host-minor-packing/P088MinorOriginal.lean#L49)
+
+### [Cut compression and sharp terminal incidence cover cost](../lean/p060-cut-compression-incidence-cover/README.md)
+
+Exact compression preserves actual cut incidence; sharp terminal incidence cover cost sum min(i,s) and a max-degree-two incident bound. Prior compression/reversal credited; no full linear arboricity claim. Actual low-row union/intersection compression preserves degree and incident cardinal information for the original cut incidence. For the specified terminal family, the sharp incidence cover cost is the sum of min(i,s) over i=1 through r; diagonal matching gives the sharp lower bound. An arbitrary subgraph of the compressed domain of maximum degree two has at most 2r incident edges. Chen, Folz and Shan Lemmas 2.4 and 2.5 already give compression and reversal in their proof; this formalizes the stated incidence bounds and sharp cover cost, not reversal of a linear-forest partition, sharp forest edge count or the full linear arboricity conjecture.
+
+[`P060.original_compressed_bound`](../lean/p060-cut-compression-incidence-cover/P060Original.lean#L150)
+
+### [Projective orbit termination in the F15 algebra](../lean/p037-projective-orbit-termination/README.md)
+
+Original F15 projective orbit over any field, nonzero parameters: termination iff s has two-power order. Native finite controls; not general Engel, nil or Albert. For any field K, on the specific original F15 projective orbit with nonzero r,s,k,l, starting from the scaled initial state, termination is equivalent to existence of d with s^(2^d)=1. This proves the exact projected orbit criterion in the specified family, with perpetual F7 and finite F3/F5/F17 controls. Not a general Engel, nil, Albert or full original conjecture statement; no generic first-zero timing theorem.
+
+[`P037Orbit.original_projective_terminates_iff`](../lean/p037-projective-orbit-termination/P037OrbitTermination.lean#L53)
 
 ### [Exact symmetric generating diameter of SL(2,F3)](../lean/p042-sl23-diameter/README.md)
 

@@ -1,0 +1,105 @@
+{
+  "scope": "For the fixed published Eser 545 six-color Schur-free seed, every Schur-free coloring of 1 through 546 differs at at least 47 of the first 545 positions, including the injective relabeling version. Exact finite certificate of disjoint supports, 220 nontrivial rows and two base rows. This is not an upper bound on the global Schur number S(6), not a new 545 record, not an existence result at 546, and not a sharp edit radius. The known Eser seed already exceeds the older IAR target record 537; attribution retained.",
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc",
+    "mathlib_used": false
+  },
+  "source_archive_sha256": "6a9491b2cd7175e0741019dea550fd92bbc712987cc76a2162e356890253d70e",
+  "full_archive_sha256": "2b530fab6fd8c8146c0a9b986a29faa3ae05407a15e3974eb35f39f100bd2723",
+  "original_receipt_sha256": "d063e2d3f11ebb22031c9fb74ebc449c310197037bcfb93d93ced2bfb4bcb639",
+  "accepted_module_count": 13,
+  "total_axiom_reports": 78,
+  "unique_catalogued_declarations": 71,
+  "axiom_free_declarations": 6,
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "negative_control": {
+    "status": "rejected_exit1_no_object",
+    "source_sha256": "e9c5ff2fec8bf529d6519e807f16615faeaf5270e0a4a2c4e67d7ae0d8b12786",
+    "log_sha256": "b0cc76eea4976511d79a6f467eafde80662037aef7fff4412be17c55b3434ec2"
+  },
+  "terminal_declarations": [
+    "SchurEdit.ese545_edit_lower47",
+    "SchurEdit.ese545_edit_lower47_relabel",
+    "SchurEdit.fresh_literal_edit47"
+  ],
+  "prior_seed": {
+    "url": "https://raw.githubusercontent.com/daniel-munro/leaps-in-bounds/2c31a220eb37ba71a8dc1e6a85135c487e6c778a/certificates/schur/schur-6-lower-545.txt",
+    "sha256": "befa3863628c382b8c651c2df2a51549b62a5590798c0ef012c8c8250ad69dc4",
+    "metadata_url": "https://raw.githubusercontent.com/daniel-munro/leaps-in-bounds/2c31a220eb37ba71a8dc1e6a85135c487e6c778a/certificates/schur/schur-6-lower-545.yml",
+    "metadata_sha256": "30160c9cf4400b64cfa68fbe8b33ce5948dc9bd2decc514b447e66ba58233e52",
+    "credit": "Onur Eser (Hephaestus-Zero), Leaps in Bounds; Daniel Munro repository MIT license",
+    "digit_count": 545
+  },
+  "independent_actual_review": "recorded",
+  "public_clean_replay": "pending",
+  "accepted_sources": [
+    {
+      "module": "IARSchurEditAudit",
+      "source_sha256": "c564e4bbaf4d641a6cc816e1e7d1d9b6701747e8ca52a00e18b710d0102803e9",
+      "bytes": 1367
+    },
+    {
+      "module": "IARSchurEditC0",
+      "source_sha256": "7c77032998856cae98c8225b4d1847123a98dd78f6f8f7a7bd4dc93234c132db",
+      "bytes": 405
+    },
+    {
+      "module": "IARSchurEditC1",
+      "source_sha256": "fefb72607e98fe914b0230744ac055e322a7c4519fe4e2e377d82fcd170728cd",
+      "bytes": 2197
+    },
+    {
+      "module": "IARSchurEditC2A",
+      "source_sha256": "ff367db3afa65f58bba55962eca8cc24f7c33bd057ca01b4ae83547cf3b26074",
+      "bytes": 21504
+    },
+    {
+      "module": "IARSchurEditC2B",
+      "source_sha256": "db58a56ddcaa5379a9972e892677f8b16e7e96e213a2eb9252e6ebe852b23037",
+      "bytes": 22131
+    },
+    {
+      "module": "IARSchurEditC3",
+      "source_sha256": "e7e0fb87a2fa601e5423221a351d9ee011dca597d17839231a580a466fcf7581",
+      "bytes": 2032
+    },
+    {
+      "module": "IARSchurEditC4A",
+      "source_sha256": "f442cabf517c6154e0e1bb094f4032b099538004a945cec2156c9150a1c48b9f",
+      "bytes": 19114
+    },
+    {
+      "module": "IARSchurEditC4B",
+      "source_sha256": "a212cc0956ceaeda289c339e6bd263645377a37aff3f05437aa06137fc1444ea",
+      "bytes": 19591
+    },
+    {
+      "module": "IARSchurEditC5",
+      "source_sha256": "a0e56b22b659b359ab2c4cfa5de3ec7f24073e8664901340afb0e50052627b2d",
+      "bytes": 405
+    },
+    {
+      "module": "IARSchurEditCore",
+      "source_sha256": "261b9fb602a1ea6dbda929bcc25577a6786b716f2c5f559f8f22f8b3bdc9b2b3",
+      "bytes": 6815
+    },
+    {
+      "module": "IARSchurEditFresh",
+      "source_sha256": "bd293d235c096e8f1236097c1164c284094476e9ead40f2d54e2752a25b92690",
+      "bytes": 2347
+    },
+    {
+      "module": "IARSchurEditSeed",
+      "source_sha256": "ab0da2ae53ccb9210ccf5852b554663dbce3f23c05ed5ea3d8a68591b42f4df9",
+      "bytes": 9508
+    },
+    {
+      "module": "IARSchurEditTerminal",
+      "source_sha256": "524079d077a7b57abea583796feb3c38a009ec728e0f15d76f0580a5a458ef8f",
+      "bytes": 4933
+    }
+  ]
+}

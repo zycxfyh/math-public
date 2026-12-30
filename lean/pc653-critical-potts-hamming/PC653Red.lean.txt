@@ -1,0 +1,13 @@
+import PC653NumericFresh
+open PC653Numeric
+-- These exact representations expose the literal false integer comparisons.
+example : tv sampleCnt ≤ (1:Rat)/4 := by
+  rw [fresh_tv,show (63:Rat)/160 = ⟨63,160,by decide,by decide⟩ by decide +kernel,
+    show (1:Rat)/4 = ⟨1,4,by decide,by decide⟩ by decide +kernel,Rat.le_iff]
+  decide
+example : p sampleCnt 0 1 = p sampleCnt 1 1 := by
+  rw [fresh_old_blue,fresh_new_blue,
+    show (9:Rat)/20 = ⟨9,20,by decide,by decide⟩ by decide +kernel,
+    show (27:Rat)/32 = ⟨27,32,by decide,by decide⟩ by decide +kernel,
+    Rat.eq_iff_mul_eq_mul]
+  decide

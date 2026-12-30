@@ -41,6 +41,7 @@ def experiments(site):
     body = f"""<div class="family-head"><div class="eyebrow">Proof Atlas <b> / </b> {t("Interactive", "可交互")}</div>
 <h1>{title}</h1><p class="dek">{desc}</p>
 <p><a class="textlink" href="echo{end}">{t("Cayley graph story · Two clocks, one walk", "Cayley 图番外 · 两只钟，谁先露馅？")}{icon("arrow")}</a></p>
+<p><a class="textlink" href="detective{end}">{t("Clock detective · Design a question", "钟面侦探 · 只问一次，认出所有钟")}{icon("arrow")}</a></p>
 <p><a href="{t("challenges.pdf", "challenges.zh-CN.pdf")}">{t("Four printable question cards", "打印四张实验题卡")} {icon("download")}</a>
  · {t("A4 PDF, print on both sides and flip on the long edge.", "A4 双面 PDF，沿长边翻页。")}</p>
 </div><div class="experiments">"""

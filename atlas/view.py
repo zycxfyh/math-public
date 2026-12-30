@@ -192,8 +192,8 @@ class Site:
         assets = "".join(f'<script src="{base}{name}.js" defer></script>' for name in ("site", *scripts))
         if slug == "reader":
             assets = '<link rel="stylesheet" href="reader.css">' + assets
-        if slug == "echo":
-            assets = '<link rel="stylesheet" href="echo.css">' + assets
+        if slug in ("echo", "detective"):
+            assets = f'<link rel="stylesheet" href="{slug}.css">' + assets
         return f'''<!doctype html>
 <html lang="{lang}">
 <head>

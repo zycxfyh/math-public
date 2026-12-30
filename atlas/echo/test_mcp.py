@@ -14,7 +14,8 @@ async def test_stdio():
     target = StdioServerParameters(command=sys.executable, args=["-B", str(ROOT / "server.py")])
     async with Client(target) as client:
         tools = {t.name: t for t in (await client.list_tools()).tools}
-        assert set(tools) == {"count_echo", "challenge_echo", "reflect_echo", "verify_echo"}
+        assert set(tools) == {"count_echo", "challenge_echo", "reflect_echo", "verify_echo",
+                              "probe_clocks", "plan_clocks", "verify_clocks"}
         assert all(t.annotations.read_only_hint and not t.annotations.open_world_hint for t in tools.values())
         view = ROOT / "chat" / "dist" / "fold.html"
         if view.is_file():
@@ -40,6 +41,15 @@ async def test_stdio():
         raw = (ROOT / "example.json").read_text(encoding="utf8")
         verified = await run("verify_echo", receipt=raw)
         assert verified["valid"] and verified["firstFailure"] == 14
+        trial = await run("probe_clocks", n=25, k=7)
+        assert trial["record"]["witness"]["splitCounts"] == ["0", "2"]
+        verified = await run("verify_clocks", receipt=json.dumps(trial["record"]))
+        assert verified["valid"] and not verified["separates"]
+        plan = await run("plan_clocks", n=25, budget=2)
+        assert plan["steps"] == [5, 6]
+        win = await run("probe_clocks", n=25, k=plan["steps"][0], second=plan["steps"][1])
+        assert (await run("verify_clocks", receipt=json.dumps(win["record"])))["separates"]
+        trial["record"]["witness"] = None
         bad = json.loads(raw)
         bad["observation"]["a"] = "85"
         for name, args in [
@@ -47,9 +57,13 @@ async def test_stdio():
             ("reflect_echo", {"p": 7, "index": 44}),
             ("verify_echo", {"receipt": json.dumps(bad)}),
             ("verify_echo", {"receipt": "example.json"}),
+            ("probe_clocks", {"n": 24, "k": 7}),
+            ("probe_clocks", {"n": 25, "k": 7, "second": 7}),
+            ("plan_clocks", {"n": 25, "budget": True}),
+            ("verify_clocks", {"receipt": json.dumps(trial["record"])}),
         ]:
             assert (await client.call_tool(name, args)).is_error
-        print("All four local tools and five rejection cases passed. App available:", view.is_file())
+        print("All seven local tools and nine rejection cases passed. App available:", view.is_file())
 
 
 if __name__ == "__main__":

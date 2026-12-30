@@ -4,11 +4,12 @@
   "description": "Paths are relative to repository. The revision anchors research source links. Each PDF has its own revision and digest.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "repository", "revision", "archive", "totals", "families"],
+  "required": ["schema", "repository", "revision", "registry_sha256", "archive", "totals", "families"],
   "properties": {
     "schema": {"const": 1},
     "repository": {"const": "https://github.com/zycxfyh/math-public"},
     "revision": {"$ref": "#/$defs/rev"},
+    "registry_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
     "archive": {
       "type": "object",
       "additionalProperties": false,

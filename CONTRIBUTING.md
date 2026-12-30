@@ -31,6 +31,12 @@ results and any qualifications about uncompiled interfaces.
 Preserve [archived release metadata](history.md) when extending the working
 collection. A new archive has a separate history and citation boundary.
 
+The registry header pins the [formalization.yaml v0.4 schema](https://github.com/mathlib-initiative/formalization.yaml/blob/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json).
+Source relationships and related formalizations use different vocabularies.
+For example, `builds-on` is valid for a related formalization. For a
+bibliographic source, choose the closest source category or `other` with a
+short `note` that describes the connection.
+
 ## Check a change
 
 From the repository root with Git, Python 3.11+ and PyYAML available, run
@@ -62,6 +68,18 @@ checks a loopback subdirectory, local files, mobile layouts, no-script
 reading, keyboard navigation, accessibility, downloads and stateful
 links. It expects no third-party requests from the pages. External
 bibliographic URLs can still move and need separate review.
+Set `ATLAS_AUDIT_ALL=1` for accessibility scans of every page at both
+320 and 1366 pixels in addition to the five-width layout checks.
+
+## Refreshing the snapshot guides
+
+After building the site and installing the browser test libraries,
+`npm --prefix atlas/tests run print` renders both A4 guides under `_print/`.
+Use a browser with Chinese and mathematical fonts. Inspect the page
+breaks, diagrams and links before copying the reviewed PDFs to
+[`overview.pdf`](overview.pdf) and [`overview.zh-CN.pdf`](overview.zh-CN.pdf).
+These are snapshot editions with pinned footers. Readers can always print
+the current version from the built site.
 
 ## Publishing the reader
 

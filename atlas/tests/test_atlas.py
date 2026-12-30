@@ -108,6 +108,13 @@ class PublishedCatalogue(unittest.TestCase):
                     self.assertIn(view.blob(self.snapshot["revision"], d["file"], d["line"]), html)
                 self.assertNotIn('src="https:', html)
 
+    def test_bibliographic_source_vocabulary(self):
+        registry = yaml.safe_load(self.files["formalization.yaml"])
+        self.assertEqual(registry["version"], "v0.4")
+        allowed = {"", "formalizes", "adapts", "independently-proves", "background", "other"}
+        for source in registry["sources"]:
+            self.assertIn(source.get("relationship", ""), allowed, source["id"])
+
     def test_github_guides(self):
         guides.sync(self.snapshot)
         for f in self.families:
@@ -116,6 +123,9 @@ class PublishedCatalogue(unittest.TestCase):
                 self.assertIn(f"[`{group['id']}`]", data.read("lean/README.md"))
 
     def test_offline_sources_and_papers_are_byte_identical(self):
+        self.assertEqual(
+            sha256(self.files["formalization.yaml"]).hexdigest(), self.snapshot["registry_sha256"]
+        )
         index = json.loads(self.files["modules.json"])
         self.assertEqual(index["revision"], self.snapshot["revision"])
         self.assertEqual(

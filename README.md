@@ -1,6 +1,6 @@
 # Mathematics
 
-[简体中文](README.zh-CN.md) · [Reading guide](preprints/README.md) · [Exact scopes](CONTENTS.md) · [Lean proofs](lean/README.md) · [Proof Atlas](atlas/README.md) · [History](history.md)
+[简体中文](README.zh-CN.md) · [Overview PDF](overview.pdf) · [Reading guide](preprints/README.md) · [Exact scopes](CONTENTS.md) · [Lean proofs](lean/README.md) · [Proof Atlas](atlas/README.md) · [History](history.md)
 
 Which graphs have the most edges if you can travel from any edge to any
 other in at most three steps, moving between edges that share a vertex?
@@ -43,8 +43,11 @@ python -B -m atlas find CubeCover4.original_needs_four_iff --json
 ```
 
 Open `_site/index.html` or `_site/index.zh.html` directly. The
-[bilingual site](atlas/README.md) works offline and exports a JSON
-catalogue, BibTeX records and a printable reading guide.
+[bilingual site](atlas/README.md) includes the PDFs and a local Lean
+reader with direct imports, reverse links and line numbers. It exports a
+JSON catalogue, version-specific BibTeX and [changes since batch01](history.md).
+The printable [English](overview.pdf) and [Chinese](overview.zh-CN.pdf)
+guides show their research revision in the footer.
 
 **Try a shorter cover.** Select [mask `0357`](atlas/COVERS.md) in the
 four-cube experiment. The Lean row uses three disjoint traces. Two

@@ -3,7 +3,8 @@
   "private": true,
   "description": "Optional browser and accessibility checks for a built proof catalogue",
   "scripts": {
-    "test": "node browser.mjs"
+    "test": "node browser.mjs",
+    "print": "node print.mjs"
   },
   "devDependencies": {
     "axe-core": "4.14.1",

@@ -1,6 +1,6 @@
 # Proof Atlas
 
-[Collection](../README.md) · [Results](../CONTENTS.md) · [Version history](../history.md) · [Four-cube census](COVERS.md) · [中文使用说明](#中文使用说明)
+[Collection](../README.md) · [Overview PDF](../overview.pdf) · [Results](../CONTENTS.md) · [Version history](../history.md) · [Four-cube census](COVERS.md) · [中文使用说明](#中文使用说明)
 
 A bilingual static reader for the mathematical collection. Follow a
 question to its exact scope, manuscript versions, named Lean declarations
@@ -69,6 +69,7 @@ declaration matches the query literally. Use the full catalogue for bulk work.
 | Output | Contract |
 | --- | --- |
 | `catalog.json` | [JSON Schema, draft 2020-12](catalog.schema.json) with schema version 1. Group and declaration name together identify a result. Source lines are one-based. |
+| `formalization.yaml` | An exact copy of the [source registry](../lean/formalization.yaml). Its file digest is `registry_sha256` in the catalogue. |
 | `citations.bib` | One minimal BibTeX record per version. Titles and PDF digests come from version records. Credit the original sources listed in the research notes. |
 | `modules.json` | For each module, its group, path, source SHA-256, declaration locations and imports. Each integer in `imports` is a zero-based position in the same `modules` array. Use the path as a stable link. |
 | `changes.json` | New PDF versions, new or changed Lean files and the declaration records that differ from batch01. A record is keyed by file path and name. Moving a statement removes one record and adds another. |
@@ -97,9 +98,10 @@ for family in catalogue["families"]:
   sets and source paths. The Atlas locates a unique matching declaration
   line by its final name component and shows an excerpt. The [Lean workflow](../ci/README.md)
   checks the defining module and the actual axiom set during a replay.
-- The research revision is the last Git change to tracked Lean sources,
-  declaration metadata or research documents. The build rejects uncommitted
-  changes to those inputs. A PDF link uses the commit for its current
+- The research revision is the last Git change to Lean sources or
+  research documents. A separate digest binds the declaration registry,
+  so bibliography corrections leave proof links stable. The build rejects
+  uncommitted changes to these inputs. A PDF link uses the commit for its current
   bytes. In a shallow clone the snapshot revision is used and the
   historical date is omitted. Use full history for publication.
 - With complete Git history, the build reads batch01 directly from Git.

@@ -267,8 +267,8 @@ def bibliography(keys, sources):
 
 def collect():
     # Pin links only to committed source bytes. A docs-only commit need not change proof URLs.
-    paths = ("lean/**/*.lean", "lean/formalization.yaml", "preprints/*/*")
-    if git("status", "--porcelain", "--", *paths):
+    paths = ("lean/**/*.lean", "preprints/*/*")
+    if git("status", "--porcelain", "--", *paths, "lean/formalization.yaml"):
         raise ValueError("Commit the research files before assigning immutable source links")
     revision = git("log", "-1", "--format=%H", "--", *paths)
     archived, old, prior = archive()
@@ -350,6 +350,7 @@ def collect():
         "schema": 1,
         "repository": REPO,
         "revision": revision,
+        "registry_sha256": digest("lean/formalization.yaml"),
         "archive": archived,
         "totals": totals,
         "families": entries,

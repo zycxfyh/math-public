@@ -11,7 +11,7 @@ const directory = new URL('../../_site/', import.meta.url);
 const built = JSON.parse(fs.readFileSync(new URL('catalog.json', directory), 'utf8'));
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
   '.svg': 'image/svg+xml', '.json': 'application/json', '.bib': 'text/plain', '.csv': 'text/csv',
-  '.txt': 'text/plain', '.pdf': 'application/pdf' };
+  '.txt': 'text/plain', '.pdf': 'application/pdf', '.yaml': 'application/yaml' };
 const assets = new Map(fs.readdirSync(directory, { recursive: true, withFileTypes: false })
   .filter(name => Object.hasOwn(mime, extname(name)))
   .map(name => ['/math-public/' + name.split(sep).join('/'), new URL(name.split(sep).join('/'), directory)]));
@@ -62,7 +62,7 @@ async function download() {
 try {
   const pages = ['index', 'cube', 'cayley', 'shores', 'experiments', 'overview', 'verification', 'reader',
     ...built.families.map(f => 'r/' + f.id)];
-  let checked = 0;
+  let checked = 0, scans = 0;
   for (const name of pages) for (const suffix of ['.html', '.zh.html']) {
     await open(name + suffix);
     if (name.startsWith('r/')) {
@@ -77,17 +77,25 @@ try {
       if (measure.scroll > width || measure.missing.length) errors.push([name + suffix, width, measure]);
       checked++;
     }
-    if (['index', 'cube', 'cayley', 'shores', 'experiments', 'overview', 'verification', 'reader',
+    if (process.env.ATLAS_AUDIT_ALL === '1') {
+      for (const width of [320, 1366]) {
+        await page.setViewportSize({ width, height: 900 });
+        await audit();
+        scans++;
+      }
+    } else if (['index', 'cube', 'cayley', 'shores', 'experiments', 'overview', 'verification', 'reader',
       'r/p065-bipartite-profile', 'r/p070-connected-six', 'r/erdos934-abelian'].includes(name)) {
       if (suffix === '.zh.html') await page.setViewportSize({width: 390, height: 844});
       await audit();
+      scans++;
       if (['index', 'cube', 'reader'].includes(name)) {
         await page.setViewportSize({width:320, height:800});
         await audit();
+        scans++;
       }
     }
   }
-  console.log(checked, 'layout checks. Axe reports and page errors:', errors.length);
+  console.log(checked, 'layout checks,', scans, 'accessibility scans. Axe reports and page errors:', errors.length);
   assert.deepEqual(errors.slice(0, 5), []);
   await page.setViewportSize({ width: 1366, height: 900 });
   await open('index.html');

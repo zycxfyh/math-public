@@ -695,7 +695,8 @@ python -B -m atlas check</code></pre>
                 "每条登记声明的 sorry 占位符记录均为零。数量包括历史记录与辅助声明。",
             )
         }</p>
-{self.resource("lean/formalization.yaml", "formalization.yaml")}</section>
+<a href="formalization.yaml" download>{icon("download")} formalization.yaml</a>
+<div class="digest">SHA-256 <code>{self.data["registry_sha256"]}</code></div></section>
 <section><h2>{t("For reuse", "机器可读数据")}</h2>
 <div class="links"><a href="catalog.json">{
             icon("download")

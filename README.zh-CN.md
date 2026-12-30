@@ -1,6 +1,6 @@
 # 数学研究
 
-[English](README.md) · [论文导读](preprints/README.md) · [精确结论](CONTENTS.md) · [Lean 证明](lean/README.md) · [交互图谱](atlas/README.md) · [版本历史](history.md)
+[English](README.md) · [五页导读 PDF](overview.zh-CN.pdf) · [论文索引](preprints/README.md) · [精确结论](CONTENTS.md) · [Lean 证明](lean/README.md) · [交互图谱](atlas/README.md) · [版本历史](history.md)
 
 沿着图的边走，每一步只能换到一条有公共端点的边。如果从任意一条边出发，最多走三步就能到达其他所有边，这张图最多能有多少条边？
 
@@ -34,7 +34,7 @@ python -B -m atlas build
 python -B -m atlas find CubeCover4.original_needs_four_iff --json
 ```
 
-直接打开 `_site/index.zh.html` 即可离线使用。可随时切换英文版，也可导出 JSON 目录、BibTeX 条目和适合打印的导读。详见[使用说明](atlas/README.md)。
+直接打开 `_site/index.zh.html` 即可离线阅读全部论文 PDF 和 Lean 研究模块。阅读器可沿着模块引用双向跳转。目录支持中英文切换、查看归档后新增的声明、导出 JSON 和 BibTeX。详见[使用说明](atlas/README.md)。[中文](overview.zh-CN.pdf)和[英文](overview.pdf)导读的页脚均标有对应的研究版本。
 
 **试着少用一个超平面。** 在四维立方体实验中选择[掩码 `0357`](atlas/COVERS.md)。Lean 原始证书用 3 个超平面，覆盖的顶点互不重叠。改用两个经过原点的超平面，也能精确覆盖同样的 7 个顶点。网页补充计算比较了所有顶点集在这两种规则下的最小值。
 

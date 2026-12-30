@@ -1,5 +1,7 @@
 # Proof Atlas
 
+The earlier visual introduction is preserved as a separate [English showcase](SHOWCASE.md) and [中文展示页](SHOWCASE.zh-CN.md). The repository and research catalogue start with the results; experiments remain available on their own page.
+
 [Collection](../README.md) · [Overview PDF](../overview.pdf) · [Results](../CONTENTS.md) · [Version history](../history.md) · [Four-cube census](COVERS.md) · [中文使用说明](#中文使用说明)
 
 A bilingual static reader for the mathematical collection. Follow a

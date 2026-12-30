@@ -621,6 +621,10 @@ try {
   await see('#winners', '3, 9, 15, 21');
 
   await open('index.html');
+  assert.equal(await page.locator('#hero-graph').count(), 0);
+  assert.equal(await page.locator('#hero-lab').count(), 0);
+  await page.locator('nav a[href="experiments.html"]').click();
+  assert.equal(await page.locator('#hero-graph').count(), 1);
   await el('#next').click();
   await el('#hero-lab').click();
   await timeout();

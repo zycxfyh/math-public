@@ -256,18 +256,38 @@ class Site:
 <select id="{name}"><option value="">{label}</option>{opts}</select>{icon("down")}</label>'''
 
     def hero(self):
-        t, n = self.t, self.totals
+        t, n, end = self.t, self.totals, self.end
         numbers = [
             (n["families"], t("Research families", "研究专题")),
             (n["versions"], t("PDF versions", "PDF 版本")),
             (n["declarations"], t("Lean declarations", "Lean 声明")),
         ]
         stats = "".join(f"<div><dt>{k}</dt><dd>{v:,}</dd></div>" for v, k in numbers)
-        return f'''<section class="hero">
+        documents = t(
+            f'{n["manuscripts"]} research manuscripts and {n["notes"]} technical notes; '
+            "individual versions and exact proof scopes are listed separately.",
+            f'{n["manuscripts"]} 篇研究稿与 {n["notes"]} 篇技术说明；各版本与精确证明范围单独列出。',
+        )
+        return f'''<section class="hero research-hero">
 <div class="intro"><div class="eyebrow">Zihan Xi <b> / </b> {t("Research collection", "研究集")}</div>
 <h1>{t("Mathematics", "数学研究")}</h1>
-<p>{t("Read a result, inspect its Lean proof, or explore a finite example in your browser.", "阅读研究结论，查看对应的 Lean 证明，在浏览器里动手检验有限实例。")}</p>
+<p>{t("Mathematical research, versioned manuscripts, and exact Lean proof scopes.", "数学研究、稿件版本与精确的 Lean 证明范围。")}</p>
 <dl class="stats">{stats}</dl>
+<p class="research-documents">{documents}</p>
+<div class="research-links">
+<a class="textlink" href="#catalogue">{t("Results by subject", "按学科浏览结论")}{icon("arrow")}</a>
+<a class="textlink" href="overview{end}">{t("Overview", "研究导读")}{icon("arrow")}</a>
+<a class="textlink" href="reader{end}">{t("Lean catalogue", "Lean 目录")}{icon("arrow")}</a>
+<a class="textlink" href="updates{end}">{t("Version history", "版本历史")}{icon("arrow")}</a>
+<a class="textlink" href="verification{end}">{t("Verification and citations", "验证与引用")}{icon("arrow")}</a>
+</div></div></section>'''
+
+    def showcase_hero(self):
+        t = self.t
+        return f'''<section class="hero showcase-hero">
+<div class="intro"><div class="eyebrow">Zihan Xi <b> / </b> {t("Research collection", "研究集")}</div>
+<h2>{t("Explore finite examples", "探索有限实例")}</h2>
+<p>{t("Read a result, inspect its Lean proof, or explore a finite example in your browser.", "阅读研究结论，查看对应的 Lean 证明，在浏览器里动手检验有限实例。")}</p>
 <div class="intro-stories"><a class="textlink" href="echo{self.end}">{t("Play the two clocks puzzle", "玩一局「两只钟，谁先露馅？」")}{icon("arrow")}</a>
 <a class="textlink" href="film{self.end}">{icon("play")}{t("Watch the proof", "看短片")} · 1:36</a></div></div>
 <figure class="hero-figure">

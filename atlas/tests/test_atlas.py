@@ -123,7 +123,7 @@ class PublishedCatalogue(unittest.TestCase):
             story = self.files["echo" + suffix]
             for name in ("check.py", "TwoClocks.lean", "README.md"):
                 self.assertIn(view.blob(companion, "atlas/echo/" + name), story)
-            self.assertIn('href="echo' + suffix + '"', self.files["index" + suffix])
+            self.assertIn('href="echo' + suffix + '"', self.files["experiments" + suffix])
         self.assertGreater(links, self.snapshot["totals"]["declarations"] * 2)
         for f in self.families:
             for suffix in (".html", ".zh.html"):
@@ -132,6 +132,49 @@ class PublishedCatalogue(unittest.TestCase):
                     self.assertIn('id="' + view.anchor(d) + '"', html)
                     self.assertIn(view.blob(self.snapshot["revision"], d["file"], d["line"]), html)
                 self.assertNotIn('src="https:', html)
+
+    def test_research_homepage_keeps_experiments_off_the_landing(self):
+        for suffix in (".html", ".zh.html"):
+            home = self.files["index" + suffix]
+            experiments = self.files["experiments" + suffix]
+            self.assertIn('id="catalogue"', home)
+            self.assertIn('href="experiments' + suffix + '"', home)
+            self.assertIn('href="reader' + suffix + '"', home)
+            self.assertIn('href="overview' + suffix + '"', home)
+            self.assertIn('href="updates' + suffix + '"', home)
+            for identifier in ("hero-graph", "hero-lab", "prev", "next"):
+                self.assertNotIn('id="' + identifier + '"', home)
+                self.assertIn('id="' + identifier + '"', experiments)
+            for slug in ("echo", "film", "cayley", "clique", "cube", "lights"):
+                self.assertIn('href="' + slug + suffix, experiments)
+            for slug in ("echo", "film", "detective", "beyond"):
+                self.assertNotIn('href="' + slug + suffix, home)
+            self.assertIn('src="catalogue.js"', experiments)
+
+    def test_generated_bilingual_repository_landing_is_research_only(self):
+        output = guides.generated(self.snapshot)
+        n = self.snapshot["totals"]
+        for name, showcase, alternate in (
+            ("README.md", "atlas/SHOWCASE.md", "README.zh-CN.md"),
+            ("README.zh-CN.md", "atlas/SHOWCASE.zh-CN.md", "README.md"),
+        ):
+            self.assertIn(name, output)
+            readme = output[name]
+            self.assertLessEqual(len(readme.splitlines()), 45)
+            self.assertIn(showcase, readme)
+            self.assertIn(alternate, readme)
+            for link in ("CONTENTS.md", "overview", "preprints/README.md",
+                         "lean/formalization.yaml", "lean/README.md", "ci/README.md",
+                         "history.md", "CITATION.cff", "NOTICE.md"):
+                self.assertIn(link, readme)
+            for key in ("families", "manuscripts", "notes", "versions", "declarations"):
+                self.assertIn(str(n[key]), readme)
+            self.assertNotIn("<img", readme)
+            self.assertNotIn("<picture", readme)
+            self.assertNotIn("![", readme)
+            self.assertNotIn("?guess=", readme)
+            self.assertIn("10.5281/zenodo.25774139", readme)
+            self.assertIn("10.5281/zenodo.25774138", readme)
 
     def test_canonical_pages_and_atom_discovery(self):
         png = self.files["preview.png"]

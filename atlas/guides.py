@@ -106,8 +106,91 @@ def projects(data):
     return "\n\n".join(blocks) + "\n"
 
 
+def landing(data, zh=False):
+    """Small repository entry point; all visual experiments have their own guide."""
+    n = data["totals"]
+    if zh:
+        blocks = [
+            "# 数学研究", NOTICE,
+            "[English](README.md)",
+            (
+                "本仓库持续公开数学研究稿件、对应的 Lean 证明源码及精确验证范围。"
+                "研究专题聚合相关的主结论、局部推进、反例与独立形式化；"
+                "结论只适用于已核验的具体声明及其假设。"
+            ),
+            f"当前目录含 **{n['families']} 个研究专题、{n['manuscripts']} 篇独立研究稿、"
+            f"{n['notes']} 篇技术说明、{n['versions']} 个 PDF 版本和 {n['declarations']} 条登记 Lean 声明**。",
+            "## 浏览研究集",
+            (
+                "- [研究导读 PDF](overview.zh-CN.pdf)（[English PDF](overview.pdf)）及[精确结论目录](CONTENTS.md)。\n"
+                "- [论文与技术说明](preprints/README.md)：各稿的版本、来源和编译说明。\n"
+                "- [Lean 证明组](lean/README.md)与[机器可读形式化目录](lean/formalization.yaml)：声明、工具链和公理边界。\n"
+                "- [版本历史](history.md)与[研究图谱目录](https://zycxfyh.github.io/math-public/index.zh.html)。"
+            ),
+            "## 验证范围",
+            (
+                "Zihan Xi 维护此研究集；ChatGPT 参与数学研究、证明、核验和稿件整理。"
+                "原始数学来源与先行研究按各专题注明。登记的 Lean 验证针对具体假设及工具链，"
+                "不等于每个原问题均已解决、每份公开稿均重新运行或独立人类审查。"
+                "参见[重放指南](ci/README.md)。"
+            ),
+            "## 引用与许可",
+            (
+                "请引用具体稿件版本和证明提交，并注明原始数学来源。"
+                "不可变[首批版本 DOI](https://doi.org/10.5281/zenodo.25774139)"
+                "仅覆盖该归档快照；[系列 DOI](https://doi.org/10.5281/zenodo.25774138)用于归档集合。"
+                "见[CITATION.cff](CITATION.cff)与[署名和许可](NOTICE.md)。"
+                "公开访问不意味着整体再分发许可，各上游许可保持有效。"
+            ),
+            "数学可视化与互动题目另见[独立展示页](atlas/SHOWCASE.zh-CN.md)。",
+        ]
+    else:
+        blocks = [
+            "# Mathematics", NOTICE,
+            "[简体中文](README.zh-CN.md)",
+            (
+                "This collection incrementally releases mathematical manuscripts, Lean proof sources "
+                "and their exact verification scopes. A research family may include a principal result, "
+                "a restricted advance, a counterexample or an independent formalization. "
+                "Each formal claim is limited to its recorded hypotheses."
+            ),
+            f"The current catalogue contains **{n['families']} research families, {n['manuscripts']} distinct "
+            f"research manuscripts, {n['notes']} technical notes, {n['versions']} PDF versions and "
+            f"{n['declarations']} catalogued Lean declarations**.",
+            "## Navigating the collection",
+            (
+                "- Start with the [overview PDF](overview.pdf) ([中文 PDF](overview.zh-CN.pdf)) "
+                "and [results and exact scopes](CONTENTS.md).\n"
+                "- Browse [manuscripts and technical notes](preprints/README.md) for versions, sources and build notes.\n"
+                "- Consult the [Lean proof groups](lean/README.md) and [formalization catalogue](lean/formalization.yaml) "
+                "for declarations, toolchains and axiom boundaries.\n"
+                "- Follow [version history](history.md) and the [research catalogue](https://zycxfyh.github.io/math-public/)."
+            ),
+            "## Verification",
+            (
+                "Zihan Xi maintains this collection. ChatGPT contributed to mathematical research, "
+                "proof development, checking and manuscript preparation. Original sources and prior results are "
+                "credited by family. Lean acceptance applies to specific statements, hypotheses and pins, "
+                "not to every original problem or an unrecorded fresh replay or independent human review. "
+                "See the [replay guide](ci/README.md)."
+            ),
+            "## Citation and rights",
+            (
+                "Cite the specific manuscript version and proof commit while crediting the original mathematical sources. "
+                "The immutable [batch01 version DOI](https://doi.org/10.5281/zenodo.25774139) covers only its archived snapshot; "
+                "the [concept DOI](https://doi.org/10.5281/zenodo.25774138) identifies the archive series. "
+                "See [CITATION.cff](CITATION.cff) and [credits and licenses](NOTICE.md). "
+                "Public access grants no blanket redistribution license; upstream licenses remain in effect."
+            ),
+            "Visual mathematics and interactive examples live in the [separate showcase](atlas/SHOWCASE.md).",
+        ]
+    return "\n\n".join(blocks) + "\n"
+
+
 def generated(data):
     return {
+        "README.md": landing(data),
+        "README.zh-CN.md": landing(data, zh=True),
         "preprints/README.md": papers(data),
         "lean/README.md": projects(data),
         "atlas/figures/clique.svg": challenge_plate(),

@@ -43,6 +43,7 @@ def experiments(site):
 <p><a href="{t("challenges.pdf", "challenges.zh-CN.pdf")}">{t("Four printable question cards", "打印四张实验题卡")} {icon("download")}</a>
  · {t("A4 PDF, print on both sides and flip on the long edge.", "A4 双面 PDF，沿长边翻页。")}</p>
 </div>
+{site.showcase_hero()}
 <section class="clock-series" aria-labelledby="clock-title">
 <div><div class="eyebrow">{t("Graph theory", "图论")} <b>/</b> {t("A story in three questions", "三个问题")}</div>
 <h2 id="clock-title">{t("Two clocks, one walk", "两只钟，谁先露馅？")}</h2>
@@ -67,7 +68,7 @@ def experiments(site):
 <h2>{t(*PROMPTS[lab])}</h2></a><p>{t(*EXPLAIN[lab])}</p>
 <div class="links"><a href="{lab}{end}">{t("Try it", "开始实验")}{icon("arrow")}</a>
 <a href="r/{f["id"]}{end}">{t("Research notes", "研究说明")}</a></div></article>'''
-    return site.page("experiments", title, desc, body + "</div>")
+    return site.page("experiments", title, desc, body + "</div>", ("catalogue",))
 
 
 def tools(t):

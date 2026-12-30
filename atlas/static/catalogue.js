@@ -1,26 +1,32 @@
 (() => {
   'use strict';
   const { t, $, all, params, int, norm, update, reset } = UI;
-  const examples = [[21,'±1, ±6'], [21,'±1, ±8'], [38,'±1, ±7, ±11'], [38,'±1, ±8, ±12']];
-  let number = int('graph', 0, 0, 3);
-  function showGraph(i) {
-    number = (i + examples.length) % examples.length;
-    const [n, jumps] = examples[number];
-    const graph = $('#hero-graph');
-    graph.src = 'graph-' + number + '.svg';
-    graph.alt = t('Cayley graph on ' + n + ' vertices, ', n + ' 个顶点的 Cayley 图，') + jumps;
-    $('#graph-label strong').textContent = 'ℤ / ' + n + 'ℤ';
-    $('#graph-label span').textContent = jumps;
-    $('#step').textContent = (number + 1) + ' / 4';
-    for (const a of all('.hero-figure a')) a.href = a.getAttribute('href').split('?')[0] + '?graph=' + number;
+  if ($('#hero-graph')) {
+    const examples = [[21,'±1, ±6'], [21,'±1, ±8'], [38,'±1, ±7, ±11'], [38,'±1, ±8, ±12']];
+    let number = int('graph', 0, 0, 3);
+    function showGraph(i) {
+      number = (i + examples.length) % examples.length;
+      const [n, jumps] = examples[number];
+      const graph = $('#hero-graph');
+      graph.src = 'graph-' + number + '.svg';
+      graph.alt = t('Cayley graph on ' + n + ' vertices, ', n + ' 个顶点的 Cayley 图，') + jumps;
+      $('#graph-label strong').textContent = 'ℤ / ' + n + 'ℤ';
+      $('#graph-label span').textContent = jumps;
+      $('#step').textContent = (number + 1) + ' / 4';
+      for (const a of all('.hero-figure a')) a.href = a.getAttribute('href').split('?')[0] + '?graph=' + number;
+    }
+    for (const [id, delta] of [['prev', -1], ['next', 1]]) {
+      $('#' + id).onclick = () => {
+        showGraph(number + delta);
+        update({ graph: number || '' });
+      };
+    }
+    showGraph(number);
   }
-  for (const [id, delta] of [['prev', -1], ['next', 1]]) {
-    $('#' + id).onclick = () => {
-      showGraph(number + delta);
-      update({ graph: number || '' });
-    };
+  if (!$('#index')) {
+    document.documentElement.classList.add('interactive');
+    return;
   }
-  showGraph(number);
   const inputs = { q: $('#search'), subject: $('#subject'), methods: $('#methods'), contributions: $('#contributions') };
   reset(inputs);
   const tabs = all('.tabs button');

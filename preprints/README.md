@@ -18,7 +18,7 @@ Manuscript · 05C35 · [All versions](erdos934-abelian/) · [Lean source](../lea
 
 ### [Vertex-deletion perfect matchings](lovasz-deletion-matchings/README.md)
 
-Three minimal deletion tests first allow two high-degree vertices at order seven. With four tests the minimum counterexample order is thirteen. Each deletion removes at most one vertex. The rooted classifications distinguish fixed labels from permutations.
+Count vertices of degree at least three. With three deletion tests, two such vertices first occur at order seven. With four tests, five first occur at order thirteen. The graph is edge-minimal for the required perfect matchings. Each test deletes at most one vertex.
 
 Manuscripts · 05C70 · [All versions](lovasz-deletion-matchings/) · [Lean source](../lean/lovasz-deletion-matchings/LovaszOrderedRootNative.lean)
 
@@ -76,9 +76,9 @@ Manuscript · 06A07 · [All versions](nci-height-boundary/) · [Lean source](../
 
 ### [Zelinsky’s nine-prime cases](zelinsky-nine-prime/README.md)
 
-For primitive non-deficient integers with nine distinct prime factors, the strict bound holds when 3 is absent. Any counterexample must start with one of three prime pairs. The cases beginning with (3, 5), (3, 7) and (3, 11) remain unresolved.
+For primitive non-deficient n with nine distinct prime factors and 3 ∤ n, some exact prime power pᵃ in n satisfies pᵃ⁺¹ < 2 rad(n). The (3, 5), (3, 7) and (3, 11) cases remain open. After v0.1, Lean narrowed the last case to three possible four-prime prefixes.
 
-Manuscript · 11A25 · [All versions](zelinsky-nine-prime/) · [Lean source](../lean/zelinsky-nine-prime/BaseResult.lean)
+Manuscript · 11A25 · [All versions](zelinsky-nine-prime/) · [Lean source](../lean/zelinsky-nine-prime/Q11Refinement.lean)
 
 ### [Erdős #962 and the 209 plateau](erdos962-finite/README.md)
 

@@ -39,6 +39,7 @@ and a change to the attribution record each need their own reference.
 - **Manuscript.** The all-exponent maximizer result appears in [balanced partitions v0.9](preprints/p065-bipartite-profile/v0.9/).
 - **Proof.** The [v0.3 technical note](preprints/first-nonzero-half-code/v0.3/) treats a sharp forward constant. The [integer inverse result](https://github.com/zycxfyh/math-public/commit/a378518cbc099b1a503353047cca9793dfbd885f) and [real-constant extension](https://github.com/zycxfyh/math-public/commit/cea3d3c0d7967d9ec3a69adebe012b28926cfbd0) were published later.
 - **Attribution.** The [notes for Erdős 962 and 938](https://github.com/zycxfyh/math-public/commit/773da76c3867108080f94813d6601886d4610831) clarify earlier computational work.
+- **Partial refinement.** [Later Lean work](lean/zelinsky-nine-prime/Q11-SCOPE.md) restricts the possible prefixes of a counterexample in the nine-prime (3, 11) case. The [v0.1 paper](preprints/zelinsky-nine-prime/v0.1/) predates this change. The remaining prefixes are necessary conditions.
 
 [Compare batch01 with main](https://github.com/zycxfyh/math-public/compare/91e00c65d5067c2d214cc8f310c8dca95d81833b...main)
 for the full Git diff. Run `python -B -m atlas changes` in a full clone to

@@ -14,10 +14,10 @@ lab = "cayley"
 
 [lovasz-deletion-matchings]
 zh = "删点后的完美匹配与带根分类"
-summary = "Three minimal deletion tests first allow two high-degree vertices at order seven. With four tests the minimum counterexample order is thirteen."
-summary_zh = "在边极小条件下，三次删点检验首次允许至少两个高度顶点的图有 7 个顶点。四次检验的最小反例有 13 个顶点。"
-limit = "Each deletion removes at most one vertex. The rooted classifications distinguish fixed labels from permutations."
-limit_zh = "每次至多删除一个顶点。带根分类区分固定标号与允许置换的情形。"
+summary = "Count vertices of degree at least three. With three deletion tests, two such vertices first occur at order seven. With four tests, five first occur at order thirteen."
+summary_zh = "只数度数至少为 3 的顶点。做三次删点检验时，首次能有两个这样的顶点的图有 7 个顶点。做四次检验时，首次能有五个的图有 13 个顶点。"
+limit = "The graph is edge-minimal for the required perfect matchings. Each test deletes at most one vertex."
+limit_zh = "图对所要求的完美匹配满足边极小性。每次检验至多删除一个顶点。"
 lead = "LovaszMin.OrderedRoot.exact_ordered_minimum_classes"
 sources = ["2612.41226v1"]
 
@@ -98,11 +98,11 @@ roots = ["nci-height3", "nci-height4"]
 
 [zelinsky-nine-prime]
 zh = "Zelinsky 猜想的九素因子情形"
-summary = "For primitive non-deficient integers with nine distinct prime factors, the strict bound holds when 3 is absent. Any counterexample must start with one of three prime pairs."
-summary_zh = "对恰有 9 个不同素因子的本原非亏数，若 3 不是因子，则严格界成立。任何反例最小的两个素因子只能是三对之一。"
-limit = "The cases beginning with (3, 5), (3, 7) and (3, 11) remain unresolved."
-limit_zh = "以 (3, 5)、(3, 7)、(3, 11) 开头的情形仍未解决。"
-lead = "Zelinsky.NineDraft.nine_prime_without_three"
+summary = "For primitive non-deficient n with nine distinct prime factors and 3 ∤ n, some exact prime power pᵃ in n satisfies pᵃ⁺¹ < 2 rad(n)."
+summary_zh = "本原非亏数 n 恰有 9 个不同素因子且 3 不整除 n 时，存在恰好以 a 次幂整除 n 的素数 p，使 pᵃ⁺¹ < 2 rad(n)。"
+limit = "The (3, 5), (3, 7) and (3, 11) cases remain open. After v0.1, Lean narrowed the last case to three possible four-prime prefixes."
+limit_zh = "以 (3, 5)、(3, 7)、(3, 11) 开头的情形仍未解决。v0.1 后的 Lean 结果把最后一种情形的前四个素因子缩小到三组候选。"
+lead = "Zelinsky.NineDraft.nine_prime_remaining_refined"
 sources = ["2005.12115v5", "2612.40701v1"]
 
 [erdos962-finite]

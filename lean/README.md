@@ -45,8 +45,11 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p058-multipartite-paired-paths`](p058-multipartite-paired-paths/) | 4.35.0 | [Prescribed spanning path covers](../lean/p058-multipartite-paired-paths/README.md) |
 | [`p074-claw-seed-bound`](p074-claw-seed-bound/) | 4.35.0 | [Claw-free forbidden-pair connectivity and flow](../lean/p074-claw-seed-bound/README.md) |
 | [`p088-tree-host-minor-packing`](p088-tree-host-minor-packing/) | 4.35.0 | [Finite tree-host far-apart minor packing](../lean/p088-tree-host-minor-packing/README.md) |
-| [`p060-cut-compression-incidence-cover`](p060-cut-compression-incidence-cover/) | 4.35.0 | [Cut compression and sharp terminal incidence cover cost](../lean/p060-cut-compression-incidence-cover/README.md) |
+| [`p060-cut-compression-incidence-cover`](p060-cut-compression-incidence-cover/) | 4.38.0-rc2 | [Cut compression and sharp terminal incidence cover cost](../lean/p060-cut-compression-incidence-cover/README.md) |
 | [`iar-schur6-545-edit47`](iar-schur6-545-edit47/) | 4.38.0-rc2 | [Fixed published Eser 545 Schur edit obstruction](../lean/iar-schur6-545-edit47/README.md) |
+| [`iar-petersen-rs`](iar-petersen-rs/) | 4.38.0-rc2 | [Petersen is not recognizable by ordinary adjacency spectrum](../lean/iar-petersen-rs/README.md) |
+| [`iar-mols22-fixed-qdm`](iar-mols22-fixed-qdm/) | 4.38.0-rc2 | [Fixed Rosin QDM seventh-column obstruction](../lean/iar-mols22-fixed-qdm/README.md) |
+| [`opl362-geodetic-clique-separator`](opl362-geodetic-clique-separator/) | 4.38.0-rc2 | [Geodetic graph clique separator implications](../lean/opl362-geodetic-clique-separator/README.md) |
 | [`nci-height3`](nci-height3/) | 4.38.0-rc2 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`nci-height4`](nci-height4/) | 4.35.0 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`zelinsky-nine-prime`](zelinsky-nine-prime/) | 4.35.0 | [Zelinsky’s nine-prime cases](../preprints/zelinsky-nine-prime/README.md) |
@@ -59,7 +62,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p033-positive-quadratic`](p033-positive-quadratic/) | 4.38.0-rc2 | [Nonnegative quadratic plenary maps](../preprints/p033-positive-quadratic/README.md) |
 | [`p036-rank5-squarezero`](p036-rank5-squarezero/) | 4.38.0-rc2 | [Monogenic rank-five square-zero ideal subclass](../preprints/p036-rank5-squarezero/README.md) |
 | [`p036-rank5-squarezero/q0-native-435`](p036-rank5-squarezero/q0-native-435/) | 4.35.0 | [Monogenic rank-five square-zero ideal subclass](../preprints/p036-rank5-squarezero/README.md) |
-| [`p037-projective-orbit-termination`](p037-projective-orbit-termination/) | 4.35.0 | [Projective orbit termination in the F15 algebra](../lean/p037-projective-orbit-termination/README.md) |
+| [`p037-projective-orbit-termination`](p037-projective-orbit-termination/) | 4.38.0-rc2 | [Projective orbit termination in the F15 algebra](../lean/p037-projective-orbit-termination/README.md) |
 | [`p042-sl23-diameter`](p042-sl23-diameter/) | 4.35.0 | [Exact symmetric generating diameter of SL(2,F3)](../lean/p042-sl23-diameter/README.md) |
 | [`p105-aou-regularity`](p105-aou-regularity/) | 4.35.0 | [Standard Archimedean order unitization and KB regularity](../lean/p105-aou-regularity/README.md) |
 | [`first-nonzero-half-code`](first-nonzero-half-code/) | 4.35.0 | [First-nonzero half coding of integer row pairs](../preprints/first-nonzero-half-code/README.md) |
@@ -68,8 +71,11 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`pc653-critical-potts-hamming`](pc653-critical-potts-hamming/) | 4.38.0-rc2 | [Critical Potts one-step Hamming obstruction](../lean/pc653-critical-potts-hamming/README.md) |
 | [`p020-matchcount`](p020-matchcount/) | 4.38.0-rc2 | [Matching-count comparison depths](../preprints/p020-matchcount/README.md) |
 | [`p113-indexed-subword-spectra`](p113-indexed-subword-spectra/) | 4.35.0 | [Indexed subword spectra and original term symmetry](../lean/p113-indexed-subword-spectra/README.md) |
+| [`p112-adaptive-linear-range-parity`](p112-adaptive-linear-range-parity/) | 4.38.0-rc2 | [Finite adaptive linear range parity](../lean/p112-adaptive-linear-range-parity/README.md) |
+| [`pc3531-near-saturated-periodic-rows`](pc3531-near-saturated-periodic-rows/) | 4.38.0-rc2 | [Finite periodic color rows and labelled cyclic tables](../lean/pc3531-near-saturated-periodic-rows/README.md) |
 | [`hughes-normal65-onset`](hughes-normal65-onset/) | 4.35.0 | [Normal (6,5) finite-deck onset](../preprints/hughes-normal65-onset/README.md) |
 | [`p077-pfree-without-integers`](p077-pfree-without-integers/) | 4.38.0-rc2 | [Literal P-free comparison without integers](../preprints/p077-pfree-without-integers/README.md) |
+| [`iar-binary22-fixed-coset`](iar-binary22-fixed-coset/) | 4.38.0-rc2 | [Fixed binary code whole-coset replacement obstruction](../lean/iar-binary22-fixed-coset/README.md) |
 
 ## Source-only projects
 
@@ -115,6 +121,24 @@ Every Schur-free six-coloring of 1 through 546 differs from the fixed known Eser
 
 [`SchurEdit.ese545_edit_lower47`](../lean/iar-schur6-545-edit47/IARSchurEditTerminal.lean#L76)
 
+### [Petersen is not recognizable by ordinary adjacency spectrum](../lean/iar-petersen-rs/README.md)
+
+Explicit simple 11-vertex integer-cospectral host pair, induced canonical Petersen in A but none in B. Complete concrete IAR Petersen case; no general Barranca characterization, minimum, priority or IAR submission.
+
+[`IARPetersen.petersen_not_RS`](../lean/iar-petersen-rs/IARPetersenTerminal.lean#L12)
+
+### [Fixed Rosin QDM seventh-column obstruction](../lean/iar-mols22-fixed-qdm/README.md)
+
+The published fixed 23×6 quasi-difference matrix over Z/21 admits no seventh column with the specified shared-residue permutations. No arbitrary QDM, MOLS upper bound or IAR improvement/score.
+
+[`IARQDM22.fixed_seed_no_seventh_column`](../lean/iar-mols22-fixed-qdm/IARQDM22Terminal.lean#L69)
+
+### [Geodetic graph clique separator implications](../lean/opl362-geodetic-clique-separator/README.md)
+
+Native geodetic graphs: two separated multi-attached exterior regions impossible; preconnected single-vertex complements imply preconnected clique complements, connected if nonempty. Classical related separator implication, not general Ore characterization, named 2-connectivity equivalence or priority claim.
+
+[`GeodeticClique.no_clique_separator_of_delete_vertex_preconnected`](../lean/opl362-geodetic-clique-separator/OPL362NoCliqueSeparator.lean#L97)
+
 ### [Radical-matrix exactness and signed-word convolution](../lean/p032-radical-matrix-signed-words/README.md)
 
 Exact adjacent radical matrix ranks and strict-factor dimension filter, explicit split complexes and augmentation, integral signed word and Dynkin convolution identities. Only exact finite matrix models and word coefficient tests; no complete A-infinity/strict Koszul/PBW/Hopf/DGA or rational counterexample.
@@ -156,5 +180,23 @@ Exact finite one-step critical four-state Potts Hamming obstruction for an expli
 Exact binary indexed-subword low-order length spectra and divisibility, ternary support parity, and effective original constant-free term arity/modulus symmetry results including the exact order-two spectrum. Third order fails for even arity at least eight and all arity at least fourteen for height at least three; arity seven middle projection succeeds for modulus at least 36. No odd9/11/13 or full CSP Question1/general order spectrum.
 
 [`P113Ternary.original_global_order_two_exact`](../lean/p113-indexed-subword-spectra/P113GlobalTwoExact.lean#L93)
+
+### [Finite adaptive linear range parity](../lean/p112-adaptive-linear-range-parity/README.md)
+
+Finite deterministic adaptive linear-read transcript ambiguity bound and literal fixed-site inclusive rectangle parity adapter. Not general dynamic cell-probe complexity, nonlinear memory, full range-parity problem or randomized lower bound.
+
+[`RangeParityLinear.uniform_ambiguous_bound`](../lean/p112-adaptive-linear-range-parity/RangeParityAmbiguityBridge.lean#L34)
+
+### [Finite periodic color rows and labelled cyclic tables](../lean/pc3531-near-saturated-periodic-rows/README.md)
+
+Supplied saturated and near-saturated finite winding lifts: exact row defect, pair compatibility and labelled cyclic table equivalence/count with factor 3, plus all-column integer winds. Given hypotheses and guards only; no full torus lift, trace formula, double saturation or infinite Gibbs classification.
+
+[`PC3531.cyclic_table_count`](../lean/pc3531-near-saturated-periodic-rows/PC3531CyclicCount.lean#L79)
+
+### [Fixed binary code whole-coset replacement obstruction](../lean/iar-binary22-fixed-coset/README.md)
+
+Deleting any entire eight-word coset from the specified published 64-word length-22 code leaves exactly the original deleted eight as possible compatible replacements. No arbitrary deletion, two-coset, global A(22,10), new record or IAR score.
+
+[`IARBinary22.fixed_coset_replacement_iff`](../lean/iar-binary22-fixed-coset/IARBinary22Terminal.lean#L25)
 
 For a new check, record the workflow run, group, commit and whether it reused compiled dependencies. See [verification limits](../README.md#verification) and [upstream terms](../NOTICE.md).

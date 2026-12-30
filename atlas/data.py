@@ -187,11 +187,14 @@ def contents(text):
     for line in text.splitlines():
         if m := re.fullmatch(r"## (\d\d) - (.+)", line):
             subject = m.groups()
-        if not line.startswith("| [") or "](preprints/" not in line:
+        if not re.match(r"\| \[[^\]]+\]\((?:preprints|lean)/", line):
             continue
         main, tags, scope, links = (s.strip() for s in line.strip("|").split("|"))
         (title, notes), *pdfs = LINK.findall(main)
         slug = Path(checked(notes)).parts[1]
+        source_only = notes.startswith("lean/")
+        if source_only != ("<br>Source only" in main) or source_only == bool(pdfs):
+            raise ValueError(f"Review the source-only marker and PDF links for {slug}")
         tags = tags.split("<br>")
         category = next(i for i, t in enumerate(tags) if t.startswith("arXiv (proposed):"))
         msc = [re.findall(r"\d{2}[A-Z]\d{2}", t) for t in tags[:category]]
@@ -279,7 +282,7 @@ def bibliography(keys, sources):
 
 def collect():
     # Pin links only to committed source bytes. A docs-only commit need not change proof URLs.
-    paths = ("lean/**/*.lean", "preprints/*/*")
+    paths = ("lean/**/*.lean", "lean/*/README.md", "lean/*/*PUBLIC-VERIFICATION.json", "preprints/*/*")
     if git("status", "--porcelain", "--", *paths, "lean/formalization.yaml"):
         raise ValueError("Commit the research files before assigning immutable source links")
     revision = git("log", "-1", "--format=%H", "--", *paths)
@@ -324,9 +327,12 @@ def collect():
             raise ValueError(f"Review the declaration count and evidence for {slug} in CONTENTS.md")
         if sum(d["name"] == guide["lead"] for d in results) != 1:
             raise ValueError(f"Choose a unique lead for {slug}")
-        documents = docs.pop(slug)
-        if [d["versions"][0]["pdf"] for d in documents] != row.pop("latest") or len(documents) != len(
-            row["msc"]
+        documents = docs.pop(slug, [])
+        if (
+            [d["versions"][0]["pdf"] for d in documents] != row.pop("latest")
+            or max(1, len(documents)) != len(row["msc"])
+            or bool(documents) != row["notes"].startswith("preprints/")
+            or (not documents and guide.get("note"))
         ):
             raise ValueError(f"Review document identities, latest PDF links and MSC codes for {slug}")
         for doc, codes in zip(documents, row["msc"]):

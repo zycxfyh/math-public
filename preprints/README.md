@@ -8,6 +8,8 @@ Each heading opens the research notes, including attribution and scope. The vers
 
 The Lean links below are starting points. A newer proof can go beyond the latest manuscript. For citations, check the version record and [archive boundary](../history.md).
 
+For results published as Lean sources without a paper, see [source-only projects](../lean/README.md#source-only-projects).
+
 ## Combinatorics and graph theory
 
 ### [Abelian Cayley extrema for Erdős #934](erdos934-abelian/README.md)

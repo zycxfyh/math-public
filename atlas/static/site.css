@@ -198,7 +198,24 @@ tbody th { font-weight: 400 }
 .change summary, .change ul { margin-top: 15px }
 
 /* Experiments */
-.experiments { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px; margin-top: 34px }
+.experiments { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 40px 32px; margin-top: 34px }
+.source-only { font-size:.84rem; color:var(--muted) }
+.clique-panel { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) }
+#witness { width:100%; max-width:416px; align-self:center; display:block }
+#witness .order-main { font:72px var(--serif); fill:var(--ink) }
+#witness .order-label { font:15px var(--mono); letter-spacing:2px; fill:var(--teal) }
+#caption { text-align:center; font-size:1.08rem; margin:4px 0 8px }
+#construct { display:flex; flex-wrap:wrap; gap:8px 21px; justify-content:center; margin-top:7px }
+#construct label { display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:.92rem; color:var(--teal) }
+#construct input { accent-color:var(--teal); margin:0; width:18px; height:18px }
+#verdict { margin-block:10px 9px; font-size:clamp(2rem,3.3vw,2.75rem) }
+#graph-facts { font-size:.94rem; color:var(--muted) }
+#checks { display:grid; gap:7px; margin:19px 0; padding:15px 0; border-block:1px solid var(--rule) }
+#checks .omitted, #checks .omitted strong { color:var(--rust); font-weight:600 }
+#why { font-size:1rem }
+.clique-note { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px 20px; font-size:.91rem; margin-top:15px; color:var(--muted) }
+.clique-note a { font-size:.83rem; min-width:0 }
+#omit strong { margin-right:6px; font-size:.92rem; color:var(--muted) }
 .experiments article { display: flex; flex-direction: column; align-items: stretch }
 .experiments img { width: 100%; height: 225px; background: var(--wash); border-radius: 6px; object-fit: contain; margin-bottom: 20px }
 .experiments h2 { color: var(--ink); font-size: 1.88rem; margin-block: 12px }
@@ -351,7 +368,7 @@ input[type=range] { cursor: pointer; accent-color: var(--teal); margin: 10px 0; 
   .quick a:last-child { min-width: 0 }
   .reading, .explanation { gap: 5% }
   .experiments { gap: 20px }
-  .experiments img { height: auto }
+  .experiments img { height: 190px }
   .lab-panel { grid-template-columns: 1fr }
   .slice { max-width: 310px; width: 100%; margin: auto }
   .slice button { width: 37px }

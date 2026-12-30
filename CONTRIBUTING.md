@@ -8,9 +8,12 @@ results and any qualifications about uncompiled interfaces.
 
 ## Updating research
 
-1. Keep immutable versions under `preprints/<family>/`. For a new version,
+1. Keep immutable manuscripts under `preprints/<family>/`. For a new version,
    retain the PDF, editable source, `VERSION.md`, `ARTIFACT.md`, bibliography
-   and verification materials. Keep companion papers distinct.
+   and verification materials. Keep companion papers distinct. For a
+   source-only project, link to `lean/<family>/README.md` in the results
+   table and provide its public verification record and source manifest.
+   Leave the manuscript list empty until a paper exists.
 2. Update the scope, current PDF links, tags and declaration count in
    [CONTENTS.md](CONTENTS.md). The primary MSC code determines the section.
    Keep prior attribution and the boundary of the result visible.
@@ -50,7 +53,7 @@ python -B -m atlas build
 ```
 
 The first command refreshes `preprints/README.md`, `lean/README.md` and the
-two responsive diagrams. Use `python -B -m atlas check` for a read-only
+diagrams in `atlas/figures/`. Use `python -B -m atlas check` for a read-only
 check. Installing `jsonschema` with draft 2020-12 support also runs the
 optional schema regression tests. The built directory should contain
 only generated files. The builder refuses unrelated files.

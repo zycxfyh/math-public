@@ -8,6 +8,12 @@
 2. Choose the version you read. Its `VERSION.md` identifies the PDF. `ARTIFACT.md` describes the evidence. Some families have more than one manuscript.
 3. Give the commit, proof group and Lean declaration for the result you used. If the proof changed after the PDF, cite the two separately. The [Proof Atlas](atlas/README.md) exports version-specific BibTeX and opens pinned source lines.
 
+For [source-only projects](lean/README.md), cite the project notes,
+research commit, declaration and proof group directly. For example,
+[the six-clique seed](lean/p074-claw-seed-bound/README.md) was published
+[after batch01](https://github.com/zycxfyh/math-public/commit/b43bf7c339db7b9f75a57c2f5688185d0e7f1517).
+The browser's connected example is a separate calculation.
+
 For example, the [v0.8 manuscript](preprints/p065-bipartite-profile/v0.8/VERSION.md)
 was in batch01. The [v0.9 manuscript](preprints/p065-bipartite-profile/v0.9/VERSION.md)
 was added [after the archive](https://github.com/zycxfyh/math-public/commit/5e1f22df9ba3b704452ec116f798bf5040119710).

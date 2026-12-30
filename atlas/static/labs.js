@@ -319,6 +319,95 @@
     calculate(k, m, p, int('a', null, 0, k*m));
   }
 
+  function clique() {
+    const plot = $('#witness'), buttons=all('#omit button');
+    const ring=$('#ring'), five=$('#five');
+    let drop=buttons.find(b=>b.dataset.drop===params.get('drop'))?.dataset.drop || 'triangles';
+    ring.checked=params.get('ring')==='1';
+    five.checked=params.get('five')==='1';
+    function draw() {
+      const blocks=drop==='triangles';
+      const joined=blocks && ring.checked, exact=blocks && five.checked;
+      const g=CliqueLab.generate(drop,exact,joined);
+      const r=CliqueLab.certify(g);
+      if (r.failures.join() !== (drop==='none' ? '' : drop) || Boolean(r.clique)!==(drop==='none'))
+        throw new Error('Unexpected graph or hypothesis check');
+      $('#construct').hidden=!blocks;
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.drop===drop));
+      const focus=new Set(r.triangles?.flat() || r.claw || r.clique ||
+        (drop==='degree' ? [54,0,1] : [0,1,2,3,4]));
+      const colored=new Set(g.added);
+      const faint=drop==='none' ? .07 : drop==='claw' ? .24 : .8;
+      const bg=svg('g',{}), fg=svg('g',{});
+      for (const pair of g.edges) {
+        const [a,b]=pair, [x1,y1]=g.points[a], [x2,y2]=g.points[b];
+        const hit=focus.has(a) && focus.has(b);
+        (hit ? fg : bg).append(svg('line', { x1,y1,x2,y2, 'data-edge':a+'-'+b,
+          stroke:hit ? '#b64321' : colored.has(pair) ? '#006755' : '#528b80',
+          'stroke-width':hit ? 3.8 : colored.has(pair) ? 3 : blocks ? 1.7 : 1.3, opacity:hit ? 1 : faint }));
+      }
+      plot.replaceChildren(bg,fg);
+      g.points.forEach(([cx,cy],i)=>{
+        const hit=focus.has(i);
+        const node=svg('circle',{cx,cy,r:hit ? 6.2 : drop==='claw' ? 3.2 : 4.9,
+          fill:hit ? '#ad391e' : '#133b37',stroke:'white','stroke-width':1});
+        node.append(svg('title',{}, t('Vertex ','顶点 ')+i));
+        plot.append(node);
+      });
+      if (blocks || drop==='degree') {
+        plot.append(svg('text',{x:0,y:7,'class':'order-main','text-anchor':'middle'},g.order));
+        plot.append(svg('text',{x:0,y:38,'class':'order-label','text-anchor':'middle'},t('VERTICES','个顶点')));
+      }
+      const facts=t(g.order+' vertices · '+g.edges.length+' edges · '+r.components+(r.components===1?' component':' components'),
+        g.order+' 个顶点 · '+g.edges.length+' 条边 · '+r.components+' 个连通分量');
+      output('#graph-facts',facts);
+      output('#verdict',r.clique ? t('Six-clique found','找到六点团') : t('No six-clique','没有六点团'));
+      const name = {
+        triangles: (exact ? '11 × K₅' : '14 × K₄') + (joined ? t(' · reconnected in a ring',' · 换边连成环') : t(' · disjoint blocks',' · 各组互不相连')),
+        claw: t('Complete bipartite graph K₃,₅₂','完全二分图 K₃,₅₂'),
+        degree: t('Cycle C₅₅','圈图 C₅₅'),
+        order: t('Complete graph K₅','完全图 K₅'),
+        none: t('Complete graph K₅₅','完全图 K₅₅')
+      }[drop];
+      output('#caption',name);
+      plot.setAttribute('aria-label', name+' · '+facts);
+      const keys=['order','degree','claw','triangles'];
+      const values=[g.order, r.minimum, r.claw ? t('Fails','不满足') : t('Holds','满足'),
+        r.triangles ? t('Fails','不满足') : t('Holds','满足')];
+      lines('#checks',keys.map((k,i)=>[buttons.find(b=>b.dataset.drop===k).textContent,
+        (r.conditions[k] ? '✓ ' : '✗ ')+values[i]]));
+      all('#checks > div').forEach((div,i)=>div.classList.toggle('omitted',!r.conditions[keys[i]]));
+      const why={
+        triangles:t('The two highlighted triangles have no edge between them. No six vertices form a clique.',
+          '标亮的两个三角形之间没有任何边。整张图里找不到六个两两相邻的顶点。'),
+        claw:t('Each leaf is adjacent to the center, but no two leaves are adjacent. A bipartite graph has no triangles.',
+          '标亮的三个叶子都与中心相邻，彼此却没有边。二分图中没有三角形。'),
+        degree:t('Every vertex has just two neighbors. The cycle has no triangles and no claw.',
+          '每个顶点恰有两个邻点。这个圈图既没有三角形，也没有爪。'),
+        order:t('Five vertices are too few for a six-clique. This tests removing the size condition entirely, not lowering it by one.',
+          '五个顶点容不下六点团。这里删去整个顶点数条件，不能据此判断 54 个顶点时的情形。'),
+        none:t('All four conditions hold. The highlighted vertices give one six-clique. The theorem covers every graph satisfying the conditions.',
+          '四个条件全部满足。标亮的六个顶点组成一个团。原定理对所有满足条件的图都成立。')
+      }[drop];
+      output('#why',why);
+      const ids=r.triangles ? r.triangles.map(xs=>'('+xs.join(', ')+')').join('  ·  ')
+        : (r.claw || r.clique || [...focus]).join(', ');
+      output('#witness-detail',t('Highlighted vertices · ','标亮的顶点 · ')+ids);
+      const original=blocks && !exact && !joined;
+      output('#qualification',original ?
+        t('These fourteen disjoint K₄ blocks are the graph in the Lean counterexample below.',
+          '这 14 个互不相交的四点团来自下方 Lean 反例。') :
+        t('The browser checks this example from its edges. The linked Lean counterexample uses fourteen disjoint K₄ blocks.',
+          '当前例子由浏览器依据边表核对。下方 Lean 反例采用 14 个互不相交的四点团。'));
+      update({drop:blocks ? '' : drop, five:exact ? 1 : '', ring:joined ? 1 : ''});
+      exportResult({drop, five:exact, ring:joined, vertex_base:0, edges:g.edges, added:g.added, removed:g.removed,
+        checks:r, method:'finite_graph_search', lean_example:original ? 'P074.two_triangle_guard_essential' : null});
+    }
+    for (const b of buttons) b.onclick=()=>{drop=b.dataset.drop; draw();};
+    ring.onchange=five.onchange=draw;
+    draw();
+  }
+
   function fail() {
     $('#experiment').hidden = true;
     $('#failure').hidden = false;
@@ -327,7 +416,7 @@
   }
   window.addEventListener('error', fail);
   try {
-    ({ cube, cayley, shores })[page]();
+    ({ cube, cayley, shores, clique })[page]();
     const offline = location.protocol === 'file:';
     const label = offline ? t('Copy parameters', '复制参数') : t('Copy link', '复制链接');
     output('#share', label);

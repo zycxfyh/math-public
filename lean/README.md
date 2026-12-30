@@ -40,6 +40,9 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p070-connected-six/threshold802`](p070-connected-six/threshold802/) | 4.35.0 | [Connected six-edge partitions of inflated bipartite cubic skeletons](../preprints/p070-connected-six/README.md) |
 | [`p070-connected-six/threshold936`](p070-connected-six/threshold936/) | 4.35.0 | [Connected six-edge partitions of inflated bipartite cubic skeletons](../preprints/p070-connected-six/README.md) |
 | [`p065-bipartite-profile`](p065-bipartite-profile/) | 4.35.0 | [Balanced partitions of bipartite graphs for finite real powers](../preprints/p065-bipartite-profile/README.md) |
+| [`p111-forbidden-sum-matching`](p111-forbidden-sum-matching/) | 4.35.0 | [Two-torsion forbidden-sum matching proximity](../lean/p111-forbidden-sum-matching/README.md) |
+| [`p058-multipartite-paired-paths`](p058-multipartite-paired-paths/) | 4.35.0 | [Prescribed spanning path covers](../lean/p058-multipartite-paired-paths/README.md) |
+| [`p074-claw-seed-bound`](p074-claw-seed-bound/) | 4.35.0 | [Claw-free K6 seed](../lean/p074-claw-seed-bound/README.md) |
 | [`nci-height3`](nci-height3/) | 4.35.0 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`nci-height4`](nci-height4/) | 4.35.0 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`zelinsky-nine-prime`](zelinsky-nine-prime/) | 4.35.0 | [Zelinsky’s nine-prime cases](../preprints/zelinsky-nine-prime/README.md) |
@@ -51,10 +54,37 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p033-positive-quadratic`](p033-positive-quadratic/) | 4.38.0-rc2 | [Nonnegative quadratic plenary maps](../preprints/p033-positive-quadratic/README.md) |
 | [`p036-rank5-squarezero`](p036-rank5-squarezero/) | 4.38.0-rc2 | [Monogenic rank-five square-zero ideal subclass](../preprints/p036-rank5-squarezero/README.md) |
 | [`p036-rank5-squarezero/q0-native-435`](p036-rank5-squarezero/q0-native-435/) | 4.35.0 | [Monogenic rank-five square-zero ideal subclass](../preprints/p036-rank5-squarezero/README.md) |
+| [`p042-sl23-diameter`](p042-sl23-diameter/) | 4.35.0 | [Exact symmetric generating diameter of SL(2,F3)](../lean/p042-sl23-diameter/README.md) |
 | [`first-nonzero-half-code`](first-nonzero-half-code/) | 4.35.0 | [First-nonzero half coding of integer row pairs](../preprints/first-nonzero-half-code/README.md) |
 | [`p064-exact-cover4`](p064-exact-cover4/) | 4.38.0-rc2 | [Exact covers of the real four-cube](../preprints/p064-exact-cover4/README.md) |
 | [`p020-matchcount`](p020-matchcount/) | 4.38.0-rc2 | [Matching-count comparison depths](../preprints/p020-matchcount/README.md) |
 | [`hughes-normal65-onset`](hughes-normal65-onset/) | 4.35.0 | [Normal (6,5) finite-deck onset](../preprints/hughes-normal65-onset/README.md) |
 | [`p077-pfree-without-integers`](p077-pfree-without-integers/) | 4.38.0-rc2 | [Literal P-free comparison without integers](../preprints/p077-pfree-without-integers/README.md) |
+
+## Source-only projects
+
+### [Two-torsion forbidden-sum matching proximity](../lean/p111-forbidden-sum-matching/README.md)
+
+With closed matching cells, a rollback condition and label gains killed by 2, the number of selected cells satisfies 2^|S| ≤ |F| + 1. The hypotheses include the cell decomposition. A counterexample modulo four shows why the condition on gains matters.
+
+[`P111BinaryFlip.strict_cell_proximity`](../lean/p111-forbidden-sum-matching/P111CellRollback.lean#L92)
+
+### [Prescribed spanning path covers](../lean/p058-multipartite-paired-paths/README.md)
+
+Three inequalities characterize disjoint spanning paths with prescribed pairs of endpoints in a complete multipartite graph. The cutoffs for equal parts and for balanced bipartite endpoints use different hypotheses.
+
+[`P058.cover_iff`](../lean/p058-multipartite-paired-paths/P058Criterion.lean#L176)
+
+### [Claw-free K6 seed](../lean/p074-claw-seed-bound/README.md)
+
+At least 55 vertices and minimum degree three force a six-clique when the graph has no induced claw or induced pair of disjoint triangles. This reproves a structural step of Liao’s argument. Sharpness and the flow theorem remain outside its scope.
+
+[`P074.order_ge55_has_k6`](../lean/p074-claw-seed-bound/P074BoundaryTerminal.lean#L216)
+
+### [Exact symmetric generating diameter of SL(2,F3)](../lean/p042-sl23-diameter/README.md)
+
+Over inverse-closed generating sets of the 24-element group SL(2, F₃), the largest word diameter is four. The result is for this fixed group. It gives an extremal example without classifying all maximizers.
+
+[`SL23Research.worst_symmetric_diameter_exact`](../lean/p042-sl23-diameter/P042SL23Terminal.lean#L98)
 
 For a new check, record the workflow run, group, commit and whether it reused compiled dependencies. See [verification limits](../README.md#verification) and [upstream terms](../NOTICE.md).

@@ -14,6 +14,7 @@ DISCIPLINES = {
     "11": "数论",
     "13": "交换代数",
     "17": "非结合代数",
+    "20": "群论",
     "51": "几何与度量空间",
     "52": "离散几何",
     "68": "计算机科学与算法",
@@ -33,6 +34,7 @@ LABS = {
     "cayley": ("Cayley graphs", "Cayley 图"),
     "cube": ("Four-cube covers", "四维立方体覆盖"),
     "shores": ("Balanced partitions", "平衡分割"),
+    "clique": ("Six-clique challenge", "六点团挑战"),
 }
 ICONS = {
     "arrow": '<path d="M4 12h15m-6-6 6 6-6 6"/>',
@@ -132,7 +134,7 @@ def keywords(f):
             f["summary_zh"],
             f["limit"],
             f["limit_zh"],
-            f["documents"][0]["kind"],
+            f["documents"][0]["kind"] if f["documents"] else "source-only 仅源码",
             *f["categories"],
             *f["contributions"],
             *f["methods"],
@@ -269,8 +271,13 @@ class Site:
         n = self.totals
         tabs = [
             ("", t("All", "全部"), n["families"]),
-            ("manuscript", t("With papers", "含论文"), sum(not f.get("note") for f in self.families)),
+            (
+                "manuscript",
+                t("With papers", "含论文"),
+                sum(bool(f["documents"]) and not f.get("note") for f in self.families),
+            ),
             ("note", t("Notes", "技术说明"), sum(bool(f.get("note")) for f in self.families)),
+            ("source", t("Source only", "仅源码"), sum(not f["documents"] for f in self.families)),
             ("lab", t("Interactive", "可交互"), len(LABS)),
             ("new", t("Since batch01", "归档后更新"), sum(updated(f) for f in self.families)),
         ]
@@ -309,7 +316,7 @@ class Site:
                         "subject": subject,
                         "methods": f["methods"],
                         "contributions": f["contributions"],
-                        "kind": docs[0]["kind"],
+                        "kind": docs[0]["kind"] if docs else "source",
                         "lab": bool(f.get("lab")),
                         "new": updated(f),
                         "decls": [[d["name"], d["file"], anchor(d)] for d in declarations],
@@ -323,6 +330,8 @@ class Site:
                     for i, d in enumerate(docs, 1)
                 )
                 lab = ""
+                if not docs:
+                    pdfs = f'<span class="source-only">{t("Source only", "仅源码")}</span>'
                 if f.get("lab"):
                     lab = f'<a class="lablink" href="{f["lab"]}{end}">{icon("lab")}{t("Experiment", "实验")}</a>'
                 body += f'''<article class="item" id="{slug}">
@@ -417,13 +426,13 @@ class Site:
         lab_link = f'<a class="btn" href="../{lab}{end}">{icon("lab")}{t(*LABS[lab])}</a>' if lab else ""
         codes = " · ".join(", ".join(m) for m in f["msc"])
         count = len(f["declarations"])
-        first = f["documents"][0]["versions"][0]
+        first = f["documents"][0]["versions"][0] if f["documents"] else None
         refs = "".join(
             f'''<li><a href="{esc(r["url"])}" lang="en">{esc(r["title"])}{icon("out")}</a>
 <small>{esc(", ".join(r["authors"]))}</small></li>'''
             for r in f["references"]
         )
-        if not refs:
+        if not refs and first:
             for asset in first["assets"]:
                 if asset.endswith(".bib"):
                     note = t("Background references (BibTeX)", "背景文献（BibTeX）")
@@ -431,6 +440,20 @@ class Site:
                     refs += f"<li>{self.resource(path, note)}</li>"
         evidence = "".join(f"<li>{self.resource(e['file'], e['label'])}</li>" for e in f["evidence"])
         docs = ""
+        if first:
+            primary = f'<a class="btn primary" href="../{first["pdf"]}">{icon("pdf")}{t("Read PDF", "阅读 PDF")} · {first["version"]}</a>'
+            papers_label = t("Papers", "文献")
+            papers_heading = t("Documents & versions", "文献与版本")
+        else:
+            primary = f'<a class="btn primary" href="../reader{end}?file={quote(lead["file"])}#L{lead["line"]}">{t("Open in reader", "打开源码阅读器")}{icon("arrow")}</a>'
+            papers_label = t("Sources", "源码")
+            papers_heading = t("Source-only release", "源码发布")
+            docs = f"<p>{t('This project publishes Lean sources and a verification record. No manuscript is listed.', '此专题发布了 Lean 源码和核验记录，当前没有论文版本。')}</p>"
+            docs += f'<div class="links">{self.resource(f["notes"], t("Build notes", "编译说明"))}'
+            for e in f["evidence"]:
+                if e["file"].endswith(".json"):
+                    docs += self.resource(e["file"], t("Verification record", "核验记录"))
+            docs += "</div>"
         for i, doc in enumerate(f["documents"], 1):
             versions = doc["versions"]
             docs += f"""<div class="paper"><h3>{kind} {i if len(f["documents"]) > 1 else ""}</h3>
@@ -470,14 +493,12 @@ class Site:
         body = f'''<div class="subnav"><a href="../index{end}#{f["id"]}" class="back">{icon("prev")}{
             t("Catalogue", "研究目录")
         }</a>
-<a href="#papers">{t("Papers", "文献")}</a><a href="#lean">Lean · {count}</a><a href="#replay">{
+<a href="#papers">{papers_label}</a><a href="#lean">Lean · {count}</a><a href="#replay">{
             t("Replay", "复现")
         }</a></div>
 <section class="family-head"><p class="eyebrow">{self.subject(f)} <b> / </b> {f["msc"][0][0]}</p>
 <h1>{self.text(f)}</h1><p class="dek">{self.text(f, "summary")}</p>
-<div class="actions"><a class="btn primary" href="../{first["pdf"]}">{icon("pdf")}{
-            t("Read PDF", "阅读 PDF")
-        } · {first["version"]}</a>
+<div class="actions">{primary}
 <a class="btn" href="{blob(self.ref, lead["file"], lead["line"])}">{t("View Lean source", "查看 Lean 源码")}{
             icon("out")
         }</a>{lab_link}</div>
@@ -495,7 +516,7 @@ class Site:
             icon("arrow")
         }</a>
 <a href="../verification{end}">{t("What was checked?", "验证了什么？")}</a></div></section>
-<section id="papers"><h2>{t("Documents & versions", "文献与版本")}</h2>{docs}</section></div>
+<section id="papers"><h2>{papers_heading}</h2>{docs}</section></div>
 <aside><section><h2>{t("Research notes", "研究说明")}</h2>
 <p>{self.resource(f["notes"], t("Problem, results and prior work", "问题、结论与前人工作"))}</p>
 <ul class="sources">{refs}</ul></section>
@@ -748,8 +769,8 @@ alt="{t("Cayley graph modulo 21 with steps one and six", "模 21、步长为 1 �
         n = self.totals
         title = t("Mathematics", "数学研究")
         intro = t(
-            f"{n['families']} families across {n['subjects']} subjects. Each entry links to the latest paper versions and a starting Lean declaration.",
-            f"{n['subjects']} 个学科方向，共 {n['families']} 个研究专题。每项均链接至各文献最新版本及一条代表性 Lean 声明。",
+            f"{n['families']} families across {n['subjects']} subjects. Each entry links to a starting Lean declaration and the latest paper versions where available.",
+            f"{n['subjects']} 个学科方向，共 {n['families']} 个研究专题。每项都链接至一条代表性 Lean 声明，已发布文献的专题另附最新版本。",
         )
         body = f"""<div class="actions no-print"><button data-print class="btn primary">{icon("print")}{t("Print or save PDF", "打印或另存 PDF")}</button>
 <a href="index{self.end}">{t("Back to catalogue", "返回目录")}</a></div>"""
@@ -778,7 +799,10 @@ alt="{t("Cayley graph modulo 21 with steps one and six", "模 21、步长为 1 �
                     f'<a href="{pdf(doc["versions"][0])}">PDF {j if len(f["documents"]) > 1 else ""} · {doc["versions"][0]["version"]}</a>'
                     for j, doc in enumerate(f["documents"], 1)
                 )
-                body += f'''<article><span class="eyebrow">{f["msc"][0][0]} · {self.subject(f)} · {t("Note", "技术说明") if f.get("note") else t("Manuscript", "论文")}</span>
+                kind = t("Note", "技术说明") if f.get("note") else t("Manuscript", "论文")
+                if not f["documents"]:
+                    kind = t("Source only", "仅源码")
+                body += f'''<article><span class="eyebrow">{f["msc"][0][0]} · {self.subject(f)} · {kind}</span>
 <h2>{self.text(f)}</h2><p>{self.text(f, "summary")} {self.text(f, "limit")}</p>
 <div class="links">{documents}<a href="{blob(self.ref, lead["file"], lead["line"])}">Lean · L{lead["line"]}</a>
 <a href="{blob(self.ref, f["notes"])}">{t("Notes & credits", "说明与署名")}</a></div></article>'''

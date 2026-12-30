@@ -1,14 +1,14 @@
 # Mathematics
 
-[简体中文](README.zh-CN.md) · [Overview PDF](overview.pdf) · [Reading guide](preprints/README.md) · [Exact scopes](CONTENTS.md) · [Lean proofs](lean/README.md) · [Proof Atlas](atlas/README.md) · [History](history.md)
+**[Open Proof Atlas ↗](https://zycxfyh.github.io/math-public/)** · [简体中文](README.zh-CN.md) · [Overview PDF](overview.pdf) · [Papers](preprints/README.md) · [Exact scopes](CONTENTS.md) · [Lean proofs](lean/README.md) · [History](history.md)
 
 Which graphs have the most edges if you can travel from any edge to any
 other in at most three steps, moving between edges that share a vertex?
 
-<picture>
+<a href="https://zycxfyh.github.io/math-public/cayley.html"><picture>
   <source media="(max-width: 600px)" srcset="atlas/figures/cayley-mobile.svg">
   <img src="atlas/figures/cayley.svg" width="100%" alt="Four extremal Cayley graphs. On 21 vertices, steps ±1 and ±6 or ±8 give 42 edges. On 38 vertices, steps ±1, ±7, ±11 or ±1, ±8, ±12 give 114 edges.">
-</picture>
+</picture></a>
 
 For **connected abelian Cayley graphs** the maximum is **42** edges at
 degree at most four and **114** at degree at most six. The drawings show
@@ -16,6 +16,43 @@ all four maximizing isomorphism classes. The unrestricted Erdős problem
 admits larger examples. [Read the result and prior work](preprints/erdos934-abelian/README.md)
 or inspect the [degree-four](lean/erdos934-abelian/proof/AbelianFourMainCandidate.lean)
 and [degree-six](lean/erdos934-abelian/proof/AbelianSixMainCandidate.lean) proofs.
+
+## Find the missing hypothesis
+
+**True or false?** A graph with at least 55 vertices, minimum degree at
+least three and no induced claw must contain six mutually adjacent vertices.
+A claw is a center with three pairwise nonadjacent neighbors.
+
+<details>
+<summary>Reveal a counterexample from the Lean project</summary>
+
+Take fourteen disjoint copies of the complete graph on four vertices.
+All 56 vertices have degree three. The neighbors of each vertex form
+a triangle, and a clique can never leave its four-vertex block.
+
+The missing condition forbids an induced pair of disjoint triangles
+with no edges between them. Add it and the [six-clique theorem](lean/p074-claw-seed-bound/README.md)
+applies. [Inspect the Lean example](https://zycxfyh.github.io/math-public/clique.html).
+
+</details>
+
+<details>
+<summary>What if the graph must be connected and have exactly 55 vertices?</summary>
+
+<a href="https://zycxfyh.github.io/math-public/clique.html?five=1&amp;ring=1"><img src="atlas/figures/clique.svg" width="340" alt="Eleven five-vertex blocks arranged in a ring. The two red triangles have no edge between them."></a>
+
+Delete one edge in each of eleven five-vertex complete graphs. Join
+each right endpoint to the next left endpoint in a ring. Every degree
+stays four. A port's three internal neighbors form a triangle, and any
+other vertex sees a clique missing one edge. Neither permits a claw.
+No joining edge lies in a triangle, so the largest clique has size four.
+
+[Check the 110 edges](https://zycxfyh.github.io/math-public/clique.html?five=1&ring=1).
+This connected construction is a supplemental example checked in the browser.
+
+</details>
+
+[Try dropping a different condition](https://zycxfyh.github.io/math-public/clique.html?drop=claw) · [See all four experiments](https://zycxfyh.github.io/math-public/experiments.html)
 
 ## Start with a question
 
@@ -53,10 +90,10 @@ JSON catalogue, version-specific BibTeX and [changes since batch01](history.md).
 The printable [English](overview.pdf) and [Chinese](overview.zh-CN.pdf)
 guides show their research revision in the footer.
 
-**Try a shorter cover.** Select [mask `0357`](atlas/COVERS.md) in the
+**Try a shorter cover.** Open [mask `0357`](https://zycxfyh.github.io/math-public/cube.html?mask=0357&mode=minimum) in the
 four-cube experiment. The Lean row uses three disjoint traces. Two
 planes through the origin give the same seven vertices. The supplemental
-calculation compares the two rules on every subset.
+calculation compares the two rules on every subset. [Methods and data](atlas/COVERS.md)
 
 ## Verification
 

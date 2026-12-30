@@ -68,7 +68,62 @@ def plate(columns=4):
     return svg(width, height, body, "Four extremal abelian Cayley graphs of line diameter three")
 
 
+def ring_graph():
+    """Eleven copies of K5, each with one edge replaced by two half-edges to its neighbors."""
+    vertices = []
+    edges = []
+    offsets = [(-1, -0.33), (1, -0.33), (0, -1.05), (0.64, 0.88), (-0.64, 0.88)]
+    for b in range(11):
+        a = (b / 11 - 0.25) * 2 * pi
+        for x, y in offsets:
+            vertices.append(
+                (
+                    219 + (168 + 33 * y) * cos(a) - 33 * x * sin(a),
+                    219 + (168 + 33 * y) * sin(a) + 33 * x * cos(a),
+                )
+            )
+        for i in range(2, 5):
+            edges.extend((b * 5 + j, b * 5 + i) for j in range(i))
+        edges.append(tuple(sorted((b * 5 + 1, (b + 1) % 11 * 5))))
+    parts = []
+    focus = {0, 2, 3, 5, 7, 8}
+    for u, v in edges:
+        x, y = vertices[u]
+        s, t = vertices[v]
+        selected = u in focus and v in focus
+        color = RUST if selected else GREEN if u // 5 != v // 5 else "#64968c"
+        parts.append(
+            f'<path data-edge="{u}-{v}" d="M{x:.2f} {y:.2f}L{s:.2f} {t:.2f}" stroke="{color}" stroke-width="{3.6 if selected else 2}"/>'
+        )
+    parts.extend(
+        circle(x, y, 5.5, RUST if i in focus else INK, 'stroke="white"') for i, (x, y) in enumerate(vertices)
+    )
+    parts.append(
+        f'<text x="219" y="226" font-family="serif" font-size="72" text-anchor="middle" fill="{INK}">55</text>'
+    )
+    parts.append(
+        f'<text x="219" y="257" font-family="monospace" font-size="15" text-anchor="middle" fill="{GREEN}">δ = 4  ·  ω = 4</text>'
+    )
+    return "".join(parts)
+
+
+def challenge_plate():
+    return svg(
+        438,
+        438,
+        '<rect width="438" height="438" rx="13" fill="#f4f7f2"/>' + ring_graph(),
+        "A connected 4-regular claw-free graph on 55 vertices with no six-clique",
+    )
+
+
 def miniature(lab):
+    if lab == "clique":
+        return svg(
+            320,
+            220,
+            f'<g transform="translate(55 4) scale(.48)">{ring_graph()}</g>',
+            "Eleven linked blocks on 55 vertices",
+        )
     if lab == "cayley":
         return svg(
             320,

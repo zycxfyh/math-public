@@ -28,6 +28,7 @@ def render(data):
             "catalogue.js",
             "declarations.js",
             "math.js",
+            "clique.js",
             "covers.js",
             "labs.js",
             "reader.css",

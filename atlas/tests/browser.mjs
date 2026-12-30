@@ -30,7 +30,13 @@ const context = await browser.newContext({ viewport: { width: 1366, height: 950 
 const page = await context.newPage();
 page.setDefaultTimeout(7000);
 page.on('pageerror', e => errors.push(String(e)));
-page.on('requestfailed', req => errors.push([req.resourceType(), req.failure().errorText, req.url()]));
+page.on('requestfailed', req => {
+  // Chrome may cancel its background favicon request during a navigation.
+  // Every page also loads the same mark as a visible, checked image.
+  if (req.resourceType() === 'other' && req.failure().errorText === 'net::ERR_ABORTED' &&
+      req.url() === new URL('mark.svg', base).href) return;
+  errors.push([req.resourceType(), req.failure().errorText, req.url()]);
+});
 page.on('response', res => { if (!res.ok()) errors.push([res.status(), res.url()]); });
 page.on('request', req => {
   if (req.url().startsWith('http') && !req.url().startsWith(base)) errors.push('Third-party request ' + req.url());
@@ -60,11 +66,14 @@ async function download(selector = '#download') {
 }
 
 try {
-  const pages = ['index', 'cube', 'cayley', 'shores', 'experiments', 'overview', 'verification', 'reader',
+  const pages = ['index', 'cube', 'cayley', 'shores', 'clique', 'experiments', 'overview', 'verification', 'reader',
     ...built.families.map(f => 'r/' + f.id)];
   let checked = 0, scans = 0;
   for (const name of pages) for (const suffix of ['.html', '.zh.html']) {
     await open(name + suffix);
+    assert.equal(await el('link[rel=icon]').evaluate(e => e.href), new URL('mark.svg', base).href);
+    assert.ok(await page.evaluate(() => [...document.images].some(img =>
+      img.src === document.querySelector('link[rel=icon]').href && img.naturalWidth > 0)));
     if (name.startsWith('r/')) {
       assert.equal(await count('.decl'), built.families.find(f => 'r/' + f.id === name).declarations.length);
     }
@@ -83,7 +92,7 @@ try {
         await audit();
         scans++;
       }
-    } else if (['index', 'cube', 'cayley', 'shores', 'experiments', 'overview', 'verification', 'reader',
+    } else if (['index', 'cube', 'cayley', 'shores', 'clique', 'experiments', 'overview', 'verification', 'reader',
       'r/p065-bipartite-profile', 'r/p070-connected-six', 'r/erdos934-abelian'].includes(name)) {
       if (suffix === '.zh.html') await page.setViewportSize({width: 390, height: 844});
       await audit();
@@ -118,7 +127,10 @@ try {
   assert.ok(await el('#empty').isVisible());
   await el('#clear').click();
   await el('[data-kind="lab"]').click();
-  assert.equal(await count('article.item:visible'), 3);
+  assert.equal(await count('article.item:visible'), built.families.filter(f=>f.lab).length);
+  await el('[data-kind="source"]').click();
+  assert.equal(await count('article.item:visible'), built.families.filter(f=>!f.documents.length).length);
+  assert.equal(await count('article.item:visible a.doclink'),0);
   await el('#reset-all').click();
   await el('#search').fill('ConnectedEdgePartitions.edge_count_mod_compatible');
   assert.equal(await count('.hits a:visible'), 2);
@@ -246,6 +258,27 @@ try {
   await page.setViewportSize({width:1366,height:900});
   console.log('Shortest paths, import lines, large ranks, reverse lookup, share state and JSON passed.');
 
+  await open('r/p074-claw-seed-bound.html');
+  await el('.actions a[href="../clique.html"]').click();
+  await see('#verdict','No six-clique');
+  assert.equal((await download()).lean_example,'P074.two_triangle_guard_essential');
+  await el('#ring').check();
+  await el('#five').check();
+  const connected=await download();
+  assert.equal(connected.lean_example,null);
+  assert.equal(connected.checks.components,1);
+  assert.equal(connected.checks.order,55);
+  assert.equal(connected.edges.length,110);
+  await el('.lang').click();
+  await see('#graph-facts','110 条边');
+  assert.deepEqual(await download(),connected);
+  for (const key of ['claw','degree','order','none']) {
+    await el('[data-drop="'+key+'"]').click();
+    const report=await download();
+    assert.deepEqual(report.checks.failures,key==='none'?[]:[key]);
+    assert.equal(await count('#witness line'),report.edges.length);
+    assert.equal(Boolean(report.checks.clique),key==='none');
+  }
   await open('cube.html?mask=FE00');
   await see('#row', 'ProbeBlock.lean#L6');
   await el('[data-mask="0357"]').click();
@@ -309,6 +342,10 @@ try {
   await see('#checked', '6,441');
   assert.deepEqual(errors, []);
   base = directory.href;
+  await open('clique.zh.html?ring=1&five=1');
+  assert.deepEqual(await download(),connected);
+  await el('.clique-note a').click();
+  await see('#source .selected code','two_triangle_guard_essential');
   await open('reader.zh.html?to='+target+'&route=17');
   await see('#path-copy','复制参数');
   assert.deepEqual(await download('#path-save'),trail);

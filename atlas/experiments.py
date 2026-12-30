@@ -8,8 +8,13 @@ PROMPTS = {
     "cayley": ("How far apart can two edges be?", "两条边相距最远能有多远？"),
     "cube": ("Which vertex sets need four planes?", "哪些顶点集需要四个超平面？"),
     "shores": ("Where does the maximum occur?", "最大值出现在哪一侧？"),
+    "clique": ("Which condition can you drop?", "哪条条件可以删去？"),
 }
 EXPLAIN = {
+    "clique": (
+        "Keep three hypotheses and remove one. Can you still guarantee six mutually adjacent vertices?",
+        "保留三个条件，去掉一个。还能保证找到六个两两相邻的顶点吗？",
+    ),
     "cayley": (
         "Compare four extremal graphs. Choose an edge to see its distances to every other edge in the line graph.",
         "比较四个极值图。选定一条边，查看它在线图中到其他各边的距离。",
@@ -29,8 +34,8 @@ def experiments(site):
     t, end = site.t, site.end
     title = t("Experiments", "交互实验")
     desc = t(
-        "Three finite experiments run locally in your browser. Each links back to a manuscript and a specific Lean declaration.",
-        "三项有限实验在浏览器本地运行。每项均链接至相应的文献和具体 Lean 声明。",
+        "Change an assumption or test a witness in your browser. Each experiment links to the corresponding Lean declaration.",
+        "改动一个假设，或检查一个具体例子。每项实验在浏览器中计算，并链接至对应的 Lean 声明。",
     )
     body = f"""<div class="family-head"><div class="eyebrow">Proof Atlas <b> / </b> {t("Interactive", "可交互")}</div>
 <h1>{title}</h1><p class="dek">{desc}</p></div><div class="experiments">"""
@@ -170,13 +175,50 @@ def shores(site):
     }</p>'''
 
 
+def clique(site):
+    t, end = site.t, site.end
+    f = lab_for(site.data, "clique")
+    check = next(d for d in f["declarations"] if d["name"] == "P074.two_triangle_guard_essential")
+    labels = [
+        ("triangles", "No induced 2K₃", "无诱导 2K₃"),
+        ("claw", "No induced claw", "无诱导爪"),
+        ("degree", "Minimum degree ≥ 3", "最小度 ≥ 3"),
+        ("order", "At least 55 vertices", "至少 55 个顶点"),
+        ("none", "Keep all four", "全部保留"),
+    ]
+    buttons = "".join(f'<button data-drop="{k}">{t(en, zh)}</button>' for k, en, zh in labels)
+    return f'''<div class="presets" id="omit" role="group" aria-label="{t("Drop a hypothesis", "删去一条条件")}">
+<strong>{t("Drop", "删去")}</strong>{buttons}</div>
+<div class="lab-panel clique-panel">
+<div class="canvas">
+<svg id="witness" role="img" aria-label="{t("Graph witness", "示例图")}" viewBox="-219 -219 438 438"></svg>
+<p id="caption"></p>
+<div id="construct">
+<label><input id="ring" type="checkbox">{t("Join the blocks in a ring", "将各组连成环")}</label>
+<label><input id="five" type="checkbox">{t("Exactly 55 vertices", "恰好 55 个顶点")}</label>
+</div></div>
+<div class="results">
+<div class="eyebrow">{t("From the edge list", "根据边表重算")}</div>
+<div aria-live="polite" aria-atomic="true"><h2 id="verdict"></h2>
+<p id="graph-facts"></p></div><div class="calculation" id="checks"></div>
+<p id="why"></p><p class="help" id="witness-detail"></p>
+{tools(t)}</div></div>
+<div class="clique-note">
+<p id="qualification"></p>
+<a class="mono-link" href="reader{end}?file={check["file"]}#L{check["line"]}">{check["name"]}{icon("arrow")}</a></div>'''
+
+
 def lab_page(site, lab):
     t, end = site.t, site.end
     f = lab_for(site.data, lab)
     lead = next(d for d in f["declarations"] if d["name"] == f["lead"])
     title, desc = t(*PROMPTS[lab]), t(*EXPLAIN[lab])
-    controls = {"cayley": cayley, "cube": cube, "shores": shores}[lab](site)
+    controls = {"cayley": cayley, "cube": cube, "shores": shores, "clique": clique}[lab](site)
     explanation = {
+        "clique": t(
+            "A claw has three pairwise nonadjacent leaves at one center. An induced 2K₃ is two disjoint triangles with no edge between them. With all four conditions, the Lean theorem guarantees a six-clique. The four counterexamples show what can happen if one condition is removed.",
+            "爪由一个中心和三个互不相邻的叶子组成。诱导 2K₃ 是两个顶点互不相交、彼此之间没有边的三角形。四个条件同时成立时，Lean 定理保证存在六点团。逐个去掉条件，就能看到各自的反例。",
+        ),
         "cayley": t(
             "Vertices are residues modulo 21 or 38. Connect residues whose difference is a listed step or its negative. A breadth-first traversal from every edge computes the line diameter. The two degree-four examples have different counts of closed walks of length seven from zero. Bipartiteness separates the degree-six pair.",
             "顶点是模 21 或模 38 的剩余类，差为所列步长或其相反数的两点连边。从每条边出发在线图中进行广度优先遍历，得到线图直径。两个四正则图从零点出发长度为 7 的闭游走数不同。两个六正则图则可用二分性区分。",
@@ -191,6 +233,10 @@ def lab_page(site, lab):
         ),
     }[lab]
     caution = {
+        "clique": t(
+            "For a connected example, delete one edge in each complete block, then join the right endpoint to the next block’s left endpoint cyclically. Every vertex keeps its degree. A port has at most one neighbor outside and its other neighbors form a clique. A non-port sees a clique missing just one edge. Neither can be the center of a claw. No triangle spans two blocks, so every clique of size at least three stays inside a block of at most five vertices. This does not establish a sharp threshold.",
+            "要得到连通的例子，从每个完全图中删去一条边，再把右端点与下一组的左端点首尾相连。每个顶点的度数保持不变。端点在组外只有一个邻点，其余邻点构成团。非端点的邻域只缺一条边。两类顶点都不能成为爪的中心。跨组边不在任何三角形中，所以至少三点的团只能位于一个组内，最多有五个顶点。这并未证明 55 是最优阈值。",
+        ),
         "cayley": t(
             "Testing four examples shows attainment. The family-wide upper bound and classification require the proof.",
             "检查四个例子能说明界可达到。对整个图族的上界与分类仍需查看证明。",
@@ -205,6 +251,7 @@ def lab_page(site, lab):
         ),
     }[lab]
     sources = {
+        "clique": [("lean/p074-claw-seed-bound/P074BoundaryAudit.lean", t("Original graph", "原始构造"))],
         "cayley": [("lean/erdos934-abelian/proof/AbelianSixMainCandidate.lean", t("Degree six", "度数为 6"))],
         "cube": [
             ("lean/p064-exact-cover4/CoverTable.lean", "CoverTable.lean"),
@@ -216,6 +263,8 @@ def lab_page(site, lab):
         ],
     }[lab]
     links = "".join(site.resource(path, name) for path, name in sources)
+    if f["documents"]:
+        links = f'<a href="{f["documents"][0]["versions"][0]["pdf"]}">{icon("pdf")}PDF</a>' + links
     if lab == "cube":
         trail = (
             f"reader{end}?file={lead['file']}&amp;to=lean/p064-exact-cover4/CoverTable.lean#L{lead['line']}"
@@ -231,8 +280,10 @@ def lab_page(site, lab):
 <div><h2>{t("Read the proof", "查阅证明")}</h2>
 <p>{site.text(f, "limit")}</p>
 <a class="mono-link" href="r/{f["id"]}{end}#{anchor(lead)}">{esc(lead["name"])}</a>
-<div class="links"><a href="{f["documents"][0]["versions"][0]["pdf"]}">{icon("pdf")}PDF</a>
+<div class="links">
 <a href="reader{end}?file={lead["file"]}#L{lead["line"]}">{t("Read locally", "本地阅读")}{icon("arrow")}</a>
 <a href="{blob(site.ref, lead["file"], lead["line"])}">Lean · L{lead["line"]}{icon("out")}</a>{links}</div></div></div>'''
     scripts = ("math", "cube-data", "covers", "labs") if lab == "cube" else ("math", "labs")
+    if lab == "clique":
+        scripts = ("clique", "labs")
     return site.page(lab, title, desc, body, scripts, active="experiments")

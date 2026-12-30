@@ -39,7 +39,7 @@ class PublishedCatalogue(unittest.TestCase):
         names = [view.anchor(d) for f in self.families for d in f["declarations"]]
         self.assertEqual(len(names), len(set(names)))
         self.assertEqual(
-            {f["id"] for f in self.families},
+            {f["id"] for f in self.families if f["documents"]},
             {
                 p.name
                 for p in (data.ROOT / "preprints").iterdir()
@@ -118,9 +118,21 @@ class PublishedCatalogue(unittest.TestCase):
     def test_github_guides(self):
         guides.sync(self.snapshot)
         for f in self.families:
-            self.assertIn(f["summary"], data.read("preprints/README.md"))
+            section = "preprints" if f["documents"] else "lean"
+            self.assertIn(f["summary"], data.read(f"{section}/README.md"))
             for group in f["groups"]:
                 self.assertIn(f"[`{group['id']}`]", data.read("lean/README.md"))
+
+    def test_source_only_results_keep_their_scope_without_inventing_papers(self):
+        sources = [f for f in self.families if not f["documents"]]
+        self.assertGreaterEqual(len(sources), 4)
+        for f in sources:
+            self.assertEqual(f["notes"], f"lean/{f['id']}/README.md")
+            page = self.files["r/" + f["id"] + ".zh.html"]
+            self.assertIn("源码发布", page)
+            self.assertIn("核验记录", page)
+            self.assertNotIn("阅读 PDF", page)
+            self.assertIn(f["lead"], page)
 
     def test_offline_sources_and_papers_are_byte_identical(self):
         self.assertEqual(

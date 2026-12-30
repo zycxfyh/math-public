@@ -216,3 +216,40 @@ limit = "Lean checks the generic ordinary-form theorem. The manuscript’s appli
 limit_zh = "Lean 检查的是一般规范形式定理。论文对原库的应用尚无经编译的接口衔接。"
 lead = "PFreeSemantic.literal_pfree_iff_zero"
 sources = ["2612.41240v1"]
+
+[p111-forbidden-sum-matching]
+zh = "二阶挠元条件下禁和匹配的接近性"
+summary = "With closed matching cells, a rollback condition and label gains killed by 2, the number of selected cells satisfies 2^|S| ≤ |F| + 1."
+summary_zh = "在给定封闭匹配单元、满足回退条件且标签增量的两倍为零时，选中单元数满足 2^|S| ≤ |F| + 1。"
+limit = "The hypotheses include the cell decomposition. A counterexample modulo four shows why the condition on gains matters."
+limit_zh = "单元分解是前提。模 4 的例子展示了为何不能直接删去增量条件。"
+lead = "P111BinaryFlip.strict_cell_proximity"
+sources = ["2612.39145v1"]
+
+[p058-multipartite-paired-paths]
+zh = "完全多部图中指定端点的覆盖路径"
+summary = "Three inequalities characterize disjoint spanning paths with prescribed pairs of endpoints in a complete multipartite graph."
+summary_zh = "在完全多部图中，三个不等式精确刻画了哪些指定端点对可以用互不相交的路径覆盖全部顶点。"
+limit = "The cutoffs for equal parts and for balanced bipartite endpoints use different hypotheses."
+limit_zh = "等大多部图与端点总数平衡的二部图有不同的临界条件。"
+lead = "P058.cover_iff"
+sources = ["2612.40234v1"]
+
+[p074-claw-seed-bound]
+zh = "无爪图中迫使六点团出现的条件"
+summary = "At least 55 vertices and minimum degree three force a six-clique when the graph has no induced claw or induced pair of disjoint triangles."
+summary_zh = "若至少有 55 个顶点、最小度至少为 3，并且没有诱导爪和诱导的两不交三角形，则图中必有六点团。"
+limit = "This reproves a structural step of Liao’s argument. Sharpness and the flow theorem remain outside its scope."
+limit_zh = "这里只重证 Hongli Liao 论证中的结构步骤，不断言界限最优，也未涵盖流定理。"
+lead = "P074.order_ge55_has_k6"
+sources = ["2612.40510v1"]
+lab = "clique"
+
+[p042-sl23-diameter]
+zh = "群 SL(2, F₃) 的对称生成直径"
+summary = "Over inverse-closed generating sets of the 24-element group SL(2, F₃), the largest word diameter is four."
+summary_zh = "在 24 阶群 SL(2, F₃) 上遍历对取逆封闭的生成集，所得字直径的最大值为 4。"
+limit = "The result is for this fixed group. It gives an extremal example without classifying all maximizers."
+limit_zh = "结论限于这个固定群。证明给出了一个极值例子，未分类所有达到最大值的生成集。"
+lead = "SL23Research.worst_symmetric_diameter_exact"
+sources = ["2612.39918v1"]

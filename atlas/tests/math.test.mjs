@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import '../../_site/math.js';
 import '../../_site/cube-data.js';
 import '../../_site/covers.js';
+import '../../_site/clique.js';
 import fs from 'node:fs';
 
 const { cube, shores, cayley } = globalThis.MathAtlas;
@@ -131,4 +132,78 @@ test('candidate reduction preserves every maximizer throughout the supported ran
   assert.deepEqual(shores(4,6,1).winners, [3,9,15,21]);
   assert.deepEqual(shores(3,621,3).winners, [384,1479]);
   assert.deepEqual(shores(3,622,3).winners, [933]);
+});
+
+test('the graph checker agrees with forbidden edge patterns on all 32,768 labeled graphs of order six', () => {
+  const {certify}=globalThis.CliqueLab;
+  const edges=range(6).flatMap(b=>range(b).map(a=>[a,b]));
+  const vertexSet=i=>range(6).filter(v=>i&(1<<v));
+  function mask(include) {
+    return edges.reduce((m,[a,b],i)=>include(a,b) ? m|(1<<i) : m,0);
+  }
+  const pairs=new Set(), claws=[];
+  for (let bits=0;bits<64;bits++) {
+    if (vertexSet(bits).length===3)
+      pairs.add(mask((a,b)=>!!(bits&(1<<a))===!!(bits&(1<<b))));
+    const four=vertexSet(bits);
+    if (four.length===4) {
+      const all=mask((a,b)=>four.includes(a)&&four.includes(b));
+      for (const v of four)
+        claws.push([all, all & mask((a,b)=>a===v || b===v)]);
+    }
+  }
+  assert.equal(pairs.size,10);
+  assert.equal(claws.length,60);
+  for (let state=0;state<32768;state++) {
+    const present=edges.filter((_,i)=>state&(1<<i));
+    const result=certify({order:6, edges:present});
+    assert.equal(Boolean(result.claw),claws.some(([all,star])=>(state&all)===star));
+    assert.equal(Boolean(result.triangles),pairs.has(state));
+    assert.equal(Boolean(result.clique),state===32767);
+    const degrees=range(6).map(v=>present.filter(e=>e.includes(v)).length);
+    assert.equal(result.minimum,Math.min(...degrees));
+  }
+});
+
+test('a single omitted hypothesis fails in each witness and the 55-vertex GitHub figure matches every edge', () => {
+  const {generate,certify}=globalThis.CliqueLab;
+  const cases=[
+    ['triangles',false,false,56,84,3,14],
+    ['triangles',false,true,56,84,3,1],
+    ['triangles',true,false,55,110,4,11],
+    ['triangles',true,true,55,110,4,1],
+    ['claw',false,false,55,156,3,1],
+    ['degree',false,false,55,55,2,1],
+    ['order',false,false,5,10,4,1],
+    ['none',false,false,55,1485,54,1],
+  ];
+  for(const [key,five,ring,n,m,d,c] of cases) {
+    const graph=generate(key,five,ring), r=certify(graph);
+    assert.deepEqual([graph.order,graph.edges.length,r.minimum,r.components],[n,m,d,c]);
+    assert.deepEqual(r.failures,key==='none'?[]:[key]);
+    assert.equal(!!r.clique,key==='none');
+    if(key==='triangles') {
+      const k=five?5:4;
+      assert.equal(r.maximum,d);
+      const actual=new Set(graph.edges.map(e=>e.join('-')));
+      const has=(i,j)=>actual.has([Math.min(i,j),Math.max(i,j)].join('-'));
+      for(let i=0;i<n;i++)for(let j=i+1;j<n;j++) {
+        const a=Math.floor(i/k),b=Math.floor(j/k);
+        const same=a===b && !(ring && i%k===0 && j%k===1);
+        const linked=ring && ((b===a+1 && i%k===1 && j%k===0) || (i===0 && j===n-k+1));
+        assert.equal(has(i,j),same || linked);
+      }
+      const [one,two]=r.triangles;
+      for(const a of one) for(const b of two) assert.ok(!has(a,b));
+      for(const tri of r.triangles) for (const a of tri) for (const b of tri) if(a!==b) assert.ok(has(a,b));
+      if(five && ring) {
+        const source=fs.readFileSync(new URL('../figures/clique.svg',import.meta.url),'utf8');
+        const figure=[...source.matchAll(/data-edge="(\d+-\d+)"/g)].map(m=>m[1]);
+        assert.equal(figure.length,110);
+        assert.deepEqual(new Set(figure),actual);
+      }
+    }
+  }
+  for(const edges of [[[0,1],[1,0]], [[1,1]], [[1,3]]]) assert.throws(()=>certify({order:3,edges}));
+  assert.throws(()=>generate('arbitrary'));
 });

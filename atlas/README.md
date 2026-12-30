@@ -4,11 +4,14 @@
 
 A bilingual static reader for the mathematical collection. Follow a
 question to its exact scope, manuscript versions, named Lean declarations
-and pinned source lines. The three experiments run in the browser.
+and pinned source lines. The four experiments run in the browser.
 The site uses local HTML, CSS, JavaScript and SVG, without a server,
 analytics, remote fonts or a build-time JavaScript framework.
 
 ## Open the site
+
+Read [Proof Atlas in English](https://zycxfyh.github.io/math-public/) or
+[中文图谱](https://zycxfyh.github.io/math-public/index.zh.html).
 
 If you have the `proof-atlas` artifact from a successful [build](../.github/workflows/atlas.yml),
 extract the entire directory and open `index.html` or `index.zh.html`.
@@ -24,13 +27,19 @@ experiments work offline. The GitHub links, external references and
 pinned links in the A4 print guide need a connection.
 No Lean installation or Node packages are needed to read or build.
 
-## Three experiments
+## Four experiments
 
 | File in the built site | Try this | What is checked |
 | --- | --- | --- |
 | `cayley.html?graph=1` | Switch between the 21-vertex examples. | From zero they have 84 and 86 closed walks of length seven. Select an edge to see distances in the line graph. |
 | `cube.html?mask=0357&mode=minimum` | Switch between the original row and the computed minimum. | Two overlapping traces cover the same seven vertices as three disjoint ones. [Method and complete distribution](COVERS.md) |
 | `shores.html?k=3&m=621&p=3` | Change the part size from 621 to 622. | The maximizing shore sizes change from 384 and 1479 to 933 alone. Integer dynamic programming checks the candidate reduction. |
+| [`clique.html?five=1&ring=1`](https://zycxfyh.github.io/math-public/clique.html?five=1&ring=1) | Remove one hypothesis. Can the graph still be connected? | Inspect an explicit 55-vertex graph with 110 edges. The browser checks degrees, connectivity, induced claws, separated triangles and six-cliques. |
+
+The Lean example for the missing triangle condition consists of fourteen
+disjoint four-cliques. The connected ring is an additional computation.
+Both exhibit a failure without that condition. Neither establishes that
+the numerical threshold is sharp.
 
 Share a URL on the web or copy a relative name and parameters offline.
 Each experiment exports its current result as JSON. The cube export
@@ -94,7 +103,10 @@ declaration matches the query literally. Use the full catalogue for bulk work.
 | `cube-minima.csv` | A row for every hexadecimal target mask. Minimum, number of optimal trace families and minimum with disjoint traces. |
 | `overview.html`, `overview.zh.html` | Printable reading guides in English and Chinese. |
 
-For example, this reads all primary subject codes and the newest version of each document.
+For a source-only publication, `documents` is empty. Its `notes` point to
+the project README and its groups identify the corresponding Lean sources.
+The example below prints the primary subject code and the newest version
+of each available document.
 
 ```python
 import json
@@ -116,8 +128,9 @@ for family in catalogue["families"]:
   sets and source paths. The Atlas locates a unique matching declaration
   line by its final name component and shows an excerpt. The [Lean workflow](../ci/README.md)
   checks the defining module and the actual axiom set during a replay.
-- The research revision is the last Git change to Lean sources or
-  research documents. A separate digest binds the declaration registry,
+- The research revision is the last Git change to Lean sources, project
+  notes, public verification receipts or research documents.
+  A separate digest binds the declaration registry,
   so bibliography corrections leave proof links stable. The build rejects
   uncommitted changes to these inputs. A PDF link uses the commit for its current
   bytes. In a shallow clone the snapshot revision is used and the
@@ -139,6 +152,7 @@ and the optional GitHub Pages workflow.
 - 按 `/` 搜索问题编号、分类号、中文关键词或 Lean 声明。点开研究专题后，可查看精确范围、论文各版本、依赖版本及源码节选。
 - 在四维立方体实验中选择“重叠省去一个超平面”，切换“Lean 原始证书”和“最小覆盖”。两种算法逐行核对的结果可导出为 CSV。
 - 在 Cayley 图实验中切换起始边，观察距它最远的边。在平衡分割实验中切换 621 与 622，观察最优位置的变化。
+- 在[六团实验](https://zycxfyh.github.io/math-public/clique.zh.html?five=1&ring=1)中，删去一条假设，检查反例能否连通，导出完整边集。Lean 项目给出的反例由 14 个互不相连的四团组成。55 个顶点的连通例子由网页另行计算。
 - 选择“Lean”可在本地阅读完整模块、跳转到指定行、浏览直接引用和反向引用。这里展示文件之间的关系，不能据此判断某条定理具体依赖了哪些引理。
 - 打开“追踪模块引用”，按步数或声明名选择文件。默认的 `OriginalCover4` 到 `CoverTable` 有 17 条最短路径，均为 4 步。点击行号可核对每条 `import`，也可跳至指定序号、反向查找或导出带有版本和文件摘要的 JSON。
 - 论文 PDF、研究模块、检索和实验均可离线使用。GitHub、外部文献及打印版中的固定链接需要联网。网页计算未运行 Lean 内核。复查证明请核对具体提交、证明组及[回放记录](../ci/README.md)。

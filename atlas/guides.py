@@ -4,7 +4,7 @@ from itertools import groupby
 from pathlib import Path
 
 from .data import ROOT
-from .figures import plate
+from .figures import challenge_plate, plate
 
 NOTICE = "<!-- Generated with python -B -m atlas guides. Edit atlas/families.toml or atlas/guides.py. -->"
 PLATES = {"atlas/figures/cayley.svg": 4, "atlas/figures/cayley-mobile.svg": 2}
@@ -28,7 +28,12 @@ def papers(data):
             "latest manuscript. For citations, check the version record and [archive boundary](../history.md)."
         ),
     ]
-    for subject, rows in groupby(data["families"], lambda f: f["discipline"]):
+    printed = [f for f in data["families"] if f["documents"]]
+    if len(printed) < len(data["families"]):
+        blocks.append(
+            "For results published as Lean sources without a paper, see [source-only projects](../lean/README.md#source-only-projects)."
+        )
+    for subject, rows in groupby(printed, lambda f: f["discipline"]):
         blocks.append("## " + subject)
         for f in rows:
             lead = next(d for d in f["declarations"] if d["name"] == f["lead"])
@@ -78,11 +83,19 @@ def projects(data):
             "and their dependencies. For historical verification evidence, read the linked research notes."
         ),
     ]
+    source_only = [f for f in data["families"] if not f["documents"]]
     rows = ["| Group relative to `lean/` | Lean | Research notes |", "| --- | --- | --- |"]
     for f in data["families"]:
         for g in f["groups"]:
             rows.append(f"| [`{g['id']}`]({g['id']}/) | {g['lean']} | [{f['title']}](../{f['notes']}) |")
     blocks.append("\n".join(rows))
+    if source_only:
+        blocks.append("## Source-only projects")
+        for family in source_only:
+            lead = next(d for d in family["declarations"] if d["name"] == family["lead"])
+            blocks.append(f"### [{family['title']}](../{family['notes']})")
+            blocks.append(f"{family['summary']} {family['limit']}")
+            blocks.append(f"[`{lead['name']}`](../{lead['file']}#L{lead['line']})")
     blocks.append(
         "For a new check, record the workflow run, group, commit and whether it reused "
         "compiled dependencies. See [verification limits](../README.md#verification) and "
@@ -95,6 +108,7 @@ def generated(data):
     return {
         "preprints/README.md": papers(data),
         "lean/README.md": projects(data),
+        "atlas/figures/clique.svg": challenge_plate(),
         **{file: plate(cols) for file, cols in PLATES.items()},
     }
 
@@ -110,7 +124,12 @@ def sync(data, *, write=False):
         if not write:
             stale.append(name)
             continue
-        if path.exists() and name not in PLATES and NOTICE not in path.read_text(encoding="utf8"):
+        if (
+            path.exists()
+            and name not in PLATES
+            and name != "atlas/figures/clique.svg"
+            and NOTICE not in path.read_text(encoding="utf8")
+        ):
             raise ValueError(f"Refusing to replace a hand-maintained guide: {name}")
         path.parent.mkdir(exist_ok=True)
         path.write_text(output, encoding="utf-8", newline="\n")

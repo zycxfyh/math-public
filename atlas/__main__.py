@@ -48,7 +48,7 @@ def main():
     commands.add_parser("check")
     changes = commands.add_parser("changes", help="Compare current research with batch01")
     changes.add_argument("--json", action="store_true")
-    commands.add_parser("guides", help="Refresh the two GitHub directory guides and the graph figure")
+    commands.add_parser("guides", help="Refresh both GitHub directory guides and the graph figures")
     search = commands.add_parser("find")
     search.add_argument("query")
     search.add_argument("--json", action="store_true")

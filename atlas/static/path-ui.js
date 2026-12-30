@@ -153,10 +153,9 @@ globalThis.mountImportPaths = function (graph, id, revision, helpers) {
   copy.onclick = () => { copy.dataset.name = share(); };
   const requested = params.get('to');
   const initial = out ? 0 : 1;
-  panel.ontoggle = () => {
-    if (panel.open && !search) select(initial);
-    else save();
-  };
+  // A search input event can precede the asynchronous details toggle. Initialize the
+  // selected direction synchronously, before any event can read the reachable files.
+  panel.ontoggle = save;
   if (requested) {
     panel.open = true;
     const i = modules.findIndex(m => m.path === requested);
@@ -165,5 +164,5 @@ globalThis.mountImportPaths = function (graph, id, revision, helpers) {
       select(initial);
       error(t('No import path to that file. Pick a reachable file.', '该文件与当前模块没有引用路径。请从列表重新选择。'));
     } else select(side, i, params.get('route'));
-  }
+  } else select(initial);
 };

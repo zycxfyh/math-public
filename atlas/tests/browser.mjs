@@ -174,6 +174,18 @@ try {
   console.log('Pinned source lines, declaration navigation, module imports, search and invalid file passed.');
 
   await open('reader.html');
+  // Force input in the same task as expansion. A later toggle event must not reset this filter.
+  assert.equal(await page.evaluate(() => {
+    document.querySelector('#paths').open = true;
+    const field = document.querySelector('#path-search');
+    field.value = 'CoverTable';
+    field.dispatchEvent(new Event('input'));
+    return document.querySelectorAll('#path-choices li').length;
+  }),1);
+  await page.waitForFunction(()=>UI.params.has('to'));
+  assert.equal(await el('#path-search').inputValue(),'CoverTable');
+  await el('#paths summary').click();
+  await page.waitForFunction(()=>!UI.params.has('to'));
   await el('#paths summary').click();
   await el('#path-search').fill('CoverTable');
   await see('#path-result','4 steps · 17 shortest paths');

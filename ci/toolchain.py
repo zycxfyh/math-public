@@ -5,7 +5,7 @@ import os
 import subprocess as sp
 import tomllib
 
-from catalog import HUGHES, LEAN, NCI3, WANG
+from catalog import HALF_CODE, HUGHES, LEAN, NCI3, WANG
 
 
 # Linux x86_64 release digest, Lean commit, Mathlib commit.
@@ -49,7 +49,10 @@ def version(group):
     if not (root / "lean-toolchain").is_file():
         return standalone_version(root / "PIN.txt")
     v = (root / "lean-toolchain").read_text().strip().removeprefix("leanprover/lean4:v")
-    if group != NCI3:
+    if group == HALF_CODE:
+        if (root / "MATHLIB_PIN.txt").read_text(encoding="utf8").strip() != PINS[v][2]:
+            raise ValueError(f"Check the Mathlib pin in {group}")
+    elif group != NCI3:
         deps = tomllib.loads((root / "lakefile.toml").read_text())["require"]
         dep, rev = ("OreOddTrees", EXTRA[WANG][2]) if group == WANG else ("mathlib", PINS[v][2])
         if not any(d["name"] == dep and d["rev"] == rev for d in deps):

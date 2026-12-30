@@ -16,6 +16,15 @@ GitHub-hosted Ubuntu VMs. The heavy entry point refuses local execution.
   VMs. This isolates overlapping P070 module names and keeps the P036
   standalone Lean 4.35 proof independent of its 4.38 parent. Shared source
   folders such as P073's `n6` stay with their parent project.
+- The integer row coding project uses the root `lean-toolchain` and
+  `MATHLIB_PIN.txt` across the dependent `*-435` phases. Its two
+  `HLOrbitGridAudit.lean` files are separate probes. The build stages the
+  earlier examples as `PreimageChecks.HLOrbitGridAudit`. The later module
+  keeps its original name and owns the catalogued declarations. Both
+  compile from the published bytes.
+- Hyphenated phase manifests such as `ALL-EXPONENT-ARGMAX-SHA256SUMS`
+  cover current sources. Historical candidate and dependency inventories
+  are excluded. Every physical Lean file needs a current checksum.
 - For `lean/formalization.yaml`, compare the complete main-result rows as
   multisets. Reordering and bibliography edits leave the targets unchanged.
   Changing a statement record selects its group, and moves select both the

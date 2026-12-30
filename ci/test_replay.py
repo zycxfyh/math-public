@@ -5,7 +5,7 @@ from unittest import TestCase
 from unittest.mock import patch
 import subprocess
 
-from catalog import Group, NCI3, NCI4, is_manifest, select
+from catalog import Group, NCI3, NCI4, catalog, is_manifest, select
 from replay import audit, consumer, dependencies, run_lean, verify_report
 from toolchain import standalone_version, version
 
@@ -44,11 +44,38 @@ class Selection(TestCase):
                 standalone_version(pin)
 
     def test_phase_and_historical_manifests(self):
-        for phase in ("SATURATION", "CUBIC", "K3SIX", "REALPOWER"):
+        for phase in ("SATURATION", "CUBIC", "K3SIX", "REALPOWER", "ALL-EXPONENT-ARGMAX",
+                      "CUT-DEFECT", "ALL-SHORE-FIVE-HALVES", "FIVE-HALVES-SHARP"):
             self.assertTrue(is_manifest(f"{phase}-SHA256SUMS"))
         for historical in ("CUBIC-DEPENDENCIES-SHA256SUMS", "K3SIX-CANDIDATE-SHA256SUMS",
-                           "UPSTREAM_SHA256SUMS.txt", "ANALYTIC-BASE-OBJECTS.sha256"):
+                           "UPSTREAM_SHA256SUMS.txt", "ANALYTIC-BASE-OBJECTS.sha256",
+                           "MIDDLE-TEST-DEPENDENCIES-SHA256SUMS", "OLD-CANDIDATE-PART-SHA256SUMS"):
             self.assertFalse(is_manifest(historical))
+
+    def test_published_coding_modules(self):
+        name = "first-nonzero-half-code"
+        group = catalog()[name]
+        self.assertEqual(version(name), "4.35.0")
+        self.assertEqual(group.files["HLOrbitGridAudit"].parent.name, "grid-nogo-435")
+        self.assertEqual(group.files["PreimageChecks.HLOrbitGridAudit"].parent.name, name)
+        self.assertNotIn("PreimageChecks.HLOrbitGridAudit", group.owners.values())
+        self.assertIn("HLOrbitGridAudit", group.owners.values())
+        graph, _ = dependencies(group.files)
+        self.assertFalse(any("HLOrbitGridAudit" in deps for deps in graph.values()))
+        self.assertIn("HLHalfForwardCode", graph["HLHalfReverseCode"])
+        self.assertIn("HLOrbitGridOriginal", graph["HLHalfReverseTwo"])
+        self.assertIn("HLHalfReverseTwoLower", graph["HLHalfRealConstants"])
+        self.assertEqual(select({name, NCI3}, [f"lean/{name}/grid-nogo-435/HLOrbitGridOriginal.lean"]),
+                         {name})
+
+    def test_standalone_coding_pin_must_match_the_selected_toolchain(self):
+        with TemporaryDirectory() as tmp, patch("toolchain.LEAN", Path(tmp)):
+            root = Path(tmp) / "first-nonzero-half-code"
+            root.mkdir()
+            (root / "lean-toolchain").write_text("leanprover/lean4:v4.35.0\n")
+            (root / "MATHLIB_PIN.txt").write_text("0" * 40 + "\n")
+            with self.assertRaises(ValueError):
+                version(root.name)
 
     def test_import_closure(self):
         with TemporaryDirectory() as d:

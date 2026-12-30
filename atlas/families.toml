@@ -243,6 +243,7 @@ limit = "The known Li–Liao truncated tetrahedron at order12 is prior; only loc
 limit_zh = "12点截角四面体为 Li–Liao 先行结果；仅局部障碍大小精确。整体充分阈值位于13至55，不声称最优或两种性质等价。"
 lead = "P074.order_ge55_original_z3_connected"
 sources = ["2612.40510v1", "2612.40533v1"]
+lab = "clique"
 
 [p042-sl23-diameter]
 zh = "群 SL(2, F₃) 的对称生成直径"

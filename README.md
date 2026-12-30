@@ -37,3 +37,5 @@ The collection is extended incrementally; earlier proof and manuscript
 versions are retained. Cite the specific paper version and immutable
 proof commit, with the original mathematical sources credited in the
 corresponding notes. The Git history records changes to the collection.
+
+**Archived research release:** [batch01](https://github.com/zycxfyh/math-public/releases/tag/research-2026.12.30-batch01) ([version DOI](https://doi.org/10.5281/zenodo.25774139), [concept DOI](https://doi.org/10.5281/zenodo.25774138)) preserves exact commit `91e00c65d5067c2d214cc8f310c8dca95d81833b`. Cite the version DOI for this snapshot; later main-branch increments are not included until a separately qualified archival release. Major GitHub releases are archived by the authorized Zenodo integration.

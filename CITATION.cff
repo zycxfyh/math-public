@@ -1,16 +1,17 @@
 cff-version: 1.2.0
-message: Please cite this artifact version and the exact manuscript/proof commit while
-  crediting original problem authors. Zihan Xi is the creator and maintainer of this
-  research collection. ChatGPT contributed to mathematical research, formal proof
-  development, verification and manuscript preparation; this is an explicit AI acknowledgment,
-  not a claim of natural-person authorship, independent human review or mathematical
-  priority. The complete collection has no blanket open redistribution license. The
-  aggregate rights designation Other (Not Open) does not impose restrictions on or
-  replace existing upstream MIT, Apache-2.0 and other applicable individual license
-  terms; no additional blanket license is granted. The publicly accessible files retain
-  their actual individual rights and attribution. See NOTICE.md and the applicable
-  license files. Public download access does not itself grant further redistribution
-  rights.
+message: 'Please cite this artifact version and the exact manuscript/proof commit
+  while crediting original problem authors. Zihan Xi is the creator and maintainer
+  of this research collection. ChatGPT contributed to mathematical research, formal
+  proof development, verification and manuscript preparation; this is an explicit
+  AI acknowledgment, not a claim of natural-person authorship, independent human review
+  or mathematical priority. The complete collection has no blanket open redistribution
+  license. The aggregate rights designation Other (Not Open) does not impose restrictions
+  on or replace existing upstream MIT, Apache-2.0 and other applicable individual
+  license terms; no additional blanket license is granted. The publicly accessible
+  files retain their actual individual rights and attribution. See NOTICE.md and the
+  applicable license files. Public download access does not itself grant further redistribution
+  rights. This citation denotes the archived batch01 at commit 91e00c65d5067c2d214cc8f310c8dca95d81833b,
+  not subsequent main commits. Concept DOI (version series): https://doi.org/10.5281/zenodo.25774138.'
 title: 'Mathematics research: Lean-verified scoped results and manuscripts'
 type: dataset
 authors:
@@ -19,7 +20,7 @@ authors:
   orcid: https://orcid.org/0009-0003-3563-9867
 version: research-2026.12.30-batch01
 repository-code: https://github.com/zycxfyh/math-public
-url: https://github.com/zycxfyh/math-public
+url: https://doi.org/10.5281/zenodo.25774139
 abstract: 'An incremental collection of scoped mathematical results, source and archived
   native Lean qualification, plus versioned research manuscripts and technical notes.
   Exact result boundaries, original sources, and independent qualification are catalogued.
@@ -37,3 +38,5 @@ abstract: 'An incremental collection of scoped mathematical results, source and 
   accessible files retain their actual individual rights and attribution. See NOTICE.md
   and the applicable license files. Public download access does not itself grant further
   redistribution rights.'
+doi: 10.5281/zenodo.25774139
+date-released: '2026-12-30'

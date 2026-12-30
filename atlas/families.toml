@@ -333,7 +333,7 @@ summary_zh = "有限临界四态 Potts 模型的精确单步 Hamming 障碍，�
 limit = "No global W1 equality, continuous-time or mixing result, or full problem PC-653."
 limit_zh = "不声称全局 W1 等式、连续时间或混合结果，也不声称解决完整 PC-653。"
 lead = "PC653.critical_hamming_obstruction"
-sources = ["PC-653", "1607.02182v3"]
+sources = ["PC-000653/"]
 
 [iar-schur6-545-edit47]
 zh = "已发表 545 Schur 染色的固定种子编辑障碍"
@@ -342,4 +342,4 @@ summary_zh = "任意 546 点六色 Schur-free 染色相对于已知 Eser 545 种
 limit = "Fixed-seed obstruction, not a new Schur record, global S(6) bound, or sharp edit radius."
 limit_zh = "仅固定种子障碍，不是新 Schur 纪录、全局 S(6) 上界或最优编辑半径。"
 lead = "SchurEdit.ese545_edit_lower47"
-sources = ["Math.Schur.S6", "2c31a220eb37ba71a8dc1e6a85135c487e6c778a"]
+sources = ["Math.Schur.S6/agent.txt", "schur-6-lower-545.yml"]

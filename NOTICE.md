@@ -3,6 +3,11 @@
 The organizational layout takes cues from [OpenAI/math](https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15)
 (Apache-2.0); neither its code nor its manuscripts or traces are redistributed.
 
+The experiment cards use Kazuhiko Arase’s
+[QR Code Generator for JavaScript 2.0.4](https://github.com/kazuhikoarase/qrcode-generator/blob/83b7e8fe3fddd3b0368dbafd6ce56995bd25e3c8/js/dist/qrcode.js).
+The unmodified browser library is distributed with its
+[MIT license](licenses/qrcode-generator-MIT.txt).
+
 The normal (6,5) development uses Tyler B. Hughes's
 [RunGameZ](https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279)
 under Apache-2.0. The upstream repository is fetched separately at the

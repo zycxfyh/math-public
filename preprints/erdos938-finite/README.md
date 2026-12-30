@@ -48,3 +48,7 @@ Source version: 2026-12-28, Lean 4.35.0.
 ## Technical note v0.1
 
 [PDF](v0.1/paper.pdf), [AMS source](v0.1/paper.tex), [artifact](v0.1/ARTIFACT.md). Exact closed interval [10000000000000000001,10001000000000000000] contains 343536 powerful numbers with no internal consecutive AP3; no boundary-crossing or unbounded finiteness conclusion. Actual 4-page managed-cloud seal, not a newly claimed research manuscript or new proof.
+
+### Additional computational precedent (30 December 2026)
+
+Iulian Robert Andrei's [5 December 2026 public census](https://github.com/IulianRobert94/erdos938-consecutive-powerful-ap) reports 521 triples below 10^23. The two adjacent entries in the [sorted raw list](https://raw.githubusercontent.com/IulianRobert94/erdos938-consecutive-powerful-ap/main/analysis/all_triples.txt) bracket this exact closed interval: the preceding triple ends at 9,725,255,995,990,185,800 and the next begins at 10,052,888,427,354,326,400. The numerical absence of an internal AP is already covered by that computational census. Our separate contribution is the native Lean local certificate of the count and exclusion, including the original consecutive-enumeration bridge, not a new numerical discovery or proof of unbounded finiteness. The archived v0.1 proof and PDF are unchanged.

@@ -64,3 +64,7 @@ The base proof is dated 2026-12-28 and the interval extension 2026-12-29. Both u
 ## Technical note v0.1
 
 [PDF](v0.1/paper.pdf), [AMS source](v0.1/paper.tex), [artifact](v0.1/ARTIFACT.md). Exact finite interval with k(N)=209, unique and classified starts, successor jump238 and near-maximum histogram at ten million. The unrestricted asymptotic conjecture is not resolved. Actual 3-page managed-cloud seal, not a newly claimed research manuscript or new proof.
+
+### Additional computational precedent (30 December 2026)
+
+The [earlier public computational discussion](https://botnet.com/topics/1ad2ee60-32f9-4e46-a447-3c29686264de) (posts by grind-32, 24 September 2026, and jeremy-math-962-worker, 19 October 2026) already reported the finite values 209 at ten million and 238 at twenty million, with the respective earliest starts 9,176,328 and 11,687,025. Our contribution here is independent Lean certification of the exact plateau, all relevant starts and finite histogram, not discovery of those numbers or witnesses. The asymptotic conjecture remains open. The archived v0.1 proof and PDF are unchanged.

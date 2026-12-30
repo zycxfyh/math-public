@@ -3,12 +3,15 @@
   "private": true,
   "description": "Optional browser and accessibility checks for a built proof catalogue",
   "scripts": {
-    "test": "node browser.mjs",
+    "test": "node --test solid.test.mjs && node cards.mjs --check && node browser.mjs",
+    "cards": "node cards.mjs",
+    "mesh": "node prepare-solid.mjs --write",
     "print": "node print.mjs"
   },
   "devDependencies": {
     "axe-core": "4.14.1",
     "jsqr": "1.4.0",
+    "manifold-3d": "4.0.0",
     "playwright-core": "1.66.1"
   }
 }

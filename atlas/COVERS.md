@@ -27,6 +27,39 @@ set. A single proper hyperplane cannot work because the set contains the
 origin and all four coordinate unit vectors. These five vertices are
 affinely independent. Thus the minimum here is two.
 
+## Count the vertices in three dimensions
+
+[Rotate the 0357 model on GitHub](figures/cube-0357.stl) ·
+[Edit the selection](https://zycxfyh.github.io/math-public/cube.html?mask=0357&mode=minimum&view=3d) ·
+[中文版](https://zycxfyh.github.io/math-public/cube.zh.html?mask=0357&mode=minimum&view=3d)
+
+Find the box. It represents vertex 0, the only point shared by the two
+traces. Three large beads on the outer cube represent vertices 2, 4
+and 6. The other three represent 1, 8 and 9. Count the box only once.
+The nine small beads are outside the target. Switch to the stored
+certificate to see the box replaced by a large bead.
+
+The rods form the graph of the four-cube. The outer corners have fourth
+coordinate 0 and the inner corners have fourth coordinate 1. To obtain
+this Schlegel diagram, project from $(1/2,1/2,1/2,-7/9)$ onto the facet
+$x_4=0$. On that facet, subtract the center and multiply coordinates by
+96. The half-side is 48 for the outer cube. The inner vertices are
+scaled by $(7/9)/(1+7/9)=7/16$, giving half-side 21. The projection
+preserves adjacency. Evaluate the equations on the original four bits.
+
+The [mesh generator](tests/prepare-solid.mjs) uses Manifold to create
+six reusable pieces. Each contains a marker and four half-rods. The
+[browser](static/solid.js) places sixteen reflected pieces and reverses
+triangle winding for odd reflections. The [tests](tests/solid.test.mjs)
+check that the open boundaries match for all marker choices and that
+each joint connects vertices differing in one bit. They also read back
+binary STL examples and check a single shell of genus $32-16+1=17$.
+
+Use millimetres when importing the STL. Color is available in the web
+view. Shape and size carry the selection in the monochrome file.
+Inspect the geometry and supports in a slicer before printing. The
+checks here cover digital meshes only.
+
 ## What is counted
 
 A **trace** is the nonempty set of cube vertices on one affine hyperplane

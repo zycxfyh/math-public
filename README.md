@@ -56,9 +56,11 @@ This connected construction is a supplemental example checked in the browser.
 
 [Try dropping a different condition](https://zycxfyh.github.io/math-public/clique.html?drop=claw) · [See all four experiments](https://zycxfyh.github.io/math-public/experiments.html)
 
-**Take a question to class.** Choose **Save PNG** in any experiment.
-The card shows your diagram and a QR code. Scan it to reopen the same
-settings and try a different case.
+**Take four questions to class.** Print the [English](atlas/figures/challenges.pdf)
+or [Chinese](atlas/figures/challenges.zh-CN.pdf) cards on both sides of one
+A4 sheet. Flip on the long edge and cut along the dashed lines. The answer
+on the back opens a live experiment. Change a parameter and choose
+**Save PNG** to share your own case with a QR code.
 
 ## Start with a question
 
@@ -104,6 +106,11 @@ guides show their research revision in the footer.
 four-cube experiment. The Lean row uses three disjoint traces. Two
 planes through the origin give the same seven vertices. The supplemental
 calculation compares the two rules on every subset. [Methods and data](atlas/COVERS.md)
+
+[Rotate the 0357 model on GitHub](atlas/figures/cube-0357.stl) or
+[select vertices in 3D](https://zycxfyh.github.io/math-public/cube.html?mask=0357&mode=minimum&view=3d).
+Each trace contains three large beads and the same box. Count the box
+once. Change the vertex set and export your own model as an STL file.
 
 ## Verification
 

@@ -41,7 +41,7 @@
 
 [换一条条件试试](https://zycxfyh.github.io/math-public/clique.zh.html?drop=claw) · [打开全部四项实验](https://zycxfyh.github.io/math-public/experiments.zh.html)
 
-**把问题带到课堂上。** 在任一实验里点击“保存图卡”。图上有当前结果和二维码，同学扫码后可以沿用你的参数，再改一个条件试试。
+**把四道题带到课堂上。** 用一张 A4 纸双面打印[中文题卡](atlas/figures/challenges.zh-CN.pdf)或[英文题卡](atlas/figures/challenges.pdf)，沿长边翻页，沿虚线裁开。背面有推理和实验二维码。改动参数后点击“保存图卡”，就能把自己的例子分享给同学。
 
 ## 从一个问题读起
 
@@ -71,6 +71,8 @@ python -B -m atlas find CubeCover4.original_needs_four_iff --json
 目录支持中英文切换、查看归档后新增的声明、导出 [JSON](https://zycxfyh.github.io/math-public/catalog.json) 和 BibTeX。详见[使用说明](atlas/README.md)。[中文](overview.zh-CN.pdf)和[英文](overview.pdf)导读的页脚均标有对应的研究版本。
 
 **试着少用一个超平面。** 打开四维立方体实验的[掩码 `0357`](https://zycxfyh.github.io/math-public/cube.zh.html?mask=0357&mode=minimum)。Lean 原始证书用 3 个超平面，覆盖的顶点互不重叠。改用两个经过原点的超平面，也能精确覆盖同样的 7 个顶点。网页补充计算比较了所有顶点集在这两种规则下的最小值。[查看方法和数据](atlas/COVERS.md)
+
+[在 GitHub 旋转查看 0357 模型](atlas/figures/cube-0357.stl)，或[在三维视图里选择顶点](https://zycxfyh.github.io/math-public/cube.zh.html?mask=0357&mode=minimum&view=3d)。两个截集各有 3 颗独有的大球，共用的原点用方块表示。改变顶点集后可以导出自己的 STL 模型。
 
 ## 验证范围
 

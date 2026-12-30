@@ -47,6 +47,22 @@ retains the original `planes` alongside the `supplemental` calculation.
 For partitions, exact large integers are decimal strings in the export.
 These finite experiments do not run the Lean kernel.
 
+**Four problems on one sheet.** Print the [English](figures/challenges.pdf)
+or [Chinese](figures/challenges.zh-CN.pdf) PDF on A4 paper, double-sided,
+flipping on the long edge. Cut along the dashed lines. The back of each
+card gives an argument or a calculation and a link to the same example.
+The second page mirrors the columns for duplex printing. Its QR codes
+and links require a connection. In the offline edition, use the file
+named under each code and enter the settings on the card.
+
+**Pick a vertex in three dimensions.** Open the
+[0357 model](https://zycxfyh.github.io/math-public/cube.html?mask=0357&mode=minimum&view=3d)
+or choose **Rotate in 3D** in the four-cube experiment. Drag the model
+or use the arrow buttons. Select a bead or its numbered button to toggle
+the vertex. Export the resulting graph as a binary STL, in millimetres.
+The browser draws the actual triangles and works offline.
+[How to read the projection](COVERS.md#count-the-vertices-in-three-dimensions).
+
 **Share a worked example.** Choose **Save PNG** to draw the current
 diagram with its parameters, research revision and a QR code. The
 1600 × 900 card is generated locally, even from an offline copy.
@@ -182,6 +198,7 @@ and the optional GitHub Pages workflow.
 - 按 `/` 搜索问题编号、分类号、中文关键词或 Lean 声明。点开研究专题后，可查看精确范围、论文各版本、依赖版本及源码节选。
 - 在[研究动态](https://zycxfyh.github.io/math-public/updates.zh.html)中按专题或文件类型筛选，点提交标题可看逐行差异。Atom 订阅保留最近至多 50 次涉及研究材料的非合并提交。
 - 在四维立方体实验中选择“重叠省去一个超平面”，切换“Lean 原始证书”和“最小覆盖”。两种算法逐行核对的结果可导出为 CSV。
+- 选择“旋转 3D 模型”，拖动旋转或点击方向按钮。点选节点或编号即可改变顶点集，当前模型可以导出为 STL，按毫米导入。大小和形状区分选中、未选中和重叠的顶点。实物打印前需检查支撑和尺寸。
 - 在 Cayley 图实验中切换起始边，观察距它最远的边。在平衡分割实验中切换 621 与 622，观察最优位置的变化。
 - 在[六团实验](https://zycxfyh.github.io/math-public/clique.zh.html?five=1&ring=1)中，删去一条假设，检查反例能否连通，导出完整边集。Lean 项目给出的反例由 14 个互不相连的四团组成。55 个顶点的连通例子由网页另行计算。
 - 点击“保存图卡”，即可离线生成带有当前参数、研究版本和二维码的 PNG。扫码会打开在线版并恢复同一组参数。若需长期复核，请保留导出的 JSON 和对应提交。

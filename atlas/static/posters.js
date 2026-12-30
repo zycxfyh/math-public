@@ -121,7 +121,7 @@
     }
   }
   function destination() {
-    const keys = {cayley: ['graph','edge'], cube: ['mask','mode'], shores: ['k','m','p','a'],
+    const keys = {cayley: ['graph','edge'], cube: ['mask','mode','view','yaw','pitch'], shores: ['k','m','p','a'],
       clique: ['drop','five','ring']}[page];
     const url = new URL(page + (zh ? '.zh' : '') + '.html', $('#poster').dataset.base);
     // labs.js normalizes these keys before enabling export.
@@ -161,7 +161,13 @@
     ctx.textAlign = 'right';
     words(ctx,url.host + $('#poster').dataset.base.slice(url.origin.length),1526,855,615,26,green,mono);
     ctx.textAlign = 'left';
-    if (page === 'cube') matrix(ctx,r);
+    if (page === 'cube' && params.get('view')==='3d') {
+      ctx.drawImage($('#solid'),855,148,668,584);
+      ctx.textAlign='center';
+      words(ctx,t('Larger beads are selected. A box marks overlap.', '大球标出选中顶点，方块标出重叠。'),
+        1189,735,630,24,green);
+      ctx.textAlign='left';
+    } else if (page === 'cube') matrix(ctx,r);
     else await diagram(ctx,$({cayley:'#graph',shores:'#plot',clique:'#witness'}[page]));
     // This fixed-size card is small. Encode immediately so a tab switch cannot
     // postpone the download until the browser grants an idle canvas callback.

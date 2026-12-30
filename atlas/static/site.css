@@ -164,6 +164,7 @@ kbd { font-size: .8rem; line-height: 1.6; padding: 0 7px; border: 1px solid var(
 .subnav { gap: 22px; padding: 22px 0 5px; font-size: .9rem }
 .back { margin-right: auto; display: flex; align-items: center; gap: 5px }
 .family-head { padding: 54px 0 44px; border-bottom: 1px solid var(--dark-rule) }
+.family-head p a { text-decoration: underline }
 .family-head h1, .lab-head h1 { margin: 14px 0 20px; max-width: 23ch; line-height: 1.08 }
 .dek { font-size: clamp(1.05rem, 1.5vw, 1.27rem); color: var(--muted); max-width: 72ch; line-height: 1.65 }
 .actions { margin-top: 30px; gap: 12px }
@@ -279,6 +280,31 @@ input[type=range] { cursor: pointer; accent-color: var(--teal); margin: 10px 0; 
 .explanation .links { margin-top: 15px }
 .audit { font-size: .93rem; color: var(--muted); margin-top: 20px }
 .cube-slices { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: center }
+.mode.display { align-self: center; width: min(100%, 350px); background: #dfeae3; margin-bottom: 16px }
+.mode.display button[aria-pressed=false] { color: #284c49 }
+#solid { display: block; width: 100%; max-width: 550px; margin: 0 auto; touch-action: pan-y; cursor: grab }
+#model-panel { text-align: center }
+#model-panel .links, .turn { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap }
+.turn button { background: var(--paper); border: 1px solid var(--dark-rule); min-width: 36px; min-height: 36px; padding: 0 7px; border-radius: 6px }
+#home-view { font-size: .84rem }
+#solid-caption { max-width: 54ch; margin: 12px auto 16px }
+#solid-info { font-variant-numeric: tabular-nums; margin: 14px auto }
+.rotating { margin-bottom: 20px }
+.rotating .cube-slices { display: grid; grid-template-columns: minmax(0,1fr); gap: 9px }
+.rotating .slice { margin: auto; width: 100%; max-width: 405px }
+.rotating .slice > div { aspect-ratio: auto; display: grid; grid-template-columns: repeat(8,1fr); justify-items: center; gap: 4px }
+.rotating .slice svg, .rotating .slice p { display: none }
+.rotating .slice button { position: static; transform: none; width: min(100%,34px); font-size: .8rem }
+.rotating .mask { margin-top: 18px }
+#projection { border-bottom: 1px solid var(--rule); padding: 18px 0; color: var(--muted) }
+#projection summary { color: var(--teal); font-weight: 600 }
+#projection p, #projection .links { font-size: .94rem; margin: 12px 0; max-width: 85ch }
+@media (max-width: 400px) {
+  .turn { gap: 5px }
+  .turn button { padding-inline: 4px; min-width: 32px }
+  .rotating .slice > div { gap: 3px }
+  .rotating .slice button { width: min(100%, 27px); padding: 0; font-size: .71rem }
+}
 .slice > div { aspect-ratio: 1; position: relative }
 .slice svg { display: block; width: 100%; fill: none; stroke: #87a99c; stroke-width: .72 }
 .slice button { position: absolute; width: clamp(30px, 3vw, 42px); aspect-ratio: 1; font: 600 .95rem var(--mono); border: 2px solid var(--color, var(--soft)); border-radius: 50%; background: var(--color, white); color: white; transform: translate(-50%,-50%) }

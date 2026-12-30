@@ -1,0 +1,39 @@
+@page { size: A4 portrait; margin: 0 }
+* { box-sizing: border-box; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+:root {
+  --serif: Georgia, 'Times New Roman', 'Songti SC', 'SimSun', serif;
+  --sans: 'Segoe UI', Arial, 'Microsoft YaHei', sans-serif;
+  --teal: #006559; --ink: #123633; --rust: #ad3914; --rule: #adc4ba
+}
+body { margin: 0; font: 10.6pt/1.36 var(--sans); color: var(--ink) }
+body:lang(zh) { font-size: 10.7pt; line-height: 1.56 }
+section {
+  width: 210mm; height: 296.9mm; break-inside: avoid;
+  display: grid; grid-template: repeat(2, 1fr) / repeat(2, 1fr); position: relative
+}
+section + section { break-before: page }
+section::before, section::after { content: ""; position: absolute; inset: 3mm 50%; border-left: .2mm dashed #9bada7 }
+section::after { inset: 50% 3mm; border: 0; border-top: .2mm dashed #9bada7 }
+article {
+  padding: 8mm 9mm; height: 148.45mm; width: 105mm;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 1.5mm
+}
+article > * { flex: none; margin: 0 }
+header, footer { display: flex; align-items: center; gap: 3mm; font-size: 9pt; line-height: 1.3 }
+header { font-weight: 650; border-bottom: .32mm solid var(--ink); padding-bottom: 2mm }
+header strong { color: var(--rust); font: 700 17pt/1 Georgia, serif }
+header b { margin-left: auto; font-weight: 600; color: var(--teal) }
+footer { justify-content: space-between; border-top: .2mm solid var(--rule); padding-top: 2mm; font-size: 7.7pt; color: #355853 }
+footer span:first-child { font: 700 9.5pt/1.12 Georgia, serif }
+h2 { font: 700 19pt/1.13 var(--serif); letter-spacing: -.02em; text-wrap: balance }
+h2:lang(zh) { font-size: 17.5pt; line-height: 1.25 }
+.figure { display: block; width: 100%; height: 40mm; background: #f0f4ee }
+.figure text { font: 600 13px var(--sans) }
+.hint { font-size: .93em }
+.hint b { color: var(--rust); margin-right: .22em }
+.reason p { margin: 0 }
+.reason p+p { margin-top: 2.25mm }
+.jump { display: flex; align-items: center; gap: 3mm; text-decoration: none; color: var(--ink); font-size: 9.5pt; line-height: 1.35 }
+.jump b { color: var(--teal); text-decoration: underline; text-underline-offset: 1mm; line-height: 1.95 }
+.qr { width: 26mm; height: 26mm; margin-left: -2mm; flex: none }
+small { display: block; color: #355853; font: 8.1pt/1.5 Consolas, monospace; margin-top: 1mm }

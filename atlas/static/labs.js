@@ -104,6 +104,7 @@
     const hex = n => n.toString(16).toUpperCase().padStart(4, '0');
     let current = 0;
     let optimal = params.get('mode') === 'minimum';
+    const display = CubeView(v => vertices[v].click());
     const bars = histogram.map((count, k) => {
       const li = document.createElement('li'), label = document.createElement('span');
       const track = document.createElement('i'), total = document.createElement('b');
@@ -189,6 +190,7 @@
       $('#local-row').href = reader + '?file=' + path;
       output('#row', w.file + '#L' + w.line + ' ↗');
       update({ mask: hex(target), mode: optimal ? 'minimum' : '' });
+      display(target,shown);
       exportResult({ ...w, displayed: optimal ? 'supplemental' : 'original', supplemental: best,
         source: root + path, coordinates: 'x1..x4 are bits 0..3 of vertex v',
         coefficients: '[a,b,c,d,rhs] represents ax1 + bx2 + cx3 + dx4 = rhs' });

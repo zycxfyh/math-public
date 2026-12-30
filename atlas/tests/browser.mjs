@@ -12,7 +12,7 @@ const built = JSON.parse(fs.readFileSync(new URL('catalog.json', directory), 'ut
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
   '.svg': 'image/svg+xml', '.json': 'application/json', '.bib': 'text/plain', '.csv': 'text/csv',
   '.txt': 'text/plain', '.pdf': 'application/pdf', '.yaml': 'application/yaml',
-  '.xml': 'application/xml', '.atom': 'application/atom+xml', '.png': 'image/png' };
+  '.xml': 'application/xml', '.atom': 'application/atom+xml', '.png': 'image/png', '.stl': 'model/stl' };
 const assets = new Map(fs.readdirSync(directory, { recursive: true, withFileTypes: false })
   .filter(name => Object.hasOwn(mime, extname(name)))
   .map(name => ['/math-public/' + name.split(sep).join('/'), new URL(name.split(sep).join('/'), directory)]));
@@ -75,6 +75,7 @@ async function checkPosters() {
     for (const name of [
       'clique.zh.html?five=1&ring=1', 'clique.html?drop=claw',
       'cube.zh.html?mask=0357&mode=minimum', 'cube.html?mask=0000',
+      'cube.zh.html?mask=0357&mode=minimum&view=3d&yaw=162&pitch=38',
       'shores.html?k=3&m=622&p=3&a=933', 'shores.zh.html?k=3&m=621&p=3&a=384',
       'cayley.zh.html?graph=0&edge=8', 'cayley.html?graph=2&edge=7'
     ]) {
@@ -101,7 +102,58 @@ async function checkPosters() {
   } finally {
     await scanner.close();
   }
-  console.log('Eight offline PNGs decoded and reproduced with the same results and no private query fields.');
+  console.log('Nine offline PNGs decoded and reproduced with the same results and no private query fields.');
+}
+
+async function inspectSolid() {
+  await open('cube.zh.html?mask=0357&mode=minimum&view=3d');
+  const turn = el('[data-turn="15 0"]'), canvas = el('#solid');
+  const bytes = async () => {
+    const [saved] = await Promise.all([page.waitForEvent('download'), el('#save-solid').click()]);
+    return fs.readFileSync(await saved.path());
+  };
+  const example = fs.readFileSync(new URL('cube-0357.stl',directory));
+  await see('#solid-info','重叠点 0');
+  assert.ok((await bytes()).equals(example));
+  const image = () => canvas.evaluate(c=>c.toDataURL());
+  const original = await image();
+  await turn.click();
+  await page.waitForFunction(() => new URL(location.href).searchParams.get('yaw') === '162');
+  await page.waitForFunction(first => document.getElementById('solid').toDataURL() !== first, original);
+  assert.ok((await bytes()).equals(example));
+  await el('.lang').click();
+  await timeout();
+  await see('#solid-info','shared vertex 0');
+  assert.equal(new URL(page.url()).searchParams.get('yaw'),'162');
+  await el('#home-view').click();
+  await page.waitForFunction(first => document.getElementById('solid').toDataURL() === first, original);
+  await canvas.scrollIntoViewIfNeeded();
+  const bounds = await canvas.boundingBox();
+  // At the home pose, the shared corner is just to the right of bottom center.
+  await canvas.click({position:{x:bounds.width*.564,y:bounds.height*.856}});
+  assert.equal(await el('#mask').inputValue(),'0356');
+  const changed = await bytes();
+  assert.ok(!example.equals(changed));
+  assert.match(changed.toString('ascii',0,80),/mask 0356 /);
+  await el('[data-v="0"]').click();
+  assert.ok((await bytes()).equals(example));
+  await el('#original').click();
+  assert.match((await bytes()).toString('ascii',0,80),/overlap 0000/);
+  await el('#optimum').click();
+  await canvas.scrollIntoViewIfNeeded();
+  const b = await canvas.boundingBox();
+  await page.mouse.move(b.x+b.width*.5,b.y+b.height*.5);
+  await page.mouse.down();
+  await page.mouse.move(b.x+b.width*.7,b.y+b.height*.55,{steps:4});
+  await page.mouse.up();
+  assert.equal(await el('#mask').inputValue(),'0357');
+  assert.ok(new URL(page.url()).searchParams.has('yaw'));
+  await el('#slices-view').click();
+  assert.ok(!await canvas.isVisible());
+  assert.equal(await count('.slice button:visible'),16);
+  assert.ok(!new URL(page.url()).searchParams.has('view'));
+  assert.ok(!new URL(page.url()).searchParams.has('yaw'));
+  assert.equal(await el('#mask').inputValue(),'0357');
 }
 
 try {
@@ -145,6 +197,14 @@ try {
   }
   const target = 'lean/p064-exact-cover4/CoverTable.lean';
   for (const suffix of ['.html','.zh.html']) {
+    await open('cube'+suffix+'?mask=0357&mode=minimum&view=3d');
+    for (const width of [320,390,768,1024,1440]) {
+      await page.setViewportSize({width,height:900});
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      assert.equal(await count('.slice button:visible'),16);
+      checked++;
+      if (width === 320 || width === 1440) { await audit(); scans++; }
+    }
     await open('reader'+suffix+'?to='+target+'&route=17');
     await el('#path-steps li').first().waitFor();
     for (const width of [320,390,768,1024,1440]) {
@@ -157,6 +217,7 @@ try {
   console.log(checked, 'layout checks,', scans, 'accessibility scans. Axe reports and page errors:', errors.length);
   assert.deepEqual(errors.slice(0, 5), []);
   await page.setViewportSize({ width: 1366, height: 900 });
+  await inspectSolid();
   if (built.archive.payload_verified) {
     await open('updates.zh.html');
     const events = await count('.event');
@@ -404,6 +465,7 @@ try {
   await see('#checked', '6,441');
   assert.deepEqual(errors, []);
   base = directory.href;
+  await inspectSolid();
   await checkPosters();
   await open('clique.zh.html?ring=1&five=1');
   assert.deepEqual(await download(),connected);

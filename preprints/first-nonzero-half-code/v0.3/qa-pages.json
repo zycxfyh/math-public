@@ -1,0 +1,147 @@
+{
+  "pages": [
+    {
+      "page": 1,
+      "chars": 2290,
+      "outside_blocks": [],
+      "links": []
+    },
+    {
+      "page": 2,
+      "chars": 2154,
+      "outside_blocks": [],
+      "links": []
+    },
+    {
+      "page": 3,
+      "chars": 2179,
+      "outside_blocks": [],
+      "links": []
+    },
+    {
+      "page": 4,
+      "chars": 2332,
+      "outside_blocks": [],
+      "links": []
+    },
+    {
+      "page": 5,
+      "chars": 1925,
+      "outside_blocks": [],
+      "links": []
+    },
+    {
+      "page": 6,
+      "chars": 2166,
+      "outside_blocks": [],
+      "links": []
+    },
+    {
+      "page": 7,
+      "chars": 2216,
+      "outside_blocks": [],
+      "links": []
+    },
+    {
+      "page": 8,
+      "chars": 2341,
+      "outside_blocks": [],
+      "links": []
+    },
+    {
+      "page": 9,
+      "chars": 2651,
+      "outside_blocks": [],
+      "links": [
+        "https://github.com/zycxfyh/math-public/blob/75e3aa1cdb0c3befe9706d6e816c40753054675e/lean/first-nonzero-half-code/HLOrbitCover.lean"
+      ]
+    },
+    {
+      "page": 10,
+      "chars": 2803,
+      "outside_blocks": [],
+      "links": [
+        "https://github.com/zycxfyh/math-public/blob/5e4189b3943c2038f67c0933c3a74dccab1e2d68/lean/first-nonzero-half-code/grid-nogo-435/HLOrbitGridNoGo.lean",
+        "https://github.com/zycxfyh/math-public/blob/5e4189b3943c2038f67c0933c3a74dccab1e2d68/lean/first-nonzero-half-code/grid-nogo-435/HLOrbitGridNoGo.lean",
+        "https://github.com/zycxfyh/math-public/blob/5e4189b3943c2038f67c0933c3a74dccab1e2d68/lean/first-nonzero-half-code/grid-nogo-435/HLOrbitGridOriginal.lean"
+      ]
+    },
+    {
+      "page": 11,
+      "chars": 2415,
+      "outside_blocks": [],
+      "links": []
+    },
+    {
+      "page": 12,
+      "chars": 2608,
+      "outside_blocks": [],
+      "links": [
+        "https://github.com/zycxfyh/math-public/blob/4f772f951eb3f2f0a351efa4a8a47efc65210387/lean/first-nonzero-half-code/forward-sharp-435/HLHalfForwardOriginal.lean",
+        "https://github.com/zycxfyh/math-public/blob/4f772f951eb3f2f0a351efa4a8a47efc65210387/lean/first-nonzero-half-code/forward-sharp-435/HLHalfForwardOriginal.lean",
+        "https://github.com/zycxfyh/math-public/blob/4f772f951eb3f2f0a351efa4a8a47efc65210387/lean/first-nonzero-half-code/forward-sharp-435/HLHalfForwardSharp.lean",
+        "https://github.com/zycxfyh/math-public/tree/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code",
+        "https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679"
+      ]
+    },
+    {
+      "page": 13,
+      "chars": 2794,
+      "outside_blocks": [],
+      "links": [
+        "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLHalfResult.lean",
+        "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLHalfMetric.lean",
+        "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLHalfCompare.lean",
+        "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLHalfInverseMetric.lean",
+        "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLOrbitFiber.lean",
+        "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLOrbitRound.lean",
+        "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLOrbitScaled.lean",
+        "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLOrbitPreimage.lean",
+        "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLOrbitCommonLimit.lean",
+        "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLOrbitLimitBounds.lean",
+        "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLOrbitTupleLimit.lean",
+        "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLOrbitLimitOnto.lean",
+        "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLOrbitSheets.lean",
+        "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/ONTO-SHEETS-VERIFICATION.json",
+        "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/ROUNDEDLIMIT-VERIFICATION.json",
+        "https://github.com/zycxfyh/math-public/blob/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code/HLOrbitOntoSheetsAudit.lean",
+        "https://github.com/zycxfyh/math-public/tree/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code",
+        "https://github.com/zycxfyh/math-public/tree/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code",
+        "https://github.com/zycxfyh/math-public/tree/f9b55913e80fa513498d54e4d3350c898acaf500/lean/first-nonzero-half-code",
+        "https://lean-lang.org/doc/reference/latest/ValidatingProofs/",
+        "https://lean-lang.org/doc/reference/latest/ValidatingProofs/",
+        "https://trinkle23897.github.io/beating-neural-nets/",
+        "https://trinkle23897.github.io/beating-neural-nets/"
+      ]
+    }
+  ],
+  "labels": [
+    "thm:orbit",
+    "thm:one",
+    "thm:bad",
+    "prop:fiber",
+    "lem:mesh",
+    "prop:preimage",
+    "thm:limit",
+    "thm:onto",
+    "prop:sheets",
+    "thm:punctured-cover",
+    "thm:grid-nogo",
+    "thm:sharp-forward",
+    "tocindent-1",
+    "tocindent0",
+    "tocindent1",
+    "tocindent2",
+    "tocindent3"
+  ],
+  "links": 32,
+  "distinct_links": 25,
+  "new_pinned_links": [
+    "https://github.com/zycxfyh/math-public/blob/4f772f951eb3f2f0a351efa4a8a47efc65210387/lean/first-nonzero-half-code/forward-sharp-435/HLHalfForwardOriginal.lean",
+    "https://github.com/zycxfyh/math-public/blob/4f772f951eb3f2f0a351efa4a8a47efc65210387/lean/first-nonzero-half-code/forward-sharp-435/HLHalfForwardSharp.lean"
+  ],
+  "visual_pages_reviewed": 13,
+  "log_warnings": 0,
+  "overfull": 0,
+  "blank": 0
+}

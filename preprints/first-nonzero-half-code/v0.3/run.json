@@ -1,0 +1,87 @@
+[
+  {
+    "command": [
+      "pdftex",
+      "-ini",
+      "-etex",
+      "-jobname=pdflatex",
+      "-interaction=nonstopmode",
+      "-halt-on-error",
+      "pdflatex.ini"
+    ],
+    "returncode": 0,
+    "seconds": 7.3647306659999,
+    "peak_kib": 27184
+  },
+  {
+    "command": [
+      "pdflatex",
+      "-fmt=./pdflatex.fmt",
+      "-interaction=nonstopmode",
+      "-halt-on-error",
+      "paper.tex"
+    ],
+    "returncode": 0,
+    "seconds": 2.6290818280000394,
+    "peak_kib": 27184
+  },
+  {
+    "command": [
+      "bibtex",
+      "paper"
+    ],
+    "returncode": 0,
+    "seconds": 0.007018227999992632,
+    "peak_kib": 27184
+  },
+  {
+    "command": [
+      "pdflatex",
+      "-fmt=./pdflatex.fmt",
+      "-interaction=nonstopmode",
+      "-halt-on-error",
+      "paper.tex"
+    ],
+    "returncode": 0,
+    "seconds": 1.806533891000072,
+    "peak_kib": 27184
+  },
+  {
+    "command": [
+      "pdflatex",
+      "-fmt=./pdflatex.fmt",
+      "-interaction=nonstopmode",
+      "-halt-on-error",
+      "paper.tex"
+    ],
+    "returncode": 0,
+    "seconds": 1.8026716409999608,
+    "peak_kib": 27184
+  },
+  {
+    "command": [
+      "pdflatex",
+      "-fmt=./pdflatex.fmt",
+      "-interaction=nonstopmode",
+      "-halt-on-error",
+      "paper.tex"
+    ],
+    "returncode": 0,
+    "seconds": 1.9982690170000978,
+    "peak_kib": 24628,
+    "reason": "split overwide display only"
+  },
+  {
+    "command": [
+      "pdflatex",
+      "-fmt=./pdflatex.fmt",
+      "-interaction=nonstopmode",
+      "-halt-on-error",
+      "paper.tex"
+    ],
+    "returncode": 0,
+    "seconds": 1.9576321519999738,
+    "peak_kib": 24628,
+    "reason": "split overwide display only"
+  }
+]

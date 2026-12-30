@@ -1,0 +1,131 @@
+{
+  "kind": "technical_note",
+  "group": "first-nonzero-half-code",
+  "version": "0.3",
+  "pages": 13,
+  "source": {
+    "bytes": 37883,
+    "sha256": "4ee76323bc9c13f42f14db987e8a2dd0e1133072fed789d288e076bbb14819f2"
+  },
+  "pdf": {
+    "bytes": 307213,
+    "sha256": "3415061217932208edf55970af15fac32734288e4e75b4ef517fee58624c4999"
+  },
+  "bibliography": {
+    "bytes": 799,
+    "sha256": "dc42382a712073b94a56dc9aae17c0b7a432e7c6c8bdea0c05d3330b3adcf6df"
+  },
+  "prior_version": "0.2",
+  "prior_archive_sha256": "261d0133ef7d6423e3fd7bba2e091d20e2d41c16bccae49d98bb07fa0642a818",
+  "prior_tex_sha256": "e1f7a294f0ed7d0543c8d4f40c2a89e721f2335a659096614f4381ae233ca7cc",
+  "proof_pin": "4f772f951eb3f2f0a351efa4a8a47efc65210387",
+  "proof_path": "lean/first-nonzero-half-code/forward-sharp-435/HLHalfForwardSharp.lean",
+  "verification_path": "lean/first-nonzero-half-code/FORWARD-SHARP-PUBLIC-VERIFICATION.json",
+  "verification_sha256": "be74d8d5f28a8e5bbefc8041dbf8fc462c463989a23d6ff16085131f7eb15b05",
+  "native_proof_modules": 5,
+  "native_audit_reports": 23,
+  "claim": "For each n>=1 an exact fixed-length sum-preserving whole-row-orbit coding has forward integer constant 2, optimal among such encoders; n>=2 no finite positive integer reverse bound for this coding by prior two-sided impossibility. Not reverse-only theorem.",
+  "prior_no_go_pin": "5e4189b3943c2038f67c0933c3a74dccab1e2d68",
+  "compiler": "existing cloud native pdfTeX/BibTeX",
+  "runs": [
+    {
+      "command": [
+        "pdftex",
+        "-ini",
+        "-etex",
+        "-jobname=pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "pdflatex.ini"
+      ],
+      "returncode": 0,
+      "seconds": 7.3647306659999,
+      "peak_kib": 27184
+    },
+    {
+      "command": [
+        "pdflatex",
+        "-fmt=./pdflatex.fmt",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "paper.tex"
+      ],
+      "returncode": 0,
+      "seconds": 2.6290818280000394,
+      "peak_kib": 27184
+    },
+    {
+      "command": [
+        "bibtex",
+        "paper"
+      ],
+      "returncode": 0,
+      "seconds": 0.007018227999992632,
+      "peak_kib": 27184
+    },
+    {
+      "command": [
+        "pdflatex",
+        "-fmt=./pdflatex.fmt",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "paper.tex"
+      ],
+      "returncode": 0,
+      "seconds": 1.806533891000072,
+      "peak_kib": 27184
+    },
+    {
+      "command": [
+        "pdflatex",
+        "-fmt=./pdflatex.fmt",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "paper.tex"
+      ],
+      "returncode": 0,
+      "seconds": 1.8026716409999608,
+      "peak_kib": 27184
+    },
+    {
+      "command": [
+        "pdflatex",
+        "-fmt=./pdflatex.fmt",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "paper.tex"
+      ],
+      "returncode": 0,
+      "seconds": 1.9982690170000978,
+      "peak_kib": 24628,
+      "reason": "split overwide display only"
+    },
+    {
+      "command": [
+        "pdflatex",
+        "-fmt=./pdflatex.fmt",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "paper.tex"
+      ],
+      "returncode": 0,
+      "seconds": 1.9576321519999738,
+      "peak_kib": 24628,
+      "reason": "split overwide display only"
+    }
+  ],
+  "qa": {
+    "links": 32,
+    "distinct_links": 25,
+    "new_pinned_links": [
+      "https://github.com/zycxfyh/math-public/blob/4f772f951eb3f2f0a351efa4a8a47efc65210387/lean/first-nonzero-half-code/forward-sharp-435/HLHalfForwardOriginal.lean",
+      "https://github.com/zycxfyh/math-public/blob/4f772f951eb3f2f0a351efa4a8a47efc65210387/lean/first-nonzero-half-code/forward-sharp-435/HLHalfForwardSharp.lean"
+    ],
+    "visual_pages_reviewed": 13,
+    "log_warnings": 0,
+    "overfull": 0,
+    "blank": 0
+  },
+  "layout_fix": "One initial overfull display split into two lines; duplicate annotation on line-wrapped original link counted by distinct URI; final zero warnings/overfull",
+  "replay": "No Lean rerun; exact immutable proof source and qualification inherited."
+}

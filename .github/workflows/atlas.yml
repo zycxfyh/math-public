@@ -1,0 +1,64 @@
+name: Proof Atlas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: proof-atlas-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Test the catalogue, scope links and witness extraction
+        run: /usr/bin/python3 -B -m unittest discover -s atlas/tests
+      - name: Build the bilingual site and the independent cube census
+        run: /usr/bin/python3 -B -m atlas build
+      - name: Compare finite computations
+        run: node --test atlas/tests/math.test.mjs
+      - name: Install the browser test libraries
+        run: npm --prefix atlas/tests ci --ignore-scripts --no-audit --no-fund
+      - name: Check the site over loopback and from local files
+        run: npm --prefix atlas/tests test
+        env:
+          CHROME_BIN: /usr/bin/google-chrome
+      - name: Save the offline edition
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: proof-atlas
+          path: _site/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Prepare the Pages artifact when explicitly enabled
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PROOF_ATLAS_PAGES == 'true'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site/
+
+  publish:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PROOF_ATLAS_PAGES == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish the tested artifact
+        id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

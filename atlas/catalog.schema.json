@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proof Atlas public research catalogue, version 1",
+  "description": "Paths are relative to repository. The revision anchors research source links. Each PDF has its own revision and digest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "repository", "revision", "archive", "totals", "families"],
+  "properties": {
+    "schema": {"const": 1},
+    "repository": {"const": "https://github.com/zycxfyh/math-public"},
+    "revision": {"$ref": "#/$defs/rev"},
+    "archive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "name", "doi", "counts", "payload_verified", "payload_files", "payload_bytes", "removed_records"],
+      "properties": {
+        "ref": {"$ref": "#/$defs/rev"},
+        "name": {"$ref": "#/$defs/text"},
+        "doi": {"type": "string", "pattern": "^10[.][0-9]+/.+$"},
+        "counts": {"type": "object", "additionalProperties": {"$ref": "#/$defs/n"}},
+        "payload_verified": {"type": "boolean"},
+        "payload_files": {"$ref": "#/$defs/n"},
+        "payload_bytes": {"$ref": "#/$defs/n"},
+        "removed_records": {
+          "type": ["array", "null"],
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["file", "name"],
+            "properties": {"file": {"$ref": "#/$defs/text"}, "name": {"$ref": "#/$defs/text"}}
+          }
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "required": ["subjects", "families", "manuscripts", "notes", "versions", "declarations", "groups", "sources"],
+      "additionalProperties": {"$ref": "#/$defs/n"}
+    },
+    "families": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/family"}}
+  },
+  "$defs": {
+    "n": {"type": "integer", "minimum": 0},
+    "text": {"type": "string", "minLength": 1},
+    "list": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+    "rev": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "codes": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[0-9]{2}[A-Z][0-9]{2}$"}},
+    "family": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "zh", "subject", "discipline", "scope", "msc", "categories", "contributions", "methods", "notes", "evidence", "summary", "summary_zh", "limit", "limit_zh", "lead", "references", "documents", "groups", "declarations"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "title": {"$ref": "#/$defs/text"},
+        "zh": {"$ref": "#/$defs/text"},
+        "notes": {"type": "string", "pattern": "^preprints/[a-z0-9-]+/README[.]md$"},
+        "subject": {"type": "string", "pattern": "^[0-9]{2}$"},
+        "discipline": {"$ref": "#/$defs/text"},
+        "scope": {"$ref": "#/$defs/text"},
+        "msc": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/codes"}},
+        "categories": {"$ref": "#/$defs/list"},
+        "contributions": {"$ref": "#/$defs/list"},
+        "methods": {"$ref": "#/$defs/list"},
+        "evidence": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["label", "file"],
+            "properties": {"label": {"$ref": "#/$defs/text"}, "file": {"$ref": "#/$defs/text"}}
+          }
+        },
+        "summary": {"$ref": "#/$defs/text"},
+        "summary_zh": {"$ref": "#/$defs/text"},
+        "limit": {"$ref": "#/$defs/text"},
+        "limit_zh": {"$ref": "#/$defs/text"},
+        "lead": {"$ref": "#/$defs/text"},
+        "lab": {"enum": ["cube", "shores", "cayley"]},
+        "note": {"type": "boolean"},
+        "references": {
+          "description": "Selected external links from formalization.yaml. Consult each version's bibliography for further references.",
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["title", "url", "authors"],
+            "properties": {
+              "title": {"$ref": "#/$defs/text"},
+              "url": {"type": "string", "pattern": "^https://"},
+              "authors": {"$ref": "#/$defs/list"}
+            }
+          }
+        },
+        "documents": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/document"}},
+        "groups": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/group"}},
+        "declarations": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/declaration"}}
+      }
+    },
+    "document": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "msc", "kind", "versions"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "msc": {"$ref": "#/$defs/codes"},
+        "kind": {"enum": ["manuscript", "note"]},
+        "versions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/version"}}
+      }
+    },
+    "version": {
+      "type": "object", "additionalProperties": false,
+      "required": ["title", "version", "pdf", "sha256", "archived", "ref", "date", "assets"],
+      "properties": {
+        "title": {"$ref": "#/$defs/text"},
+        "version": {"type": "string", "pattern": "^v[0-9]+[.][0-9]+$"},
+        "pdf": {"type": "string", "pattern": "^preprints/.+/paper[.]pdf$"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "archived": {"type": "boolean"},
+        "ref": {"$ref": "#/$defs/rev"},
+        "date": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "assets": {"$ref": "#/$defs/list"}
+      }
+    },
+    "group": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "lean", "compiler", "mathlib", "upstream", "files", "results", "changed"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "lean": {"$ref": "#/$defs/text"},
+        "compiler": {"$ref": "#/$defs/rev"},
+        "mathlib": {"anyOf": [{"$ref": "#/$defs/rev"}, {"type": "null"}]},
+        "upstream": {
+          "type": ["array", "null"], "minItems": 3, "maxItems": 3,
+          "prefixItems": [{"$ref": "#/$defs/text"}, {"$ref": "#/$defs/text"}, {"$ref": "#/$defs/rev"}]
+        },
+        "files": {"$ref": "#/$defs/n"},
+        "results": {"$ref": "#/$defs/n"},
+        "changed": {"$ref": "#/$defs/list"}
+      }
+    },
+    "declaration": {
+      "description": "Identify a declaration by (group, name). line is 1-based. excerpt is a source preview.",
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "file", "group", "line", "excerpt", "axioms", "sorry_count", "archive_delta"],
+      "properties": {
+        "name": {"$ref": "#/$defs/text"},
+        "file": {"type": "string", "pattern": "^lean/.+[.]lean$"},
+        "line": {"type": "integer", "minimum": 1},
+        "excerpt": {"$ref": "#/$defs/text"},
+        "group": {"$ref": "#/$defs/text"},
+        "archive_delta": {"enum": ["same", "added", "changed", "unknown"]},
+        "axioms": {"type": "array", "uniqueItems": true, "items": {"enum": ["propext", "Quot.sound", "Classical.choice"]}},
+        "sorry_count": {"const": 0}
+      }
+    }
+  }
+}

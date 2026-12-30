@@ -1,0 +1,123 @@
+# Proof Atlas
+
+[Collection](../README.md) · [Results](../CONTENTS.md) · [Version history](../history.md) · [Four-cube census](COVERS.md) · [中文使用说明](#中文使用说明)
+
+A bilingual static reader for the mathematical collection. Follow a
+question to its exact scope, manuscript versions, named Lean declarations
+and pinned source lines. The three experiments run in the browser.
+The site uses local HTML, CSS, JavaScript and SVG, without a server,
+analytics, remote fonts or a build-time JavaScript framework.
+
+## Open the site
+
+If you have the `proof-atlas` artifact from a successful [build](../.github/workflows/atlas.yml),
+extract the entire directory and open `index.html` or `index.zh.html`.
+To build the same site, use Git, Python 3.11+ and PyYAML. Run the commands
+at the root of a full Git clone, keeping the original file bytes.
+
+```sh
+python -B -m atlas build
+```
+
+Open `_site/index.html`. All versioned PDFs, local Lean modules and
+experiments work offline. The GitHub links, external references and
+pinned links in the A4 print guide need a connection.
+No Lean installation or Node packages are needed to read or build.
+
+## Three experiments
+
+| File in the built site | Try this | What is checked |
+| --- | --- | --- |
+| `cayley.html?graph=1` | Switch between the 21-vertex examples. | From zero they have 84 and 86 closed walks of length seven. Select an edge to see distances in the line graph. |
+| `cube.html?mask=0357&mode=minimum` | Switch between the original row and the computed minimum. | Two overlapping traces cover the same seven vertices as three disjoint ones. [Method and complete distribution](COVERS.md) |
+| `shores.html?k=3&m=621&p=3` | Change the part size from 621 to 622. | The maximizing shore sizes change from 384 and 1479 to 933 alone. Integer dynamic programming checks the candidate reduction. |
+
+Share a URL on the web or copy a relative name and parameters offline.
+Each experiment exports its current result as JSON. The cube export
+retains the original `planes` alongside the `supplemental` calculation.
+For partitions, exact large integers are decimal strings in the export.
+These finite experiments do not run the Lean kernel.
+
+## Search and reuse
+
+Press `/` to focus the search field. Combine the search with subject,
+method and contribution filters. Open a result to filter its declarations
+by Lean name, path, axiom count or proof group. Language switching
+preserves the current query and selected declaration. Without JavaScript
+the research entries, document versions and source excerpts remain readable.
+
+The **Lean** tab opens a local source reader. Jump from a declaration to
+its highlighted line or search across projects. Direct imports and
+reverse links navigate between repository modules. They describe file
+dependencies, with no per-theorem dependency claim. The two vendored
+Mathlib comparison copies stay outside the module index. When Web Crypto
+is available, the reader compares the loaded bytes with their SHA-256
+in the index. This consistency check does not authenticate the index.
+
+```sh
+python -B -m atlas find "Erdos 934"
+python -B -m atlas find "四维立方体"
+python -B -m atlas find "ConnectedEdgePartitions.edge_count_mod_compatible" --json
+python -B -m atlas changes --json
+python -B -m atlas check
+```
+
+A successful search exits with 0. No matches returns 1 and an empty JSON
+array in JSON mode. A family can match its descriptive text even when no
+declaration matches the query literally. Use the full catalogue for bulk work.
+
+| Output | Contract |
+| --- | --- |
+| `catalog.json` | [JSON Schema, draft 2020-12](catalog.schema.json) with schema version 1. Group and declaration name together identify a result. Source lines are one-based. |
+| `citations.bib` | One minimal BibTeX record per version. Titles and PDF digests come from version records. Credit the original sources listed in the research notes. |
+| `modules.json` | For each module, its group, path, source SHA-256, declaration locations and imports. Each integer in `imports` is a zero-based position in the same `modules` array. Use the path as a stable link. |
+| `changes.json` | New PDF versions, new or changed Lean files and the declaration records that differ from batch01. A record is keyed by file path and name. Moving a statement removes one record and adds another. |
+| `cube-minima.csv` | A row for every hexadecimal target mask. Minimum, number of optimal trace families and minimum with disjoint traces. |
+| `overview.html`, `overview.zh.html` | Printable reading guides in English and Chinese. |
+
+For example, this reads all primary subject codes and the newest version of each document.
+
+```python
+import json
+from pathlib import Path
+
+catalogue = json.loads(Path("_site/catalog.json").read_text(encoding="utf-8"))
+for family in catalogue["families"]:
+    for paper in family["documents"]:
+        newest = paper["versions"][0]
+        print(paper["msc"][0], paper["id"], newest["version"], newest["sha256"])
+```
+
+## Evidence and provenance
+
+- [CONTENTS.md](../CONTENTS.md) provides the scope, editorial classifications,
+  contribution tags and links. [families.toml](families.toml) adds short reading
+  notes in both languages, bibliographic selections and a starting declaration.
+- [formalization.yaml](../lean/formalization.yaml) records statements, axiom
+  sets and source paths. The Atlas locates a unique matching declaration
+  line by its final name component and shows an excerpt. The [Lean workflow](../ci/README.md)
+  checks the defining module and the actual axiom set during a replay.
+- The research revision is the last Git change to tracked Lean sources,
+  declaration metadata or research documents. The build rejects uncommitted
+  changes to those inputs. A PDF link uses the commit for its current
+  bytes. In a shallow clone the snapshot revision is used and the
+  historical date is omitted. Use full history for publication.
+- With complete Git history, the build reads batch01 directly from Git.
+  It checks the [archived payload](../ARCHIVE-SNAPSHOT.json) by object ID,
+  file mode, size and digest before comparing the declaration records.
+  A new entry can document earlier work. A shallow clone reports the
+  unavailable comparison explicitly. Public access and reuse are governed by
+  [individual rights and upstream licenses](../NOTICE.md).
+
+See [contributing](../CONTRIBUTING.md) for build checks, editorial updates
+and the optional GitHub Pages workflow.
+
+## 中文使用说明
+
+解压完整的 `proof-atlas` 文件夹，打开 `index.zh.html`。若从源码构建，在完整 Git 克隆的根目录运行 `python -B -m atlas build`，随后直接打开 `_site/index.zh.html`。构建需要 Python 3.11 或以上版本和 PyYAML。
+
+- 按 `/` 搜索问题编号、分类号、中文关键词或 Lean 声明。点开研究专题后，可查看精确范围、论文各版本、依赖版本及源码节选。
+- 在四维立方体实验中选择“重叠省去一个超平面”，切换“Lean 原始证书”和“最小覆盖”。两种算法逐行核对的结果可导出为 CSV。
+- 在 Cayley 图实验中切换起始边，观察距它最远的边。在平衡分割实验中切换 621 与 622，观察最优位置的变化。
+- 选择“Lean”可在本地阅读完整模块、跳转到指定行、浏览直接引用和反向引用。这里展示文件之间的关系，不能据此判断某条定理具体依赖了哪些引理。
+- 论文 PDF、研究模块、检索和实验均可离线使用。GitHub、外部文献及打印版中的固定链接需要联网。网页计算未运行 Lean 内核。复查证明请核对具体提交、证明组及[回放记录](../ci/README.md)。

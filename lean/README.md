@@ -1,0 +1,60 @@
+# Lean proofs
+
+<!-- Generated with python -B -m atlas guides. Edit atlas/families.toml or atlas/guides.py. -->
+
+[Collection](../README.md) · [Reading guide](../preprints/README.md) · [Declaration records](formalization.yaml) · [Replay instructions](../ci/README.md)
+
+The projects have different Lean and Mathlib revisions. Use the recorded compiler and dependency pins for the group you are reading. Some groups reuse module names. Identify a result by **group and fully qualified declaration name**.
+
+## Locate a declaration
+
+From a full clone, with Python 3.11 or later and PyYAML installed, run the following at the repository root.
+
+```sh
+python -B -m atlas find CubeCover4.original_needs_four_iff
+python -B -m atlas find ConnectedEdgePartitions.edge_count_mod_compatible --json
+```
+
+The second query returns separate locations in different projects. The [interactive catalogue](../atlas/README.md) can also filter by axiom set size and proof group.
+
+## Replay groups
+
+Open a project below or pass its exact directory name to the [Lean proof replay workflow](../.github/workflows/lean.yml). The planning step checks sources and metadata. A replay additionally checks elaborated declarations, axiom sets and their dependencies. For historical verification evidence, read the linked research notes.
+
+| Group relative to `lean/` | Lean | Research notes |
+| --- | --- | --- |
+| [`erdos934-abelian`](erdos934-abelian/) | 4.35.0 | [Abelian Cayley extrema for Erdős #934](../preprints/erdos934-abelian/README.md) |
+| [`lovasz-deletion-matchings`](lovasz-deletion-matchings/) | 4.35.0 | [Vertex-deletion perfect matchings](../preprints/lovasz-deletion-matchings/README.md) |
+| [`wang-wu-ore-trees`](wang-wu-ore-trees/) | 4.37.0-rc1 | [Prescribed odd-degree spanning trees](../preprints/wang-wu-ore-trees/README.md) |
+| [`p076-connected-isolation`](p076-connected-isolation/) | 4.38.0-rc2 | [Higher-connectivity clique isolation](../preprints/p076-connected-isolation/README.md) |
+| [`p073-ulam-n5`](p073-ulam-n5/) | 4.38.0-rc2 | [Five- and six-symbol Ulam anticodes](../preprints/p073-ulam-n5/README.md) |
+| [`p062-wild-matching-stability`](p062-wild-matching-stability/) | 4.35.0 | [Wild-matching Ramsey stability](../preprints/p062-wild-matching-stability/README.md) |
+| [`p059-abelian-cayley`](p059-abelian-cayley/) | 4.38.0-rc2 | [Strict oriented diameter of Abelian Cayley graphs](../preprints/p059-abelian-cayley/README.md) |
+| [`p070-connected-six`](p070-connected-six/) | 4.35.0 | [Connected six-edge partitions of inflated bipartite cubic skeletons](../preprints/p070-connected-six/README.md) |
+| [`p070-connected-six/threshold1204`](p070-connected-six/threshold1204/) | 4.35.0 | [Connected six-edge partitions of inflated bipartite cubic skeletons](../preprints/p070-connected-six/README.md) |
+| [`p070-connected-six/threshold2008`](p070-connected-six/threshold2008/) | 4.35.0 | [Connected six-edge partitions of inflated bipartite cubic skeletons](../preprints/p070-connected-six/README.md) |
+| [`p070-connected-six/threshold537`](p070-connected-six/threshold537/) | 4.35.0 | [Connected six-edge partitions of inflated bipartite cubic skeletons](../preprints/p070-connected-six/README.md) |
+| [`p070-connected-six/threshold579`](p070-connected-six/threshold579/) | 4.35.0 | [Connected six-edge partitions of inflated bipartite cubic skeletons](../preprints/p070-connected-six/README.md) |
+| [`p070-connected-six/threshold648-mod3`](p070-connected-six/threshold648-mod3/) | 4.35.0 | [Connected six-edge partitions of inflated bipartite cubic skeletons](../preprints/p070-connected-six/README.md) |
+| [`p070-connected-six/threshold658`](p070-connected-six/threshold658/) | 4.35.0 | [Connected six-edge partitions of inflated bipartite cubic skeletons](../preprints/p070-connected-six/README.md) |
+| [`p070-connected-six/threshold802`](p070-connected-six/threshold802/) | 4.35.0 | [Connected six-edge partitions of inflated bipartite cubic skeletons](../preprints/p070-connected-six/README.md) |
+| [`p070-connected-six/threshold936`](p070-connected-six/threshold936/) | 4.35.0 | [Connected six-edge partitions of inflated bipartite cubic skeletons](../preprints/p070-connected-six/README.md) |
+| [`p065-bipartite-profile`](p065-bipartite-profile/) | 4.35.0 | [Balanced partitions of bipartite graphs for finite real powers](../preprints/p065-bipartite-profile/README.md) |
+| [`nci-height3`](nci-height3/) | 4.35.0 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
+| [`nci-height4`](nci-height4/) | 4.35.0 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
+| [`zelinsky-nine-prime`](zelinsky-nine-prime/) | 4.35.0 | [Zelinsky’s nine-prime cases](../preprints/zelinsky-nine-prime/README.md) |
+| [`erdos962-finite`](erdos962-finite/) | 4.35.0 | [Erdős #962 and the 209 plateau](../preprints/erdos962-finite/README.md) |
+| [`erdos938-finite`](erdos938-finite/) | 4.35.0 | [Erdős #938 powerful numbers](../preprints/erdos938-finite/README.md) |
+| [`p031-faithful-trace`](p031-faithful-trace/) | 4.38.0-rc2 | [Weaver Q5.1 and one-dimensional Q5.2](../preprints/p031-faithful-trace/README.md) |
+| [`p028-imm-localization`](p028-imm-localization/) | 4.35.0 | [IMM localization, Problem 9.2](../preprints/p028-imm-localization/README.md) |
+| [`p029-imm-split3`](p029-imm-split3/) | 4.35.0 | [Faithful IMM modules over a split ring](../preprints/p029-imm-split3/README.md) |
+| [`p033-positive-quadratic`](p033-positive-quadratic/) | 4.38.0-rc2 | [Nonnegative quadratic plenary maps](../preprints/p033-positive-quadratic/README.md) |
+| [`p036-rank5-squarezero`](p036-rank5-squarezero/) | 4.38.0-rc2 | [Monogenic rank-five square-zero ideal subclass](../preprints/p036-rank5-squarezero/README.md) |
+| [`p036-rank5-squarezero/q0-native-435`](p036-rank5-squarezero/q0-native-435/) | 4.35.0 | [Monogenic rank-five square-zero ideal subclass](../preprints/p036-rank5-squarezero/README.md) |
+| [`first-nonzero-half-code`](first-nonzero-half-code/) | 4.35.0 | [First-nonzero half coding of integer row pairs](../preprints/first-nonzero-half-code/README.md) |
+| [`p064-exact-cover4`](p064-exact-cover4/) | 4.38.0-rc2 | [Exact covers of the real four-cube](../preprints/p064-exact-cover4/README.md) |
+| [`p020-matchcount`](p020-matchcount/) | 4.38.0-rc2 | [Matching-count comparison depths](../preprints/p020-matchcount/README.md) |
+| [`hughes-normal65-onset`](hughes-normal65-onset/) | 4.35.0 | [Normal (6,5) finite-deck onset](../preprints/hughes-normal65-onset/README.md) |
+| [`p077-pfree-without-integers`](p077-pfree-without-integers/) | 4.38.0-rc2 | [Literal P-free comparison without integers](../preprints/p077-pfree-without-integers/README.md) |
+
+For a new check, record the workflow run, group, commit and whether it reused compiled dependencies. See [verification limits](../README.md#verification) and [upstream terms](../NOTICE.md).

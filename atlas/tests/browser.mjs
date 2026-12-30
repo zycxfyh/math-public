@@ -1,0 +1,256 @@
+// Exercise a Pages-style subdirectory on loopback, then repeat critical flows on file://.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { extname, sep } from 'node:path';
+import { chromium } from 'playwright-core';
+
+const require = createRequire(import.meta.url);
+const directory = new URL('../../_site/', import.meta.url);
+const built = JSON.parse(fs.readFileSync(new URL('catalog.json', directory), 'utf8'));
+const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
+  '.svg': 'image/svg+xml', '.json': 'application/json', '.bib': 'text/plain', '.csv': 'text/csv',
+  '.txt': 'text/plain', '.pdf': 'application/pdf' };
+const assets = new Map(fs.readdirSync(directory, { recursive: true, withFileTypes: false })
+  .filter(name => Object.hasOwn(mime, extname(name)))
+  .map(name => ['/math-public/' + name.split(sep).join('/'), new URL(name.split(sep).join('/'), directory)]));
+const server = createServer((req, res) => {
+  const path = req.url.split('?')[0];
+  if (req.method !== 'GET' || !assets.has(path)) return res.writeHead(404).end();
+  res.writeHead(200, { 'Content-Type': mime[extname(path)] + '; charset=utf-8' });
+  fs.createReadStream(assets.get(path)).pipe(res);
+});
+const chrome = process.env.CHROME_BIN;
+const browser = await chromium.launch(chrome ? { executablePath: chrome } : { channel: 'chrome' });
+await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve));
+let base = 'http://127.0.0.1:' + server.address().port + '/math-public/';
+const errors = [];
+const context = await browser.newContext({ viewport: { width: 1366, height: 950 } });
+const page = await context.newPage();
+page.setDefaultTimeout(7000);
+page.on('pageerror', e => errors.push(String(e)));
+page.on('requestfailed', req => errors.push([req.resourceType(), req.failure().errorText, req.url()]));
+page.on('response', res => { if (!res.ok()) errors.push([res.status(), res.url()]); });
+page.on('request', req => {
+  if (req.url().startsWith('http') && !req.url().startsWith(base)) errors.push('Third-party request ' + req.url());
+});
+const open = async name => {
+  await page.goto(new URL(name, base).href);
+  await page.evaluate(() => document.fonts.ready);
+  if (name.startsWith('reader')) await page.waitForSelector('#source .selected, #reader-error:not([hidden])');
+};
+const el = s => page.locator(s);
+const text = s => el(s).innerText();
+const count = s => el(s).count();
+const see = (s, str) => text(s).then(value => assert.ok(value.includes(str), s + ': ' + value));
+const timeout = () => page.waitForLoadState('load');
+async function audit() {
+  await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+  const issues = await page.evaluate(async () => {
+    const options = { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] } };
+    const r = await globalThis.axe.run(document, options);
+    return r.violations.map(v => [v.id, v.nodes.length, v.nodes[0].target, v.nodes[0].failureSummary]);
+  });
+  if (issues.length) errors.push([page.url(), ...issues]);
+}
+async function download() {
+  const [file] = await Promise.all([page.waitForEvent('download'), el('#download').click()]);
+  return JSON.parse(fs.readFileSync(await file.path(), 'utf8'));
+}
+
+try {
+  const pages = ['index', 'cube', 'cayley', 'shores', 'experiments', 'overview', 'verification', 'reader',
+    ...built.families.map(f => 'r/' + f.id)];
+  let checked = 0;
+  for (const name of pages) for (const suffix of ['.html', '.zh.html']) {
+    await open(name + suffix);
+    if (name.startsWith('r/')) {
+      assert.equal(await count('.decl'), built.families.find(f => 'r/' + f.id === name).declarations.length);
+    }
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const measure = await page.evaluate(() => ({
+        scroll: document.documentElement.scrollWidth,
+        missing: [...document.images].filter(img => !img.complete || !img.naturalWidth).map(img => img.src),
+      }));
+      if (measure.scroll > width || measure.missing.length) errors.push([name + suffix, width, measure]);
+      checked++;
+    }
+    if (['index', 'cube', 'cayley', 'shores', 'experiments', 'overview', 'verification', 'reader',
+      'r/p065-bipartite-profile', 'r/p070-connected-six', 'r/erdos934-abelian'].includes(name)) {
+      if (suffix === '.zh.html') await page.setViewportSize({width: 390, height: 844});
+      await audit();
+      if (['index', 'cube', 'reader'].includes(name)) {
+        await page.setViewportSize({width:320, height:800});
+        await audit();
+      }
+    }
+  }
+  console.log(checked, 'layout checks. Axe reports and page errors:', errors.length);
+  assert.deepEqual(errors.slice(0, 5), []);
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await open('index.html');
+  await page.keyboard.press('/');
+  assert.ok(await el('#search').evaluate(i => i === document.activeElement));
+  await el('#search').fill('Erdos 934');
+  assert.equal(await count('article.item:visible'), 1);
+  await el('#subject').selectOption('11');
+  assert.ok(await el('#empty').isVisible());
+  await el('#clear').click();
+  await el('[data-kind="lab"]').click();
+  assert.equal(await count('article.item:visible'), 3);
+  await el('#reset-all').click();
+  await el('#search').fill('ConnectedEdgePartitions.edge_count_mod_compatible');
+  assert.equal(await count('.hits a:visible'), 2);
+  await el('.hits a:visible').last().click();
+  await timeout();
+  assert.equal(await count('.decl[open]:target'), 1);
+  await el('.lang').click();
+  await timeout();
+  assert.equal(await count('.decl[open]:target'), 1);
+  await el('#search').fill('counterexample_537');
+  assert.equal(await count('.decl:visible'), 1);
+  await el('#clear').click();
+  await el('#group').selectOption('p070-connected-six/threshold537');
+  assert.ok(await count('.decl:visible') > 0);
+  await el('.citation summary').first().click();
+  await see('.citation[open] pre', 'SHA-256');
+  await open('index.zh.html?q=' + encodeURIComponent('四维立方体'));
+  assert.equal(await count('article.item:visible'), 1);
+  console.log('Catalogue, grouped declarations, language links, filters and citation passed.');
+
+  if (built.archive.payload_verified) {
+    const current = built.families.find(f => f.id === 'p065-bipartite-profile');
+    const added = current.declarations.filter(d => d.archive_delta === 'added');
+    await open('verification.zh.html');
+    await el('a[href*="p065-bipartite-profile.zh.html?period=added"]').click();
+    await timeout();
+    assert.equal(await count('.decl:visible'), added.length);
+    assert.equal(await count('.decl[data-delta="same"]:visible'), 0);
+    await el('#clear').click();
+    assert.equal(await count('.decl:visible'), current.declarations.length);
+  }
+  await open('r/p064-exact-cover4.html');
+  await el('.reading a[href*="reader.html"]').first().click();
+  await see('#source .selected code', 'original_needs_four_iff');
+  await see('#hash-status', 'SHA-256 matched');
+  await el('#lineno').fill('2');
+  await el('#jump').click();
+  assert.equal(await el('#source .selected').getAttribute('id'), 'L2');
+  await el('#names a').first().click();
+  await el('#source .selected:target').waitFor();
+  await see('#source .selected code', 'cover_semantic_equivalence');
+  await el('#deps a').first().click();
+  await el('#source .selected').waitFor();
+  await see('#filename','ExactCover4.lean');
+  await el('#search').fill('ConnectedEdgePartitions.edge_count_mod_compatible');
+  assert.equal(await count('#found li'), 2);
+  await el('#found li a').last().click();
+  await see('#source .selected code','edge_count_mod_compatible');
+  await el('#wrap-lines').check();
+  assert.equal(await el('#source .selected code').evaluate(n => getComputedStyle(n).whiteSpace), 'pre-wrap');
+  await open('reader.html?file=invalid.lean');
+  await see('#reader-error', 'absent');
+  console.log('Pinned source lines, declaration navigation, module imports, search and invalid file passed.');
+
+  await open('cube.html?mask=FE00');
+  await see('#row', 'ProbeBlock.lean#L6');
+  await el('[data-mask="0357"]').click();
+  await see('#planes', '2 planes');
+  await see('#bound', 'v0');
+  await see('#savings', '4,080');
+  assert.equal(await count('.shared'), 1);
+  assert.equal(await count('#histogram li'), 5);
+  await see('#histogram [aria-current=true]', '33,399');
+  await el('#equations button').last().hover();
+  assert.equal(await count('.shared.muted'), 0);
+  const case357 = await download();
+  assert.equal(case357.planes.length, 3);
+  assert.equal(case357.supplemental.planes.length, 2);
+  await el('#original').click();
+  await see('#planes', '3 planes');
+  await el('#another').click();
+  assert.equal(await el('#mask').inputValue(), '035B');
+  await see('#planes', '2 planes');
+  await el('[data-mask="fffe"]').click();
+  await see('#planes', '4 planes');
+  await el('[data-v="0"]').click();
+  await see('#selected', '16 of 16');
+  await see('#vertex', ' · selected');
+  await el('[data-mask="0000"]').click();
+  assert.equal((await download()).planes.length, 0);
+  await el('#mask').fill('FE00');
+  await el('#audit').click();
+  await see('#audit-result', '65,536');
+  assert.equal((await download()).target, 65024);
+  await el('.lang').click();
+  await timeout();
+  await see('#row', 'ProbeBlock.lean#L6');
+
+  await open('shores.html');
+  await see('#winners', '3, 9, 15, 21');
+  await el('[data-case="3,621,3"]').click();
+  await see('#winners', '384, 1479');
+  await el('[data-case="3,622,3"]').click();
+  await see('#winners', '933');
+  await el('#shore').press('ArrowLeft');
+  assert.equal((await download()).a, 932);
+  await el('#k').selectOption('8');
+  assert.equal(await el('#m').inputValue(), '48');
+  await el('#p').selectOption('8');
+  await el('#candidate-list button').first().click();
+  const result = await download();
+  assert.equal(result.a, result.quota.reduce((a,b) => a+b,0));
+  await open('shores.html?k=9&m=123456&p=NaN&a=100000000');
+  await see('#winners', '3, 9, 15, 21');
+
+  await open('index.html');
+  await el('#next').click();
+  await el('#hero-lab').click();
+  await timeout();
+  await see('#edge-summary', '84');
+  await el('#examples button').last().click();
+  await el('#edge').press('End');
+  assert.equal((await download()).edges.length, 114);
+  await see('#geometry', '38 vertices');
+  await see('#checked', '6,441');
+  assert.deepEqual(errors, []);
+  base = directory.href;
+  await open('index.zh.html');
+  await el('#search').fill('934');
+  assert.ok(await el('#erdos934-abelian').isVisible());
+  await el('.lang').click();
+  await timeout();
+  assert.equal(await el('#search').inputValue(), '934');
+  await open('cube.html');
+  await el('#mask').fill('FE00');
+  await see('#share', 'Copy parameters');
+  assert.equal(await page.evaluate(() => UI.share()), 'cube.html?mask=FE00');
+  await el('.lang').click();
+  await timeout();
+  await see('#row', 'ProbeBlock.lean#L6');
+  assert.equal((await download()).target, 65024);
+  await el('#local-row').click();
+  await el('#source .selected').waitFor();
+  await see('#filename','ProbeBlock.lean');
+  assert.equal(await el('#source .selected').getAttribute('id'), 'L6');
+  assert.ok(await el('#wrap-lines').isVisible());
+  await see('#hash-status','SHA-256');
+  await open('shores.zh.html?k=3&m=622&p=3');
+  await see('#winners', '933');
+  await open('cayley.html?graph=2');
+  await see('#geometry', '38 vertices');
+  assert.deepEqual(errors, []);
+  const plain = await browser.newPage({ javaScriptEnabled: false });
+  await plain.goto(new URL('index.html',base).href);
+  assert.equal(await plain.locator('article.item:visible').count(), built.families.length);
+  assert.equal(await plain.locator('.search:visible').count(), 0);
+  await plain.locator('#p064-exact-cover4 h4 a').click();
+  await plain.locator('.decl summary').first().click();
+  assert.ok(await plain.locator('.decl[open] pre').isVisible());
+  console.log('Interactive calculations, exported files and no-script reading paths passed.');
+} finally {
+  await browser.close();
+  server.close();
+}

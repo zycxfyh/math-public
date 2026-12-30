@@ -2,3 +2,6 @@
 *.ilean
 *.olean.*
 .lake/
+__pycache__/
+_site/
+atlas/tests/node_modules/

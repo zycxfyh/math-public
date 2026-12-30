@@ -1,0 +1,255 @@
+"""No network and no Lean compiler required. Run from the repository root."""
+
+import json
+import unittest
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+import yaml
+
+from atlas import build, cube, data, guides, history, view
+from atlas.__main__ import find
+
+try:
+    from jsonschema import Draft202012Validator
+except ImportError:
+    Draft202012Validator = None
+
+
+class PublishedCatalogue(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.snapshot = data.collect()
+        cls.families = cls.snapshot["families"]
+        cls.files = build.render(cls.snapshot)
+
+    def test_coverage_is_bijective(self):
+        tables = yaml.safe_load(data.read("lean/formalization.yaml"))
+        records = [
+            (r["declaration"], "lean/" + r["file"], tuple(r["axioms"]))
+            for r in tables["status"]["main_results"]
+        ]
+        observed = [
+            (d["name"], d["file"], tuple(d["axioms"])) for f in self.families for d in f["declarations"]
+        ]
+        self.assertEqual(Counter(records), Counter(observed))
+        names = [view.anchor(d) for f in self.families for d in f["declarations"]]
+        self.assertEqual(len(names), len(set(names)))
+        self.assertEqual(
+            {f["id"] for f in self.families},
+            {
+                p.name
+                for p in (data.ROOT / "preprints").iterdir()
+                if p.is_dir() and not p.name.startswith(".")
+            },
+        )
+        pdfs = [v["pdf"] for f in self.families for d in f["documents"] for v in d["versions"]]
+        self.assertCountEqual(
+            pdfs, [p.relative_to(data.ROOT).as_posix() for p in (data.ROOT / "preprints").rglob("paper.pdf")]
+        )
+        self.assertEqual(self.files["citations.bib"].count("@misc{"), len(pdfs))
+        keys = [s for s in self.files["citations.bib"].splitlines() if s.startswith("@misc{")]
+        self.assertEqual(len(keys), len(set(keys)))
+
+    def test_identically_named_targets_have_distinct_source_links(self):
+        hits = list(find(self.snapshot, "ConnectedEdgePartitions.edge_count_mod_compatible"))
+        matched = [d for h in hits for d in h["declarations"]]
+        self.assertGreaterEqual(len(matched), 2)
+        self.assertEqual(len({d["source"] for d in matched}), len(matched))
+        for d in matched:
+            self.assertIn("#L", d["source"])
+            self.assertIn(d["name"].rsplit(".", 1)[-1], data.read(d["file"]).splitlines()[d["line"] - 1])
+
+    def test_version_order_and_archive_boundary(self):
+        self.assertGreater(
+            data.series("preprints/abc/v0.10/paper.pdf")[1], data.series("preprints/abc/v0.9/paper.pdf")[1]
+        )
+        self.assertEqual(data.series("preprints/x/bipartite-v0.1/paper.pdf"), ("x/bipartite", (0, 1)))
+        self.assertEqual(data.series("preprints/x/recurrence/v1.0/paper.pdf"), ("x/recurrence", (1, 0)))
+        with self.assertRaises(ValueError):
+            data.series("preprints/x/current/paper.pdf")
+        p = next(f for f in self.families if f["id"] == "p065-bipartite-profile")
+        versions = {v["version"]: v for v in p["documents"][0]["versions"]}
+        self.assertTrue(versions["v0.8"]["archived"])
+        self.assertFalse(versions["v0.9"]["archived"])
+        self.assertNotIn(self.snapshot["archive"]["doi"], view.bibtex(p["documents"][0], versions["v0.9"]))
+
+    def test_record_changes_account_for_the_whole_archive(self):
+        archive = self.snapshot["archive"]
+        changes = json.loads(self.files["changes.json"])
+        self.assertEqual(changes, history.delta(self.snapshot))
+        counts = Counter(d["archive_delta"] for f in self.families for d in f["declarations"])
+        if archive["payload_verified"]:
+            self.assertEqual(counts["unknown"], 0)
+            original = archive["counts"]["catalogued_standard_axiom_zero_sorry_declarations"]
+            self.assertEqual(
+                original + counts["added"] - len(changes["removed_records"]),
+                self.snapshot["totals"]["declarations"],
+            )
+            self.assertEqual(
+                sum(len(f["declarations"]) for f in changes["families"]), counts["added"] + counts["changed"]
+            )
+        else:
+            self.assertIsNone(archive["removed_records"])
+            self.assertEqual(counts["unknown"], self.snapshot["totals"]["declarations"])
+
+    def test_site_targets(self):
+        pages, links = build.check_pages(self.files)
+        self.assertEqual(pages, (len(self.families) + 5 + len(view.LABS)) * 2)
+        self.assertGreater(links, self.snapshot["totals"]["declarations"] * 2)
+        for f in self.families:
+            for suffix in (".html", ".zh.html"):
+                html = self.files["r/" + f["id"] + suffix]
+                for d in f["declarations"]:
+                    self.assertIn('id="' + view.anchor(d) + '"', html)
+                    self.assertIn(view.blob(self.snapshot["revision"], d["file"], d["line"]), html)
+                self.assertNotIn('src="https:', html)
+
+    def test_github_guides(self):
+        guides.sync(self.snapshot)
+        for f in self.families:
+            self.assertIn(f["summary"], data.read("preprints/README.md"))
+            for group in f["groups"]:
+                self.assertIn(f"[`{group['id']}`]", data.read("lean/README.md"))
+
+    def test_offline_sources_and_papers_are_byte_identical(self):
+        index = json.loads(self.files["modules.json"])
+        self.assertEqual(index["revision"], self.snapshot["revision"])
+        self.assertEqual(
+            self.files["module-index.js"],
+            "globalThis.LeanIndex=" + self.files["modules.json"].strip() + ";\n",
+        )
+        modules = index["modules"]
+        tree = data.proofs.catalog()
+        self.assertCountEqual(
+            [r["path"] for r in modules],
+            [p.relative_to(data.ROOT).as_posix() for g in tree.values() for p in g.files.values()],
+        )
+        chunks = {}
+        seen = 0
+        for idx, record in enumerate(modules):
+            chunk = record["chunk"]
+            if chunk not in chunks:
+                js = self.files[f"source/{chunk}.js"]
+                chunks[chunk] = json.loads(js.removeprefix("globalThis.LeanText=").removesuffix(";\n"))
+            raw = chunks[chunk][str(idx)].encode("utf-8")
+            self.assertEqual(raw, (data.ROOT / record["path"]).read_bytes())
+            self.assertEqual(record["sha256"], sha256(raw).hexdigest())
+            self.assertCountEqual(
+                data.direct_imports(raw.decode("utf-8")),
+                [modules[n]["module"] for n in record["imports"]] + record["external"],
+            )
+            for line, name, key in record["declarations"]:
+                self.assertIn(name.rsplit(".", 1)[-1], raw.decode("utf8").splitlines()[line - 1])
+                self.assertIn('id="' + key + '"', self.files["r/" + record["family"] + ".html"])
+                seen += 1
+        self.assertEqual(seen, self.snapshot["totals"]["declarations"])
+        for family in self.families:
+            for doc in family["documents"]:
+                for version in doc["versions"]:
+                    self.assertEqual(sha256(self.files[version["pdf"]]).hexdigest(), version["sha256"])
+
+    @unittest.skipUnless(Draft202012Validator, "Optional dependency: jsonschema")
+    def test_schema_and_invalid_records(self):
+        schema = json.loads(self.files["catalog.schema.json"])
+        Draft202012Validator.check_schema(schema)
+        validator = Draft202012Validator(schema)
+        records = json.loads(self.files["catalog.json"])
+        validator.validate(records)
+        d = records["families"][0]["declarations"][0]
+        d["line"] = 0
+        d["axioms"] = ["sorryAx"]
+        d["sorry_count"] = 1
+        self.assertCountEqual(
+            [e.path[-1] for e in validator.iter_errors(records)], ["line", 0, "sorry_count"]
+        )
+
+    def test_query_terms_and_no_results(self):
+        for query in ("Erdos 934", "Erdős #934", "阿贝尔 934", "05C35", "abelian4_maximizers_iff"):
+            self.assertIn("erdos934-abelian", [f["id"] for f in find(self.snapshot, query)])
+        self.assertEqual(list(find(self.snapshot, "absent_example_zzq8686")), [])
+        with self.assertRaises(ValueError):
+            list(find(self.snapshot, "?"))
+
+    def test_cube_anchors_include_the_separate_probe(self):
+        rows = cube.blocks(data.ROOT / cube.DIRECTORY)
+        self.assertEqual(len(rows), 256)
+        self.assertEqual(rows[254][0], "ProbeBlock")
+        self.assertEqual(rows[-1][2][-2], [1, 2, 3, 4])
+        self.assertEqual(rows[-1][2][-1], [277, 278])
+        with patch("atlas.cube.blocks", return_value=rows):
+            rows[1][2][7] = [9999]
+            with self.assertRaisesRegex(ValueError, "Unknown plane"):
+                cube.certificates()
+
+
+class FailClosed(unittest.TestCase):
+    def test_distinguish_unavailable_changed_and_moved_records(self):
+        row = {"file": "data.lean", "declaration": "X.result", "axioms": ["propext"], "sorry_count": 0}
+        with self.assertRaisesRegex(ValueError, "Ambiguous archived declaration"):
+            history.statement_index([row, row])
+        old = history.statement_index([row])
+        self.assertEqual(history.classify(None, "lean/data.lean", row), "unknown")
+        self.assertEqual(history.classify(old, "lean/other.lean", row), "added")
+        self.assertEqual(history.classify(old, "lean/data.lean", {**row, "axioms": []}), "changed")
+        self.assertFalse(old)
+
+    def test_links_and_unsafe_markup(self):
+        self.assertNotIn("</script>", view.embedded({"data": "</script><script>bad()"}))
+        for bad in [
+            '<a href="missing.html">a</a>',
+            '<a href="#missing">a</a>',
+            '<a href="javascript:foo()">a</a>',
+            '<p id="x"></p><p id="x"></p>',
+        ]:
+            with self.assertRaises(ValueError):
+                build.check_pages({"index.html": bad})
+        with self.assertRaisesRegex(ValueError, "Unresolved blob"):
+            build.verify_pins({f"{data.REPO}/blob/{'0' * 40}/missing.lean"})
+        with self.assertRaisesRegex(ValueError, "differs from the current Git object|Unresolved blob"):
+            build.verify_pins({f"{data.REPO}/blob/{data.ARCHIVE_REF}/lean/formalization.yaml"})
+        with self.assertRaisesRegex(ValueError, "Missing source location"):
+            build.check_pages({"reader.html": '<a href="reader.html?file=absent.lean#L12">file</a>'})
+
+    def test_ambiguous_source_location(self):
+        path = "lean/p064-exact-cover4/OriginalCover4.lean"
+        with self.assertRaises(ValueError):
+            data.locate("CubeCover4.unknown", path)
+        with (
+            patch("atlas.data.source_lines", return_value=([], {"dup": [1, 4]})),
+            self.assertRaises(ValueError),
+        ):
+            data.locate("Example.dup", path)
+
+    def test_publication_stays_inside_its_build_directory(self):
+        with TemporaryDirectory() as tmp:
+            text = Path(tmp) / "important.md"
+            text.write_text("keep")
+            with self.assertRaises(ValueError):
+                build.write({"index.html": "sample"}, tmp)
+            self.assertEqual(text.read_text(), "keep")
+            for bad in ("../important.md", "/important.md", str(text), "a/./b/", "C:important.md", "x\\y"):
+                with self.assertRaisesRegex(ValueError, "Unsafe build path"):
+                    build.write({bad: "unsafe"}, Path(tmp) / "site")
+            self.assertEqual(text.read_text(), "keep")
+        for target in (data.ROOT, data.HERE, data.ROOT / "lean" / "test", data.ROOT / ".git"):
+            with self.assertRaises(ValueError):
+                build.write({"index.html": "sample"}, target)
+        for bad in ("../outside", "absent.md"):
+            with self.assertRaises(ValueError):
+                data.checked(bad)
+
+    def test_invalid_witness_and_ambiguous_citation(self):
+        with self.assertRaises(ValueError):
+            cube.intersection([0, 0, 0, 0, 0])
+        with self.assertRaises(ValueError):
+            data.bibliography(["abc"], [{"id": "https://x/abc"}, {"id": "https://y/abc"}])
+        with self.assertRaises(ValueError):
+            data.bibliography(["abc"], [{"id": "javascript:abc"}])
+
+
+if __name__ == "__main__":
+    unittest.main()

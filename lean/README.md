@@ -23,6 +23,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 
 | Group relative to `lean/` | Lean | Research notes |
 | --- | --- | --- |
+| [`p022-heisenberg-finite-ultraproduct`](p022-heisenberg-finite-ultraproduct/) | 4.35.0 | [Heisenberg rational group finite-ultraproduct obstruction](../lean/p022-heisenberg-finite-ultraproduct/README.md) |
 | [`erdos934-abelian`](erdos934-abelian/) | 4.35.0 | [Abelian Cayley extrema for Erdős #934](../preprints/erdos934-abelian/README.md) |
 | [`lovasz-deletion-matchings`](lovasz-deletion-matchings/) | 4.35.0 | [Vertex-deletion perfect matchings](../preprints/lovasz-deletion-matchings/README.md) |
 | [`wang-wu-ore-trees`](wang-wu-ore-trees/) | 4.37.0-rc1 | [Prescribed odd-degree spanning trees](../preprints/wang-wu-ore-trees/README.md) |
@@ -58,6 +59,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p036-rank5-squarezero/q0-native-435`](p036-rank5-squarezero/q0-native-435/) | 4.35.0 | [Monogenic rank-five square-zero ideal subclass](../preprints/p036-rank5-squarezero/README.md) |
 | [`p037-projective-orbit-termination`](p037-projective-orbit-termination/) | 4.35.0 | [Projective orbit termination in the F15 algebra](../lean/p037-projective-orbit-termination/README.md) |
 | [`p042-sl23-diameter`](p042-sl23-diameter/) | 4.35.0 | [Exact symmetric generating diameter of SL(2,F3)](../lean/p042-sl23-diameter/README.md) |
+| [`p105-aou-regularity`](p105-aou-regularity/) | 4.35.0 | [Standard Archimedean order unitization and KB regularity](../lean/p105-aou-regularity/README.md) |
 | [`first-nonzero-half-code`](first-nonzero-half-code/) | 4.35.0 | [First-nonzero half coding of integer row pairs](../preprints/first-nonzero-half-code/README.md) |
 | [`p064-exact-cover4`](p064-exact-cover4/) | 4.38.0-rc2 | [Exact covers of the real four-cube](../preprints/p064-exact-cover4/README.md) |
 | [`p020-matchcount`](p020-matchcount/) | 4.38.0-rc2 | [Matching-count comparison depths](../preprints/p020-matchcount/README.md) |
@@ -65,6 +67,12 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p077-pfree-without-integers`](p077-pfree-without-integers/) | 4.38.0-rc2 | [Literal P-free comparison without integers](../preprints/p077-pfree-without-integers/README.md) |
 
 ## Source-only projects
+
+### [Heisenberg rational group finite-ultraproduct obstruction](../lean/p022-heisenberg-finite-ultraproduct/README.md)
+
+H(Q) is not elementarily equivalent to an ultraproduct of arbitrary finite groups; literal first-order group sentence and Los. Limited first block of Q6.1, not a general characterization. The native upper-unitriangular Heisenberg group H(Q) is not elementarily equivalent in the actual first-order group language to any ultraproduct of finite arbitrary groups. The separating sentence uses a definable injective but non-surjective square map on the restricted rational squares; finite subtype pigeonhole and native Los theorem establish the contradiction. Finite H(F3) and square witness controls are actual. This is a limited first block of Fazyl and Markhabatov Question6.1, not a full H(K), pseudo-minimax or finitely generated center characterization. Malcev 1960 interpretation and Alvir et al. Lemma2.3 are prior; no priority claimed for standard techniques.
+
+[`P022.not_ultraproduct_finite`](../lean/p022-heisenberg-finite-ultraproduct/P022SquareSentence.lean#L137)
 
 ### [Two-torsion forbidden-sum matching proximity](../lean/p111-forbidden-sum-matching/README.md)
 
@@ -107,5 +115,11 @@ Original F15 projective orbit over any field, nonzero parameters: termination if
 Over inverse-closed generating sets of the 24-element group SL(2, F₃), the largest word diameter is four. The result is for this fixed group. It gives an extremal example without classifying all maximizers.
 
 [`SL23Research.worst_symmetric_diameter_exact`](../lean/p042-sl23-diameter/P042SL23Terminal.lean#L98)
+
+### [Standard Archimedean order unitization and KB regularity](../lean/p105-aou-regularity/README.md)
+
+Explicit standard AOU gauge; for the stated Banach lattice structure KB iff sequential regularity, implies arbitrary directed-net and antitone-infimum-zero convergence. No full Problem7.3. For a complete normed additive commutative lattice group with solid norm and ordered addition, the explicit relation and gauge give the order-unit interval gauge, and correspond to standard Archimedean unitization of real Banach lattices with their standard real scalar structure. KB iff convergence of increasing upper-order-bounded sequences. KB implies convergence of arbitrary nonempty directed increasing upper-bounded nets and gauge convergence to zero for decreasing infimum-zero nets. Actual positive cone distance, interval gauge and real scalar controls. Prior van Dobben de Bruyn construction and Gluck regularity/Levi sequence-net equivalence credited. No order continuity implies KB claim, full JB classification, unitization universal-property construction, or complete Cevik Problem7.3 solution.
+
+[`P105.standard_regular_seq_iff_KB`](../lean/p105-aou-regularity/P105UnitizationRegular.lean#L142)
 
 For a new check, record the workflow run, group, commit and whether it reused compiled dependencies. See [verification limits](../README.md#verification) and [upstream terms](../NOTICE.md).

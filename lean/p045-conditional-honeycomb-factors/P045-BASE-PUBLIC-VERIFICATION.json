@@ -1,0 +1,55 @@
+{
+  "scope": "Under explicit finite side-count, area and per-cell lower-bound assumptions, two rational factors 99743/100000 and 1247/1250 bound the total perimeter proxy; the second needs A6<=9w/8. First strictly exceeds the Wang radical factor. Synthetic sample validates finite scalar hypotheses, not geometric realizability.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+  },
+  "source_archive_sha256": "184033e707254b4f4baece96c71b484a9b980e751d52fc00c01fedd012ec43b7",
+  "full_archive_sha256": "325e7c86cba4b29bfac2084259e8489b2c01ad58055e56c21a251a53660e4088",
+  "original_receipt_sha256": "50debbd466478798d5f70e0e2f6cfb4e6edf6f442e9bd8cea5e8cf4996d087fe",
+  "original_scope_sha256": "c951c0643b32467444d259f573d8fb719213b1dea70e02e6f00a6ff54ddae70c",
+  "accepted_sources": [
+    {
+      "module": "P045MixedScalar",
+      "source_sha256": "ead5c54bb3af880e618143dd807591f714b8aa97e37b2fec8d985993324758c2"
+    },
+    {
+      "module": "P045AreaPairs",
+      "source_sha256": "0c90a3718f2e0877008ebbd5385260550d132270742fab1b690a08f46c69c8f2"
+    },
+    {
+      "module": "P045FiniteFactor",
+      "source_sha256": "c409ebaf4307c627e0c58535d9bd35216c44da779bab8f0142e4652a6856f9ac"
+    },
+    {
+      "module": "IndependentP045Audit",
+      "source_sha256": "77e017164d2edc8f92d8452a13b64ffc9ec61eecc93067ee2bfaa1fb62679b16"
+    },
+    {
+      "module": "IndependentP045Fresh",
+      "source_sha256": "e050054a82e505ddebaa00e76740158b287863b51aab364b222a560e0262b8ec"
+    }
+  ],
+  "accepted_module_count": 5,
+  "total_axiom_reports": 22,
+  "fresh_axiom_reports": 6,
+  "unique_catalogued_declarations": 19,
+  "prior_reused_source_object_members": 0,
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "negative_controls": [
+    {
+      "status": "rejected_exit1_no_object",
+      "log_sha256": "a0de8e1fe8a7c8cea18c97f1bf02873205954a9ad318984d372cf66107b9bb31"
+    }
+  ],
+  "fresh_log_sha256": "90e822cf886080d9043f6782c96e702abee93bf69d9e7f0f26baa2b919e2c71f",
+  "terminal_declarations": [
+    "P045.factor0_strictly_improves_wang",
+    "P045.finite_factor0",
+    "P045.finite_factor1"
+  ],
+  "public_clean_replay": "not-established"
+}

@@ -461,6 +461,23 @@ sources:
     small orders and specified arities. Main CSP Question1 remains outside scope.
   relationship: adapts
   author_endorsement: not-contacted
+- title: Systems of higher homotopies and Koszul homomorphisms
+  authors:
+  - Dorian Kalir
+  - Kory Pollicove
+  - Ryan Watson
+  id: https://arxiv.org/abs/2612.39843v1
+  location: Definition5.1.3 and Q5.3.9. Finite conditional radical-matrix obligations and signed coefficient-test identities
+    only; whole original question open.
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: The honeycomb inequality for regular polygonal norms
+  authors:
+  - Shanshan Wang
+  id: https://arxiv.org/abs/2612.40015v1
+  location: Theorem8.1 and Question1. Explicit conditional finite scalar refinements; no native geometry.
+  relationship: adapts
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -11038,6 +11055,674 @@ status:
   - declaration: P113Ternary.seven_trade_distinct
     file: p113-indexed-subword-spectra/P113GlobalThreeSeven.lean
     axioms: []
+    sorry_count: 0
+  - declaration: P032.exact_injective
+    file: p032-radical-matrix-signed-words/P032RadicalRank.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.exact_surjective
+    file: p032-radical-matrix-signed-words/P032RadicalRank.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.exact_rank_recurrence
+    file: p032-radical-matrix-signed-words/P032RadicalRank.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.strict_rank_bound
+    file: p032-radical-matrix-signed-words/P032RadicalRank.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.strict_gap_impossible
+    file: p032-radical-matrix-signed-words/P032RadicalRank.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.unit_exact
+    file: p032-radical-matrix-signed-words/P032RadicalRankAudit.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.unit_gap_control
+    file: p032-radical-matrix-signed-words/P032RadicalRankAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.nonexact_zero_control
+    file: p032-radical-matrix-signed-words/P032RadicalRankAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.matrixDiff_toSlice
+    file: p032-radical-matrix-signed-words/P032RadicalMatrix.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.exactMatrix_iff
+    file: p032-radical-matrix-signed-words/P032RadicalMatrix.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.matrix_rank_recurrence
+    file: p032-radical-matrix-signed-words/P032RadicalMatrix.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.matrix_strict_rank_bound
+    file: p032-radical-matrix-signed-words/P032RadicalMatrix.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.unitMatrix_exact
+    file: p032-radical-matrix-signed-words/P032FreshAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.unitMatrix_no_gap
+    file: p032-radical-matrix-signed-words/P032FreshAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.splitReduced_injective
+    file: p032-radical-matrix-signed-words/P032RadicalResolution.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.splitReduced_surjective
+    file: p032-radical-matrix-signed-words/P032RadicalResolution.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.splitMatrix_exact
+    file: p032-radical-matrix-signed-words/P032RadicalResolution.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.splitMatrix_square_zero
+    file: p032-radical-matrix-signed-words/P032RadicalResolution.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.radicalProject_surjective
+    file: p032-radical-matrix-signed-words/P032RadicalQuotient.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.augmentReduced_injective
+    file: p032-radical-matrix-signed-words/P032RadicalQuotient.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.augmentation_exact
+    file: p032-radical-matrix-signed-words/P032RadicalQuotient.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.exact_first_positive
+    file: p032-radical-matrix-signed-words/P032RadicalQuotient.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.ResolutionAudit.projection_not_injective
+    file: p032-radical-matrix-signed-words/P032ResolutionAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.Shuffle.contraction_leibniz
+    file: p032-radical-matrix-signed-words/P032SignedShuffle.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.Shuffle.coeff_length
+    file: p032-radical-matrix-signed-words/P032SignedShuffle.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.Shuffle.terminal_closed
+    file: p032-radical-matrix-signed-words/P032SignedShuffle.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.Shuffle.odd_self_cancel
+    file: p032-radical-matrix-signed-words/P032SignedShuffle.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.Shuffle.empty_prefix_negative
+    file: p032-radical-matrix-signed-words/P032WeightedDynkin.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.Shuffle.poly_prefix_identity
+    file: p032-radical-matrix-signed-words/P032WeightedDynkin.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.Shuffle.poly_prefix_kernel
+    file: p032-radical-matrix-signed-words/P032WeightedDynkin.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.Shuffle.eval_bracketPrefix
+    file: p032-radical-matrix-signed-words/P032WeightedDynkin.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: P032.Shuffle.dynkin_last_zero
+    file: p032-radical-matrix-signed-words/P032WeightedDynkin.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.Shuffle.dynkin_prefix_kernel
+    file: p032-radical-matrix-signed-words/P032WeightedDynkin.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: P032.Shuffle.dynkin_odd_square
+    file: p032-radical-matrix-signed-words/P032WeightedDynkin.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: P032.Shuffle.dynkin_repeated_nonzero
+    file: p032-radical-matrix-signed-words/P032DynkinWitness.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.Shuffle.dynkin_repeated_discarded
+    file: p032-radical-matrix-signed-words/P032DynkinWitness.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.WordAudit.signed_square_control
+    file: p032-radical-matrix-signed-words/P032WordAudit.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.Shuffle.unshuffle_eval_cons
+    file: p032-radical-matrix-signed-words/P032SignedUnshuffle.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: P032.Shuffle.unshuffle_support_length
+    file: p032-radical-matrix-signed-words/P032SignedUnshuffle.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.Shuffle.unshuffle_letter
+    file: p032-radical-matrix-signed-words/P032SignedUnshuffle.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.Shuffle.unshuffle_odd_square
+    file: p032-radical-matrix-signed-words/P032SignedUnshuffle.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.Shuffle.unshuffle_two
+    file: p032-radical-matrix-signed-words/P032SignedUnshuffle.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.Shuffle.antiConv_positive
+    file: p032-radical-matrix-signed-words/P032WordConvolution.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.Shuffle.weightedConv_dynkin
+    file: p032-radical-matrix-signed-words/P032WordConvolution.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.ConvolutionAudit.empty_unit_control
+    file: p032-radical-matrix-signed-words/P032ConvolutionAudit.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: P032.ConvolutionAudit.repeated_mixed_control
+    file: p032-radical-matrix-signed-words/P032ConvolutionAudit.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P032.ConvolutionAudit.weighted_odd_control
+    file: p032-radical-matrix-signed-words/P032ConvolutionAudit.lean
+    axioms:
+    - propext
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.half_ratio_mono
+    file: p045-conditional-honeycomb-factors/P045MixedScalar.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.weighted_half_bound
+    file: p045-conditional-honeycomb-factors/P045MixedScalar.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.factor0_mixed
+    file: p045-conditional-honeycomb-factors/P045MixedScalar.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.factor1_mixed
+    file: p045-conditional-honeycomb-factors/P045MixedScalar.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.factor0_strictly_improves_wang
+    file: p045-conditional-honeycomb-factors/P045MixedScalar.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.dropped_half_cap_negative
+    file: p045-conditional-honeycomb-factors/P045MixedScalar.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.tight_mix_lower
+    file: p045-conditional-honeycomb-factors/P045AreaPairs.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.triangle_pair_bound
+    file: p045-conditional-honeycomb-factors/P045AreaPairs.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.ordinary_pair_bound
+    file: p045-conditional-honeycomb-factors/P045AreaPairs.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.all_side_pairs_factor0
+    file: p045-conditional-honeycomb-factors/P045FiniteFactor.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.all_side_pairs_factor1
+    file: p045-conditional-honeycomb-factors/P045FiniteFactor.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.affine_from_pairs
+    file: p045-conditional-honeycomb-factors/P045FiniteFactor.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.finite_factor0
+    file: p045-conditional-honeycomb-factors/P045FiniteFactor.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.finite_factor1
+    file: p045-conditional-honeycomb-factors/P045FiniteFactor.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.sampleAreas
+    file: p045-conditional-honeycomb-factors/IndependentP045Audit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.sample_factor1
+    file: p045-conditional-honeycomb-factors/IndependentP045Audit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045Fresh.finite0_actual
+    file: p045-conditional-honeycomb-factors/IndependentP045Fresh.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045Fresh.finite1_actual
+    file: p045-conditional-honeycomb-factors/IndependentP045Fresh.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045Fresh.old_comparison_exact
+    file: p045-conditional-honeycomb-factors/IndependentP045Fresh.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.exactA_eq
+    file: p045-conditional-honeycomb-factors/P045ExactFactors.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.exactB_eq
+    file: p045-conditional-honeycomb-factors/P045ExactFactors.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.exactB_lt_998
+    file: p045-conditional-honeycomb-factors/P045ExactFactors.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.exactA_mixed
+    file: p045-conditional-honeycomb-factors/P045ExactFactors.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.exactB_mixed
+    file: p045-conditional-honeycomb-factors/P045ExactFactors.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.finite_exactA
+    file: p045-conditional-honeycomb-factors/P045ExactFactors.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.finite_exactB
+    file: p045-conditional-honeycomb-factors/P045ExactFactors.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.extremalA_valid
+    file: p045-conditional-honeycomb-factors/P045ScalarSharpness.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.extremalA_equality
+    file: p045-conditional-honeycomb-factors/P045ScalarSharpness.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.extremalB_equality
+    file: p045-conditional-honeycomb-factors/P045ScalarSharpness.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.extremalA_factor_iff
+    file: p045-conditional-honeycomb-factors/P045ScalarSharpness.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.extremalB_factor_iff
+    file: p045-conditional-honeycomb-factors/P045ScalarSharpness.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.exactA_greatest
+    file: p045-conditional-honeycomb-factors/P045ScalarSharpness.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.exactB_greatest
+    file: p045-conditional-honeycomb-factors/P045ScalarSharpness.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.largerA_rejected
+    file: p045-conditional-honeycomb-factors/P045ScalarSharpness.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.largerB_rejected
+    file: p045-conditional-honeycomb-factors/P045ScalarSharpness.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045SharpFresh.prior0_le_exact
+    file: p045-conditional-honeycomb-factors/IndependentP045SharpFresh.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045SharpFresh.prior1_le_exact
+    file: p045-conditional-honeycomb-factors/IndependentP045SharpFresh.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045SharpFresh.original_factor_strict
+    file: p045-conditional-honeycomb-factors/IndependentP045SharpFresh.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045SharpFresh.cap_missing_at_extremalA
+    file: p045-conditional-honeycomb-factors/IndependentP045SharpFresh.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045SharpFresh.exactA_negative
+    file: p045-conditional-honeycomb-factors/IndependentP045SharpFresh.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045SharpFresh.exactB_negative
+    file: p045-conditional-honeycomb-factors/IndependentP045SharpFresh.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.size_lower_of_accounting
+    file: p045-conditional-honeycomb-factors/P045WangMeanRate.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.sides_upper_of_accounting
+    file: p045-conditional-honeycomb-factors/P045WangMeanRate.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.mean_rate_from_sum
+    file: p045-conditional-honeycomb-factors/P045WangMeanRate.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.mean_rate_from_accounting
+    file: p045-conditional-honeycomb-factors/P045WangMeanRate.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.eventual_lower_of_rate
+    file: p045-conditional-honeycomb-factors/P045WangMeanRate.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.eventual_accounting_lower
+    file: p045-conditional-honeycomb-factors/P045WangMeanRate.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.factor0_original_epsilon
+    file: p045-conditional-honeycomb-factors/P045WangMeanRate.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045.factor1_original_epsilon
+    file: p045-conditional-honeycomb-factors/P045WangMeanRate.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045MeanFresh.positive_accounting_control
+    file: p045-conditional-honeycomb-factors/IndependentP045WangMeanRateFresh.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045MeanFresh.missing_positive_count_control
+    file: p045-conditional-honeycomb-factors/IndependentP045WangMeanRateFresh.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045MeanFresh.missing_slack_control
+    file: p045-conditional-honeycomb-factors/IndependentP045WangMeanRateFresh.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P045MeanFresh.simple_rate_consumer
+    file: p045-conditional-honeycomb-factors/IndependentP045WangMeanRateFresh.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
     sorry_count: 0
 review:
   status: agent-reviewed

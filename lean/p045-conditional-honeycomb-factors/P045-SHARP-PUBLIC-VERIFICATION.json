@@ -1,0 +1,48 @@
+{
+  "scope": "Under the explicit finite numerical side/area hypotheses, exact abstract admissible factors A=(sqrt(3)+2)/sqrt(14) and B=(2sqrt(3)+2)/sqrt(30), B requires A6<=9w/8. IsGreatest proofs for the abstract Type0 finite factor predicates; E=0 numerical witnesses at (4,8) and (4,7,7), reject any greater factor. Prior Petty equality implies these particular profiles are not geometric realizations; no geometric sharpness or unconditional tiling theorem.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+  },
+  "source_archive_sha256": "e3b04ce1fd075eeb3a6f8b6581dc722e9c11916031001c778e2dd06c7eaafb98",
+  "full_archive_sha256": "dcd5ffe6587e70f3c2d7aa57ed391308315b6779c12d558369448410dd82cd52",
+  "original_receipt_sha256": "23fd5ca890d5730dd70293f796960cf0312aee693e527a96a6808b3fd6511c54",
+  "original_scope_sha256": "118bb3ca4deeb7f84727ccc461a7d32aedf452c18072b94bf2faa505b4618390",
+  "accepted_sources": [
+    {
+      "module": "P045ExactFactors",
+      "source_sha256": "6305e1b18cd9dd53b3058198fd2707343ea54eaa1ed5127045e07d4ceede33a2"
+    },
+    {
+      "module": "P045ScalarSharpness",
+      "source_sha256": "5003bf4fac30aee385a22cee7ac3472878592c2304dabdfd2f60b57c94b62161"
+    },
+    {
+      "module": "IndependentP045SharpFresh",
+      "source_sha256": "8c3eb5dff435288f06f65f8bf6d51305992c05fde67f0dbbcfb8333148c54dad"
+    }
+  ],
+  "accepted_module_count": 3,
+  "total_axiom_reports": 26,
+  "fresh_axiom_reports": 10,
+  "unique_catalogued_declarations": 22,
+  "prior_reused_source_object_members": 10,
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "negative_controls": [
+    {
+      "status": "rejected_exit1_no_object",
+      "log_sha256": "9c33f2017f9552b91f4a4935b6f437c801964302a7ad687bea618554a79d148e"
+    }
+  ],
+  "fresh_log_sha256": "acecfca6da24d3b2ce7dd4a7e91c851ffc1e7034084fcf58b54048ac133b82d0",
+  "terminal_declarations": [
+    "P045.finite_exactA",
+    "P045.finite_exactB",
+    "P045.exactA_greatest",
+    "P045.exactB_greatest"
+  ],
+  "public_clean_replay": "not-established"
+}

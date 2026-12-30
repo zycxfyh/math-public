@@ -1,0 +1,44 @@
+{
+  "scope": "Conditional finite numerical Wang Eq1.4 accounting bounds with positive radius and growth: mean>=L-L*C/((Omega/2)*R), eventual lower L-epsilon for every epsilon>0. Explicit rational factor0 and factor1 consumers. No native actual tiling/geometry, topology, real Filter.liminf theorem, or sharp geometric bound.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+  },
+  "source_archive_sha256": "3da9146f22ef77f651c3387f1bcb2a9f6e5c8ffaf92830e840eec0256052d928",
+  "full_archive_sha256": "1715e635b0a9d8124023d4e81ab32750be4311277e08d76ae45c498998398b0d",
+  "original_receipt_sha256": "583ad6c3857c2c2e19f08d466c27215eed8c95d833d993afba657e42e328a47f",
+  "original_scope_sha256": "b443f3cb3f85685ef1374b0c89680407e375b2e31543947ca58ab2add64778cf",
+  "accepted_sources": [
+    {
+      "module": "P045WangMeanRate",
+      "source_sha256": "e938787dba432db17107d38f30d069f93ffaa817f4dc6448eb1342d2d39cf481"
+    },
+    {
+      "module": "IndependentP045WangMeanRateFresh",
+      "source_sha256": "63c71bcdcbd29b0391023d975bfc3b86ad3b87962bcdf072dc20ab816842d544"
+    }
+  ],
+  "accepted_module_count": 2,
+  "total_axiom_reports": 14,
+  "fresh_axiom_reports": 6,
+  "unique_catalogued_declarations": 12,
+  "prior_reused_source_object_members": 10,
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "negative_controls": [
+    {
+      "status": "rejected_exit1_no_object",
+      "log_sha256": "27c8041926d9cee48bb757095ad0f398c494a9f548bd84fe8284001e6be6ffcc"
+    }
+  ],
+  "fresh_log_sha256": "3c538bc18e8e14ff75b94a37e3ae35d2db8f25bb1a12395989ce16edabdf5122",
+  "terminal_declarations": [
+    "P045.mean_rate_from_accounting",
+    "P045.eventual_lower_of_rate",
+    "P045.factor0_original_epsilon",
+    "P045.factor1_original_epsilon"
+  ],
+  "public_clean_replay": "not-established"
+}

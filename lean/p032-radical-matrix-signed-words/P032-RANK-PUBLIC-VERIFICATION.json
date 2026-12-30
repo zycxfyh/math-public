@@ -1,0 +1,50 @@
+{
+  "scope": "Conditional necessary rank filter in actual square-zero-extension radical-entry free coordinate matrices: exact adjacent positive levels imply p=e*q, and current exactness with injective residue J and strict reduced factorization implies v<=e*w. No actual full A-infinity resolution, strict Koszul presentation or rational counterexample.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+  },
+  "source_archive_sha256": "1ca4f3795e0d5824f378b16508e6a719114db28fa263e41fa83746fbe54c1199",
+  "full_archive_sha256": "68bda1840d00202bcb84679ed167a6e205696bfb54e4c05d156dc73b66829257",
+  "original_receipt_sha256": "b08f873b436cc57473d5bcd43d8f40d47ca8c9ad9cbde6787c483a1bd95bc8db",
+  "original_scope_sha256": "e409fa7254e9a7c7995153051b7716bc2174e1adf262534b39fa262ad1ebe033",
+  "accepted_sources": [
+    {
+      "module": "P032RadicalRank",
+      "source_sha256": "47a7561d7e33f440bf9b99c38661416f855fed005d674b1d0575fe35b95cd3fe"
+    },
+    {
+      "module": "P032RadicalRankAudit",
+      "source_sha256": "e3245a462d6a952411e2d51b4c74fbb6d77c71633ce258efb5aef4b056a7d3e9"
+    },
+    {
+      "module": "P032RadicalMatrix",
+      "source_sha256": "a56dc6e28fc78e2b6d44cbeac7e12eded7aca97a050e0a043792b234fbc695f9"
+    },
+    {
+      "module": "P032FreshAudit",
+      "source_sha256": "307ca9ae7bb0ea7fec72772b6403d350e68bc415a7d9948156def1a06ad9e84a"
+    }
+  ],
+  "accepted_module_count": 4,
+  "total_axiom_reports": 22,
+  "fresh_axiom_reports": 10,
+  "unique_catalogued_declarations": 14,
+  "prior_reused_source_object_members": 0,
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "negative_controls": [
+    {
+      "status": "rejected_exit1_no_object",
+      "log_sha256": "74c45322f50bf2dfda7af046d57711f8ca017eb217b9c3af95da36de35dd2cbf"
+    }
+  ],
+  "fresh_log_sha256": "b8416b70f07d77ce52c0692cfa57aa1c71c8753f54162f5777121aff24a0e8e8",
+  "terminal_declarations": [
+    "P032.matrix_rank_recurrence",
+    "P032.matrix_strict_rank_bound"
+  ],
+  "public_clean_replay": "not-established"
+}

@@ -1,0 +1,49 @@
+{
+  "scope": "Explicit finite split-coordinate exactness and d^2=0 over any field including zero ranks. Scalar-plus-tail projection is a surjective ring homomorphism; kernel augmentation and first positive exactness, with concrete noninjectivity. Not bundled infinite ChainComplex or quotient universal property.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+  },
+  "source_archive_sha256": "7d8e9906d28a38b64be71b413bfc11b8e296e5ad9a42e71027bec33a2e06a230",
+  "full_archive_sha256": "5e06ea5c0224ec6a8f36631f074f6b67804ab605fecbd77810d6bcf04c87d6c9",
+  "original_receipt_sha256": "a3d5054ccb1dd4576bbcb8657348c1ad39e4cd49bf0e3183bfc5d31f34995a9f",
+  "original_scope_sha256": "6f2fbe471874f54dfc5fb6f8ee315d2a761a11e9d696e013547141832ec7939d",
+  "accepted_sources": [
+    {
+      "module": "P032RadicalResolution",
+      "source_sha256": "89983ec8feab6f2da2e424350985fc510acb93ca3fabb89b132a7685647e7a39"
+    },
+    {
+      "module": "P032RadicalQuotient",
+      "source_sha256": "68b44ce35a2706ca293aa48521b6cfd2617bc014c232bf15d51cc96467c6a88b"
+    },
+    {
+      "module": "P032ResolutionAudit",
+      "source_sha256": "1cfd3fbb0939bb958a0e701d8591a87ffe0fc29be44fb458c7dff3099e8dd885"
+    }
+  ],
+  "accepted_module_count": 3,
+  "total_axiom_reports": 14,
+  "fresh_axiom_reports": 6,
+  "unique_catalogued_declarations": 9,
+  "prior_reused_source_object_members": 4,
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "negative_controls": [
+    {
+      "status": "rejected_exit1_no_object",
+      "log_sha256": "01419b69c388f0b3a5bbb7009b6f5862c8d8906b4087c3b861955815905fccf4"
+    }
+  ],
+  "fresh_log_sha256": "93a089893fd39d93e240a1f4da6a67d4e4ade67bc4f478767d05cf107a8f63bd",
+  "terminal_declarations": [
+    "P032.splitMatrix_exact",
+    "P032.splitMatrix_square_zero",
+    "P032.radicalProject_surjective",
+    "P032.augmentation_exact",
+    "P032.exact_first_positive"
+  ],
+  "public_clean_replay": "not-established"
+}

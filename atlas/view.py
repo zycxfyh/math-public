@@ -9,6 +9,8 @@ from urllib.parse import quote
 from .data import PAGES, REPO
 
 DISCIPLINES = {
+    "03": "数理逻辑与基础",
+    "46": "泛函分析",
     "05": "组合数学与图论",
     "06": "序、格与有序结构",
     "11": "数论",

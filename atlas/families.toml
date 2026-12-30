@@ -280,3 +280,21 @@ limit = "Actual low-row union/intersection compression preserves degree and inci
 limit_zh = "既有压缩和反转归于原文，不声称线性森林分解反转、精确森林边数或完整线性树荫数猜想。"
 lead = "P060.original_compressed_bound"
 sources = ["2612.40224v1"]
+
+[p022-heisenberg-finite-ultraproduct]
+zh = "有理 Heisenberg 群的有限超积障碍"
+summary = "H(Q) is not elementarily equivalent to an ultraproduct of arbitrary finite groups; literal first-order group sentence and Los. Limited first block of Q6.1, not a general characterization."
+summary_zh = "实际一阶群语言下，有理 Heisenberg 群不与任意有限群的超积初等等价。"
+limit = "The native upper-unitriangular Heisenberg group H(Q) is not elementarily equivalent in the actual first-order group language to any ultraproduct of finite arbitrary groups. The separating sentence uses a definable injective but non-surjective square map on the restricted rational squares; finite subtype pigeonhole and native Los theorem establish the contradiction. Finite H(F3) and square witness controls are actual. This is a limited first block of Fazyl and Markhabatov Question6.1, not a full H(K), pseudo-minimax or finitely generated center characterization. Malcev 1960 interpretation and Alvir et al. Lemma2.3 are prior; no priority claimed for standard techniques."
+limit_zh = "仅原问题6.1第一部分的有限群障碍；不声称一般 H(K) 或 pseudo-minimax 分类。"
+lead = "P022.not_ultraproduct_finite"
+sources = ["2612.41135v1", "2006.11805v2"]
+
+[p105-aou-regularity]
+zh = "标准阿基米德序单位化与 KB 正则性"
+summary = "Explicit standard AOU gauge; for the stated Banach lattice structure KB iff sequential regularity, implies arbitrary directed-net and antitone-infimum-zero convergence. No full Problem7.3."
+summary_zh = "明确序单位化与 gauge；指定 Banach 格的 KB 当且仅当递增序列正则，并推出相应有向网收敛。"
+limit = "For a complete normed additive commutative lattice group with solid norm and ordered addition, the explicit relation and gauge give the order-unit interval gauge, and correspond to standard Archimedean unitization of real Banach lattices with their standard real scalar structure. KB iff convergence of increasing upper-order-bounded sequences. KB implies convergence of arbitrary nonempty directed increasing upper-bounded nets and gauge convergence to zero for decreasing infimum-zero nets. Actual positive cone distance, interval gauge and real scalar controls. Prior van Dobben de Bruyn construction and Gluck regularity/Levi sequence-net equivalence credited. No order continuity implies KB claim, full JB classification, unitization universal-property construction, or complete Cevik Problem7.3 solution."
+limit_zh = "不是一般序连续推出 KB、完整 JB 分类或原问题7.3全解；现有构造与 Levi 结论注明先行。"
+lead = "P105.standard_regular_seq_iff_KB"
+sources = ["2612.38015v1", "2204.13688v2", "2409.19768v1"]

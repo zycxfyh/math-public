@@ -1,0 +1,54 @@
+{
+  "scope": "The native upper-unitriangular Heisenberg group H(Q) is not elementarily equivalent in the actual first-order group language to any ultraproduct of finite arbitrary groups. The separating sentence uses a definable injective but non-surjective square map on the restricted rational squares; finite subtype pigeonhole and native Los theorem establish the contradiction. Finite H(F3) and square witness controls are actual. This is a limited first block of Fazyl and Markhabatov Question6.1, not a full H(K), pseudo-minimax or finitely generated center characterization. Malcev 1960 interpretation and Alvir et al. Lemma2.3 are prior; no priority claimed for standard techniques.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+  },
+  "source_archive_sha256": "0453618b5770a4a3166de590caadb42d4663f249103e0dbf95d1faef46654535",
+  "full_archive_sha256": "9587dfe834113a4b68cd995e38d0d36cff5005af40fb5b05479ceaacd3079729",
+  "original_receipt_sha256": "e3b4bcecadd48f28e2a51a157101cda6a5e892c36fe073a571709bb12bd0d0c0",
+  "original_scope_sha256": "78abfc8545e319e17caa67d66aa505b67d2837dffcfe9bc73f8305920809abd5",
+  "accepted_sources": [
+    {
+      "module": "P022HeisenbergCore",
+      "source_sha256": "84b7a83f753a9dfd040a971ab1182cd01e84a6b7c4b57db34e12e09123ce704c"
+    },
+    {
+      "module": "P022HeisenbergInterpret",
+      "source_sha256": "e9d7be51949e319f8704e0084a83013b212e93bd1803b23330dae0ad7cce08dd"
+    },
+    {
+      "module": "P022SquareObstruction",
+      "source_sha256": "171c155c3ca3f89be6492cc351cf0a333f7e31707ce7d858fed77090f04a642c"
+    },
+    {
+      "module": "P022SquareSentence",
+      "source_sha256": "6872e69139a2f924a52b31539278dbbc9e35f633bed297a542dab54a5203eebd"
+    },
+    {
+      "module": "P022SquareAudit",
+      "source_sha256": "468da1880a676a662e8a13dc60e6f540c80bb10e6333b5a5ee15bb8a7c8f0dfa"
+    },
+    {
+      "module": "P022FreshAudit",
+      "source_sha256": "f37b3b1f7b48fe30be183cc5fc957a09d27b0783aec46cf49991f4f14b9d1f4a"
+    }
+  ],
+  "accepted_module_count": 6,
+  "fresh_axiom_reports": 13,
+  "total_axiom_reports": 33,
+  "unique_catalogued_declarations": 14,
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "negative_control": {
+    "status": "rejected_exit1_no_object",
+    "log_sha256": "fa0acc58d226b2c38e3e3fb15b44ff92a3b53179cee031614643ed577bc1d550"
+  },
+  "fresh_log_sha256": "50b7e77da9b5139761c7837eb298838582dd9478fa69742e9d9c9f9845180816",
+  "terminal_declarations": [
+    "P022.not_ultraproduct_finite"
+  ],
+  "public_clean_replay": "not-established"
+}

@@ -409,6 +409,50 @@ sources:
     classical equivalence.
   relationship: background
   author_endorsement: not-contacted
+- title: Pseudo-minimax and pseudo-finitely generated abelian groups
+  authors:
+  - Zhebey G. Fazyl
+  - Nurlan D. Markhabatov
+  id: https://arxiv.org/abs/2612.41135v1
+  location: Question 6.1; limited finite-group ultraproduct obstruction over H(Q).
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Interpreting a field in its Heisenberg group
+  authors:
+  - Rachael Alvir
+  - Wesley Calvert
+  - Grant Goodman
+  - Valentina Harizanov
+  - Julia Knight
+  - Andrey Morozov
+  - Russell Miller
+  - Alexandra Soskova
+  - Rose Weisshaar
+  id: https://arxiv.org/abs/2006.11805v2
+  location: Lemma 2.3; earlier Malcev interpretation and field construction.
+  relationship: background
+  author_endorsement: not-contacted
+- title: 'Nets in vector metric spaces: the iterated limit axiom, order continuity and net completions'
+  authors:
+  - Cüneyt Çevik
+  id: https://arxiv.org/abs/2612.38015v1
+  location: Problem 7.3; explicit standard AOU Banach lattice regularity only.
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: The Archimedean order unitization of seminormed ordered vector spaces
+  authors:
+  - Josse van Dobben de Bruyn
+  id: https://arxiv.org/abs/2204.13688v2
+  location: Definition 3.1; prior Archimedean unitization.
+  relationship: background
+  author_endorsement: not-contacted
+- title: Increasing sequences in ordered Banach spaces -- new theorems and open problems
+  authors:
+  - Jochen Glück
+  id: https://arxiv.org/abs/2409.19768v1
+  location: Theorem 2.1; prior sequence-net regularity/Levi.
+  relationship: background
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -10263,6 +10307,205 @@ status:
     sorry_count: 0
   - declaration: P074.k33Actual_zero_modular
     file: p074-claw-seed-bound/P074IntegerAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P022.Heisenberg.center_coordinates
+    file: p022-heisenberg-finite-ultraproduct/P022HeisenbergCore.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: P022.Heisenberg.class_two
+    file: p022-heisenberg-finite-ultraproduct/P022HeisenbergCore.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: P022.Heisenberg.scaled_central_add
+    file: p022-heisenberg-finite-ultraproduct/P022HeisenbergInterpret.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P022.Heisenberg.scaled_central_product
+    file: p022-heisenberg-finite-ultraproduct/P022HeisenbergInterpret.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P022.finite_no_witness
+    file: p022-heisenberg-finite-ultraproduct/P022SquareObstruction.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P022.Heisenberg.rational_witness
+    file: p022-heisenberg-finite-ultraproduct/P022SquareObstruction.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P022.witnessSentence_realize
+    file: p022-heisenberg-finite-ultraproduct/P022SquareSentence.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P022.rational_realizes
+    file: p022-heisenberg-finite-ultraproduct/P022SquareSentence.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P022.finite_not_realizes
+    file: p022-heisenberg-finite-ultraproduct/P022SquareSentence.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P022.not_ultraproduct_finite
+    file: p022-heisenberg-finite-ultraproduct/P022SquareSentence.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P022.Heisenberg.f3_square_graph_control
+    file: p022-heisenberg-finite-ultraproduct/P022SquareAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P022.Heisenberg.f3_nononto_clause_false
+    file: p022-heisenberg-finite-ultraproduct/P022SquareAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P022.Heisenberg.f3_sentence_false
+    file: p022-heisenberg-finite-ultraproduct/P022SquareAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P022.Heisenberg.rat_no_square_two
+    file: p022-heisenberg-finite-ultraproduct/P022SquareObstruction.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P105.cauchy_of_all_chain_convergent
+    file: p105-aou-regularity/P105CorrectionNet.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P105.almost_antitone_seq
+    file: p105-aou-regularity/P105CorrectionSeq.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P105.almost_antitone_net
+    file: p105-aou-regularity/P105CorrectionNet.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P105.unit_interval_iff
+    file: p105-aou-regularity/P105UnitizationOrder.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P105.gauge_bounds
+    file: p105-aou-regularity/P105UnitizationOrder.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P105.nearest_positive
+    file: p105-aou-regularity/P105UnitizationOrder.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P105.regular_antitone_lower
+    file: p105-aou-regularity/P105UnitizationRegular.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P105.regular_monotone_upper
+    file: p105-aou-regularity/P105UnitizationRegular.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P105.standard_regular_seq_iff_KB
+    file: p105-aou-regularity/P105UnitizationRegular.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P105.regular_antitone
+    file: p105-aou-regularity/P105UnitizationRegular.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P105.order_continuous
+    file: p105-aou-regularity/P105UnitizationRegular.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P105.regular_seq_iff_KB
+    file: p105-aou-regularity/P105UnitizationRegular.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P105.scalar_regular_example
+    file: p105-aou-regularity/P105UnitizationAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P105.unitization_not_product_order
+    file: p105-aou-regularity/P105UnitizationAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P105.exact_gauge_control
+    file: p105-aou-regularity/P105UnitizationAudit.lean
     axioms:
     - propext
     - Classical.choice

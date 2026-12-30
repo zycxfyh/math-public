@@ -1,0 +1,51 @@
+{
+  "scope": "For a complete normed additive commutative lattice group with solid norm and ordered addition, the explicit relation and gauge give the order-unit interval gauge, and correspond to standard Archimedean unitization of real Banach lattices with their standard real scalar structure. KB iff convergence of increasing upper-order-bounded sequences. KB implies convergence of arbitrary nonempty directed increasing upper-bounded nets and gauge convergence to zero for decreasing infimum-zero nets. Actual positive cone distance, interval gauge and real scalar controls. Prior van Dobben de Bruyn construction and Gluck regularity/Levi sequence-net equivalence credited. No order continuity implies KB claim, full JB classification, unitization universal-property construction, or complete Cevik Problem7.3 solution.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "source_archive_sha256": "8ec591ce877431307087a6bb677e5a5bbebb235922a1cb3581c6da05acf3e67d",
+  "full_archive_sha256": "4f7740781779c30fe9bcd8bea6aed4cb3e47b2b3610e086346aa32c51dac9c57",
+  "original_receipt_sha256": "48ea742dae0611b7022dfc02c6de624b4400c0a30ab2baa8b644b50fe610d9f5",
+  "original_scope_sha256": "e4a67e93d86f1166597d786dd209fedca5a36367923e0d9640a05fe9b678d5d0",
+  "accepted_sources": [
+    {
+      "module": "P105CorrectionSeq",
+      "source_sha256": "cc3a62055f1c0815583e4f542b194256fec2d77116900ca091e503d4dfd070d1"
+    },
+    {
+      "module": "P105CorrectionNet",
+      "source_sha256": "8bff2eb2206a0289fd5c66b3b60a99aa57e884022c43130d88b34df5bcc6cb86"
+    },
+    {
+      "module": "P105UnitizationOrder",
+      "source_sha256": "159971a7d4dbadacb9c15860837fdec14752fc9f6244f880e0ccbbb7e54228a8"
+    },
+    {
+      "module": "P105UnitizationRegular",
+      "source_sha256": "df1cbb61c298256a6836b04b0c5637d1a53f69ec123559b52c2fe98521c31170"
+    },
+    {
+      "module": "P105UnitizationAudit",
+      "source_sha256": "4dded08693ecb8738214078a3592ff53f4af21da52f132096aa69be114e00709"
+    }
+  ],
+  "accepted_module_count": 5,
+  "fresh_axiom_reports": 15,
+  "total_axiom_reports": 15,
+  "unique_catalogued_declarations": 15,
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "negative_control": {
+    "status": "rejected_exit1_no_object",
+    "log_sha256": "7719a6a0dc477a7b0bd67410cb9511829269613a3904d31a75b1009724a00c52"
+  },
+  "fresh_log_sha256": "a38a11ad61f6fd0afc4daece91c5ef6173dcdddeb2b7d62c98be98caee899412",
+  "terminal_declarations": [
+    "P105.standard_regular_seq_iff_KB",
+    "P105.regular_monotone_upper",
+    "P105.regular_antitone"
+  ],
+  "public_clean_replay": "not-established"
+}

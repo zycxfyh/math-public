@@ -2,13 +2,19 @@
 
 [Collection](README.md) · [Short reading guide](preprints/README.md) · [Lean groups](lean/README.md) · [Search and experiments](atlas/README.md) · [Citation history](history.md)
 
-**Jump by MSC** · [05 Combinatorics](#05---combinatorics-and-graph-theory) · [06 Order](#06---order-lattices-and-ordered-structures) · [11 Number theory](#11---number-theory) · [13 Commutative algebra](#13---commutative-algebra) · [17 Nonassociative algebra](#17---nonassociative-algebra) · [20 Group theory](#20---group-theory) · [51 Geometry](#51---geometry-and-metric-spaces) · [52 Discrete geometry](#52---discrete-geometry) · [68 Algorithms](#68---computer-science-and-algorithms) · [91 Games](#91---game-theory)
+**Jump by MSC** · [03 Logic](#03---mathematical-logic-and-foundations) · [05 Combinatorics](#05---combinatorics-and-graph-theory) · [06 Order](#06---order-lattices-and-ordered-structures) · [11 Number theory](#11---number-theory) · [13 Commutative algebra](#13---commutative-algebra) · [17 Nonassociative algebra](#17---nonassociative-algebra) · [20 Group theory](#20---group-theory) · [46 Functional analysis](#46---functional-analysis) · [51 Geometry](#51---geometry-and-metric-spaces) · [52 Discrete geometry](#52---discrete-geometry) · [68 Algorithms](#68---computer-science-and-algorithms) · [91 Games](#91---game-theory)
 
 Select a result title for the original question, attribution and qualifications. Where available, the PDF links open the latest versions. Source-only entries link directly to their Lean projects. The last column points to the proof or verification records for each scope.
 
-This snapshot contains 30 research families, 22 distinct research manuscripts and 4 technical notes (26 document identities), with 63 primary PDF versions. The 4 notes document existing proofs; neither notes nor successive versions count as new research manuscripts.
+This snapshot contains 32 research families, 22 distinct research manuscripts and 4 technical notes (26 document identities), with 63 primary PDF versions. The 4 notes document existing proofs; neither notes nor successive versions count as new research manuscripts.
 
-The primary codes below are editorial subject assignments using [MSC2020](https://msc2020.org/MSC_2020.pdf), not journal classifications or research-quality ratings. Where a family has independent manuscripts, their separate codes are identified. Original claims, attribution, and replay limits are recorded in the linked entries. The proposed arXiv categories are editorial suggestions, not submissions. Contributions and methods are non-exclusive descriptive tags; the primary labels are only a navigation aid. Certificate generation/search does not add a proof oracle. The counts of catalogued declarations below are the actual zero-sorry, standard-axiom or subset records in [formalization.yaml](lean/formalization.yaml) (1420 in total, including 55 restored historical declaration records); they are not proof of broader unformalized claims or a guarantee of fresh public or third-party replay.
+The primary codes below are editorial subject assignments using [MSC2020](https://msc2020.org/MSC_2020.pdf), not journal classifications or research-quality ratings. Where a family has independent manuscripts, their separate codes are identified. Original claims, attribution, and replay limits are recorded in the linked entries. The proposed arXiv categories are editorial suggestions, not submissions. Contributions and methods are non-exclusive descriptive tags; the primary labels are only a navigation aid. Certificate generation/search does not add a proof oracle. The counts of catalogued declarations below are the actual zero-sorry, standard-axiom or subset records in [formalization.yaml](lean/formalization.yaml) (1449 in total, including 55 restored historical declaration records); they are not proof of broader unformalized claims or a guarantee of fresh public or third-party replay.
+
+## 03 - Mathematical logic and foundations
+
+| Result | Subject, contribution, method, verification | Scope | Proof and replay |
+|---|---|---|---|
+| [Heisenberg rational group finite-ultraproduct obstruction](lean/p022-heisenberg-finite-ultraproduct/README.md)<br>Source only | 03C60 ; 03C20<br>arXiv (proposed): math.LO<br>progress/refinement, exact characterization<br>deductive structural<br>Lean: 14 standard-only, zero-sorry declarations | H(Q) is not elementarily equivalent to an ultraproduct of arbitrary finite groups; literal first-order group sentence and Los. Limited first block of Q6.1, not a general characterization. | [Native terminal](lean/p022-heisenberg-finite-ultraproduct/P022SquareSentence.lean) / [Qualification](lean/p022-heisenberg-finite-ultraproduct/P022-PUBLIC-VERIFICATION.json) |
 
 ## 05 - Combinatorics and graph theory
 
@@ -64,6 +70,12 @@ The primary codes below are editorial subject assignments using [MSC2020](https:
 | Result | Subject, contribution, method, verification | Scope | Proof and replay |
 |---|---|---|---|
 | [Exact symmetric generating diameter of SL(2,F3)](lean/p042-sl23-diameter/README.md)<br>Source only | 20D60 ; 05C25<br>arXiv (proposed): math.GR<br>exact characterization<br>finite certificate, deductive structural<br>Lean: 52 standard-only, zero-sorry declarations | Fixed native group, inverse-closed generating sets (identity optional), exact worst diameter4, actual -I missing radius3. Not general Babai or all finite simple groups, no priority claim. | [Terminal](lean/p042-sl23-diameter/P042SL23Terminal.lean) / [Qualification](lean/p042-sl23-diameter/P042-PUBLIC-VERIFICATION.json) |
+
+## 46 - Functional analysis
+
+| Result | Subject, contribution, method, verification | Scope | Proof and replay |
+|---|---|---|---|
+| [Standard Archimedean order unitization and KB regularity](lean/p105-aou-regularity/README.md)<br>Source only | 46B42 ; 46B40, 46A40<br>arXiv (proposed): math.FA<br>progress/refinement, exact characterization<br>deductive structural<br>Lean: 15 standard-only, zero-sorry declarations | Explicit standard AOU gauge; for the stated Banach lattice structure KB iff sequential regularity, implies arbitrary directed-net and antitone-infimum-zero convergence. No full Problem7.3. | [Native terminal](lean/p105-aou-regularity/P105UnitizationRegular.lean) / [Qualification](lean/p105-aou-regularity/P105-PUBLIC-VERIFICATION.json) |
 
 ## 51 - Geometry and metric spaces
 

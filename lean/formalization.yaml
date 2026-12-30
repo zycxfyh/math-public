@@ -364,7 +364,7 @@ sources:
   authors:
   - Hongli Liao
   id: https://arxiv.org/abs/2612.40510v1
-  location: "Section 4.2 Theorem 4.1 first half; exact native K6 structural seed only, not flow theorem."
+  location: "Section 4.2 Theorem 4.1: historical exact K6 seed and subsequent exact original all-boundary ZMod3 connectivity at sufficient order55. Section 2.1 Lemma 2.1: classical Tutte ordinary integer/modular equivalence."
   relationship: adapts
   author_endorsement: not-contacted
 - title: Far-apart Erdos-Posa Property of Tree Minors
@@ -398,14 +398,6 @@ sources:
   location: Chen, Folz and Shan, arXiv:2612.40224v1, Lemmas 2.4 and 2.5; Exact compression preserves actual cut incidence;
     sharp terminal incidence cover cost sum min(i,s) and a max-degree-two incident bound. Prior compression/reversal credited;
     no full linear arboricity claim.
-  relationship: adapts
-  author_endorsement: not-contacted
-- title: Forbidden pairs for Z3-connectivity in graphs
-  authors:
-  - Hongli Liao
-  id: https://arxiv.org/abs/2612.40510v1
-  location: Section 4.2 Theorem4.1; improved sufficient order55 and exact original group connectivity. Section2.1 Lemma2.1
-    Tutte ordinary equivalence.
   relationship: adapts
   author_endorsement: not-contacted
 - title: Forbidden pairs for nowhere-zero 3-flows in 2-edge-connected graphs

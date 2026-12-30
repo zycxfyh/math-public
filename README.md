@@ -54,6 +54,10 @@ This connected construction is a supplemental example checked in the browser.
 
 [Try dropping a different condition](https://zycxfyh.github.io/math-public/clique.html?drop=claw) · [See all four experiments](https://zycxfyh.github.io/math-public/experiments.html)
 
+**Take a question to class.** Choose **Save PNG** in any experiment.
+The card shows your diagram and a QR code. Scan it to reopen the same
+settings and try a different case.
+
 ## Start with a question
 
 | Question | Result | Source |

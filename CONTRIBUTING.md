@@ -84,6 +84,10 @@ breaks, diagrams and links before copying the reviewed PDFs to
 These are snapshot editions with pinned footers. Readers can always print
 the current version from the built site.
 
+Run `node atlas/tests/preview.mjs` after building to render the 1280 × 640
+link preview under `_print/`. The diagram uses an actual 38-vertex Cayley
+graph. Review its labels before replacing [the static preview](atlas/figures/preview.png).
+
 ## Publishing the reader
 
 The [Atlas workflow](.github/workflows/atlas.yml) builds and tests an offline

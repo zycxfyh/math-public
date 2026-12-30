@@ -12,7 +12,7 @@ const built = JSON.parse(fs.readFileSync(new URL('catalog.json', directory), 'ut
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
   '.svg': 'image/svg+xml', '.json': 'application/json', '.bib': 'text/plain', '.csv': 'text/csv',
   '.txt': 'text/plain', '.pdf': 'application/pdf', '.yaml': 'application/yaml',
-  '.xml': 'application/xml', '.atom': 'application/atom+xml' };
+  '.xml': 'application/xml', '.atom': 'application/atom+xml', '.png': 'image/png' };
 const assets = new Map(fs.readdirSync(directory, { recursive: true, withFileTypes: false })
   .filter(name => Object.hasOwn(mime, extname(name)))
   .map(name => ['/math-public/' + name.split(sep).join('/'), new URL(name.split(sep).join('/'), directory)]));

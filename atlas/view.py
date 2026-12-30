@@ -204,6 +204,12 @@ class Site:
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canonical}">
+<meta property="og:site_name" content="Proof Atlas">
+<meta property="og:image" content="{PAGES}preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="{t("Proof Atlas, with a 38-vertex Cayley graph with 114 edges", "Proof Atlas 和一张具有 38 个顶点、114 条边的 Cayley 图")}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" hreflang="en" href="{english}">
 <link rel="alternate" hreflang="zh-Hans" href="{chinese}">
@@ -717,9 +723,8 @@ python -B -m atlas check</code></pre>
                 "引用后续成果请指明论文版本和证明提交，并注明原始数学来源。",
             )
         }</p>
-<div class="links">{self.resource("CITATION.cff", "CITATION.cff")}{
-            self.resource("NOTICE.md", t("Rights", "许可"))
-        }</div></section>
+<div class="links">{self.resource("CITATION.cff", "CITATION.cff")}
+<a href="NOTICE.txt">{t("Current credits & rights", "当前署名与许可")}</a></div></section>
 <section><h2>{t("Recorded axiom sets", "已记录公理集")}</h2>
 <table><thead><tr><th>{t("Set", "集合")}</th><th>{t("Count", "条数")}</th></tr></thead><tbody>{
             axioms

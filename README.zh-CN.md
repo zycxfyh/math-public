@@ -39,6 +39,8 @@
 
 [换一条条件试试](https://zycxfyh.github.io/math-public/clique.zh.html?drop=claw) · [打开全部四项实验](https://zycxfyh.github.io/math-public/experiments.zh.html)
 
+**把问题带到课堂上。** 在任一实验里点击“保存图卡”。图上有当前结果和二维码，同学扫码后可以沿用你的参数，再改一个条件试试。
+
 ## 从一个问题读起
 
 | 问题 | 结论 | 源码 |

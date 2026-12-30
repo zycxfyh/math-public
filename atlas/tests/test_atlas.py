@@ -110,6 +110,10 @@ class PublishedCatalogue(unittest.TestCase):
                 self.assertNotIn('src="https:', html)
 
     def test_canonical_pages_and_atom_discovery(self):
+        png = self.files["preview.png"]
+        self.assertTrue(png.startswith(b"\x89PNG\r\n\x1a\n"))
+        self.assertEqual([int.from_bytes(png[i : i + 4], "big") for i in (16, 20)], [1280, 640])
+        self.assertLess(len(png), 1_000_000)
         urls = set()
         for file, html in self.files.items():
             if not file.endswith(".html"):
@@ -117,6 +121,7 @@ class PublishedCatalogue(unittest.TestCase):
             url = data.PAGES + ("" if file == "index.html" else file)
             urls.add(url)
             self.assertIn(f'<link rel="canonical" href="{url}">', html)
+            self.assertIn(f'<meta property="og:image" content="{data.PAGES}preview.png">', html)
             stem = file.removesuffix(".html").removesuffix(".zh")
             for lang, suffix in (("en", ".html"), ("zh-Hans", ".zh.html")):
                 alt = data.PAGES + ("" if stem + suffix == "index.html" else stem + suffix)
@@ -179,6 +184,8 @@ class PublishedCatalogue(unittest.TestCase):
             self.assertIn(f["lead"], page)
 
     def test_qr_assets_match_upstream_release(self):
+        self.assertEqual(self.files["NOTICE.txt"], (data.ROOT / "NOTICE.md").read_bytes())
+        self.assertIn(b"licenses/qrcode-generator-MIT.txt", self.files["NOTICE.txt"])
         for name, digest in {
             "vendor/qrcode.js": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c",
             "licenses/qrcode-generator-MIT.txt": "3a850fa5f08101db6f40676c2786e10bd2cd5fff7b12ffdf1e0c434d4e49d90c",

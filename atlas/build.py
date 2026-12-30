@@ -48,6 +48,7 @@ def render(data):
                 path = version["pdf"]
                 files[path] = (ROOT / path).read_bytes()
     files["NOTICE.txt"] = (ROOT / "NOTICE.md").read_bytes()
+    files["preview.png"] = (HERE / "figures/preview.png").read_bytes()
     files["vendor/qrcode.js"] = (HERE / "static/vendor/qrcode.js").read_bytes()
     files["formalization.yaml"] = (ROOT / "lean/formalization.yaml").read_bytes()
     for path in (ROOT / "licenses").glob("*.txt"):

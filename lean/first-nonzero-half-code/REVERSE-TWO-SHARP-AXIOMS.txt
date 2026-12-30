@@ -1,0 +1,17 @@
+HLHalf.ReverseTwoLocal.zero_neighbors: propext, Classical.choice, Quot.sound
+HLHalf.ReverseTwoLocal.axes_common: propext, Classical.choice, Quot.sound
+HLHalf.ReverseTwoLocal.plus_neighbors: propext, Classical.choice, Quot.sound
+HLHalf.ReverseTwoLocal.minus_neighbors: propext, Classical.choice, Quot.sound
+HLHalf.ReverseTwoLocal.diagonals_common: propext, Classical.choice, Quot.sound
+HLHalf.ReverseTwoLocal.source_three: propext, Classical.choice, Quot.sound
+HLHalf.ReverseTwoLocal.two_class_collision: propext
+HLHalf.ReverseTwoLocal.forbidden_diagonals: propext, Classical.choice, Quot.sound
+HLHalf.ReverseTwoLocal.no_adjacent_orbit_bijection: propext, Classical.choice, Quot.sound
+HLHalf.ReverseTwoLower.restrict_pair_orbit: propext, Quot.sound
+HLHalf.ReverseTwoLower.inverse_bound_at_least_four: propext, Classical.choice, Quot.sound
+HLHalf.ReverseTwoLower.sharp_inverse_constant_two: propext, Classical.choice, Quot.sound
+HLHalf.ReverseTwoLowerAudit.orthant_inj: propext, Quot.sound
+HLHalf.ReverseTwoLowerAudit.orthant_edges: propext, Quot.sound
+HLHalf.ReverseTwoLowerAudit.orthant_misses_negative_diagonal: propext, Quot.sound
+HLHalf.ReverseTwoLowerAudit.common_axis_control: (none)
+HLHalf.ReverseTwoLowerAudit.distinct_diagonal_control: (none)

@@ -7536,6 +7536,265 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: HLHalf.ReverseWalk.walk_delta
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseWalk.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.ReverseWalk.delta_walk
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseWalk.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.ReverseWalk.level_anchor
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseWalk.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.ReverseWalk.anchor_delta
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseWalk.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.ReverseCode.encode_decode_reverse
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseCode.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseCode.decode_encode_reverse
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseCode.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.ReverseCode.encode_reverse_eq_iff
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseCode.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.ReverseMetric.delta_dist
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseMetric.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseMetric.decode_reverse_distance
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseMetric.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseMetric.cols_rows_dist_le
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseMetric.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseOriginal.reverseNat_sums
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+  - declaration: HLHalf.ReverseOriginal.reverseNat_right
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseOriginal.reverseNat_orbit
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseOriginal.reverseNat_onto
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseOriginal.reverseCoding
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseOriginal.reverseCoding_reverse
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseTwo.head_two_formula
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwo.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseTwo.decode_two_dist
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwo.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseTwo.reverseCoding_two
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwo.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseTwo.reverseCoding_no_forward
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwo.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseAudit.two_bound_attained_control
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseAudit.lean
+    sorry_count: 0
+    axioms: []
+  - declaration: HLHalf.ReverseAudit.three_bound_four_fails_for_this_map
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseAudit.lean
+    sorry_count: 0
+    axioms: []
+  - declaration: HLHalf.ReverseAudit.omitted_boundary_collision
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseAudit.lean
+    sorry_count: 0
+    axioms: []
+  - declaration: HLHalf.ReverseAudit.actual_boundary_separates
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseAudit.lean
+    sorry_count: 0
+    axioms: []
+  - declaration: HLHalf.ReverseAudit.odd_parity_control
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseAudit.lean
+    sorry_count: 0
+    axioms: []
+  - declaration: HLHalf.ReverseTwoLocal.zero_neighbors
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwoLocal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseTwoLocal.axes_common
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwoLocal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseTwoLocal.plus_neighbors
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwoLocal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseTwoLocal.minus_neighbors
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwoLocal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseTwoLocal.diagonals_common
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwoLocal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseTwoLocal.source_three
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwoLocal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseTwoLocal.two_class_collision
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwoLocal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+  - declaration: HLHalf.ReverseTwoLocal.forbidden_diagonals
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwoLocal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseTwoLocal.no_adjacent_orbit_bijection
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwoLocal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseTwoLower.restrict_pair_orbit
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwoLower.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.ReverseTwoLower.inverse_bound_at_least_four
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwoLower.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseTwoLower.sharp_inverse_constant_two
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwoLower.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HLHalf.ReverseTwoLowerAudit.orthant_inj
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwoLowerAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.ReverseTwoLowerAudit.orthant_edges
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwoLowerAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.ReverseTwoLowerAudit.orthant_misses_negative_diagonal
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwoLowerAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: HLHalf.ReverseTwoLowerAudit.common_axis_control
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwoLowerAudit.lean
+    sorry_count: 0
+    axioms: []
+  - declaration: HLHalf.ReverseTwoLowerAudit.distinct_diagonal_control
+    file: first-nonzero-half-code/reverse-sharp-435/HLHalfReverseTwoLowerAudit.lean
+    sorry_count: 0
+    axioms: []
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

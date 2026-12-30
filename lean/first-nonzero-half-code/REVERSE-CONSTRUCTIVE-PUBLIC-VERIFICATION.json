@@ -1,0 +1,467 @@
+{
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "scope": "There is a different actual fixed-length Coding n preserving column sums, exact simultaneous whole-row exchange fibers and onto all fixed-length Int^n x Nat^n outputs, with integer reverse quotient-L1 comparison factor 8 for all n and factor 4 in n=2 for this particular encoder. No finite nonnegative integer forward bound for this map at n>=2, using the earlier original two-sided obstruction. The concrete n=3 example requires at least 6 for this map, not all encoders. No real constant or arbitrary metric claim.",
+  "source_archive_sha256": "8d7c6c9a572e8ede7b0aed8b208b57680371f22773040d86d19535dccbc8b39c",
+  "full_archive_sha256": "5c3ad8b3832caccf5aa11cfcffa3545c91f718664bb955a6ac989a7cf0445697",
+  "original_receipt_sha256": "c65cbff01584571e322c4e71618d1ae1299eba3f5b7176a92cf83f4f393e9c0c",
+  "original_verification_sha256": "81604a0c0032f7323a0c669e8b5d9696b44f4de2ec7bc7d7ac41dcc78e992604",
+  "source_manifest_sha256": "73cf2c36aa7d14bd7c669923a6a77c5a6b757a6a7dbaa442dc008acad27af446",
+  "full_manifest_sha256": "12072148caa3290e0a1377ff1aa10ec664ae925f572cbc322ccd4f457379968d",
+  "accepted": [
+    {
+      "module": "HLHalfReverseWalk",
+      "source_sha256": "d451948d24a99c415358436299165d21226d640e4e9ba22df3035343c0da2509",
+      "object_sha256": "2a55b7747e340cfb031c8ca8c799f79710fbf5f6ba1c870ddc9cbf55b384f4c7",
+      "log_sha256": "d6c6469741ff172da20b96abf45aef023bd42bd8e5cdbaaa248e6619853c058a",
+      "exit": 0,
+      "wall_s": 1.531,
+      "peak_kib": 1137016
+    },
+    {
+      "module": "HLHalfReverseCode",
+      "source_sha256": "640b67e872d0c09744bf6391c2396f77ce551a0f74c157950d58f02b8155c106",
+      "object_sha256": "1c7afcccf0dd2baf1cd3cec7456f2af77a15eff33692b19a2ee93e856544936d",
+      "log_sha256": "c538686af0c5cbb85d414010b5384b5c9e03e9d1bef294187509ce67283bf60c",
+      "exit": 0,
+      "wall_s": 1.771,
+      "peak_kib": 1146732
+    },
+    {
+      "module": "HLHalfReverseMetric",
+      "source_sha256": "fceb121f116867301bc7b4683cffd9801a6ac8945fde100d2e2ef5ef187c0adb",
+      "object_sha256": "3d9d83fbd2daa0d2b3ce3fb17325dc96430aa684ccf4a6d66b4005990b8f68b6",
+      "log_sha256": "460b1770c953fa0a3116cb0fd2d729c5c75d4c13df685c76f8966ff9b933a2b2",
+      "exit": 0,
+      "wall_s": 2.497,
+      "peak_kib": 1165880
+    },
+    {
+      "module": "HLHalfReverseOriginal",
+      "source_sha256": "38f49038acbb446861b40cb540d1f2070aac008a6115c15155d17cc83473357f",
+      "object_sha256": "e44fef0d9f602cc2a50924a414533ddbd3eb30edc28543643481126dbbf3e623",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0,
+      "wall_s": 1.209,
+      "peak_kib": 1135152
+    },
+    {
+      "module": "HLHalfReverseTwo",
+      "source_sha256": "a18147594717d4ee7d10efdf0f4fb738f8583a88e5d05ffa0f5b23f304c8b2fa",
+      "object_sha256": "b6b5416ef46afb98874a039a1c38f5f985926a74b12787c6585246e5b6443b13",
+      "log_sha256": "109ac77ec4d711f1f573f6e90bdec7faac726580fcd30c3ca44e0d190afce13c",
+      "exit": 0,
+      "wall_s": 4.272,
+      "peak_kib": 2375068
+    },
+    {
+      "module": "HLHalfReverseAudit",
+      "source_sha256": "50a20287806b9fccdd2a2646d01473dbedee43d0d3a8c6ee484b9ed5f89a6c67",
+      "object_sha256": "d3e683e53b4ff39f612e9552b43022359aca8e8e8050a9fac499c85db9e8a50a",
+      "log_sha256": "c42280f362e325cfc5b6c093aa62c04f07e0fbc600f319f2608b434cc238543d",
+      "exit": 0,
+      "wall_s": 2.105,
+      "peak_kib": 2302256
+    }
+  ],
+  "build_order": [
+    "HLHalfReverseWalk",
+    "HLHalfReverseCode",
+    "HLHalfReverseMetric",
+    "HLHalfReverseOriginal",
+    "HLHalfReverseTwo",
+    "HLHalfReverseAudit"
+  ],
+  "build_directory": "reverse-sharp-435",
+  "replay_scope": "Use isolated output directory and existing exact prior Lean objects on LEAN_PATH at the indicated pin. No new dependencies or historical kernel rebuild.",
+  "prior_source_object_pairs": 21,
+  "prior_exact_dependencies": [
+    {
+      "module": "HLHalfResult",
+      "source_sha256": "2be7b76ac6515aa627753f98bf81b10d31b0f24554dde1222ce40bc3242ed5ff",
+      "object_sha256": "af7d5e2c3fe90a3c62c4839314cc1d597841826290d25e5ae530d0ded2895d38",
+      "file": "HLHalfResult.lean"
+    },
+    {
+      "module": "HLHalfInverse",
+      "source_sha256": "65bed4479abec7eedf74c85d8887f32f55bebc0c94e0d7d4747947581b08c95d",
+      "object_sha256": "18ed526966ac700925db95a42b1a4db064b3e8b51d3bb6f76a7cfd588183c2c3",
+      "file": "HLHalfInverse.lean"
+    },
+    {
+      "module": "HLHalfCore",
+      "source_sha256": "fcbc1b893883780b531f4da66906921b2ab157a4f245729b7c830aab5e00e24e",
+      "object_sha256": "e441fd47e6c0586bd8a919335028194980169b62410075cd4e72af3b4fdc7c51",
+      "file": "HLHalfCore.lean"
+    },
+    {
+      "module": "HLHalfCompare",
+      "source_sha256": "bbc1e5593accd775960e3fad317a359a9f275202811645513e0c9592be85ccac",
+      "object_sha256": "6317593999f6b032cee83fee0a919f59eb2d5d53de3fafc81ca0cbed89d9cac9",
+      "file": "HLHalfCompare.lean"
+    },
+    {
+      "module": "HLHalfMetric",
+      "source_sha256": "2d6d74b04c2a1dbfbdeb4a5c0d1b504cbca97b64e1a5005f3f1ca706db726005",
+      "object_sha256": "0d90906f7bc3d7e3e888e56d1895ab2061345f09fcc30b5fc157e6e39868cef4",
+      "file": "HLHalfMetric.lean"
+    },
+    {
+      "module": "HLOrbitFiber",
+      "source_sha256": "b3dec6f65f77b89fa46e0192071a8000174363157fd41b9ca2f235d90a20178a",
+      "object_sha256": "ee2099d4d194151c478aa5c153212340acea2c47c4554145726c377eb909b34c",
+      "file": "HLOrbitFiber.lean"
+    },
+    {
+      "module": "HLOrbitRound",
+      "source_sha256": "26d2cfd5b7df18819dbfd7f89fde1efc73a45755dffd1447313f155896eb55c5",
+      "object_sha256": "2b7c083d9a18f5eaf4ba82c351000de68eedd648f72676ab3d688efbe3324019",
+      "file": "HLOrbitRound.lean"
+    },
+    {
+      "module": "HLOrbitLattice",
+      "source_sha256": "b3dd3a045e5fe037dc592f711bdb577c181591aeb9b9ac6ddeeeb82b9993bcc1",
+      "object_sha256": "23ce195de9bb1bda44caa50cc58b4c54e953700747909e563816ad8ed07ffb64",
+      "file": "HLOrbitLattice.lean"
+    },
+    {
+      "module": "HLOrbitScaled",
+      "source_sha256": "9fb9a8847f704aede4dbef85879a0e3bc785805880cbf0618e95e4b7a3e970b0",
+      "object_sha256": "8de2402d463dcb5870837e2d3614f216369714e84037a39f14372be1d91bf9da",
+      "file": "HLOrbitScaled.lean"
+    },
+    {
+      "module": "HLOrbitPreimage",
+      "source_sha256": "b9d00d093e49f34e4d8f8516f3ce3fc95df522a9add96235bc54409673a31418",
+      "object_sha256": "96ebd404bf3fddc55b0b8fccf1585d9a0fb46f83dad5bcadf43bae8a88a04ae3",
+      "file": "HLOrbitPreimage.lean"
+    },
+    {
+      "module": "HLOrbitCommonLimit",
+      "source_sha256": "50b4fcd8b69e22771a22b6d5c4dca4081662b98c3527f780bc5d0490061c3135",
+      "object_sha256": "318fae01f85f731b8a395a3d52f176e5112614d1df52915cf8557a3bb943781e",
+      "file": "HLOrbitCommonLimit.lean"
+    },
+    {
+      "module": "HLOrbitLimitBounds",
+      "source_sha256": "b565fd5e98bcdcc2faf5c0b40831bd02b0f052cb20fa947e4cbdbcb9810e9e96",
+      "object_sha256": "65aff4a5eb25f01d4de0feb8bdf2b2f0f8707146daf6a76ae478359eb347c5cc",
+      "file": "HLOrbitLimitBounds.lean"
+    },
+    {
+      "module": "HLOrbitTupleLimit",
+      "source_sha256": "d6b149b01b0524a34f8a88704bd81fb75558f95c3a799abf2c4675be63716a25",
+      "object_sha256": "943069d95206ba081df1e11c43a118740c4c216650aee02937623f971c2b4b7e",
+      "file": "HLOrbitTupleLimit.lean"
+    },
+    {
+      "module": "HLOrbitSheets",
+      "source_sha256": "90628f9cf500e0ac0158e81077e6b731af9e54eb0796ee696696fd3b3fa1c99b",
+      "object_sha256": "494f97d6a4e33afcec7fa816701d077f5ac09f7167cc45d12e1183cef88e34ec",
+      "file": "HLOrbitSheets.lean"
+    },
+    {
+      "module": "HLOrbitLimitOnto",
+      "source_sha256": "e5144145aa3a1eeabfd7129d40ef436f8ab23ea2854a11e03e884c1b18efed4b",
+      "object_sha256": "4eec8cc6ea397327adf7aca990f3de2da77075da45eb380a285f0dc76b90d5a4",
+      "file": "HLOrbitLimitOnto.lean"
+    },
+    {
+      "module": "HLOrbitGridLift",
+      "source_sha256": "7c459dc5c219e65e01b1857f46a0e1f7f43892697e54cc4106f3ee717ce4cb6d",
+      "object_sha256": "abcdde1753ef4bd49e42731907fd70733c66ea03b1a4647d46820f744d8498f6",
+      "file": "grid-nogo-435/HLOrbitGridLift.lean"
+    },
+    {
+      "module": "HLOrbitGridNoGo",
+      "source_sha256": "fe4d06a7168fd502df4382827a2c36ece299350e2591d60cd97c8f857b9d4d66",
+      "object_sha256": "5f761b223a3bcea53ebed918e7ebd864ba645693b3327a084cc42b04d649cd33",
+      "file": "grid-nogo-435/HLOrbitGridNoGo.lean"
+    },
+    {
+      "module": "HLOrbitGridAffine",
+      "source_sha256": "702fd26480adeac8900e0648895b8d2b2a19a61eff3f05383e20b8b69084080d",
+      "object_sha256": "d4e30b443d70ba016393bfb23fe2deca2d1053ae3cfaee1138f90cb81cd3f371",
+      "file": "grid-nogo-435/HLOrbitGridAffine.lean"
+    },
+    {
+      "module": "HLOrbitGridOriginal",
+      "source_sha256": "bf14fb657bf83fc225c1dc3508123a42ab125de56450737f20a327943141c197",
+      "object_sha256": "cfc242fd9894fc88c9341804f5ead9c373e1d6685801bb4de95b33e1230c86f7",
+      "file": "grid-nogo-435/HLOrbitGridOriginal.lean"
+    },
+    {
+      "module": "HLHalfForwardState",
+      "source_sha256": "e4ed0b801db7b91edc2b11485b50f9208527514969af95524a6edb0f8046d06f",
+      "object_sha256": "4b7911b32d8ee80d572fe1160aa7b5299cf2fbec3459b131c80c3d3ca159daf3",
+      "file": "forward-sharp-435/HLHalfForwardState.lean"
+    },
+    {
+      "module": "HLHalfForwardCode",
+      "source_sha256": "4d825684eca2d1668c802be5f4747912cf2a0aadc3dd71fe5dfbcefdcbde20ad",
+      "object_sha256": "cac5ea459ddfa84eba7e5ba86fec1363e0d22d527d8bfdf30fb5faf1086a797a",
+      "file": "forward-sharp-435/HLHalfForwardCode.lean"
+    }
+  ],
+  "old_recompiled": 0,
+  "fresh_axiom_reports": 25,
+  "axiom_free_controls": 5,
+  "axioms": [
+    {
+      "declaration": "HLHalf.ReverseWalk.walk_delta",
+      "file": "reverse-sharp-435/HLHalfReverseWalk.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.ReverseWalk.delta_walk",
+      "file": "reverse-sharp-435/HLHalfReverseWalk.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.ReverseWalk.level_anchor",
+      "file": "reverse-sharp-435/HLHalfReverseWalk.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.ReverseWalk.anchor_delta",
+      "file": "reverse-sharp-435/HLHalfReverseWalk.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.ReverseCode.encode_decode_reverse",
+      "file": "reverse-sharp-435/HLHalfReverseCode.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.ReverseCode.decode_encode_reverse",
+      "file": "reverse-sharp-435/HLHalfReverseCode.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.ReverseCode.encode_reverse_eq_iff",
+      "file": "reverse-sharp-435/HLHalfReverseCode.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.ReverseMetric.delta_dist",
+      "file": "reverse-sharp-435/HLHalfReverseMetric.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.ReverseMetric.decode_reverse_distance",
+      "file": "reverse-sharp-435/HLHalfReverseMetric.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.ReverseMetric.cols_rows_dist_le",
+      "file": "reverse-sharp-435/HLHalfReverseMetric.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.ReverseOriginal.reverseNat_sums",
+      "file": "reverse-sharp-435/HLHalfReverseOriginal.lean",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "HLHalf.ReverseOriginal.reverseNat_right",
+      "file": "reverse-sharp-435/HLHalfReverseOriginal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.ReverseOriginal.reverseNat_orbit",
+      "file": "reverse-sharp-435/HLHalfReverseOriginal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.ReverseOriginal.reverseNat_onto",
+      "file": "reverse-sharp-435/HLHalfReverseOriginal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.ReverseOriginal.reverseCoding",
+      "file": "reverse-sharp-435/HLHalfReverseOriginal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.ReverseOriginal.reverseCoding_reverse",
+      "file": "reverse-sharp-435/HLHalfReverseOriginal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.ReverseTwo.head_two_formula",
+      "file": "reverse-sharp-435/HLHalfReverseTwo.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.ReverseTwo.decode_two_dist",
+      "file": "reverse-sharp-435/HLHalfReverseTwo.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.ReverseTwo.reverseCoding_two",
+      "file": "reverse-sharp-435/HLHalfReverseTwo.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.ReverseTwo.reverseCoding_no_forward",
+      "file": "reverse-sharp-435/HLHalfReverseTwo.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "HLHalf.ReverseAudit.two_bound_attained_control",
+      "file": "reverse-sharp-435/HLHalfReverseAudit.lean",
+      "axioms": []
+    },
+    {
+      "declaration": "HLHalf.ReverseAudit.three_bound_four_fails_for_this_map",
+      "file": "reverse-sharp-435/HLHalfReverseAudit.lean",
+      "axioms": []
+    },
+    {
+      "declaration": "HLHalf.ReverseAudit.omitted_boundary_collision",
+      "file": "reverse-sharp-435/HLHalfReverseAudit.lean",
+      "axioms": []
+    },
+    {
+      "declaration": "HLHalf.ReverseAudit.actual_boundary_separates",
+      "file": "reverse-sharp-435/HLHalfReverseAudit.lean",
+      "axioms": []
+    },
+    {
+      "declaration": "HLHalf.ReverseAudit.odd_parity_control",
+      "file": "reverse-sharp-435/HLHalfReverseAudit.lean",
+      "axioms": []
+    }
+  ],
+  "independent_audit_sha256": "c42280f362e325cfc5b6c093aa62c04f07e0fbc600f319f2608b434cc238543d",
+  "controls": "Two-dimensional factor 4 attained for this particular map, n=3 factor 4 fails for this particular map, omitted boundary correction merges distinct outputs, actual correction separates, odd parity.",
+  "negative_guard": {
+    "module": "HLHalfReverseRed",
+    "attempt": "HLHalfReverseRed.attempt1",
+    "exit": 1,
+    "wall_s": 1.611,
+    "sampled_peak_kib": 2288588,
+    "peak_kib": 2288588,
+    "min_available_kib": 9202140,
+    "stop": "",
+    "source_sha256": "3f3c2feef3a3737ad603c4a2bd0e812ec5096a6ff6616c38d5a05ac34a1957a6",
+    "log_sha256": "934d24e0db857591cceb30ac5c28f756ba5e8008cf7295d74194bf39acef5d04",
+    "object_sha256": null
+  },
+  "diagnostic_failures": [
+    {
+      "module": "HLHalfReverseAudit",
+      "source_sha256": "9a31f70ecfcdf4c1477e77939d4146942eeee240921a61d7fa39a8ea8886c3a9",
+      "log_sha256": "e877ba66f11b61cbc5aa0a039ebca2b723728309a996ee46b2fbbc08d0a81856",
+      "exit": 1
+    },
+    {
+      "module": "HLHalfReverseCode",
+      "source_sha256": "adab0350e7516cd217dafb97985bc2382b6791000d61146549a227c035c9476a",
+      "log_sha256": "bf478c795e380c83812ffe8ddd13798bf2b23938bcbd5c16117fb9bb05a3ce2b",
+      "exit": 1
+    },
+    {
+      "module": "HLHalfReverseMetric",
+      "source_sha256": "a083ca515f805414c8c3f3a22915deb8b1bdb596cc766b7f52d43e6e69be61e6",
+      "log_sha256": "d355b8dbbf5175c53ff2a2cd8b14913f45831b9c73b5542fb9cdceb3bdb9b421",
+      "exit": 1
+    },
+    {
+      "module": "HLHalfReverseTwo",
+      "source_sha256": "e1b321d7e9a681719f55fae8678808eb34b8e42fc8ae0a5321babfef9be37bcc",
+      "log_sha256": "56c7cc3e956cee5f09a48d11ddde4d81c987641eaf2c37108e6e7eef103df1ef",
+      "exit": 1
+    },
+    {
+      "module": "HLHalfReverseWalk",
+      "source_sha256": "344feb8012ba8d4671ba62679ee2e3308d4d6b4df3b6f784bbf433e736fbf571",
+      "log_sha256": "29cdd8460108da63eb48c657ba2f17cc83784e492799564362bfbc4d74196ae5",
+      "exit": 1
+    }
+  ],
+  "source_remarks": "Historical UNCOMPILED candidate comments preserved byte-for-byte; accepted scoped native receipt supersedes those comments for these exact source files only.",
+  "terminal": [
+    "HLHalf.ReverseOriginal.reverseCoding",
+    "HLHalf.ReverseOriginal.reverseCoding_reverse",
+    "HLHalf.ReverseTwo.reverseCoding_two",
+    "HLHalf.ReverseTwo.reverseCoding_no_forward",
+    "HLHalf.ReverseAudit.three_bound_four_fails_for_this_map"
+  ],
+  "projection": "Accepted sources and scoped public qualification metadata only; no rejected sources, raw logs, compiled artifacts or private experiment history. No fresh public replay."
+}

@@ -1,0 +1,25 @@
+HLHalf.ReverseWalk.walk_delta: propext, Quot.sound
+HLHalf.ReverseWalk.delta_walk: propext, Quot.sound
+HLHalf.ReverseWalk.level_anchor: propext, Quot.sound
+HLHalf.ReverseWalk.anchor_delta: propext, Quot.sound
+HLHalf.ReverseCode.encode_decode_reverse: propext, Classical.choice, Quot.sound
+HLHalf.ReverseCode.decode_encode_reverse: propext, Quot.sound
+HLHalf.ReverseCode.encode_reverse_eq_iff: propext, Quot.sound
+HLHalf.ReverseMetric.delta_dist: propext, Classical.choice, Quot.sound
+HLHalf.ReverseMetric.decode_reverse_distance: propext, Classical.choice, Quot.sound
+HLHalf.ReverseMetric.cols_rows_dist_le: propext, Classical.choice, Quot.sound
+HLHalf.ReverseOriginal.reverseNat_sums: propext
+HLHalf.ReverseOriginal.reverseNat_right: propext, Classical.choice, Quot.sound
+HLHalf.ReverseOriginal.reverseNat_orbit: propext, Classical.choice, Quot.sound
+HLHalf.ReverseOriginal.reverseNat_onto: propext, Classical.choice, Quot.sound
+HLHalf.ReverseOriginal.reverseCoding: propext, Classical.choice, Quot.sound
+HLHalf.ReverseOriginal.reverseCoding_reverse: propext, Classical.choice, Quot.sound
+HLHalf.ReverseTwo.head_two_formula: propext, Classical.choice, Quot.sound
+HLHalf.ReverseTwo.decode_two_dist: propext, Classical.choice, Quot.sound
+HLHalf.ReverseTwo.reverseCoding_two: propext, Classical.choice, Quot.sound
+HLHalf.ReverseTwo.reverseCoding_no_forward: propext, Classical.choice, Quot.sound
+HLHalf.ReverseAudit.two_bound_attained_control: (none)
+HLHalf.ReverseAudit.three_bound_four_fails_for_this_map: (none)
+HLHalf.ReverseAudit.omitted_boundary_collision: (none)
+HLHalf.ReverseAudit.actual_boundary_separates: (none)
+HLHalf.ReverseAudit.odd_parity_control: (none)

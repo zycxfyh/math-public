@@ -63,6 +63,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`first-nonzero-half-code`](first-nonzero-half-code/) | 4.35.0 | [First-nonzero half coding of integer row pairs](../preprints/first-nonzero-half-code/README.md) |
 | [`p064-exact-cover4`](p064-exact-cover4/) | 4.38.0-rc2 | [Exact covers of the real four-cube](../preprints/p064-exact-cover4/README.md) |
 | [`p020-matchcount`](p020-matchcount/) | 4.38.0-rc2 | [Matching-count comparison depths](../preprints/p020-matchcount/README.md) |
+| [`p113-indexed-subword-spectra`](p113-indexed-subword-spectra/) | 4.35.0 | [Indexed subword spectra and original term symmetry](../lean/p113-indexed-subword-spectra/README.md) |
 | [`hughes-normal65-onset`](hughes-normal65-onset/) | 4.35.0 | [Normal (6,5) finite-deck onset](../preprints/hughes-normal65-onset/README.md) |
 | [`p077-pfree-without-integers`](p077-pfree-without-integers/) | 4.38.0-rc2 | [Literal P-free comparison without integers](../preprints/p077-pfree-without-integers/README.md) |
 
@@ -121,5 +122,11 @@ Over inverse-closed generating sets of the 24-element group SL(2, F₃), the lar
 Explicit standard AOU gauge; for the stated Banach lattice structure KB iff sequential regularity, implies arbitrary directed-net and antitone-infimum-zero convergence. No full Problem7.3. For a complete normed additive commutative lattice group with solid norm and ordered addition, the explicit relation and gauge give the order-unit interval gauge, and correspond to standard Archimedean unitization of real Banach lattices with their standard real scalar structure. KB iff convergence of increasing upper-order-bounded sequences. KB implies convergence of arbitrary nonempty directed increasing upper-bounded nets and gauge convergence to zero for decreasing infimum-zero nets. Actual positive cone distance, interval gauge and real scalar controls. Prior van Dobben de Bruyn construction and Gluck regularity/Levi sequence-net equivalence credited. No order continuity implies KB claim, full JB classification, unitization universal-property construction, or complete Cevik Problem7.3 solution.
 
 [`P105.standard_regular_seq_iff_KB`](../lean/p105-aou-regularity/P105UnitizationRegular.lean#L142)
+
+### [Indexed subword spectra and original term symmetry](../lean/p113-indexed-subword-spectra/README.md)
+
+Exact binary indexed-subword low-order length spectra and divisibility, ternary support parity, and effective original constant-free term arity/modulus symmetry results including the exact order-two spectrum. Third order fails for even arity at least eight and all arity at least fourteen for height at least three; arity seven middle projection succeeds for modulus at least 36. No odd9/11/13 or full CSP Question1/general order spectrum.
+
+[`P113Ternary.original_global_order_two_exact`](../lean/p113-indexed-subword-spectra/P113GlobalTwoExact.lean#L93)
 
 For a new check, record the workflow run, group, commit and whether it reused compiled dependencies. See [verification limits](../README.md#verification) and [upstream terms](../NOTICE.md).

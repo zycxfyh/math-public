@@ -42,7 +42,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p065-bipartite-profile`](p065-bipartite-profile/) | 4.35.0 | [Balanced partitions of bipartite graphs for finite real powers](../preprints/p065-bipartite-profile/README.md) |
 | [`p111-forbidden-sum-matching`](p111-forbidden-sum-matching/) | 4.35.0 | [Two-torsion forbidden-sum matching proximity](../lean/p111-forbidden-sum-matching/README.md) |
 | [`p058-multipartite-paired-paths`](p058-multipartite-paired-paths/) | 4.35.0 | [Prescribed spanning path covers](../lean/p058-multipartite-paired-paths/README.md) |
-| [`p074-claw-seed-bound`](p074-claw-seed-bound/) | 4.35.0 | [Claw-free K6 seed](../lean/p074-claw-seed-bound/README.md) |
+| [`p074-claw-seed-bound`](p074-claw-seed-bound/) | 4.35.0 | [Claw-free forbidden-pair connectivity and flow](../lean/p074-claw-seed-bound/README.md) |
 | [`p088-tree-host-minor-packing`](p088-tree-host-minor-packing/) | 4.35.0 | [Finite tree-host far-apart minor packing](../lean/p088-tree-host-minor-packing/README.md) |
 | [`p060-cut-compression-incidence-cover`](p060-cut-compression-incidence-cover/) | 4.35.0 | [Cut compression and sharp terminal incidence cover cost](../lean/p060-cut-compression-incidence-cover/README.md) |
 | [`nci-height3`](nci-height3/) | 4.35.0 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
@@ -78,11 +78,11 @@ Three inequalities characterize disjoint spanning paths with prescribed pairs of
 
 [`P058.cover_iff`](../lean/p058-multipartite-paired-paths/P058Criterion.lean#L176)
 
-### [Claw-free K6 seed](../lean/p074-claw-seed-bound/README.md)
+### [Claw-free forbidden-pair connectivity and flow](../lean/p074-claw-seed-bound/README.md)
 
-At least 55 vertices and minimum degree three force a six-clique when the graph has no induced claw or induced pair of disjoint triangles. This reproves a structural step of Liao’s argument. Sharpness and the flow theorem remain outside its scope.
+The no-claw/no-induced-2K3 minimum-degree-three graph class has native fixed-orientation all-boundary ZMod3 connectivity and ordinary integer NZ3 at order at least 55, with an exact local degree-three-triangle obstruction-size bound 12. The known Li–Liao truncated tetrahedron at order12 is prior; only local obstruction size is sharp. Universal least sufficient thresholds are in [13,55], not claimed optimal or equal.
 
-[`P074.order_ge55_has_k6`](../lean/p074-claw-seed-bound/P074BoundaryTerminal.lean#L216)
+[`P074.order_ge55_original_z3_connected`](../lean/p074-claw-seed-bound/P074OrientedFlow.lean#L91)
 
 ### [Finite tree-host far-apart minor packing](../lean/p088-tree-host-minor-packing/README.md)
 

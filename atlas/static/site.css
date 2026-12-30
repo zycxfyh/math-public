@@ -93,7 +93,9 @@ footer { margin-top: 90px; padding: 30px 0 46px; border-top: 1px solid var(--rul
 html:lang(zh) .intro h1 { font-size: clamp(3.2rem, 5.5vw, 4.45rem); font-weight: 600; margin-block: 10px }
 .intro p { max-width: 28em; font-size: clamp(1.07rem, 1.46vw, 1.23rem); line-height: 1.6; color: var(--muted) }
 .stats { margin-top: 32px; display: flex; align-items: stretch }
-.stats + .textlink { margin-top: 1.55rem }
+.intro-stories { margin-top: 1.55rem; display: flex; flex-wrap: wrap; gap: .65rem 1.5rem }
+.intro-stories a { min-height: 32px }
+.intro-stories .icon:first-child, .clock-watch .icon { height: 1.45em; width: 1.45em }
 .stats div { display: flex; flex-direction: column-reverse; justify-content: end; padding: 0 clamp(20px, 2.3vw, 34px); border-left: 1px solid var(--rule) }
 .stats div:first-child { padding-left: 0; border: none }
 .stats div:last-child { padding-right: 0 }
@@ -221,6 +223,21 @@ tbody th { font-weight: 400 }
 .change summary, .change ul { margin-top: 15px }
 
 /* Experiments */
+.clock-series { display: grid; grid-template-columns: 42% 1fr; gap: 6%; padding: 34px 0; border-bottom: 1px solid var(--dark-rule); align-items: center }
+.clock-series h2 { margin: .65rem 0 1.2rem; font-size: clamp(1.8rem,3.2vw,2.5rem) }
+.clock-watch { display: block; font-size: .96rem; font-weight: 600 }
+.clock-watch img { width: 100%; height: auto; display: block }
+.clock-watch span { display: flex; gap: .5rem; align-items: center; margin-top: .65rem }
+.clock-series ol { list-style: none; margin: 0; padding: 0 }
+.clock-series li + li { border-top: 1px solid var(--rule) }
+.clock-series li a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .85rem; padding: 1.32rem 0; font: 500 clamp(1.15rem,1.9vw,1.45rem)/1.4 var(--serif); color: var(--ink) }
+.clock-series li a:hover { color: var(--teal) }
+.clock-series li span { font: 600 .83rem var(--mono); color: var(--rust); letter-spacing: .06em }
+.clock-series li .icon { color: var(--teal) }
+@media (max-width: 750px) {
+  .clock-series { grid-template-columns: 1fr; gap: .7rem; padding: 24px 0 12px }
+  .clock-series li a { font-size: 1.14rem; gap: .55rem; padding: 1rem 0 }
+}
 .experiments { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 40px 32px; margin-top: 34px }
 .source-only { font-size:.84rem; color:var(--muted) }
 .clique-panel { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) }

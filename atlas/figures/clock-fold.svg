@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 324" width="1140" height="324" font-family="Georgia,serif" stroke-linejoin="round" stroke-linecap="round">
+<title>A seven-step walk home on each clock. Reflect the second row after step three.</title>
+<defs><linearGradient id="sky" x2="1" y2=".22"><stop stop-color="#0c3442"/><stop offset=".56" stop-color="#081c2c"/><stop offset="1" stop-color="#322835"/></linearGradient></defs>
+<style>
+@media (prefers-reduced-motion:no-preference){
+.swing{animation:fold 4.5s ease-in-out}
+.run{stroke-dasharray:.08 .92;animation:trace 1.6s ease-in-out both}
+.B{animation-delay:2.6s}
+@keyframes fold{0%,28%{transform:scaleY(-1)}69%,100%{transform:scaleY(1)}}
+@keyframes trace{0%{stroke-dashoffset:.08;opacity:0}18%,80%{opacity:1}100%{stroke-dashoffset:-.92;opacity:0}}
+}</style>
+<rect width="1140" height="324" fill="url(#sky)" rx="20"/>
+<g transform="translate(0 162)">
+<path d="M327 -119V119" stroke="#254452" stroke-width="1.4" stroke-dasharray="2 7"/>
+<path d="M391 -119V119" stroke="#254452" stroke-width="1.4" stroke-dasharray="2 7"/>
+<path d="M455 -119V119" stroke="#254452" stroke-width="1.4" stroke-dasharray="2 7"/>
+<path d="M519 -119V119" stroke="#254452" stroke-width="1.4" stroke-dasharray="2 7"/>
+<path d="M583 -119V119" stroke="#254452" stroke-width="1.4" stroke-dasharray="2 7"/>
+<path d="M647 -119V119" stroke="#254452" stroke-width="1.4" stroke-dasharray="2 7"/>
+<path d="M711 -119V119" stroke="#254452" stroke-width="1.4" stroke-dasharray="2 7"/>
+<path d="M775 -119V119" stroke="#254452" stroke-width="1.4" stroke-dasharray="2 7"/>
+<path d="M308 0H830" stroke="#ffda80" stroke-width="2" stroke-dasharray="7 9"/>
+<text x="415" y="-15" fill="#ffda80" font-size="22" text-anchor="middle" font-style="italic">Q = 1</text>
+<text x="327" y="64" fill="#f8f8e9" font-size="22" text-anchor="middle" >0</text>
+<text x="519" y="-21" fill="#f8f8e9" font-size="22" text-anchor="middle" >3</text>
+<text x="775" y="36" fill="#f8f8e9" font-size="22" text-anchor="middle" >7</text>
+<polyline points="327,27 391,54 455,27 519,0" stroke="#f8f8e9" fill="none" stroke-width="5" />
+<circle cx="327" cy="27" r="6" fill="#f8f8e9" stroke="#102837" stroke-width="2"/><circle cx="391" cy="54" r="6" fill="#f8f8e9" stroke="#102837" stroke-width="2"/><circle cx="455" cy="27" r="6" fill="#f8f8e9" stroke="#102837" stroke-width="2"/>
+<path d="M519 0L775 -108V108Z" fill="#efa876" fill-opacity=".045"/>
+<polyline points="519,0 583,-27 647,-54 711,-81 775,-108" stroke="#80ecd0" fill="none" stroke-width="5" />
+<circle cx="583" cy="-27" r="6" fill="#80ecd0" stroke="#102837" stroke-width="2"/><circle cx="647" cy="-54" r="6" fill="#80ecd0" stroke="#102837" stroke-width="2"/><circle cx="711" cy="-81" r="6" fill="#80ecd0" stroke="#102837" stroke-width="2"/><circle cx="775" cy="-108" r="6" fill="#80ecd0" stroke="#102837" stroke-width="2"/>
+<text x="814" y="-98" fill="#80ecd0" font-size="29" text-anchor="middle" >+5</text>
+<text x="814" y="116" fill="#ffa778" font-size="29" text-anchor="middle" >−3</text>
+<g class="swing">
+<polyline points="519,0 583,27 647,54 711,81 775,108" stroke="#ffa778" fill="none" stroke-width="5" />
+<circle cx="583" cy="27" r="6" fill="#ffa778" stroke="#102837" stroke-width="2"/><circle cx="647" cy="54" r="6" fill="#ffa778" stroke="#102837" stroke-width="2"/><circle cx="711" cy="81" r="6" fill="#ffa778" stroke="#102837" stroke-width="2"/><circle cx="775" cy="108" r="6" fill="#ffa778" stroke="#102837" stroke-width="2"/>
+</g>
+<circle cx="519" r="14" fill="#0a2230" stroke="#ffda80" stroke-width="2"/>
+<circle cx="519" r="6" fill="#ffda80"/>
+</g>
+<g transform="translate(153 162)">
+<path d="M0.00,-119.00L0.00,-128.00 M35.08,-113.71L36.25,-117.54 M67.04,-98.32L69.29,-101.63 M93.04,-74.20L100.07,-79.81 M110.77,-43.48L114.50,-44.94 M118.67,-8.89L122.66,-9.19 M116.02,26.48L124.79,28.48 M103.06,59.50L106.52,61.50 M80.94,87.23L83.66,90.17 M51.63,107.22L55.54,115.32 M17.74,117.67L18.33,121.63 M-17.74,117.67L-18.33,121.63 M-51.63,107.22L-55.54,115.32 M-80.94,87.23L-83.66,90.17 M-103.06,59.50L-106.52,61.50 M-116.02,26.48L-124.79,28.48 M-118.67,-8.89L-122.66,-9.19 M-110.77,-43.48L-114.50,-44.94 M-93.04,-74.20L-100.07,-79.81 M-67.04,-98.32L-69.29,-101.63 M-35.08,-113.71L-36.25,-117.54" stroke="#7293a0" stroke-width="2"/>
+<circle r="104" fill="#0b2634" stroke="#4c717b" stroke-width="1.5"/>
+<polyline points="0.00,-104.00 -101.39,23.14 -103.71,-7.77 -96.81,-38.00 -81.31,-64.84 -58.59,-85.93 -30.65,-99.38 0.00,-104.00" fill="none" stroke="#80ecd0" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="0.00" cy="-104.00" r="6" fill="#80ecd0" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="30.65" cy="-99.38" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="58.59" cy="-85.93" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="81.31" cy="-64.84" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="96.81" cy="-38.00" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="103.71" cy="-7.77" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="101.39" cy="23.14" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="90.07" cy="52.00" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="70.74" cy="76.24" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="45.12" cy="93.70" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="15.50" cy="102.84" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="-15.50" cy="102.84" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="-45.12" cy="93.70" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="-70.74" cy="76.24" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="-90.07" cy="52.00" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="-101.39" cy="23.14" r="6" fill="#80ecd0" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="-103.71" cy="-7.77" r="6" fill="#80ecd0" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="-96.81" cy="-38.00" r="6" fill="#80ecd0" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="-81.31" cy="-64.84" r="6" fill="#80ecd0" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="-58.59" cy="-85.93" r="6" fill="#80ecd0" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="-30.65" cy="-99.38" r="6" fill="#80ecd0" stroke="#0b2634" stroke-width="1.6"/>
+<circle cy="-104" r="11" stroke="#80ecd0" stroke-width="2" fill="none"/>
+<polyline class="run A" opacity="0" pathLength="1" points="0.00,-104.00 -101.39,23.14 -103.71,-7.77 -96.81,-38.00 -81.31,-64.84 -58.59,-85.93 -30.65,-99.38 0.00,-104.00" fill="none" stroke="white" stroke-width="4"/>
+<text x="0" y="-119" fill="#f8f8e9" font-size="20" text-anchor="middle" stroke="#0b2634" stroke-width="7" paint-order="stroke">0</text>
+<text x="0" y="18" fill="#80ecd0" font-size="52" text-anchor="middle" font-style="italic" stroke="#0b2634" stroke-width="10" paint-order="stroke">A</text>
+</g>
+<g transform="translate(987 162)">
+<path d="M0.00,-119.00L0.00,-128.00 M35.08,-113.71L36.25,-117.54 M67.04,-98.32L69.29,-101.63 M93.04,-74.20L100.07,-79.81 M110.77,-43.48L114.50,-44.94 M118.67,-8.89L122.66,-9.19 M116.02,26.48L124.79,28.48 M103.06,59.50L106.52,61.50 M80.94,87.23L83.66,90.17 M51.63,107.22L55.54,115.32 M17.74,117.67L18.33,121.63 M-17.74,117.67L-18.33,121.63 M-51.63,107.22L-55.54,115.32 M-80.94,87.23L-83.66,90.17 M-103.06,59.50L-106.52,61.50 M-116.02,26.48L-124.79,28.48 M-118.67,-8.89L-122.66,-9.19 M-110.77,-43.48L-114.50,-44.94 M-93.04,-74.20L-100.07,-79.81 M-67.04,-98.32L-69.29,-101.63 M-35.08,-113.71L-36.25,-117.54" stroke="#7293a0" stroke-width="2"/>
+<circle r="104" fill="#0b2634" stroke="#4c717b" stroke-width="1.5"/>
+<polyline points="0.00,-104.00 70.74,76.24 45.12,93.70 15.50,102.84 -81.31,-64.84 103.71,-7.77 -70.74,76.24 0.00,-104.00" fill="none" stroke="#ffa778" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="0.00" cy="-104.00" r="6" fill="#ffa778" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="30.65" cy="-99.38" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="58.59" cy="-85.93" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="81.31" cy="-64.84" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="96.81" cy="-38.00" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="103.71" cy="-7.77" r="6" fill="#ffa778" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="101.39" cy="23.14" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="90.07" cy="52.00" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="70.74" cy="76.24" r="6" fill="#ffa778" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="45.12" cy="93.70" r="6" fill="#ffa778" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="15.50" cy="102.84" r="6" fill="#ffa778" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="-15.50" cy="102.84" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="-45.12" cy="93.70" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="-70.74" cy="76.24" r="6" fill="#ffa778" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="-90.07" cy="52.00" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="-101.39" cy="23.14" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="-103.71" cy="-7.77" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="-96.81" cy="-38.00" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="-81.31" cy="-64.84" r="6" fill="#ffa778" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="-58.59" cy="-85.93" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cx="-30.65" cy="-99.38" r="3" fill="#618793" stroke="#0b2634" stroke-width="1.6"/>
+<circle cy="-104" r="11" stroke="#ffa778" stroke-width="2" fill="none"/>
+<polyline class="run B" opacity="0" pathLength="1" points="0.00,-104.00 70.74,76.24 45.12,93.70 15.50,102.84 -81.31,-64.84 103.71,-7.77 -70.74,76.24 0.00,-104.00" fill="none" stroke="white" stroke-width="4"/>
+<text x="0" y="-119" fill="#f8f8e9" font-size="20" text-anchor="middle" stroke="#0b2634" stroke-width="7" paint-order="stroke">0</text>
+<text x="-6" y="18" fill="#ffa778" font-size="52" text-anchor="middle" font-style="italic" stroke="#0b2634" stroke-width="10" paint-order="stroke">B</text>
+</g>
+</svg>

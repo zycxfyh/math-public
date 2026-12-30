@@ -99,9 +99,18 @@ class PublishedCatalogue(unittest.TestCase):
 
     def test_site_targets(self):
         pages, links = build.check_pages(self.files)
-        self.assertEqual(pages, (len(self.families) + 7 + len(view.LABS)) * 2)
+        roots = ("index", "overview", "updates", "verification", "reader", "experiments", "echo", "film", "detective", "beyond")
+        self.assertEqual(pages, (len(self.families) + len(roots) + len(view.LABS)) * 2)
+        for name in roots:
+            for suffix in (".html", ".zh.html"):
+                self.assertIn(name + suffix, self.files)
         companion = data.git("log", "-1", "--format=%H", "--", "atlas/echo")
         for suffix in (".html", ".zh.html"):
+            for page, source in [("beyond", "Horizon.lean"), ("film", "film.js"), ("detective", "dials.py")]:
+                self.assertIn(view.blob(companion, "atlas/echo/" + source), self.files[page + suffix])
+            self.assertIn(view.blob(companion, "atlas/echo/mission.py"), self.files["beyond" + suffix])
+            for story_id in ("film", "echo", "detective", "beyond"):
+                self.assertIn('href="' + story_id + suffix, self.files["experiments" + suffix])
             story = self.files["echo" + suffix]
             for name in ("check.py", "TwoClocks.lean", "README.md"):
                 self.assertIn(view.blob(companion, "atlas/echo/" + name), story)
@@ -172,6 +181,7 @@ class PublishedCatalogue(unittest.TestCase):
 
     def test_github_guides(self):
         guides.sync(self.snapshot)
+        self.assertEqual(self.files["clock-fold.svg"], (data.HERE / "figures/clock-fold.svg").read_bytes())
         for f in self.families:
             section = "preprints" if f["documents"] else "lean"
             self.assertIn(f["summary"], data.read(f"{section}/README.md"))

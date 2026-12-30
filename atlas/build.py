@@ -12,6 +12,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from .cover_census import csv_data
 from .cube import certificates
 from .data import HERE, REPO, ROOT
+from .echo import beyond, cinema, detective
 from .echo import page as clocks
 from .experiments import experiments, lab_page
 from .figures import EXAMPLES, graph, miniature, svg
@@ -45,6 +46,9 @@ def render(data):
         )
     }
     clocks.install(files)
+    detective.install(files)
+    cinema.install(files)
+    beyond.install(files)
     module_count = sources(data, files)
     for family in data["families"]:
         for document in family["documents"]:
@@ -52,6 +56,7 @@ def render(data):
                 path = version["pdf"]
                 files[path] = (ROOT / path).read_bytes()
     files["NOTICE.txt"] = (ROOT / "NOTICE.md").read_bytes()
+    files["clock-fold.svg"] = (HERE / "figures/clock-fold.svg").read_bytes()
     files["preview.png"] = (HERE / "figures/preview.png").read_bytes()
     files["vendor/qrcode.js"] = (HERE / "static/vendor/qrcode.js").read_bytes()
     files["formalization.yaml"] = (ROOT / "lean/formalization.yaml").read_bytes()
@@ -91,6 +96,9 @@ def render(data):
         files["overview" + site.end] = site.overview()
         files["experiments" + site.end] = experiments(site)
         files["echo" + site.end] = clocks.page(site)
+        files["detective" + site.end] = detective.page(site)
+        files["film" + site.end] = cinema.page(site)
+        files["beyond" + site.end] = beyond.page(site)
         for f in data["families"]:
             files["r/" + f["id"] + site.end] = site.family(f)
         for lab in LABS:

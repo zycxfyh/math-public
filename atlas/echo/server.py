@@ -13,11 +13,12 @@ from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import Field
 
 if __package__:
-    from . import check
+    from . import check, dials
 else:
     import check
+    import dials
 
-app = MCPServer("Two clocks", version="1.0.0")
+app = MCPServer("Two clocks", version="1.1.0")
 read_only = types.ToolAnnotations(readOnlyHint=True, destructiveHint=False,
                                   idempotentHint=True, openWorldHint=False)
 view = Path(__file__).resolve().parent / "chat" / "dist" / "fold.html"
@@ -77,6 +78,68 @@ def verify_echo(receipt: Annotated[str, Field(strict=True, max_length=32768)]) -
     """
     try:
         return check.verify(receipt)
+    except ValueError as exc:
+        raise ToolError(str(exc)) from exc
+
+
+DialSize = Annotated[int, Field(strict=True, ge=9, le=51)]
+AskLength = Annotated[int, Field(strict=True, ge=1, le=28)]
+
+
+@app.tool(structured_output=True, annotations=read_only)
+def probe_clocks(n: DialSize, k: AskLength, second: AskLength | None = None) -> dict[str, object]:
+    """Can the return count at length k identify every +/-a,+/-b clock of odd
+    size n? Includes disconnected cases. Optionally add a second distinct length
+    chosen in advance. A failed query comes with two different graphs, their
+    shared readings, and a length that separates this pair.
+    """
+    try:
+        record = dials.probe(n, k) if second is None else dials.probe(n, k, second)
+        return {"record": record, "replay": dials.links(n, record["steps"])}
+    except ValueError as exc:
+        raise ToolError(str(exc)) from exc
+
+
+@app.tool(structured_output=True, annotations=read_only)
+def plan_clocks(n: DialSize, budget: Annotated[int, Field(strict=True, ge=1, le=2)]) -> dict[str, object]:
+    """For a known odd clock size n, minimize the largest length asked.
+    At most budget distinct questions are chosen in advance. Prefer fewer
+    questions, then the smaller first length. Verify with probe_clocks.
+    """
+    try:
+        return dials.plan(n, budget)
+    except ValueError as exc:
+        raise ToolError(str(exc)) from exc
+
+
+@app.tool(structured_output=True, annotations=read_only)
+def sweep_clocks(k: AskLength, second: AskLength | None = None) -> dict[str, object]:
+    """Score one fixed question or a fixed pair for each of 22 known odd sizes
+    from 9 to 51. A perfect score is a finite result. Try outlast_clocks next.
+    """
+    try:
+        return dials.sweep(k) if second is None else dials.sweep(k, second)
+    except ValueError as exc:
+        raise ToolError(str(exc)) from exc
+
+
+@app.tool(structured_output=True, annotations=read_only)
+def outlast_clocks(limit: Annotated[int, Field(strict=True, ge=0, le=126)]) -> dict[str, object]:
+    """Find two connected clocks whose counts agree at ALL lengths up to limit.
+    The record includes every tied count and the first different counts.
+    This instance generator checks integers. It does not run Lean.
+    """
+    return {"record": dials.horizon(limit), "command": dials.horizon_command(limit),
+            "replay": dials.replay("horizon", limit=limit)}
+
+
+@app.tool(structured_output=True, annotations=read_only)
+def verify_clocks(receipt: Annotated[str, Field(strict=True, max_length=32768)]) -> dict[str, object]:
+    """Check a clock-detective, clock-sweep or clock-horizon v1 JSON record. A valid
+    record may describe a failing question. Never pass a file path.
+    """
+    try:
+        return dials.verify(receipt)
     except ValueError as exc:
         raise ToolError(str(exc)) from exc
 

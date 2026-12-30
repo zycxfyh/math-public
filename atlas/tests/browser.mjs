@@ -105,6 +105,77 @@ async function checkPosters() {
   console.log('Nine offline PNGs decoded and reproduced with the same results and no private query fields.');
 }
 
+async function inspectClockSeries() {
+  await open('film.zh.html?s=94&private=ignore-me');
+  assert.equal(await el('#play').getAttribute('aria-pressed'),'false');
+  assert.equal(new URL(page.url()).searchParams.has('private'),false);
+  await page.addScriptTag({path:require.resolve('jsqr')});
+  const code=await page.evaluate(()=>{
+    const ctx=document.querySelector('#movie').getContext('2d');
+    return globalThis.jsQR(ctx.getImageData(1000,210,500,500).data,500,500)?.data;
+  });
+  assert.equal(code,'https://zycxfyh.github.io/math-public/echo.zh.html?k=7&first=7&pair=22#fold');
+  await el('.fm-strip button').nth(4).click();
+  assert.equal(await el('#seek').inputValue(),'49');
+  await el('#audio').click();
+  await el('#play').click();
+  await page.waitForFunction(()=>+document.querySelector('#seek').value>49.1);
+  await el('#play').click();
+  await el('.fm-strip button').nth(5).click();
+  assert.ok((await el('#open-example').getAttribute('href')).includes('pair=43'));
+  await el('#open-example').click();
+  await see('#paired','没有碰到虚线');
+
+  await open('detective.zh.html?n=25&k=7');
+  const miss=await download();
+  assert.deepEqual(miss.witness.same,['140']);
+  await el('#split').click();
+  await el('#try-split').click();
+  assert.equal(await el('#ask').inputValue(),'5');
+  await el('#one').click();
+  assert.deepEqual((await download()).steps,[9]);
+  await el('#two').click();
+  const win=await download();
+  assert.deepEqual(win.steps,[5,6]);
+  assert.equal(win.witness,null);
+  await el('#test-sizes').click();
+  assert.deepEqual((await download('#save-sweep')).steps,win.steps);
+  await el('#seven').click();
+  await see('#hits','10 / 22');
+  assert.equal(await count('.bx-dial'),22);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await el('#find').click();
+  await see('#hits','22 / 22');
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  const score=await download('#save-sweep');
+  assert.deepEqual(score.steps,[17]);
+  assert.ok(score.scores.every(row=>row.groups===row.classes));
+  await el('#outlast').click();
+  await el('#last-tie').click();
+  await see('#read-b','4,248,512,840');
+  await el('#split').click();
+  await see('#read-a','349,526');
+  const record=await download('#save-horizon');
+  assert.deepEqual(record.splitCounts,['349526','349524']);
+  await el('.lang').click();
+  assert.deepEqual(await download('#save-horizon'),record);
+  await see('#read-b','349,524');
+  await el('#cycle button').nth(5).click();
+  await see('#pile-2','11');
+  await el('#next-slot').click();
+  await see('#pile-1','21');
+  await open('beyond.html?k=7&l=7&limit=126&at=127&private=ignore-me');
+  assert.deepEqual((await download('#save-sweep')).steps,[7]);
+  assert.equal(new URL(page.url()).searchParams.has('private'),false);
+  const big=await download('#save-horizon');
+  assert.equal(big.splitAt,127);
+  assert.equal(BigInt(big.splitCounts[0])-BigInt(big.splitCounts[1]),2n);
+  await el('#source summary').click();
+  await el('#agent summary').click();
+  // axe requests styles via XHR, which Chrome blocks between file URLs.
+  if (base.startsWith('http')) await audit();
+}
+
 async function inspectClocks() {
   await open('echo.zh.html?private=ignore-me');
   await see('#returns-A','440');
@@ -206,7 +277,7 @@ async function inspectSolid() {
 }
 
 try {
-  const pages = ['index', 'cube', 'cayley', 'echo', 'shores', 'clique', 'updates', 'experiments', 'overview', 'verification', 'reader',
+  const pages = ['index', 'cube', 'cayley', 'echo', 'film', 'detective', 'beyond', 'shores', 'clique', 'updates', 'experiments', 'overview', 'verification', 'reader',
     ...built.families.map(f => 'r/' + f.id)];
   let checked = 0, scans = 0;
   for (const name of pages) for (const suffix of ['.html', '.zh.html']) {
@@ -232,7 +303,7 @@ try {
         await audit();
         scans++;
       }
-    } else if (['index', 'cube', 'cayley', 'echo', 'shores', 'clique', 'updates', 'experiments', 'overview', 'verification', 'reader',
+    } else if (['index', 'cube', 'cayley', 'echo', 'film', 'detective', 'beyond', 'shores', 'clique', 'updates', 'experiments', 'overview', 'verification', 'reader',
       'r/p065-bipartite-profile', 'r/p070-connected-six', 'r/erdos934-abelian'].includes(name)) {
       if (suffix === '.zh.html') await page.setViewportSize({width: 390, height: 844});
       await audit();
@@ -268,6 +339,7 @@ try {
   await page.setViewportSize({ width: 1366, height: 900 });
   await inspectSolid();
   await inspectClocks();
+  await inspectClockSeries();
   if (built.archive.payload_verified) {
     await open('updates.zh.html');
     const events = await count('.event');
@@ -516,6 +588,7 @@ try {
   assert.deepEqual(errors, []);
   base = directory.href;
   await inspectClocks();
+  await inspectClockSeries();
   await inspectSolid();
   await checkPosters();
   await open('clique.zh.html?ring=1&five=1');

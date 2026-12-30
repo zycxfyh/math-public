@@ -38,6 +38,7 @@ LABS = {
 }
 ICONS = {
     "arrow": '<path d="M4 12h15m-6-6 6 6-6 6"/>',
+    "play": '<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5Z" fill="currentColor"/>',
     "next": '<path d="m9 5 7 7-7 7"/>',
     "prev": '<path d="m15 5-7 7 7 7"/>',
     "out": '<path d="M6 18 18 6M7 6h11v11"/>',
@@ -192,8 +193,8 @@ class Site:
         assets = "".join(f'<script src="{base}{name}.js" defer></script>' for name in ("site", *scripts))
         if slug == "reader":
             assets = '<link rel="stylesheet" href="reader.css">' + assets
-        if slug == "echo":
-            assets = '<link rel="stylesheet" href="echo.css">' + assets
+        if slug in ("echo", "detective", "film", "beyond"):
+            assets = f'<link rel="stylesheet" href="{slug}.css">' + assets
         return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -265,7 +266,8 @@ class Site:
 <h1>{t("Mathematics", "数学研究")}</h1>
 <p>{t("Read a result, inspect its Lean proof, or explore a finite example in your browser.", "阅读研究结论，查看对应的 Lean 证明，在浏览器里动手检验有限实例。")}</p>
 <dl class="stats">{stats}</dl>
-<a class="textlink" href="echo{self.end}">{t("Play the two clocks puzzle", "玩一局「两只钟，谁先露馅？」")}{icon("arrow")}</a></div>
+<div class="intro-stories"><a class="textlink" href="echo{self.end}">{t("Play the two clocks puzzle", "玩一局「两只钟，谁先露馅？」")}{icon("arrow")}</a>
+<a class="textlink" href="film{self.end}">{icon("play")}{t("Watch the proof", "看短片")} · 1:36</a></div></div>
 <figure class="hero-figure">
 <a class="graph-link" href="cayley{self.end}" aria-label="{t("Open the Cayley graph experiment", "打开 Cayley 图实验")}">
 <img src="graph-0.svg" width="340" height="340" alt="{t("Cayley graph on 21 vertices", "21 个顶点的 Cayley 图")}" id="hero-graph"></a>

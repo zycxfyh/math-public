@@ -44,6 +44,7 @@ def page(site):
 <strong id="returns-{letter}">440</strong><small>{t("return walks", "种走法回到 0")}</small></div>"""
 
     body = f"""<div class="subnav"><a href="cayley{end}" class="back">{icon("prev")}{t("Cayley graphs", "Cayley 图")}</a>
+<a href="film{end}">{t("Watch in 96 seconds", "看 96 秒短片")}{icon("next")}</a>
 <a href="#proof">{t("Jump to proof", "直达证明")}{icon("down")}</a></div>
 <article class="echo">
 <div class="ec-intro"><div class="eyebrow">{t("A puzzle in three acts", "三幕数学实验")} <b> / </b> ℤ / 21ℤ</div>
@@ -189,6 +190,7 @@ def ending(t, site, src, options, file):
 </ol>
 <aside class="ec-return"><h3>{t("Could we just rename the marks?", "会不会换个编号就一样？")}</h3>
 <p>{t("A single sequence of signs tests a particular labelling. For the graph, count every ordered return instead. On each clock, adding the same offset to every position moves the start without changing any allowed jump. Relabelling a graph carries its walks bijectively to the new walks. The seventh-step counts 86 and 84 therefore rule out an isomorphism.", "一串符号只测试一种标记方式。若把每个刻度同时平移，允许的步长不变，所以从哪一格出发，回返总数都一样。图同构又会把走法一一对应起来。第七步的总数是 86 和 84，这才排除了两图同构的可能。")}</p></aside>
+<p><a class="textlink" href="detective{end}">{t("Next puzzle · Can one question identify every clock?", "下一题 · 只问一次，能认出每只钟吗？")}{icon("arrow")}</a></p>
 <div class="ec-sources"><h3>{t("What was checked?", "哪些结论经过了检查？")}</h3>
 <p>{t("The original Lean project proves the two seventh powers of the adjacency matrices and nonisomorphism. The paper concerns a restricted family of abelian Cayley graphs.", "原项目用 Lean 核对两张图邻接矩阵的七次幂，并证明它们不同构。论文讨论的是受限的阿贝尔 Cayley 图。")}</p>
 <div class="ec-row"><a href="reader{end}?file={file}#L181">rep21A_root7</a>

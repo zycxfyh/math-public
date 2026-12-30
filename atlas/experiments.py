@@ -39,7 +39,10 @@ def experiments(site):
         "改动一个假设，或检查一个具体例子。每项实验在浏览器中计算，并链接至对应的 Lean 声明。",
     )
     body = f"""<div class="family-head"><div class="eyebrow">Proof Atlas <b> / </b> {t("Interactive", "可交互")}</div>
-<h1>{title}</h1><p class="dek">{desc}</p></div><div class="experiments">"""
+<h1>{title}</h1><p class="dek">{desc}</p>
+<p><a href="{t("challenges.pdf", "challenges.zh-CN.pdf")}">{t("Four printable question cards", "打印四张实验题卡")} {icon("download")}</a>
+ · {t("A4 PDF, print on both sides and flip on the long edge.", "A4 双面 PDF，沿长边翻页。")}</p>
+</div><div class="experiments">"""
     for i, lab in enumerate(LABS, 1):
         f = lab_for(site.data, lab)
         body += f'''<article><a href="{lab}{end}">

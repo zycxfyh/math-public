@@ -56,9 +56,11 @@ This connected construction is a supplemental example checked in the browser.
 
 [Try dropping a different condition](https://zycxfyh.github.io/math-public/clique.html?drop=claw) · [See all four experiments](https://zycxfyh.github.io/math-public/experiments.html)
 
-**Take a question to class.** Choose **Save PNG** in any experiment.
-The card shows your diagram and a QR code. Scan it to reopen the same
-settings and try a different case.
+**Take four questions to class.** Print the [English](atlas/figures/challenges.pdf)
+or [Chinese](atlas/figures/challenges.zh-CN.pdf) cards on both sides of one
+A4 sheet. Flip on the long edge and cut along the dashed lines. The answer
+on the back opens a live experiment. Change a parameter and choose
+**Save PNG** to share your own case with a QR code.
 
 ## Start with a question
 

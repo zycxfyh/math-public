@@ -84,6 +84,12 @@ breaks, diagrams and links before copying the reviewed PDFs to
 These are snapshot editions with pinned footers. Readers can always print
 the current version from the built site.
 
+Use `npm --prefix atlas/tests run cards` to generate the two A4 question
+decks under `_print/`. The [generator](atlas/tests/cards.mjs) checks the
+worked examples, the long-edge duplex pairing, margins and experiment
+links. Review both pages and scan the four codes in each language before
+copying the PDFs to `atlas/figures/`. Rebuild the site before testing.
+
 Run `node atlas/tests/preview.mjs` after building to render the 1280 × 640
 link preview under `_print/`. The diagram uses an actual 38-vertex Cayley
 graph. Review its labels before replacing [the static preview](atlas/figures/preview.png).

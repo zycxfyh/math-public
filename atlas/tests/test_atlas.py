@@ -192,6 +192,15 @@ class PublishedCatalogue(unittest.TestCase):
         }.items():
             self.assertEqual(sha256(self.files[name]).hexdigest(), digest)
 
+    def test_experiments_link_the_matching_duplex_cards(self):
+        for page, deck in (
+            ("experiments.html", "challenges.pdf"),
+            ("experiments.zh.html", "challenges.zh-CN.pdf"),
+        ):
+            self.assertIn(f'href="{deck}"', self.files[page])
+            self.assertTrue(self.files[deck].startswith(b"%PDF-"))
+            self.assertEqual(self.files[deck], (data.HERE / "figures" / deck).read_bytes())
+
     def test_solid_witness_uses_the_0357_vertex_set(self):
         stl = self.files["cube-0357.stl"]
         self.assertIn(b"mask 0357 / overlap 0001", stl[:80])

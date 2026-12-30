@@ -47,6 +47,14 @@ retains the original `planes` alongside the `supplemental` calculation.
 For partitions, exact large integers are decimal strings in the export.
 These finite experiments do not run the Lean kernel.
 
+**Four problems on one sheet.** Print the [English](figures/challenges.pdf)
+or [Chinese](figures/challenges.zh-CN.pdf) PDF on A4 paper, double-sided,
+flipping on the long edge. Cut along the dashed lines. The back of each
+card gives an argument or a calculation and a link to the same example.
+The second page mirrors the columns for duplex printing. Its QR codes
+and links require a connection. In the offline edition, use the file
+named under each code and enter the settings on the card.
+
 **Pick a vertex in three dimensions.** Open the
 [0357 model](https://zycxfyh.github.io/math-public/cube.html?mask=0357&mode=minimum&view=3d)
 or choose **Rotate in 3D** in the four-cube experiment. Drag the model

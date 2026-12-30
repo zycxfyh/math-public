@@ -41,7 +41,7 @@
 
 [换一条条件试试](https://zycxfyh.github.io/math-public/clique.zh.html?drop=claw) · [打开全部四项实验](https://zycxfyh.github.io/math-public/experiments.zh.html)
 
-**把问题带到课堂上。** 在任一实验里点击“保存图卡”。图上有当前结果和二维码，同学扫码后可以沿用你的参数，再改一个条件试试。
+**把四道题带到课堂上。** 用一张 A4 纸双面打印[中文题卡](atlas/figures/challenges.zh-CN.pdf)或[英文题卡](atlas/figures/challenges.pdf)，沿长边翻页，沿虚线裁开。背面有推理和实验二维码。改动参数后点击“保存图卡”，就能把自己的例子分享给同学。
 
 ## 从一个问题读起
 

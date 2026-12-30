@@ -258,14 +258,16 @@ sources:
   - Coy Schwieder
   id: https://arxiv.org/html/2612.40025v1
   location: "Conjecture 2.2 and original maximum matching threshold."
-  relationship: builds-on
+  relationship: other
+  note: "Builds on the definition of wild-matching Ramsey numbers to study stability for specific graph classes."
   author_endorsement: not-contacted
 - title: "Triangle-specific wild matching Ramsey result"
   authors:
   - Henry Chan Jung
   id: https://doi.org/10.5281/zenodo.25630507
   location: "Prior triangle case, public abstract only."
-  relationship: builds-on
+  relationship: other
+  note: "The triangle case provides prior context for the stability results. Only the public abstract was consulted."
   author_endorsement: not-contacted
 - title: "Monogenic principal train algebras need not be genetic"
   authors:
@@ -273,7 +275,8 @@ sources:
   - Fouad Zitan
   id: https://arxiv.org/abs/2612.40145v1
   location: "Question 5.13; Definitions 2.1 and 2.2; codimension-one square-zero ideal subcase."
-  relationship: builds-on
+  relationship: other
+  note: "Builds on the principal train algebra question in the stated square-zero ideal subclass."
   author_endorsement: not-contacted
 - title: "Recursive Comparison and Canonical Forms for Invertible Subgroups of Blocking Universes"
   authors:
@@ -282,7 +285,8 @@ sources:
   - Rebecca Milley
   id: https://arxiv.org/abs/2612.41240v1
   location: "Section 1 literal P-free definition; Section 4 Open Problem 4.1; independently verified general semantic theorem with paper bridge to ordinary forms without integers."
-  relationship: builds-on
+  relationship: other
+  note: "Uses the literal P-free definition. The connection to the original game library is a mathematical argument."
   author_endorsement: not-contacted
 - title: "The maximum oriented diameter of bridgeless cubic graphs"
   authors:
@@ -292,7 +296,8 @@ sources:
   - Yuwan Zhang
   id: https://arxiv.org/abs/2612.40225v1
   location: "Section 6 Hamiltonian minimum-degree conjecture; finite Abelian Cayley graphs with generating inverse-closed D without involutions."
-  relationship: builds-on
+  relationship: other
+  note: "Studies the conjectured diameter bound for Abelian Cayley graphs and related Cartesian products."
   author_endorsement: not-contacted
 - title: Simple cubic graphs without connected s-partitions
   authors:
@@ -310,7 +315,8 @@ sources:
   - Farzan Ahmed Hossain and Claude Opus 5.6
   id: https://github.com/1337isnot1337/solved-conjectures/tree/27a25a7c8ba67ad65224e7c9cd0cb7f1d24b3b16/lean/Conjectures/ConnectedEdgePartitions
   location: "The initial MIT derivative improves 53868 to 2008. Later versions reach 658 with 219s edges. Combining the 216- and 220-vertex skeletons gives every s >= 646 with 215s or 219s edges according to its residue modulo three. Separate uniform construction yields 165s edges for every s >= 579."
-  relationship: builds-on
+  relationship: other
+  note: "Refines the MIT-licensed construction and Lean proof. The upstream attribution and patch history accompany the sources."
   author_endorsement: not-contacted
 - title: Find more sparse subsets and balanced partitions in K3-free graphs
   authors:

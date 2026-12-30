@@ -1,0 +1,3 @@
+-- INTENTIONAL NATIVE RED, must reject with no .olean.
+import P060CoverBudget
+example : P060.budget 4 6 = 17 := by decide

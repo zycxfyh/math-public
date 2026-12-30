@@ -1,0 +1,276 @@
+{
+  "kind": "same source current compiler compatibility; zero new math",
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+  },
+  "old_receipt_sha256": "fbea807c6713b0843fa45cea5bebf8ddd48bf116c5cd77841c5c495363557aae",
+  "migration_receipt_sha256": "93efddb6483b236c09ff1e0a041781b17d5ffc6bae3352a5fce5d3870c3bc34e",
+  "source_comparison": [
+    {
+      "name": "P060CoverBudget.lean",
+      "old_sha256": "20f32c0688d159872c77a4f68e9ecd03c1c01d50613d717db4cad87a7be7151d",
+      "new_sha256": "20f32c0688d159872c77a4f68e9ecd03c1c01d50613d717db4cad87a7be7151d",
+      "equal": true
+    },
+    {
+      "name": "P060Compression.lean",
+      "old_sha256": "a0f71e82a5396d201b13454a226ebb18c3d5b60d89711ff78470ab07b2b81b24",
+      "new_sha256": "a0f71e82a5396d201b13454a226ebb18c3d5b60d89711ff78470ab07b2b81b24",
+      "equal": true
+    },
+    {
+      "name": "P060CutEdges.lean",
+      "old_sha256": "0259888307482176576660d65a3f9b2a40aaa49af6a4895dad25e3e2aa3a4770",
+      "new_sha256": "0259888307482176576660d65a3f9b2a40aaa49af6a4895dad25e3e2aa3a4770",
+      "equal": true
+    },
+    {
+      "name": "P060SharpCost.lean",
+      "old_sha256": "bddad20ee7cf1bb5c6a87abb9b5ec3a2fa26308626a69ffd9a8adf39737abae1",
+      "new_sha256": "bddad20ee7cf1bb5c6a87abb9b5ec3a2fa26308626a69ffd9a8adf39737abae1",
+      "equal": true
+    },
+    {
+      "name": "P060Original.lean",
+      "old_sha256": "066902599fcb927d690a51c1aa9da2753c1a9460d65b162b785d6bc1c4c2aea0",
+      "new_sha256": "066902599fcb927d690a51c1aa9da2753c1a9460d65b162b785d6bc1c4c2aea0",
+      "equal": true
+    },
+    {
+      "name": "P060Audit.lean",
+      "old_sha256": "2cfaa08bd8b71dd746d02922a532daa10a94bfda7b38f23208f43bb3b4ae8315",
+      "new_sha256": "2cfaa08bd8b71dd746d02922a532daa10a94bfda7b38f23208f43bb3b4ae8315",
+      "equal": true
+    },
+    {
+      "name": "P060FreshAudit.lean",
+      "old_sha256": "2c234bbe8c779f985104690d46ced69908dd04587f5eea229205ea97d7618385",
+      "new_sha256": "2c234bbe8c779f985104690d46ced69908dd04587f5eea229205ea97d7618385",
+      "equal": true
+    },
+    {
+      "name": "P060Wrong.lean",
+      "old_sha256": "94172fb37fed7e2912f36b9753fa1fb3ce4d9ba160b1e24ba2b73d02a4ba02e8",
+      "new_sha256": "94172fb37fed7e2912f36b9753fa1fb3ce4d9ba160b1e24ba2b73d02a4ba02e8",
+      "equal": true
+    }
+  ],
+  "old_named_axiom_sets": {
+    "P060.count_layers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.budget_eq_sum_min": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.terminal_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.square_gain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.reach_invariants": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.reach_terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.compressed_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.edge_cover_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.native_compressed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.incident_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.mass_eq_incident": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.graph_right_degree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.original_compressed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.staircase_cover_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.sharp_terminal_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060Audit.singleRows_not_chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060Audit.singleRows_no_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.degree_congr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.incident_congr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060Fresh.sharp_original_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "new_named_axiom_sets": {
+    "P060.count_layers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.budget_eq_sum_min": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.terminal_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.square_gain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.reach_invariants": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.reach_terminal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.compressed_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.edge_cover_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.native_compressed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.incident_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.mass_eq_incident": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.graph_right_degree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.original_compressed_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.staircase_cover_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.sharp_terminal_cost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060Audit.singleRows_not_chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060Audit.singleRows_no_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.degree_congr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060.incident_congr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P060Fresh.sharp_original_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "allowed_axiom_deltas": {},
+  "negative": {
+    "name": "P060Wrong.lean",
+    "sha256": "94172fb37fed7e2912f36b9753fa1fb3ce4d9ba160b1e24ba2b73d02a4ba02e8",
+    "old_log_sha256": "ea11d14d409fc9822747ce0aa53f9cae34fd3c8425bfb1ec589efa1cab5c8c43",
+    "actual_log_sha256": "4d8aa2ac3ad89b9c229b226129c600dc345a984288d423cf1b7d2356d7479c70",
+    "actual_false": true,
+    "exit_code": 1,
+    "object_exists": false
+  },
+  "independent_actual_review": "recorded",
+  "new_mathematical_declarations": 0
+}

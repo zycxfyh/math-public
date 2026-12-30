@@ -1,0 +1,4 @@
+import IARQDM22Terminal
+open IARQDM22
+-- Intentional false: weakening the certified obstruction by deleting row 22.
+example : survivors seed 12 [20,10] = [] := by decide +kernel

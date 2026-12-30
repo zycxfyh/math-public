@@ -1,0 +1,86 @@
+{
+  "scope": "Native geodetic graphs: two separated multi-attached exterior regions impossible; preconnected single-vertex complements imply preconnected clique complements, connected if nonempty. Classical related separator implication, not general Ore characterization, named 2-connectivity equivalence or priority claim.",
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+  },
+  "native_scopes": [
+    {
+      "source_archive_sha256": "0fef1038d37917ef69776a7b80dbffca49436f4bca7a9b6530de44f9163879ee",
+      "full_archive_sha256": "c46195e862c754edafbff091d3cb817074cd59491744704204b5d484ed0e4191",
+      "original_receipt_sha256": "3a6b006bc9672330bdc7b30b867792fb55a87b8e2ae2a91f2dc5a1cfe53ce37a",
+      "accepted_module_count": 5,
+      "unique_audit_count": 9,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "c95e920f679cd6e1b9bc3a4c944150cdfbb001f3dc8a667de20ac1ddd30a8f2a",
+        "log_sha256": "b62eb09f99593785413272452081819b25c8585118c61cb0727492074edd34c1"
+      }
+    },
+    {
+      "source_archive_sha256": "eb7e4c9f0021ad456a642a5f58a1c99161ae941f3e7b5279b34ea1dc294c67e4",
+      "full_archive_sha256": "f5f86265ae8289ab746cabffa437da1aed79b5dc2805b9ef8d0b113d5b963d26",
+      "original_receipt_sha256": "d64e00f8b3ce1d235a91c4104dd9cdc8084f12ef62b71f256b44d6ab62280778",
+      "accepted_module_count": 3,
+      "unique_audit_count": 4,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "bbd1e2612b1e6e0cf93a2e674eb07d7a2bb4a2ecba85276b20a9271f1782a793",
+        "log_sha256": "7081eac190c41abe41288806126cef7d9cbe391beeb9202b25e32491d0a7300f"
+      }
+    }
+  ],
+  "unique_catalogued_declarations": 13,
+  "accepted_module_count": 8,
+  "accepted_sources": [
+    {
+      "module": "IndependentOPL362SeparatorFresh",
+      "source_sha256": "100c4e123ff5f771fd391c53bc16d1e5974cd04d304a4de95339d72e40d91169",
+      "bytes": 703
+    },
+    {
+      "module": "OPL362CliqueComponents",
+      "source_sha256": "0a2b4ffbc43c7017c04074aeb6834f77ac7c96e7fcb266da427dfe3c654ee466",
+      "bytes": 1995
+    },
+    {
+      "module": "OPL362CliqueControls",
+      "source_sha256": "2d47a69d9ba98c0b17b25f9a5b860265ce425b8dd7323fc29e09a752ff9407fe",
+      "bytes": 1672
+    },
+    {
+      "module": "OPL362CliqueMetric",
+      "source_sha256": "9a8af1044204b5e6acaa3ce067538c223358efee9040a0d235b70708a83f9b2d",
+      "bytes": 4352
+    },
+    {
+      "module": "OPL362CliqueSeparator",
+      "source_sha256": "a4e98a42566cfd3157d4f9bfb98ea5dfd584d73af00eb56384178c5d4cb59ce3",
+      "bytes": 3683
+    },
+    {
+      "module": "OPL362GraphInterval",
+      "source_sha256": "2b7e3c4697f8c9aae92ada6c573f6dd1cb5fe19f0201cb2f090eed398309649a",
+      "bytes": 2688
+    },
+    {
+      "module": "OPL362NoCliqueSeparator",
+      "source_sha256": "78aef02cfd8526c362ee441a4c8bb467b5de721d7dbff609a6b4a2b2695fccac",
+      "bytes": 5084
+    },
+    {
+      "module": "OPL362NoCliqueSeparatorAudit",
+      "source_sha256": "b76326f529d3888622503a0972d34aebeeba317c4a9e4f60b680ffaf392628d8",
+      "bytes": 1513
+    }
+  ],
+  "terminal_declarations": [
+    "GeodeticClique.no_clique_separator_of_delete_vertex_preconnected"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded",
+  "public_clean_replay": "pending",
+  "prior_provenance": {}
+}

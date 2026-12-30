@@ -1,0 +1,86 @@
+{
+  "scope": "Finite deterministic adaptive linear-read transcript ambiguity bound and literal fixed-site inclusive rectangle parity adapter. Not general dynamic cell-probe complexity, nonlinear memory, full range-parity problem or randomized lower bound.",
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+  },
+  "native_scopes": [
+    {
+      "source_archive_sha256": "2ebd8a7e75642fd081c604dcf1cd02c29afa6ac36851b1d4cf029ab9fbe3993f",
+      "full_archive_sha256": "f1f6e71dc1887d847a13fcac2d5179119fb04944fc1b29f3161bcccdcfd5fe3e",
+      "original_receipt_sha256": "1805f4130dea13adc83e0e6c9222c32c845bbfa09620b4552b953fab60bd0ab5",
+      "accepted_module_count": 6,
+      "unique_audit_count": 11,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "664e4b114360cefb6cb68ae0c0258c4d37fea88b9baa3be4bd0fd57c237adb8e",
+        "log_sha256": "5def7129997a5864d7c233aaa8a55db283a3b8a855e4be4a0b2ef1d14d9645d5"
+      }
+    },
+    {
+      "source_archive_sha256": "9d7fa3b78f545423a2c123c1b784352bfae6dc39b2ba2b4bc3371ab61be2cd6c",
+      "full_archive_sha256": "203d9b44e36f171c86534a78199d0d262bf47ac1ddcbb08f66feb2b8e714aa90",
+      "original_receipt_sha256": "47c45803ab617e917fe12b6a70df51f317e5327a0eca3c791b53a0b22d7c78af",
+      "accepted_module_count": 2,
+      "unique_audit_count": 7,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "6729afbb49da559c8c2afa300eb695ab4bf6ed6bed412a2271c8f489b0296642",
+        "log_sha256": "eacf0105fd909ea185583af8849390e0d33adabc9801a25e8d96efe8d5d16bb8"
+      }
+    }
+  ],
+  "unique_catalogued_declarations": 18,
+  "accepted_module_count": 8,
+  "accepted_sources": [
+    {
+      "module": "Audit",
+      "source_sha256": "59cb31e6efd9dda5d5c4405c9dfb021e342e9436cb9c52017f12a0cf8541cd2f",
+      "bytes": 455
+    },
+    {
+      "module": "P112GridRectangleAudit",
+      "source_sha256": "0f1f7fad2b301455cb41ba9262a58cf168ca35f5cde68a51aa2a439a94f2f4ec",
+      "bytes": 843
+    },
+    {
+      "module": "P112GridRectangleBridge",
+      "source_sha256": "feb0f8fc82e09219e5ef28763921eb91aacaa3b0c2c15d025c0525e3244053c4",
+      "bytes": 4626
+    },
+    {
+      "module": "RangeParityAdaptiveCount",
+      "source_sha256": "8bf126c379147fac14eff76023fd028ee8c765f4c52e2308a00d1725caf4a1f2",
+      "bytes": 2363
+    },
+    {
+      "module": "RangeParityAdaptiveFiber",
+      "source_sha256": "fd6dc4c90c0c40b92fa3b49fbcd0674693e8d29c0b709c13c8cd1094c1114df8",
+      "bytes": 2447
+    },
+    {
+      "module": "RangeParityAmbiguityBridge",
+      "source_sha256": "97fde391f0a22b66a002a88341fe9c3384a990f02ed1b1851d49c75d99a19089",
+      "bytes": 2795
+    },
+    {
+      "module": "RangeParityAmbiguousGlobal",
+      "source_sha256": "6cffa299edc6bbd1d6a94a8aac21ca552d95fe98913fdc499bb1f1d5ab870f27",
+      "bytes": 1161
+    },
+    {
+      "module": "RangeParityLinearFiber",
+      "source_sha256": "8576d9ff62f6a4a102be1ca5d93466b28de596126727f9103bf16cd6dba1e9b2",
+      "bytes": 2133
+    }
+  ],
+  "terminal_declarations": [
+    "RangeParityLinear.uniform_ambiguous_bound"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded",
+  "public_clean_replay": "pending",
+  "prior_provenance": {}
+}

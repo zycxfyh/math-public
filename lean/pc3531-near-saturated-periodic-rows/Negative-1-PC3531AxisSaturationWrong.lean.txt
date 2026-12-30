@@ -1,0 +1,4 @@
+import PC3531AxisSaturation
+open PC3531
+-- Four is even but not divisible by three; the saturated sign fails to wrap.
+example : (4:Color)*(1:Color)=0 := by decide

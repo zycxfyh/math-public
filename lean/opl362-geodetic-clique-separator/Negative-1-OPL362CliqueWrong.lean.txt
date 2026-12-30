@@ -1,0 +1,4 @@
+-- Intentionally false: two length-two routes in diamond, x=2,y=3 via 0,1.
+import OPL362CliqueControls
+open GeodeticClique
+example : IntervalChain diamondDist := by decide

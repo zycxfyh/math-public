@@ -1,0 +1,8 @@
+-- Negative control. Intentionally false; must not produce an object.
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.ZMod.Basic
+example :
+    2 * ((Finset.univ : Finset (ZMod 2 × ZMod 2)).filter
+      (fun x => x.1 = 1 ∧ x.1 = 1)).card =
+    ((Finset.univ : Finset (ZMod 2 × ZMod 2)).filter
+      (fun x => x.1 = 1)).card := by decide

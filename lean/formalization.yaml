@@ -338,6 +338,14 @@ sources:
   location: "Problem 1 and introduction; prior fixed-F algorithm and linear alternating-cycle bound; here only component-certified two-torsion refinement."
   relationship: adapts
   author_endorsement: not-contacted
+- title: On the Dupuis-Wagon conjecture for vertex-transitive graphs
+  authors:
+  - Hao Li
+  - Yaqi Han
+  id: https://arxiv.org/abs/2612.40234v1
+  location: "Conjecture 1.1 and Theorem 2.2, prior vertex-transitive and admissible cross-part scope; here exact complete multipartite finite path-cover criterion."
+  relationship: adapts
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -8436,6 +8444,242 @@ status:
     - Quot.sound
   - declaration: P111BinaryFlip.Audit.bad_two_torsion_control
     file: p111-forbidden-sum-matching/P111BinaryFlipAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.avoid_same_color_matching
+    file: p058-multipartite-paired-paths/P058Hall.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.insert_one
+    file: p058-multipartite-paired-paths/P058Walk.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.insert_two
+    file: p058-multipartite-paired-paths/P058Walk.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.incidence_le
+    file: p058-multipartite-paired-paths/P058Counts.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.incidence_touch
+    file: p058-multipartite-paired-paths/P058Counts.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.completes
+    file: p058-multipartite-paired-paths/P058System.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.necessary
+    file: p058-multipartite-paired-paths/P058Criterion.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.sufficient
+    file: p058-multipartite-paired-paths/P058Criterion.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.cover_iff
+    file: p058-multipartite-paired-paths/P058Criterion.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.Audit.no_cover1
+    file: p058-multipartite-paired-paths/P058Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.Audit.no_cover2
+    file: p058-multipartite-paired-paths/P058Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.Audit.no_cover3
+    file: p058-multipartite-paired-paths/P058Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.floor_pair_capacity
+    file: p058-multipartite-paired-paths/P058CutoffArithmetic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: P058.balanced_large_counts
+    file: p058-multipartite-paired-paths/P058CutoffArithmetic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: P058.bipartite_floor_cutoff
+    file: p058-multipartite-paired-paths/P058CutoffArithmetic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.balanced_sufficient
+    file: p058-multipartite-paired-paths/P058BalancedCounts.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.canonical_pairs
+    file: p058-multipartite-paired-paths/P058BalancedCapacity.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.extend_pairs
+    file: p058-multipartite-paired-paths/P058BalancedCapacity.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.balanced_counterexample
+    file: p058-multipartite-paired-paths/P058BalancedCapacity.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.balanced_cutoff
+    file: p058-multipartite-paired-paths/P058BalancedCapacity.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.endpointCount_eq_ends_color
+    file: p058-multipartite-paired-paths/P058BipartiteCounts.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.twice_demand_color_le_ends
+    file: p058-multipartite-paired-paths/P058BipartiteCounts.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.bipair_balanced
+    file: p058-multipartite-paired-paths/P058BipartiteCapacity.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.bipair_same_count
+    file: p058-multipartite-paired-paths/P058BipartiteCapacity.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.bipartite_balanced_counterexample
+    file: p058-multipartite-paired-paths/P058BipartiteCapacity.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.bipartite_balanced_cutoff
+    file: p058-multipartite-paired-paths/P058BipartiteCapacity.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P058.bipartite_cross_sufficient
+    file: p058-multipartite-paired-paths/P058BipartiteCapacity.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: all222_two
+    file: p058-multipartite-paired-paths/P058FreshCutoffs.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: not_all222_three
+    file: p058-multipartite-paired-paths/P058FreshCutoffs.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: odd_part_other_pairs
+    file: p058-multipartite-paired-paths/P058FreshCutoffs.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: bip3_balanced_two
+    file: p058-multipartite-paired-paths/P058FreshCutoffs.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: bip3_balanced_three_fail
+    file: p058-multipartite-paired-paths/P058FreshCutoffs.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: bip4_odd_balanced_three
+    file: p058-multipartite-paired-paths/P058FreshCutoffs.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: bip3_cross_three
+    file: p058-multipartite-paired-paths/P058FreshCutoffs.lean
     sorry_count: 0
     axioms:
     - propext

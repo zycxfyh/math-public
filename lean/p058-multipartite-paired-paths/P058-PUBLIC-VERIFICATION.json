@@ -1,0 +1,528 @@
+{
+  "scope": "Native prescribed pair disjoint spanning path cover for finite complete multipartite graph with nonempty pair index and distinct endpoint embedding: Cover iff q<=r, q_i<=number of unused vertices outside color i, and 2*n_i+p<=n+a_i (a_i endpoint count). Actual IsPath walks with pairwise disjoint vertex supports cover all vertices. Equal t>=3,m>=2 and p>0,2p<=tm: all endpoint injections cover iff 3p<=tm. Equal bipartite K_m,m, p>0,p<=m with total balanced endpoints: all cover iff 3p<=2m+1. Every individually cross-part pair instance has a cover separately (prior literal admissibility, Theorem 2.2, distinct from total endpoint balance). Concrete independence of the three conditions and cutoff counterexamples K222, K333, K3,3, K4,4. Not general Dupuis-Wagon for vertex-transitive graphs or certified priority. Prior Hao Li and Yaqi Han arXiv:2612.40234v1.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+  },
+  "source_archive_sha256": "e1e294c6027a5a27c50e4515cbf7dcc74da282851418f3b8a9b3be71b5eb3fd3",
+  "full_archive_sha256": "50f3a74a375bb32c084a2571d6e16c7c0762ce7cc9b09f85ace4e41c5536d6ce",
+  "original_receipt_sha256": "533a262164add861b3b34318b30954aa6b419510ed24e2ab130180f68d105ac2",
+  "prior_core_receipt_sha256": "d621c9ca70c0e3d041b59951af59f963340deb96e4a69aebc8a1a942c0209c7a",
+  "source_manifest_sha256": "097a8f4e2b9ddf7aaa79fc807f18a2d1457475922fcc51a678fbdfc421048e53",
+  "full_manifest_sha256": "636bfb565d011e7e4909ffab89f0ed2c7eca1fb55c913529b556775039118a7b",
+  "build_order": [
+    "P058Hall",
+    "P058Walk",
+    "P058Counts",
+    "P058System",
+    "P058Criterion",
+    "P058Audit",
+    "P058CutoffArithmetic",
+    "P058FreshCore",
+    "P058BalancedCounts",
+    "P058BalancedCapacity",
+    "P058BipartiteCounts",
+    "P058BipartiteCapacity",
+    "P058FreshCutoffs"
+  ],
+  "accepted": [
+    {
+      "name": "P058Hall",
+      "exit": 0,
+      "peak_rss_kib": 1726612,
+      "elapsed_s": 2.62,
+      "source_sha256": "552ef5e250dea459c2941463e6f567a7e0cd57627ad26cadf249521d9b7559ca",
+      "object_sha256": "c4646d253022b6f35c0239777263fd1e1d7e04a94ebd782a408ba33f679d789c",
+      "log_sha256": "a6e89c1b0a11eb5223735b29974b9a5c90d0c22233499fa54a1c0665b3125593"
+    },
+    {
+      "name": "P058Walk",
+      "exit": 0,
+      "peak_rss_kib": 1875204,
+      "elapsed_s": 8.557,
+      "source_sha256": "fe6cd4589a89d51da232c6f91daa1b248027053dc64e9849cbc379e623a0841f",
+      "object_sha256": "a4cbb330cc62b180e4dde089a1611af0784c2200f501e965856531848c6e5ff1",
+      "log_sha256": "76f314109145f4b6db08264a26f64f92546a114afaf403d5c1eddecf0932f088"
+    },
+    {
+      "name": "P058Counts",
+      "exit": 0,
+      "peak_rss_kib": 1862796,
+      "elapsed_s": 2.722,
+      "source_sha256": "d037c2a2af5c58ef06048d3087840524f2e0d15485a89433e5092afd80688c1a",
+      "object_sha256": "1d8aacb5b701a32ca40e23b32cd8925fdc7d06a46cb9ea5a026ecc640e7c0599",
+      "log_sha256": "db675c84e83c11193ad4026c1ab0ef794d551880cc5112eb822dc0456a12d7b6"
+    },
+    {
+      "name": "P058System",
+      "exit": 0,
+      "peak_rss_kib": 1885348,
+      "elapsed_s": 3.017,
+      "source_sha256": "544b878fd65c89f50e1e28d4605c1aa27ed3f758bc6f0215fdb18d50f39233fe",
+      "object_sha256": "eb6497367c654c1527ffa9526a7b6716ced6302bbed3e88bcaababea2826e0bb",
+      "log_sha256": "7bcbaf3847ce2c3c7aaa1acf46fb8e83ec9732b8d82def00679e0fc011a1f5de"
+    },
+    {
+      "name": "P058Criterion",
+      "exit": 0,
+      "peak_rss_kib": 1879696,
+      "elapsed_s": 2.615,
+      "source_sha256": "52c366a544f61e7dd481e04cd4dbbd545f7562f78ba866612b90ab6c3be035eb",
+      "object_sha256": "406047448ee5292c4631c41b2c8f4b308fae10d3b823f2584853b0342b149899",
+      "log_sha256": "723c33dcc630de15e25050c2e0f9ba9d0db00bce1c5aea37f18381b307d54355"
+    },
+    {
+      "name": "P058Audit",
+      "exit": 0,
+      "peak_rss_kib": 1870588,
+      "elapsed_s": 2.213,
+      "source_sha256": "2c5907c418a36359a798f0d8b53babe9425e54eb726ee6aa105f038509fdf800",
+      "object_sha256": "847ef0c30c17bd1a2b4e0413d44827734dc1f4ac66ea27edec0c82eb302f918d",
+      "log_sha256": "fc8de25165e53bd3b3a4aed165d6e084d0395dd0ed75a985c980b40a5294def6"
+    },
+    {
+      "name": "P058CutoffArithmetic",
+      "exit": 0,
+      "peak_rss_kib": 1089452,
+      "elapsed_s": 1.106,
+      "source_sha256": "ee2344bbbfda6f9805bbeccf9843e1b3b657f4f55cdd7200a46b64ad3952adf1",
+      "object_sha256": "8292b2972e371251b2a6f2fcd22a4838145d8a5d69a3a21621e726dc7d456936",
+      "log_sha256": "3b0dffdd1bff08621be6e5847a8b649f278c98c59943482efaac4118a70de8e2"
+    },
+    {
+      "name": "P058FreshCore",
+      "exit": 0,
+      "peak_rss_kib": 1851488,
+      "elapsed_s": 1.508,
+      "source_sha256": "f0ec9762af9922fe9b63f368cbcf963a53e6aafa7d0e1b39d0611c23990207b6",
+      "object_sha256": "e8869aea9d8d28f4b7be7af1b0688fc41633fb615dacd186833b6af2f6f84344",
+      "log_sha256": "4bef3d2c1e414ccec42c29a27b4d1d040aa37860f99dc2b0f79de1f283f07f8e"
+    },
+    {
+      "name": "P058BalancedCounts",
+      "exit": 0,
+      "peak_rss_kib": 1875132,
+      "elapsed_s": 2.615,
+      "source_sha256": "2eefb9d139aac8bd21fa5d55601910b0e0aaafeea740e5f4c630b19f7b6a63b0",
+      "object_sha256": "f6c4c4f9cc47f1ea82cf8609286529b74ad7988340b74960fa002b4f8c9c9922",
+      "log_sha256": "5ee814cf6d343d329e81500264f086ef745622b9aafbfadbfd6bd878abe187bf"
+    },
+    {
+      "name": "P058BalancedCapacity",
+      "exit": 0,
+      "peak_rss_kib": 1884204,
+      "elapsed_s": 3.217,
+      "source_sha256": "e1658a83d4317f5ff44d6776e27bbb1c8cf9437bdce8a79c3eb66ac09374e4d3",
+      "object_sha256": "3d9efd6701cfdaaa7548ff8946a3af6ffdfd3a5aa36ad24b64bbab721bfc5ea9",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "P058BipartiteCounts",
+      "exit": 0,
+      "peak_rss_kib": 1877196,
+      "elapsed_s": 3.018,
+      "source_sha256": "ac69950fd2e397aa594c92935acf912167a7d64bb51cedba818caabf83c668a3",
+      "object_sha256": "1c78e4152120fec54f5ec21dcb1b6afee87a93fa5ee19df61715358d8e8f8a67",
+      "log_sha256": "bf1cb919fb2d7cdf15726565c41c350b7336235d6db3f6f8ec511dc91c9b21ae"
+    },
+    {
+      "name": "P058BipartiteCapacity",
+      "exit": 0,
+      "peak_rss_kib": 1905436,
+      "elapsed_s": 5.934,
+      "source_sha256": "b6907a6aa758a8aa58b96491d0cf502e2a0a728507951c096d364a51a154e736",
+      "object_sha256": "8a82fff6e569f9e4fb54e9f51984bc4a3a91515622ea844d3fd5b166696cc8f2",
+      "log_sha256": "7dfe0eabe5aa19f4b78e294abb268d7e8b3475b636c592f5d33292163f3650cd"
+    },
+    {
+      "name": "P058FreshCutoffs",
+      "exit": 0,
+      "peak_rss_kib": 1857816,
+      "elapsed_s": 1.814,
+      "source_sha256": "4b3dba6d97220cd51e4d70071adcc8c973cc44bf939d5f224be11f5b8438081e",
+      "object_sha256": "102edddb90c559c62f3da24dc9e8ec82a424e6be32be811612c3c3011e67e718",
+      "log_sha256": "638b5d1400b4452ebe8080430e2b77d3333d1d44873de7b46991f484301abb7c"
+    }
+  ],
+  "accepted_research_sources": 11,
+  "fresh_independent_imports": 2,
+  "prior_core_pairs_unchanged": 8,
+  "upstream_dependency": {
+    "module": "Mathlib.Combinatorics.Hall.Finite",
+    "source_sha256": "6d04d6f81cfc4fb1e7c8ecc4889eca396f7b534f90dbc52f6ca6a68c6e7fc341",
+    "object_sha256": "6a86824d00753f2d703c69a78f01b013347c0a705ad6017c1434ac3d5bd62631",
+    "note": "Missing pinned upstream module built once; upstream source or generated cache not part of public projection."
+  },
+  "fresh_axiom_reports": 35,
+  "fresh_check_reports": 13,
+  "unique_catalogued_declarations": 34,
+  "axioms": [
+    {
+      "declaration": "P058.avoid_same_color_matching",
+      "file": "p058-multipartite-paired-paths/P058Hall.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.insert_one",
+      "file": "p058-multipartite-paired-paths/P058Walk.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.insert_two",
+      "file": "p058-multipartite-paired-paths/P058Walk.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.incidence_le",
+      "file": "p058-multipartite-paired-paths/P058Counts.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.incidence_touch",
+      "file": "p058-multipartite-paired-paths/P058Counts.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.completes",
+      "file": "p058-multipartite-paired-paths/P058System.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.necessary",
+      "file": "p058-multipartite-paired-paths/P058Criterion.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.sufficient",
+      "file": "p058-multipartite-paired-paths/P058Criterion.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.cover_iff",
+      "file": "p058-multipartite-paired-paths/P058Criterion.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.Audit.no_cover1",
+      "file": "p058-multipartite-paired-paths/P058Audit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.Audit.no_cover2",
+      "file": "p058-multipartite-paired-paths/P058Audit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.Audit.no_cover3",
+      "file": "p058-multipartite-paired-paths/P058Audit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.floor_pair_capacity",
+      "file": "p058-multipartite-paired-paths/P058CutoffArithmetic.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.balanced_large_counts",
+      "file": "p058-multipartite-paired-paths/P058CutoffArithmetic.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.bipartite_floor_cutoff",
+      "file": "p058-multipartite-paired-paths/P058CutoffArithmetic.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.balanced_sufficient",
+      "file": "p058-multipartite-paired-paths/P058BalancedCounts.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.canonical_pairs",
+      "file": "p058-multipartite-paired-paths/P058BalancedCapacity.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.extend_pairs",
+      "file": "p058-multipartite-paired-paths/P058BalancedCapacity.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.balanced_counterexample",
+      "file": "p058-multipartite-paired-paths/P058BalancedCapacity.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.balanced_cutoff",
+      "file": "p058-multipartite-paired-paths/P058BalancedCapacity.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.endpointCount_eq_ends_color",
+      "file": "p058-multipartite-paired-paths/P058BipartiteCounts.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.twice_demand_color_le_ends",
+      "file": "p058-multipartite-paired-paths/P058BipartiteCounts.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.bipair_balanced",
+      "file": "p058-multipartite-paired-paths/P058BipartiteCapacity.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.bipair_same_count",
+      "file": "p058-multipartite-paired-paths/P058BipartiteCapacity.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.bipartite_balanced_counterexample",
+      "file": "p058-multipartite-paired-paths/P058BipartiteCapacity.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.bipartite_balanced_cutoff",
+      "file": "p058-multipartite-paired-paths/P058BipartiteCapacity.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P058.bipartite_cross_sufficient",
+      "file": "p058-multipartite-paired-paths/P058BipartiteCapacity.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "all222_two",
+      "file": "p058-multipartite-paired-paths/P058FreshCutoffs.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "not_all222_three",
+      "file": "p058-multipartite-paired-paths/P058FreshCutoffs.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "odd_part_other_pairs",
+      "file": "p058-multipartite-paired-paths/P058FreshCutoffs.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "bip3_balanced_two",
+      "file": "p058-multipartite-paired-paths/P058FreshCutoffs.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "bip3_balanced_three_fail",
+      "file": "p058-multipartite-paired-paths/P058FreshCutoffs.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "bip4_odd_balanced_three",
+      "file": "p058-multipartite-paired-paths/P058FreshCutoffs.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "bip3_cross_three",
+      "file": "p058-multipartite-paired-paths/P058FreshCutoffs.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "terminal": [
+    "P058.cover_iff",
+    "P058.balanced_cutoff",
+    "P058.bipartite_balanced_cutoff",
+    "P058.bipartite_cross_sufficient"
+  ],
+  "negative": [
+    {
+      "name": "P058WrongCondition",
+      "exit": 1,
+      "object_exists": false,
+      "source_sha256": "76e2e6102a52a76e81c162e646cd516374267d2da0aa9c1f49b3a5066099c8ff",
+      "log_sha256": "83814d588890646481d532221ff7174e9367780173ed5f5782008af29088a1f7"
+    },
+    {
+      "name": "P058WrongBipartite",
+      "exit": 1,
+      "object_exists": false,
+      "source_sha256": "b8f05627a62c387a18adf7a6aea2c58b61e141c986d9356fadd88563bd6ff796",
+      "log_sha256": "9e9f7ba8cdb1e11781495b8845eef85927ccd25d77abf7c78b242c61e0937367"
+    }
+  ],
+  "diagnostic_failures_excluding_intended_negative": 10,
+  "old_project_recompiled": 0,
+  "fresh_core_sha256": "4bef3d2c1e414ccec42c29a27b4d1d040aa37860f99dc2b0f79de1f283f07f8e",
+  "fresh_cutoff_sha256": "638b5d1400b4452ebe8080430e2b77d3333d1d44873de7b46991f484301abb7c",
+  "projection": "Only 13 accepted source files and scoped qualification; private diagnostic/rejected sources/raw logs, upstream cache and objects excluded. No fresh public checkout replay."
+}

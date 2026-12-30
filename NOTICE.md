@@ -160,3 +160,5 @@ The independently authored real-constant and fixed-map reverse-six increments us
 Zelinsky gap-three (3,11) partial refinement: original bounds and envelopes from Mittal and Newton arXiv:2612.40701v1 §§2–3; independently authored incremental Lean code and exact qualification. Earlier result and version archive unchanged; no complete conjecture or priority claim.
 
 P111 component-certified two-torsion matching proximity: prior Yu Gu, Simin You and Ruijia Zhang, arXiv:2612.39145v1 Problem 1 and Theorem 1.1 (fixed-forbidden-set algorithm and linear alternating-cycle bound). Independently authored scoped Lean sources only, no upstream copied source, no priority or broader complexity claim.
+
+P058 exact complete-multipartite prescribed spanning path-cover criterion and cutoffs: original Hao Li and Yaqi Han, arXiv:2612.40234v1, prior asymptotic and individually cross-part scope credited. Independently authored native proof source; one Mathlib Hall dependency used at exact upstream pin, cache and source not redistributed in this increment. No general conjecture or priority claim.

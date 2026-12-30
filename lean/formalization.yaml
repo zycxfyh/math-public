@@ -7056,6 +7056,167 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: SparsePartition.RealPower.residual_row_exists
+    file: p065-bipartite-profile/ProfileRowMinimum.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.residual_row_shave
+    file: p065-bipartite-profile/ProfileRowMinimum.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.rowLowMin_spec
+    file: p065-bipartite-profile/ProfileRowMinimum.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.rowLowMin_strict
+    file: p065-bipartite-profile/ProfileRowMinimum.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.rowLowMin_weak
+    file: p065-bipartite-profile/ProfileRowMinimum.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.rowLowMin_single_bound
+    file: p065-bipartite-profile/ProfileRowMinimum.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.rowLowMin_end_positive
+    file: p065-bipartite-profile/ProfileRowMinimum.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.lowCandidate_full_shift
+    file: p065-bipartite-profile/ProfileRowBlock.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.lowCandidate_single_residual
+    file: p065-bipartite-profile/ProfileRowBlock.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.rowBlock_value
+    file: p065-bipartite-profile/ProfileRowBlock.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.rowBlock_search_correct
+    file: p065-bipartite-profile/ProfileRowBlock.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.rowBlock_search_steps
+    file: p065-bipartite-profile/ProfileRowBlock.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.rowBlock_local
+    file: p065-bipartite-profile/ProfileRowBlock.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.nativeShoreArgmax_of_cover
+    file: p065-bipartite-profile/ProfileRowArgmax.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.nativeShoreArgmax_graph
+    file: p065-bipartite-profile/ProfileRowArgmax.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.rowCandidates_cover
+    file: p065-bipartite-profile/ProfileRowArgmax.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.rowLowValues_length_bound
+    file: p065-bipartite-profile/ProfileRowArgmax.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.rowAllocatedComparisons_bound
+    file: p065-bipartite-profile/ProfileRowArgmax.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.all_exponent_shore_argmax
+    file: p065-bipartite-profile/ProfileRowArgmax.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.rowLowMinNat_cast
+    file: p065-bipartite-profile/IndependentRowArgmaxAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.all_exponent_audit_p1_four_six
+    file: p065-bipartite-profile/IndependentRowArgmaxAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.reject_rowLowMin_is_all_constrained
+    file: p065-bipartite-profile/IndependentRowArgmaxAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SparsePartition.RealPower.reject_row_sentinel_is_native_pure
+    file: p065-bipartite-profile/IndependentRowArgmaxAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

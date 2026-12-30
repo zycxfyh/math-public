@@ -15,7 +15,8 @@ async def test_stdio():
     async with Client(target) as client:
         tools = {t.name: t for t in (await client.list_tools()).tools}
         assert set(tools) == {"count_echo", "challenge_echo", "reflect_echo", "verify_echo",
-                              "probe_clocks", "plan_clocks", "verify_clocks"}
+                              "probe_clocks", "plan_clocks", "verify_clocks",
+                              "sweep_clocks", "outlast_clocks"}
         assert all(t.annotations.read_only_hint and not t.annotations.open_world_hint for t in tools.values())
         view = ROOT / "chat" / "dist" / "fold.html"
         if view.is_file():
@@ -49,6 +50,12 @@ async def test_stdio():
         assert plan["steps"] == [5, 6]
         win = await run("probe_clocks", n=25, k=plan["steps"][0], second=plan["steps"][1])
         assert (await run("verify_clocks", receipt=json.dumps(win["record"])))["separates"]
+        assert (await run("sweep_clocks", k=7))["solved"] == 10
+        assert (await run("sweep_clocks", k=17))["solved"] == 22
+        beyond = await run("outlast_clocks", limit=17)
+        assert beyond["record"]["splitAt"] == 19
+        assert (await run("verify_clocks", receipt=json.dumps(beyond["record"])))["valid"]
+        beyond["record"]["tiedCounts"][0] = "2"
         trial["record"]["witness"] = None
         bad = json.loads(raw)
         bad["observation"]["a"] = "85"
@@ -61,9 +68,12 @@ async def test_stdio():
             ("probe_clocks", {"n": 25, "k": 7, "second": 7}),
             ("plan_clocks", {"n": 25, "budget": True}),
             ("verify_clocks", {"receipt": json.dumps(trial["record"])}),
+            ("sweep_clocks", {"k": 7, "second": 7}),
+            ("outlast_clocks", {"limit": 127}),
+            ("verify_clocks", {"receipt": json.dumps(beyond["record"])}),
         ]:
             assert (await client.call_tool(name, args)).is_error
-        print("All seven local tools and nine rejection cases passed. App available:", view.is_file())
+        print("All nine local tools and twelve rejection cases passed. App available:", view.is_file())
 
 
 if __name__ == "__main__":

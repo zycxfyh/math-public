@@ -142,11 +142,46 @@ def links(n, steps):
             for lang, suffix in (("en", ".html"), ("zh", ".zh.html"))}
 
 
+def sweep(*steps: int) -> dict:
+    """Ask the same question(s) separately at every known size."""
+    ks = _questions(steps)
+    scores = []
+    for n in SIZES:
+        row = probe(n, *ks)
+        scores.append(dict(n=n, groups=row["groups"], classes=row["classes"]))
+    return dict(steps=ks, tested=len(scores), solved=sum(s["groups"] == s["classes"] for s in scores),
+                scores=scores, command="python -B atlas/echo/dials.py sweep " + " ".join(map(str, ks)))
+
+
+def horizon(limit: int) -> dict:
+    """A counterexample to every test list bounded by limit. UI range 0..126."""
+    if type(limit) is not int or not 0 <= limit <= 126:
+        raise ValueError("expected a nonnegative horizon up to 126")
+    m = max(7, 6*((limit+5)//6)+1)
+    a, b = (1, m-1), (1, m+1)
+    u, v = ([returns(3*m, pair, k) for k in range(m+1)] for pair in (a, b))
+    if u[:-1] != v[:-1] or u[m]-v[m] != 2:
+        raise ArithmeticError("failed to reproduce the first difference")
+    return dict(schema="clock-horizon/v1", limit=limit, n=3*m, jumps=[list(a), list(b)],
+                tiedCounts=list(map(str, u[:-1])), splitAt=m, splitCounts=[str(u[-1]), str(v[-1])],
+                scope="ClockHorizon.different_clocks")
+
+
+def horizon_command(limit):
+    return f"python -B atlas/echo/dials.py horizon {limit}"
+
+
 def verify(text: str) -> dict:
     if not isinstance(text, str) or len(text.encode("utf8")) > 32768:
         raise ValueError("expected at most 32 KiB of JSON")
     try:
         obj = json.loads(text, object_pairs_hook=unique)
+        if obj["schema"] == "clock-horizon/v1":
+            expected = horizon(obj["limit"])
+            if json.dumps(obj, sort_keys=True) != json.dumps(expected, sort_keys=True):
+                raise ValueError("record differs from the recomputed result")
+            return dict(valid=True, limit=expected["limit"], splitAt=expected["splitAt"],
+                        command=horizon_command(expected["limit"]))
         n, ks = obj["n"], obj["steps"]
         if not isinstance(ks, list):
             raise ValueError("expected a list of lengths")
@@ -168,6 +203,8 @@ def main() -> int:
     solve = sub.add_parser("plan")
     solve.add_argument("n", type=int)
     solve.add_argument("budget", type=int)
+    sub.add_parser("sweep").add_argument("steps", type=int, nargs="+")
+    sub.add_parser("horizon").add_argument("limit", type=int)
     sub.add_parser("verify").add_argument("record", type=Path)
     opts = parser.parse_args()
     try:
@@ -175,6 +212,10 @@ def main() -> int:
             result = probe(opts.n, *opts.steps)
         elif opts.cmd == "plan":
             result = plan(opts.n, opts.budget)
+        elif opts.cmd == "sweep":
+            result = sweep(*opts.steps)
+        elif opts.cmd == "horizon":
+            result = horizon(opts.limit)
         else:
             with opts.record.open("rb") as reader:
                 result = verify(reader.read(32769).decode("utf8"))

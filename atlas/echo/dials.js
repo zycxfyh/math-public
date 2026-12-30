@@ -11,12 +11,12 @@
     return jumps.map(a => Math.min(a*u%n,n-a*u%n)).sort((a,b) => a-b);
   }
 
-  function powers(n,[a,b]) {
+  function powers(n,[a,b],limit=LIMIT) {
     // d[i] counts all walks ending at i. Keep large counts exact everywhere.
     const steps = [a,n-a,b,n-b];
     let d = Array.from({length:n}, (_,i) => BigInt(i===0));
     const out = [1n];
-    for(let k=1;k<=LIMIT;k++) {
+    for(let k=1;k<=limit;k++) {
       d = d.map((_,v) => steps.reduce((r,h) => r+d[(v+h)%n],0n));
       out.push(d[0]);
     }
@@ -96,5 +96,22 @@
     }
     throw Error("no separating schedule in the supported range");
   }
-  globalThis.ClockDetective = {LIMIT,SIZES,family,questions,relabel,powers,buckets,probe,plan};
+  function sweep(steps) {
+    const ks=questions(steps);
+    const scores=SIZES.map(n=>{
+      const rows=family(n);
+      return {n,groups:buckets(rows,ks).size,classes:rows.length};
+    });
+    return {steps:ks,tested:scores.length,solved:scores.filter(s=>s.groups===s.classes).length,scores};
+  }
+
+  function horizon(limit) {
+    if(!Number.isInteger(limit)||limit<0||limit>126)throw new RangeError("choose a limit in 0..126");
+    const m=Math.max(7,6*Math.ceil(limit/6)+1),n=3*m,jumps=[[1,m-1],[1,m+1]];
+    const [u,v]=jumps.map(p=>powers(n,p,m));
+    if(u.findIndex((x,k)=>x!==v[k])!==m||u[m]-v[m]!==2n)throw Error("inconsistent horizon");
+    return {schema:"clock-horizon/v1",limit,n,jumps,tiedCounts:u.slice(0,m).map(String),splitAt:m,
+      splitCounts:[String(u[m]),String(v[m])],scope:"ClockHorizon.different_clocks"};
+  }
+  globalThis.ClockDetective = {LIMIT,SIZES,family,questions,relabel,powers,buckets,probe,plan,sweep,horizon};
 })();

@@ -102,7 +102,7 @@ Use an MCP client that can launch a **stdio** server with the
 [MCP Python SDK v2](https://py.sdk.modelcontextprotocol.io/v2/) available
 to its Python interpreter. Tested with `mcp==2.4.1`. Run
 `python -B /absolute/path/to/atlas/echo/server.py`. No API key,
-model, remote endpoint or hosted service is required. The four tools
+model, remote endpoint or hosted service is required. The nine tools
 are read-only. No tool takes a file path or runs user code.
 
 | Call | What to ask next |
@@ -147,4 +147,50 @@ for browser checks.
 
 在仓库根目录按上方命令运行。`check.py` 只用 Python 标准库。`verify` 的输入是下载的 JSON 文件，`verify_echo` 接收 JSON 文本。复核通过表示记录和重算结果一致，即使记录中写的是一条后来被反例推翻的猜想。
 
-智能体可选用 `server.py` 提供的四个本地只读工具。试着让它“找出所有偶数步都打平的最早反例，给出两边计数和重放链接，再显示该步数最后一行没有搭档的走法”。构建可选的对话界面后，支持 MCP Apps 的客户端可以在回答里继续翻折。普通读者打开网页即可，无需安装这些组件。
+智能体可选用 `server.py` 提供的九个本地只读工具。试着让它“找出所有偶数步都打平的最早反例，给出两边计数和重放链接，再显示该步数最后一行没有搭档的走法”。构建可选的对话界面后，支持 MCP Apps 的客户端可以在回答里继续翻折。普通读者打开网页即可，无需安装这些组件。
+
+## Clock detective · 钟面侦探
+
+In the built site open `film.zh.html` or `film.html` for a 96-second
+animated proof with chapter links. Open `detective.zh.html` or
+`detective.html` to try a single question or two questions fixed in advance.
+Choose the longest length as the cost. The domain is odd sizes 9 through
+51 and lengths 1 through 28. Disconnected clocks are included.
+The census is a finite computation. The browser uses walk counts and
+Python independently counts pairs of sign rows.
+
+```sh
+python -B atlas/echo/dials.py probe 25 7
+python -B atlas/echo/dials.py plan 25 2
+python -B atlas/echo/dials.py verify clocks.json
+python -B atlas/echo/dials.py sweep 17
+python -B atlas/echo/dials.py horizon 17
+lean -DwarningAsError=true atlas/echo/Horizon.lean
+```
+
+| Additional local tool | What it checks |
+| --- | --- |
+| `probe_clocks(n=25, k=7)` | The two colliding graphs and the first length telling them apart. |
+| `plan_clocks(n=25, budget=2)` | The smallest maximum length. Try 5 and 6 together. |
+| `sweep_clocks(k=17)` | All 22 sizes separately. |
+| `outlast_clocks(limit=17)` | A connected pair of size 57 which agrees for every length through 18. |
+| `verify_clocks(receipt=…)` | Recompute a clock-detective/v1 or clock-horizon/v1 record from JSON text. |
+
+For any length limit pick m = 6t + 7 larger than that limit. On 3m
+marks use ±1 and ±(m−1) versus ±1 and ±(m+1). Encode the two
+positions as P−mR and P+mR with P the direction sum and R the signed
+number of long choices. Before m steps only P = 0 can return, so the
+tests agree. At m steps each boundary P = ±m contributes one extra
+return on the first clock. Indeed the difference between the numbers
+of subsets of sizes 1 and 2 modulo 3 has period six, starting at length
+zero with 0, 1, 1, 0, −1, −1. [Horizon.lean](Horizon.lean) proves
+the first difference and excludes any adjacency-preserving bijection on
+residues. This expository example is independent of the paper and its
+formalization inventory. No priority claim is made.
+
+短片的八个章节可以直接跳转到相应的走法。钟面侦探在 22 种已知
+格数上检验提问策略，两个问题须事先选好。固定问 17 步在这 22 种
+尺寸上均能认全。运行上面的 horizon 命令，换成 57 格的两只钟，
+前 18 步全部一样，直到第 19 步才出现差别。生成器允许上限 0 到
+126。独立 Lean 附录对任意自然数上限证明了这个构造。该结论讨论
+回返计数随格数变化的局限，不回答一般的 Erdős 问题。

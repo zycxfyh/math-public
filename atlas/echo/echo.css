@@ -46,6 +46,8 @@
 .ec-answer{color:var(--teal);font-weight:600;margin:.85rem auto .32rem}
 .ec-jumps{justify-content:center;margin:1.1rem 0 .68rem;border-top:1px solid var(--rule);padding-top:1.07rem}
 .ec-note,.echo #score p,.echo #copy-state{color:var(--muted);font-size:.895rem;overflow-wrap:anywhere}
+.ec-shortcuts{display:flex;justify-content:center;flex-wrap:wrap;gap:.48rem 1rem;font-size:.93rem;font-weight:600;margin:.6rem 0}
+.ec-play .ec-note{text-align:center;margin:.25rem auto .75rem}
 #notes{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;margin:.65rem 0}
 #notes button{display:grid;justify-items:center;font-family:var(--mono);padding:.4rem .08rem}
 #notes .ec-now{background:var(--ink);color:white}

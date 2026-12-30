@@ -89,7 +89,8 @@
     clearInterval(timer);
     timer = null;
     $("#play-route").setAttribute("aria-pressed","false");
-    put("#play-route",t("Play this walk","播放这条路线"));
+    const paused = Number($("#cursor").value)>0 && Number($("#cursor").value)<k;
+    put("#play-route",paused ? t("Resume","继续播放") : t("Play this walk","播放这条路线"));
   }
   function columns() {
     const band = $("#bands");
@@ -122,6 +123,7 @@
     }
     put("#routes","A   "+path.a.join(" → ")+"\nB   "+path.b.join(" → "));
     frame(k);
+    put("#play-route",t("Play this walk","播放这条路线"));
     put("#endpoints",`P = ${path.x}    Q = ${path.y} · ${t("Final marks","最终位置")}   A ${path.a[k]} / B ${path.b[k]}`);
   }
   function split(d) {
@@ -263,13 +265,14 @@
     $("#play-route").onclick=()=>{
       if (timer) { stopPlay(); return; }
       stopSound();
-      let i=0;
-      frame(0);
+      let i=Number($("#cursor").value);
+      if (i>=k) i=0;
+      frame(i);
       put("#play-route",t("Pause","暂停"));
       $("#play-route").setAttribute("aria-pressed","true");
       timer=setInterval(()=>{ frame(++i); if (i>=k) stopPlay(); },440);
     };
-    $("#cursor").oninput=e=>{stopPlay();frame(Number(e.target.value));};
+    $("#cursor").oninput=e=>{frame(Number(e.target.value));stopPlay();};
     $("#listen").onclick=listen;
     $("#notes").onclick=e=>{
       const button=e.target.closest("[data-tone]");

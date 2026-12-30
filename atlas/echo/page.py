@@ -75,6 +75,9 @@ def page(site):
 <p>{t("Rising notes mean A leads. Falling notes mean B leads. Two identical notes mean a tie. Pitch does not encode the size of the gap.", "上行表示 A 多，下行表示 B 多，同音表示平局。音高不表示差额大小。")}</p>
 <p id="sound-status" role="status"></p></div>
 <p class="ec-note" id="total"></p>
+<div class="ec-shortcuts"><a href="#tapes">{t("Edit a walk", "改一条路线")}</a>
+<a href="#fold">{t("Fold two paths together", "动手翻折")}</a>
+<a href="#challenge">{t("Challenge a rule", "给猜想找反例")}</a></div>
 </section>
 <details class="ec-details"><summary>{t("Check every count through step 14", "核对前 14 步的每一项计数")}{icon("down")}</summary>
 {table(t)}<p>{t("Begin with a single empty walk at 0. At each step, every mark sends its whole count to each of its four neighbours. Read the new count at mark 0. These are vertex walks, not distances in the line graph.", "第 0 步只有一条空走法。每一步，每一格把自己的计数分别送给四个邻居。把到达同一格的数加起来，读取 0 格。这次数的是顶点上的闭游走，与原题的线图距离有别。")}</p></details>
@@ -94,6 +97,7 @@ def page(site):
 <div class="ec-row"><button id="play-route" aria-pressed="false">{t("Play this walk", "播放这条路线")}</button>
 <label for="cursor">{t("Frame", "逐步看")} <b id="frame"></b></label><input id="cursor" type="range" min="0" max="6" value="6"></div>
 <div id="endpoints" role="status"></div>
+<p class="ec-note">{t("This panel follows a single walk. Above, every possible walk is counted, so the totals stay fixed when you flip a sign.", "这里追踪的是一条路线。上面的钟面数了全部走法，翻转符号不会改动总数。")}</p>
 <details><summary>{t("All positions in order", "逐步查看两条路线")}{icon("down")}</summary><div id="routes"></div></details></div>
 <p>{t("Now add the signs in each row. Call the totals P and Q. One row ending at 7 could be seven pluses. Its order no longer matters to the final position, but every ordering still counts as a walk.", "把上下两行的正负号分别相加，得到 P 和 Q。比如七个加号让 P 等于 7。调换列的顺序不改变终点，但不同的走法仍要分别计数。")}</p>
 <div class="ec-gates"><div><b class="ec-A">A</b> P ≡ 0 (mod 7) <span>{t("and", "且")}</span> Q ≡ −P (mod 3)</div>

@@ -4,6 +4,7 @@ from itertools import groupby
 from pathlib import Path
 
 from .data import ROOT
+from .echo.plate import fold_plate
 from .figures import challenge_plate, plate
 
 NOTICE = "<!-- Generated with python -B -m atlas guides. Edit atlas/families.toml or atlas/guides.py. -->"
@@ -109,6 +110,7 @@ def generated(data):
         "preprints/README.md": papers(data),
         "lean/README.md": projects(data),
         "atlas/figures/clique.svg": challenge_plate(),
+        "atlas/figures/clock-fold.svg": fold_plate(),
         **{file: plate(cols) for file, cols in PLATES.items()},
     }
 
@@ -127,7 +129,7 @@ def sync(data, *, write=False):
         if (
             path.exists()
             and name not in PLATES
-            and name != "atlas/figures/clique.svg"
+            and name not in ("atlas/figures/clique.svg", "atlas/figures/clock-fold.svg")
             and NOTICE not in path.read_text(encoding="utf8")
         ):
             raise ValueError(f"Refusing to replace a hand-maintained guide: {name}")

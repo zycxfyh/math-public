@@ -132,6 +132,9 @@ def proof(t, end, rev):
 <details id="agent"><summary>{t("Reproduce this with a local agent", "让本地智能体复核这次实验")}{icon("down")}</summary>
 <p>{t("Try this task. Find the shortest question that separates all clocks at each known size. Test it on the 22 sizes. Then beat your own test with two connected clocks. Return the first difference and a verifiable record.",
 "试试这项任务。找出能在每个已知尺寸内分开所有钟的最短通用一问。在 22 个尺寸上检验。随后构造两只连通的钟，推翻自己对所有尺寸的猜想。交出首次分歧和可复核记录。")}</p>
+<p><a href="{code("mission.py")}">{t("Run a complete example", "跑一遍完整示例")}</a> · {t("A deterministic MCP client tries lengths in order, records all failed sizes, then challenges its own best rule. It requires the local SDK and no model.", "确定性的 MCP 客户端依次尝试步数，保留每次失败的尺寸，再挑战自己的最优问法。需要在本机安装 SDK，无需模型。")}</p>
+<pre tabindex="0">python -B atlas/echo/mission.py --save run</pre>
+<p>{t("You can also ask a tool-enabled assistant to use the following calls.", "也可以让能调用工具的助手尝试下面的操作。")}</p>
 <pre tabindex="0">sweep_clocks(k=17)
 outlast_clocks(limit=17)
 verify_clocks(receipt=…)</pre>

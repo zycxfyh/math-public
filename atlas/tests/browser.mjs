@@ -172,7 +172,8 @@ async function inspectClockSeries() {
   assert.equal(BigInt(big.splitCounts[0])-BigInt(big.splitCounts[1]),2n);
   await el('#source summary').click();
   await el('#agent summary').click();
-  await audit();
+  // axe requests styles via XHR, which Chrome blocks between file URLs.
+  if (base.startsWith('http')) await audit();
 }
 
 async function inspectClocks() {

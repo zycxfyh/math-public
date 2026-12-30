@@ -21,7 +21,20 @@
 
 [A 更多](https://zycxfyh.github.io/math-public/echo.zh.html?k=7&guess=A) · [还是平局](https://zycxfyh.github.io/math-public/echo.zh.html?k=7&guess=tie) · [B 更多](https://zycxfyh.github.io/math-public/echo.zh.html?k=7&guess=B)
 
-[亲手翻折一条路线](https://zycxfyh.github.io/math-public/echo.zh.html?k=7&first=7&pair=22#fold) · [给猜想找反例](https://zycxfyh.github.io/math-public/echo.zh.html#challenge) · [Lean 证明与本地智能体工具](atlas/echo/README.md#中文)
+<a href="https://zycxfyh.github.io/math-public/echo.zh.html?k=7&amp;first=7&amp;pair=22#fold"><img src="atlas/figures/clock-fold.svg" width="100%" alt="两条回家的路线。第二行符号的累计和在第三步碰到高度 1，沿此折线翻转后半段，终点从 +5 变成 −3。点击亲手翻折。"></a>
+
+**[▶ 看 96 秒数学短片](https://zycxfyh.github.io/math-public/film.zh.html)** · [亲手翻折图中路线](https://zycxfyh.github.io/math-public/echo.zh.html?k=7&first=7&pair=22#fold) · [给猜想找反例](https://zycxfyh.github.io/math-public/echo.zh.html#challenge)
+
+现在把步长藏起来。[只问一次，能认出每只钟吗？](https://zycxfyh.github.io/math-public/detective.zh.html?n=25&k=7#board) 把你的问法拿去[同时挑战 22 种尺寸](https://zycxfyh.github.io/math-public/beyond.zh.html)。即使全对，故事也还没结束。
+
+<details>
+<summary>把这道题交给智能体</summary>
+
+> 找出能在 22 种已知尺寸里认全每只钟的最短一问。再构造两只连通的钟，让它们直到这一步都给出相同回答。交出首次分歧的步数、两边计数和一份可复核的记录。
+
+[本地工具和复现实例](atlas/echo/README.md#中文) · [在网页上构造反例](https://zycxfyh.github.io/math-public/beyond.zh.html?k=17&limit=17#horizon) · [任意上限的 Lean 证明](atlas/echo/Horizon.lean)
+
+</details>
 
 ## 哪条假设被藏起来了？
 

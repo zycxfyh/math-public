@@ -1,6 +1,6 @@
 # Two clocks, one walk
 
-[Play](https://zycxfyh.github.io/math-public/echo.html) · [中文](#中文) · [Try a fold](https://zycxfyh.github.io/math-public/echo.html?k=7&first=7&pair=22#fold) · [Sample JSON](example.json) · [Paper](../../preprints/erdos934-abelian/README.md)
+[Play](https://zycxfyh.github.io/math-public/echo.html) · [Watch](https://zycxfyh.github.io/math-public/film.html) · [Design a test](https://zycxfyh.github.io/math-public/detective.html) · [Beat it](https://zycxfyh.github.io/math-public/beyond.html) · [中文](#中文) · [Try a fold](https://zycxfyh.github.io/math-public/echo.html?k=7&first=7&pair=22#fold) · [Sample JSON](example.json) · [Paper](../../preprints/erdos934-abelian/README.md)
 
 Take a walk on the integers modulo 21. Choose a signed jump of size
 1 or 6 on A, 1 or 8 on B. Walks are ordered, with backtracking allowed.
@@ -112,6 +112,24 @@ are read-only. No tool takes a file path or runs user code.
 | `challenge_echo(start=0, kind="even", relation="tie")` | Find the first exception and return its counts. |
 | `verify_echo(receipt=…)` | Pass the JSON text of a downloaded record. Does it reproduce? |
 
+For a complete [client example](mission.py), run the following with the same SDK.
+The optional `--save` argument creates a new folder. Omit it for a read-only run.
+
+```sh
+python -B atlas/echo/mission.py --save run
+python -B atlas/echo/dials.py verify run/counterexample.json
+```
+
+The client uses an explicit search policy. There is no language model.
+It tests the shortest lengths first. Solving 21 sizes at length 15 and
+only 18 at length 16 shows why a longer walk need not be better. It
+finds a pair that defeats every shorter question, then finds a fresh
+counterexample beyond the sample. The 38 calls include 19 recomputations.
+`summary.json` records each call, the missed sizes and bilingual replay
+links. `receiptFrom` refers to an adjacent file whose JSON is sent as text.
+This exercises the local protocol. Independent browser algorithms are
+compared in [the Node tests](../tests/dials.test.mjs).
+
 A prompt to try in a tool-enabled conversation is *Test whether all even
 lengths tie. Give me the first exception and a replay link, then show
 the last unpaired row for that length. Explain why the visual pattern
@@ -131,13 +149,13 @@ npm --prefix atlas/echo/chat run build
 python -B atlas/echo/test_mcp.py
 ```
 
-Reader tests are `python -B -m unittest atlas.tests.test_echo` and
-`node --test atlas/tests/echo.test.mjs`. See [the atlas](../README.md)
+Reader tests are `python -B -m unittest atlas.tests.test_echo atlas.tests.test_dials` and
+`node --test atlas/tests/echo.test.mjs atlas/tests/dials.test.mjs`. See [the atlas](../README.md)
 for browser checks.
 
 ## 中文
 
-[开始玩](https://zycxfyh.github.io/math-public/echo.zh.html) · [试一次翻折](https://zycxfyh.github.io/math-public/echo.zh.html?k=7&first=7&pair=22#fold) · [检验猜想](https://zycxfyh.github.io/math-public/echo.zh.html#challenge)
+[开始玩](https://zycxfyh.github.io/math-public/echo.zh.html) · [看短片](https://zycxfyh.github.io/math-public/film.zh.html) · [钟面侦探](https://zycxfyh.github.io/math-public/detective.zh.html) · [构造反例](https://zycxfyh.github.io/math-public/beyond.zh.html) · [试一次翻折](https://zycxfyh.github.io/math-public/echo.zh.html?k=7&first=7&pair=22#fold) · [检验猜想](https://zycxfyh.github.io/math-public/echo.zh.html#challenge)
 
 从 0 出发，每一步可走四个方向，允许重复顶点和边。前六步都打平，第七步 A 多两种，第八步又相同，第十四步 B 多两种。
 
@@ -149,6 +167,8 @@ for browser checks.
 
 智能体可选用 `server.py` 提供的九个本地只读工具。试着让它“找出所有偶数步都打平的最早反例，给出两边计数和重放链接，再显示该步数最后一行没有搭档的走法”。构建可选的对话界面后，支持 MCP Apps 的客户端可以在回答里继续翻折。普通读者打开网页即可，无需安装这些组件。
 
+安装上述 MCP SDK 后，用 `python -B atlas/echo/mission.py --save run` 在新目录保留一次完整的本地实验。[这个客户端](mission.py)按确定的策略逐一尝试步数，记录失败的格数，寻找同时挡住所有更短问法的一对钟，再换一对更大的钟。38 次调用中有 19 次是复算。无需模型或密钥。查看 `run/summary.json`，或用 `python -B atlas/echo/dials.py verify run/counterexample.json` 复算最后的记录。
+
 ## Clock detective · 钟面侦探
 
 In the built site open `film.zh.html` or `film.html` for a 96-second
@@ -157,7 +177,18 @@ animated proof with chapter links. Open `detective.zh.html` or
 Choose the longest length as the cost. The domain is odd sizes 9 through
 51 and lengths 1 through 28. Disconnected clocks are included.
 The census is a finite computation. The browser uses walk counts and
-Python independently counts pairs of sign rows.
+Python independently counts pairs of sign rows. The 2,596 jump pairs
+across the catalogue are grouped at each size by multiplication by units.
+Each multiplier gives a relabelling. At each size, length 17 separates
+all representatives, so the 216 orbits in total are exactly the graph
+types. At 51 marks, (1,16) and (1,18) agree up through length 16. This
+makes 17 optimal for this sample, even allowing any list of shorter tests.
+
+Try `beyond.html` to test all 22 sizes together or build an example
+for any limit from 0 to 126. Open `beyond.zh.html` for Chinese. The
+browser's downloaded `sweep.json` and `horizon.json` work with the
+same `verify` command. To resolve ties between strategies, prefer fewer
+questions and then the smaller first length.
 
 ```sh
 python -B atlas/echo/dials.py probe 25 7
@@ -174,7 +205,7 @@ lean -DwarningAsError=true atlas/echo/Horizon.lean
 | `plan_clocks(n=25, budget=2)` | The smallest maximum length. Try 5 and 6 together. |
 | `sweep_clocks(k=17)` | All 22 sizes separately. |
 | `outlast_clocks(limit=17)` | A connected pair of size 57 which agrees for every length through 18. |
-| `verify_clocks(receipt=…)` | Recompute a clock-detective/v1 or clock-horizon/v1 record from JSON text. |
+| `verify_clocks(receipt=…)` | Recompute a clock-detective/v1, clock-sweep/v1 or clock-horizon/v1 record from JSON text. |
 
 For any length limit pick m = 6t + 7 larger than that limit. On 3m
 marks use ±1 and ±(m−1) versus ±1 and ±(m+1). Encode the two

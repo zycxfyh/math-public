@@ -7,6 +7,8 @@ from pathlib import Path
 
 from mcp import Client, StdioServerParameters
 
+from mission import solve
+
 ROOT = Path(__file__).resolve().parent
 
 
@@ -80,6 +82,12 @@ async def test_stdio():
             ("verify_clocks", {"receipt": json.dumps(beyond["record"])}),
         ]:
             assert (await client.call_tool(name, args)).is_error
+        summary, rows = await solve(client)
+        assert summary["shortest"] == 17
+        assert summary["lowerBound"]["n"] == 51
+        assert summary["counterexample"]["splitAt"] == 19
+        assert len(rows) == 19 and len(summary["calls"]) == 38
+        assert all(row["steps"] == [i] for i, row in enumerate(list(rows.values())[:17], 1))
         print("All nine local tools and fourteen rejection cases passed. App available:", view.is_file())
 
 

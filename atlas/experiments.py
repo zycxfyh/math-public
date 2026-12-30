@@ -35,16 +35,23 @@ def experiments(site):
     t, end = site.t, site.end
     title = t("Experiments", "交互实验")
     desc = t(
-        "Change an assumption or test a witness in your browser. Each experiment links to the corresponding Lean declaration.",
-        "改动一个假设，或检查一个具体例子。每项实验在浏览器中计算，并链接至对应的 Lean 声明。",
+        "Try a conjecture in your browser, find where it breaks and follow the links to see what Lean proves.",
+        "在浏览器里试一个猜想，找出它在哪里失效，再打开源码核对 Lean 证明的范围。",
     )
     body = f"""<div class="family-head"><div class="eyebrow">Proof Atlas <b> / </b> {t("Interactive", "可交互")}</div>
 <h1>{title}</h1><p class="dek">{desc}</p>
-<p><a class="textlink" href="echo{end}">{t("Cayley graph story · Two clocks, one walk", "Cayley 图番外 · 两只钟，谁先露馅？")}{icon("arrow")}</a></p>
-<p><a class="textlink" href="detective{end}">{t("Clock detective · Design a question", "钟面侦探 · 只问一次，认出所有钟")}{icon("arrow")}</a></p>
 <p><a href="{t("challenges.pdf", "challenges.zh-CN.pdf")}">{t("Four printable question cards", "打印四张实验题卡")} {icon("download")}</a>
  · {t("A4 PDF, print on both sides and flip on the long edge.", "A4 双面 PDF，沿长边翻页。")}</p>
-</div><div class="experiments">"""
+</div>
+<section class="clock-series" aria-labelledby="clock-title">
+<div><div class="eyebrow">{t("Graph theory", "图论")} <b>/</b> {t("A story in three questions", "三个问题")}</div>
+<h2 id="clock-title">{t("Two clocks, one walk", "两只钟，谁先露馅？")}</h2>
+<a class="clock-watch" href="film{end}"><img src="clock-fold.svg" width="1140" height="324" alt="">
+<span>{icon("play")}{t("Watch the short film", "看短片")} · 1:36</span></a></div>
+<ol><li><a href="echo{end}"><span>01</span>{t("Tied after six steps. What about seven?", "六步打平。第七步呢？")}{icon("arrow")}</a></li>
+<li><a href="detective{end}?n=25&amp;k=7#board"><span>02</span>{t("Can a single question identify a clock?", "只问一次，能认出每只钟吗？")}{icon("arrow")}</a></li>
+<li><a href="beyond{end}"><span>03</span>{t("Pass all 22 tests. Can you still be wrong?", "22 次全对，还能找出反例吗？")}{icon("arrow")}</a></li></ol>
+</section><div class="experiments">"""
     for i, lab in enumerate(LABS, 1):
         f = lab_for(site.data, lab)
         body += f'''<article><a href="{lab}{end}">

@@ -27,7 +27,24 @@ steps. **Who has more after seven?** Pick one to play.
 
 [A has more](https://zycxfyh.github.io/math-public/echo.html?k=7&guess=A) · [Still tied](https://zycxfyh.github.io/math-public/echo.html?k=7&guess=tie) · [B has more](https://zycxfyh.github.io/math-public/echo.html?k=7&guess=B)
 
-[Fold a walk](https://zycxfyh.github.io/math-public/echo.html?k=7&first=7&pair=22#fold) · [Test your own rule](https://zycxfyh.github.io/math-public/echo.html#challenge) · [Lean and local agent tools](atlas/echo/README.md)
+<a href="https://zycxfyh.github.io/math-public/echo.html?k=7&amp;first=7&amp;pair=22#fold"><img src="atlas/figures/clock-fold.svg" width="100%" alt="Two walks home. After the third step the running sum of the second signs reaches 1. Folding the rest takes the endpoint from +5 to −3. Open the fold."></a>
+
+**[▶ Watch the proof in 96 seconds](https://zycxfyh.github.io/math-public/film.html)** · [Fold this walk yourself](https://zycxfyh.github.io/math-public/echo.html?k=7&first=7&pair=22#fold) · [Test your own rule](https://zycxfyh.github.io/math-public/echo.html#challenge)
+
+Now hide the jumps. [Can you identify a clock with a single question?](https://zycxfyh.github.io/math-public/detective.html?n=25&k=7#board)
+Try the same question on [22 sizes at once](https://zycxfyh.github.io/math-public/beyond.html).
+Even a perfect score leaves room for a surprise.
+
+<details>
+<summary>Give the puzzle to an agent</summary>
+
+> Find the shortest single question that works at all 22 known sizes.
+> Build two connected clocks that agree on every length up to that one.
+> Show me the first difference, both counts, and a record I can check.
+
+[Local tools and reproducible examples](atlas/echo/README.md#optional-local-tools) · [Build a counterexample in the browser](https://zycxfyh.github.io/math-public/beyond.html?k=17&limit=17#horizon) · [Lean proof for any limit](atlas/echo/Horizon.lean)
+
+</details>
 
 ## Find the missing hypothesis
 

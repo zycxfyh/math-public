@@ -329,6 +329,15 @@ sources:
   location: "Proposition 2.1 and earlier exact sufficiently-large bisection results."
   relationship: background
   author_endorsement: not-contacted
+- title: Minimum-cost perfect matchings with forbidden sums
+  authors:
+  - Yu Gu
+  - Simin You
+  - Ruijia Zhang
+  id: https://arxiv.org/abs/2612.39145v1
+  location: "Problem 1 and introduction; prior fixed-F algorithm and linear alternating-cycle bound; here only component-certified two-torsion refinement."
+  relationship: adapts
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -8329,6 +8338,104 @@ status:
     - Quot.sound
   - declaration: Zelinsky.NineDraft.partial_head_negative_control
     file: zelinsky-nine-prime/IndependentQ11Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P111BinaryFlip.binary_cube_bound
+    file: p111-forbidden-sum-matching/P111BinaryFlipCore.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P111BinaryFlip.incident_rollback
+    file: p111-forbidden-sum-matching/P111CellRollback.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P111BinaryFlip.rollback_perfect
+    file: p111-forbidden-sum-matching/P111CellRollback.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P111BinaryFlip.rollback_sum
+    file: p111-forbidden-sum-matching/P111CellRollback.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P111BinaryFlip.strict_cell_proximity
+    file: p111-forbidden-sum-matching/P111CellRollback.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P111BinaryFlip.lex_cell_proximity
+    file: p111-forbidden-sum-matching/P111CellRollback.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P111BinaryFlip.Audit.concrete_consumer
+    file: p111-forbidden-sum-matching/P111BinaryFlipAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P111BinaryFlip.Audit.unique_allowed
+    file: p111-forbidden-sum-matching/P111BinaryFlipAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P111BinaryFlip.Audit.bad_unique_allowed
+    file: p111-forbidden-sum-matching/P111BinaryFlipAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P111BinaryFlip.Audit.bad_card_control
+    file: p111-forbidden-sum-matching/P111BinaryFlipAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P111BinaryFlip.Audit.perfect_both
+    file: p111-forbidden-sum-matching/P111BinaryFlipAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P111BinaryFlip.Audit.costly_expensive
+    file: p111-forbidden-sum-matching/P111BinaryFlipAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P111BinaryFlip.Audit.sharp_example
+    file: p111-forbidden-sum-matching/P111BinaryFlipAudit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P111BinaryFlip.Audit.bad_two_torsion_control
+    file: p111-forbidden-sum-matching/P111BinaryFlipAudit.lean
     sorry_count: 0
     axioms:
     - propext

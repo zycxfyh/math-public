@@ -1,0 +1,230 @@
+{
+  "scope": "For original edge-identity loopless multigraph perfect matchings, conditional on a supplied vertex-cell map closed for both matchings: every rollback over selected cells preserves exact incidence and perfectness, with additive gain identity. If an allowed cost-minimal matching has strictly improving rollback gains at every selected cell, or is lexicographically closest (disagreement count) among permitted cost optima to an ordinary cost minimizer, with an actual differing edge per cell, and each selected cell label gain is 2-torsion, then 2^|S| <= |F|+1. Concrete two disjoint C4 example attains equality 4=3+1 and a concrete ZMod4 example refutes dropping the torsion hypothesis. No general graph alternating-cycle decomposition, all-cardinality sharp family or algorithmic complexity improvement is claimed. Prior Gu-You-Zhang arXiv:2612.39145v1 Problem 1, Theorem 1.1 and introduction already establish fixed-forbidden-set deterministic polynomial algorithm and linear alternating-cycle bound.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "source_archive_sha256": "0848e07e8df7b8c5d044f623492bcc6c6122b76be2836ebfe83cfc5d2b21e570",
+  "full_archive_sha256": "dabdff7121b005cab78bbee5ea9c9fe0c894123e4c984b8ac8636e1fbfd1c3ff",
+  "original_receipt_sha256": "87bc60990921d59923f8172544b242fe38c107aeaf873de8d0583c949171e62e",
+  "scope_sha256": "dc6dc7089530825843420cc24ed79d66e1c6ca0b7d9a624e94aa559d3f9321f2",
+  "build_order": [
+    "P111BinaryFlipCore",
+    "P111CellRollback",
+    "P111BinaryFlipAudit",
+    "IndependentP111Audit"
+  ],
+  "accepted_sources": {
+    "P111BinaryFlipCore": {
+      "source_sha256": "7e50ad966f61c78a3a4c6230f7dcd98c8128ad947bbf1b0467b2d6d069739a43",
+      "object_sha256": "cdad47b3b95839c7fe49302d56692e8278dee14733b260bc09734b0e99a1823a"
+    },
+    "P111CellRollback": {
+      "source_sha256": "81b4c4eea15af859ae0a51b63ea0f23d8ce8fb7c2e0a16c182d6ea9ba005457d",
+      "object_sha256": "b208c38788b3225d3a2f1b985f6d19cf1243c85ced9bced558a351db8ac8855d"
+    },
+    "P111BinaryFlipAudit": {
+      "source_sha256": "bc38ae0eeeadf96efb2f27be80f908472cfb7527714dd2e8e05f77508acc08ca",
+      "object_sha256": "6ce04e02ca452a3aec149681ead7d74e5c71bc2f6fa6ab91e6cc7d18862a5e01"
+    },
+    "IndependentP111Audit": {
+      "source_sha256": "01b18d05b8920326e04849546c03b88b14dbf6f5edb99f18f77ead29b4965ca4",
+      "object_sha256": "dfec921b4c2fee02e3a4ad34641a5a482fbbf7004c083da13aa273ccd18b57cf"
+    }
+  },
+  "accepted_logs": {
+    "Core.log": {
+      "sha256": "0954e0b13879286255496fa4b3ba32762c9cf6631da9878eea9b01d6ba48ef87",
+      "wall_s": 16.465
+    },
+    "Cell.log": {
+      "sha256": "2cadbc9cb4f25014a48ad612e3370f88d9bdb367e7bc837a20fb673351aa24c7",
+      "wall_s": 3.527
+    },
+    "AuditFinal.log": {
+      "sha256": "a3bb69eef981ff998cb31bcf27772ce29f2e9133c812f6e41247e0b2a5881e3d",
+      "wall_s": 4.492
+    },
+    "Fresh.log": {
+      "sha256": "df7ff5731a306faec1010df0111f591174e772f8f629e7304f66c8441a6a2f4d",
+      "wall_s": 2.126
+    }
+  },
+  "main_axiom_reports": 10,
+  "fresh_axiom_reports": 11,
+  "unique_catalogued_declarations": 14,
+  "axioms": [
+    {
+      "declaration": "P111BinaryFlip.binary_cube_bound",
+      "file": "p111-forbidden-sum-matching/P111BinaryFlipCore.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P111BinaryFlip.incident_rollback",
+      "file": "p111-forbidden-sum-matching/P111CellRollback.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P111BinaryFlip.rollback_perfect",
+      "file": "p111-forbidden-sum-matching/P111CellRollback.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P111BinaryFlip.rollback_sum",
+      "file": "p111-forbidden-sum-matching/P111CellRollback.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P111BinaryFlip.strict_cell_proximity",
+      "file": "p111-forbidden-sum-matching/P111CellRollback.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P111BinaryFlip.lex_cell_proximity",
+      "file": "p111-forbidden-sum-matching/P111CellRollback.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P111BinaryFlip.Audit.concrete_consumer",
+      "file": "p111-forbidden-sum-matching/P111BinaryFlipAudit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P111BinaryFlip.Audit.unique_allowed",
+      "file": "p111-forbidden-sum-matching/P111BinaryFlipAudit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P111BinaryFlip.Audit.bad_unique_allowed",
+      "file": "p111-forbidden-sum-matching/P111BinaryFlipAudit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P111BinaryFlip.Audit.bad_card_control",
+      "file": "p111-forbidden-sum-matching/P111BinaryFlipAudit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P111BinaryFlip.Audit.perfect_both",
+      "file": "p111-forbidden-sum-matching/P111BinaryFlipAudit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P111BinaryFlip.Audit.costly_expensive",
+      "file": "p111-forbidden-sum-matching/P111BinaryFlipAudit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P111BinaryFlip.Audit.sharp_example",
+      "file": "p111-forbidden-sum-matching/P111BinaryFlipAudit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P111BinaryFlip.Audit.bad_two_torsion_control",
+      "file": "p111-forbidden-sum-matching/P111BinaryFlipAudit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "terminal": [
+    "P111BinaryFlip.binary_cube_bound",
+    "P111BinaryFlip.strict_cell_proximity",
+    "P111BinaryFlip.lex_cell_proximity",
+    "P111BinaryFlip.Audit.concrete_consumer",
+    "P111BinaryFlip.Audit.sharp_example",
+    "P111BinaryFlip.Audit.bad_two_torsion_control"
+  ],
+  "negative": {
+    "status": "rejected",
+    "exit": 1,
+    "object_exists": false,
+    "source_sha256": "58c929209c9e2e0c209d523370ea50bb14f63a375c5f1a5af257b5f06b4b8cc9",
+    "log_sha256": "9d3b0119900a7a068601a51e4aca83ba51b2dea0d8892041a792a3205a70beae"
+  },
+  "failed_diagnostic_logs": [
+    {
+      "name": "Audit.log",
+      "sha256": "859c98fcf527f17fd8315fc8259c88dd279f00d5d04c4fd1b5368349fc66583d"
+    },
+    {
+      "name": "Audit2.log",
+      "sha256": "5503bce64a10fb52f0b527fa68ca0bc2ee99c5798d5bc4ea6963f0c1eb5e683d"
+    },
+    {
+      "name": "Audit3.log",
+      "sha256": "fc4fe9c7b6c34688d2ce92ed6f471eca16fb92babcc7c003b66172fbd840fc94"
+    }
+  ],
+  "old_modules_recompiled": 0,
+  "projection": "Only four accepted source files and independently assembled scoped public qualification; source archive has raw diagnostic logs and rejected source retained privately, never in the public projection. No fresh public checkout replay."
+}

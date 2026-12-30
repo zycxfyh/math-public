@@ -158,3 +158,5 @@ The sparse-cut increment credits Li et al. arXiv:2612.40887v1 Section 7.2 and Eq
 The independently authored real-constant and fixed-map reverse-six increments use earlier native exact coding, forward and reverse proofs; only nine accepted project sources and scoped qualification data are projected. No universal higher-dimensional inverse optimum, different metric, or priority claim. Earlier manuscript and immutable archive versions unchanged.
 
 Zelinsky gap-three (3,11) partial refinement: original bounds and envelopes from Mittal and Newton arXiv:2612.40701v1 §§2–3; independently authored incremental Lean code and exact qualification. Earlier result and version archive unchanged; no complete conjecture or priority claim.
+
+P111 component-certified two-torsion matching proximity: prior Yu Gu, Simin You and Ruijia Zhang, arXiv:2612.39145v1 Problem 1 and Theorem 1.1 (fixed-forbidden-set algorithm and linear alternating-cycle bound). Independently authored scoped Lean sources only, no upstream copied source, no priority or broader complexity claim.

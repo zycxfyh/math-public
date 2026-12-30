@@ -236,14 +236,13 @@ lead = "P058.cover_iff"
 sources = ["2612.40234v1"]
 
 [p074-claw-seed-bound]
-zh = "无爪图中迫使六点团出现的条件"
-summary = "At least 55 vertices and minimum degree three force a six-clique when the graph has no induced claw or induced pair of disjoint triangles."
-summary_zh = "若至少有 55 个顶点、最小度至少为 3，并且没有诱导爪和诱导的两不交三角形，则图中必有六点团。"
-limit = "This reproves a structural step of Liao’s argument. Sharpness and the flow theorem remain outside its scope."
-limit_zh = "这里只重证 Hongli Liao 论证中的结构步骤，不断言界限最优，也未涵盖流定理。"
-lead = "P074.order_ge55_has_k6"
-sources = ["2612.40510v1"]
-lab = "clique"
+zh = "禁诱导子图的零模3连通与整数流"
+summary = "The no-claw/no-induced-2K3 minimum-degree-three graph class has native fixed-orientation all-boundary ZMod3 connectivity and ordinary integer NZ3 at order at least 55, with an exact local degree-three-triangle obstruction-size bound 12."
+summary_zh = "无诱导爪图、无诱导2K3且最小度三的图，至少55点时具有原生全零和边界模3连通与普通整数无零3流；三度三角形障碍的点数上界12。"
+limit = "The known Li–Liao truncated tetrahedron at order12 is prior; only local obstruction size is sharp. Universal least sufficient thresholds are in [13,55], not claimed optimal or equal."
+limit_zh = "12点截角四面体为 Li–Liao 先行结果；仅局部障碍大小精确。整体充分阈值位于13至55，不声称最优或两种性质等价。"
+lead = "P074.order_ge55_original_z3_connected"
+sources = ["2612.40510v1", "2612.40533v1"]
 
 [p042-sl23-diameter]
 zh = "群 SL(2, F₃) 的对称生成直径"

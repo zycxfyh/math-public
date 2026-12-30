@@ -400,6 +400,23 @@ sources:
     no full linear arboricity claim.
   relationship: adapts
   author_endorsement: not-contacted
+- title: Forbidden pairs for Z3-connectivity in graphs
+  authors:
+  - Hongli Liao
+  id: https://arxiv.org/abs/2612.40510v1
+  location: Section 4.2 Theorem4.1; improved sufficient order55 and exact original group connectivity. Section2.1 Lemma2.1
+    Tutte ordinary equivalence.
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Forbidden pairs for nowhere-zero 3-flows in 2-edge-connected graphs
+  authors:
+  - Jiaao Li
+  - Hongli Liao
+  id: https://arxiv.org/abs/2612.40533v1
+  location: Section4.1 G9, p.22, H before subdivision; Lemmas2.1/2.2 p.5. Known 12-vertex H and ordinary no-flow obstruction,
+    classical equivalence.
+  relationship: background
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -9804,6 +9821,461 @@ status:
     - propext
     - Classical.choice
     - Quot.sound
+  - declaration: P074.divergence_total_zero
+    file: p074-claw-seed-bound/P074FlowBoundary.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.boundary_extend
+    file: p074-claw-seed-bound/P074FlowBoundary.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.nonzero_label_sum
+    file: p074-claw-seed-bound/P074FlowBoundary.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.absorb_one
+    file: p074-claw-seed-bound/P074FlowBoundary.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.k5Block0
+    file: p074-claw-seed-bound/P074K5Seed.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.k5Block1
+    file: p074-claw-seed-bound/P074K5Seed.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.k5Block2
+    file: p074-claw-seed-bound/P074K5Seed.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.k5WrongMask
+    file: p074-claw-seed-bound/P074K5Seed.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.k5_connected
+    file: p074-claw-seed-bound/P074K5Seed.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.clique_connected_transfer
+    file: p074-claw-seed-bound/P074K5Seed.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.clique6_connected
+    file: p074-claw-seed-bound/P074K5Seed.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.exterior_triangle_free
+    file: p074-claw-seed-bound/P074OuterStructure.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.exterior_exact_degrees
+    file: p074-claw-seed-bound/P074OuterStructure.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.exterior_fiber
+    file: p074-claw-seed-bound/P074OuterStructure.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.exterior_closed_even
+    file: p074-claw-seed-bound/P074OuterStructure.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.prefixSign_next
+    file: p074-claw-seed-bound/P074EvenSigns.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.signs_of_flipset
+    file: p074-claw-seed-bound/P074EvenSigns.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.even_cycle_signs
+    file: p074-claw-seed-bound/P074EvenSigns.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.even_four_control
+    file: p074-claw-seed-bound/P074EvenSigns.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.odd_three_negative
+    file: p074-claw-seed-bound/P074EvenSigns.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.exteriorGraph_isCycles
+    file: p074-claw-seed-bound/P074ExteriorRim.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.exterior_even_rim
+    file: p074-claw-seed-bound/P074ExteriorRim.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.pred_succCyclic
+    file: p074-claw-seed-bound/P074RimAbsorb.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.rimValue_support
+    file: p074-claw-seed-bound/P074RimAbsorb.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.rimValue_div
+    file: p074-claw-seed-bound/P074RimAbsorb.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.absorb_even_rim
+    file: p074-claw-seed-bound/P074RimAbsorb.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.k6_seed_boundary_connected
+    file: p074-claw-seed-bound/P074NativeFlow.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.order_ge55_boundary_connected
+    file: p074-claw-seed-bound/P074NativeFlow.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.orientation_exists
+    file: p074-claw-seed-bound/P074OrientedFlow.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.boundary_orientation_iff
+    file: p074-claw-seed-bound/P074OrientedFlow.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.order_ge55_original_z3_connected
+    file: p074-claw-seed-bound/P074OrientedFlow.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.complete55_actual_z3
+    file: p074-claw-seed-bound/P074FlowAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.cluster56_not_boundary_connected
+    file: p074-claw-seed-bound/P074FlowAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.cluster56_no_original_z3
+    file: p074-claw-seed-bound/P074FlowAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.degree_three_triangle_no_zero_flow
+    file: p074-claw-seed-bound/P074TruncatedCounter.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.cubic_triangle_no_zero_flow
+    file: p074-claw-seed-bound/P074TruncatedCounter.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.cubic_triangle_no_zero_boundary
+    file: p074-claw-seed-bound/P074TruncatedCounter.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.trunc_no_zero_flow
+    file: p074-claw-seed-bound/P074TruncatedCounter.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.trunc_triangle_row
+    file: p074-claw-seed-bound/P074TruncatedCounter.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.trunc_no_two_triangles
+    file: p074-claw-seed-bound/P074TruncatedCounter.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.trunc_has_all_original_hypotheses
+    file: p074-claw-seed-bound/P074TruncatedCounter.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.degree_three_triangle_order_le12
+    file: p074-claw-seed-bound/P074TriangleObstructionBound.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.trunc_removed_degree
+    file: p074-claw-seed-bound/P074CounterAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.trunc_missing_reverse_two_triangles
+    file: p074-claw-seed-bound/P074CounterAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.trunc_degree_three_triangle_control
+    file: p074-claw-seed-bound/P074CounterAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.box_move
+    file: p074-claw-seed-bound/P074IntegerRounding.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.box_choice
+    file: p074-claw-seed-bound/P074IntegerRounding.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.box_finish
+    file: p074-claw-seed-bound/P074IntegerRounding.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.finite_rounding_of_unit_correction
+    file: p074-claw-seed-bound/P074IntegerRounding.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.fractional_has_cycle
+    file: p074-claw-seed-bound/P074IntegerCycle.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.cycle_unit_circulation
+    file: p074-claw-seed-bound/P074IntegerCycle.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.fractional_unit_correction
+    file: p074-claw-seed-bound/P074IntegerCycle.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.mod3_to_integer_nz3
+    file: p074-claw-seed-bound/P074IntegerFlow.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.int_skew_to_oriented
+    file: p074-claw-seed-bound/P074IntegerFlow.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.order_ge55_integer_nz3
+    file: p074-claw-seed-bound/P074IntegerFlow.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.k33_raw_mod_not_int
+    file: p074-claw-seed-bound/P074IntegerFlow.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.k33_integer_control
+    file: p074-claw-seed-bound/P074IntegerFlow.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.integer_nz3_to_mod3
+    file: p074-claw-seed-bound/P074IntegerReverse.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.integer_nz3_iff_mod3
+    file: p074-claw-seed-bound/P074IntegerReverse.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.ordinary_oriented_integer_iff_mod3
+    file: p074-claw-seed-bound/P074IntegerReverse.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.degree_three_triangle_no_integer_nz3
+    file: p074-claw-seed-bound/P074IntegerReverse.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.trunc_no_ordinary_integer_flow
+    file: p074-claw-seed-bound/P074IntegerReverse.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.trunc_no_oriented_integer_flow
+    file: p074-claw-seed-bound/P074IntegerReverse.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.k33Actual_integer
+    file: p074-claw-seed-bound/P074IntegerAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
+  - declaration: P074.k33Actual_zero_modular
+    file: p074-claw-seed-bound/P074IntegerAudit.lean
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    sorry_count: 0
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

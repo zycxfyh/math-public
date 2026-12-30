@@ -1,0 +1,56 @@
+{
+  "scope": "For ordinary zero boundary on a finite native simple graph and a given exact orientation, construct integer labels supported precisely on edges, in {−2,−1,1,2}, with integer divergence zero from nonzero modular ZMod3 skew flow, and conversely. This is the classical ordinary integer/modular equivalence credited to Tutte (Liao Section2.1 Lemma2.1; Li–Liao companion Lemma2.1). It does not identify ordinary integer NZ3 with all-boundary group connectivity. The prior order55 result gives ordinary integer NZ3 at order≥55; the same known 12-vertex graph and degree-three triangle obstruct ordinary integer NZ3. Exact elementary controls distinguish raw modular-zero but nonzero integer-divergence assignments. Thresholds for universal sufficiency in this class are between 13 and 55, not claimed optimal or equal.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+  },
+  "source_archive_sha256": "c8120f63dc8b1eaf1675b8a07bf0188c9b5385a6015deb870c1fe86b5c999afb",
+  "full_archive_sha256": "eca4bceb0c2abafb09e8223d17f5e10e030d51c9d1ea57ced1366fcf81ed01a1",
+  "original_receipt_sha256": "ee9b050c4708824d1b8bd5d7dd660e1c158e1c768937e811d7a4eff0555928ba",
+  "accepted_sources": [
+    {
+      "module": "P074IntegerRounding",
+      "source_sha256": "b10903aced69768ca3f664b02a0f4c3dc1fd2fed388f70de5dcb52d6b0c8599d"
+    },
+    {
+      "module": "P074IntegerCycle",
+      "source_sha256": "2d60833fdfcabc576b8cd9cf8e556789614ea41247ad8e0086bf4a98d2880e5e"
+    },
+    {
+      "module": "P074IntegerFlow",
+      "source_sha256": "b46e54136b90074d80d9af2884397ae4c7718e6c8672bdfbb47ae32cdcfd6c3c"
+    },
+    {
+      "module": "P074IntegerReverse",
+      "source_sha256": "aabce106a8b69c62977fe3b2004be86f48508b9322897bae544a7ec05a3467f0"
+    },
+    {
+      "module": "P074IntegerAudit",
+      "source_sha256": "991e0d1e66c94cc2e455380c06dda17cbd70e1a490895d88af68544510572ae1"
+    },
+    {
+      "module": "IndependentP074IntegerFresh",
+      "source_sha256": "267edf9030db4614160b03041ec055b399f1acee0e8a5838992fee41b073887f"
+    }
+  ],
+  "accepted_module_count": 6,
+  "unique_catalogued_declarations": 20,
+  "total_axiom_reports": 38,
+  "fresh_axiom_reports": 13,
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "negative_control": {
+    "status": "rejected_exit1_no_object",
+    "log_sha256": "c7a2a16bc9ceef402ac5c8246f98a85a53b84a74735ce2f1707e7561978bc7ae"
+  },
+  "fresh_log_sha256": "1d545f1cf392e34b33f916981314cf23efe22299c735cfa0944a1e7417638569",
+  "terminal_declarations": [
+    "P074.integer_nz3_iff_mod3",
+    "P074.ordinary_oriented_integer_iff_mod3",
+    "P074.order_ge55_integer_nz3",
+    "P074.trunc_no_oriented_integer_flow"
+  ],
+  "public_clean_replay": "not-established"
+}

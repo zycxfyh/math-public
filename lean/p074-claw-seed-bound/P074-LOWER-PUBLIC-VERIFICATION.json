@@ -1,0 +1,43 @@
+{
+  "scope": "An actual triangle of three degree-three vertices obstructs ordinary zero modular flow. The concrete truncated tetrahedron (K4 with each vertex replaced by a triangle, order12) satisfies no claw, no induced 2K3 and minimum degree3 but has no ordinary zero modular flow or all-boundary connectivity. Within the specified forbidden-pair/min-degree class, the presence of a degree-three triangle forces order at most12, attained by this graph. The exact graph and ordinary no-flow obstruction were already established by Li and Liao arXiv:2612.40533v1 Section4.1 G9 (before subdivision) and Lemma2.2; the native certification and local obstruction-size bound are the scope, not first discovery or a general optimal threshold.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+  },
+  "source_archive_sha256": "5147227cccdbb2f361ac572f9d8d4371632e8a65476c1805e5f7011031027217",
+  "full_archive_sha256": "d2c30ba03398d26a749aa23f3c36c63f7284722e6784677f1b4e13d51916fd3d",
+  "original_receipt_sha256": "fe37a722443c9957696dc5d8f0fe7ad94f2e88a1c50314394f995a4dc7e35446",
+  "accepted_sources": [
+    {
+      "module": "P074TruncatedCounter",
+      "source_sha256": "663b8752784b3dfcaeccd6a25703d7b2bb0f1910a9af84f50f75de1e513eba03"
+    },
+    {
+      "module": "P074TriangleObstructionBound",
+      "source_sha256": "0fd894b861cebbf1dc66936b15602709b49077833c2b18e9a0dab9a48daee41e"
+    },
+    {
+      "module": "P074CounterAudit",
+      "source_sha256": "650cbe56c3b6de1424b6ac4189f59a837b1d3c8d0bcac02429d9e5d5fd2b5583"
+    }
+  ],
+  "accepted_module_count": 3,
+  "unique_catalogued_declarations": 11,
+  "total_axiom_reports": 14,
+  "fresh_axiom_reports": 6,
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "negative_control": {
+    "status": "rejected_exit1_no_object",
+    "log_sha256": "fd21dd34efea094cb9fd72419b781b83f642d6cf1bf322575deb7a2a84a1f3c4"
+  },
+  "fresh_log_sha256": "35bbbbbacb0108a33759beab04b7b1e3f1e3c418dc438be3dbcb9979b42838b6",
+  "terminal_declarations": [
+    "P074.trunc_no_zero_flow",
+    "P074.degree_three_triangle_no_zero_flow",
+    "P074.degree_three_triangle_order_le12"
+  ],
+  "public_clean_replay": "not-established"
+}

@@ -16,6 +16,11 @@ GitHub-hosted Ubuntu VMs. The heavy entry point refuses local execution.
   VMs. This isolates overlapping P070 module names and keeps the P036
   standalone Lean 4.35 proof independent of its 4.38 parent. Shared source
   folders such as P073's `n6` stay with their parent project.
+- Source-only groups without a toolchain file or `PIN.txt` use one
+  `*-PUBLIC-VERIFICATION.json` listed in the group's `SHA256SUMS`. The
+  release, Lean commit and Mathlib commit must all match a trusted tuple
+  in [toolchain.py](toolchain.py). Installation uses the pinned Linux
+  archive digest from the workflow, independent of the original host.
 - The integer row coding project uses the root `lean-toolchain` and
   `MATHLIB_PIN.txt` across the dependent `*-435` phases. Its two
   `HLOrbitGridAudit.lean` files are separate probes. The build stages the

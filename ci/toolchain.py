@@ -1,5 +1,6 @@
 """Install one pinned Linux compiler and only the Mathlib modules used by a job."""
-from hashlib import file_digest
+from hashlib import file_digest, sha256
+import json
 from pathlib import Path
 import os
 import subprocess as sp
@@ -42,12 +43,32 @@ def standalone_version(pin):
     raise ValueError(f"Unrecognized standalone compiler or Mathlib pin in {pin}")
 
 
+def qualification_version(root):
+    """Source-only releases carry revision pins inside a checksummed public record."""
+    records = list(root.glob("*-PUBLIC-VERIFICATION.json"))
+    if len(records) != 1:
+        raise ValueError(f"Expected one public verification record in {root}")
+    record = records[0]
+    raw = record.read_bytes()
+    digest = sha256(raw).hexdigest()
+    sums = (root / "SHA256SUMS").read_text(encoding="utf-8-sig").splitlines()
+    if not any(line.split(maxsplit=1) == [digest, record.name] for line in sums):
+        raise ValueError(f"Missing or mismatched checksum for {record}")
+    pin = json.loads(raw).get("pin")
+    if isinstance(pin, dict):
+        for v, (_, compiler, mathlib) in PINS.items():
+            if (pin.get("lean"), pin.get("lean_commit"), pin.get("mathlib_commit")) == (v, compiler, mathlib):
+                return v
+    raise ValueError(f"Unrecognized Lean or Mathlib revision in {record}")
+
+
 def version(group):
     if group == HUGHES:
         return "4.35.0"
     root = LEAN / group
     if not (root / "lean-toolchain").is_file():
-        return standalone_version(root / "PIN.txt")
+        pin = root / "PIN.txt"
+        return standalone_version(pin) if pin.is_file() else qualification_version(root)
     v = (root / "lean-toolchain").read_text().strip().removeprefix("leanprover/lean4:v")
     if group == HALF_CODE:
         if (root / "MATHLIB_PIN.txt").read_text(encoding="utf8").strip() != PINS[v][2]:

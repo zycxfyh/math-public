@@ -1,5 +1,7 @@
 """Lightweight workflow checks. These tests never invoke a Lean executable."""
 from pathlib import Path
+import hashlib
+import json
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
@@ -42,6 +44,39 @@ class Selection(TestCase):
             pin.write_text("Lean v4.35.0 unknown\nMathlib unknown\n")
             with self.assertRaises(ValueError):
                 standalone_version(pin)
+
+    def test_public_qualifications_pin_both_revisions(self):
+        for name in ("p042-sl23-diameter", "p058-multipartite-paired-paths",
+                     "p074-claw-seed-bound", "p111-forbidden-sum-matching"):
+            with self.subTest(name=name):
+                self.assertEqual(version(name), "4.35.0")
+
+    def test_untrusted_or_ambiguous_qualification_is_rejected(self):
+        with TemporaryDirectory() as tmp, patch("toolchain.LEAN", Path(tmp)):
+            from toolchain import PINS
+            root = Path(tmp) / "example"
+            root.mkdir()
+            record = root / "P001-PUBLIC-VERIFICATION.json"
+            sums = root / "SHA256SUMS"
+            _, lean, mathlib = PINS["4.35.0"]
+            pin = dict(lean="4.35.0", lean_commit=lean, mathlib_commit=mathlib)
+
+            def write(data):
+                record.write_text(json.dumps({"pin": data}), encoding="utf8")
+                return hashlib.sha256(record.read_bytes()).hexdigest() + "  " + record.name + "\n"
+
+            for field in pin:
+                sums.write_text(write({**pin, field: "unknown"}))
+                with self.assertRaises(ValueError):
+                    version("example")
+            text = write(pin)
+            with self.assertRaises(ValueError):
+                version("example")
+            sums.write_text(text)
+            self.assertEqual(version("example"), "4.35.0")
+            (root / "P002-PUBLIC-VERIFICATION.json").write_bytes(record.read_bytes())
+            with self.assertRaises(ValueError):
+                version("example")
 
     def test_phase_and_historical_manifests(self):
         for phase in ("SATURATION", "CUBIC", "K3SIX", "REALPOWER", "ALL-EXPONENT-ARGMAX",

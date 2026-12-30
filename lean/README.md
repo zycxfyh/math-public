@@ -111,7 +111,7 @@ Exact compression preserves actual cut incidence; sharp terminal incidence cover
 
 ### [Fixed published Eser 545 Schur edit obstruction](../lean/iar-schur6-545-edit47/README.md)
 
-Every Schur-free 546-coloring differs from the fixed known Eser 545 witness at at least 47 old positions, also up to injective relabeling. Fixed-seed obstruction, not a new Schur record, global S(6) bound, or sharp edit radius.
+Every Schur-free six-coloring of 1 through 546 differs from the fixed known Eser 545 witness at at least 47 old positions, also up to injective relabeling. Fixed-seed obstruction, not a new Schur record, global S(6) bound, or sharp edit radius.
 
 [`SchurEdit.ese545_edit_lower47`](../lean/iar-schur6-545-edit47/IARSchurEditTerminal.lean#L76)
 

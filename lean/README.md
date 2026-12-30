@@ -46,7 +46,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p074-claw-seed-bound`](p074-claw-seed-bound/) | 4.35.0 | [Claw-free forbidden-pair connectivity and flow](../lean/p074-claw-seed-bound/README.md) |
 | [`p088-tree-host-minor-packing`](p088-tree-host-minor-packing/) | 4.35.0 | [Finite tree-host far-apart minor packing](../lean/p088-tree-host-minor-packing/README.md) |
 | [`p060-cut-compression-incidence-cover`](p060-cut-compression-incidence-cover/) | 4.35.0 | [Cut compression and sharp terminal incidence cover cost](../lean/p060-cut-compression-incidence-cover/README.md) |
-| [`nci-height3`](nci-height3/) | 4.35.0 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
+| [`nci-height3`](nci-height3/) | 4.38.0-rc2 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`nci-height4`](nci-height4/) | 4.35.0 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`zelinsky-nine-prime`](zelinsky-nine-prime/) | 4.35.0 | [Zelinsky’s nine-prime cases](../preprints/zelinsky-nine-prime/README.md) |
 | [`erdos962-finite`](erdos962-finite/) | 4.35.0 | [Erdős #962 and the 209 plateau](../preprints/erdos962-finite/README.md) |

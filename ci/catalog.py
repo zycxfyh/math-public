@@ -19,6 +19,8 @@ COPIES = "native-mathlib-cache-source"
 NCI3, NCI4 = "nci-height3", "nci-height4"
 HUGHES = "hughes-normal65-onset"
 WANG = "wang-wu-ore-trees"
+HALF_CODE = "first-nonzero-half-code"
+HALF_PHASE = re.compile(r"(?:[a-z0-9]+-)+435")
 MANIFESTS = {"SHA256SUMS", "SHA256SUMS.txt", "SOURCE-SHA256SUMS.txt",
              "COMBINED-SOURCE-SHA256SUMS"}
 
@@ -26,7 +28,11 @@ MANIFESTS = {"SHA256SUMS", "SHA256SUMS.txt", "SOURCE-SHA256SUMS.txt",
 def is_manifest(name):
     # Phase manifests such as K3SIX-SHA256SUMS are active source lists.
     # Archived *-CANDIDATE-* and *-DEPENDENCIES-* may list private objects.
-    return name in MANIFESTS or re.fullmatch(r"[A-Z0-9]+-SHA256SUMS", name) is not None
+    if name in MANIFESTS:
+        return True
+    if {"CANDIDATE", "DEPENDENCIES"}.intersection(name.split("-")):
+        return False
+    return re.fullmatch(r"(?:[A-Z0-9]+-)+SHA256SUMS", name) is not None
 
 
 @dataclass
@@ -78,7 +84,12 @@ def catalog():
         if rel.parts[0] == COPIES:
             g.copies.append(f)
             continue
-        if rel.parts[0] in ("n6", "proof"):
+        if name == HALF_CODE and rel.as_posix() == "HLOrbitGridAudit.lean":
+            # The earlier probe has only examples and #print commands. Stage it
+            # under a distinct name so both audits compile, leaving the later
+            # declaration-bearing module at its published import name.
+            rel = Path("PreimageChecks") / rel
+        elif rel.parts[0] in ("n6", "proof") or (name == HALF_CODE and HALF_PHASE.fullmatch(rel.parts[0])):
             rel = Path(*rel.parts[1:])
         module = ".".join(rel.with_suffix("").parts)
         if module in g.files or not re.fullmatch(r"\w+(?:\.\w+)*", module):

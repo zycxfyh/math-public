@@ -46,6 +46,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p074-claw-seed-bound`](p074-claw-seed-bound/) | 4.35.0 | [Claw-free forbidden-pair connectivity and flow](../lean/p074-claw-seed-bound/README.md) |
 | [`p088-tree-host-minor-packing`](p088-tree-host-minor-packing/) | 4.35.0 | [Finite tree-host far-apart minor packing](../lean/p088-tree-host-minor-packing/README.md) |
 | [`p060-cut-compression-incidence-cover`](p060-cut-compression-incidence-cover/) | 4.35.0 | [Cut compression and sharp terminal incidence cover cost](../lean/p060-cut-compression-incidence-cover/README.md) |
+| [`iar-schur6-545-edit47`](iar-schur6-545-edit47/) | 4.38.0-rc2 | [Fixed published Eser 545 Schur edit obstruction](../lean/iar-schur6-545-edit47/README.md) |
 | [`nci-height3`](nci-height3/) | 4.38.0-rc2 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`nci-height4`](nci-height4/) | 4.35.0 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`zelinsky-nine-prime`](zelinsky-nine-prime/) | 4.35.0 | [Zelinsky’s nine-prime cases](../preprints/zelinsky-nine-prime/README.md) |
@@ -64,6 +65,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`first-nonzero-half-code`](first-nonzero-half-code/) | 4.35.0 | [First-nonzero half coding of integer row pairs](../preprints/first-nonzero-half-code/README.md) |
 | [`p064-exact-cover4`](p064-exact-cover4/) | 4.38.0-rc2 | [Exact covers of the real four-cube](../preprints/p064-exact-cover4/README.md) |
 | [`p045-conditional-honeycomb-factors`](p045-conditional-honeycomb-factors/) | 4.35.0 | [Conditional discrete honeycomb factors](../lean/p045-conditional-honeycomb-factors/README.md) |
+| [`pc653-critical-potts-hamming`](pc653-critical-potts-hamming/) | 4.38.0-rc2 | [Critical Potts one-step Hamming obstruction](../lean/pc653-critical-potts-hamming/README.md) |
 | [`p020-matchcount`](p020-matchcount/) | 4.38.0-rc2 | [Matching-count comparison depths](../preprints/p020-matchcount/README.md) |
 | [`p113-indexed-subword-spectra`](p113-indexed-subword-spectra/) | 4.35.0 | [Indexed subword spectra and original term symmetry](../lean/p113-indexed-subword-spectra/README.md) |
 | [`hughes-normal65-onset`](hughes-normal65-onset/) | 4.35.0 | [Normal (6,5) finite-deck onset](../preprints/hughes-normal65-onset/README.md) |
@@ -107,6 +109,12 @@ Exact compression preserves actual cut incidence; sharp terminal incidence cover
 
 [`P060.original_compressed_bound`](../lean/p060-cut-compression-incidence-cover/P060Original.lean#L150)
 
+### [Fixed published Eser 545 Schur edit obstruction](../lean/iar-schur6-545-edit47/README.md)
+
+Every Schur-free 546-coloring differs from the fixed known Eser 545 witness at at least 47 old positions, also up to injective relabeling. Fixed-seed obstruction, not a new Schur record, global S(6) bound, or sharp edit radius.
+
+[`SchurEdit.ese545_edit_lower47`](../lean/iar-schur6-545-edit47/IARSchurEditTerminal.lean#L76)
+
 ### [Radical-matrix exactness and signed-word convolution](../lean/p032-radical-matrix-signed-words/README.md)
 
 Exact adjacent radical matrix ranks and strict-factor dimension filter, explicit split complexes and augmentation, integral signed word and Dynkin convolution identities. Only exact finite matrix models and word coefficient tests; no complete A-infinity/strict Koszul/PBW/Hopf/DGA or rational counterexample.
@@ -136,6 +144,12 @@ Explicit standard AOU gauge; for the stated Banach lattice structure KB iff sequ
 Explicit finite scalar honeycomb bounds beyond the original radical factor, sharp abstract conditional factors and numerical mean-rate accounting. Finite side and area input assumptions; abstract sharp examples are not geometry, and no tiling, topology or real-limit theorem is claimed.
 
 [`P045.finite_factor0`](../lean/p045-conditional-honeycomb-factors/P045FiniteFactor.lean#L153)
+
+### [Critical Potts one-step Hamming obstruction](../lean/pc653-critical-potts-hamming/README.md)
+
+Exact finite one-step critical four-state Potts Hamming obstruction for an explicit neighboring configuration pair, every output coupling. No global W1 equality, continuous-time or mixing result, or full problem PC-653.
+
+[`PC653.critical_hamming_obstruction`](../lean/pc653-critical-potts-hamming/PC653TorusMoment.lean#L243)
 
 ### [Indexed subword spectra and original term symmetry](../lean/p113-indexed-subword-spectra/README.md)
 

@@ -367,6 +367,18 @@ sources:
   location: "Section 4.2 Theorem 4.1 first half; exact native K6 structural seed only, not flow theorem."
   relationship: adapts
   author_endorsement: not-contacted
+- title: Far-apart Erdos-Posa Property of Tree Minors
+  authors:
+  - Raj Kaul
+  id: https://arxiv.org/abs/2612.41025v1
+  location: "Conjecture 4 and Theorem 1; finite tree hosts only, all literal native branch models and explicit radius."
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Prior rooted-subtree packing-transversal argument
+  id: https://arxiv.org/abs/2611.24477v1
+  location: "Lemma 2.1; classical greedy technique."
+  relationship: background
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -9163,6 +9175,306 @@ status:
     - Quot.sound
   - declaration: fresh_guard_failure
     file: p074-claw-seed-bound/IndependentP074Fresh.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.rooted_region_packing
+    file: p088-tree-host-minor-packing/P088RootedRegions.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.rooted_region_transversal
+    file: p088-tree-host-minor-packing/P088RootedRegions.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.treePath_isPath
+    file: p088-tree-host-minor-packing/P088TreeRoot.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.treePath_unique
+    file: p088-tree-host-minor-packing/P088TreeRoot.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.treePath_length
+    file: p088-tree-host-minor-packing/P088TreeRoot.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.root_ancestor
+    file: p088-tree-host-minor-packing/P088TreeRoot.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.ancestor_refl
+    file: p088-tree-host-minor-packing/P088TreeRoot.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.ancestor_take
+    file: p088-tree-host-minor-packing/P088TreeRoot.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.ancestor_prefix
+    file: p088-tree-host-minor-packing/P088TreeRoot.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.ancestor_trans
+    file: p088-tree-host-minor-packing/P088TreeRoot.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.ancestor_length_le
+    file: p088-tree-host-minor-packing/P088TreeRoot.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.ancestor_length_lt
+    file: p088-tree-host-minor-packing/P088TreeRoot.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.ancestor_antisymm
+    file: p088-tree-host-minor-packing/P088TreeRoot.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.ancestor_chain
+    file: p088-tree-host-minor-packing/P088TreeRoot.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.native_connected_walk
+    file: p088-tree-host-minor-packing/P088TreeRoot.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.connected_treePath_mem
+    file: p088-tree-host-minor-packing/P088TreeRoot.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.suffix_descendant
+    file: p088-tree-host-minor-packing/P088TreeConnected.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.common_ancestor_on_path
+    file: p088-tree-host-minor-packing/P088TreeConnected.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.ancestor_interval_path
+    file: p088-tree-host-minor-packing/P088TreeConnected.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.connected_has_top
+    file: p088-tree-host-minor-packing/P088TreeConnected.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.tree_region_transversal
+    file: p088-tree-host-minor-packing/P088TreeConnected.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.tree_induced_transversal
+    file: p088-tree-host-minor-packing/P088TreeConnected.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.subset_thick
+    file: p088-tree-host-minor-packing/P088TreeMetric.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.treePath_into_thick
+    file: p088-tree-host-minor-packing/P088TreeMetric.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.thick_connected
+    file: p088-tree-host-minor-packing/P088TreeMetric.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.thick_disjoint_iff
+    file: p088-tree-host-minor-packing/P088TreeMetric.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.tree_far_apart
+    file: p088-tree-host-minor-packing/P088TreeMetric.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.tree_far_apart_native
+    file: p088-tree-host-minor-packing/P088TreeMetric.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.walk_connected_native
+    file: p088-tree-host-minor-packing/P088MinorModel.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: P088.minor_model_native_iff
+    file: p088-tree-host-minor-packing/P088MinorModel.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.model_walk
+    file: p088-tree-host-minor-packing/P088MinorModel.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.model_support_connected
+    file: p088-tree-host-minor-packing/P088MinorModel.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.lift_model
+    file: p088-tree-host-minor-packing/P088MinorModel.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.tree_minor_hitting
+    file: p088-tree-host-minor-packing/P088MinorOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.tree_host_minor_alternative
+    file: p088-tree-host-minor-packing/P088MinorOriginal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.Audit.path_two_dist_le_one
+    file: p088-tree-host-minor-packing/P088Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.Audit.no_far_two_singleton
+    file: p088-tree-host-minor-packing/P088Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.Audit.odd_radius_zero_false
+    file: p088-tree-host-minor-packing/P088Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.Audit.odd_radius_one_true
+    file: p088-tree-host-minor-packing/P088Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.Audit.disconnected_pair_intersects
+    file: p088-tree-host-minor-packing/P088Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.Audit.disconnected_no_one_hit
+    file: p088-tree-host-minor-packing/P088Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.Audit.disconnected_no_far_two
+    file: p088-tree-host-minor-packing/P088Audit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: P088.Audit.disconnected_guard
+    file: p088-tree-host-minor-packing/P088Audit.lean
     sorry_count: 0
     axioms:
     - propext

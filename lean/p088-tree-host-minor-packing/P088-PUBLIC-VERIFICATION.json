@@ -1,0 +1,612 @@
+{
+  "scope": "Finite native tree host G, finite connected pattern H, every actual native branch-set minor model: either at least k models pairwise strictly farther than d, or fewer than k vertices whose radius ceil(d/2) balls have deletion remainder with no such H-model. All finite models quantified, no supplied enumeration oracle; branch sets are nonempty induced-connected, pairwise disjoint, each pattern edge realized by actual host edge (extra edges permitted). Actual general tree-region theorem and connected-host thickening/distance equivalence. Odd path-two radius-zero false/radius-one true, disconnected path-three guard and genuine false no-object control. Prior Raj Kaul arXiv:2612.41025v1 Theorem1 general hosts tree-minor pattern-dependent bound and arXiv:2611.24477v1 Lemma2.1 rooted-subtree greedy credited. No general planar conjecture, global radius optimality or priority claim.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+  },
+  "source_archive_sha256": "fc1f046335b695356f9771b4ee37c7f4896291e9854ca2dcb1ae95e9bd4f52ab",
+  "full_archive_sha256": "ffaa7f659c6d2f131b4a34168df22ad115ba31e1bb5540ded81078af942a3572",
+  "original_receipt_sha256": "dded56b3f264140ca52b3057d06b37f6bd5b39189a9338bf6a0c53f9471438e0",
+  "original_scope_sha256": "17f43153d9cb350b9495a306a1236edf01ae00a2287e487cfdfade449609083e",
+  "source_manifest_sha256": "86cffe15f6b1d477b3c262a9b0979758aa3b58c8e35808cb754c90225c483860",
+  "full_manifest_sha256": "5c7db81e904ed0bbe2a8b168996912e073a8f2d87c3fdef8b14c2f40042cc8de",
+  "build_order": [
+    "P088RootedRegions",
+    "P088TreeRoot",
+    "P088TreeConnected",
+    "P088TreeMetric",
+    "P088MinorModel",
+    "P088MinorOriginal",
+    "P088Audit",
+    "IndependentP088Audit"
+  ],
+  "accepted_sources": [
+    {
+      "module": "P088RootedRegions",
+      "source_sha256": "49285290df6b2d166dd27731cc8e4fe43bf4322ae8db14958abaf31069d724ad",
+      "object_sha256": "fd90579324cba37083bea4ad42487c1ccd32b483f024d872ef66d261580611e7",
+      "elapsed": 1.966,
+      "peakRSSKiB": 1687244,
+      "log_sha256": "1fdafe941ae4716ce6bc606ece35a209e9c10908e8dbd8edd03ac0ef74ba8895"
+    },
+    {
+      "module": "P088TreeRoot",
+      "source_sha256": "83ca9891ebecc4b640c72dae738ccb2f1629735d42c1d3505c663994a1b6c9cd",
+      "object_sha256": "50e374f537cf0c70e786c79ff2126b6ea2eea19e891e9e5838b9d405d7939892",
+      "elapsed": 2.46,
+      "peakRSSKiB": 2013172,
+      "log_sha256": "7b60ee429ad2eccaff6128b380b35e7ffd59409649418836b1e7022ec9777af4"
+    },
+    {
+      "module": "P088TreeConnected",
+      "source_sha256": "cf940fc1cb123e628132b80f814c7fa5bd3ae4613d70b33dd7e914cb76641e79",
+      "object_sha256": "6fbd50bc7fd95f9aa5f2fe9291e60e16ab5ccb508c9e5c424922f6fc2fd39550",
+      "elapsed": 2.259,
+      "peakRSSKiB": 2019924,
+      "log_sha256": "25f2173ad507a91ad141e8f3ff930e7ea3418b40d3878f59033d85d0022e5972"
+    },
+    {
+      "module": "P088TreeMetric",
+      "source_sha256": "6c080ef35abc6788b9bda170127cb3148a2aa1642af5fd7f9173ca0b28a18ea1",
+      "object_sha256": "d507e69d0a3ec4a874ed4312306d7de3b7d37e8240be9ecf36caced062bdaf88",
+      "elapsed": 2.719,
+      "peakRSSKiB": 2016644,
+      "log_sha256": "f127c3de096b7dd0bd5071cefb16a9b937fcd3185df54201f3cef6b5c10453ed"
+    },
+    {
+      "module": "P088MinorModel",
+      "source_sha256": "b9668cd4df63c126442cf687646318fecf4cc9fc5db6dd32a9930c86f5b968e1",
+      "object_sha256": "4c2f2b5aae5652a6a00cb14fe825a03947375e1cdaf8c4783dc3092020ceefbb",
+      "elapsed": 2.565,
+      "peakRSSKiB": 2010856,
+      "log_sha256": "f3d7a670889365c2ac31eb9f31a3eff417107bdd2ed5cbbb78ea59c5af45650b"
+    },
+    {
+      "module": "P088MinorOriginal",
+      "source_sha256": "8a80140b238f7e6dc2cc2792ca88222b55b7d3c7bfdc67d1fe2872d3530a97cf",
+      "object_sha256": "ab8eeb1a9862a19a0125862f8119106ee074f06e58740242fadab9093a949bf5",
+      "elapsed": 2.259,
+      "peakRSSKiB": 2012004,
+      "log_sha256": "e5af9145a6a49a08925fde58687d42b51b43dab9bf0a954b7d7504e5fc20667b"
+    },
+    {
+      "module": "P088Audit",
+      "source_sha256": "09ca49648987cdfeb55cbbc965476290bf30beb149ba659465be77f63527ae86",
+      "object_sha256": "fb1ade08102dffdc17faed21bbbdbc00ab5a4aa36f94e65d40a8a9f7783218d0",
+      "elapsed": 2.56,
+      "peakRSSKiB": 2013272,
+      "log_sha256": "aee0e55cdb0eb0c43b646daf565a3e1356ee4b17830a735d56a91544c0eb9a32"
+    },
+    {
+      "module": "IndependentP088Audit",
+      "source_sha256": "087edf87c2dbf7404ae5c1d303c4c4cd978806ea022afe3dc97a84f373355c26",
+      "object_sha256": "d0d910a6839b9e5ad339a6efc1e8ad2b9b0ee4cbf39c714db4bb9d41be7a04e7",
+      "elapsed": 2.408,
+      "peakRSSKiB": 2001032,
+      "log_sha256": "b93518ab93a6e05a3383002c4daf6f790018106dfd99a00048a7d920e0fa82a9"
+    }
+  ],
+  "accepted_research_sources": 7,
+  "fresh_independent_imports": 1,
+  "official_dependencies": [
+    {
+      "module": "Mathlib.Combinatorics.Enumerative.DoubleCounting",
+      "source_sha256": "7b2177666ad3691894e1324859c8beca8024ab70c40f109ab42af60add6b84f0",
+      "object_sha256": "0e4f2fd094fa8be8b4af93d16db7810cc880e38b8ed892d267b251fdbf1b2726"
+    },
+    {
+      "module": "Mathlib.Order.Partition.Finpartition",
+      "source_sha256": "79966e668265810ee00522e5f7fc280e5fa903dff17f0c2cf5a9c09ccb6866af",
+      "object_sha256": "3d78054b46667f8890acbc20536c8c565290657d114bb9a5c8eaeabb7b7fd011"
+    },
+    {
+      "module": "Mathlib.Order.Setoid.Partition",
+      "source_sha256": "f11989c76932d6a4f8d8d2401f0a7eeb075ceac69b37ba1cbb5ac2d737ae232f",
+      "object_sha256": "0d0a4834ec754e2cb7c86f312d089ef3bbd6219aa531f2908d54f18aa07e0d7d"
+    },
+    {
+      "module": "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
+      "source_sha256": "9a803967ff799b1d5d47ecb14b1028e59436c7dbf5fdd3ad6071b7ca7cd71549",
+      "object_sha256": "32efa829c77587f02762b7e6c86af90ebf20e5c278a274dca2f3669a7cc4c0a3"
+    },
+    {
+      "module": "Mathlib.Combinatorics.SimpleGraph.Bipartite",
+      "source_sha256": "403d32460ceeb0ce179263d59f562d3612d01ff55f285d5f1bd58e01fc14213d",
+      "object_sha256": "49758cf0876d65275a806a0abc3d8c484d1a09045923649220a7089515facbad"
+    },
+    {
+      "module": "Mathlib.Combinatorics.SimpleGraph.Connectivity.EdgeConnectivity",
+      "source_sha256": "270d795c80699c9a7388b83ae196e28c0af34f03de0aa3593b4c471b53d3c504",
+      "object_sha256": "b763dfa569f4ebde37f722487ae15d6c705dd6516254f7eb0b4034890b113199"
+    },
+    {
+      "module": "Mathlib.Combinatorics.SimpleGraph.Metric",
+      "source_sha256": "9f8886db90ec48e03efed880ab9c04a5c1572c9d0556607d06667acd042b625e",
+      "object_sha256": "ea89022be86640ca0f29a7c9a71042e0003b651641c7c81b047b7e93d09587a6"
+    },
+    {
+      "module": "Mathlib.Combinatorics.SimpleGraph.Sum",
+      "source_sha256": "57361380e6c5893916daa21a33bc289330dd43f19c0618fb0e797004e1b28958",
+      "object_sha256": "8108e375cf0c82ac0820dc4937cd91c378305b9936c94111f60c7046f7676cbd"
+    },
+    {
+      "module": "Mathlib.Combinatorics.SimpleGraph.Prod",
+      "source_sha256": "a80e538aee9d02f01a96cbdd533ce3ce8039d39de798ff57ba4125c915b83501",
+      "object_sha256": "4a3065934bf9a46834643bc930b658dadab7adb87815adb2f4c06614efde93fb"
+    },
+    {
+      "module": "Mathlib.Order.SuccPred.Fin",
+      "source_sha256": "fe3721ebf22d8644804904a51b4878e8ac32bb6a711e64acd0b40d866c055be0",
+      "object_sha256": "dd28544d5836ac67bb2358f60646c18f9f2c79cddfae3ec59b0f839b0fd8e3e1"
+    },
+    {
+      "module": "Mathlib.Combinatorics.SimpleGraph.Hasse",
+      "source_sha256": "f181bb6c7db1e368e74169a55299d73bb1c52c853a8406b152bdb3c43a200f13",
+      "object_sha256": "2ae7d49e7efaaa6a9aa288deda8013f95aea57bc406588bc1f10615cd432d6ce"
+    },
+    {
+      "module": "Mathlib.Combinatorics.SimpleGraph.CycleGraph",
+      "source_sha256": "915cb5744b2f52d443406d87002e1c07e1e7f2ba639ca3b1442af7e3e2aa7bd7",
+      "object_sha256": "1f8f26601abeb5cff56a7e60312cca98c09676355ed95031863bcac9bab72792"
+    },
+    {
+      "module": "Mathlib.Combinatorics.SimpleGraph.Acyclic",
+      "source_sha256": "edaded63ccf4d8830154c38eff93810fe38edf13bc304a947dc5b6284625fb44",
+      "object_sha256": "86d144c31f7468e4f4f8f81cd05e8657c43ff8a4ded3d8fd7a4ecc0a59e5d257"
+    }
+  ],
+  "main_axiom_reports": 5,
+  "fresh_axiom_reports": 43,
+  "unique_catalogued_declarations": 43,
+  "axioms": [
+    {
+      "declaration": "P088.rooted_region_packing",
+      "file": "p088-tree-host-minor-packing/P088RootedRegions.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.rooted_region_transversal",
+      "file": "p088-tree-host-minor-packing/P088RootedRegions.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.treePath_isPath",
+      "file": "p088-tree-host-minor-packing/P088TreeRoot.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.treePath_unique",
+      "file": "p088-tree-host-minor-packing/P088TreeRoot.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.treePath_length",
+      "file": "p088-tree-host-minor-packing/P088TreeRoot.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.root_ancestor",
+      "file": "p088-tree-host-minor-packing/P088TreeRoot.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.ancestor_refl",
+      "file": "p088-tree-host-minor-packing/P088TreeRoot.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.ancestor_take",
+      "file": "p088-tree-host-minor-packing/P088TreeRoot.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.ancestor_prefix",
+      "file": "p088-tree-host-minor-packing/P088TreeRoot.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.ancestor_trans",
+      "file": "p088-tree-host-minor-packing/P088TreeRoot.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.ancestor_length_le",
+      "file": "p088-tree-host-minor-packing/P088TreeRoot.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.ancestor_length_lt",
+      "file": "p088-tree-host-minor-packing/P088TreeRoot.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.ancestor_antisymm",
+      "file": "p088-tree-host-minor-packing/P088TreeRoot.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.ancestor_chain",
+      "file": "p088-tree-host-minor-packing/P088TreeRoot.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.native_connected_walk",
+      "file": "p088-tree-host-minor-packing/P088TreeRoot.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.connected_treePath_mem",
+      "file": "p088-tree-host-minor-packing/P088TreeRoot.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.suffix_descendant",
+      "file": "p088-tree-host-minor-packing/P088TreeConnected.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.common_ancestor_on_path",
+      "file": "p088-tree-host-minor-packing/P088TreeConnected.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.ancestor_interval_path",
+      "file": "p088-tree-host-minor-packing/P088TreeConnected.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.connected_has_top",
+      "file": "p088-tree-host-minor-packing/P088TreeConnected.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.tree_region_transversal",
+      "file": "p088-tree-host-minor-packing/P088TreeConnected.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.tree_induced_transversal",
+      "file": "p088-tree-host-minor-packing/P088TreeConnected.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.subset_thick",
+      "file": "p088-tree-host-minor-packing/P088TreeMetric.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.treePath_into_thick",
+      "file": "p088-tree-host-minor-packing/P088TreeMetric.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.thick_connected",
+      "file": "p088-tree-host-minor-packing/P088TreeMetric.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.thick_disjoint_iff",
+      "file": "p088-tree-host-minor-packing/P088TreeMetric.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.tree_far_apart",
+      "file": "p088-tree-host-minor-packing/P088TreeMetric.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.tree_far_apart_native",
+      "file": "p088-tree-host-minor-packing/P088TreeMetric.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.walk_connected_native",
+      "file": "p088-tree-host-minor-packing/P088MinorModel.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.minor_model_native_iff",
+      "file": "p088-tree-host-minor-packing/P088MinorModel.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.model_walk",
+      "file": "p088-tree-host-minor-packing/P088MinorModel.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.model_support_connected",
+      "file": "p088-tree-host-minor-packing/P088MinorModel.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.lift_model",
+      "file": "p088-tree-host-minor-packing/P088MinorModel.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.tree_minor_hitting",
+      "file": "p088-tree-host-minor-packing/P088MinorOriginal.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.tree_host_minor_alternative",
+      "file": "p088-tree-host-minor-packing/P088MinorOriginal.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.Audit.path_two_dist_le_one",
+      "file": "p088-tree-host-minor-packing/P088Audit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.Audit.no_far_two_singleton",
+      "file": "p088-tree-host-minor-packing/P088Audit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.Audit.odd_radius_zero_false",
+      "file": "p088-tree-host-minor-packing/P088Audit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.Audit.odd_radius_one_true",
+      "file": "p088-tree-host-minor-packing/P088Audit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.Audit.disconnected_pair_intersects",
+      "file": "p088-tree-host-minor-packing/P088Audit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.Audit.disconnected_no_one_hit",
+      "file": "p088-tree-host-minor-packing/P088Audit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.Audit.disconnected_no_far_two",
+      "file": "p088-tree-host-minor-packing/P088Audit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "P088.Audit.disconnected_guard",
+      "file": "p088-tree-host-minor-packing/P088Audit.lean",
+      "sorry_count": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "terminal": [
+    "P088.tree_host_minor_alternative",
+    "P088.tree_minor_hitting",
+    "P088.minor_model_native_iff",
+    "P088.tree_far_apart_native",
+    "P088.thick_disjoint_iff"
+  ],
+  "negative": {
+    "module": "WrongP088",
+    "exit": 1,
+    "object_exists": false,
+    "source_sha256": "abbf17b1794ed7ba650db82a822745c95ef9f06a685aba9d4b713e67a2d0b25a",
+    "log_sha256": "b2f376a355e59bbc8b7507c1e43eb8475bd7fb81e575a41c4d430b27b9540282"
+  },
+  "diagnostic_failures_excluding_intentional_negative": 6,
+  "old_project_recompiled": 0,
+  "independent_audit_sha256": "b93518ab93a6e05a3383002c4daf6f790018106dfd99a00048a7d920e0fa82a9",
+  "projection": "Only eight accepted sources and scoped public qualification; thirteen upstream official dependency modules (and their generated objects), frozen rejected candidates and private logs excluded. Earlier diagnostic errors not accepted. No fresh public checkout replay."
+}

@@ -253,3 +253,12 @@ limit = "The result is for this fixed group. It gives an extremal example withou
 limit_zh = "结论限于这个固定群。证明给出了一个极值例子，未分类所有达到最大值的生成集。"
 lead = "SL23Research.worst_symmetric_diameter_exact"
 sources = ["2612.39918v1"]
+
+[p088-tree-host-minor-packing]
+zh = "有限树宿主中的远距子式打包与截集"
+summary = "For a finite tree host and a finite connected pattern H, either k native H-minor models are pairwise strictly farther than d, or fewer than k centers of radius ceil(d/2) hit every such model."
+summary_zh = "对有限树宿主和有限连通模式 H，或者存在 k 个两两距离严格大于 d 的原生 H 子式模型，或者少于 k 个半径为 ceil(d/2) 的中心覆盖所有这类模型。"
+limit = "Only tree hosts and connected patterns are asserted. Every native branch-set model is quantified; the general planar problem and radius optimality are not claimed."
+limit_zh = "结论仅限树宿主和连通模式，量化全部原生分支集模型；不宣称解决一般平面图问题或半径最优。"
+lead = "P088.tree_host_minor_alternative"
+sources = ["2612.41025v1", "2611.24477v1"]

@@ -1,0 +1,9 @@
+# Finite tree-host far-apart minor packing
+
+Finite native tree host G, finite connected pattern H, every actual native branch-set minor model: either at least k models pairwise strictly farther than d, or fewer than k vertices whose radius ceil(d/2) balls have deletion remainder with no such H-model. All finite models quantified, no supplied enumeration oracle; branch sets are nonempty induced-connected, pairwise disjoint, each pattern edge realized by actual host edge (extra edges permitted). Actual general tree-region theorem and connected-host thickening/distance equivalence. Odd path-two radius-zero false/radius-one true, disconnected path-three guard and genuine false no-object control. Prior Raj Kaul arXiv:2612.41025v1 Theorem1 general hosts tree-minor pattern-dependent bound and arXiv:2611.24477v1 Lemma2.1 rooted-subtree greedy credited. No general planar conjecture, global radius optimality or priority claim.
+
+## Verification and source
+
+[Native minor terminal](P088MinorOriginal.lean), [native branch-model interface](P088MinorModel.lean), [tree metric](P088TreeMetric.lean), [finite controls](P088Audit.lean), [fresh independent audit](IndependentP088Audit.lean), [exact qualification](P088-PUBLIC-VERIFICATION.json). Seven research modules and one independent actual import; 43 distinct standard-three or subset axiom reports, false disconnected control rejected without object. Compile in the indicated build order within an isolated output directory on Lean 4.35.0 / Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Thirteen missing official dependencies compiled once from unchanged pinned upstream sources and kept private; no old research recompilation. No fresh public checkout replay.
+
+[Original Raj Kaul paper](https://arxiv.org/abs/2612.41025v1), [classical rooted-subtree prior](https://arxiv.org/abs/2611.24477v1).

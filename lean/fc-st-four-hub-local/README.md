@@ -9,3 +9,15 @@ For a finite simple graph and the specified path support disjoint from a set T o
 - Scope fc-st-four-hub-local: 32 audit names; terminals FCSTFour.four_hub_native_detour, IndependentFCSTFourFresh.literal_local
 - Scope fc-st-four-bounded-native: 41 audit names; terminals FCSTFour.literal_revised_ST_four, IndependentFCSTFourBoundedFresh.literal_original_bounded4
 - Scope fc-st-native-attachment-parity-foundations: 23 audit names; terminals IndependentSTParityFresh.literal_rotation, IndependentSTParityFresh.literal_second_closing
+
+
+## Further exact native scope
+
+Earlier at-most-four attached-vertex result retains its exact scope. For supplied finite degree-two direct-cycle state, symmetric loopless actual legs, protected seam, parity conditions and injective embedding, exact labelled nonclosing involution and finite closing parity yield a second closure with a hub; expanding and removing the seam yields a longer same-endpoint simple graph path containing all original vertices and at least one hub. Not a proof that the needed direct-cycle state and parity subgraph arise from an arbitrary original path; not unrestricted revised ST. Du–Zhan revised ST and Cameron–Thomassen parity method credited. All sources independently authored; prior bounded4 remains separate exact scope.
+
+[Exact terminal](IndependentSTHubFresh.lean) | [Combined qualification](NATIVE-PUBLIC-VERIFICATION.json). 20 additional accepted modules and 133 distinct audited declarations.
+
+- Scope fc-st-native-labelled-endpoint-options: 28 audit names; terminals IndependentSTStateFresh.literal_used_source, IndependentSTStateFresh.literal_endpoint_options, FCSTParity.raw_move_actual_leg, FCSTParity.raw_moves_odd, FCSTParity.last_backtrack_mem, FCSTParity.surviving_moves_even
+- Scope fc-st-native-nonclosing-flip-involution: 52 audit names; terminals FCSTParity.rotate_nonclosing, IndependentSTFlipFresh.literal_nonclosing_involution
+- Scope fc-st-native-finite-labelled-second-closing: 27 audit names; terminals FCSTParity.finite_rotate_nonclosing, FCSTParity.endpoint_internal, FCSTParity.active_valid_even, FCSTParity.finite_options_even, FCSTParity.finite_closing_even, FCSTParity.finite_second_closing, FCSTParity.list_second_closing, FCSTParity.direct_closing_active, FCSTParity.second_closing_from_direct, IndependentSTFiniteFresh.literal_second_closing_from_direct
+- Scope fc-st-native-hub-bearing-parity-detour: 26 audit names; terminals FCSTParity.parity_native_detour, IndependentSTHubFresh.literal_parity_detour

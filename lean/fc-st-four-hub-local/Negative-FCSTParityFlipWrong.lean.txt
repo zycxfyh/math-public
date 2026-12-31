@@ -1,0 +1,9 @@
+import FCSTParityFlipAudit
+open FCSTParity FCSTParity.FlipAudit
+
+-- Dropping the nonclosing guard may destroy the protected first seam.
+example : (rotateIncidence 0 closing).1.head? = some (none,1) := by decide
+-- An empty suffix with a different surviving tag is not a fixed point.
+example : rotateIncidence 0 relabelled = relabelled := by decide
+-- The old pivot hub is released when the new tag is different.
+example : (0 : Fin 2) ∈ usedHubs (rotateIncidence 0 released).1 := by decide

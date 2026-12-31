@@ -1,0 +1,4 @@
+import IARCover1943LowTrianglesAudit
+open IARCover1943
+-- A residual edge cannot have the same endpoint twice.
+example : (2 : Point) ∈ lowSet 0 1 ∧ (2 : Point) ∈ lowSet 0 1 ∧ (2 : Point) ≠ 2 := by decide

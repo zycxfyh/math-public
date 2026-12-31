@@ -1,0 +1,2 @@
+import IARCover1943LowCountAudit
+example : 17 * 14 + 2 * 7 = (6 * 41 : Nat) := by decide

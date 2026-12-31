@@ -1,0 +1,4 @@
+import OPL144RankSpan
+open OPL144
+-- The independent coordinate basis spans a plane, not a line.
+example : wedge ((1,0) : ZMod 2 × ZMod 2) (0,1) = 0 := by decide

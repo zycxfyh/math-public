@@ -1,0 +1,9 @@
+import OPL144NativeProducts
+
+open OPL144
+
+-- True false control: both concrete entries belong to A*, and exchange
+-- collides in the native field when using A on both factors.
+example : qCode 11 2053 1 * qCode 11 2053 2 ≠
+    qCode 11 2053 2 * qCode 11 2053 1 := by
+  simp [mul_comm]

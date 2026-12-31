@@ -525,12 +525,12 @@ lead = "OPL163.search_eq"
 sources = ["https://problems.talksofrecord.com/problem/existence-of-the-q-fano-plane/", "https://arxiv.org/html/2612.20612v1"]
 
 [fc-st-four-hub-local]
-zh = "修订 ST 猜想至多四个附接点"
-summary = "For a finite simple graph and the specified path support disjoint from a set T of cardinality at most four, each path vertex has a T neighbour and each T vertex has at least three distinct path neighbours; a longer same-endpoint native simple path exists. Separate tagged rotations and conditional finite parity/second-closing lemmas are recorded."
-summary_zh = "有限简单图中，路径点集和至多四点 T 不交，每路径点与 T 相邻且每 T 点至少有三个不同路径邻点，则存在同端点更长的简单路径。另登记有标记旋转和条件奇偶引理。"
-limit = "Not unrestricted revised ST, not a general parity-driven attachment detour or a new refutation of the old conjecture."
-limit_zh = "未证明不限制 T 大小的修订 ST 或一般奇偶绕行命题。"
-lead = "IndependentFCSTFourFresh.literal_local"
+zh = "修订 ST 有界四枢纽和条件原生绕行"
+summary = "Earlier at-most-four attached-vertex result retains its exact scope. For supplied finite degree-two direct-cycle state, symmetric loopless actual legs, protected seam, parity conditions and injective embedding, exact labelled nonclosing involution and finite closing parity yield a second closure with a hub; expanding and removing the seam yields a longer same-endpoint simple graph path containing all original vertices and at least one hub."
+summary_zh = "保留原至多四枢纽结果。给定满足度二直接环状态、对称无环腿、保护缝、奇偶条件与单射嵌入的有限实例，精确标记反转及闭合计数推出含枢纽第二闭合，去缝扩张为包含原点及额外枢纽的更长同端点简单路径。"
+limit = "Not a proof that the needed direct-cycle state and parity subgraph arise from an arbitrary original path; not unrestricted revised ST."
+limit_zh = "未从任意原路径导出所需的环状态与附接奇偶子图，不是无限制修订 ST。"
+lead = "IndependentSTHubFresh.literal_parity_detour"
 sources = ["https://arxiv.org/html/2612.21926v1#S3", "https://doi.org/10.1016/j.jctb.2019.12.003"]
 
 [opl180-outward-permutive-temporal-words]
@@ -543,10 +543,19 @@ lead = "OPL180Prob.symmetric_bernoulli_cylinders_ae_both"
 sources = ["https://problems.talksofrecord.com/problem/almost-sure-density-classification-bernoulli-binary-1d-cellular-automata/", "https://arxiv.org/pdf/1502.06471v2"]
 
 [iar-cover-19-4-3-critical-profile]
-zh = "覆盖数 C(19,4,3) 的条件关联与重复结构"
-summary = "Hypothetical 257 four-block triple cover on 19 points necessarily has two degree-55 and seventeen degree-54 vertices, a unique exceptional pair of multiplicity 12, other pairs 9, exactly 59 repeated triples, no duplicate blocks, seven exceptional and ten gap vertices with two disjoint unique-partner matchings."
-summary_zh = "假设 19 点 257 个四元块覆盖每个三元组，必有两点度55、17点度54；唯一例外点对重数12，其余9；59个重复三元组，无重复块，七个例外点和十个缺口点具有两个不交的唯一配对。"
-limit = "Necessary conditional profile only; neither existence nor nonexistence of a 257-block cover, no optimality or triangle-decomposition claim."
-limit_zh = "仅为假设覆盖的必要条件，未证明257块存在或不存在及最优性。"
-lead = "IARCover1943.critical_matchings"
+zh = "覆盖数 C(19,4,3) 的条件关联、匹配与42低点三角形"
+summary = "A hypothetical 257 four-block triple cover on 19 points has the earlier exact critical degree/pair profile and two gap matchings; the residual low graph is decomposed into repeated low triangles with unique completion per edge, and exactly 42 increasing repeated-twice low triples."
+summary_zh = "假设19点257个四元块覆盖所有三元组，则保留先前精确度数、点对及两个缺口匹配结构；残余低点图的边唯一补成重复三角形，且严格递增重复两次的低点三元组恰42个。"
+limit = "Necessary conditions only, not a 257-block construction, impossibility or optimum."
+limit_zh = "仅为必要条件，未证明257块的存在、不存在或最优。"
+lead = "IndependentCover1943LowCountFresh.literal_42"
 sources = ["https://iar.center/problems?category=math-combinatorics-extremal&status=all", "https://ljcr.dmgordon.org/cover/show_cover.php?k=4&t=3&v=19"]
+
+[opl144-native-finite-bit-code-certificates]
+zh = "q-拟阵直和子问题的原生商域与秩最小值证书"
+summary = "Exact degree11 and13 bit-code computations, native polynomial and AdjoinRoot quotient field bridges, two dimension-four F2 subspaces with injective nonzero multiplication, and the literal Ceria–Jurrius direct-sum rank minimum for all specified submodules W and X: under CrossInjective the minimum agrees with K-span rank."
+summary_zh = "精确11与13阶位编码、原生多项式与商域映射、两个四维F2子空间及非零乘积单射；对指定子模 W 和 X 的直和秩最小值公式，在交叉乘积单射条件下等于K线性张成的秩。"
+limit = "No matrix basis GY^T transport, degree9/global minimum claim or general q-matroid representability theorem."
+limit_zh = "未证明矩阵基变换、9阶或全局最小结果，也不是一般q-拟阵可表示性定理。"
+lead = "OPL144.native13_rank_min"
+sources = ["https://problems.talksofrecord.com/problem/representability-of-direct-sums-of-q-matroids/"]

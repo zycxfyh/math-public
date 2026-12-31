@@ -20496,6 +20496,132 @@ status:
     - Quot.sound
     - propext
     sorry_count: 0
+  - declaration: OPL144.blockMap_injective
+    file: opl144-native-finite-bit-code-certificates/OPL144Coordinate.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL144.blockMap_first_zero
+    file: opl144-native-finite-bit-code-certificates/OPL144Coordinate.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL144.blockMap_second_zero
+    file: opl144-native-finite-bit-code-certificates/OPL144Coordinate.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL144.leftZero_iff_finrank
+    file: opl144-native-finite-bit-code-certificates/OPL144Coordinate.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL144.rightZero_iff_finrank
+    file: opl144-native-finite-bit-code-certificates/OPL144Coordinate.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL144.coordinateRank_uniform
+    file: opl144-native-finite-bit-code-certificates/OPL144Coordinate.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL144.mapped_projectionRank
+    file: opl144-native-finite-bit-code-certificates/OPL144Coordinate.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL144.mapped_finrank
+    file: opl144-native-finite-bit-code-certificates/OPL144Coordinate.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL144.coordinate_values_eq
+    file: opl144-native-finite-bit-code-certificates/OPL144Coordinate.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL144.coordinate_span_rank
+    file: opl144-native-finite-bit-code-certificates/OPL144Coordinate.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL144.ground_expansion
+    file: opl144-native-finite-bit-code-certificates/OPL144Matrix.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL144.generator_column
+    file: opl144-native-finite-bit-code-certificates/OPL144Matrix.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL144.span_mapped_rows
+    file: opl144-native-finite-bit-code-certificates/OPL144Matrix.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL144.block_matrix_rank
+    file: opl144-native-finite-bit-code-certificates/OPL144Matrix.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL144.block_matrix_represents
+    file: opl144-native-finite-bit-code-certificates/OPL144Matrix.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL144.matrix_representation11
+    file: opl144-native-finite-bit-code-certificates/OPL144MatrixAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL144.matrix_representation13
+    file: opl144-native-finite-bit-code-certificates/OPL144MatrixAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: actual_uniform_objective
+    file: opl144-native-finite-bit-code-certificates/OPL144MatrixFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

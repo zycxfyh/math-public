@@ -20,6 +20,36 @@ class Selection(TestCase):
         for name in ["ci/replay.py", "lean/formalization.yaml", ".github/workflows/lean.yml"]:
             self.assertEqual(select(self.groups, [name]), self.groups)
 
+    def test_generated_lean_guide_does_not_schedule_replay(self):
+        # Atlas separately checks the generated guide against the catalogue.
+        self.assertTrue((Path(__file__).resolve().parents[1] / "lean/README.md").is_file())
+        self.assertEqual(select(self.groups, ["lean/README.md"]), set())
+        self.assertEqual(select(self.groups, ["lean/README.md", "lean/nci-height3/A.lean"]),
+                         {NCI3, NCI4})
+        self.assertEqual(select(self.groups, ["lean/README.md", "lean/formalization.yaml"],
+                                {"p070-connected-six"}), {"p070-connected-six"})
+
+    def test_generated_lean_guide_exemption_is_exact_and_regular(self):
+        for shared in ["lean/UNKNOWN.md", "lean/lean-toolchain", "lean/PIN.txt",
+                       "ci/catalog.py", "lean/formalization.yaml"]:
+            self.assertEqual(select(self.groups, ["lean/README.md", shared]), self.groups)
+        with TemporaryDirectory() as tmp, patch("catalog.ROOT", Path(tmp)):
+            path = Path(tmp) / "lean/README.md"
+            path.parent.mkdir()
+            # A deletion or type change is not ordinary generated-guide churn.
+            self.assertEqual(select(self.groups, ["lean/README.md"]), self.groups)
+            path.mkdir()
+            self.assertEqual(select(self.groups, ["lean/README.md"]), self.groups)
+            path.rmdir()
+            other = path.parent / "other.md"
+            other.write_text("ordinary", encoding="utf8")
+            try:
+                path.symlink_to(other)
+            except OSError:
+                # On unprivileged Windows, symlink creation may be unavailable.
+                return
+            self.assertEqual(select(self.groups, ["lean/README.md"]), self.groups)
+
     def test_dependencies_and_isolated_derivatives(self):
         self.assertEqual(select(self.groups, ["lean/nci-height3/A.lean"]), {NCI3, NCI4})
         folder = "p070-connected-six/threshold1204"

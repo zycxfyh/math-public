@@ -153,6 +153,10 @@ def select(groups, changed, catalogue_changes=None):
             continue  # The plan still runs the complete test suite.
         if path.startswith("ci/") or path == ".github/workflows/lean.yml":
             return set(groups)
+        if path == "lean/README.md":
+            guide = ROOT / path
+            if guide.is_file() and not guide.is_symlink():
+                continue  # Generated navigation; Atlas independently checks it.
         if not path.startswith("lean/"):
             continue
         # Treat unknown, removed or shared files conservatively.

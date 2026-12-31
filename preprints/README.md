@@ -110,7 +110,7 @@ Manuscript · 13C13 · [All versions](p028-imm-localization/) · [Lean source](.
 
 ### [Faithful IMM modules over a split ring](p029-imm-split3/README.md)
 
-The classification over a fixed split ring with a three-dimensional square-zero radical gives 107 classes over the two-element field. The PDF treats the binary case. Later Lean sources cover arbitrary fields with the ring fixed, without quotienting by ring automorphisms.
+Over any field, the fixed split ring with a three-dimensional square-zero radical admits an explicit classification. Over the two-element field there are 107 classes. Version 0.2 covers arbitrary fields with the ring fixed, without quotienting by ring automorphisms. The earlier binary edition remains archived.
 
 Manuscript · 13C05 · [All versions](p029-imm-split3/) · [Lean source](../lean/p029-imm-split3/FieldCatalog.lean)
 

@@ -6,7 +6,7 @@
 
 This collection incrementally releases mathematical manuscripts, Lean proof sources and their exact verification scopes. A research family may include a principal result, a restricted advance, a counterexample or an independent formalization. Each formal claim is limited to its recorded hypotheses.
 
-The current catalogue contains **50 research families, 22 distinct research manuscripts, 4 technical notes, 63 PDF versions and 2079 catalogued Lean declarations**.
+The current catalogue contains **50 research families, 22 distinct research manuscripts, 4 technical notes, 65 PDF versions and 2079 catalogued Lean declarations**.
 
 ## Navigating the collection
 

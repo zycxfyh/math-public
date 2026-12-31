@@ -1,0 +1,4 @@
+/- Intentionally false: the L>=7 threshold is essential for the missing-set pigeonhole. -/
+import FCSullivanLocalAudit
+open FCSullivanLocal
+example : ¬ Disjoint sixMissingA sixMissingB := by decide +kernel

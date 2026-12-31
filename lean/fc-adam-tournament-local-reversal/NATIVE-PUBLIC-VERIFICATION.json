@@ -1,0 +1,63 @@
+{
+  "scope": "Under the stated out-/in-neighbourhood inclusion conditions, reversing the given arc in a finite tournament does not increase cyclic triangles, and strictly decreases them when the specified triangle exists. Local transfer only, no existence of such an arc or full Adam tournament conjecture. Prior directed-graph counterexamples credited; no priority.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "native_scopes": [
+    {
+      "native_scope": "fc-adam-local-tournament-arc-reversal",
+      "source_archive_sha256": "6a7ee8843e46e7ec442bb13ba287937465f3d8d0dfdebd924df97219f3f2ad9f",
+      "full_archive_sha256": "4bae9aa86a22003dcb9e58c447f6d86fa712946b64d51f42b507517b5675ac07",
+      "original_receipt_sha256": "9c98bb2e44df114a895be46ee5c4b9f303d8a0e2dcbfffb59399382064ba4e06",
+      "accepted_module_count": 4,
+      "unique_audit_count": 10,
+      "audit_log_sha256": "31ee05a97c4ce164b4a75888b19ccabb41330bd2aada7f7aab234f7f57d55792",
+      "negative_controls": [
+        {
+          "source": "FCAdamLocalWrong.lean.txt",
+          "source_sha256": "af2e9f21e99903fd40349bd277d39f0724eebea30d56252c8f923edfa96d1739",
+          "actual_log_sha256": "8ca833676e3e38ac89d39b4cd0a021ed55dd42f991be0ff3839601b1a62c4e01",
+          "status": "actual false rejected; exit1/no object"
+        }
+      ],
+      "terminal_declarations": [
+        "FCAdamLocal.local_cycle_nonincrease",
+        "FCAdamLocal.local_cycle_strict",
+        "FCAdamLocal.local_tournament"
+      ]
+    }
+  ],
+  "unique_catalogued_declarations": 10,
+  "accepted_module_count": 4,
+  "accepted_sources": [
+    {
+      "module": "FCAdamLocalAudit",
+      "source_sha256": "c305596a7944f2bd83310910c326260747d05592e302b7144a6c2c4bb20fb337",
+      "bytes": 811
+    },
+    {
+      "module": "FCAdamLocalCount",
+      "source_sha256": "9224a3ef0abe53ca83da4f405c744299deec95be365018db461a447f8d396c4a",
+      "bytes": 4252
+    },
+    {
+      "module": "FCAdamLocalOriginal",
+      "source_sha256": "8513d2aa9bf4920eb16380860542548ef63f4d1a0a0c67880ab995337d6f4f32",
+      "bytes": 2350
+    },
+    {
+      "module": "FCAdamLocalTransport",
+      "source_sha256": "bdb1b2f3ce973bc9d84c1fa134a77cdcc1cb21fd69f4378e701bde0c7fc1d008",
+      "bytes": 5271
+    }
+  ],
+  "terminal_declarations": [
+    "FCAdamLocal.local_cycle_nonincrease"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded prepublication",
+  "public_clean_replay": "separately qualified by protected CI"
+}

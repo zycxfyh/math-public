@@ -51,13 +51,18 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`iar-mols22-fixed-qdm`](iar-mols22-fixed-qdm/) | 4.38.0-rc2 | [Fixed Rosin QDM seventh-column obstruction](../lean/iar-mols22-fixed-qdm/README.md) |
 | [`opl362-geodetic-clique-separator`](opl362-geodetic-clique-separator/) | 4.38.0-rc2 | [Geodetic graph clique separator implications](../lean/opl362-geodetic-clique-separator/README.md) |
 | [`fc-devos-rainbow-cycle-counterexample`](fc-devos-rainbow-cycle-counterexample/) | 4.35.0 | [Arbitrary-colour monochromatic reachability versus rainbow cycles](../lean/fc-devos-rainbow-cycle-counterexample/README.md) |
-| [`opl168-ideal-width-integer-certificates`](opl168-ideal-width-integer-certificates/) | 4.35.0 | [Conditional integer certificates and width-two compression for tree-drawing questions](../lean/opl168-ideal-width-integer-certificates/README.md) |
+| [`opl168-ideal-width-integer-certificates`](opl168-ideal-width-integer-certificates/) | 4.35.0 | [Exact finite arithmetic certificates for ideal-width tree drawing](../lean/opl168-ideal-width-integer-certificates/README.md) |
 | [`iar-chung-matrix-free-conditional-template`](iar-chung-matrix-free-conditional-template/) | 4.35.0 | [Matrix-free conditional one-edge extension obstruction](../lean/iar-chung-matrix-free-conditional-template/README.md) |
+| [`fc-adam-tournament-local-reversal`](fc-adam-tournament-local-reversal/) | 4.35.0 | [Local tournament arc reversal and cyclic triangles](../lean/fc-adam-tournament-local-reversal/README.md) |
+| [`fc-multipartite-path-removal-toughness`](fc-multipartite-path-removal-toughness/) | 4.35.0 | [Complete multipartite connectivity, path removal and edge toughness](../lean/fc-multipartite-path-removal-toughness/README.md) |
+| [`fc-sullivan-mixed-cycle-local`](fc-sullivan-mixed-cycle-local/) | 4.35.0 | [Finite directed-cycle attachment, level and middle-cut constraints](../lean/fc-sullivan-mixed-cycle-local/README.md) |
+| [`opl154-one-tail-dangerous-graph`](opl154-one-tail-dangerous-graph/) | 4.35.0 | [A dangerous acyclic one-tail reference graph](../lean/opl154-one-tail-dangerous-graph/README.md) |
 | [`nci-height3`](nci-height3/) | 4.38.0-rc2 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`nci-height4`](nci-height4/) | 4.35.0 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`zelinsky-nine-prime`](zelinsky-nine-prime/) | 4.35.0 | [Zelinsky’s nine-prime cases](../preprints/zelinsky-nine-prime/README.md) |
 | [`erdos962-finite`](erdos962-finite/) | 4.35.0 | [Erdős #962 and the 209 plateau](../preprints/erdos962-finite/README.md) |
 | [`erdos938-finite`](erdos938-finite/) | 4.35.0 | [Erdős #938 powerful numbers](../preprints/erdos938-finite/README.md) |
+| [`fc-erdos396-prime-power-factorial-window`](fc-erdos396-prime-power-factorial-window/) | 4.35.0 | [Erdős 396 prime-power carry and factorial-window demands](../lean/fc-erdos396-prime-power-factorial-window/README.md) |
 | [`p031-faithful-trace`](p031-faithful-trace/) | 4.38.0-rc2 | [Weaver Q5.1 and one-dimensional Q5.2](../preprints/p031-faithful-trace/README.md) |
 | [`p028-imm-localization`](p028-imm-localization/) | 4.35.0 | [IMM localization, Problem 9.2](../preprints/p028-imm-localization/README.md) |
 | [`p029-imm-split3`](p029-imm-split3/) | 4.35.0 | [Faithful IMM modules over a split ring](../preprints/p029-imm-split3/README.md) |
@@ -80,6 +85,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`iar-cerny13-simple-idempotent`](iar-cerny13-simple-idempotent/) | 4.35.0 | [Exact reset threshold in a 13-state circular one-point idempotent subfamily](../lean/iar-cerny13-simple-idempotent/README.md) |
 | [`fc-suffix-prefix-length2-exact`](fc-suffix-prefix-length2-exact/) | 4.35.0 | [Exact finite suffix–prefix avoiding profile at word length two](../lean/fc-suffix-prefix-length2-exact/README.md) |
 | [`pc3531-near-saturated-periodic-rows`](pc3531-near-saturated-periodic-rows/) | 4.38.0-rc2 | [Finite periodic color rows and labelled cyclic tables](../lean/pc3531-near-saturated-periodic-rows/README.md) |
+| [`pc1540-finite-signed-kempe-cardinality`](pc1540-finite-signed-kempe-cardinality/) | 4.35.0 | [Finite signed Kempe connectivity cardinal identity](../lean/pc1540-finite-signed-kempe-cardinality/README.md) |
 | [`hughes-normal65-onset`](hughes-normal65-onset/) | 4.35.0 | [Normal (6,5) finite-deck onset](../preprints/hughes-normal65-onset/README.md) |
 | [`p077-pfree-without-integers`](p077-pfree-without-integers/) | 4.38.0-rc2 | [Literal P-free comparison without integers](../preprints/p077-pfree-without-integers/README.md) |
 | [`iar-binary22-fixed-coset`](iar-binary22-fixed-coset/) | 4.38.0-rc2 | [Fixed binary code whole-coset replacement obstruction](../lean/iar-binary22-fixed-coset/README.md) |
@@ -152,17 +158,47 @@ Explicit six-vertex four-colour tournament with no rainbow directed cycle of any
 
 [`FCDeVos.refute_original_question`](../lean/fc-devos-rainbow-cycle-counterexample/FCDeVosOriginal.lean#L23)
 
-### [Conditional integer certificates and width-two compression for tree-drawing questions](../lean/opl168-ideal-width-integer-certificates/README.md)
+### [Exact finite arithmetic certificates for ideal-width tree drawing](../lean/opl168-ideal-width-integer-certificates/README.md)
 
-Finite rational active-system separation, original nonsingular row selection, signed integer scaling and factorial coordinate bounds; fixed at most two columns rank compression preserving order, orientation and point-on-closed-segment membership. Conditional algebraic and width-two geometry statements only; not arbitrary segment intersection, full tree drawing, general width, NP membership or hardness.
+For supplied finite parent/order relations and fixed integer x in a positive width interval, a rational ideal geometry exists iff a bounded integer-height grid exists, with factorial bound n! max(1,W−1)^(n−1); exact six geometric constraints and finite decidable verification. Earlier algebraic, width-two rank and all closed intersection scopes retained. No tree encoding/combinational validity or polynomial bit-complexity verification or NP classification. Fixed relations and positive width only; not full unrestricted drawing problem.
 
-[`OPL168.bounded_sign_system`](../lean/opl168-ideal-width-integer-certificates/OPL168BoundedSystem.lean#L21)
+[`OPL168.rationalGridDecidable`](../lean/opl168-ideal-width-integer-certificates/OPL168FiniteVerifier.lean#L198)
 
 ### [Matrix-free conditional one-edge extension obstruction](../lean/iar-chung-matrix-free-conditional-template/README.md)
 
 An arbitrary Fin50 reference satisfying explicit arms, satellite-pair and bridge premises cannot have a symmetric monochromatic-triangle-free Fin51 extension differing by at most one unordered old edge. Conditional only; no existence of reference, fixed seed data, global Ramsey bound or IAR score.
 
 [`IARChung50.Template.no_one_edit_of_reference`](../lean/iar-chung-matrix-free-conditional-template/ChungTemplate.lean#L176)
+
+### [Local tournament arc reversal and cyclic triangles](../lean/fc-adam-tournament-local-reversal/README.md)
+
+Under the stated out-/in-neighbourhood inclusion conditions, reversing the given arc in a finite tournament does not increase cyclic triangles, and strictly decreases them when the specified triangle exists. Local transfer only, no existence of such an arc or full Adam tournament conjecture. Prior directed-graph counterexamples credited; no priority.
+
+[`FCAdamLocal.local_cycle_nonincrease`](../lean/fc-adam-tournament-local-reversal/FCAdamLocalCount.lean#L65)
+
+### [Complete multipartite connectivity, path removal and edge toughness](../lean/fc-multipartite-path-removal-toughness/README.md)
+
+Two original questions share one dependency development: complete multipartite graphs have exact k+3 threshold for the stated induced-path removal property (k≥2); for a dominating edge, deletion preserves t-toughness exactly under the stated separator condition, specialized to the precise complete multipartite threshold. Lovász threshold only complete multipartite graphs, not arbitrary graphs. MO210811/Kriesell general conjecture not solved; original t-toughness remains prerequisite. No priority or independent first-discovery claim.
+
+[`FCLovaszMultipartite.multipartite_threshold_isLeast`](../lean/fc-multipartite-path-removal-toughness/FCLovaszMultipartiteSharp.lean#L115)
+
+### [Finite directed-cycle attachment, level and middle-cut constraints](../lean/fc-sullivan-mixed-cycle-local/README.md)
+
+Under specified shortest positive cycle, missing-neighbour caps and local hypotheses, exact attachment budgets, cycle windows, level monotonicity and strongly connected order bound card≤m+2; deleting a specified cycle edge gives a strict natural rank within the middle level. Only actual conditional local/whole strongly connected order and middle-level cut statements; no general SCC decomposition, global feedback arc bound or full Sullivan conjecture.
+
+[`FCSullivanGraph.middle_one_cut_acyclic`](../lean/fc-sullivan-mixed-cycle-local/FCSullivanGraphMiddleCut.lean#L122)
+
+### [A dangerous acyclic one-tail reference graph](../lean/opl154-one-tail-dangerous-graph/README.md)
+
+Literal List Nat × Nat graph appends one index with source-index cutoff: dangerous, acyclic, exact incoming cutoff, outgoing injectivity and strict fibre nesting. No formal finitary-minor/countability/twin result or full original resolution; prior Zeng credited.
+
+[`OPL154.dangerous_one_tail`](../lean/opl154-one-tail-dangerous-graph/OPL154OneTailGraph.lean#L58)
+
+### [Erdős 396 prime-power carry and factorial-window demands](../lean/fc-erdos396-prime-power-factorial-window/README.md)
+
+Under literal prime-power and window guards, exact central-binomial valuation split and descending-factorial valuation formula yield necessary prime-power demand inequalities for a proposed witness. Local necessary conditions only; original existential divisibility remains open. Pomerance and previous ordinary carry/barrier results credited.
+
+[`FCErdos396Blocks.supply_prime_power_split`](../lean/fc-erdos396-prime-power-factorial-window/FCErdos396Blocks.lean#L54)
 
 ### [Radical-matrix exactness and signed-word convolution](../lean/p032-radical-matrix-signed-words/README.md)
 
@@ -241,6 +277,12 @@ For every finite alphabet size q, length-two avoiding families with sizes a,b ex
 Supplied saturated and near-saturated finite winding lifts; exact row defect, pair compatibility, cyclic table count, column winding and guarded labelled double-near count 3 M choose(L+M-1,M). Given hypotheses and guards, not unrestricted finite torus or infinite Gibbs classification.
 
 [`PC3531.doubleNear_table_closed_count`](../lean/pc3531-near-saturated-periodic-rows/PC3531DoubleNearCount.lean#L107)
+
+### [Finite signed Kempe connectivity cardinal identity](../lean/pc1540-finite-signed-kempe-cardinality/README.md)
+
+For arbitrary finite symmetric relation and all proper Bool×Bool color maps, exact 4 times same-colour count minus total equals 3 times the difference of connected equal/connected opposite counts. One-edge signed versus unsigned witness. Actual finite count even when sample empty, not infinite-volume, torus, exponent, score or priority. Normalization only when sample nonempty.
+
+[`PC1540.finite_count_identity`](../lean/pc1540-finite-signed-kempe-cardinality/PC1540Correlation.lean#L217)
 
 ### [Fixed binary code whole-coset replacement obstruction](../lean/iar-binary22-fixed-coset/README.md)
 

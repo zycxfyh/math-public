@@ -1,0 +1,6 @@
+import FCSullivanGraphMiddleCutAudit
+open FCSullivanGraph
+-- Keeping the deleted edge cannot increase rank, and assigning the
+-- mixed vertex height 2 instead of 1 clashes with outgoing vertex 1.
+example : fixtureCutRank 6 < fixtureCutRank 0 := by decide +kernel
+example : (2 : Nat) < fixtureCutRank 1 := by decide +kernel

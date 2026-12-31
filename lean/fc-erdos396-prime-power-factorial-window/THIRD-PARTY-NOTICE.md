@@ -1,0 +1,3 @@
+# Upstream attribution
+
+Copyright 2026 The Formal Conjectures Authors, Apache-2.0. Specialized mathematical predicates in the independently developed proof sources trace to [https://raw.githubusercontent.com/google-deepmind/formal-conjectures/b6fe7d859c0423d83266ac31f855021101e0bb55/FormalConjectures/ErdosProblems/396.lean](https://raw.githubusercontent.com/google-deepmind/formal-conjectures/b6fe7d859c0423d83266ac31f855021101e0bb55/FormalConjectures/ErdosProblems/396.lean). Formal Conjectures immutable original semantics; Pomerance DOI 10.4169/amer.math.monthly.122.7.636; jdehorty/erdos396 earlier single-digit and ordinary barrier. Full upstream license retained; no unrelated dependency source or compiled artifacts are included.

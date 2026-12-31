@@ -1,0 +1,7 @@
+import OPL168Nonparallel
+import Mathlib.Tactic.NormNum
+open OPL168
+-- Nonparallel endpoint contact is not a proper (interior) crossing.
+example : properCross (0,0) (1,0) (1,0) (1,1) := by
+  rw [proper_crossing_iff]
+  norm_num [orient]

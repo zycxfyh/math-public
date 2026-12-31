@@ -1,0 +1,8 @@
+import OPL168Parallel
+import Mathlib.Tactic.NormNum
+open OPL168
+-- Collinearity and orientation products zero alone do not force intersection.
+example : (segment ℚ ((0:ℚ),(0:ℚ)) (1,0) ∩
+    segment ℚ ((2:ℚ),(0:ℚ)) (3,0)).Nonempty := by
+  rw [closed_intersection_iff]
+  norm_num [orient,OverlapQ,BetweenQ]

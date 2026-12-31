@@ -1,0 +1,7 @@
+import FCErdos396BlockAudit
+open FCErdos396Blocks FCErdos396BlockAudit
+-- Intentionally false when the low digit block overflows (2*2≥3).
+example : supply 3 (3^1*1+2) = supply 3 1 + supply 3 2 := by
+  change supply 3 5 = supply 3 1 + supply 3 2
+  rw [supply3_five, supply3_one, supply3_two]
+  decide +kernel

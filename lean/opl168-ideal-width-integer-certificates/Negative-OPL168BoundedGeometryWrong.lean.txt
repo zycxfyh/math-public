@@ -1,0 +1,8 @@
+import OPL168BoundedGeometry
+import Mathlib.Tactic.NormNum
+open OPL168
+-- The nonzero rational area of the three-column test cannot be replaced by 0.
+example : matrixRows (geometryRows (fun i : Fin 3 => (i.val:ℤ))) (.inr (0,1,2))
+    (fun i => (i.val:ℚ)^2/2) = 0 := by
+  rw [triple_row_eval]
+  norm_num [orient]

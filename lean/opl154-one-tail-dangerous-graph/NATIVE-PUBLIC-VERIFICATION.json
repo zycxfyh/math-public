@@ -1,0 +1,60 @@
+{
+  "scope": "Literal List Nat × Nat graph appends one index with source-index cutoff: dangerous, acyclic, exact incoming cutoff, outgoing injectivity and strict fibre nesting. No formal finitary-minor/countability/twin result or full original resolution; prior Zeng credited.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "native_scopes": [
+    {
+      "native_scope": "opl154-one-tail-dangerous-graph",
+      "source_archive_sha256": "0b494fd8405873e66e129d1eea513b6c32120a5e9eb7869926f6d8bf405fb1bd",
+      "full_archive_sha256": "855300026a454a906483dce0e7eed402a87b8f178323692a419cd10afb576f04",
+      "original_receipt_sha256": "ebb64a3de87e603ee0835c6da746157bf721fbf10447e743a96d0122413a7ae2",
+      "accepted_module_count": 3,
+      "unique_audit_count": 10,
+      "audit_log_sha256": "eef5a89848cf567bf1769e9360a0a66fb1eaf1ddc3b161d140a623cb54dacff3",
+      "negative_controls": [
+        {
+          "source": "OPL154OneTailWrong.lean.txt",
+          "source_sha256": "90a69141a7a8d75d2601eaa375a9a5baff67f471f511b1bdb9f18e1505393277",
+          "actual_log_sha256": "c9a3d109a6cbb73979896e2b671920a64068383c969ffaaf297e8859b17ae582",
+          "status": "actual false rejected; exit1/no object"
+        }
+      ],
+      "terminal_declarations": [
+        "OPL154.dangerous_one_tail",
+        "OPL154.no_directed_cycle",
+        "OPL154.incoming_exact",
+        "OPL154.outgoing_injective",
+        "OPL154.strict_outgoing_in_fibre"
+      ]
+    }
+  ],
+  "unique_catalogued_declarations": 10,
+  "accepted_module_count": 3,
+  "accepted_sources": [
+    {
+      "module": "OPL154OneBitTail",
+      "source_sha256": "5801af36a4844265c33c71fe5cf829be00012ae0ded2dad117285ce6204f1526",
+      "bytes": 3353
+    },
+    {
+      "module": "OPL154OneTailAudit",
+      "source_sha256": "0def797b7ae2297c6394389b27922dfced283d254a2990bef387d502ebcc9b57",
+      "bytes": 591
+    },
+    {
+      "module": "OPL154OneTailGraph",
+      "source_sha256": "e8285b3144095d74c18a349ef5bad21e27634c5a79b6574d23000064dad3c81f",
+      "bytes": 3707
+    }
+  ],
+  "terminal_declarations": [
+    "OPL154.dangerous_one_tail"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded prepublication",
+  "public_clean_replay": "separately qualified by protected CI"
+}

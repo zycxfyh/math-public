@@ -1,0 +1,58 @@
+{
+  "scope": "For arbitrary finite symmetric relation and all proper Bool×Bool color maps, exact 4 times same-colour count minus total equals 3 times the difference of connected equal/connected opposite counts. One-edge signed versus unsigned witness. Actual finite count even when sample empty, not infinite-volume, torus, exponent, score or priority. Normalization only when sample nonempty.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "native_scopes": [
+    {
+      "native_scope": "pc1540-native-finite-signed-kempe-cardinality",
+      "source_archive_sha256": "3b7cdcd0f046e414c36b4afe7ab50687816027362dde12fd16546a6d0efd5e13",
+      "full_archive_sha256": "9797f3214672331d67dd19379ccedd6feaa4b05cfc6040cc410b4cba92009955",
+      "original_receipt_sha256": "6331c48d3b03f8c9dde6adf8360b9420f5a57ab3fea9c0bff3f3f7c31937a249",
+      "accepted_module_count": 3,
+      "unique_audit_count": 18,
+      "audit_log_sha256": "b23275baf95ac023f4503a837d8fba1a422e46c258ffb5d844bae9c53a206db3",
+      "negative_controls": [
+        {
+          "source": "PC1540CorrelationWrong.lean.txt",
+          "source_sha256": "47548956e8a474918a22d9da0762a96c6a0a3ceed5ceba09eff4cdf6d4ae988b",
+          "actual_log_sha256": "cf41a96cf7f9db82569f0e8ddd0123b092f392bfde3f50f623f360fb6ddf390d",
+          "status": "actual false rejected; exit1/no object"
+        }
+      ],
+      "terminal_declarations": [
+        "PC1540.finite_count_identity",
+        "IndependentPC1540.exact_finite_counts",
+        "PC1540.actual_edge_counts"
+      ]
+    }
+  ],
+  "unique_catalogued_declarations": 18,
+  "accepted_module_count": 3,
+  "accepted_sources": [
+    {
+      "module": "PC1540Correlation",
+      "source_sha256": "95a30fe98bca7dbddb04e297b5964caab47ce238b606ecddc0d1552e19a2a304",
+      "bytes": 8925
+    },
+    {
+      "module": "PC1540CorrelationAudit",
+      "source_sha256": "a88cdbf9c424333c4b8fac309eb63917aeb073c0cdb8f6dc65fdb9afcb204521",
+      "bytes": 4063
+    },
+    {
+      "module": "PC1540Kempe",
+      "source_sha256": "437fd4b8ab571cb64800a3facb6904b1c28b5df3d491fc69b088db3c8fd9b73d",
+      "bytes": 4847
+    }
+  ],
+  "terminal_declarations": [
+    "PC1540.finite_count_identity"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded prepublication",
+  "public_clean_replay": "separately qualified by protected CI"
+}

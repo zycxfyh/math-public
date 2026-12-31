@@ -1,0 +1,6 @@
+import FCSullivanGraphExteriorAudit
+open FCSullivanGraph
+example : cycle8WithIsolated.Adj 8 0 ∨ cycle8WithIsolated.Adj 0 8 := by
+  change ((8:Nat) < 8 ∧ (0:Nat) < 8 ∧ (8+1)%8 = 0 ∨
+    (0:Nat) < 8 ∧ (8:Nat) < 8 ∧ (0+1)%8 = 8)
+  decide +kernel

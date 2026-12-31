@@ -1,5 +1,5 @@
 {
-  "scope": "Finite rational active-system separation, original nonsingular row selection, signed integer scaling and factorial coordinate bounds; fixed at most two columns rank compression preserving order, orientation and point-on-closed-segment membership. Conditional algebraic and width-two geometry statements only; not arbitrary segment intersection, full tree drawing, general width, NP membership or hardness.",
+  "scope": "For supplied finite parent/order relations and fixed integer x in a positive width interval, a rational ideal geometry exists iff a bounded integer-height grid exists, with factorial bound n! max(1,W−1)^(n−1); exact six geometric constraints and finite decidable verification. Earlier algebraic, width-two rank and all closed intersection scopes retained. No tree encoding/combinational validity or polynomial bit-complexity verification or NP classification. Fixed relations and positive width only; not full unrestricted drawing problem.",
   "pin": {
     "lean": "4.35.0",
     "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
@@ -89,10 +89,122 @@
         "source_sha256": "dbe82ea454cf9f8e197ea65d1b14714bfee5540b7f204e1b580a0ea1868f54ff",
         "log_sha256": "77395f0cac7a9fa9d8f63f312a56450c055c271a08c7f1b86f1b12ed32d63c2f"
       }
+    },
+    {
+      "native_scope": "opl168-rational-nonparallel-closed-open-proper-crossing",
+      "source_archive_sha256": "73f3d81bd5788464ac43c0379f9acc3330b3127f4e2a41f2d6bad0416ddabd8b",
+      "full_archive_sha256": "136c55097b546b2838cfffe2155e73614c8fae6729a5ad22ebd9b394b1a600f3",
+      "original_receipt_sha256": "eadecb50cc6ad312291d98ecf1ea2b8bb964ebdb229cce7f248034e20cee6989",
+      "accepted_module_count": 2,
+      "unique_audit_count": 12,
+      "audit_log_sha256": "826cfb81ecb4f23c64a59775b4aefe700abe49ecf43269a0a399e43e9c6f5f8d",
+      "negative_controls": [
+        {
+          "source": "OPL168NonparallelWrong.lean.txt",
+          "source_sha256": "67e1437374ef5f62aeaedf70d0cf0ec16442346c3a69cd0de919b359692dbccf",
+          "actual_log_sha256": "d19b2d6ca27dac22525d0ba514c1b972f9d8c3a018c777c811f34fd435492796",
+          "status": "actual false rejected; exit1/no object"
+        }
+      ],
+      "terminal_declarations": [
+        "OPL168.nonparallel_closed_intersection_iff",
+        "OPL168.nonparallel_open_intersection_iff",
+        "OPL168.proper_crossing_iff",
+        "OPL168.proper_crossing_preserved"
+      ]
+    },
+    {
+      "native_scope": "opl168-rational-parallel-closed-intersection",
+      "source_archive_sha256": "2091d45b03675c80271be6b5094227578f48150fdbe44f57554cef6381e4ea09",
+      "full_archive_sha256": "547c64a7ad0988e18f084e4920a8b4b03b5349cb5f68cbf4c65dfe260129977e",
+      "original_receipt_sha256": "c96c4bf6b22b357ea1cf5267fd012c859418211cc6596e46365859a65b5bbe60",
+      "accepted_module_count": 2,
+      "unique_audit_count": 11,
+      "audit_log_sha256": "4bec41703632e861c6e92af3f86ee2d5ade7f9c7a3a68282a626e32fe4dfcad2",
+      "negative_controls": [
+        {
+          "source": "OPL168ParallelWrong.lean.txt",
+          "source_sha256": "b2bc09b0b701097d038c50629ac66edbee1bd9dfd4013ed6616ce6d831440e45",
+          "actual_log_sha256": "0d4275350fd7fc2f391070cfbcd318046fae64eadb96d92fa64d1868ed95cfd3",
+          "status": "actual false rejected; exit1/no object"
+        }
+      ],
+      "terminal_declarations": [
+        "OPL168.closed_intersection_iff",
+        "OPL168.closed_intersection_preserved"
+      ]
+    },
+    {
+      "native_scope": "opl168-width-two-geometric-ideal-rank-preservation",
+      "source_archive_sha256": "53884590c4315577a87f743f43606952c272bb0c6b7a9aaa340bbd8b49185686",
+      "full_archive_sha256": "681dd3337bf51f9a6b943d7c88a0630979d012ddb8ca9ff1522e558e2ae187c8",
+      "original_receipt_sha256": "2032f9c2dba373d132f0c9283ef28f8adb8373ecb1769a10522436a489a125c6",
+      "accepted_module_count": 2,
+      "unique_audit_count": 6,
+      "audit_log_sha256": "b7deba6429b23052ba57414da1f8479cec570875413707d0b40ec18d24f1b000",
+      "negative_controls": [
+        {
+          "source": "OPL168IdealGeometryWrong.lean.txt",
+          "source_sha256": "5fd814e524ed547e81f6005c644ae16a24e5f11c30fb01f0a0ee4e0b200e2786",
+          "actual_log_sha256": "9cdb757e75a2237558b088d322c1eca0eee6be72680b38e37ca29dd9b47369e1",
+          "status": "actual false rejected; exit1/no object"
+        }
+      ],
+      "terminal_declarations": [
+        "OPL168.geometric_ideal_preserved",
+        "OPL168.geometric_ideal_iff",
+        "OPL168.width_two_geometric_ideal"
+      ]
+    },
+    {
+      "native_scope": "opl168-rational-fixed-integer-width-bounded-geometry",
+      "source_archive_sha256": "5244ee1c95128cfb5efb0e728b4a3f4066a1bf86a5022f36100b249271291194",
+      "full_archive_sha256": "33d1872f03cc1872d5430a88d43aa3aef2032d7867fb26db8bf18f8f58a1477f",
+      "original_receipt_sha256": "3ca1fa1c52458aa23832dc09219576284d78d0cdc0e74abd60ff8aeb5d8fdbe0",
+      "accepted_module_count": 3,
+      "unique_audit_count": 9,
+      "audit_log_sha256": "6c54861e3f002244b5d742f7a84f4bdfb931df0bd7fb2421cfba64d671ba1f73",
+      "negative_controls": [
+        {
+          "source": "OPL168BoundedGeometryWrong.lean.txt",
+          "source_sha256": "44f5f8537faf548b022b7c47f7610beba3990f546dee883f903a3ae505d150f4",
+          "actual_log_sha256": "cc7e42cdb9a9f5354d5843319f72917616e213980c1d1e8628a29afac48fad94",
+          "status": "actual false rejected; exit1/no object"
+        }
+      ],
+      "terminal_declarations": [
+        "OPL168.bounded_preserve_matrix_signs",
+        "OPL168.fixed_x_bounded_signs",
+        "OPL168.bounded_ideal_geometry",
+        "OPL168.width_interval_rational_to_integer"
+      ]
+    },
+    {
+      "native_scope": "opl168-finite-arithmetic-rational-grid-decision",
+      "source_archive_sha256": "161836ba0a8af71496ca9630619cd661a3c76ee87e4eafdd9455bb85d4ab667e",
+      "full_archive_sha256": "23c82be09464d38a7c57732c0663b564b9f157692c9fb54c67f1432ae6e3ca47",
+      "original_receipt_sha256": "a40ce0055c2a496ea9aa059cbd56f8033fe6a744c24f75e2368f32dd9d322d49",
+      "accepted_module_count": 2,
+      "unique_audit_count": 4,
+      "audit_log_sha256": "d5d1dc49e6012365782e1853d844945a0167aa6912c3661ddcfd7ac1447fb992",
+      "negative_controls": [
+        {
+          "source": "OPL168FiniteVerifierWrong.lean.txt",
+          "source_sha256": "ac3bf36c2431e55aeb63db078a7e3a5703f919c94daaf717de3ab48e476db483",
+          "actual_log_sha256": "7fdd92e76e64b1965bb440872a344a58eba755f72585456e8f11f6a4b5e85e15",
+          "status": "actual false rejected; exit1/no object"
+        }
+      ],
+      "terminal_declarations": [
+        "OPL168.ideal_discrete_iff",
+        "OPL168.fixed_columns_bounded_iff",
+        "OPL168.rational_grid_bounded_iff",
+        "OPL168.rationalGridDecidable"
+      ]
     }
   ],
-  "unique_catalogued_declarations": 27,
-  "accepted_module_count": 15,
+  "unique_catalogued_declarations": 69,
+  "accepted_module_count": 26,
   "accepted_sources": [
     {
       "module": "OPL168ActiveAudit",
@@ -168,14 +280,70 @@
       "module": "OPL168WidthTwoAudit",
       "source_sha256": "cdb1f00ebf9947aaf73c82e35f92af306cbbd7abb55bbd55230b2c9ee235f9d7",
       "bytes": 983
+    },
+    {
+      "module": "OPL168BoundedGeometry",
+      "source_sha256": "fe0c945d4ca466eb303e8e7121d45a7d7de3c908ded24928b25df5c2e5315508",
+      "bytes": 7203
+    },
+    {
+      "module": "OPL168BoundedGeometryAudit",
+      "source_sha256": "bb609808dc59c489ef7e9d317f70553bdb367301c6380cae054880a0db009ca7",
+      "bytes": 876
+    },
+    {
+      "module": "OPL168FiniteVerifier",
+      "source_sha256": "d892a53ba9ae5fd7a90b479b0e0b49b0ec6d6c358702e42daba735bdb50978cb",
+      "bytes": 10389
+    },
+    {
+      "module": "OPL168FiniteVerifierAudit",
+      "source_sha256": "b75dc2b418e4884df8fc6c401a9ce0345bdc66d37261b6a681bea32724e3999e",
+      "bytes": 1021
+    },
+    {
+      "module": "OPL168IdealGeometry",
+      "source_sha256": "4c82dcee01ddf9c45df3fdaf1efeb194cb11bacb83e73d0fc3773eeb6e34233e",
+      "bytes": 8849
+    },
+    {
+      "module": "OPL168IdealGeometryAudit",
+      "source_sha256": "6c30802aa81db1c1c3d356c27fcaa0833901d71024ce444e6efdc21e6b5aa8ab",
+      "bytes": 901
+    },
+    {
+      "module": "OPL168MatrixSigns",
+      "source_sha256": "2de27a75d4450a85fd78d34f4592e7af92083f2c3226aced969b1a586b8c43d8",
+      "bytes": 7027
+    },
+    {
+      "module": "OPL168Nonparallel",
+      "source_sha256": "6ffe0cc42272552292cd0c3eda184d0909c6a368de24e87fd3c373fabeeff397",
+      "bytes": 8901
+    },
+    {
+      "module": "OPL168NonparallelAudit",
+      "source_sha256": "2ab3617c7bad23400c276a07ec7576e6f9a8955d9716dc37ee2b0995f86dc125",
+      "bytes": 1194
+    },
+    {
+      "module": "OPL168Parallel",
+      "source_sha256": "2c76b21155faaf407566baa74017e937bef847c91176c4a2edc4efcea18d48d0",
+      "bytes": 10313
+    },
+    {
+      "module": "OPL168ParallelAudit",
+      "source_sha256": "06a61aae54837671e784382694a703aa9fda705411743cfbd9ce136b5083121e",
+      "bytes": 1747
     }
   ],
   "terminal_declarations": [
-    "OPL168.bounded_sign_system"
+    "OPL168.bounded_sign_system",
+    "OPL168.rationalGridDecidable"
   ],
   "all_axioms_standard_three_or_subset": true,
   "sorry_count": 0,
   "independent_actual_review": "recorded",
-  "public_clean_replay": "separately qualified",
+  "public_clean_replay": "historical source plus new scoped proof qualification, protected replay separate",
   "prior_provenance": {}
 }

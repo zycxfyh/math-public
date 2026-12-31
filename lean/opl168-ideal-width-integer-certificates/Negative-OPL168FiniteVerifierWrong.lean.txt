@@ -1,0 +1,9 @@
+import OPL168FiniteVerifier
+open OPL168
+
+-- The one-edge tree is not strictly upward if both heights are equal.
+def wrongEdge (p c : Fin 2) : Prop := p=0 ∧ c=1
+instance : DecidableRel wrongEdge := fun _ _ => by unfold wrongEdge; infer_instance
+def wrongOrder (_ _ _ : Fin 2) : Prop := False
+instance : ∀ p c d, Decidable (wrongOrder p c d) := fun _ _ _ => by unfold wrongOrder; infer_instance
+example : IdealDiscrete wrongEdge wrongOrder (fun _ => 0) (fun _ => 0) := by decide +kernel

@@ -588,6 +588,61 @@ sources:
     for all real 0<A<1. Not infinite unboundedness or the almost-everywhere conjecture; known irrational kite results credited.
   relationship: adapts
   author_endorsement: not-contacted
+- title: Local tournament arc reversal and cyclic triangles — original source 1
+  id: https://raw.githubusercontent.com/google-deepmind/formal-conjectures/b6fe7d859c0423d83266ac31f855021101e0bb55/FormalConjectures/Other/AdamConjecture.lean
+  location: Under the stated out-/in-neighbourhood inclusion conditions, reversing the given arc in a finite tournament does
+    not increase cyclic triangles, and strictly decreases them when the specified triangle exists. Local transfer only, no
+    existence of such an arc or full Adam tournament conjecture. Prior directed-graph counterexamples credited; no priority.
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Complete multipartite connectivity, path removal and edge toughness — original source 1
+  id: https://raw.githubusercontent.com/google-deepmind/formal-conjectures/b6fe7d859c0423d83266ac31f855021101e0bb55/FormalConjectures/Other/LovaszPathRemoval.lean
+  location: 'Two original questions share one dependency development: complete multipartite graphs have exact k+3 threshold
+    for the stated induced-path removal property (k≥2); for a dominating edge, deletion preserves t-toughness exactly under
+    the stated separator condition, specialized to the precise complete multipartite threshold. Lovász threshold only complete
+    multipartite graphs, not arbitrary graphs. MO210811/Kriesell general conjecture not solved; original t-toughness remains
+    prerequisite. No priority or independent first-discovery claim.'
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Complete multipartite connectivity, path removal and edge toughness — original source 2
+  id: https://raw.githubusercontent.com/google-deepmind/formal-conjectures/b6fe7d859c0423d83266ac31f855021101e0bb55/FormalConjectures/Mathoverflow/210811.lean
+  location: 'Two original questions share one dependency development: complete multipartite graphs have exact k+3 threshold
+    for the stated induced-path removal property (k≥2); for a dominating edge, deletion preserves t-toughness exactly under
+    the stated separator condition, specialized to the precise complete multipartite threshold. Lovász threshold only complete
+    multipartite graphs, not arbitrary graphs. MO210811/Kriesell general conjecture not solved; original t-toughness remains
+    prerequisite. No priority or independent first-discovery claim.'
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Erdős 396 prime-power carry and factorial-window demands — original source 1
+  id: https://raw.githubusercontent.com/google-deepmind/formal-conjectures/b6fe7d859c0423d83266ac31f855021101e0bb55/FormalConjectures/ErdosProblems/396.lean
+  location: Under literal prime-power and window guards, exact central-binomial valuation split and descending-factorial valuation
+    formula yield necessary prime-power demand inequalities for a proposed witness. Local necessary conditions only; original
+    existential divisibility remains open. Pomerance and previous ordinary carry/barrier results credited.
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Finite directed-cycle attachment, level and middle-cut constraints — original source 1
+  id: https://raw.githubusercontent.com/google-deepmind/formal-conjectures/b6fe7d859c0423d83266ac31f855021101e0bb55/FormalConjectures/Other/ChudnovskySeymourSullivan.lean
+  location: Under specified shortest positive cycle, missing-neighbour caps and local hypotheses, exact attachment budgets,
+    cycle windows, level monotonicity and strongly connected order bound card≤m+2; deleting a specified cycle edge gives a
+    strict natural rank within the middle level. Only actual conditional local/whole strongly connected order and middle-level
+    cut statements; no general SCC decomposition, global feedback arc bound or full Sullivan conjecture.
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: A dangerous acyclic one-tail reference graph — original source 1
+  id: https://problems.talksofrecord.com/problem/dangerous-reference-graphs-paradoxicality/
+  location: 'Literal List Nat × Nat graph appends one index with source-index cutoff: dangerous, acyclic, exact incoming cutoff,
+    outgoing injectivity and strict fibre nesting. No formal finitary-minor/countability/twin result or full original resolution;
+    prior Zeng credited.'
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Finite signed Kempe connectivity cardinal identity — original source 1
+  id: https://openrsi.foundation/openrsi-physics/commons/p/PC-001540/
+  location: For arbitrary finite symmetric relation and all proper Bool×Bool color maps, exact 4 times same-colour count minus
+    total equals 3 times the difference of connected equal/connected opposite counts. One-edge signed versus unsigned witness.
+    Actual finite count even when sample empty, not infinite-volume, torus, exponent, score or priority. Normalization only
+    when sample nonempty.
+  relationship: adapts
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -14877,6 +14932,1847 @@ status:
     sorry_count: 0
   - declaration: PC3531.doubleNear_table_closed_count
     file: pc3531-near-saturated-periodic-rows/PC3531DoubleNearCount.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCAdamLocal.twist_valid
+    file: fc-adam-tournament-local-reversal/FCAdamLocalTransport.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCAdamLocal.move_injOn
+    file: fc-adam-tournament-local-reversal/FCAdamLocalTransport.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCAdamLocal.omitted
+    file: fc-adam-tournament-local-reversal/FCAdamLocalTransport.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCAdamLocal.triangle_cycle
+    file: fc-adam-tournament-local-reversal/FCAdamLocalCount.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCAdamLocal.local_cycle_nonincrease
+    file: fc-adam-tournament-local-reversal/FCAdamLocalCount.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCAdamLocal.local_cycle_strict
+    file: fc-adam-tournament-local-reversal/FCAdamLocalCount.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCAdamLocal.local_oriented_reversal
+    file: fc-adam-tournament-local-reversal/FCAdamLocalCount.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCAdamLocal.local_tournament
+    file: fc-adam-tournament-local-reversal/FCAdamLocalOriginal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCAdamLocal.oneEdge_zero
+    file: fc-adam-tournament-local-reversal/FCAdamLocalOriginal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCAdamLocal.transitive_pair_equal
+    file: fc-adam-tournament-local-reversal/FCAdamLocalOriginal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.rem_card
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteConnectivity.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.exists_rem_of_card_lt
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteConnectivity.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.exists_outside_rem
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteConnectivity.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.part_connected_after
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteConnectivity.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.outside_enough
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteConnectivity.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.exact_multipartite_connected
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteConnectivity.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.induce_partGraph
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteConnectivity.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.exact_after_removal
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteConnectivity.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.outside_rem_card
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteRemoval.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.deletion_upper
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteRemoval.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.deletion_obstruction
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteRemoval.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.outside_mem_walk
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteRemoval.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.no_removable_walk
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteRemoval.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.isKConnected_induce_congr
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteSix.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.graph6_four_connected
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteSix.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.graph6_cut_obstruction
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteSix.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.graph6_no_removable_walk
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteSix.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.graph6_no_removable_path
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteSix.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.graph8_five_connected
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteEight.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.graph8_cut_obstruction
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteEight.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.graph8_no_removable_walk
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteEight.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.graph8_no_removable_path
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteEight.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.short_induced_path
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteUpper.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.multipartite_lovasz_upper
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteUpper.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.outside_labelK_zero
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteSharp.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.outside_labelK_one
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteSharp.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.outside_labelK_two
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteSharp.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.labelK_initial
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteSharp.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.labelK_cut
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteSharp.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.labelK_no_removable_walk
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteSharp.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.multipartite_good_iff
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteSharp.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCLovaszMultipartite.multipartite_threshold_isLeast
+    file: fc-multipartite-path-removal-toughness/FCLovaszMultipartiteSharp.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCDominatingToughness.card_components_of_two_cover
+    file: fc-multipartite-path-removal-toughness/FCDominatingToughness.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCDominatingToughness.erase_induce_eq_of_lost
+    file: fc-multipartite-path-removal-toughness/FCDominatingToughness.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCDominatingToughness.components_eq_of_lost
+    file: fc-multipartite-path-removal-toughness/FCDominatingToughness.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCDominatingToughness.components_before
+    file: fc-multipartite-path-removal-toughness/FCDominatingToughness.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCDominatingToughness.components_after
+    file: fc-multipartite-path-removal-toughness/FCDominatingToughness.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCDominatingToughness.tough_erase_dominating_iff
+    file: fc-multipartite-path-removal-toughness/FCDominatingToughness.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCDominatingToughness.triangle_edge
+    file: fc-multipartite-path-removal-toughness/FCDominatingToughnessAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCDominatingToughness.triangle_dominating
+    file: fc-multipartite-path-removal-toughness/FCDominatingToughnessAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCDominatingToughness.triangle_cut_bot
+    file: fc-multipartite-path-removal-toughness/FCDominatingToughnessAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCDominatingToughness.triangle_cut_disconnect
+    file: fc-multipartite-path-removal-toughness/FCDominatingToughnessAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCDominatingToughness.triangle_not_tough_one
+    file: fc-multipartite-path-removal-toughness/FCDominatingToughnessAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCMPSeparator.mem_cutU
+    file: fc-multipartite-path-removal-toughness/FCMPSeparator.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCMPSeparator.alive_edge
+    file: fc-multipartite-path-removal-toughness/FCMPSeparator.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCMPSeparator.no_edge_from_endpoint
+    file: fc-multipartite-path-removal-toughness/FCMPSeparator.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCMPSeparator.erased_symm
+    file: fc-multipartite-path-removal-toughness/FCMPSeparator.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCMPSeparator.isolated_reachable_eq
+    file: fc-multipartite-path-removal-toughness/FCMPSeparator.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: FCMPSeparator.exact_separator
+    file: fc-multipartite-path-removal-toughness/FCMPSeparator.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCMPSeparator.cutU_card
+    file: fc-multipartite-path-removal-toughness/FCMPSeparator.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCMPSeparator.cutU_retains
+    file: fc-multipartite-path-removal-toughness/FCMPSeparator.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCMPSeparator.multipartite_dominating
+    file: fc-multipartite-path-removal-toughness/FCMPSeparatorTough.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCMPSeparator.separator_bound_iff
+    file: fc-multipartite-path-removal-toughness/FCMPSeparatorTough.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCMPSeparator.multipartite_tough_erase_iff
+    file: fc-multipartite-path-removal-toughness/FCMPSeparatorTough.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396Blocks.digit_sum_block
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396Blocks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396Blocks.supply_digit_balance
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396Blocks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396Blocks.supply_prime_power_split
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396Blocks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396Blocks.supply_le_log
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396Blocks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396Blocks.supply_zero_of_small
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396Blocks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396Blocks.witness_positive
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396PowerBarrier.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396Blocks.term_dvd_descFactorial
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396PowerBarrier.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396Blocks.witness_power_split_demand
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396PowerBarrier.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396Blocks.witness_power_block_bound
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396PowerBarrier.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396Blocks.witness_large_prime_power_bound
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396PowerBarrier.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396Blocks.witness_large_odd_prime_power_bound
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396PowerBarrier.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396BlockAudit.supply3_five
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396BlockAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396BlockAudit.supply3_one
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396BlockAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396BlockAudit.supply3_two
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396BlockAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396Blocks.valuation_shift_add
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396Window.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396Blocks.valuation_shift_sub
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396Window.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396Blocks.valuation_above
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396Window.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396Blocks.valuation_below
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396Window.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396Blocks.window_demand
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396Window.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396Blocks.witness_full_window_demand
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396Window.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCErdos396WindowAudit.width_guard_necessary
+    file: fc-erdos396-prime-power-factorial-window/FCErdos396WindowAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.cross_params
+    file: opl168-ideal-width-integer-certificates/OPL168Nonparallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.cross_unique
+    file: opl168-ideal-width-integer-certificates/OPL168Nonparallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.param_nonneg
+    file: opl168-ideal-width-integer-certificates/OPL168Nonparallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.param_pos
+    file: opl168-ideal-width-integer-certificates/OPL168Nonparallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.orient_cross_prod
+    file: opl168-ideal-width-integer-certificates/OPL168Nonparallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.common_affine
+    file: opl168-ideal-width-integer-certificates/OPL168Nonparallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.common_affine_unique
+    file: opl168-ideal-width-integer-certificates/OPL168Nonparallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.nonparallel_closed_intersection_iff
+    file: opl168-ideal-width-integer-certificates/OPL168Nonparallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.nonparallel_open_intersection_iff
+    file: opl168-ideal-width-integer-certificates/OPL168Nonparallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.proper_crossing_iff
+    file: opl168-ideal-width-integer-certificates/OPL168Nonparallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.signEq_product_neg
+    file: opl168-ideal-width-integer-certificates/OPL168Nonparallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.proper_crossing_preserved
+    file: opl168-ideal-width-integer-certificates/OPL168Nonparallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.overlap_common
+    file: opl168-ideal-width-integer-certificates/OPL168Parallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.orient_affine
+    file: opl168-ideal-width-integer-certificates/OPL168Parallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.parallel_orient_zero
+    file: opl168-ideal-width-integer-certificates/OPL168Parallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.line_same_x
+    file: opl168-ideal-width-integer-certificates/OPL168Parallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.line_same_y
+    file: opl168-ideal-width-integer-certificates/OPL168Parallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.parallel_closed_witness
+    file: opl168-ideal-width-integer-certificates/OPL168Parallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.parallel_closed_necessary
+    file: opl168-ideal-width-integer-certificates/OPL168Parallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.closed_intersection_iff
+    file: opl168-ideal-width-integer-certificates/OPL168Parallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.overlap_preserved
+    file: opl168-ideal-width-integer-certificates/OPL168Parallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.signEq_product_nonpos
+    file: opl168-ideal-width-integer-certificates/OPL168Parallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.closed_intersection_preserved
+    file: opl168-ideal-width-integer-certificates/OPL168Parallel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.shorter_endpoint_mem
+    file: opl168-ideal-width-integer-certificates/OPL168IdealGeometry.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.incident_singleton_iff
+    file: opl168-ideal-width-integer-certificates/OPL168IdealGeometry.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.child_order_iff_orient
+    file: opl168-ideal-width-integer-certificates/OPL168IdealGeometry.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.geometric_ideal_preserved
+    file: opl168-ideal-width-integer-certificates/OPL168IdealGeometry.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.geometric_ideal_iff
+    file: opl168-ideal-width-integer-certificates/OPL168IdealGeometry.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.width_two_geometric_ideal
+    file: opl168-ideal-width-integer-certificates/OPL168IdealGeometry.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.finite_positive_row_scale
+    file: opl168-ideal-width-integer-certificates/OPL168MatrixSigns.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.bounded_preserve_matrix_signs
+    file: opl168-ideal-width-integer-certificates/OPL168MatrixSigns.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.pair_row_eval
+    file: opl168-ideal-width-integer-certificates/OPL168BoundedGeometry.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.triple_row_eval
+    file: opl168-ideal-width-integer-certificates/OPL168BoundedGeometry.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.geometry_rows_bound
+    file: opl168-ideal-width-integer-certificates/OPL168BoundedGeometry.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.fixed_x_bounded_signs
+    file: opl168-ideal-width-integer-certificates/OPL168BoundedGeometry.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.bounded_ideal_geometry
+    file: opl168-ideal-width-integer-certificates/OPL168BoundedGeometry.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.width_interval_bounded_ideal
+    file: opl168-ideal-width-integer-certificates/OPL168BoundedGeometry.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.width_interval_rational_to_integer
+    file: opl168-ideal-width-integer-certificates/OPL168BoundedGeometry.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.ideal_discrete_iff
+    file: opl168-ideal-width-integer-certificates/OPL168FiniteVerifier.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.fixed_columns_bounded_iff
+    file: opl168-ideal-width-integer-certificates/OPL168FiniteVerifier.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.rational_grid_bounded_iff
+    file: opl168-ideal-width-integer-certificates/OPL168FiniteVerifier.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL168.rationalGridDecidable
+    file: opl168-ideal-width-integer-certificates/OPL168FiniteVerifier.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanLocal.mixed_card_le_three
+    file: fc-sullivan-mixed-cycle-local/FCSullivanMixed.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanLocal.mixed_missing_lower
+    file: fc-sullivan-mixed-cycle-local/FCSullivanMixed.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanLocal.spare_after_mixed
+    file: fc-sullivan-mixed-cycle-local/FCSullivanMixed.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanLocal.two_large_missing_impossible
+    file: fc-sullivan-mixed-cycle-local/FCSullivanMixed.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanLocal.window_has_neighbor
+    file: fc-sullivan-mixed-cycle-local/FCSullivanMixed.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanLocal.prev_next
+    file: fc-sullivan-mixed-cycle-local/FCSullivanCyclic.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanLocal.next_prev
+    file: fc-sullivan-mixed-cycle-local/FCSullivanCyclic.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanLocal.cycle_no_period_two
+    file: fc-sullivan-mixed-cycle-local/FCSullivanCyclic.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanLocal.long_distance_two_successors
+    file: fc-sullivan-mixed-cycle-local/FCSullivanCyclic.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanLocal.cycle_mixed_card
+    file: fc-sullivan-mixed-cycle-local/FCSullivanCyclic.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanLocal.cyclic_boundary
+    file: fc-sullivan-mixed-cycle-local/FCSullivanLocalEdges.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanLocal.no_backward_exterior_edge
+    file: fc-sullivan-mixed-cycle-local/FCSullivanLocalEdges.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanLocal.reach_level_mono
+    file: fc-sullivan-mixed-cycle-local/FCSullivanLocalEdges.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: FCSullivanLocal.mutual_reach_equal_level
+    file: fc-sullivan-mixed-cycle-local/FCSullivanLocalEdges.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: FCSullivanLocal.impossible_mixed_cross
+    file: fc-sullivan-mixed-cycle-local/FCSullivanLocalEdges.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanLocal.six_missing_disjoint
+    file: fc-sullivan-mixed-cycle-local/FCSullivanLocalAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanLocal.six_missing_sizes
+    file: fc-sullivan-mixed-cycle-local/FCSullivanLocalAudit.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanLocal.cycle7_cap
+    file: fc-sullivan-mixed-cycle-local/FCSullivanLocalAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanLocal.cycle6_two_cap
+    file: fc-sullivan-mixed-cycle-local/FCSullivanLocalAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanLocal.cycle6_two_real_missing
+    file: fc-sullivan-mixed-cycle-local/FCSullivanLocalAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanFresh.mixed_literal
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanFresh.missing_budget_literal
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanFresh.no_reverse_literal
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanFresh.arbitrary_paths_literal
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanFresh.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: FCSullivanFresh.six_boundary_literal
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.walk_refl
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWalk.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: FCSullivanGraph.walk_snoc
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWalk.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.walk_cons
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWalk.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.walk_reaches
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWalk.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.positive_walk_reaches
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWalk.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.transGen_walk
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWalk.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.original_free_iff_no_positive_closed_walk
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWalk.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.shortest_closed_exists
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWalk.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.shortest_length_gt
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWalk.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.advance_zero
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphCycle.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.advance_step
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphCycle.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.distance_lt_length
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphCycle.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.advance_distance
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphCycle.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.distance_max_successor
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphCycle.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.cycle_segment
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphCycle.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.actual_cycle_orbit
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphCycle.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.shortest_cycle_representation
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphCycle.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.shortest_cycle_chordless
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphCycle.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.actual_mixed_distance
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphCycle.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.original_mixed_card
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphCycle.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.mem_nonNeighbors
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMissing.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.inner_missing_card_lower
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMissing.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.inner_missing_subset
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMissing.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.shortest_cycle_under_missing_cap
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMissing.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.mem_missingOnCycle
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMissing.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.outside_not_inner
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMissing.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.real_missing_sets_disjoint
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMissing.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.missing_on_cycle_le
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMissing.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.actual_mixed_missing_lower
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMissing.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.actual_mixed_unique
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMissing.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.cycle7_closed_walk
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphAudit.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.literal_cycle7_not_free7
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphAudit.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.chord7_closed_walk6
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphAudit.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.literal_chord7_not_free6
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphAudit.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.forward_orientation_control
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphAudit.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: IndependentSullivanGraph.exact_original_free
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanGraphFresh.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentSullivanGraph.actual_cycle_bound
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanGraphFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentSullivanGraph.actual_exterior_mixed_unique
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanGraphFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.saturated_outside_adjacent
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphExterior.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.outside_has_neighbor
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphExterior.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.other_missing_le_three
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphExterior.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.shortest_forbids_triangle
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphExterior.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.shortest_forbids_four
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphExterior.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.actual_no_receiving_to_sending
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphExterior.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.isolated_control
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphExteriorAudit.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: IndependentSullivanExterior.pure_backward_forbidden
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanExteriorFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.forward_distance_retreat
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWindow.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.forward_distance_advance
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWindow.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.back_window_card
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWindow.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.forward_window_card
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWindow.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.back_window_distance
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWindow.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.forward_window_distance
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWindow.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.actual_no_mixed_to_sending
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWindow.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.actual_no_receiving_to_mixed
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWindow.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.backward_wrap_control
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWindowAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.no_backward_far_control
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWindowAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.forward_wrap_control
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWindowAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.no_forward_far_control
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphWindowAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentSullivanWindow.mixed_sending_forbidden
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanWindowFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentSullivanWindow.receiving_mixed_forbidden
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanWindowFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.cycle_level_one
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphLevel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.graph_level_cases
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphLevel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.mixed_forces_shorter
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphLevel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.graph_level_mono
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphLevel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.cycle_mutual_reach_middle
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphLevel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.strong_cycle_order_bound
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphStrongOrder.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.original_strong_order_bound
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphStrongOrder.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.fixture_sending_level
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphLevelAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.fixture_receiving_level
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphLevelAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.fixture_mono
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphLevelAudit.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: FCSullivanGraph.fixture_path_forward
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphLevelAudit.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.fixture_no_backward
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphLevelAudit.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.fixture_order_large
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphLevelAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentSullivanLevel.original_strong_bound
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanLevelFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentSullivanLevel.actual_level_paths
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanLevelFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.cut_rank_next
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphCutRank.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.cut_rank_at_cut
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphCutRank.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.cut_rank_before_cut
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphCutRank.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.forward_distance_pos
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphCutRank.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.mixed_cut_rank_threshold
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphCutRank.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.middle_rank_cycle
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMiddleCut.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.middle_rank_outside
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMiddleCut.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.middle_rank_cycle_edge
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMiddleCut.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.level_one_cases
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMiddleCut.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.shortest_no_loop
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMiddleCut.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.middle_one_cut_rank
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMiddleCut.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.strict_rank_path
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMiddleCut.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: FCSullivanGraph.middle_one_cut_acyclic
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMiddleCut.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.singleton_in_rank_control
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMiddleCutAudit.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.singleton_out_rank_control
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMiddleCutAudit.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.fixture_cut_edge
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMiddleCutAudit.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.fixture_cut_rank_mono
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMiddleCutAudit.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.fixture_cut_acyclic
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMiddleCutAudit.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.fixture_wrong_cut_not_increasing
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphMiddleCutAudit.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: IndependentSullivanMiddleCut.actual_middle_rank
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanMiddleCutFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentSullivanMiddleCut.actual_middle_acyclic
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanMiddleCutFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL154.binaryCode_injective
+    file: opl154-one-tail-dangerous-graph/OPL154OneBitTail.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL154.rep_tail
+    file: opl154-one-tail-dangerous-graph/OPL154OneBitTail.lean
+    axioms:
+    - Classical.choice
+    - propext
+    sorry_count: 0
+  - declaration: OPL154.encode_tail
+    file: opl154-one-tail-dangerous-graph/OPL154OneBitTail.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL154.decode_encode_descends
+    file: opl154-one-tail-dangerous-graph/OPL154OneBitTail.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL154.network_respects
+    file: opl154-one-tail-dangerous-graph/OPL154OneTailGraph.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL154.dangerous_one_tail
+    file: opl154-one-tail-dangerous-graph/OPL154OneTailGraph.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL154.no_directed_cycle
+    file: opl154-one-tail-dangerous-graph/OPL154OneTailGraph.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: OPL154.incoming_exact
+    file: opl154-one-tail-dangerous-graph/OPL154OneTailGraph.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: OPL154.outgoing_injective
+    file: opl154-one-tail-dangerous-graph/OPL154OneTailGraph.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: OPL154.strict_outgoing_in_fibre
+    file: opl154-one-tail-dangerous-graph/OPL154OneTailGraph.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: PC1540.component_first_const
+    file: pc1540-finite-signed-kempe-cardinality/PC1540Kempe.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: PC1540.flip_involutive
+    file: pc1540-finite-signed-kempe-cardinality/PC1540Kempe.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC1540.flip_proper_iff
+    file: pc1540-finite-signed-kempe-cardinality/PC1540Kempe.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC1540.three_characters
+    file: pc1540-finite-signed-kempe-cardinality/PC1540Kempe.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: PC1540.centered_moment
+    file: pc1540-finite-signed-kempe-cardinality/PC1540Correlation.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC1540.disconnected_moment_zero
+    file: pc1540-finite-signed-kempe-cardinality/PC1540Correlation.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC1540.second_moment_eq_signed
+    file: pc1540-finite-signed-kempe-cardinality/PC1540Correlation.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC1540.finite_signed_connectivity_identity
+    file: pc1540-finite-signed-kempe-cardinality/PC1540Correlation.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC1540.moment_eq_sum
+    file: pc1540-finite-signed-kempe-cardinality/PC1540Correlation.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC1540.centered_count
+    file: pc1540-finite-signed-kempe-cardinality/PC1540Correlation.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC1540.signed_count
+    file: pc1540-finite-signed-kempe-cardinality/PC1540Correlation.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC1540.finite_count_identity
+    file: pc1540-finite-signed-kempe-cardinality/PC1540Correlation.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC1540.actual_edge_centered
+    file: pc1540-finite-signed-kempe-cardinality/PC1540CorrelationAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC1540.actual_edge_signed
+    file: pc1540-finite-signed-kempe-cardinality/PC1540CorrelationAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC1540.concrete_pair_counts
+    file: pc1540-finite-signed-kempe-cardinality/PC1540CorrelationAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC1540.actual_edge_counts
+    file: pc1540-finite-signed-kempe-cardinality/PC1540CorrelationAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC1540.native_edge_identity
+    file: pc1540-finite-signed-kempe-cardinality/PC1540CorrelationAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentPC1540.exact_finite_counts
+    file: pc1540-finite-signed-kempe-cardinality/PC1540CorrelationAudit.lean
     axioms:
     - Classical.choice
     - Quot.sound

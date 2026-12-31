@@ -1,0 +1,6 @@
+import OPL154OneTailGraph
+open OPL154
+-- This edge belongs to the original paired-threshold graph, not the refinement.
+example : edge ([],1) ([0],5) := by
+  apply (incoming_exact [] 0 5 ([],1)).mpr
+  exact ⟨rfl, by decide +kernel⟩

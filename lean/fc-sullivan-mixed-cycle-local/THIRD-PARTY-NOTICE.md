@@ -1,0 +1,3 @@
+# Upstream attribution
+
+Copyright 2026 The Formal Conjectures Authors, Apache-2.0. Specialized mathematical predicates in the independently developed proof sources trace to [https://raw.githubusercontent.com/google-deepmind/formal-conjectures/b6fe7d859c0423d83266ac31f855021101e0bb55/FormalConjectures/Other/ChudnovskySeymourSullivan.lean](https://raw.githubusercontent.com/google-deepmind/formal-conjectures/b6fe7d859c0423d83266ac31f855021101e0bb55/FormalConjectures/Other/ChudnovskySeymourSullivan.lean). Formal Conjectures Authors exact original Digraph semantics; Liang–Xu arXiv:1204.4516 and Sullivan thesis prior. No copied official objects or unrelated source. Full upstream license retained; no unrelated dependency source or compiled artifacts are included.

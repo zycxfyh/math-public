@@ -1,0 +1,276 @@
+{
+  "scope": "Under specified shortest positive cycle, missing-neighbour caps and local hypotheses, exact attachment budgets, cycle windows, level monotonicity and strongly connected order bound card≤m+2; deleting a specified cycle edge gives a strict natural rank within the middle level. Only actual conditional local/whole strongly connected order and middle-level cut statements; no general SCC decomposition, global feedback arc bound or full Sullivan conjecture.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "native_scopes": [
+    {
+      "native_scope": "fc-sullivan-mixed-cycle-local-obligations",
+      "source_archive_sha256": "9fcab8cc496a35680da94c85bc528eb1152eafa68efe49b7c07b6f90171290d9",
+      "full_archive_sha256": "4453234046da7a796438a77e46e9a72b6129c83a3a94f9cfe8e1645666007bff",
+      "original_receipt_sha256": "43fd042ac4c9a822e607a326026fd7ed1db54d57937c0ea8fc8a0fa444a1ce15",
+      "accepted_module_count": 5,
+      "unique_audit_count": 25,
+      "audit_log_sha256": "cb05ca6ce2311552f0e8d027ca9c21e3714c3771b956c5751a2c8d8b9b369c40",
+      "negative_controls": [
+        {
+          "source": "FCSullivanLocalWrong.lean.txt",
+          "source_sha256": "971b2242c776533e5d7ca0934ab9c009868f51cd0fe467f274c13ce327321f8c",
+          "actual_log_sha256": "c7bf577cb5a7c1ae794a7898a1977462bba32b38714a677016e85e56904bd17a",
+          "status": "actual false rejected; exit1/no object"
+        }
+      ],
+      "terminal_declarations": [
+        "FCSullivanLocal.mixed_card_le_three",
+        "FCSullivanLocal.cycle_mixed_card",
+        "FCSullivanLocal.two_large_missing_impossible",
+        "FCSullivanLocal.no_backward_exterior_edge",
+        "FCSullivanLocal.mutual_reach_equal_level",
+        "FCSullivanLocal.impossible_mixed_cross"
+      ]
+    },
+    {
+      "native_scope": "fc-sullivan-original-graph-shortest-cycle-bridge",
+      "source_archive_sha256": "de7054d80096c19564089d9ac584b936a26f6fee6d2fc4d316d619e213d9faa7",
+      "full_archive_sha256": "1f9419819f7654f7199c49c2dc1eeb647431a137e2a1aebaa559935d0e961834",
+      "original_receipt_sha256": "3c1daa101175635fef923dcf0ecad207fdacd275046c57d1b95d07dfb6f86a7a",
+      "accepted_module_count": 5,
+      "unique_audit_count": 38,
+      "audit_log_sha256": "67b0260811feb75d9b4a187fd7f05aa837cbc29baa17460d4218852a14175579",
+      "negative_controls": [
+        {
+          "source": "FCSullivanGraphWrong.lean.txt",
+          "source_sha256": "96947590aac409a4cb1fdf1a79d11a90af5976092ed350aeda18922b61a8d420",
+          "actual_log_sha256": "788f384ea1f792fcd675bc8779f23319262cee9e3c866f4d550cd6a63528c078",
+          "status": "actual false rejected; exit1/no object"
+        }
+      ],
+      "terminal_declarations": [
+        "FCSullivanGraph.original_free_iff_no_positive_closed_walk",
+        "FCSullivanGraph.shortest_cycle_chordless",
+        "FCSullivanGraph.shortest_cycle_under_missing_cap",
+        "FCSullivanGraph.real_missing_sets_disjoint",
+        "FCSullivanGraph.actual_mixed_unique"
+      ]
+    },
+    {
+      "native_scope": "fc-sullivan-native-exterior-cap-edges",
+      "source_archive_sha256": "ae011575e4295a1b945fcafb6d478314540f0c9e726f82476153c1a70c6d4717",
+      "full_archive_sha256": "157caca208522f1c21b2018b0fc8c8da953ff2c4a99080ffc3b6380bfef427a3",
+      "original_receipt_sha256": "61d48320c9c97637a5226051fd86e149ca813a52b7ab47244aeff331a9c2b3ad",
+      "accepted_module_count": 3,
+      "unique_audit_count": 8,
+      "audit_log_sha256": "49a0a633f2e601d619f16eb2db9c57022b888ec326fe058f8d6377be85da61b1",
+      "negative_controls": [
+        {
+          "source": "FCSullivanGraphExteriorWrong.lean.txt",
+          "source_sha256": "f3db98a163acf9f85715f2c9fbd2b7c7be47f12803b88902405c0ea6686d2410",
+          "actual_log_sha256": "c89577178e6ca0c053f313196c87721973b2957cf0f752c212bfb086123933bd",
+          "status": "actual false rejected; exit1/no object"
+        }
+      ],
+      "terminal_declarations": [
+        "FCSullivanGraph.saturated_outside_adjacent",
+        "FCSullivanGraph.outside_has_neighbor",
+        "FCSullivanGraph.other_missing_le_three",
+        "FCSullivanGraph.actual_no_receiving_to_sending"
+      ]
+    },
+    {
+      "native_scope": "fc-sullivan-native-four-window-mixed-cross",
+      "source_archive_sha256": "b985386a894412298852d7fb9b4a0630958edaaa62c16b3055c3055ac6532e7b",
+      "full_archive_sha256": "952a97daa634cf5da023737dc97dfd365de204cb9a95d827eb5f6d58653603be",
+      "original_receipt_sha256": "c17770645851c2e921eb4dfcc8586a6d2cedca4550d04aa863153178ab006364",
+      "accepted_module_count": 3,
+      "unique_audit_count": 14,
+      "audit_log_sha256": "e8035a8a1e1d2b4a074f9b56f865a6f2f0444a42e6cdc5a1efc7e7b4812f4d42",
+      "negative_controls": [
+        {
+          "source": "FCSullivanGraphWindowWrong.lean.txt",
+          "source_sha256": "3f4800d269b6f30cf6e57be891aa05366488f04507237c60dcc224c82a08f206",
+          "actual_log_sha256": "3d4e481a6e2171ea356aba15543cefa51144ae9b10457f1a1183065a1bfccfaf",
+          "status": "actual false rejected; exit1/no object"
+        }
+      ],
+      "terminal_declarations": [
+        "FCSullivanGraph.actual_no_mixed_to_sending",
+        "FCSullivanGraph.actual_no_receiving_to_mixed"
+      ]
+    },
+    {
+      "native_scope": "fc-sullivan-native-level-strong-order",
+      "source_archive_sha256": "285144d5e8d75d6540ab934617749f8c05b0f9ec59c85c7f576e05ab19a7fe98",
+      "full_archive_sha256": "9d4aac7805860f3ada7b83a3f938292b116347f92c4633c286443cc95cdfa7f7",
+      "original_receipt_sha256": "354553d5c25268531730c29674c2a80d48a96d59cbbb971c39e7fb258780a686",
+      "accepted_module_count": 4,
+      "unique_audit_count": 15,
+      "audit_log_sha256": "376290f33512789f39034be65f602f9256cad7de9b8ebd01469070680c066a0a",
+      "negative_controls": [
+        {
+          "source": "FCSullivanGraphLevelWrong.lean.txt",
+          "source_sha256": "d0162455877eff0559861e0a03d55940777a6df18a3f52d56d80340eabacf595",
+          "actual_log_sha256": "e1a241fa9e7dbf4852c739e232a34dca2c4876a225643809bc92bf484bc10fc2",
+          "status": "actual false rejected; exit1/no object"
+        }
+      ],
+      "terminal_declarations": [
+        "FCSullivanGraph.original_strong_order_bound",
+        "FCSullivanGraph.graph_level_mono"
+      ]
+    },
+    {
+      "native_scope": "fc-sullivan-native-middle-one-cut",
+      "source_archive_sha256": "07ff7a255005887efd79d2d14c4f99275cd5460787de693823eab2900df093a2",
+      "full_archive_sha256": "a0028f637ad73ead70a201744f325e302f8129becd022f5dec176cee28dcdcc2",
+      "original_receipt_sha256": "2ed5c42965b7c024133f41905fa83290abd7c4de53255f734639d87d0f31732c",
+      "accepted_module_count": 4,
+      "unique_audit_count": 21,
+      "audit_log_sha256": "3e00a93ff1b03841aa0c9f6ef615b68e8299428dba7d4994a8e66bc979574250",
+      "negative_controls": [
+        {
+          "source": "FCSullivanGraphMiddleCutWrong.lean.txt",
+          "source_sha256": "886047751008d129467a7546e4fd9529a518ef213ecb7a109bee3f703f7387a8",
+          "actual_log_sha256": "b3948283aa9d4bcf0930a9a0a2e4ec25fa6d270ec6796220eb28971b0fb25aaf",
+          "status": "actual false rejected; exit1/no object"
+        }
+      ],
+      "terminal_declarations": [
+        "FCSullivanGraph.middle_one_cut_rank",
+        "FCSullivanGraph.middle_one_cut_acyclic"
+      ]
+    }
+  ],
+  "unique_catalogued_declarations": 121,
+  "accepted_module_count": 24,
+  "accepted_sources": [
+    {
+      "module": "FCSullivanCyclic",
+      "source_sha256": "dbb102c8ea9faeec4714c388a76b9042fe9bdf7cb68442b9c5389f7a6ea88d83",
+      "bytes": 2466
+    },
+    {
+      "module": "FCSullivanGraphAudit",
+      "source_sha256": "13bfb07d5f5178a572792a16a2e8aba72b864372247f097e40b613fa13873640",
+      "bytes": 2672
+    },
+    {
+      "module": "FCSullivanGraphCutRank",
+      "source_sha256": "62ca7766914701c56b4b6771ce84238d34d7d1d13dafb47f431356baff8b30cf",
+      "bytes": 3410
+    },
+    {
+      "module": "FCSullivanGraphCycle",
+      "source_sha256": "8b16c06f64e78c4a00599e2200fe0309ce7a7d5b6871ab10d62613cc4d11048c",
+      "bytes": 5228
+    },
+    {
+      "module": "FCSullivanGraphExterior",
+      "source_sha256": "a48f0278ce4e7854470eb8fc51e79d1886abae824724bd764518c6ada2f95d24",
+      "bytes": 5758
+    },
+    {
+      "module": "FCSullivanGraphExteriorAudit",
+      "source_sha256": "40f51b9ac724e8d5e560a7a50790c288312dd349ab31fdd7729cdcf45ff3c95d",
+      "bytes": 676
+    },
+    {
+      "module": "FCSullivanGraphLevel",
+      "source_sha256": "47196cf0a91d72a37f97a18b0b7b45a11fcfa2162e03b60d28ad5e476918e715",
+      "bytes": 5802
+    },
+    {
+      "module": "FCSullivanGraphLevelAudit",
+      "source_sha256": "894ab7e3994c04b06d8cb1e906e9de78f97395767a50219c7682436b70c4d451",
+      "bytes": 3011
+    },
+    {
+      "module": "FCSullivanGraphMiddleCut",
+      "source_sha256": "3260a75a969a63012bae707178c0edaa6ce0596d32837a2a42da955daf4441f6",
+      "bytes": 6193
+    },
+    {
+      "module": "FCSullivanGraphMiddleCutAudit",
+      "source_sha256": "db52e1b4d1e6318970e98811b56e9de029ba4cbdb99bef4258e007179336b19d",
+      "bytes": 2352
+    },
+    {
+      "module": "FCSullivanGraphMissing",
+      "source_sha256": "f0619a1d8a529d6d0275d14b3c980910ff8bdc8dd14d0e9e4be1b1e18ccc023a",
+      "bytes": 8228
+    },
+    {
+      "module": "FCSullivanGraphStrongOrder",
+      "source_sha256": "6512a064771d9caf55c80272e304c13187264ff5841b38a9347ff8c11eb23843",
+      "bytes": 2971
+    },
+    {
+      "module": "FCSullivanGraphWalk",
+      "source_sha256": "b26b03a20570aadbf52929cbc2d0699d49660587a12af09113daf3868bfe444e",
+      "bytes": 5467
+    },
+    {
+      "module": "FCSullivanGraphWindow",
+      "source_sha256": "3b83cc6eb393262533b69afec2ce6c43f633e41d605f469bf87014c61cdccbd9",
+      "bytes": 5494
+    },
+    {
+      "module": "FCSullivanGraphWindowAudit",
+      "source_sha256": "061bf622d3a62da174119700a32ab83058a2f7fd3ed6a3944fb1e77250ec3598",
+      "bytes": 917
+    },
+    {
+      "module": "FCSullivanLocalAudit",
+      "source_sha256": "3b9f99e7bb5ff89611941c05b4cf01ff0e4bda3f63707fc3565d88709416a470",
+      "bytes": 1729
+    },
+    {
+      "module": "FCSullivanLocalEdges",
+      "source_sha256": "94fd3b4bd048a17af82770f84f398770363b6f31b10773ce8a241d36059d15e3",
+      "bytes": 3561
+    },
+    {
+      "module": "FCSullivanMixed",
+      "source_sha256": "db60faba5bb5b746ba6d0981a5c2f0f362fbd6d16b8113cf75e75d5d67805824",
+      "bytes": 3876
+    },
+    {
+      "module": "IndependentSullivanExteriorFresh",
+      "source_sha256": "03fdaa0c04266dcfa86f6cbef21e32ecfb64af4bd722b1d888839d782e06fa42",
+      "bytes": 1157
+    },
+    {
+      "module": "IndependentSullivanFresh",
+      "source_sha256": "7bd46c14398ed951ca0e67bfca201ee7fcfed32aff2f13b76b1c3142c8da284a",
+      "bytes": 3047
+    },
+    {
+      "module": "IndependentSullivanGraphFresh",
+      "source_sha256": "63e3c31be40ca3e2a47db21e9e1137e2c0f58f36afa9e5884b431eda547cfdbd",
+      "bytes": 3500
+    },
+    {
+      "module": "IndependentSullivanLevelFresh",
+      "source_sha256": "0bbbad792c18b1a8a3a3fd5595d338da02df7bc0c8af710c8f5bef9d9437894b",
+      "bytes": 1899
+    },
+    {
+      "module": "IndependentSullivanMiddleCutFresh",
+      "source_sha256": "fe996815f11d35de041463f7ac05d47bdebd36fb36ee51a874283d49493981a6",
+      "bytes": 2321
+    },
+    {
+      "module": "IndependentSullivanWindowFresh",
+      "source_sha256": "c5b4bcc43bd7d7b1f5cfa0e56bd824f1526210751ec3df7b227dd1f36bac79dd",
+      "bytes": 2085
+    }
+  ],
+  "terminal_declarations": [
+    "FCSullivanGraph.middle_one_cut_acyclic"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded prepublication",
+  "public_clean_replay": "separately qualified by protected CI"
+}

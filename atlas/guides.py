@@ -127,9 +127,14 @@ def landing(data, zh=False):
                 "- [Lean 证明组](lean/README.md)与[机器可读形式化目录](lean/formalization.yaml)：声明、工具链和公理边界。\n"
                 "- [版本历史](history.md)与[研究图谱目录](https://zycxfyh.github.io/math-public/index.zh.html)。"
             ),
+            "## 研究贡献",
+            (
+                "Zihan Xi 发起并指导本研究计划，确立其形式化验证方法，确定研究问题的优先级，协调由代理开展的研究，并负责成果传播。"
+                "ChatGPT 代理参与文献研究、数学探索、证明构造、Lean 形式化、计算验证和稿件准备。"
+                "参见[英文贡献说明](README.md#contributions)。"
+            ),
             "## 验证范围",
             (
-                "Zihan Xi 维护此研究集；ChatGPT 参与数学研究、证明、核验和稿件整理。"
                 "原始数学来源与先行研究按各专题注明。登记的 Lean 验证针对具体假设及工具链，"
                 "不等于每个原问题均已解决、每份公开稿均重新运行或独立人类审查。"
                 "参见[重放指南](ci/README.md)。"
@@ -166,10 +171,16 @@ def landing(data, zh=False):
                 "for declarations, toolchains and axiom boundaries.\n"
                 "- Follow [version history](history.md) and the [research catalogue](https://zycxfyh.github.io/math-public/)."
             ),
+            "## Contributions",
+            (
+                "Zihan Xi initiated and directed the research program, established its formal-verification methodology, "
+                "prioritized research problems, coordinated agent-based investigations, and managed dissemination. "
+                "ChatGPT agents contributed to literature research, mathematical exploration, proof construction, "
+                "Lean formalization, computational verification, and manuscript preparation."
+            ),
             "## Verification",
             (
-                "Zihan Xi maintains this collection. ChatGPT contributed to mathematical research, "
-                "proof development, checking and manuscript preparation. Original sources and prior results are "
+                "Original sources and prior results are "
                 "credited by family. Lean acceptance applies to specific statements, hypotheses and pins, "
                 "not to every original problem or an unrecorded fresh replay or independent human review. "
                 "See the [replay guide](ci/README.md)."

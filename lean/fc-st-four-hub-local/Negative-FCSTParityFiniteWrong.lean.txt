@@ -1,0 +1,7 @@
+import FCSTParityFiniteAudit
+open FCSTParity FCSTParity.FiniteAudit FCSTParity.StateAudit
+
+-- Same list and closing destination do not determine the label.
+example : old = other := by decide
+-- A missing odd-endpoint-degree hypothesis really breaks evenness.
+example : (activeMoves cycle attach 0 p).card % 2 = 0 := by decide

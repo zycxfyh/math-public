@@ -1,0 +1,7 @@
+import OPL144Code
+
+open OPL144
+set_option maxRecDepth 8192
+set_option maxHeartbeats 4000000
+-- Identity and exchange yield the repeated product 1·2=2·1.
+example : (products 11 2053 A A).Nodup := by decide

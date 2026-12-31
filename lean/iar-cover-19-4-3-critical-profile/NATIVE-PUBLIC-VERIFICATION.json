@@ -1,5 +1,5 @@
 {
-  "scope": "Hypothetical 257 four-block triple cover on 19 points necessarily has two degree-55 and seventeen degree-54 vertices, a unique exceptional pair of multiplicity 12, other pairs 9, exactly 59 repeated triples, no duplicate blocks, seven exceptional and ten gap vertices with two disjoint unique-partner matchings. Necessary conditional profile only; neither existence nor nonexistence of a 257-block cover, no optimality or triangle-decomposition claim.",
+  "scope": "A hypothetical 257 four-block triple cover on 19 points has the earlier exact critical degree/pair profile and two gap matchings; the residual low graph is decomposed into repeated low triangles with unique completion per edge, and exactly 42 increasing repeated-twice low triples. Necessary conditions only, not a 257-block construction, impossibility or optimum.",
   "pin": {
     "lean": "4.35.0",
     "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
@@ -48,10 +48,52 @@
         "IndependentCover1943RepeatFresh.literal_count_nodup",
         "IndependentCover1943RepeatFresh.literal_matchings"
       ]
+    },
+    {
+      "native_scope": "iar-cover-19-4-3-residual-low-triangle-structure",
+      "source_archive_sha256": "c21b0cfa53151b278961bed0e90e19831ab561c7b9fa2c5e6371154926b80993",
+      "full_archive_sha256": "cad2fab255ef289f732161c41205ff5ef6ebb2b0302aaf4db38dfef6d1fde119",
+      "original_receipt_sha256": "8f235c3c43b46fbb6d6216901594a0e049b5cf69a19b3fed04fbe7e6f4189691",
+      "accepted_module_count": 3,
+      "unique_audit_count": 8,
+      "negative_controls": [
+        {
+          "source": "IARCover1943LowTrianglesWrong.lean.txt",
+          "source_sha256": "7184034d244c4802de7216936ae9817da3c96e672c88994c9c8349ebe40b4213",
+          "status": "actual false rejected; exit1/no object, original native receipt binds actual evidence",
+          "actual_log_sha256": "e254785cab5c499f1dca1a9c870a8861906870e4068150077c2bc92ef3ed22a4"
+        }
+      ],
+      "terminal_declarations": [
+        "IARCover1943.critical_low_triangle_decomposition",
+        "IARCover1943.matching_edge_in_gaps",
+        "IndependentCover1943LowTrianglesFresh.literal_decomposition",
+        "IndependentCover1943LowTrianglesFresh.literal_high_edge_gaps"
+      ]
+    },
+    {
+      "native_scope": "iar-cover-19-4-3-exact-low-count42",
+      "source_archive_sha256": "c8e8affb86ffdc8561d1629760126309763dcc25beee98ebf262d6412baec60c",
+      "full_archive_sha256": "92d858b82bbbbc03f78304a63a6686f15b2dddab5a574e06e5e4e66cd39c0706",
+      "original_receipt_sha256": "467dd9e3626c5d547699a34aa440ce27151996408519f447619e353ec643f20b",
+      "accepted_module_count": 3,
+      "unique_audit_count": 6,
+      "negative_controls": [
+        {
+          "source": "IARCover1943LowCountWrong.lean.txt",
+          "source_sha256": "6a8b32075b7293020c2efae398e67663ad5a151bc63e558bc515b23ddff70179",
+          "status": "actual false rejected; exit1/no object, original native receipt binds actual evidence",
+          "actual_log_sha256": "2c883fcc4e7bf119945b1492616aa6dc3b85901e03c40968b7e92d45a4e93ea5"
+        }
+      ],
+      "terminal_declarations": [
+        "IARCover1943.critical_low_count",
+        "IndependentCover1943LowCountFresh.literal_42"
+      ]
     }
   ],
-  "unique_catalogued_declarations": 63,
-  "accepted_module_count": 11,
+  "unique_catalogued_declarations": 77,
+  "accepted_module_count": 17,
   "accepted_sources": [
     {
       "module": "IARCover1943Audit",
@@ -107,13 +149,44 @@
       "module": "IARCover1943TripleExcess",
       "source_sha256": "cd80ef24e861bd6870744acd6a9916976c048fd3379bd93ca83d5cc9a5bc535e",
       "bytes": 5508
+    },
+    {
+      "module": "IARCover1943LowCount",
+      "source_sha256": "c48837162d276bbae3944656787b0596e340c847c629d622bf7b305c25549804",
+      "bytes": 7935
+    },
+    {
+      "module": "IARCover1943LowCountAudit",
+      "source_sha256": "5a38c45d8d3160eb2a14142315516b0b31afe768af4ed1b4e32becf68062609e",
+      "bytes": 261
+    },
+    {
+      "module": "IARCover1943LowTriangles",
+      "source_sha256": "03613f71f45e3813d04e7746f29fe38b3672041b33bc639c98e1c0cd923176bd",
+      "bytes": 5138
+    },
+    {
+      "module": "IARCover1943LowTrianglesAudit",
+      "source_sha256": "b6199ee37d711c1e8856413ff5cd8921da54328acc1174d283b40b17ad122782",
+      "bytes": 441
+    },
+    {
+      "module": "IndependentCover1943LowCountFresh",
+      "source_sha256": "362a2d2916f957c66c78c7516e9c8a537c59efffda55e0c3a0314bb4637c3b39",
+      "bytes": 733
+    },
+    {
+      "module": "IndependentCover1943LowTrianglesFresh",
+      "source_sha256": "8fafb4a9c36ca61fae4a98a609c6a13806e636c9872f8bc10a139ccc7984f3f1",
+      "bytes": 1297
     }
   ],
   "terminal_declarations": [
-    "IARCover1943.critical_matchings"
+    "IARCover1943.critical_matchings",
+    "IndependentCover1943LowCountFresh.literal_42"
   ],
   "all_axioms_standard_three_or_subset": true,
   "sorry_count": 0,
   "independent_actual_review": "recorded prepublication",
-  "public_clean_replay": "separately qualified by protected CI"
+  "public_clean_replay": "Historical qualification plus new scoped native proofs; protected replay separate"
 }

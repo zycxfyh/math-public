@@ -1,5 +1,5 @@
 {
-  "scope": "For a finite simple graph and the specified path support disjoint from a set T of cardinality at most four, each path vertex has a T neighbour and each T vertex has at least three distinct path neighbours; a longer same-endpoint native simple path exists. Separate tagged rotations and conditional finite parity/second-closing lemmas are recorded. Not unrestricted revised ST, not a general parity-driven attachment detour or a new refutation of the old conjecture.",
+  "scope": "Earlier at-most-four attached-vertex result retains its exact scope. For supplied finite degree-two direct-cycle state, symmetric loopless actual legs, protected seam, parity conditions and injective embedding, exact labelled nonclosing involution and finite closing parity yield a second closure with a hub; expanding and removing the seam yields a longer same-endpoint simple graph path containing all original vertices and at least one hub. Not a proof that the needed direct-cycle state and parity subgraph arise from an arbitrary original path; not unrestricted revised ST.",
   "pin": {
     "lean": "4.35.0",
     "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
@@ -72,10 +72,102 @@
         "IndependentSTParityFresh.literal_rotation",
         "IndependentSTParityFresh.literal_second_closing"
       ]
+    },
+    {
+      "native_scope": "fc-st-native-labelled-endpoint-options",
+      "source_archive_sha256": "81affb6294008be37f0432d605b63ea0c25284a16be373e76e72ccd698f57b4c",
+      "full_archive_sha256": "f59af008356fae1d5e0f8f15959c2df0b0b2e96fa2c97600fbeee5d55b0268b9",
+      "original_receipt_sha256": "5040b70e4ad32764d4abfc9fae3055dd30b950e4e1e713ab20b15086e72f006b",
+      "accepted_module_count": 4,
+      "unique_audit_count": 28,
+      "negative_controls": [
+        {
+          "source": "FCSTParityStateWrong.lean.txt",
+          "source_sha256": "e7dd2be28eb38557006988d763070e64de59966ea29d556bd745e6e816fde120",
+          "status": "actual false rejected; exit1/no object, original native receipt binds actual evidence",
+          "actual_log_sha256": "dc4816258301ccb573f6a111e412e904dbe9f5a85654fa94a84b945275906d0b"
+        }
+      ],
+      "terminal_declarations": [
+        "IndependentSTStateFresh.literal_used_source",
+        "IndependentSTStateFresh.literal_endpoint_options",
+        "FCSTParity.raw_move_actual_leg",
+        "FCSTParity.raw_moves_odd",
+        "FCSTParity.last_backtrack_mem",
+        "FCSTParity.surviving_moves_even"
+      ]
+    },
+    {
+      "native_scope": "fc-st-native-nonclosing-flip-involution",
+      "source_archive_sha256": "1dfde52b04c9b385fcfe82bb1d7e6240f3901fe718103e976cd78e1a6d3d151f",
+      "full_archive_sha256": "5ae44fbe01ea1f8cc01276ce81d8633c2d8f421ff55ab380f8ae1f529a6d30f2",
+      "original_receipt_sha256": "af81ca7c081efc921c77729a7e86a601709e3179ff489d9d5fd0310fcfc272ad",
+      "accepted_module_count": 6,
+      "unique_audit_count": 52,
+      "negative_controls": [
+        {
+          "source": "FCSTParityFlipWrong.lean.txt",
+          "source_sha256": "97e08a8ae9936ad0d8ad103eb5347c4da3e89a55f8d0712ff69351fd1a5fcd06",
+          "status": "actual false rejected; exit1/no object, original native receipt binds actual evidence",
+          "actual_log_sha256": "c0f8ba4fa5b264c0484aec8d3ff58f30cccfed83c708564d08d2b25237d45d3e"
+        }
+      ],
+      "terminal_declarations": [
+        "FCSTParity.rotate_nonclosing",
+        "IndependentSTFlipFresh.literal_nonclosing_involution"
+      ]
+    },
+    {
+      "native_scope": "fc-st-native-finite-labelled-second-closing",
+      "source_archive_sha256": "1b034ebb49c2b0444a1a79d5a55a90e3c9e7637ed058b73aed01467f268ab0a8",
+      "full_archive_sha256": "78164dac51913d2c87e859c58daeb2d62574c7f80a58f0eae5fae939f923fd36",
+      "original_receipt_sha256": "cd3f915f78f7234c34579b32a4c095015cbcdcf21b9a348e6601a77a5e482871",
+      "accepted_module_count": 5,
+      "unique_audit_count": 27,
+      "negative_controls": [
+        {
+          "source": "FCSTParityFiniteWrong.lean.txt",
+          "source_sha256": "dea857f9949c727ac809c730bbbb52c2747fef703a883d6e2b453039fb4bec6c",
+          "status": "actual false rejected; exit1/no object, original native receipt binds actual evidence",
+          "actual_log_sha256": "4fbd886e9568740d7e2a20d9a3d79c893f6c60da887ef0ebef4446e801d5f925"
+        }
+      ],
+      "terminal_declarations": [
+        "FCSTParity.finite_rotate_nonclosing",
+        "FCSTParity.endpoint_internal",
+        "FCSTParity.active_valid_even",
+        "FCSTParity.finite_options_even",
+        "FCSTParity.finite_closing_even",
+        "FCSTParity.finite_second_closing",
+        "FCSTParity.list_second_closing",
+        "FCSTParity.direct_closing_active",
+        "FCSTParity.second_closing_from_direct",
+        "IndependentSTFiniteFresh.literal_second_closing_from_direct"
+      ]
+    },
+    {
+      "native_scope": "fc-st-native-hub-bearing-parity-detour",
+      "source_archive_sha256": "f983133d2da9df50ea5cac4c878691e21bde9f6537b0504272ca44384d1f39a5",
+      "full_archive_sha256": "3bf63aa0ed778722556e55f804d5072909d252ee50df25cf24c7086db7ac1f74",
+      "original_receipt_sha256": "c402ede618be9df76d1a3197a29e2ebd9173f0fe205b03ce5f5fc730abaf637b",
+      "accepted_module_count": 5,
+      "unique_audit_count": 26,
+      "negative_controls": [
+        {
+          "source": "FCSTParityHubWrong.lean.txt",
+          "source_sha256": "4b463f287b56accb8159736954270187875317fc996814d7cb67543f98c2e92a",
+          "status": "actual false rejected; exit1/no object, original native receipt binds actual evidence",
+          "actual_log_sha256": "51e701907077a68473bb15e315346f04f17358903c13669a5d23cc760859304b"
+        }
+      ],
+      "terminal_declarations": [
+        "FCSTParity.parity_native_detour",
+        "IndependentSTHubFresh.literal_parity_detour"
+      ]
     }
   ],
-  "unique_catalogued_declarations": 96,
-  "accepted_module_count": 27,
+  "unique_catalogued_declarations": 229,
+  "accepted_module_count": 47,
   "accepted_sources": [
     {
       "module": "FCSTFourAudit",
@@ -211,13 +303,114 @@
       "module": "IndependentSTParityFresh",
       "source_sha256": "3670fa522121477f098635804f25f7772dbeaaca56f9bf60b1b4d1aab39ccbfc",
       "bytes": 2670
+    },
+    {
+      "module": "FCSTParityCarrier",
+      "source_sha256": "7fd0c22a10313fddd572a722c42b56684cccd36eda69084312430b1f42e9d71d",
+      "bytes": 2756
+    },
+    {
+      "module": "FCSTParityCarrierEven",
+      "source_sha256": "48950cb921d5e78a653182388c16f6bf98500e945c3290c0f2678344e6293f0b",
+      "bytes": 2291
+    },
+    {
+      "module": "FCSTParityDetour",
+      "source_sha256": "2c90f5b559729a775bcfd54cc6925d70d28c0efff03e5b22f661ca9ee225fd4a",
+      "bytes": 9191
+    },
+    {
+      "module": "FCSTParityExpand",
+      "source_sha256": "a8a6ecd46a22451fc4160875ff3a4cd5cb7e0832b4a6c4e0e837047515df6ad7",
+      "bytes": 4102
+    },
+    {
+      "module": "FCSTParityFiniteAudit",
+      "source_sha256": "555ccecfe2795a9eea38b84ce091660b1b59df40bb666d15c9331c2898c339c8",
+      "bytes": 3002
+    },
+    {
+      "module": "FCSTParityFiniteCount",
+      "source_sha256": "eb64dbf37263d64c5279d084ecb81ac787b8600cc73495efd0ff257ee33b34e6",
+      "bytes": 7666
+    },
+    {
+      "module": "FCSTParityFlip",
+      "source_sha256": "ea23706c55f05118e045cb9494ac8bf8467c3522a1d1236a90b3ba03393b28ae",
+      "bytes": 4017
+    },
+    {
+      "module": "FCSTParityFlipAudit",
+      "source_sha256": "5cbcce6a1151536cf476e9c7d2a60a11c3f80faee81b683d353b6d4621d17f56",
+      "bytes": 3230
+    },
+    {
+      "module": "FCSTParityFlipBack",
+      "source_sha256": "e4bdbc40ed89b56abb39f0aef4dbc34d51113be7facd7a3b9664aecc9b88fd33",
+      "bytes": 6559
+    },
+    {
+      "module": "FCSTParityFlipValid",
+      "source_sha256": "08fb29a990df76a63d8d9d3e96cefd23b6e3fbd9d631f1f64e0ed67cd3070e52",
+      "bytes": 7250
+    },
+    {
+      "module": "FCSTParityHubAudit",
+      "source_sha256": "00fdfe16d9708cc57ca992a4ad56295c9e985c35e029693af5874d328e5f6240",
+      "bytes": 3046
+    },
+    {
+      "module": "FCSTParityHubClosure",
+      "source_sha256": "469f10ccd175a032cd9d8d4d31c5d556e8b0279db1fbfe1b009413757c57e9cb",
+      "bytes": 5689
+    },
+    {
+      "module": "FCSTParityOptions",
+      "source_sha256": "d7a958557b78c4a72d4850d562262bdfddffb2dc662438b44236fa88f9957c3f",
+      "bytes": 6690
+    },
+    {
+      "module": "FCSTParityPivot",
+      "source_sha256": "9e11f0ba39baf0fdc65787815c12b8588e85488a6fdd0ba7200eaeb403bec7f4",
+      "bytes": 4051
+    },
+    {
+      "module": "FCSTParityState",
+      "source_sha256": "23cd0673249004e4ec08040f99b9d1fa6721c559db697ef87f4c71c08afc4b5e",
+      "bytes": 5206
+    },
+    {
+      "module": "FCSTParityStateAudit",
+      "source_sha256": "7a4b576d491b2e05a5ebe777dcb56fe158fa488576574cac9a854c7bec161fde",
+      "bytes": 1446
+    },
+    {
+      "module": "IndependentSTFiniteFresh",
+      "source_sha256": "617d07296dc6c1b93d32f304a70ffe61163c127b6bff3c8ba5fd9a87fd415804",
+      "bytes": 2466
+    },
+    {
+      "module": "IndependentSTFlipFresh",
+      "source_sha256": "13b677e076c4c41ebe9e6e01322cf94308656c7cbe3bd3a8982717c153863fe8",
+      "bytes": 3302
+    },
+    {
+      "module": "IndependentSTHubFresh",
+      "source_sha256": "f54e386bfd8235a98f199ef400adc5ec3ebb2658caf106b84cf61dbc49c7bb31",
+      "bytes": 3086
+    },
+    {
+      "module": "IndependentSTStateFresh",
+      "source_sha256": "388b0b5d554cba048e9db749a04ea4e93bcb911b14ec560524d7c95d6c1225bd",
+      "bytes": 2636
     }
   ],
   "terminal_declarations": [
-    "IndependentFCSTFourFresh.literal_local"
+    "IndependentFCSTFourFresh.literal_local",
+    "IndependentSTHubFresh.literal_parity_detour"
   ],
   "all_axioms_standard_three_or_subset": true,
   "sorry_count": 0,
   "independent_actual_review": "recorded prepublication",
-  "public_clean_replay": "separately qualified by protected CI"
+  "public_clean_replay": "Historical qualification plus new scoped native proofs; protected replay separate"
 }

@@ -1,0 +1,6 @@
+import FCSTParityHubAudit
+open FCSTParity FCSTParity.HubAudit
+example : fixtureAdj (.inl 0) (.inl 1) := by decide
+example : (expandTail ([(some 0,1),(some 0,2)] :
+    List (Option (Fin 1) × Fin 3))).Nodup := by decide
+example : (⟨some 0,0⟩ : Move (Fin 3) (Fin 1)) ∈ activeMoves direct attachAll 0 reused := by decide

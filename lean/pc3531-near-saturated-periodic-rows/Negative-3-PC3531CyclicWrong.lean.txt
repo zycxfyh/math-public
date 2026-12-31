@@ -1,0 +1,5 @@
+import PC3531CyclicVertical
+open PC3531
+-- One positive step does not close a cyclic base color.
+example : baseColors (fun _ : Fin 1 => (1:ℤ)) 0 (nextRow (0:Fin 1)) =
+    baseColors (fun _ : Fin 1 => (1:ℤ)) 0 (0:Fin 1)+1 := by decide

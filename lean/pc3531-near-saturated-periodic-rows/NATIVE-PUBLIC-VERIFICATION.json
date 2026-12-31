@@ -1,0 +1,108 @@
+{
+  "scope": "Supplied saturated and near-saturated finite winding lifts: exact row defect, pair compatibility and labelled cyclic table equivalence/count with factor 3, plus all-column integer winds. Given hypotheses and guards only; no full torus lift, trace formula, double saturation or infinite Gibbs classification.",
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+  },
+  "native_scopes": [
+    {
+      "source_archive_sha256": "2f2122e212d6e6bac78e320a45f080c64d76c4f00158277696cab586358cc3be",
+      "full_archive_sha256": "1bd991695f568a30afb0689088f1810d705155fc022d1535f847a3702b15be37",
+      "original_receipt_sha256": "00e68e11252efdb9c31c1ef0f28f33e763d56b55c10a93bd8b0ffcb134f0e1ec",
+      "accepted_module_count": 2,
+      "unique_audit_count": 10,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "f9f48d59385994369e18f54b5189e91c9f988840f93b7f3e518690dea99d8a27",
+        "log_sha256": "98f360eccee15787839dc88f9da63a72679904c0a2a7bb07d8f30bee72d27930"
+      }
+    },
+    {
+      "source_archive_sha256": "7086cdb6090c483e22f7313d020768320adf0a297a826ff54ceae1018a2f69f7",
+      "full_archive_sha256": "f7bace9039a964cc8b86243751ebcfcd6acaf68a42646327d163b4db2f8bcf9f",
+      "original_receipt_sha256": "d7507563841922601ec3726e423b0a8429bea5822b88a2073351e50292d85b8b",
+      "accepted_module_count": 3,
+      "unique_audit_count": 7,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "b62e6001b249dbdc9176b1e128249029fc5d27fcf526222e75aa939a5f14e7d8",
+        "log_sha256": "e4075ff4036dc419bb03c90d497c7d452b42516fe864e61a6997775f04edb315"
+      }
+    },
+    {
+      "source_archive_sha256": "ff8dbcf026056b29463b46fd3abd1ddda5765e9ab86091336f36c6bd6a570648",
+      "full_archive_sha256": "75f2dd10aecd523977ed41f9ff8a0c61df77b556dd68353a8cbe2d993c9158b1",
+      "original_receipt_sha256": "cc39a3e70937a8dcc580725409f5dd940acf0ed7eb32f118b59cb5c450da2c23",
+      "accepted_module_count": 5,
+      "unique_audit_count": 13,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "d9b9b350bc05ca8da2714cc7e881c2832efb8a04758f46f3f4d3996a378503ac",
+        "log_sha256": "61dd465a4e2e961aebfaee20a5327b31bae717daa9c751415983dc0e3ff80184"
+      }
+    }
+  ],
+  "unique_catalogued_declarations": 30,
+  "accepted_module_count": 10,
+  "accepted_sources": [
+    {
+      "module": "PC3531AxisSaturation",
+      "source_sha256": "68dfe42551ae9e660a5067c9fdce70fa6b511f365941bfd55fc34f4db3675c4c",
+      "bytes": 5042
+    },
+    {
+      "module": "PC3531AxisSaturationAudit",
+      "source_sha256": "11ae4182ceb7b0c131713a9ca960d09d2376a90e8621a8105d4e6b05ca7c19b3",
+      "bytes": 668
+    },
+    {
+      "module": "PC3531CyclicAudit",
+      "source_sha256": "c07bdcaee6f95446241fbd5d9e939da198280e7866f4643d1a0d13ea7ef8434f",
+      "bytes": 922
+    },
+    {
+      "module": "PC3531CyclicCount",
+      "source_sha256": "4711f38b9d97121a2e93ec862498fade4933e215e9f085b553d9c6eaafaf083b",
+      "bytes": 3739
+    },
+    {
+      "module": "PC3531CyclicPrefix",
+      "source_sha256": "2fc09621a89a4a4825551869b342007ace8d8995320d9855d58969588164c713",
+      "bytes": 2941
+    },
+    {
+      "module": "PC3531CyclicTable",
+      "source_sha256": "d7f0b46a7902b42d9e0d93df850b26b7d01b7741e30ab27d5786a3080bdbfb65",
+      "bytes": 6099
+    },
+    {
+      "module": "PC3531CyclicVertical",
+      "source_sha256": "1a7a6cac9a67b9b2baf783802b591da35a752c5cbb82a4894ce975e5a8b77c07",
+      "bytes": 4376
+    },
+    {
+      "module": "PC3531RowDefect",
+      "source_sha256": "50035ceb161ee1d2267b16bc10d9af6cbfce9c97e37768954ac5aa0e7b9344f8",
+      "bytes": 3734
+    },
+    {
+      "module": "PC3531RowPair",
+      "source_sha256": "c6866b7e0221479a0303a6969bcadaca225e16961ff4d05ad3fc9c6bde979b9e",
+      "bytes": 2102
+    },
+    {
+      "module": "PC3531RowPairAudit",
+      "source_sha256": "9698efd488cf8229930eba5193876a2f821af0d40962df93ff895460d7a9b771",
+      "bytes": 471
+    }
+  ],
+  "terminal_declarations": [
+    "PC3531.cyclic_table_count"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded",
+  "public_clean_replay": "pending",
+  "prior_provenance": {}
+}

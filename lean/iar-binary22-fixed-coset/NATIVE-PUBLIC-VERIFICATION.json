@@ -1,0 +1,86 @@
+{
+  "scope": "Deleting any entire eight-word coset from the specified published 64-word length-22 code leaves exactly the original deleted eight as possible compatible replacements. No arbitrary deletion, two-coset, global A(22,10), new record or IAR score.",
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+  },
+  "native_scopes": [
+    {
+      "source_archive_sha256": "9704c884d9bcd2fefcbb671ef6f47f06df2b234119c7455685e3b25fafb3137f",
+      "full_archive_sha256": "2a43dfa26e87301588d5bac015ef1fd21bfa49c6249bbc4c0d73f83b3751df51",
+      "original_receipt_sha256": "4510b7b17494f0955a3912ce3710ea74497c05adb88581a21673fe908a163a1c",
+      "accepted_module_count": 9,
+      "unique_audit_count": 39,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "2294ede14b78a9732ddc745888c607a3e2b3b126a4cf559963b97521bdbed1be",
+        "log_sha256": "1bbdf7ad6f6aa566b8e8ce29d4e80d5abf7e4ad5c1eb830d4d30e35521002dd1"
+      }
+    }
+  ],
+  "unique_catalogued_declarations": 39,
+  "accepted_module_count": 9,
+  "accepted_sources": [
+    {
+      "module": "IARBinary22Audit",
+      "source_sha256": "df2faaf5705416cd1aed87db61868241ea39fececbfea94bbf823792cf00334c",
+      "bytes": 665
+    },
+    {
+      "module": "IARBinary22Cert0",
+      "source_sha256": "09afca8b22cdd09e01060b5ab0f99dec13c62d31ef997c9a3d70ae9718a938fc",
+      "bytes": 228
+    },
+    {
+      "module": "IARBinary22Cert1",
+      "source_sha256": "0538d171a375b2e8fd140db1257c1db2988b9e4bff76dd7fb4f0675b72e0fa17",
+      "bytes": 228
+    },
+    {
+      "module": "IARBinary22Cert2",
+      "source_sha256": "afa845a5f84f5b3b40a7fbf8514a32aec0b131978701342d76a6ff184ca6a388",
+      "bytes": 228
+    },
+    {
+      "module": "IARBinary22Cert3",
+      "source_sha256": "2d74f50538f680644252c1928053ba54a9db122ad687d27af45b0dccf99b35f6",
+      "bytes": 228
+    },
+    {
+      "module": "IARBinary22Core",
+      "source_sha256": "808993bcd40b3ac31445bdab4f6e6718b62ba87aacfc758517498122eab8cf43",
+      "bytes": 10236
+    },
+    {
+      "module": "IARBinary22Terminal",
+      "source_sha256": "406fbc766e4b16e6977dd1309937c6d6bc58f8bd3e1bdf93df695c3089843287",
+      "bytes": 1236
+    },
+    {
+      "module": "IARBinary22Witness",
+      "source_sha256": "da077177e544fb9d024b2d2bdea9dba45a33d9e8fa8eb02d2407eb2f668965ba",
+      "bytes": 2792
+    },
+    {
+      "module": "IndependentIARBinary22Fresh",
+      "source_sha256": "e6660e70de0898a69989024385faaed51004b1fb52ba0c307a5456c0805ff8b4",
+      "bytes": 1574
+    }
+  ],
+  "terminal_declarations": [
+    "IARBinary22.fixed_coset_replacement_iff"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded",
+  "public_clean_replay": "pending",
+  "prior_provenance": {
+    "data_url": "https://raw.githubusercontent.com/daniel-munro/leaps-in-bounds/2c31a220eb37ba71a8dc1e6a85135c487e6c778a/certificates/binary-code/binary-code-22-10-lower-64.yml",
+    "data_sha256": "6a6852ac108e4129e8fd771065ea927194e8e7f6575ebe530e0d9c7ceba4459f",
+    "license_url": "https://raw.githubusercontent.com/daniel-munro/leaps-in-bounds/2c31a220eb37ba71a8dc1e6a85135c487e6c778a/LICENSE",
+    "license_sha256": "d9cdf834feda9eba59b4fb50700a7ae8ba0c09d0dd6bfe461cdea4c03a1d8994",
+    "exact_seed_words": 8,
+    "exact_generator_columns": 22
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "scope": "Explicit simple 11-vertex integer-cospectral host pair, induced canonical Petersen in A but none in B. Complete concrete IAR Petersen case; no general Barranca characterization, minimum, priority or IAR submission.",
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+  },
+  "native_scopes": [
+    {
+      "source_archive_sha256": "cb0020d2f9ed4b9b67078b0105b88babf1c51dacafc95bf65f70b8c50ee9ca8a",
+      "full_archive_sha256": "3965b3061ebd2bd481d9297061ec4fbcf017031c378bc633e021ba0729ec77a2",
+      "original_receipt_sha256": "0ad22c6225bf042839aff54b2d00126fcb18596d408434c5f39f97dd4b3884c3",
+      "accepted_module_count": 5,
+      "unique_audit_count": 24,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "a6e27785940172bc8075de62b67c1d6d7df588d471e1f8eddf5fc3207dcc6991",
+        "log_sha256": "3cee3875a54a0075b48dbc15015d1ce4be88ba8ffce62512367f3bca446d73f9"
+      }
+    }
+  ],
+  "unique_catalogued_declarations": 24,
+  "accepted_module_count": 5,
+  "accepted_sources": [
+    {
+      "module": "IARPetersenAudit",
+      "source_sha256": "bdea3fcd698505f62f2a47a3f4e968d61d7c0727dc12df7528a279e81d5377dd",
+      "bytes": 711
+    },
+    {
+      "module": "IARPetersenGraphs",
+      "source_sha256": "93389a0fd7126bf42ad1391d412f3964b88f8975d12fd5c36c729552f3b5441c",
+      "bytes": 4518
+    },
+    {
+      "module": "IARPetersenSpectrum",
+      "source_sha256": "3b6933d5912b0457fcca1a493c737eaa422df8f19bae6cfa2650acb72c0c4402",
+      "bytes": 2304
+    },
+    {
+      "module": "IARPetersenTerminal",
+      "source_sha256": "f44138fd913c083a888d31b548ce776b565d54f9f81bd4a87b813bdcc1141ad4",
+      "bytes": 812
+    },
+    {
+      "module": "IndependentPetersenFresh",
+      "source_sha256": "73782b22c9f83f06897c475d8eb6b5e3177ea0b0480ecadfe51f0e8b27d51e10",
+      "bytes": 1765
+    }
+  ],
+  "terminal_declarations": [
+    "IARPetersen.petersen_not_RS"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded",
+  "public_clean_replay": "pending",
+  "prior_provenance": {}
+}

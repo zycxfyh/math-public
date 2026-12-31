@@ -1,0 +1,4 @@
+-- Intentionally false: uniform full grid cube includes illegal occupancy.
+import P112GridRectangleBridge
+open RangeParityLinear
+example : (Finset.univ : Finset (Grid 2)).card ≤ 2 := by decide

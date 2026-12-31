@@ -1,0 +1,4 @@
+import P037OrbitFinite
+namespace P037Orbit
+example : orbit (liftInitial (1:ZMod 7) 2) 24=zeroState := by decide +kernel
+end P037Orbit

@@ -1,0 +1,85 @@
+{
+  "scope": "The published fixed 23×6 quasi-difference matrix over Z/21 admits no seventh column with the specified shared-residue permutations. No arbitrary QDM, MOLS upper bound or IAR improvement/score.",
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+  },
+  "native_scopes": [
+    {
+      "source_archive_sha256": "93de64950c3320aeb0e6f5c55bdf3258c2e839cd43974e7e828e2b793864c847",
+      "full_archive_sha256": "d02622a36a40185529ee4c5f7e3a139d7da12bc459d959055dbdebb40f14a21f",
+      "original_receipt_sha256": "318a19615fb71c551b5813f379808d700da810afddfeab1db74d72d37c1c1928",
+      "accepted_module_count": 9,
+      "unique_audit_count": 41,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "06afe39ebac3eb04b3864a4d21c918a8929b5ec1d5c36966fac7f808eefb9a53",
+        "log_sha256": "932d78fea4e853ec99579904df55c9305c65ae4d9e4b185d8114a52a0bddc2c4"
+      }
+    }
+  ],
+  "unique_catalogued_declarations": 41,
+  "accepted_module_count": 9,
+  "accepted_sources": [
+    {
+      "module": "IARQDM22Audit",
+      "source_sha256": "e0ded2c18d4c04f6e71af0be5cf0fa135b4729fef23c98dbee15f7ad2a9c1954",
+      "bytes": 763
+    },
+    {
+      "module": "IARQDM22Blocks",
+      "source_sha256": "f2ce188491e562aab64c9d79f4e300d835f86424ce380ec8850e9662563782da",
+      "bytes": 907
+    },
+    {
+      "module": "IARQDM22CertA",
+      "source_sha256": "1e734ea72e244417c8e461cce36b7ae5d6b2509f81009333610b0f86ff1ab47a",
+      "bytes": 390
+    },
+    {
+      "module": "IARQDM22CertB",
+      "source_sha256": "3718acbca61252b0d1d1b6abd30841007ff5d2c8052bc59223e8805f3f77fed3",
+      "bytes": 398
+    },
+    {
+      "module": "IARQDM22CertC",
+      "source_sha256": "0a9c57c9b0a6e34a031303c85649442bb8a6bb4246cbc93cf401d0e17720d49b",
+      "bytes": 346
+    },
+    {
+      "module": "IARQDM22Core",
+      "source_sha256": "1625b13d4dc61b8655ff638905a6dba298fe7fd2c0e6dfbe20d732c3edf112f7",
+      "bytes": 7890
+    },
+    {
+      "module": "IARQDM22Seed",
+      "source_sha256": "6555636da160464e6a8f8738abd73c0cb16c863052c516b1706df0fd60890148",
+      "bytes": 2186
+    },
+    {
+      "module": "IARQDM22Terminal",
+      "source_sha256": "821ed1546be8a0a51603a26cebbf0f6ece78d6c0bf5366c7a2c6c4d2e97e1b18",
+      "bytes": 2381
+    },
+    {
+      "module": "IndependentIARQDM22Fresh",
+      "source_sha256": "7b1d011dc39611808448fd16fe96a66fcb532a6f31418fa5841d7f41e578c01d",
+      "bytes": 1827
+    }
+  ],
+  "terminal_declarations": [
+    "IARQDM22.fixed_seed_no_seventh_column"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded",
+  "public_clean_replay": "pending",
+  "prior_provenance": {
+    "data_url": "https://raw.githubusercontent.com/Constructive-Codes/MOLS/8fd0ea0f22c29b60b9c7c7a694bc9ae594e0af05/constructions/mols_base/constructions/small_quasi.py",
+    "data_sha256": "8c3bfa321f0a5a85015dc2700981ad96c88ad07fb2d70ca9ee09e5468b3acf9c",
+    "license_url": "https://raw.githubusercontent.com/Constructive-Codes/MOLS/8fd0ea0f22c29b60b9c7c7a694bc9ae594e0af05/LICENSE",
+    "license_sha256": "20d611e3602bf1aa3c48170bce737209bf60ed544948da5ccfdb2194c34edb4b",
+    "exact_cells": 138
+  }
+}

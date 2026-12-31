@@ -498,6 +498,46 @@ sources:
   location: Published seed digits at pinned commit; MIT license retained.
   relationship: adapts
   author_endorsement: not-contacted
+- title: Petersen is not recognizable by ordinary adjacency spectrum — original question
+  id: https://iar.center/p/Math.OpenConj.BarrancaRS.Petersen/agent.txt
+  location: Explicit simple 11-vertex integer-cospectral host pair, induced canonical Petersen in A but none in B. Complete
+    concrete IAR Petersen case; no general Barranca characterization, minimum, priority or IAR submission.
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Fixed Rosin QDM seventh-column obstruction — original question
+  id: https://iar.center/p/Math.MOLS.N22
+  location: The published fixed 23×6 quasi-difference matrix over Z/21 admits no seventh column with the specified shared-residue
+    permutations. No arbitrary QDM, MOLS upper bound or IAR improvement/score.
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Fixed binary code whole-coset replacement obstruction — original question
+  id: https://iar.center/p/Math.Code.A22_10/agent.txt
+  location: Deleting any entire eight-word coset from the specified published 64-word length-22 code leaves exactly the original
+    deleted eight as possible compatible replacements. No arbitrary deletion, two-coset, global A(22,10), new record or IAR
+    score.
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Finite periodic color rows and labelled cyclic tables — original question
+  id: https://openrsi.foundation/openrsi-physics/commons/p/PC-003531/
+  location: 'Supplied saturated and near-saturated finite winding lifts: exact row defect, pair compatibility and labelled
+    cyclic table equivalence/count with factor 3, plus all-column integer winds. Given hypotheses and guards only; no full
+    torus lift, trace formula, double saturation or infinite Gibbs classification.'
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Finite adaptive linear range parity — original question
+  id: https://arxiv.org/abs/2612.38361v1
+  location: Finite deterministic adaptive linear-read transcript ambiguity bound and literal fixed-site inclusive rectangle
+    parity adapter. Not general dynamic cell-probe complexity, nonlinear memory, full range-parity problem or randomized lower
+    bound.
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Geodetic graph clique separator implications — original question
+  id: https://problems.talksofrecord.com/problem/characterization-of-geodetic-graphs/
+  location: 'Native geodetic graphs: two separated multi-attached exterior regions impossible; preconnected single-vertex
+    complements imply preconnected clique complements, connected if nonempty. Classical related separator implication, not
+    general Ore characterization, named 2-connectivity equivalence or priority claim.'
+  relationship: adapts
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -9631,30 +9671,35 @@ status:
     file: p037-projective-orbit-termination/P037OrbitFinite.lean
     sorry_count: 0
     axioms:
+    - Classical.choice
     - propext
     - Quot.sound
   - declaration: P037Orbit.f7_nonterminating
     file: p037-projective-orbit-termination/P037OrbitFinite.lean
     sorry_count: 0
     axioms:
+    - Classical.choice
     - propext
     - Quot.sound
   - declaration: P037Orbit.f3_first_zero_five
     file: p037-projective-orbit-termination/P037OrbitFinite.lean
     sorry_count: 0
     axioms:
+    - Classical.choice
     - propext
     - Quot.sound
   - declaration: P037Orbit.f5_first_zero_seven
     file: p037-projective-orbit-termination/P037OrbitFinite.lean
     sorry_count: 0
     axioms:
+    - Classical.choice
     - propext
     - Quot.sound
   - declaration: P037Orbit.f17_first_zero_fifteen
     file: p037-projective-orbit-termination/P037OrbitFinite.lean
     sorry_count: 0
     axioms:
+    - Classical.choice
     - propext
     - Quot.sound
   - declaration: P037Orbit.regular_four
@@ -9689,12 +9734,14 @@ status:
     file: p037-projective-orbit-termination/P037OrbitTermination.lean
     sorry_count: 0
     axioms:
+    - Classical.choice
     - propext
     - Quot.sound
   - declaration: P037Orbit.exceptional_one
     file: p037-projective-orbit-termination/P037OrbitTermination.lean
     sorry_count: 0
     axioms:
+    - Classical.choice
     - propext
     - Quot.sound
   - declaration: P037Orbit.original_projective_terminates_iff
@@ -9754,12 +9801,14 @@ status:
     file: p037-projective-orbit-termination/P037OrbitRegular.lean
     sorry_count: 0
     axioms:
+    - Classical.choice
     - propext
     - Quot.sound
   - declaration: P037Orbit.two_next_zero_of_y_zero
     file: p037-projective-orbit-termination/P037OrbitTermination.lean
     sorry_count: 0
     axioms:
+    - Classical.choice
     - propext
     - Quot.sound
   - declaration: P060.count_layers
@@ -12374,6 +12423,1142 @@ status:
     sorry_count: 0
   - declaration: SchurEdit.bound5
     file: iar-schur6-545-edit47/IARSchurEditTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.petersen_simple
+    file: iar-petersen-rs/IARPetersenGraphs.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.hostA_simple
+    file: iar-petersen-rs/IARPetersenGraphs.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.hostB_simple
+    file: iar-petersen-rs/IARPetersenGraphs.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.hostMutant_simple
+    file: iar-petersen-rs/IARPetersenGraphs.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.incl_induced
+    file: iar-petersen-rs/IARPetersenGraphs.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.petersen_cubic
+    file: iar-petersen-rs/IARPetersenGraphs.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.hostB_degree5
+    file: iar-petersen-rs/IARPetersenGraphs.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.delete_bad
+    file: iar-petersen-rs/IARPetersenGraphs.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.image_degree
+    file: iar-petersen-rs/IARPetersenGraphs.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.ten_set_delete
+    file: iar-petersen-rs/IARPetersenGraphs.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.hostB_no_induced
+    file: iar-petersen-rs/IARPetersenGraphs.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.q_sq_entries
+    file: iar-petersen-rs/IARPetersenSpectrum.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.q_sq
+    file: iar-petersen-rs/IARPetersenSpectrum.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.intertwine_entries
+    file: iar-petersen-rs/IARPetersenSpectrum.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.intertwine
+    file: iar-petersen-rs/IARPetersenSpectrum.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.charpoly_rat
+    file: iar-petersen-rs/IARPetersenSpectrum.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.charpoly_int
+    file: iar-petersen-rs/IARPetersenSpectrum.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.original_iar_witness
+    file: iar-petersen-rs/IARPetersenTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.petersen_not_RS
+    file: iar-petersen-rs/IARPetersenTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.traceSq_controls
+    file: iar-petersen-rs/IARPetersenSpectrum.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARPetersen.switched_mutant_trace_ne
+    file: iar-petersen-rs/IARPetersenAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentPetersenAudit.witness_in_requested_range
+    file: iar-petersen-rs/IndependentPetersenFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentPetersenAudit.concrete_witness
+    file: iar-petersen-rs/IndependentPetersenFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentPetersenAudit.concrete_mutant
+    file: iar-petersen-rs/IndependentPetersenFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.hole_injective
+    file: iar-mols22-fixed-qdm/IARQDM22Core.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: IARQDM22.mem_shared
+    file: iar-mols22-fixed-qdm/IARQDM22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.residue_sum_zero
+    file: iar-mols22-fixed-qdm/IARQDM22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.pair_sum_zero
+    file: iar-mols22-fixed-qdm/IARQDM22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.sum_shared_add
+    file: iar-mols22-fixed-qdm/IARQDM22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.shifted_forced
+    file: iar-mols22-fixed-qdm/IARQDM22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.shifted_collision
+    file: iar-mols22-fixed-qdm/IARQDM22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.shifted_fits
+    file: iar-mols22-fixed-qdm/IARQDM22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.shifted_compatible
+    file: iar-mols22-fixed-qdm/IARQDM22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.mem_domain
+    file: iar-mols22-fixed-qdm/IARQDM22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.map_mem_tuples
+    file: iar-mols22-fixed-qdm/IARQDM22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.no_column_of_blocker
+    file: iar-mols22-fixed-qdm/IARQDM22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.seed_shape
+    file: iar-mols22-fixed-qdm/IARQDM22Seed.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: IARQDM22.seed_hole_exact
+    file: iar-mols22-fixed-qdm/IARQDM22Seed.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.seed_zero
+    file: iar-mols22-fixed-qdm/IARQDM22Seed.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.seed_sum
+    file: iar-mols22-fixed-qdm/IARQDM22Seed.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.seed_diffs
+    file: iar-mols22-fixed-qdm/IARQDM22Seed.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.block6
+    file: iar-mols22-fixed-qdm/IARQDM22CertA.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.block7
+    file: iar-mols22-fixed-qdm/IARQDM22CertA.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.block8
+    file: iar-mols22-fixed-qdm/IARQDM22CertA.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.block9
+    file: iar-mols22-fixed-qdm/IARQDM22CertA.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.block10
+    file: iar-mols22-fixed-qdm/IARQDM22CertA.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.block11
+    file: iar-mols22-fixed-qdm/IARQDM22CertA.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.block12
+    file: iar-mols22-fixed-qdm/IARQDM22CertB.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.block13
+    file: iar-mols22-fixed-qdm/IARQDM22CertB.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.block14
+    file: iar-mols22-fixed-qdm/IARQDM22CertB.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.block15
+    file: iar-mols22-fixed-qdm/IARQDM22CertB.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.block16
+    file: iar-mols22-fixed-qdm/IARQDM22CertB.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.block17
+    file: iar-mols22-fixed-qdm/IARQDM22CertB.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.block18
+    file: iar-mols22-fixed-qdm/IARQDM22CertC.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.block19
+    file: iar-mols22-fixed-qdm/IARQDM22CertC.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.block20
+    file: iar-mols22-fixed-qdm/IARQDM22CertC.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.block21
+    file: iar-mols22-fixed-qdm/IARQDM22CertC.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.block22
+    file: iar-mols22-fixed-qdm/IARQDM22CertC.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.all_blocks
+    file: iar-mols22-fixed-qdm/IARQDM22Terminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.fixed_seed_no_seventh_column
+    file: iar-mols22-fixed-qdm/IARQDM22Terminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.dropped_row_survives
+    file: iar-mols22-fixed-qdm/IARQDM22Audit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.hole12_original_blocks
+    file: iar-mols22-fixed-qdm/IARQDM22Audit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.all_case_sizes
+    file: iar-mols22-fixed-qdm/IndependentIARQDM22Fresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.total_case_products
+    file: iar-mols22-fixed-qdm/IndependentIARQDM22Fresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARQDM22.no_fixed_extension
+    file: iar-mols22-fixed-qdm/IndependentIARQDM22Fresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.dot_add
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - Classical.choice
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.shift_inv
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.shift_dist
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.safe_shift
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.pos_cover
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.projection_cover
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.bucket_match
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.hset_card
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.cross_half
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.other_sum
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.metric_bit
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: IARBinary22.bucket_near
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.safe_match
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.comb_spec
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - Classical.choice
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.relative_shift
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - Classical.choice
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.slot_spec
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.bits_cover
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - Classical.choice
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.residual_complete
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.normalize
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.residual_zero
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - Classical.choice
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.candidate_zero
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.seed_cross
+    file: iar-binary22-fixed-coset/IARBinary22Core.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.cert0
+    file: iar-binary22-fixed-coset/IARBinary22Cert0.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.cert1
+    file: iar-binary22-fixed-coset/IARBinary22Cert0.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.cert2
+    file: iar-binary22-fixed-coset/IARBinary22Cert1.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.cert3
+    file: iar-binary22-fixed-coset/IARBinary22Cert1.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.cert4
+    file: iar-binary22-fixed-coset/IARBinary22Cert2.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.cert5
+    file: iar-binary22-fixed-coset/IARBinary22Cert2.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.cert6
+    file: iar-binary22-fixed-coset/IARBinary22Cert3.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.cert7
+    file: iar-binary22-fixed-coset/IARBinary22Cert3.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.witness_good
+    file: iar-binary22-fixed-coset/IARBinary22Terminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.safe_code
+    file: iar-binary22-fixed-coset/IARBinary22Terminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.fixed_coset_replacement_iff
+    file: iar-binary22-fixed-coset/IARBinary22Terminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.old_seed_safe
+    file: iar-binary22-fixed-coset/IARBinary22Audit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.old_seed_dist_ten
+    file: iar-binary22-fixed-coset/IARBinary22Audit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.replacement_seed_nodup
+    file: iar-binary22-fixed-coset/IARBinary22Audit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.fresh_original_contract
+    file: iar-binary22-fixed-coset/IndependentIARBinary22Fresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.fresh_external_excluded
+    file: iar-binary22-fixed-coset/IndependentIARBinary22Fresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARBinary22.fresh_retained_unmutated
+    file: iar-binary22-fixed-coset/IndependentIARBinary22Fresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.sum_saturates_one
+    file: pc3531-near-saturated-periodic-rows/PC3531AxisSaturation.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.signed_sum_saturation
+    file: pc3531-near-saturated-periodic-rows/PC3531AxisSaturation.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.saturated_axis_increment
+    file: pc3531-near-saturated-periodic-rows/PC3531AxisSaturation.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.axis_linear
+    file: pc3531-near-saturated-periodic-rows/PC3531AxisSaturation.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.axisSectorEquiv
+    file: pc3531-near-saturated-periodic-rows/PC3531AxisSaturation.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.saturated_sector_period_necessary
+    file: pc3531-near-saturated-periodic-rows/PC3531AxisSaturation.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.saturated_period_dvd_three
+    file: pc3531-near-saturated-periodic-rows/PC3531AxisSaturation.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.saturated_even_period_dvd_six
+    file: pc3531-near-saturated-periodic-rows/PC3531AxisSaturation.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.period_six_compatible
+    file: pc3531-near-saturated-periodic-rows/PC3531AxisSaturationAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.period_four_incompatible
+    file: pc3531-near-saturated-periodic-rows/PC3531AxisSaturationAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.exactly_one_negative
+    file: pc3531-near-saturated-periodic-rows/PC3531RowDefect.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.defectRow_step
+    file: pc3531-near-saturated-periodic-rows/PC3531RowDefect.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.defectRow_wrap_iff
+    file: pc3531-near-saturated-periodic-rows/PC3531RowDefect.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.defectRow_reconstruction
+    file: pc3531-near-saturated-periodic-rows/PC3531RowDefect.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.row_diff_eq
+    file: pc3531-near-saturated-periodic-rows/PC3531RowPair.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.pair_compatible
+    file: pc3531-near-saturated-periodic-rows/PC3531RowPair.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.proper_rows_iff
+    file: pc3531-near-saturated-periodic-rows/PC3531RowPair.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.prefix_succ
+    file: pc3531-near-saturated-periodic-rows/PC3531CyclicPrefix.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.base_next
+    file: pc3531-near-saturated-periodic-rows/PC3531CyclicPrefix.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.base_unique
+    file: pc3531-near-saturated-periodic-rows/PC3531CyclicPrefix.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.makeTable_valid
+    file: pc3531-near-saturated-periodic-rows/PC3531CyclicTable.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.liftedTable_has_data
+    file: pc3531-near-saturated-periodic-rows/PC3531CyclicTable.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.makeTable_params_unique
+    file: pc3531-near-saturated-periodic-rows/PC3531CyclicCount.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.cyclicTableEquiv
+    file: pc3531-near-saturated-periodic-rows/PC3531CyclicCount.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.cyclic_table_count
+    file: pc3531-near-saturated-periodic-rows/PC3531CyclicCount.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.nextRow_bijective
+    file: pc3531-near-saturated-periodic-rows/PC3531CyclicVertical.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.verticalInt_unit
+    file: pc3531-near-saturated-periodic-rows/PC3531CyclicVertical.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.verticalInt_sum
+    file: pc3531-near-saturated-periodic-rows/PC3531CyclicVertical.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.verticalInt_cast
+    file: pc3531-near-saturated-periodic-rows/PC3531CyclicVertical.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: PC3531.lifted_all_column_winding
+    file: pc3531-near-saturated-periodic-rows/PC3531CyclicVertical.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: RangeParityLinear.bit_toggle
+    file: p112-adaptive-linear-range-parity/RangeParityLinearFiber.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: RangeParityLinear.fixed_fiber_half
+    file: p112-adaptive-linear-range-parity/RangeParityLinearFiber.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: RangeParityLinear.ReadTree.trace_consistent
+    file: p112-adaptive-linear-range-parity/RangeParityAdaptiveFiber.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: RangeParityLinear.ReadTree.same_if
+    file: p112-adaptive-linear-range-parity/RangeParityAdaptiveFiber.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: RangeParityLinear.ReadTree.trace_fiber_iff
+    file: p112-adaptive-linear-range-parity/RangeParityAdaptiveFiber.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: RangeParityLinear.ReadTree.shift_same
+    file: p112-adaptive-linear-range-parity/RangeParityAdaptiveFiber.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: RangeParityLinear.adaptive_fiber_half
+    file: p112-adaptive-linear-range-parity/RangeParityAdaptiveCount.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: RangeParityLinear.global_ambiguous_bound
+    file: p112-adaptive-linear-range-parity/RangeParityAmbiguousGlobal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: RangeParityLinear.selected_kernel
+    file: p112-adaptive-linear-range-parity/RangeParityAmbiguityBridge.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: RangeParityLinear.selected_flip
+    file: p112-adaptive-linear-range-parity/RangeParityAmbiguityBridge.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: RangeParityLinear.uniform_ambiguous_bound
+    file: p112-adaptive-linear-range-parity/RangeParityAmbiguityBridge.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: RangeParityLinear.pointSet_legal
+    file: p112-adaptive-linear-range-parity/P112GridRectangleBridge.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: RangeParityLinear.pointSet_mem
+    file: p112-adaptive-linear-range-parity/P112GridRectangleBridge.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: RangeParityLinear.pointSet_injective
+    file: p112-adaptive-linear-range-parity/P112GridRectangleBridge.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: RangeParityLinear.count_eq_indices
+    file: p112-adaptive-linear-range-parity/P112GridRectangleBridge.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: RangeParityLinear.zmod2_sum_count
+    file: p112-adaptive-linear-range-parity/P112GridRectangleBridge.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: RangeParityLinear.rectangleForm_eq_count
+    file: p112-adaptive-linear-range-parity/P112GridRectangleBridge.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: RangeParityLinear.literal_grid_uniform_bound
+    file: p112-adaptive-linear-range-parity/P112GridRectangleBridge.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: GeodeticClique.two_nearest_all
+    file: opl362-geodetic-clique-separator/OPL362CliqueMetric.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: GeodeticClique.adjacent_unique_gate
+    file: opl362-geodetic-clique-separator/OPL362CliqueMetric.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: GeodeticClique.no_two_equidistant_cross
+    file: opl362-geodetic-clique-separator/OPL362CliqueMetric.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: GeodeticClique.shortest_support_chain
+    file: opl362-geodetic-clique-separator/OPL362GraphInterval.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: GeodeticClique.graph_interval_chain
+    file: opl362-geodetic-clique-separator/OPL362GraphInterval.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: GeodeticClique.component_equidistant
+    file: opl362-geodetic-clique-separator/OPL362CliqueComponents.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: GeodeticClique.graph_nearest
+    file: opl362-geodetic-clique-separator/OPL362CliqueSeparator.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: GeodeticClique.graph_component_equidistant
+    file: opl362-geodetic-clique-separator/OPL362CliqueSeparator.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: GeodeticClique.no_two_attached_regions
+    file: opl362-geodetic-clique-separator/OPL362CliqueSeparator.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: GeodeticClique.no_clique_separator_of_delete_vertex_preconnected
+    file: opl362-geodetic-clique-separator/OPL362NoCliqueSeparator.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: GeodeticClique.fresh_connected_complement
+    file: opl362-geodetic-clique-separator/IndependentOPL362SeparatorFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: GeodeticClique.pathThree_delete_middle
+    file: opl362-geodetic-clique-separator/OPL362NoCliqueSeparatorAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: GeodeticClique.pathThree_delete_middle_not_preconnected
+    file: opl362-geodetic-clique-separator/OPL362NoCliqueSeparatorAudit.lean
     axioms:
     - Classical.choice
     - Quot.sound

@@ -1,0 +1,4 @@
+-- Intentional FALSE; these two remaining endpoints are distinct.
+import OPL362NoCliqueSeparatorAudit
+open GeodeticClique
+example : leftEnd = rightEnd := by decide

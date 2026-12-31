@@ -1,0 +1,403 @@
+{
+  "kind": "same source current compiler compatibility; zero new math",
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+  },
+  "old_receipt_sha256": "a5f6ae4f5f1682fb7300b61590bded4b70b5c87d94474c8ae4234476ab7c2ebe",
+  "migration_receipt_sha256": "4e191663de936d783a15e50b338af340a3c8d55fe7a83a808ceae90b81c3d6da",
+  "source_comparison": [
+    {
+      "name": "P037OrbitObs.lean",
+      "old_sha256": "c33e3158c3848167615dba8da158f7fd220c954945ce0cc2eb0d9cf0abcecc92",
+      "new_sha256": "c33e3158c3848167615dba8da158f7fd220c954945ce0cc2eb0d9cf0abcecc92",
+      "equal": true
+    },
+    {
+      "name": "P037OrbitOriginal.lean",
+      "old_sha256": "b911e3c96ef2950c66c352d30654d317d9d328dde66fe0ab8ae5c33069374e0c",
+      "new_sha256": "b911e3c96ef2950c66c352d30654d317d9d328dde66fe0ab8ae5c33069374e0c",
+      "equal": true
+    },
+    {
+      "name": "P037OrbitFinite.lean",
+      "old_sha256": "5d68975ebff14294d0086bd8235b6ea9d35868dc004141cbb52c31c821f575da",
+      "new_sha256": "5d68975ebff14294d0086bd8235b6ea9d35868dc004141cbb52c31c821f575da",
+      "equal": true
+    },
+    {
+      "name": "P037OrbitRegular.lean",
+      "old_sha256": "99412d7f366babb39b51bf6550bd537f6567e4ed1ed0f0ecdf8259f5571d4ed5",
+      "new_sha256": "99412d7f366babb39b51bf6550bd537f6567e4ed1ed0f0ecdf8259f5571d4ed5",
+      "equal": true
+    },
+    {
+      "name": "P037OrbitTermination.lean",
+      "old_sha256": "9db324db8945903b86afb7443d9eee2a4e5fd911c231b69846e5fb8ebfc69ac5",
+      "new_sha256": "9db324db8945903b86afb7443d9eee2a4e5fd911c231b69846e5fb8ebfc69ac5",
+      "equal": true
+    },
+    {
+      "name": "P037OrbitAudit.lean",
+      "old_sha256": "3e3ebd6d050183ab58b2c689ab774ca4194572110c0c208b4b45295edb5feddd",
+      "new_sha256": "3e3ebd6d050183ab58b2c689ab774ca4194572110c0c208b4b45295edb5feddd",
+      "equal": true
+    },
+    {
+      "name": "IndependentP037Audit.lean",
+      "old_sha256": "7e14b0b98d29c6a049fe84c5523bed84923d72ce720167a82e7500c80efefca8",
+      "new_sha256": "7e14b0b98d29c6a049fe84c5523bed84923d72ce720167a82e7500c80efefca8",
+      "equal": true
+    },
+    {
+      "name": "WrongP037.lean",
+      "old_sha256": "59160e216a47c5fc25ad86d078d80cf72ad4816faef94a865c7409e42422fce7",
+      "new_sha256": "59160e216a47c5fc25ad86d078d80cf72ad4816faef94a865c7409e42422fce7",
+      "equal": true
+    }
+  ],
+  "old_named_axiom_sets": {
+    "P037Orbit.step_scale": [
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.regular_four_polynomial": [
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.observe_originalF": [
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.observe_liftInitial": [
+      "propext"
+    ],
+    "P037Orbit.next_zero_of_obs_zero": [
+      "propext"
+    ],
+    "P037Orbit.orbit_cycle_nonzero": [
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.f7_nonterminating": [
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.f3_first_zero_five": [
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.f5_first_zero_seven": [
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.f17_first_zero_fifteen": [
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.regular_four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.regular_blocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.regular_never_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.sigma_pow_eq_one_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.exceptional_neg_one": [
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.exceptional_one": [
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.original_projective_terminates_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.Audit.lift_projective_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.Audit.f7_not_two_power_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.Audit.f5_two_power_order_control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.step_neg_one": [
+      "propext"
+    ],
+    "P037Orbit.step_neg_one_two": [
+      "propext"
+    ],
+    "P037Orbit.step_one_four": [
+      "propext"
+    ],
+    "P037Orbit.orbit_add": [
+      "propext"
+    ],
+    "P037Orbit.orbit_zero": [
+      "propext"
+    ],
+    "P037Orbit.four_scale": [
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.two_next_zero_of_y_zero": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "new_named_axiom_sets": {
+    "P037Orbit.step_scale": [
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.regular_four_polynomial": [
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.observe_originalF": [
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.observe_liftInitial": [
+      "propext"
+    ],
+    "P037Orbit.next_zero_of_obs_zero": [
+      "propext"
+    ],
+    "P037Orbit.orbit_cycle_nonzero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.f7_nonterminating": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.f3_first_zero_five": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.f5_first_zero_seven": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.f17_first_zero_fifteen": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.regular_four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.regular_blocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.regular_never_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.sigma_pow_eq_one_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.exceptional_neg_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.exceptional_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.original_projective_terminates_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.Audit.lift_projective_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.Audit.f7_not_two_power_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.Audit.f5_two_power_order_control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.step_neg_one": [
+      "propext"
+    ],
+    "P037Orbit.step_neg_one_two": [
+      "propext"
+    ],
+    "P037Orbit.step_one_four": [
+      "propext"
+    ],
+    "P037Orbit.orbit_add": [
+      "propext"
+    ],
+    "P037Orbit.orbit_zero": [
+      "propext"
+    ],
+    "P037Orbit.four_scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "P037Orbit.two_next_zero_of_y_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "allowed_axiom_deltas": {
+    "P037Orbit.orbit_cycle_nonzero": {
+      "old": [
+        "Quot.sound",
+        "propext"
+      ],
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "P037Orbit.f7_nonterminating": {
+      "old": [
+        "Quot.sound",
+        "propext"
+      ],
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "P037Orbit.f3_first_zero_five": {
+      "old": [
+        "Quot.sound",
+        "propext"
+      ],
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "P037Orbit.f5_first_zero_seven": {
+      "old": [
+        "Quot.sound",
+        "propext"
+      ],
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "P037Orbit.f17_first_zero_fifteen": {
+      "old": [
+        "Quot.sound",
+        "propext"
+      ],
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "P037Orbit.exceptional_neg_one": {
+      "old": [
+        "Quot.sound",
+        "propext"
+      ],
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "P037Orbit.exceptional_one": {
+      "old": [
+        "Quot.sound",
+        "propext"
+      ],
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "P037Orbit.four_scale": {
+      "old": [
+        "Quot.sound",
+        "propext"
+      ],
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "P037Orbit.two_next_zero_of_y_zero": {
+      "old": [
+        "Quot.sound",
+        "propext"
+      ],
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "negative": {
+    "name": "WrongP037.lean",
+    "sha256": "59160e216a47c5fc25ad86d078d80cf72ad4816faef94a865c7409e42422fce7",
+    "old_log_sha256": "1a9aeedf84ffc9a96c0d965472e36a3e51b3cadb29c123d586b2c9a4809b2007",
+    "actual_log_sha256": "678a3ccf0f489624b1d38d4a661dee02f79f16e383f75d9f1f996d060ac247a9",
+    "actual_false": true,
+    "exit_code": 1,
+    "object_exists": false
+  },
+  "independent_actual_review": "recorded",
+  "new_mathematical_declarations": 0
+}

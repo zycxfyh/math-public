@@ -1,0 +1,3 @@
+import PC3531RowPair
+open PC3531
+example : pairDiff 0 1 1 (1:Color)≠0 := by decide

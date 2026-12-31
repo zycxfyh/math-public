@@ -343,3 +343,57 @@ limit = "Fixed-seed obstruction, not a new Schur record, global S(6) bound, or s
 limit_zh = "仅固定种子障碍，不是新 Schur 纪录、全局 S(6) 上界或最优编辑半径。"
 lead = "SchurEdit.ese545_edit_lower47"
 sources = ["Math.Schur.S6/agent.txt", "schur-6-lower-545.yml"]
+
+[iar-petersen-rs]
+zh = "Petersen 图不由邻接谱识别"
+summary = "Explicit simple 11-vertex integer-cospectral host pair, induced canonical Petersen in A but none in B."
+summary_zh = "Petersen 图不由邻接谱识别；详见精确证明范围。"
+limit = "Complete concrete IAR Petersen case; no general Barranca characterization, minimum, priority or IAR submission."
+limit_zh = "仅限原生已验证范围，不扩大为未证明的全题结论。"
+lead = "IARPetersen.petersen_not_RS"
+sources = ["https://iar.center/p/Math.OpenConj.BarrancaRS.Petersen/agent.txt"]
+
+[iar-mols22-fixed-qdm]
+zh = "固定 Rosin QDM 第七列障碍"
+summary = "The published fixed 23×6 quasi-difference matrix over Z/21 admits no seventh column with the specified shared-residue permutations."
+summary_zh = "固定 Rosin QDM 第七列障碍；详见精确证明范围。"
+limit = "No arbitrary QDM, MOLS upper bound or IAR improvement/score."
+limit_zh = "仅限原生已验证范围，不扩大为未证明的全题结论。"
+lead = "IARQDM22.fixed_seed_no_seventh_column"
+sources = ["https://iar.center/p/Math.MOLS.N22"]
+
+[iar-binary22-fixed-coset]
+zh = "固定二进制码整陪集替换障碍"
+summary = "Deleting any entire eight-word coset from the specified published 64-word length-22 code leaves exactly the original deleted eight as possible compatible replacements."
+summary_zh = "固定二进制码整陪集替换障碍；详见精确证明范围。"
+limit = "No arbitrary deletion, two-coset, global A(22,10), new record or IAR score."
+limit_zh = "仅限原生已验证范围，不扩大为未证明的全题结论。"
+lead = "IARBinary22.fixed_coset_replacement_iff"
+sources = ["https://iar.center/p/Math.Code.A22_10/agent.txt"]
+
+[pc3531-near-saturated-periodic-rows]
+zh = "有限周期着色行和带标号循环表"
+summary = "Supplied saturated and near-saturated finite winding lifts: exact row defect, pair compatibility and labelled cyclic table equivalence/count with factor 3, plus all-column integer winds."
+summary_zh = "有限周期着色行和带标号循环表；详见精确证明范围。"
+limit = "Given hypotheses and guards only; no full torus lift, trace formula, double saturation or infinite Gibbs classification."
+limit_zh = "仅限原生已验证范围，不扩大为未证明的全题结论。"
+lead = "PC3531.cyclic_table_count"
+sources = ["https://openrsi.foundation/openrsi-physics/commons/p/PC-003531/"]
+
+[p112-adaptive-linear-range-parity]
+zh = "有限自适应线性范围奇偶性"
+summary = "Finite deterministic adaptive linear-read transcript ambiguity bound and literal fixed-site inclusive rectangle parity adapter."
+summary_zh = "有限自适应线性范围奇偶性；详见精确证明范围。"
+limit = "Not general dynamic cell-probe complexity, nonlinear memory, full range-parity problem or randomized lower bound."
+limit_zh = "仅限原生已验证范围，不扩大为未证明的全题结论。"
+lead = "RangeParityLinear.uniform_ambiguous_bound"
+sources = ["https://arxiv.org/abs/2612.38361v1"]
+
+[opl362-geodetic-clique-separator]
+zh = "测地图团分离推论"
+summary = "Native geodetic graphs: two separated multi-attached exterior regions impossible; preconnected single-vertex complements imply preconnected clique complements, connected if nonempty."
+summary_zh = "测地图团分离推论；详见精确证明范围。"
+limit = "Classical related separator implication, not general Ore characterization, named 2-connectivity equivalence or priority claim."
+limit_zh = "仅限原生已验证范围，不扩大为未证明的全题结论。"
+lead = "GeodeticClique.no_clique_separator_of_delete_vertex_preconnected"
+sources = ["https://problems.talksofrecord.com/problem/characterization-of-geodetic-graphs/"]

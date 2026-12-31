@@ -1,0 +1,91 @@
+{
+  "scope": "Under literal prime-power and window guards, exact central-binomial valuation split and descending-factorial valuation formula yield necessary prime-power demand inequalities for a proposed witness. Local necessary conditions only; original existential divisibility remains open. Pomerance and previous ordinary carry/barrier results credited.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "native_scopes": [
+    {
+      "native_scope": "fc-erdos396-prime-power-block-demand",
+      "source_archive_sha256": "84c4f9e773cf4a9b174ab8db4b3ed032fcc00a0d8073c7e7fed647b2c54ea349",
+      "full_archive_sha256": "4da169bdcb861f61546aa9322b1edf0b3c6f80252fb5f351c43b38894329a90a",
+      "original_receipt_sha256": "1ec4b13b7c5d2ad86c370140cce9a84305519a79045a85c8c0865aea09b26a83",
+      "accepted_module_count": 3,
+      "unique_audit_count": 14,
+      "audit_log_sha256": "2f72856c9803dea9b0275c608c91873fbfa091645944188b4d5e4157a44a1005",
+      "negative_controls": [
+        {
+          "source": "FCErdos396BlockWrong.lean.txt",
+          "source_sha256": "7dd3754b8662322f8080cbb6fa21c4b9c5e458cb9e9946ed08d753883d4cdc2c",
+          "actual_log_sha256": "79970096879c50753886a4e8039615df86901dd7af82b2524bed63de6d6744a6",
+          "status": "actual false rejected; exit1/no object"
+        }
+      ],
+      "terminal_declarations": [
+        "FCErdos396Blocks.supply_prime_power_split",
+        "FCErdos396Blocks.witness_power_split_demand",
+        "FCErdos396Blocks.witness_power_block_bound",
+        "FCErdos396Blocks.witness_large_prime_power_bound",
+        "FCErdos396Blocks.witness_large_odd_prime_power_bound"
+      ]
+    },
+    {
+      "native_scope": "fc-erdos396-exact-factorial-window-demand",
+      "source_archive_sha256": "888bcd89b1a2f60cec420db36260b474e7fa93ad01d611516c8b491987bb8fcc",
+      "full_archive_sha256": "b1c9fa9fb0b287e24d46bf0b56173f47db3f89abc7e045518cbb5c6000eb0723",
+      "original_receipt_sha256": "d3bae7e4843c53b14ee6cbd3f0a3f68cc6575b4a831681aeed3363e0ba94e761",
+      "accepted_module_count": 2,
+      "unique_audit_count": 7,
+      "audit_log_sha256": "e000b37f672f0e81d17c8cd202d20f7af2db3c12131e0ee29b06952aa2671552",
+      "negative_controls": [
+        {
+          "source": "FCErdos396WindowWrong.lean.txt",
+          "source_sha256": "3904352008a3320c38e74f0f9b65b0a018cad262596399ceafb53a243c2456b7",
+          "actual_log_sha256": "2ed52104c82eb97da3091826244fdba029b9c989baae8cdcf1f3ac12cdf46cf1",
+          "status": "actual false rejected; exit1/no object"
+        }
+      ],
+      "terminal_declarations": [
+        "FCErdos396Blocks.window_demand",
+        "FCErdos396Blocks.witness_full_window_demand"
+      ]
+    }
+  ],
+  "unique_catalogued_declarations": 21,
+  "accepted_module_count": 5,
+  "accepted_sources": [
+    {
+      "module": "FCErdos396BlockAudit",
+      "source_sha256": "33d9a5a8112a8fb8e08200b86ed15e54e9b8e9d660eca78e939138b623abab96",
+      "bytes": 1689
+    },
+    {
+      "module": "FCErdos396Blocks",
+      "source_sha256": "2720f2b03ec8d2ee457865814163686fdb8f81ff72713ec420fd19aae553d8ea",
+      "bytes": 3558
+    },
+    {
+      "module": "FCErdos396PowerBarrier",
+      "source_sha256": "02f5b5b58564ee43dacd885358631794be4400d6fb171ef8d308652e2867f926",
+      "bytes": 4550
+    },
+    {
+      "module": "FCErdos396Window",
+      "source_sha256": "5cd9db4421a0807c541b9b76d5450552afc00be780b1e4705f9eb7756e4acd80",
+      "bytes": 6155
+    },
+    {
+      "module": "FCErdos396WindowAudit",
+      "source_sha256": "7595ceb21985b4a65ab69d59ed533a977e48d20214151878bcda9788946d853a",
+      "bytes": 1024
+    }
+  ],
+  "terminal_declarations": [
+    "FCErdos396Blocks.supply_prime_power_split"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded prepublication",
+  "public_clean_replay": "separately qualified by protected CI"
+}

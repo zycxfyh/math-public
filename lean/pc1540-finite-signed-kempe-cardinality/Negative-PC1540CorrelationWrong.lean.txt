@@ -1,0 +1,4 @@
+import PC1540CorrelationAudit
+open PC1540
+-- The false unsigned-connectivity substitution on a single edge.
+example : edgeCentered = 3 * edgeUnsigned := by decide +kernel

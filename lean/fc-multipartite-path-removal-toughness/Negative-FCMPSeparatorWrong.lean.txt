@@ -1,0 +1,5 @@
+import FCMPSeparatorAudit
+open FCMPSeparator FCLovaszMultipartite
+example : 4 ≤ (cutU label6 0 2).card := by
+  unfold cutU outside label6
+  decide +kernel

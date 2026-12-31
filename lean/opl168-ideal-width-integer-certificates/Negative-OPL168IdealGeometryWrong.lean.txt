@@ -1,0 +1,8 @@
+import OPL168IdealGeometry
+import Mathlib.Tactic.NormNum
+open OPL168
+-- Overlapping incident edges do not have singleton intersection.
+example : segment ℚ ((0,0):ℚ×ℚ) (1,0) ∩ segment ℚ ((0,0):ℚ×ℚ) (2,0) = {(0,0)} := by
+  rw [incident_singleton_iff _ _ _ (by norm_num) (by norm_num),
+    segment_iff_box_orient,segment_iff_box_orient]
+  norm_num [BetweenQ,orient]

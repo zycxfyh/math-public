@@ -1,0 +1,9 @@
+import FCErdos396WindowAudit
+open Nat
+-- Intentionally false after omitting the strict width guard.
+example : padicValNat 3 (12-3) = padicValNat 3 3 := by
+  letI : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  change padicValNat 3 9 = padicValNat 3 3
+  have h9 : padicValNat 3 9 = 2 := padicValNat.prime_pow (p := 3) 2
+  rw [h9, padicValNat_self]
+  decide +kernel

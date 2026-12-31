@@ -1,0 +1,5 @@
+import FCSullivanGraphLevelAudit
+open FCSullivanGraph
+-- A path from level two to level zero would force this false inequality.
+example : fixtureLevel 8 ≤ fixtureLevel 7 := by decide +kernel
+example : 9 ≤ 6+2 := by decide +kernel

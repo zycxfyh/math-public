@@ -1,0 +1,189 @@
+{
+  "scope": "Two original questions share one dependency development: complete multipartite graphs have exact k+3 threshold for the stated induced-path removal property (k≥2); for a dominating edge, deletion preserves t-toughness exactly under the stated separator condition, specialized to the precise complete multipartite threshold. Lovász threshold only complete multipartite graphs, not arbitrary graphs. MO210811/Kriesell general conjecture not solved; original t-toughness remains prerequisite. No priority or independent first-discovery claim.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "native_scopes": [
+    {
+      "native_scope": "fc-lovasz-complete-multipartite-path-removal",
+      "source_archive_sha256": "19396574ad8d756ae0638ee259ea59e53879cbf589c82a873d7b13e71c6e92ef",
+      "full_archive_sha256": "785e19d7543b31f2660619726774b7242000e45a6b237f87671722c711d09556",
+      "original_receipt_sha256": "6287924d7d911103cab5fea1b865edbee6f0e60179f1942b48389b120902697b",
+      "accepted_module_count": 8,
+      "unique_audit_count": 24,
+      "audit_log_sha256": "8398b768855e7f39fec5c5b94885f435c040068212b79d6425a25673cd309d4f",
+      "negative_controls": [
+        {
+          "source": "FCLovaszMultipartiteWrong.lean.txt",
+          "source_sha256": "0cce232f9d39258e747551c200f60b779bedb3abd3502290ceef40c6353ab5f5",
+          "actual_log_sha256": "2a50b8b5268205579b4e0168a4d18e700e72b6d07a41917d5bf7f5425069339e",
+          "status": "actual false rejected; exit1/no object"
+        },
+        {
+          "source": "FCLovaszMultipartiteUpperWrong.lean.txt",
+          "source_sha256": "d087b87847b03dd77a83c39da44f96be052c3226f2117164e769cbb64c886c43",
+          "actual_log_sha256": "caa9a3cff886acb4757e9366f196e61abedae5cf50c9fbfc01fdd718ab010b17",
+          "status": "actual false rejected; exit1/no object"
+        }
+      ],
+      "terminal_declarations": [
+        "FCLovaszMultipartite.exact_multipartite_connected",
+        "FCLovaszMultipartite.no_removable_walk",
+        "FCLovaszMultipartite.graph8_no_removable_walk",
+        "FCLovaszMultipartite.graph8_no_removable_path",
+        "FCLovaszMultipartite.multipartite_lovasz_upper",
+        "FCLovaszMultipartite.short_induced_path"
+      ]
+    },
+    {
+      "native_scope": "fc-lovasz-complete-multipartite-sharp-threshold",
+      "source_archive_sha256": "bf5fc30a129a18b22e82f9d47b158877db25a998f9d50237dd2ca1aa7fd09386",
+      "full_archive_sha256": "4232ab8472b16ccedf97ec047816a53f0ffa9f6304c0c4ef30dcc2703e9e131f",
+      "original_receipt_sha256": "887949026991e1ed31e4ed9c74dcb1979f3123fc4869fd32283715fdc54bf6ef",
+      "accepted_module_count": 2,
+      "unique_audit_count": 8,
+      "audit_log_sha256": "101950c2650e1b760bcff367a5cbbcfaf3b47404a1d9d62fd9aac2ebd15d5acf",
+      "negative_controls": [
+        {
+          "source": "FCLovaszMultipartiteSharpWrong.lean.txt",
+          "source_sha256": "f1deaa6d1f18e4e5d8be0234cab15d6a9178b3bf3beeffaad5c6d74004340357",
+          "actual_log_sha256": "f1a565c2f7624d72609f1882f064148fcbc519c465765c6e61834052535bb90c",
+          "status": "actual false rejected; exit1/no object"
+        }
+      ],
+      "terminal_declarations": [
+        "FCLovaszMultipartite.multipartite_good_iff",
+        "FCLovaszMultipartite.multipartite_threshold_isLeast"
+      ]
+    },
+    {
+      "native_scope": "fc-dominating-edge-toughness-erasure",
+      "source_archive_sha256": "9f94918226739243c3539427662cdf8de741071437249c03c726d9f17cde52ee",
+      "full_archive_sha256": "6c0b3a1b770e277bcd60be4c21b82e6f16ca1f2a95089ab5fa080b3df2759c3d",
+      "original_receipt_sha256": "b395a14e441316dbe02984aeb7d81aedac5f6c9e80db2f28bf9ab90bf98c4380",
+      "accepted_module_count": 2,
+      "unique_audit_count": 11,
+      "audit_log_sha256": "475cb0294149f8160d687d767be2d7defac1f5d7ac99a32f30aebe3fde5baf4c",
+      "negative_controls": [
+        {
+          "source": "FCDominatingToughnessWrong.lean.txt",
+          "source_sha256": "d7016a0500447e38ed018dea870811ce28f14ef8e20736b56bfe9b931238f41c",
+          "actual_log_sha256": "1422ec8e0ba94977938e78ab41a931c6e4c67298e411ac490b2b8a121c58e2ac",
+          "status": "actual false rejected; exit1/no object"
+        }
+      ],
+      "terminal_declarations": [
+        "FCDominatingToughness.tough_erase_dominating_iff"
+      ]
+    },
+    {
+      "native_scope": "fc-dominating-edge-multipartite-exact-separator",
+      "source_archive_sha256": "f4dbcaefebc0a01cd8ad6286e297fcba942dbfc89c0e135ae9d3868059ab7963",
+      "full_archive_sha256": "ac2e636e8810cad53f756e7c70eda8208ed423f723c2ccd74d9d3bb163f02af7",
+      "original_receipt_sha256": "ccff23d9b847526c6e1159852d03cfab0898459ccab9a84ff6beed8df318a23a",
+      "accepted_module_count": 3,
+      "unique_audit_count": 11,
+      "audit_log_sha256": "9be0907e581e41eb5ac178ad8a9b1c661abb6953b59ea2ea88988106b4cb07e7",
+      "negative_controls": [
+        {
+          "source": "FCMPSeparatorWrong.lean.txt",
+          "source_sha256": "6a1ab9dd28a8dc7e71a53dedcc689a1d546ac731667fa234a7897700e893af8a",
+          "actual_log_sha256": "895e97a87694ed8821f6e5c5652e5ce5f0e6ddeb61c1df6426eb900bd7909f65",
+          "status": "actual false rejected; exit1/no object"
+        }
+      ],
+      "terminal_declarations": [
+        "FCMPSeparator.exact_separator",
+        "FCMPSeparator.multipartite_tough_erase_iff"
+      ]
+    }
+  ],
+  "unique_catalogued_declarations": 54,
+  "accepted_module_count": 15,
+  "accepted_sources": [
+    {
+      "module": "FCDominatingToughness",
+      "source_sha256": "2d794829bb99c4cdbe66beea032735f3178e5fd11d9cd38892135f33030cd356",
+      "bytes": 7588
+    },
+    {
+      "module": "FCDominatingToughnessAudit",
+      "source_sha256": "3354c223435c3705b98dcb3cbe02390b75a75a3f6019683088ebb12a2f9c4b55",
+      "bytes": 3044
+    },
+    {
+      "module": "FCLovaszMultipartiteAudit",
+      "source_sha256": "bd0ee56887d7ca00f99a26466f015116ddf31ab5f55e3fffd5b7c6520d66ec76",
+      "bytes": 966
+    },
+    {
+      "module": "FCLovaszMultipartiteConnectivity",
+      "source_sha256": "e45a4b1ede6225f94964fd8914557d5903f2ad16014a2c8d8121306fdcfa0785",
+      "bytes": 4143
+    },
+    {
+      "module": "FCLovaszMultipartiteEight",
+      "source_sha256": "07d0abaa2f52c7bc28ad1d7b8dbe14dda626fed1fb770cbf15ce08faf90cf274",
+      "bytes": 1548
+    },
+    {
+      "module": "FCLovaszMultipartiteFresh",
+      "source_sha256": "37b23aa462e160cf77bc643db18ef3d77b42829676aeaebd354c62c1a4dabf3a",
+      "bytes": 935
+    },
+    {
+      "module": "FCLovaszMultipartiteRemoval",
+      "source_sha256": "e1df6db2f560b2aa572cb8aa2982f4770414d77a7dbc1ab6b54d0809b1f522d9",
+      "bytes": 3470
+    },
+    {
+      "module": "FCLovaszMultipartiteSharp",
+      "source_sha256": "4fbe5247f2a0c8d9416ee7cfb2bea31b353712544b88846ed82dac56cacf8969",
+      "bytes": 4484
+    },
+    {
+      "module": "FCLovaszMultipartiteSharpAudit",
+      "source_sha256": "f108d3c43a9b6910925f29cd20878480401f2d9639e1452e7a568490ca16a827",
+      "bytes": 648
+    },
+    {
+      "module": "FCLovaszMultipartiteSix",
+      "source_sha256": "5bee6b90e973498e03a60a09ffe0704898552ce41acc3f67503725b03875df5d",
+      "bytes": 1892
+    },
+    {
+      "module": "FCLovaszMultipartiteUpper",
+      "source_sha256": "195fda95f4b2651d3b4be62bf8944214c9e31b5b2e83dd096af3b450290cfad2",
+      "bytes": 4012
+    },
+    {
+      "module": "FCLovaszMultipartiteUpperAudit",
+      "source_sha256": "f5ecae9d349648a0f1a163e819a5a4062179accabd21cdd390f52a1b5d12bf3b",
+      "bytes": 877
+    },
+    {
+      "module": "FCMPSeparator",
+      "source_sha256": "fca4a077dfa0885aaec2e7c1176a5c4c46543ed1f8f2ed564ef169f6ec48c40a",
+      "bytes": 4292
+    },
+    {
+      "module": "FCMPSeparatorAudit",
+      "source_sha256": "42cf47dfc85ec126f5d283f3e493a6d903892990bc1f7e2ab8a15b49a9999c2f",
+      "bytes": 1379
+    },
+    {
+      "module": "FCMPSeparatorTough",
+      "source_sha256": "3b77c9704cb120d15d2448704436e8c1929624283f59a858211a1871ff660fbf",
+      "bytes": 2182
+    }
+  ],
+  "terminal_declarations": [
+    "FCLovaszMultipartite.multipartite_threshold_isLeast"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded prepublication",
+  "public_clean_replay": "separately qualified by protected CI"
+}

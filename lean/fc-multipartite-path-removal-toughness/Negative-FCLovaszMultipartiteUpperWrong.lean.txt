@@ -1,0 +1,6 @@
+import FCLovaszMultipartiteUpper
+import FCLovaszMultipartiteEight
+open FCLovaszMultipartite
+example : 6 ≤ (outside label8 1).card := by
+  unfold outside label8
+  decide +kernel

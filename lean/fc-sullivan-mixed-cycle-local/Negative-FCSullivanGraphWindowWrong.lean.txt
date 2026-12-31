@@ -1,0 +1,4 @@
+import FCSullivanGraphWindowAudit
+open FCSullivanGraph
+example : (1 : Fin 7) ∈ backWindow (by decide : 4 ≤ 7) 0 := by decide +kernel
+example : (5 : Fin 7) ∈ forwardWindow 6 := by decide +kernel

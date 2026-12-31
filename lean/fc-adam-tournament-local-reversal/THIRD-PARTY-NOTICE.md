@@ -1,0 +1,3 @@
+# Upstream attribution
+
+Copyright 2026 The Formal Conjectures Authors, Apache-2.0. Specialized mathematical predicates in the independently developed proof sources trace to [https://raw.githubusercontent.com/google-deepmind/formal-conjectures/b6fe7d859c0423d83266ac31f855021101e0bb55/FormalConjectures/Other/AdamConjecture.lean](https://raw.githubusercontent.com/google-deepmind/formal-conjectures/b6fe7d859c0423d83266ac31f855021101e0bb55/FormalConjectures/Other/AdamConjecture.lean). Native predicates specialized from the Formal Conjectures Authors; Thomassen 2023, DOI 10.1016/j.jctb.2023.01.005; original tournament variant BR79/BG09. Scope remains conditional. Full upstream license retained; no unrelated dependency source or compiled artifacts are included.

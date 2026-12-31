@@ -1,0 +1,5 @@
+import FCDominatingToughnessAudit
+import Mathlib.Tactic.NormNum
+-- The actual singleton retained-endpoint cut above violates this necessary bound.
+example : (1 : ℝ) * 2 ≤ ({(2 : Fin 3)} : Set (Fin 3)).ncard := by
+  norm_num [Set.ncard_singleton]

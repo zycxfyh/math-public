@@ -1,0 +1,4 @@
+import FCLovaszMultipartiteSharp
+open FCLovaszMultipartite
+example : MultipartiteGood 3 5 :=
+  (multipartite_good_iff 3 5 (by decide)).mpr (by decide +kernel)

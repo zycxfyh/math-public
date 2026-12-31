@@ -137,6 +137,8 @@ the split case in radical dimension three. Nonsplit rings, larger radical
 dimensions and equivalence allowing ring automorphisms lie outside the
 statement. No priority claim is made.
 
+The [arbitrary-field version 0.2](v0.2/VERSION.md), [ten-page PDF](v0.2/paper.pdf), [AMS LaTeX](v0.2/paper.tex), and [artifact notes](v0.2/ARTIFACT.md) present the completed fixed-ring classification above. The earlier binary edition remains unchanged.
+
 The [original binary proof](../../lean/p029-imm-split3/SplitThreeOriginalFinal.lean)
 and its technical preprint remain available. At $q=2$ the middle two
 counts split as $42+28$ and $7+28$.

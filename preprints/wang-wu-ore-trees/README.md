@@ -34,6 +34,8 @@ not a proof of the concrete constructor's runtime or its per-round cost.
 - Zackary Loevseth, [proof of the prescribed odd-degree result](https://hexagonmath.org/pdf/2612.09657v1),
   and [pinned upstream Lean development](https://github.com/ZackaryLoevseth/prescribed-odd-vertices-lean/tree/f22bd4e2e50ad8d8960b8489687caab82c13e7f5).
 
+- [Nogueira, immutable independent proof and Lean development](https://github.com/nogueira6767/math-results/tree/1486a03d1014fad443e2b2b5ce4e659cd2a65e0d/odd-degree-spanning-trees), contemporary existence proof. The original unchanged source and a separate exact-statement import were independently verified at its own pinned Lean 4.37.1 and Mathlib version. This does not establish the written two-root lemma or compare the distinct legal routes and rebuilding operations.
+
 ## Formal proof
 
 [Proof entry](../../lean/wang-wu-ore-trees/MathResearch.lean),
@@ -45,3 +47,7 @@ Lean 4.37.0-rc1, source version 2026-12-28.
 ## Technical note v0.1
 
 [PDF](v0.1/paper.pdf), [AMS source](v0.1/paper.tex), [artifact](v0.1/ARTIFACT.md). Alternative argument for already solved Wang-Wu Question 4.2 and finite lawful route bound; conditional charged work only, not a general executable quadratic runtime proof, novel solution, or priority claim. Actual 6-page managed-cloud seal, not a newly claimed research manuscript or new proof.
+
+## Technical note v0.2
+
+[PDF (7 pages)](v0.2/paper.pdf), [AMS source](v0.2/paper.tex), [version](v0.2/VERSION.md), [artifact](v0.2/ARTIFACT.md). This revision adds contemporary attribution and the independent reproduction record, without changing our proof, route theorem, or conditional work bound. The original v0.1 and its archive remain unchanged.

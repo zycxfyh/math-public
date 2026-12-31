@@ -145,10 +145,10 @@ sources = ["2612.40528v1"]
 
 [p029-imm-split3]
 zh = "分裂环上的忠实像乘模"
-summary = "The classification over a fixed split ring with a three-dimensional square-zero radical gives 107 classes over the two-element field."
-summary_zh = "对根基为三维平方零理想的固定分裂环，分类在二元域上给出 107 个同构类。"
-limit = "The PDF treats the binary case. Later Lean sources cover arbitrary fields with the ring fixed, without quotienting by ring automorphisms."
-limit_zh = "PDF 讨论二元域。后续 Lean 源码涵盖任意域，固定底环，不对环自同构取商。"
+summary = "Over any field, the fixed split ring with a three-dimensional square-zero radical admits an explicit classification. Over the two-element field there are 107 classes."
+summary_zh = "对根基为三维平方零理想的固定分裂环，给出任意域上的显式分类；二元域上有 107 个同构类。"
+limit = "Version 0.2 covers arbitrary fields with the ring fixed, without quotienting by ring automorphisms. The earlier binary edition remains archived."
+limit_zh = "v0.2 覆盖任意域，固定底环，不对环自同构取商；保留早期二元域版本。"
 lead = "P029.ArbitraryField.classification"
 sources = ["2612.40528v1"]
 

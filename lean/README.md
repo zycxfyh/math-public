@@ -58,8 +58,9 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`fc-sullivan-mixed-cycle-local`](fc-sullivan-mixed-cycle-local/) | 4.35.0 | [Capped Sullivan feedback bound for finite digraphs](../lean/fc-sullivan-mixed-cycle-local/README.md) |
 | [`opl154-one-tail-dangerous-graph`](opl154-one-tail-dangerous-graph/) | 4.35.0 | [A dangerous acyclic one-tail reference graph](../lean/opl154-one-tail-dangerous-graph/README.md) |
 | [`opl163-qfano-spread-partial`](opl163-qfano-spread-partial/) | 4.35.0 | [Complete sorted coordinate-spread spectrum for q-Fano local constraints](../lean/opl163-qfano-spread-partial/README.md) |
-| [`fc-st-four-hub-local`](fc-st-four-hub-local/) | 4.35.0 | [Revised ST conjecture with at most four attached vertices](../lean/fc-st-four-hub-local/README.md) |
-| [`iar-cover-19-4-3-critical-profile`](iar-cover-19-4-3-critical-profile/) | 4.35.0 | [Conditional incidence and repetition profile for Cover(19,4,3)](../lean/iar-cover-19-4-3-critical-profile/README.md) |
+| [`fc-st-four-hub-local`](fc-st-four-hub-local/) | 4.35.0 | [Revised ST bounded four hubs and conditional native hub detour](../lean/fc-st-four-hub-local/README.md) |
+| [`iar-cover-19-4-3-critical-profile`](iar-cover-19-4-3-critical-profile/) | 4.35.0 | [Conditional incidence, matchings and exact 42 low triangles for Cover(19,4,3)](../lean/iar-cover-19-4-3-critical-profile/README.md) |
+| [`opl144-native-finite-bit-code-certificates`](opl144-native-finite-bit-code-certificates/) | 4.38.0-rc2 | [Native quotient-field and rank-minimum certificates for a q-matroid direct-sum subproblem](../lean/opl144-native-finite-bit-code-certificates/README.md) |
 | [`nci-height3`](nci-height3/) | 4.38.0-rc2 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`nci-height4`](nci-height4/) | 4.35.0 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`zelinsky-nine-prime`](zelinsky-nine-prime/) | 4.35.0 | [Zelinsky’s nine-prime cases](../preprints/zelinsky-nine-prime/README.md) |
@@ -204,17 +205,23 @@ Exact 35 XOR lines and all 56 spreads of the given sorted coordinate-mask model;
 
 [`OPL163.search_eq`](../lean/opl163-qfano-spread-partial/OPL163SpreadData.lean#L183)
 
-### [Revised ST conjecture with at most four attached vertices](../lean/fc-st-four-hub-local/README.md)
+### [Revised ST bounded four hubs and conditional native hub detour](../lean/fc-st-four-hub-local/README.md)
 
-For a finite simple graph and the specified path support disjoint from a set T of cardinality at most four, each path vertex has a T neighbour and each T vertex has at least three distinct path neighbours; a longer same-endpoint native simple path exists. Separate tagged rotations and conditional finite parity/second-closing lemmas are recorded. Not unrestricted revised ST, not a general parity-driven attachment detour or a new refutation of the old conjecture.
+Earlier at-most-four attached-vertex result retains its exact scope. For supplied finite degree-two direct-cycle state, symmetric loopless actual legs, protected seam, parity conditions and injective embedding, exact labelled nonclosing involution and finite closing parity yield a second closure with a hub; expanding and removing the seam yields a longer same-endpoint simple graph path containing all original vertices and at least one hub. Not a proof that the needed direct-cycle state and parity subgraph arise from an arbitrary original path; not unrestricted revised ST.
 
-[`IndependentFCSTFourFresh.literal_local`](../lean/fc-st-four-hub-local/IndependentFCSTFourFresh.lean#L6)
+[`IndependentSTHubFresh.literal_parity_detour`](../lean/fc-st-four-hub-local/IndependentSTHubFresh.lean#L14)
 
-### [Conditional incidence and repetition profile for Cover(19,4,3)](../lean/iar-cover-19-4-3-critical-profile/README.md)
+### [Conditional incidence, matchings and exact 42 low triangles for Cover(19,4,3)](../lean/iar-cover-19-4-3-critical-profile/README.md)
 
-Hypothetical 257 four-block triple cover on 19 points necessarily has two degree-55 and seventeen degree-54 vertices, a unique exceptional pair of multiplicity 12, other pairs 9, exactly 59 repeated triples, no duplicate blocks, seven exceptional and ten gap vertices with two disjoint unique-partner matchings. Necessary conditional profile only; neither existence nor nonexistence of a 257-block cover, no optimality or triangle-decomposition claim.
+A hypothetical 257 four-block triple cover on 19 points has the earlier exact critical degree/pair profile and two gap matchings; the residual low graph is decomposed into repeated low triangles with unique completion per edge, and exactly 42 increasing repeated-twice low triples. Necessary conditions only, not a 257-block construction, impossibility or optimum.
 
-[`IARCover1943.critical_matchings`](../lean/iar-cover-19-4-3-critical-profile/IARCover1943Matchings.lean#L151)
+[`IndependentCover1943LowCountFresh.literal_42`](../lean/iar-cover-19-4-3-critical-profile/IndependentCover1943LowCountFresh.lean#L5)
+
+### [Native quotient-field and rank-minimum certificates for a q-matroid direct-sum subproblem](../lean/opl144-native-finite-bit-code-certificates/README.md)
+
+Exact degree11 and13 bit-code computations, native polynomial and AdjoinRoot quotient field bridges, two dimension-four F2 subspaces with injective nonzero multiplication, and the literal Ceria–Jurrius direct-sum rank minimum for all specified submodules W and X: under CrossInjective the minimum agrees with K-span rank. No matrix basis GY^T transport, degree9/global minimum claim or general q-matroid representability theorem.
+
+[`OPL144.native13_rank_min`](../lean/opl144-native-finite-bit-code-certificates/OPL144RankAudit.lean#L20)
 
 ### [Erdős 396 prime-power carry and factorial-window demands](../lean/fc-erdos396-prime-power-factorial-window/README.md)
 

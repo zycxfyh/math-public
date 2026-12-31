@@ -110,4 +110,6 @@ extended eleven-module build order.
 
 ## Technical preprint
 
+[Version 0.2 (metadata revision)](v0.2/VERSION.md) -- [five-page PDF](v0.2/paper.pdf), [AMS LaTeX](v0.2/paper.tex), [references](v0.2/references.bib), [formal artifact](v0.2/ARTIFACT.md). Author: Zihan Xi, [ORCID 0009-0003-3563-9867](https://orcid.org/0009-0003-3563-9867). Mathematical content and proof are unchanged.
+
 [Version 0.1, 28 December 2026](v0.1/VERSION.md) -- [five-page PDF](v0.1/paper.pdf), [AMS LaTeX](v0.1/paper.tex), [alternate Typst](v0.1/paper.typ), [references](v0.1/references.bib).

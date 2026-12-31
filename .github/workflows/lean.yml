@@ -39,7 +39,7 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PROOF_GROUP: ${{ inputs.group }}
-        run: /usr/bin/python3 -B ci/catalog.py
+        run: /usr/bin/python3 -B ci/plan.py
 
   replay:
     needs: plan
@@ -61,9 +61,9 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/lean-build.zip
-          key: proof-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.group }}-${{ github.sha }}
+          key: proof-v2-${{ runner.os }}-${{ runner.arch }}-${{ matrix.group }}-${{ github.sha }}
           restore-keys: |
-            proof-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.group }}-
+            proof-v2-${{ runner.os }}-${{ runner.arch }}-${{ matrix.group }}-
       - name: Build changed modules, audit axioms and replay the proof export
         env:
           HOST_KIND: ${{ runner.environment }}
@@ -76,4 +76,4 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/lean-build.zip
-          key: proof-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.group }}-${{ github.sha }}
+          key: proof-v2-${{ runner.os }}-${{ runner.arch }}-${{ matrix.group }}-${{ github.sha }}

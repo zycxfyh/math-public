@@ -7,8 +7,9 @@ from unittest import TestCase
 from unittest.mock import patch
 import subprocess
 
-from catalog import Group, NCI3, NCI4, catalog, is_manifest, select
-from replay import audit, consumer, dependencies, run_lean, verify_report
+from catalog import Group, NCI3, NCI4, catalog, is_manifest
+from plan import select
+from replay import audit, consumer, dependencies, run_lean, verify_report, navigation_imports
 from toolchain import standalone_version, version
 
 
@@ -125,7 +126,7 @@ class Selection(TestCase):
         self.assertEqual(group.files["PreimageChecks.HLOrbitGridAudit"].parent.name, name)
         self.assertNotIn("PreimageChecks.HLOrbitGridAudit", group.owners.values())
         self.assertIn("HLOrbitGridAudit", group.owners.values())
-        graph, _ = dependencies(group.files)
+        graph, _ = dependencies(group.files, header=navigation_imports)
         self.assertFalse(any("HLOrbitGridAudit" in deps for deps in graph.values()))
         self.assertIn("HLHalfForwardCode", graph["HLHalfReverseCode"])
         self.assertIn("HLOrbitGridOriginal", graph["HLHalfReverseTwo"])
@@ -146,12 +147,12 @@ class Selection(TestCase):
         with TemporaryDirectory() as d:
             root = Path(d)
             a, b = root / "A.lean", root / "B.lean"
-            a.write_text("import B\npublic import Mathlib.Data.Set.Basic\n")
+            a.write_text("module\nimport B\npublic import Mathlib.Data.Set.Basic\n")
             b.write_text("import Init\n")
-            self.assertEqual(dependencies({"A": a, "B": b}),
+            self.assertEqual(dependencies({"A": a, "B": b}, header=navigation_imports),
                              ({"A": ["B"], "B": []}, {"Mathlib.Data.Set.Basic"}))
             with self.assertRaises(ValueError):
-                dependencies({"A": a})
+                dependencies({"A": a}, header=navigation_imports)
 
 
 class Checks(TestCase):

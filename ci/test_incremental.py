@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from zipfile import ZipFile
 
-from catalog import CATALOGUE, result_delta, select
+from plan import CATALOGUE, result_delta, select
 from incremental import environment, fingerprints, member, remaining, restore, save
 
 

@@ -15,6 +15,7 @@ BUILTINS = {"Init", "Std", "Lean", "Lake", "Mathlib", "Batteries", "Aesop", "Qq"
 def sources(data, files):
     """Join CI module identities to the exact source bytes, and split text into lazy chunks."""
     groups = proofs.catalog()
+    proofs.validate_foreign(groups)
     projects = {g["id"]: (f["id"], g["lean"]) for f in data["families"] for g in f["groups"]}
     decls = defaultdict(list)
     for family in data["families"]:
@@ -38,9 +39,7 @@ def sources(data, files):
         direct, lines, external = [], [], []
         locations = import_locations(text)
         for imp in sorted(locations):
-            key = group, imp
-            if group == proofs.NCI4 and (proofs.NCI3, imp) in ids:
-                key = proofs.NCI3, imp
+            key = proofs.resolve_owner(groups, group, imp), imp
             if key in ids:
                 direct.append(ids[key])
                 lines.append(locations[imp])

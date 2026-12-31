@@ -15,9 +15,13 @@ The current catalogue contains **56 research families, 22 distinct research manu
 - Consult the [Lean proof groups](lean/README.md) and [formalization catalogue](lean/formalization.yaml) for declarations, toolchains and axiom boundaries.
 - Follow [version history](history.md) and the [research catalogue](https://zycxfyh.github.io/math-public/).
 
+## Contributions
+
+Zihan Xi initiated and directed the research program, established its formal-verification methodology, prioritized research problems, coordinated agent-based investigations, and managed dissemination. ChatGPT agents contributed to literature research, mathematical exploration, proof construction, Lean formalization, computational verification, and manuscript preparation.
+
 ## Verification
 
-Zihan Xi maintains this collection. ChatGPT contributed to mathematical research, proof development, checking and manuscript preparation. Original sources and prior results are credited by family. Lean acceptance applies to specific statements, hypotheses and pins, not to every original problem or an unrecorded fresh replay or independent human review. See the [replay guide](ci/README.md).
+Original sources and prior results are credited by family. Lean acceptance applies to specific statements, hypotheses and pins, not to every original problem or an unrecorded fresh replay or independent human review. See the [replay guide](ci/README.md).
 
 ## Citation and rights
 

@@ -1,0 +1,86 @@
+{
+  "scope": "Explicit six-vertex four-colour tournament with no rainbow directed cycle of any length and no monochromatic source; extends to every order n at least six. Refutes the second arbitrary-colour question, not the three-colour Sands–Sauer–Woodrow conjecture; no priority, minimality or upstream acceptance.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "native_scopes": [
+    {
+      "source_archive_sha256": "5340d7c4696e448b6f76a544e0eb32b195eb53f247805094ce647d61811bb8e6",
+      "full_archive_sha256": "08d62178215f68d1af941503e9e089f8e043985d23f731b5617c14d20c86f1d2",
+      "original_receipt_sha256": "42b23d84df638cf6420922599b169926dc10e1bda369f7dcbdca9ee751a09bee",
+      "accepted_module_count": 6,
+      "unique_audit_count": 21,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "279ef9d3c884192b7722f832b6606b660bee7276d9348f6cc579508704b5ab83",
+        "log_sha256": "c59a4401079c3ca506bcac919b3bfbb29c9be119348062d07392a8658a8c9b98"
+      }
+    },
+    {
+      "source_archive_sha256": "98d057c1add13705763dfa055e18410d174d291c92d3f1acf518d1b39595596a",
+      "full_archive_sha256": "3e4351c5d0dc78dfe70434f90cefd916f6f757e6ca6db6373514dc048dbc2b65",
+      "original_receipt_sha256": "7e9c519c6248f31cebb13ab877fa38dc58ed2a9c47b673a09936f263d4735541",
+      "accepted_module_count": 2,
+      "unique_audit_count": 17,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "96b58f8b214d6187f8a12573a0217aeeb81355083fa2a3fcd1973dab794416e9",
+        "log_sha256": "820eb2a6fb3f7ae1b2b32a197c257bf37dfe157e7481807ea33016591cf1f1c5"
+      }
+    }
+  ],
+  "unique_catalogued_declarations": 38,
+  "accepted_module_count": 8,
+  "accepted_sources": [
+    {
+      "module": "FCDeVosAudit",
+      "source_sha256": "e703fc8bc9299cba7de1a7fc54f98504a17596d651dd935764608fed187dd2d2",
+      "bytes": 1249
+    },
+    {
+      "module": "FCDeVosCycles",
+      "source_sha256": "f5267bf877ef8867df9dd049e517df62a26f49ee6305327e97f87cb42a83cfcf",
+      "bytes": 1588
+    },
+    {
+      "module": "FCDeVosDefinitions",
+      "source_sha256": "b63f6e7193a90bee7fab66032d4d7c1b9eb9f8af28d6604c67856f49a994157c",
+      "bytes": 2366
+    },
+    {
+      "module": "FCDeVosOriginal",
+      "source_sha256": "2914e8be6cea75103985e7d217b075acb0cae0c18b1b742afe698a2feed070f4",
+      "bytes": 1119
+    },
+    {
+      "module": "FCDeVosReach",
+      "source_sha256": "8206274e6f242341ca8442e9d5aec7a63ffa1859ab3bd82e5c5f86105a2978a6",
+      "bytes": 1555
+    },
+    {
+      "module": "FCDeVosSinkChain",
+      "source_sha256": "c11e00415d67e4327dd36081aa8002068534812718dba9ba31c416a163d6389b",
+      "bytes": 6284
+    },
+    {
+      "module": "FCDeVosSinkChainAudit",
+      "source_sha256": "35ca7cd4f997e3c173bad28a4a9aa1c2899298a98784369056a659737f4967cf",
+      "bytes": 1634
+    },
+    {
+      "module": "IndependentFCDeVosFresh",
+      "source_sha256": "1a2f041d0c7d88858703b078a72c22f133dcce39e0fe78fde266a0f7afe946b9",
+      "bytes": 1696
+    }
+  ],
+  "terminal_declarations": [
+    "FCDeVos.refute_original_question"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded",
+  "public_clean_replay": "separately qualified",
+  "prior_provenance": {}
+}

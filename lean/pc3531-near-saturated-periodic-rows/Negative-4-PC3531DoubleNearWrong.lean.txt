@@ -1,0 +1,6 @@
+import PC3531DoubleNearCount
+open PC3531
+-- Both positive vertical signs cannot have M−2=0 winding at M=2.
+example : rowDataOK 0 ((fun _ : Fin 2 => (0:Fin 2)),fun _ => true) := by
+  unfold rowDataOK
+  decide

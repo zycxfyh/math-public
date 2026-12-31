@@ -1,5 +1,5 @@
 {
-  "scope": "Supplied saturated and near-saturated finite winding lifts: exact row defect, pair compatibility and labelled cyclic table equivalence/count with factor 3, plus all-column integer winds. Given hypotheses and guards only; no full torus lift, trace formula, double saturation or infinite Gibbs classification.",
+  "scope": "Supplied saturated and near-saturated finite winding lifts; exact row defect, pair compatibility, cyclic table count, column winding and guarded labelled double-near count 3 M choose(L+M-1,M). Given hypotheses and guards, not unrestricted finite torus or infinite Gibbs classification.",
   "pin": {
     "lean": "4.38.0-rc2",
     "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
@@ -41,10 +41,22 @@
         "source_sha256": "d9b9b350bc05ca8da2714cc7e881c2832efb8a04758f46f3f4d3996a378503ac",
         "log_sha256": "61dd465a4e2e961aebfaee20a5327b31bae717daa9c751415983dc0e3ff80184"
       }
+    },
+    {
+      "source_archive_sha256": "6ba752de7ca9013cfbf0cc43ccd749c97abd98ba879931bcaef9378b93569226",
+      "full_archive_sha256": "e66f87d5153ece51415bc44e2e80abbf54bf307b9c6a2f4909554b33efd6e07a",
+      "original_receipt_sha256": "fb2aa8dfb3df0da27b5f69fd8d594ab3029cb898254708bf838de6d392083edf",
+      "accepted_module_count": 4,
+      "unique_audit_count": 6,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "cd9eec8af2013a8d69fd41c990e55cb8ee00dbe002a59f79f87214b09c1758f3",
+        "log_sha256": "f9d76a4d5dc00b80dfc6e975f29d1f65f844cd44e7d923b0d56db6f36c2659c8"
+      }
     }
   ],
-  "unique_catalogued_declarations": 30,
-  "accepted_module_count": 10,
+  "unique_catalogued_declarations": 36,
+  "accepted_module_count": 14,
   "accepted_sources": [
     {
       "module": "PC3531AxisSaturation",
@@ -95,14 +107,35 @@
       "module": "PC3531RowPairAudit",
       "source_sha256": "9698efd488cf8229930eba5193876a2f821af0d40962df93ff895460d7a9b771",
       "bytes": 471
+    },
+    {
+      "module": "PC3531DoubleNearAudit",
+      "source_sha256": "e5502a3e2392f7fe638a3bcf02da21a22397c265dcb457594b4bf2587fc8ddf0",
+      "bytes": 519
+    },
+    {
+      "module": "PC3531DoubleNearCount",
+      "source_sha256": "1d3b9516bb1a153cd97180fde0e94b7663a6d5aa8ed0805c016f3c86ba844d72",
+      "bytes": 4800
+    },
+    {
+      "module": "PC3531DoubleNearCut",
+      "source_sha256": "1a5c3299cb7c5455716768c9571728cf1d33c47e600fe02837cc840c01cdee15",
+      "bytes": 4347
+    },
+    {
+      "module": "PC3531DoubleNearEquiv",
+      "source_sha256": "9c527fd4e498347e26dd7a938ff54bfb963e6d8090377f042fba78f182afcb7b",
+      "bytes": 4357
     }
   ],
   "terminal_declarations": [
-    "PC3531.cyclic_table_count"
+    "PC3531.cyclic_table_count",
+    "PC3531.doubleNear_table_closed_count"
   ],
   "all_axioms_standard_three_or_subset": true,
   "sorry_count": 0,
   "independent_actual_review": "recorded",
-  "public_clean_replay": "pending",
+  "public_clean_replay": "historical original replay qualified; new scope separately qualified",
   "prior_provenance": {}
 }

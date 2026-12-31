@@ -1,0 +1,5 @@
+import OPL168WidthTwo
+import Mathlib.Tactic.NormNum
+open OPL168
+example : SignEq (orient (0,0) (1,1) (2,4))
+    (orient (0,0) (1,1) (2,2)) := by norm_num [SignEq,orient]

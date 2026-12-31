@@ -50,6 +50,9 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`iar-petersen-rs`](iar-petersen-rs/) | 4.38.0-rc2 | [Petersen is not recognizable by ordinary adjacency spectrum](../lean/iar-petersen-rs/README.md) |
 | [`iar-mols22-fixed-qdm`](iar-mols22-fixed-qdm/) | 4.38.0-rc2 | [Fixed Rosin QDM seventh-column obstruction](../lean/iar-mols22-fixed-qdm/README.md) |
 | [`opl362-geodetic-clique-separator`](opl362-geodetic-clique-separator/) | 4.38.0-rc2 | [Geodetic graph clique separator implications](../lean/opl362-geodetic-clique-separator/README.md) |
+| [`fc-devos-rainbow-cycle-counterexample`](fc-devos-rainbow-cycle-counterexample/) | 4.35.0 | [Arbitrary-colour monochromatic reachability versus rainbow cycles](../lean/fc-devos-rainbow-cycle-counterexample/README.md) |
+| [`opl168-ideal-width-integer-certificates`](opl168-ideal-width-integer-certificates/) | 4.35.0 | [Conditional integer certificates and width-two compression for tree-drawing questions](../lean/opl168-ideal-width-integer-certificates/README.md) |
+| [`iar-chung-matrix-free-conditional-template`](iar-chung-matrix-free-conditional-template/) | 4.35.0 | [Matrix-free conditional one-edge extension obstruction](../lean/iar-chung-matrix-free-conditional-template/README.md) |
 | [`nci-height3`](nci-height3/) | 4.38.0-rc2 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`nci-height4`](nci-height4/) | 4.35.0 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`zelinsky-nine-prime`](zelinsky-nine-prime/) | 4.35.0 | [Zelinsky’s nine-prime cases](../preprints/zelinsky-nine-prime/README.md) |
@@ -64,6 +67,8 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p036-rank5-squarezero/q0-native-435`](p036-rank5-squarezero/q0-native-435/) | 4.35.0 | [Monogenic rank-five square-zero ideal subclass](../preprints/p036-rank5-squarezero/README.md) |
 | [`p037-projective-orbit-termination`](p037-projective-orbit-termination/) | 4.38.0-rc2 | [Projective orbit termination in the F15 algebra](../lean/p037-projective-orbit-termination/README.md) |
 | [`p042-sl23-diameter`](p042-sl23-diameter/) | 4.35.0 | [Exact symmetric generating diameter of SL(2,F3)](../lean/p042-sl23-diameter/README.md) |
+| [`opg-complex-product-sharp-half`](opg-complex-product-sharp-half/) | 4.35.0 | [Sharp complex product–mean inequality and equality cases](../lean/opg-complex-product-sharp-half/README.md) |
+| [`pc691-finite-outer-billiard-repeat`](pc691-finite-outer-billiard-repeat/) | 4.38.0-rc2 | [Finite supported repetition and kite itinerary bounds](../lean/pc691-finite-outer-billiard-repeat/README.md) |
 | [`p105-aou-regularity`](p105-aou-regularity/) | 4.35.0 | [Standard Archimedean order unitization and KB regularity](../lean/p105-aou-regularity/README.md) |
 | [`first-nonzero-half-code`](first-nonzero-half-code/) | 4.35.0 | [First-nonzero half coding of integer row pairs](../preprints/first-nonzero-half-code/README.md) |
 | [`p064-exact-cover4`](p064-exact-cover4/) | 4.38.0-rc2 | [Exact covers of the real four-cube](../preprints/p064-exact-cover4/README.md) |
@@ -72,6 +77,8 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p020-matchcount`](p020-matchcount/) | 4.38.0-rc2 | [Matching-count comparison depths](../preprints/p020-matchcount/README.md) |
 | [`p113-indexed-subword-spectra`](p113-indexed-subword-spectra/) | 4.35.0 | [Indexed subword spectra and original term symmetry](../lean/p113-indexed-subword-spectra/README.md) |
 | [`p112-adaptive-linear-range-parity`](p112-adaptive-linear-range-parity/) | 4.38.0-rc2 | [Finite adaptive linear range parity](../lean/p112-adaptive-linear-range-parity/README.md) |
+| [`iar-cerny13-simple-idempotent`](iar-cerny13-simple-idempotent/) | 4.35.0 | [Exact reset threshold in a 13-state circular one-point idempotent subfamily](../lean/iar-cerny13-simple-idempotent/README.md) |
+| [`fc-suffix-prefix-length2-exact`](fc-suffix-prefix-length2-exact/) | 4.35.0 | [Exact finite suffix–prefix avoiding profile at word length two](../lean/fc-suffix-prefix-length2-exact/README.md) |
 | [`pc3531-near-saturated-periodic-rows`](pc3531-near-saturated-periodic-rows/) | 4.38.0-rc2 | [Finite periodic color rows and labelled cyclic tables](../lean/pc3531-near-saturated-periodic-rows/README.md) |
 | [`hughes-normal65-onset`](hughes-normal65-onset/) | 4.35.0 | [Normal (6,5) finite-deck onset](../preprints/hughes-normal65-onset/README.md) |
 | [`p077-pfree-without-integers`](p077-pfree-without-integers/) | 4.38.0-rc2 | [Literal P-free comparison without integers](../preprints/p077-pfree-without-integers/README.md) |
@@ -139,6 +146,24 @@ Native geodetic graphs: two separated multi-attached exterior regions impossible
 
 [`GeodeticClique.no_clique_separator_of_delete_vertex_preconnected`](../lean/opl362-geodetic-clique-separator/OPL362NoCliqueSeparator.lean#L97)
 
+### [Arbitrary-colour monochromatic reachability versus rainbow cycles](../lean/fc-devos-rainbow-cycle-counterexample/README.md)
+
+Explicit six-vertex four-colour tournament with no rainbow directed cycle of any length and no monochromatic source; extends to every order n at least six. Refutes the second arbitrary-colour question, not the three-colour Sands–Sauer–Woodrow conjecture; no priority, minimality or upstream acceptance.
+
+[`FCDeVos.refute_original_question`](../lean/fc-devos-rainbow-cycle-counterexample/FCDeVosOriginal.lean#L23)
+
+### [Conditional integer certificates and width-two compression for tree-drawing questions](../lean/opl168-ideal-width-integer-certificates/README.md)
+
+Finite rational active-system separation, original nonsingular row selection, signed integer scaling and factorial coordinate bounds; fixed at most two columns rank compression preserving order, orientation and point-on-closed-segment membership. Conditional algebraic and width-two geometry statements only; not arbitrary segment intersection, full tree drawing, general width, NP membership or hardness.
+
+[`OPL168.bounded_sign_system`](../lean/opl168-ideal-width-integer-certificates/OPL168BoundedSystem.lean#L21)
+
+### [Matrix-free conditional one-edge extension obstruction](../lean/iar-chung-matrix-free-conditional-template/README.md)
+
+An arbitrary Fin50 reference satisfying explicit arms, satellite-pair and bridge premises cannot have a symmetric monochromatic-triangle-free Fin51 extension differing by at most one unordered old edge. Conditional only; no existence of reference, fixed seed data, global Ramsey bound or IAR score.
+
+[`IARChung50.Template.no_one_edit_of_reference`](../lean/iar-chung-matrix-free-conditional-template/ChungTemplate.lean#L176)
+
 ### [Radical-matrix exactness and signed-word convolution](../lean/p032-radical-matrix-signed-words/README.md)
 
 Exact adjacent radical matrix ranks and strict-factor dimension filter, explicit split complexes and augmentation, integral signed word and Dynkin convolution identities. Only exact finite matrix models and word coefficient tests; no complete A-infinity/strict Koszul/PBW/Hopf/DGA or rational counterexample.
@@ -156,6 +181,18 @@ Original F15 projective orbit over any field, nonzero parameters: termination if
 Over inverse-closed generating sets of the 24-element group SL(2, F₃), the largest word diameter is four. The result is for this fixed group. It gives an extremal example without classifying all maximizers.
 
 [`SL23Research.worst_symmetric_diameter_exact`](../lean/p042-sl23-diameter/P042SL23Terminal.lean#L98)
+
+### [Sharp complex product–mean inequality and equality cases](../lean/opg-complex-product-sharp-half/README.md)
+
+Best constant 1/2 for every positive finite length uniformly on the complex unit disk, least constant also individually for every n at least two; n=1 all real constants, n=2 exact identity, n at least three equality only for constant tuples. Original existence already solved; prior local quadratic observation credited. No first-discovery claim or unproved cosine characterization.
+
+[`OPGComplexProduct.exact_sharp_constant`](../lean/opg-complex-product-sharp-half/OPGComplexProductOriginal.lean#L59)
+
+### [Finite supported repetition and kite itinerary bounds](../lean/pc691-finite-outer-billiard-repeat/README.md)
+
+Finite fixed supported word repetition endpoint equivalences and nonstrict mass bound, including exact kite repetition for all real 0<A<1. Not infinite unboundedness or the almost-everywhere conjecture; known irrational kite results credited.
+
+[`PC691.kite_repetition_exact`](../lean/pc691-finite-outer-billiard-repeat/PC691KiteRepeat.lean#L54)
 
 ### [Standard Archimedean order unitization and KB regularity](../lean/p105-aou-regularity/README.md)
 
@@ -187,11 +224,23 @@ Finite deterministic adaptive linear-read transcript ambiguity bound and literal
 
 [`RangeParityLinear.uniform_ambiguous_bound`](../lean/p112-adaptive-linear-range-parity/RangeParityAmbiguityBridge.lean#L34)
 
+### [Exact reset threshold in a 13-state circular one-point idempotent subfamily](../lean/iar-cerny13-simple-idempotent/README.md)
+
+For ZMod13 with a(q)=q+1 and b changing only 0 to d, nonzero d has shortest reset word length 12+11(13-d.val); d=0 is nonsynchronizing. Specific family only; general binary 13-state conjecture remains open and no IAR submission or priority.
+
+[`IARCerny13Simple.exact_reset_threshold`](../lean/iar-cerny13-simple-idempotent/IARCerny13SimpleTerminal.lean#L24)
+
+### [Exact finite suffix–prefix avoiding profile at word length two](../lean/fc-suffix-prefix-length2-exact/README.md)
+
+For every finite alphabet size q, length-two avoiding families with sizes a,b exist exactly when an integer x satisfies the stated finite inequalities, including the full-word overlap. Exact finite length-two profile only; general original solved by Zakharov, no first-discovery or general-length claim.
+
+[`FCSuffixPrefixTwo.exact_pair_profile`](../lean/fc-suffix-prefix-length2-exact/FCSuffixPrefixTwoAttainment.lean#L105)
+
 ### [Finite periodic color rows and labelled cyclic tables](../lean/pc3531-near-saturated-periodic-rows/README.md)
 
-Supplied saturated and near-saturated finite winding lifts: exact row defect, pair compatibility and labelled cyclic table equivalence/count with factor 3, plus all-column integer winds. Given hypotheses and guards only; no full torus lift, trace formula, double saturation or infinite Gibbs classification.
+Supplied saturated and near-saturated finite winding lifts; exact row defect, pair compatibility, cyclic table count, column winding and guarded labelled double-near count 3 M choose(L+M-1,M). Given hypotheses and guards, not unrestricted finite torus or infinite Gibbs classification.
 
-[`PC3531.cyclic_table_count`](../lean/pc3531-near-saturated-periodic-rows/PC3531CyclicCount.lean#L79)
+[`PC3531.doubleNear_table_closed_count`](../lean/pc3531-near-saturated-periodic-rows/PC3531DoubleNearCount.lean#L107)
 
 ### [Fixed binary code whole-coset replacement obstruction](../lean/iar-binary22-fixed-coset/README.md)
 

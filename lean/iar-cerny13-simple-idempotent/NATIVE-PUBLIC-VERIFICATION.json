@@ -1,0 +1,69 @@
+{
+  "scope": "For ZMod13 with a(q)=q+1 and b changing only 0 to d, nonzero d has shortest reset word length 12+11(13-d.val); d=0 is nonsynchronizing. Specific family only; general binary 13-state conjecture remains open and no IAR submission or priority.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "native_scopes": [
+    {
+      "source_archive_sha256": "3ccdc892dc9406b4dcfee9db83fb7cf138c8d7c5bb80e1984615f117c4502eb9",
+      "full_archive_sha256": "9460679159071e9c4a335a5b06c93a10fe8b06c3e69994597c73600af9937798",
+      "original_receipt_sha256": "eba17b0d2c7c2a8a95835cc25f7f239863623ea85107b0f656399e17fc4261c8",
+      "accepted_module_count": 7,
+      "unique_audit_count": 28,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "83ae3a42ca240932619dcfba297f0d92929ac226a647188e40939c957a97f45c",
+        "log_sha256": "9dbbb55662a4a4d200ad347ee6e1eef5fe22d14deccd2d3bfa36ba7a9f5e7b00"
+      }
+    }
+  ],
+  "unique_catalogued_declarations": 28,
+  "accepted_module_count": 7,
+  "accepted_sources": [
+    {
+      "module": "IARCerny13SimpleCheck0",
+      "source_sha256": "387ac8511f115b3ad465e3709d2422618f1c954b0de3fa3aed155fd8d8b1edb3",
+      "bytes": 259
+    },
+    {
+      "module": "IARCerny13SimpleCheck1",
+      "source_sha256": "e95b82adf9c9ea347e7774c5f370691ad865b9586dc2442b4a751a6d72d6137a",
+      "bytes": 259
+    },
+    {
+      "module": "IARCerny13SimpleCheck2",
+      "source_sha256": "1d62e417de6677bf950289c64b603263516888bfce71cee242a8545923878edc",
+      "bytes": 259
+    },
+    {
+      "module": "IARCerny13SimpleCheck3",
+      "source_sha256": "7941d14942d76446460fff93a2c71e576045db4fd626b7b02eaf356747a14ac5",
+      "bytes": 265
+    },
+    {
+      "module": "IARCerny13SimpleCore",
+      "source_sha256": "a640d54d184dd7d053cf69cfc75ed4ac77a52b3ddf6ed1d1461957f0439b36b1",
+      "bytes": 4762
+    },
+    {
+      "module": "IARCerny13SimpleTerminal",
+      "source_sha256": "5f8ed0724add80435a9115d162070c13e335145bc44f943ccbf5df26d6f37df7",
+      "bytes": 2026
+    },
+    {
+      "module": "IndependentIARCerny13SimpleFresh",
+      "source_sha256": "aeefeabf4153e3ac468de99565cd00f7e438c92cf3779686b443f70101cb5c96",
+      "bytes": 1441
+    }
+  ],
+  "terminal_declarations": [
+    "IARCerny13Simple.exact_reset_threshold"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded",
+  "public_clean_replay": "separately qualified",
+  "prior_provenance": {}
+}

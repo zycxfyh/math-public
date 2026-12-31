@@ -1,0 +1,7 @@
+import OPGComplexProductOriginal
+open scoped BigOperators
+open OPGComplexProduct
+example : ‖(∏ i, witness i) - (finMean witness)^2‖ ≤
+    (1/3 : ℝ) * (∑ i, ‖witness i-finMean witness‖^2) := by
+  rw [witness_error, witness_variance]
+  norm_num

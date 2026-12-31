@@ -1,0 +1,6 @@
+/- Deliberately false: the second proposed top/bottom block at X=3,Y=-2. -/
+import PC691KiteRepeat
+open PC691
+example {A : ℝ} (hA : 0<A) (hA1 : A<1) : kitePair A 3 (-2) := by
+  rw [kitePair_iff hA hA1]
+  constructor <;> linarith

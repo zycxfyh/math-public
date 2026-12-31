@@ -1,0 +1,6 @@
+import FCSuffixPrefixTwoOriginal
+open FCSuffixPrefixTwo
+-- Actual false finite cardinality condition for two families of size 2 over q=2.
+example : ∃ x : Fin 3, Fits 2 2 x.val ∧ 2 ≤ capacity 2 2 x.val := by
+  unfold Fits capacity
+  decide +kernel

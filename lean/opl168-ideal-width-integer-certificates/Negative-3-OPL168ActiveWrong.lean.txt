@@ -1,0 +1,4 @@
+import OPL168ActiveMax
+import Mathlib.Tactic.NormNum
+-- Constant slack + increasing direction cannot hit at t=2.
+example : (1:ℚ) + 2 * 1 = 0 := by norm_num

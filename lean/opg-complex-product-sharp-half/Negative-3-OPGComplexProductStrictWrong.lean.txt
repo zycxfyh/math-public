@@ -1,0 +1,10 @@
+import OPGComplexProductStrictEquality
+import OPGComplexProductFixedWitness
+open scoped BigOperators
+open OPGComplexProduct
+-- A nonconstant n=3 tuple does not attain the half bound.
+example : ‖(∏ i, fixedWitness 1 (1/4) i)-(finMean (fixedWitness 1 (1/4)))^3‖ =
+    (∑ i, ‖fixedWitness 1 (1/4) i-finMean (fixedWitness 1 (1/4))‖^2)/2 := by
+  rw [fixedWitness_error 1 (1/4) (by norm_num) (by norm_num),
+    fixedWitness_variance 1 (1/4) (by norm_num)]
+  norm_num

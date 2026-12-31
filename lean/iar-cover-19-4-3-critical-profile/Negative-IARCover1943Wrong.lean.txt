@@ -1,0 +1,6 @@
+import IARCover1943Terminal
+open scoped BigOperators
+namespace WrongIARCover1943
+-- Claim that the entire point incidence budget is used by flat degree 54.
+example : (∑ _x : IARCover1943.Point, (54 : Nat)) = 1028 := by decide
+end WrongIARCover1943

@@ -1,0 +1,5 @@
+/- Genuine False if degree three is weakened to degree two for the
+   same ordered-pair sufficient criterion. Not a global ST red. -/
+import FCSTFourShortMasks
+open FCSTFour
+example : HasPair twoMask := by unfold HasPair; decide +kernel

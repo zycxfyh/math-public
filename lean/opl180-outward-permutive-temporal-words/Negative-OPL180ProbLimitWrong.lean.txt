@@ -1,0 +1,6 @@
+import OPL180ProbLimitAudit
+open Set OPL180Prob
+
+-- False endpoint claim: a literal constant trace is not eventually constant.
+example : () ∉ eventualConstant (fun (_ : Nat) (_ : Unit) => false) := by
+  simp [constant_trace_is_eventual]

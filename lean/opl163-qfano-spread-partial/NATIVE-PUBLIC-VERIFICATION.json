@@ -1,0 +1,171 @@
+{
+  "scope": "Exact 35 XOR lines and all 56 spreads of the given sorted coordinate-mask model; the good counts for increasing pairwise-disjoint triple and quadruple spreads are 2 or 7, with both witnessed. All label rows checked. No general abstract-isomorphism transfer, histogram claim, q-Fano existence or alpha bound.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "native_scopes": [
+    {
+      "native_scope": "opl163-qfano-spread-partial",
+      "source_archive_sha256": "3c09500de973e7aacbf1b01933eb3eabc887bfcaf7d5162e71dda9e4c22a7189",
+      "full_archive_sha256": "6e1c68e94431d066a2684f43e77c18b556f93782a8119de84f33fbf44ff0e25c",
+      "original_receipt_sha256": "5980eaf056a19ffb9ed3dd49a7a64f4260e3a1384cb2815e52384b82dba252da",
+      "accepted_module_count": 6,
+      "unique_audit_count": 26,
+      "negative_controls": [
+        {
+          "source": "OPL163SpreadPartialWrong.lean.txt",
+          "source_sha256": "b375716ec34a9808ef9082f66bbe4495d21ab79c27958e07e8ee88c2a303c598",
+          "status": "actual false rejected; exit1/no object; original receipt binds actual evidence"
+        }
+      ],
+      "terminal_declarations": [
+        "OPL163.search_eq",
+        "OPL163.tripleTwo",
+        "OPL163.tripleSeven",
+        "OPL163.quadrupleTwo",
+        "OPL163.quadrupleSeven"
+      ]
+    },
+    {
+      "native_scope": "opl163-qfano-spread-packed-sorted-spectrum",
+      "source_archive_sha256": "aeef5f7736a8a925fe45cefcbad065d9e8bbadd9d36ec56b7e209caaf202d6cf",
+      "full_archive_sha256": "94e0862a3663cdbb6b665f9dbd6397d652d9cb4efcae4062f74d81415a36b0e1",
+      "original_receipt_sha256": "634a103f27e6ad4e7ba8e74d8647604ccb340a041c3bf96703711119d494a11b",
+      "accepted_module_count": 15,
+      "unique_audit_count": 70,
+      "negative_controls": [
+        {
+          "source": "OPL163PackedPilotWrong.lean.txt",
+          "source_sha256": "55d5e5776904e2fb225cb4ec266c0158c778fddd6d7e67660e7bdc91199fe15a",
+          "status": "actual false rejected; exit1/no object; original receipt binds actual evidence"
+        }
+      ],
+      "terminal_declarations": [
+        "OPL163.spread_table_iff_fast",
+        "OPL163.all_labels_valid_fast",
+        "OPL163.triple_spectrum_fast",
+        "OPL163.quadruple_spectrum_fast",
+        "IndependentOPL163PackedFresh.literal_triples",
+        "IndependentOPL163PackedFresh.literal_quads"
+      ]
+    }
+  ],
+  "unique_catalogued_declarations": 96,
+  "accepted_module_count": 21,
+  "accepted_sources": [
+    {
+      "module": "IndependentOPL163PackedFresh",
+      "source_sha256": "5e8a266483028e871f3f60326c62b58e5eec84b4bedabf5ee41a57e0787e8ae1",
+      "bytes": 2979
+    },
+    {
+      "module": "OPL163PackedCheck",
+      "source_sha256": "28b67feeaf165c9827d1586c3bd5b1fe957b136694cf07a1ad74577610eb13a7",
+      "bytes": 3593
+    },
+    {
+      "module": "OPL163PackedData",
+      "source_sha256": "8ca4edb5ccf808d454aa9c5f947e51ab7b947ecd1d0286e0480367e2a80a24f8",
+      "bytes": 6709
+    },
+    {
+      "module": "OPL163PackedPilot",
+      "source_sha256": "2c1c189d5bb63680019fea5b44e31337ffd48fc7dc0db1b8b34f6372caeadd3a",
+      "bytes": 170
+    },
+    {
+      "module": "OPL163PackedPilotAudit",
+      "source_sha256": "30090da1a4384d45b082bb109e07756692622dd27f5528e65f890079e08d31a9",
+      "bytes": 361
+    },
+    {
+      "module": "OPL163PackedRows0",
+      "source_sha256": "4420eb6a22a9372f9ee6f77792bac2d8825368340637d70d5e5769e9b19a756c",
+      "bytes": 331
+    },
+    {
+      "module": "OPL163PackedRows1",
+      "source_sha256": "98846a99b19085b0b1dbb911cb6706d218e0a82e58d427ca163299cc9499b735",
+      "bytes": 331
+    },
+    {
+      "module": "OPL163PackedRows2",
+      "source_sha256": "ebecad02bf2f0ddf017a27a89cdc1202415949f0b783792ad7bff6cf44391e97",
+      "bytes": 415
+    },
+    {
+      "module": "OPL163PackedRows3",
+      "source_sha256": "964ad2e023f396bdcc33e965b4973b76ef9dfdc1edeecccf479b2b3d2db0ca9e",
+      "bytes": 421
+    },
+    {
+      "module": "OPL163PackedRows4",
+      "source_sha256": "70c033a71d972cdc9f17babdefebeac312672cac8bac42b7aaf39249a2ba2af8",
+      "bytes": 757
+    },
+    {
+      "module": "OPL163PackedRows5",
+      "source_sha256": "4f6f0806fda438a65918c281cc0b6dda51d47c839405737b1c983d20ad8840ce",
+      "bytes": 912
+    },
+    {
+      "module": "OPL163PackedRows6",
+      "source_sha256": "85dbb9095575028589b6e26ccc95855bfe45c8bf47fb674b54c13af786279179",
+      "bytes": 700
+    },
+    {
+      "module": "OPL163PackedRows7",
+      "source_sha256": "11a4092feb0c9f0e51d538541205b8273da7bc51080c3eaf1074ccce4e25fe1f",
+      "bytes": 824
+    },
+    {
+      "module": "OPL163PackedRows8",
+      "source_sha256": "29da2f287feadf72b5a7ceae6ec4c3db434a5b08da82413d4805794812db60c9",
+      "bytes": 1200
+    },
+    {
+      "module": "OPL163PackedTerminal",
+      "source_sha256": "fc2f213ce8afcabfea421e9513e2e53ff3017aa634476eded265dddaa99b426f",
+      "bytes": 2607
+    },
+    {
+      "module": "OPL163SpreadData",
+      "source_sha256": "9f6d5858e989627d980ce167cd53aed2ae7ece585e168a893c216525c66564e8",
+      "bytes": 8436
+    },
+    {
+      "module": "OPL163SpreadModel",
+      "source_sha256": "f26acb20e7b1594d4a5397612b815de97467200e09375a06b400650e2bc802ba",
+      "bytes": 3215
+    },
+    {
+      "module": "OPL163SpreadPartialAudit",
+      "source_sha256": "f276a56c047360be30b597ae1c360c1f071e198850658fd20ab57ed0794a6a66",
+      "bytes": 1252
+    },
+    {
+      "module": "OPL163SpreadSearch",
+      "source_sha256": "e541c75384b7d1699b7f024cc2a888108298c39f98183376372cd57e091a76b6",
+      "bytes": 4257
+    },
+    {
+      "module": "OPL163SpreadWitnessData",
+      "source_sha256": "9946ed539fa32f76b0d6b74e9e9ac51d18d757142db1a8e8e4adfeb5abb1d084",
+      "bytes": 1636
+    },
+    {
+      "module": "OPL163SpreadWitnessFresh",
+      "source_sha256": "ecdd36db4ca7e23e4624f26ad37b3f52a5c6eae89fca219e44351cca8d1773e8",
+      "bytes": 2598
+    }
+  ],
+  "terminal_declarations": [
+    "OPL163.search_eq"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded prepublication",
+  "public_clean_replay": "separately qualified by protected CI"
+}

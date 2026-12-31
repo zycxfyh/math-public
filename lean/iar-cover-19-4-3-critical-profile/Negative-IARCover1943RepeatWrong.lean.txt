@@ -1,0 +1,5 @@
+import IARCover1943RepeatAudit
+
+-- Each repeated unordered triple contributes six ordered incidences.
+-- Incorrectly treating the count as 58 rather than 59 is false.
+example : (6 * 58 : Nat) = 354 := by decide

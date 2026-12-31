@@ -55,8 +55,11 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`iar-chung-matrix-free-conditional-template`](iar-chung-matrix-free-conditional-template/) | 4.35.0 | [Matrix-free conditional one-edge extension obstruction](../lean/iar-chung-matrix-free-conditional-template/README.md) |
 | [`fc-adam-tournament-local-reversal`](fc-adam-tournament-local-reversal/) | 4.35.0 | [Local tournament arc reversal and cyclic triangles](../lean/fc-adam-tournament-local-reversal/README.md) |
 | [`fc-multipartite-path-removal-toughness`](fc-multipartite-path-removal-toughness/) | 4.35.0 | [Complete multipartite connectivity, path removal and edge toughness](../lean/fc-multipartite-path-removal-toughness/README.md) |
-| [`fc-sullivan-mixed-cycle-local`](fc-sullivan-mixed-cycle-local/) | 4.35.0 | [Finite directed-cycle attachment, level and middle-cut constraints](../lean/fc-sullivan-mixed-cycle-local/README.md) |
+| [`fc-sullivan-mixed-cycle-local`](fc-sullivan-mixed-cycle-local/) | 4.35.0 | [Capped Sullivan feedback bound for finite digraphs](../lean/fc-sullivan-mixed-cycle-local/README.md) |
 | [`opl154-one-tail-dangerous-graph`](opl154-one-tail-dangerous-graph/) | 4.35.0 | [A dangerous acyclic one-tail reference graph](../lean/opl154-one-tail-dangerous-graph/README.md) |
+| [`opl163-qfano-spread-partial`](opl163-qfano-spread-partial/) | 4.35.0 | [Complete sorted coordinate-spread spectrum for q-Fano local constraints](../lean/opl163-qfano-spread-partial/README.md) |
+| [`fc-st-four-hub-local`](fc-st-four-hub-local/) | 4.35.0 | [Revised ST conjecture with at most four attached vertices](../lean/fc-st-four-hub-local/README.md) |
+| [`iar-cover-19-4-3-critical-profile`](iar-cover-19-4-3-critical-profile/) | 4.35.0 | [Conditional incidence and repetition profile for Cover(19,4,3)](../lean/iar-cover-19-4-3-critical-profile/README.md) |
 | [`nci-height3`](nci-height3/) | 4.38.0-rc2 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`nci-height4`](nci-height4/) | 4.35.0 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`zelinsky-nine-prime`](zelinsky-nine-prime/) | 4.35.0 | [Zelinsky’s nine-prime cases](../preprints/zelinsky-nine-prime/README.md) |
@@ -74,6 +77,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p042-sl23-diameter`](p042-sl23-diameter/) | 4.35.0 | [Exact symmetric generating diameter of SL(2,F3)](../lean/p042-sl23-diameter/README.md) |
 | [`opg-complex-product-sharp-half`](opg-complex-product-sharp-half/) | 4.35.0 | [Sharp complex product–mean inequality and equality cases](../lean/opg-complex-product-sharp-half/README.md) |
 | [`pc691-finite-outer-billiard-repeat`](pc691-finite-outer-billiard-repeat/) | 4.38.0-rc2 | [Finite supported repetition and kite itinerary bounds](../lean/pc691-finite-outer-billiard-repeat/README.md) |
+| [`opl180-outward-permutive-temporal-words`](opl180-outward-permutive-temporal-words/) | 4.35.0 | [Outward-permutive cellular automata: finite words and conditional cylinder-law oscillation](../lean/opl180-outward-permutive-temporal-words/README.md) |
 | [`p105-aou-regularity`](p105-aou-regularity/) | 4.35.0 | [Standard Archimedean order unitization and KB regularity](../lean/p105-aou-regularity/README.md) |
 | [`first-nonzero-half-code`](first-nonzero-half-code/) | 4.35.0 | [First-nonzero half coding of integer row pairs](../preprints/first-nonzero-half-code/README.md) |
 | [`p064-exact-cover4`](p064-exact-cover4/) | 4.38.0-rc2 | [Exact covers of the real four-cube](../preprints/p064-exact-cover4/README.md) |
@@ -182,17 +186,35 @@ Two original questions share one dependency development: complete multipartite g
 
 [`FCLovaszMultipartite.multipartite_threshold_isLeast`](../lean/fc-multipartite-path-removal-toughness/FCLovaszMultipartiteSharp.lean#L115)
 
-### [Finite directed-cycle attachment, level and middle-cut constraints](../lean/fc-sullivan-mixed-cycle-local/README.md)
+### [Capped Sullivan feedback bound for finite digraphs](../lean/fc-sullivan-mixed-cycle-local/README.md)
 
-Under specified shortest positive cycle, missing-neighbour caps and local hypotheses, exact attachment budgets, cycle windows, level monotonicity and strongly connected order bound card≤m+2; deleting a specified cycle edge gives a strict natural rank within the middle level. Only actual conditional local/whole strongly connected order and middle-level cut statements; no general SCC decomposition, global feedback arc bound or full Sullivan conjecture.
+For m >= 6, OriginalFree finite digraphs with at most m-1 non-neighbours per vertex satisfy the original Sullivan directed-deletion feedback inequality, with the exact gamma count and coefficient. Earlier local, strongly connected and middle-cut scopes are retained. Conditional capped subclass only, not unrestricted Sullivan or priority.
 
-[`FCSullivanGraph.middle_one_cut_acyclic`](../lean/fc-sullivan-mixed-cycle-local/FCSullivanGraphMiddleCut.lean#L122)
+[`FCSullivanGraph.original_sullivan_capped_variant`](../lean/fc-sullivan-mixed-cycle-local/FCSullivanGraphFeedback.lean#L63)
 
 ### [A dangerous acyclic one-tail reference graph](../lean/opl154-one-tail-dangerous-graph/README.md)
 
 Literal List Nat × Nat graph appends one index with source-index cutoff: dangerous, acyclic, exact incoming cutoff, outgoing injectivity and strict fibre nesting. No formal finitary-minor/countability/twin result or full original resolution; prior Zeng credited.
 
 [`OPL154.dangerous_one_tail`](../lean/opl154-one-tail-dangerous-graph/OPL154OneTailGraph.lean#L58)
+
+### [Complete sorted coordinate-spread spectrum for q-Fano local constraints](../lean/opl163-qfano-spread-partial/README.md)
+
+Exact 35 XOR lines and all 56 spreads of the given sorted coordinate-mask model; the good counts for increasing pairwise-disjoint triple and quadruple spreads are 2 or 7, with both witnessed. All label rows checked. No general abstract-isomorphism transfer, histogram claim, q-Fano existence or alpha bound.
+
+[`OPL163.search_eq`](../lean/opl163-qfano-spread-partial/OPL163SpreadData.lean#L183)
+
+### [Revised ST conjecture with at most four attached vertices](../lean/fc-st-four-hub-local/README.md)
+
+For a finite simple graph and the specified path support disjoint from a set T of cardinality at most four, each path vertex has a T neighbour and each T vertex has at least three distinct path neighbours; a longer same-endpoint native simple path exists. Separate tagged rotations and conditional finite parity/second-closing lemmas are recorded. Not unrestricted revised ST, not a general parity-driven attachment detour or a new refutation of the old conjecture.
+
+[`IndependentFCSTFourFresh.literal_local`](../lean/fc-st-four-hub-local/IndependentFCSTFourFresh.lean#L6)
+
+### [Conditional incidence and repetition profile for Cover(19,4,3)](../lean/iar-cover-19-4-3-critical-profile/README.md)
+
+Hypothetical 257 four-block triple cover on 19 points necessarily has two degree-55 and seventeen degree-54 vertices, a unique exceptional pair of multiplicity 12, other pairs 9, exactly 59 repeated triples, no duplicate blocks, seven exceptional and ten gap vertices with two disjoint unique-partner matchings. Necessary conditional profile only; neither existence nor nonexistence of a 257-block cover, no optimality or triangle-decomposition claim.
+
+[`IARCover1943.critical_matchings`](../lean/iar-cover-19-4-3-critical-profile/IARCover1943Matchings.lean#L151)
 
 ### [Erdős 396 prime-power carry and factorial-window demands](../lean/fc-erdos396-prime-power-factorial-window/README.md)
 
@@ -229,6 +251,12 @@ Best constant 1/2 for every positive finite length uniformly on the complex unit
 Finite fixed supported word repetition endpoint equivalences and nonstrict mass bound, including exact kite repetition for all real 0<A<1. Not infinite unboundedness or the almost-everywhere conjecture; known irrational kite results credited.
 
 [`PC691.kite_repetition_exact`](../lean/pc691-finite-outer-billiard-repeat/PC691KiteRepeat.lean#L54)
+
+### [Outward-permutive cellular automata: finite words and conditional cylinder-law oscillation](../lean/opl180-outward-permutive-temporal-words/README.md)
+
+Exact finite temporal trace bijection and product weights; for a supplied native measure finite-joint cylinder law, nondegenerate weights yield the finite word bound and simultaneously at every integer site almost-everywhere both values arbitrarily late. Conditional cylinder law; no verified canonical infinite-product identification or unrestricted density classification.
+
+[`OPL180Prob.symmetric_bernoulli_cylinders_ae_both`](../lean/opl180-outward-permutive-temporal-words/OPL180CylinderOriginal.lean#L28)
 
 ### [Standard Archimedean order unitization and KB regularity](../lean/p105-aou-regularity/README.md)
 

@@ -1,0 +1,119 @@
+{
+  "scope": "Hypothetical 257 four-block triple cover on 19 points necessarily has two degree-55 and seventeen degree-54 vertices, a unique exceptional pair of multiplicity 12, other pairs 9, exactly 59 repeated triples, no duplicate blocks, seven exceptional and ten gap vertices with two disjoint unique-partner matchings. Necessary conditional profile only; neither existence nor nonexistence of a 257-block cover, no optimality or triangle-decomposition claim.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "native_scopes": [
+    {
+      "native_scope": "iar-cover-19-4-3-critical-profile",
+      "source_archive_sha256": "408925da1d3ed61f86109ba03dac5bc3f216fd1fa2d29c13d1b302dace839dfc",
+      "full_archive_sha256": "c48b14403ca29a5bd1b4fea7192d2a92ce44aa459944a5324a0918c503372734",
+      "original_receipt_sha256": "4549abda25b25102b2421fd3cdce790e94981e59797133f02c00fec4b676dadb",
+      "accepted_module_count": 5,
+      "unique_audit_count": 22,
+      "negative_controls": [
+        {
+          "source": "IARCover1943Wrong.lean.txt",
+          "source_sha256": "46c876de2b7b45515ca8a7d8ab346a711e35a440a5fc4249573e73f34f7b1d52",
+          "status": "actual false rejected; exit1/no object; original receipt binds actual evidence"
+        }
+      ],
+      "terminal_declarations": [
+        "IARCover1943.critical_profile",
+        "IndependentCover1943Fresh.literal_profile"
+      ]
+    },
+    {
+      "native_scope": "iar-cover-19-4-3-repeat-structure",
+      "source_archive_sha256": "cd2308b4958ec0d48865d54c8700e20480475b4e678beb2be1df1b8be37a13d2",
+      "full_archive_sha256": "e4e80ef99d93add92349104c7df587fed42280f9f7bf7669eaad5cd888721b1c",
+      "original_receipt_sha256": "4fb6a109e74bd0da89f5966766b31aaa908f4ad44c09fce123b83aff55cde754",
+      "accepted_module_count": 6,
+      "unique_audit_count": 41,
+      "negative_controls": [
+        {
+          "source": "IARCover1943RepeatWrong.lean.txt",
+          "source_sha256": "5a809c92f3fc76cf73b2b1df8b04b53adb11e14c20de696be6e1ca4ffb6ad65e",
+          "status": "actual false rejected; exit1/no object; original receipt binds actual evidence"
+        }
+      ],
+      "terminal_declarations": [
+        "IARCover1943.exact_repeat_count",
+        "IARCover1943.no_duplicate_blocks",
+        "IARCover1943.triple_multiplicity_le_two",
+        "IARCover1943.critical_matchings",
+        "IARCover1943.matching_symm",
+        "IndependentCover1943RepeatFresh.literal_count_nodup",
+        "IndependentCover1943RepeatFresh.literal_matchings"
+      ]
+    }
+  ],
+  "unique_catalogued_declarations": 63,
+  "accepted_module_count": 11,
+  "accepted_sources": [
+    {
+      "module": "IARCover1943Audit",
+      "source_sha256": "ad3b491e5d697afc8fa032461e056d966bcd1829ea48c1dd9d80d3ea20b1f249",
+      "bytes": 616
+    },
+    {
+      "module": "IARCover1943Excess",
+      "source_sha256": "73adec9a942109e6fc019a0b3759e35d9ce68476ea46ccfb12ce3f3cf2ec7526",
+      "bytes": 3574
+    },
+    {
+      "module": "IARCover1943Fresh",
+      "source_sha256": "19165d9c9703af054214680bf8eef918b03cd730dee6fa2655ab099b4fcf894b",
+      "bytes": 1511
+    },
+    {
+      "module": "IARCover1943Incidence",
+      "source_sha256": "8eaed69fc83af782b51ab35650f53e2620ba7e766fefc9782ba08b112ad2f369",
+      "bytes": 5532
+    },
+    {
+      "module": "IARCover1943Matchings",
+      "source_sha256": "e9c875a72bc292e4909041a1134c53b9cf35c835ab4ca58fb7824496900caad5",
+      "bytes": 6547
+    },
+    {
+      "module": "IARCover1943NoDuplicate",
+      "source_sha256": "7ee3f89e45df60170dba94c3d948415b2329cc60c88b49f6388368b3a3f538c3",
+      "bytes": 2961
+    },
+    {
+      "module": "IARCover1943RepeatAudit",
+      "source_sha256": "56c012f9aaa3bca73064abc9a00a0ee043e5bc7286b3505761b3f73db6ba7b14",
+      "bytes": 936
+    },
+    {
+      "module": "IARCover1943RepeatFresh",
+      "source_sha256": "637852086bc73b2249108e4d611e62794ba7e1807c6d7f17fb2c8d92d8734f8f",
+      "bytes": 3262
+    },
+    {
+      "module": "IARCover1943RepeatMass",
+      "source_sha256": "4f88056c8dd54759b4b858cdff3772932b80b5632ff649a5b1fa48e73ab5d468",
+      "bytes": 6702
+    },
+    {
+      "module": "IARCover1943Terminal",
+      "source_sha256": "3a708b83312487ee0699526d820e4b9c013ef9271dff0ebe30da3265d1fdc0f0",
+      "bytes": 3538
+    },
+    {
+      "module": "IARCover1943TripleExcess",
+      "source_sha256": "cd80ef24e861bd6870744acd6a9916976c048fd3379bd93ca83d5cc9a5bc535e",
+      "bytes": 5508
+    }
+  ],
+  "terminal_declarations": [
+    "IARCover1943.critical_matchings"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded prepublication",
+  "public_clean_replay": "separately qualified by protected CI"
+}

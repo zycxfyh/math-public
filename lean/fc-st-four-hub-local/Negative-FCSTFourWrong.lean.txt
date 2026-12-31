@@ -1,0 +1,7 @@
+/- STATIC genuine false controls. Wrong reused route on a different
+   equal-label pattern, and wrong no-alias claim on one actual hub. -/
+import FCSTFourAudit
+open FCSTFour
+example : RouteOK (word8 2 3 0 1 2 3) sampleRoute := by decide +kernel
+example : key (word8 0 1 2 3 0 1) (.inr 0) ≠
+    key (word8 0 1 2 3 0 1) (.inr 2) := by decide +kernel

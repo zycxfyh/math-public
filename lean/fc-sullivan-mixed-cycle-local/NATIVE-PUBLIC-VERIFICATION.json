@@ -1,5 +1,5 @@
 {
-  "scope": "Under specified shortest positive cycle, missing-neighbour caps and local hypotheses, exact attachment budgets, cycle windows, level monotonicity and strongly connected order bound card≤m+2; deleting a specified cycle edge gives a strict natural rank within the middle level. Only actual conditional local/whole strongly connected order and middle-level cut statements; no general SCC decomposition, global feedback arc bound or full Sullivan conjecture.",
+  "scope": "For m >= 6, OriginalFree finite digraphs with at most m-1 non-neighbours per vertex satisfy the original Sullivan directed-deletion feedback inequality, with the exact gamma count and coefficient. Earlier local, strongly connected and middle-cut scopes are retained. Conditional capped subclass only, not unrestricted Sullivan or priority.",
   "pin": {
     "lean": "4.35.0",
     "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
@@ -140,10 +140,53 @@
         "FCSullivanGraph.middle_one_cut_rank",
         "FCSullivanGraph.middle_one_cut_acyclic"
       ]
+    },
+    {
+      "native_scope": "fc-sullivan-native-gamma-induced-cycle-budget",
+      "source_archive_sha256": "aa79c2e5332cb890f4d03f76ba2fff9c7b32f7a6305c6ad5d0af9be5ffabde33",
+      "full_archive_sha256": "f032aa0b408c3b6896bf417659d99bdc5f5c3830028a1e285d47ff2b3e530227",
+      "original_receipt_sha256": "c417b34152b7e541e243092fd5bb1a3e9fbd4cb1979e53159e0db83d16d3b11b",
+      "accepted_module_count": 5,
+      "unique_audit_count": 20,
+      "negative_controls": [
+        {
+          "source": "FCSullivanGraphGammaWrong.lean.txt",
+          "source_sha256": "e75b2d1c778a5071ef7e212026e7106f4d3c1920b08053a70b1ac77de9b58591",
+          "status": "actual false rejected; exit1/no object; original receipt binds actual evidence"
+        }
+      ],
+      "terminal_declarations": [
+        "FCSullivanGraph.twice_gamma_eq_missing_sum",
+        "FCSullivanGraph.induced_original_free",
+        "FCSullivanGraph.induced_missing_cap",
+        "FCSullivanGraph.induced_gamma_le_rooted",
+        "FCSullivanGraph.cycle_image_missing_sum",
+        "FCSullivanGraph.level_gamma_budget"
+      ]
+    },
+    {
+      "native_scope": "fc-sullivan-native-complete-capped-feedback-variant",
+      "source_archive_sha256": "16dd430986e7538ba038cb94662b623fe99eff677366416f7bb3a8ebabb78be5",
+      "full_archive_sha256": "a7d96fa423d7dcbb3d1d55429adebe45175963ea9965a9de5af1353e605b4202",
+      "original_receipt_sha256": "827ec5b0be37d506c9d0e97300d52a3cbff8c1e3f54918f12b4f31ca2fd4ea1d",
+      "accepted_module_count": 5,
+      "unique_audit_count": 25,
+      "negative_controls": [
+        {
+          "source": "FCSullivanGraphFeedbackWrong.lean.txt",
+          "source_sha256": "9c459cc67f54064a50135ece1465025cafb1f394e7c9eed934ac3b699f13f15b",
+          "status": "actual false rejected; exit1/no object; original receipt binds actual evidence"
+        }
+      ],
+      "terminal_declarations": [
+        "FCSullivanGraph.capped_sullivan_feedback",
+        "FCSullivanGraph.original_sullivan_capped_variant",
+        "IndependentSullivanFeedbackFresh.literal_capped_sullivan"
+      ]
     }
   ],
-  "unique_catalogued_declarations": 121,
-  "accepted_module_count": 24,
+  "unique_catalogued_declarations": 166,
+  "accepted_module_count": 34,
   "accepted_sources": [
     {
       "module": "FCSullivanCyclic",
@@ -264,13 +307,64 @@
       "module": "IndependentSullivanWindowFresh",
       "source_sha256": "c5b4bcc43bd7d7b1f5cfa0e56bd824f1526210751ec3df7b227dd1f36bac79dd",
       "bytes": 2085
+    },
+    {
+      "module": "FCSullivanGraphCompose",
+      "source_sha256": "fb9149891f03bb31161bf0e7666a0098090ee4c1c2d04027d9858fb25c971850",
+      "bytes": 5253
+    },
+    {
+      "module": "FCSullivanGraphFeedback",
+      "source_sha256": "a7c063375c0e84af3c903c15f6e0945734d9b8de6c0cf1f6b00d356896cbe40f",
+      "bytes": 3923
+    },
+    {
+      "module": "FCSullivanGraphFeedbackAudit",
+      "source_sha256": "fa258849f98943aa9feb2c195b5e5fd56e2a251c0b193e0f447dc6ed4c6eb73a",
+      "bytes": 2703
+    },
+    {
+      "module": "FCSullivanGraphGamma",
+      "source_sha256": "b19fa522a430e2ffb75608d391880db9f4cc7981960daf04fff05a434f7ec0d0",
+      "bytes": 2019
+    },
+    {
+      "module": "FCSullivanGraphGammaAudit",
+      "source_sha256": "da154a83dab9453165b476ef6c48b3d313a1f4055b1b4cd1cb34710ebd2fc853",
+      "bytes": 2658
+    },
+    {
+      "module": "FCSullivanGraphGammaBudget",
+      "source_sha256": "9be562e8c2d39dd08fb761e1b4ac40e79cd3415a7647a2b44a8363a790349d17",
+      "bytes": 3643
+    },
+    {
+      "module": "FCSullivanGraphInducedGamma",
+      "source_sha256": "9c64c48566e5480199efd00140ff83e3c4144d165dc0589d093a963ee74fadbf",
+      "bytes": 2266
+    },
+    {
+      "module": "FCSullivanGraphPathLift",
+      "source_sha256": "43097612f74e5be8dcc3d9d04d8493cf86886735071985dfcb4be1d0cfa97b90",
+      "bytes": 4442
+    },
+    {
+      "module": "IndependentSullivanFeedbackFresh",
+      "source_sha256": "f1ee75a00577d8a6528fc7e4d86526a12a6f6205d22def7d88d9fb904fa5c774",
+      "bytes": 2843
+    },
+    {
+      "module": "IndependentSullivanGammaFresh",
+      "source_sha256": "76f4ca443f779e23b156ae9b16565ec58f8342d0211f4062a594c756d84c193e",
+      "bytes": 2275
     }
   ],
   "terminal_declarations": [
-    "FCSullivanGraph.middle_one_cut_acyclic"
+    "FCSullivanGraph.middle_one_cut_acyclic",
+    "FCSullivanGraph.original_sullivan_capped_variant"
   ],
   "all_axioms_standard_three_or_subset": true,
   "sorry_count": 0,
   "independent_actual_review": "recorded prepublication",
-  "public_clean_replay": "separately qualified by protected CI"
+  "public_clean_replay": "Historical qualification plus new scoped native proof; protected replay separate"
 }

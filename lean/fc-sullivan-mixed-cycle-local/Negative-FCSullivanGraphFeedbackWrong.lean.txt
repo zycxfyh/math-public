@@ -1,0 +1,10 @@
+import FCSullivanGraphFeedbackAudit
+open FCSullivanGraph
+-- False mutation: deleting a directed arc also deletes its reverse.
+example : ¬ (originalDeleteArcs repairDigon digonCut).Adj 1 0 := by
+  change ¬ ((1 : Fin 2) ≠ 0 ∧ ((1,0) : Fin 2 × Fin 2) ∉ digonCut)
+  decide +kernel
+-- False mutation: injecting the subtype pair silently loses the cut.
+example : (liftArcs tinyOuter tinyLocalCut).card = 0 := by
+  rw [lifted_tiny_card]
+  decide +kernel

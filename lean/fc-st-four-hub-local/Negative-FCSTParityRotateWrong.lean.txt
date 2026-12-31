@@ -1,0 +1,4 @@
+import FCSTParityRotateAudit
+open FCSTParity FCSTParityAudit
+-- Merely reversing the list of incoming labels and destinations is wrong.
+example : revFrom 1 labeledTail = labeledTail.reverse := by decide

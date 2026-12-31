@@ -1,0 +1,7 @@
+import FCSullivanGraphGammaAudit
+open FCSullivanGraph
+-- Twice-counting ordered missing incidences instead of unordered pairs.
+example : originalNonEdgeCount gammaFixture = 4 := by
+  rw [fixture_gamma]
+  decide +kernel
+example : 4 = 2*1 := by decide +kernel

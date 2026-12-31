@@ -1,0 +1,3 @@
+import OPL163SpreadModel
+open OPL163
+example : good4 31 36 43 48 ≤ 6 := by decide

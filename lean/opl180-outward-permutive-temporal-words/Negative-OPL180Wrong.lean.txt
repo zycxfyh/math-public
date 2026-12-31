@@ -1,0 +1,9 @@
+import OPL180Audit
+open OPL180
+-- Genuine false: ignore right-permutivity and demand the true output.
+example : run constantFalse 1 1 (fun _ => true) 0 = true := by
+  decide +kernel
+-- Genuine false: ignore positive outward displacement and demand toggling.
+example : run (rightCopy 0) 0 0 (fun _ => false) 0 ≠
+    run (rightCopy 0) 0 1 (fun _ => false) 0 := by
+  decide +kernel

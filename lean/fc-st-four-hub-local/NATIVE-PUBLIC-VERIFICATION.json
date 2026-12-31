@@ -1,0 +1,223 @@
+{
+  "scope": "For a finite simple graph and the specified path support disjoint from a set T of cardinality at most four, each path vertex has a T neighbour and each T vertex has at least three distinct path neighbours; a longer same-endpoint native simple path exists. Separate tagged rotations and conditional finite parity/second-closing lemmas are recorded. Not unrestricted revised ST, not a general parity-driven attachment detour or a new refutation of the old conjecture.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "native_scopes": [
+    {
+      "native_scope": "fc-st-four-hub-local",
+      "source_archive_sha256": "6dc743bf9a5013ff0026570273db504c82ddf4d71691dd079e33a756ad29d703",
+      "full_archive_sha256": "27891d3fb17acf01b54f0f8499a925723c73d6437b2f77492eeea169bf768ff7",
+      "original_receipt_sha256": "f25d61fbef7bd10ea11a2d226d9293913a4f8fc9e44bfe0c590e518f1ac053fb",
+      "accepted_module_count": 15,
+      "unique_audit_count": 32,
+      "negative_controls": [
+        {
+          "source": "FCSTFourWrong.lean.txt",
+          "source_sha256": "e56caa81327a2a182f3b4461204653055107396dff3f4dd8e9df2085facad746",
+          "status": "actual false rejected; exit1/no object; original receipt binds actual evidence"
+        }
+      ],
+      "terminal_declarations": [
+        "FCSTFour.four_hub_native_detour",
+        "IndependentFCSTFourFresh.literal_local"
+      ]
+    },
+    {
+      "native_scope": "fc-st-four-bounded-native",
+      "source_archive_sha256": "83b26b5579d5387dfd0d3bbbb7c68d836f12145d348fc2a2a37de7ee17911a84",
+      "full_archive_sha256": "6dc46c36dd199163305aa46f4992d53834f55ca881274bc5fa4c4f29fd1cf492",
+      "original_receipt_sha256": "a8f9a645f86849b5f88351e5a5269da98858422dddcc2c19c10f456e0d258d1d",
+      "accepted_module_count": 7,
+      "unique_audit_count": 41,
+      "negative_controls": [
+        {
+          "source": "FCSTFourShortMasksWrong.lean.txt",
+          "source_sha256": "a4854a1b5ce47c450e3dc4be8cc643479eec2b7c2b87021b7de1f1e00695b947",
+          "status": "actual false rejected; exit1/no object; original receipt binds actual evidence"
+        },
+        {
+          "source": "FCSTFourSpliceWrong.lean.txt",
+          "source_sha256": "291bf39d4fd6401d4c437989bbf40842de870e6b17437095c7a1362d752f56c0",
+          "status": "actual false rejected; exit1/no object; original receipt binds actual evidence"
+        }
+      ],
+      "terminal_declarations": [
+        "FCSTFour.literal_revised_ST_four",
+        "IndependentFCSTFourBoundedFresh.literal_original_bounded4"
+      ]
+    },
+    {
+      "native_scope": "fc-st-native-attachment-parity-foundations",
+      "source_archive_sha256": "a3d9009746f6bb1760b71e21bd950258b2c132b13b99dc28a178d70334ca33d6",
+      "full_archive_sha256": "74804a5d7ba981ab73a039489238066948ce4b0bcf3a30738b505cdb82c5ac77",
+      "original_receipt_sha256": "670fd5f3b3e6919dea0a0bab6886b51a0bab09d7d57cb619813b37b108a3281d",
+      "accepted_module_count": 5,
+      "unique_audit_count": 23,
+      "negative_controls": [
+        {
+          "source": "FCSTParityCountWrong.lean.txt",
+          "source_sha256": "071b0d4a9929cfd318aa545d27e2b4a61f263ce140fec1b43339382e6377474f",
+          "status": "actual false rejected; exit1/no object; original receipt binds actual evidence"
+        },
+        {
+          "source": "FCSTParityRotateWrong.lean.txt",
+          "source_sha256": "52a4bb7d11fe923557a615b0adbce29bb2fad346f3c40b47db886f4923ad6d74",
+          "status": "actual false rejected; exit1/no object; original receipt binds actual evidence"
+        }
+      ],
+      "terminal_declarations": [
+        "IndependentSTParityFresh.literal_rotation",
+        "IndependentSTParityFresh.literal_second_closing"
+      ]
+    }
+  ],
+  "unique_catalogued_declarations": 96,
+  "accepted_module_count": 27,
+  "accepted_sources": [
+    {
+      "module": "FCSTFourAudit",
+      "source_sha256": "0c54c927beb853d57679fa96db6dcd9f0df57b90d6fea4d1b9c2ffc2e0aa7e7b",
+      "bytes": 1898
+    },
+    {
+      "module": "FCSTFourCheck",
+      "source_sha256": "9b6e25fddfd9088afd39308323f8731352d8bc0ce0e2917b114f5866cd94258d",
+      "bytes": 3173
+    },
+    {
+      "module": "FCSTFourComplete",
+      "source_sha256": "e65ddbeb37948e3df549f6de57593afbd35392bfb75dfc1443aa88a3a54bfd8b",
+      "bytes": 5689
+    },
+    {
+      "module": "FCSTFourCore",
+      "source_sha256": "15f54433947543f77158bf044616b9f02fa9e6ac120c2c23c64788ba58694ff1",
+      "bytes": 3302
+    },
+    {
+      "module": "FCSTFourGraph",
+      "source_sha256": "098f7194a77276cac837a626071ccd7acd225080a4c056eb8c161d9d74304d5f",
+      "bytes": 5037
+    },
+    {
+      "module": "FCSTFourIndexed",
+      "source_sha256": "5801ce6fe48f6c5518c2f0d59558a0d2aa330780d4bc5d1f62ce0795bddefb2d",
+      "bytes": 5263
+    },
+    {
+      "module": "FCSTFourPairRoute",
+      "source_sha256": "83530a30ebc21f1246aef2b9c0f31e6e43df2322d7767cf97e8230f6bf2a2393",
+      "bytes": 7666
+    },
+    {
+      "module": "FCSTFourShortGraph",
+      "source_sha256": "35f8e94dfd9ab74aa3491cf8216b86329ae13c9864d337137433752a100f05fb",
+      "bytes": 3875
+    },
+    {
+      "module": "FCSTFourShortMasks",
+      "source_sha256": "2aabc59c8126b83e304183f9d4138d68b4ebbedf7806095f2e31a36332acb9a1",
+      "bytes": 5111
+    },
+    {
+      "module": "FCSTFourSlice01",
+      "source_sha256": "8f443c8d86e2fca0c5a02e25f127cad2341f42908c3d92a3b6ff5761cfc15182",
+      "bytes": 258
+    },
+    {
+      "module": "FCSTFourSlice02",
+      "source_sha256": "1aaeeb1a00d159a490bd95ee2c6334e8d89961eb55ffbb158cf8a4ca11a7e728",
+      "bytes": 258
+    },
+    {
+      "module": "FCSTFourSlice03",
+      "source_sha256": "292d690bdc340b7f3ed1d22bddec071b1a041073d6d261ffca743df921f5ebec",
+      "bytes": 258
+    },
+    {
+      "module": "FCSTFourSlice20",
+      "source_sha256": "ecc147c5c101f58a87497922c896db103361af96204dfc443957e2ba0fbc0eae",
+      "bytes": 258
+    },
+    {
+      "module": "FCSTFourSlice21",
+      "source_sha256": "256e1c3ab1333316c2c521d1991954a29461ea7eb25d37f0aecc9244c41b3a28",
+      "bytes": 258
+    },
+    {
+      "module": "FCSTFourSlice23",
+      "source_sha256": "2534f4db933629b3e15754b7f67ff4cfb447ed440781bf3b4650e8e0e61bca25",
+      "bytes": 258
+    },
+    {
+      "module": "FCSTFourSlice30",
+      "source_sha256": "cf3c3061dba9239d79554735ebb4998a02a8f5bcdef8d82c009076a7beca2db7",
+      "bytes": 258
+    },
+    {
+      "module": "FCSTFourSlice31",
+      "source_sha256": "7d7e8e0ae2ab39f7887c99c30323f769ca66740c1203c11f893a4d9e13af5549",
+      "bytes": 258
+    },
+    {
+      "module": "FCSTFourSlice32",
+      "source_sha256": "39496de2232586b2cda67e3915ae206acd58d41376decaf3ae97fb81a43de561",
+      "bytes": 258
+    },
+    {
+      "module": "FCSTFourSplice",
+      "source_sha256": "5043d126dd03403f9fe04143690c829b0e69c6388435804ecea9e9d8a7a8ebf7",
+      "bytes": 5989
+    },
+    {
+      "module": "FCSTFourTemplates",
+      "source_sha256": "8f774087cd3890182746757806bdf0eeae6811c07dafadafb24ca2ae6ee117f4",
+      "bytes": 7309
+    },
+    {
+      "module": "FCSTParityCount",
+      "source_sha256": "ce8d4a3a92b11a92e32ad5691a171f33471b4cd99a02e7d3290b4f3d35bd390c",
+      "bytes": 3614
+    },
+    {
+      "module": "FCSTParityCountAudit",
+      "source_sha256": "adea0077e18c33cb47ad599a374f49d85451baaad5c0a755b0f39446cd63c4e1",
+      "bytes": 1023
+    },
+    {
+      "module": "FCSTParityRotate",
+      "source_sha256": "9fd2d3c0970cdda98f4628f2358046809cbd4356238eb448ed972548118c8852",
+      "bytes": 4470
+    },
+    {
+      "module": "FCSTParityRotateAudit",
+      "source_sha256": "f2d0db1f9de6e59b8ae5d32d76e3e29b4f551739205a3afe63417c99346e131c",
+      "bytes": 706
+    },
+    {
+      "module": "IndependentFCSTFourBoundedFresh",
+      "source_sha256": "95614655c2b5a3ee00c2ff57884b7a77f76e7cba81b9c06252fc638129b90ca8",
+      "bytes": 2196
+    },
+    {
+      "module": "IndependentFCSTFourFresh",
+      "source_sha256": "6a3fbb0a5a8b39a3fefe8adae035e0cd43d45319196c8cc430014556bd23c472",
+      "bytes": 1944
+    },
+    {
+      "module": "IndependentSTParityFresh",
+      "source_sha256": "3670fa522121477f098635804f25f7772dbeaaca56f9bf60b1b4d1aab39ccbfc",
+      "bytes": 2670
+    }
+  ],
+  "terminal_declarations": [
+    "IndependentFCSTFourFresh.literal_local"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded prepublication",
+  "public_clean_replay": "separately qualified by protected CI"
+}

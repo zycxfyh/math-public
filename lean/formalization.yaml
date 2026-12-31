@@ -643,6 +643,68 @@ sources:
     when sample nonempty.
   relationship: adapts
   author_endorsement: not-contacted
+- title: Complete sorted coordinate-spread spectrum for q-Fano local constraints — source 1
+  id: https://problems.talksofrecord.com/problem/existence-of-the-q-fano-plane/
+  location: Exact 35 XOR lines and all 56 spreads of the given sorted coordinate-mask model; the good counts for increasing
+    pairwise-disjoint triple and quadruple spreads are 2 or 7, with both witnessed. All label rows checked. No general abstract-isomorphism
+    transfer, histogram claim, q-Fano existence or alpha bound.
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Complete sorted coordinate-spread spectrum for q-Fano local constraints — source 2
+  id: https://arxiv.org/html/2612.20612v1
+  location: Exact 35 XOR lines and all 56 spreads of the given sorted coordinate-mask model; the good counts for increasing
+    pairwise-disjoint triple and quadruple spreads are 2 or 7, with both witnessed. All label rows checked. No general abstract-isomorphism
+    transfer, histogram claim, q-Fano existence or alpha bound.
+  relationship: background
+  author_endorsement: not-contacted
+- title: Revised ST conjecture with at most four attached vertices — source 1
+  id: https://arxiv.org/html/2612.21926v1#S3
+  location: For a finite simple graph and the specified path support disjoint from a set T of cardinality at most four, each
+    path vertex has a T neighbour and each T vertex has at least three distinct path neighbours; a longer same-endpoint native
+    simple path exists. Separate tagged rotations and conditional finite parity/second-closing lemmas are recorded. Not unrestricted
+    revised ST, not a general parity-driven attachment detour or a new refutation of the old conjecture.
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Revised ST conjecture with at most four attached vertices — source 2
+  id: https://doi.org/10.1016/j.jctb.2019.12.003
+  location: For a finite simple graph and the specified path support disjoint from a set T of cardinality at most four, each
+    path vertex has a T neighbour and each T vertex has at least three distinct path neighbours; a longer same-endpoint native
+    simple path exists. Separate tagged rotations and conditional finite parity/second-closing lemmas are recorded. Not unrestricted
+    revised ST, not a general parity-driven attachment detour or a new refutation of the old conjecture.
+  relationship: background
+  author_endorsement: not-contacted
+- title: 'Outward-permutive cellular automata: finite words and conditional cylinder-law oscillation — source 1'
+  id: https://problems.talksofrecord.com/problem/almost-sure-density-classification-bernoulli-binary-1d-cellular-automata/
+  location: Exact finite temporal trace bijection and product weights; for a supplied native measure finite-joint cylinder
+    law, nondegenerate weights yield the finite word bound and simultaneously at every integer site almost-everywhere both
+    values arbitrarily late. Conditional cylinder law; no verified canonical infinite-product identification or unrestricted
+    density classification.
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: 'Outward-permutive cellular automata: finite words and conditional cylinder-law oscillation — source 2'
+  id: https://arxiv.org/pdf/1502.06471v2
+  location: Exact finite temporal trace bijection and product weights; for a supplied native measure finite-joint cylinder
+    law, nondegenerate weights yield the finite word bound and simultaneously at every integer site almost-everywhere both
+    values arbitrarily late. Conditional cylinder law; no verified canonical infinite-product identification or unrestricted
+    density classification.
+  relationship: background
+  author_endorsement: not-contacted
+- title: Conditional incidence and repetition profile for Cover(19,4,3) — source 1
+  id: https://iar.center/problems?category=math-combinatorics-extremal&status=all
+  location: Hypothetical 257 four-block triple cover on 19 points necessarily has two degree-55 and seventeen degree-54 vertices,
+    a unique exceptional pair of multiplicity 12, other pairs 9, exactly 59 repeated triples, no duplicate blocks, seven exceptional
+    and ten gap vertices with two disjoint unique-partner matchings. Necessary conditional profile only; neither existence
+    nor nonexistence of a 257-block cover, no optimality or triangle-decomposition claim.
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Conditional incidence and repetition profile for Cover(19,4,3) — source 2
+  id: https://ljcr.dmgordon.org/cover/show_cover.php?k=4&t=3&v=19
+  location: Hypothetical 257 four-block triple cover on 19 points necessarily has two degree-55 and seventeen degree-54 vertices,
+    a unique exceptional pair of multiplicity 12, other pairs 9, exactly 59 repeated triples, no duplicate blocks, seven exceptional
+    and ten gap vertices with two disjoint unique-partner matchings. Necessary conditional profile only; neither existence
+    nor nonexistence of a 257-block cover, no optimality or triangle-decomposition claim.
+  relationship: background
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -16773,6 +16835,2389 @@ status:
     sorry_count: 0
   - declaration: IndependentPC1540.exact_finite_counts
     file: pc1540-finite-signed-kempe-cardinality/PC1540CorrelationAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.missing_compl_adj
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphGamma.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.twice_gamma_eq_missing_sum
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphGamma.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.induced_original_free
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphInducedGamma.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.induced_missing_le
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphInducedGamma.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.induced_missing_cap
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphInducedGamma.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.induced_card
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphInducedGamma.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.induced_gamma_le_rooted
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphInducedGamma.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.mem_levelVertices
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphGammaBudget.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.cycle_image_missing_sum
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphGammaBudget.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.level_gamma_budget
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphGammaBudget.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.fixture_missing_zero
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphGammaAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.fixture_missing_one
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphGammaAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.fixture_missing_two
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphGammaAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.fixture_missing_sum
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphGammaAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.fixture_gamma
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphGammaAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.fixture_reverse_arc_not_missing
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphGammaAudit.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentSullivanGammaFresh.original_count
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanGammaFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentSullivanGammaFresh.original_induced
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanGammaFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentSullivanGammaFresh.original_budget
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanGammaFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentSullivanGammaFresh.exact_fixture
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanGammaFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.original_delete_adj
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphPathLift.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.acyclic_empty_deletion
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphPathLift.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.nondecreasing_path
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphPathLift.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: FCSullivanGraph.path_at_level
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphPathLift.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.subtype_path_lift
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphPathLift.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.lift_arcs_card
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphPathLift.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.lift_arcs_mem
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphPathLift.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.local_retained_of_global
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphPathLift.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.outer_closed_impossible
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphPathLift.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.assembled_card_le
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphCompose.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.outer_level_impossible
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphCompose.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.compose_outer_repairs
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphCompose.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.outer_level_card_lt
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphCompose.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.capped_feedback_bound_aux
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphFeedback.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.capped_sullivan_feedback
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphFeedback.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.original_sullivan_capped_variant
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphFeedback.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.digon_cycle
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphFeedbackAudit.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.digon_forward_deleted
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphFeedbackAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.digon_reverse_retained
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphFeedbackAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.digon_cut_acyclic
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphFeedbackAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.lifted_tiny_cut
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphFeedbackAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSullivanGraph.lifted_tiny_card
+    file: fc-sullivan-mixed-cycle-local/FCSullivanGraphFeedbackAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentSullivanFeedbackFresh.literal_capped_sullivan
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanFeedbackFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentSullivanFeedbackFresh.literal_m_bound
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanFeedbackFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentSullivanFeedbackFresh.actual_deletion_control
+    file: fc-sullivan-mixed-cycle-local/IndependentSullivanFeedbackFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.search_complete
+    file: opl163-qfano-spread-partial/OPL163SpreadSearch.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.search_eq
+    file: opl163-qfano-spread-partial/OPL163SpreadData.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.line_pair_model
+    file: opl163-qfano-spread-partial/OPL163SpreadData.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.listed_line_valid
+    file: opl163-qfano-spread-partial/OPL163SpreadData.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.spread_complete
+    file: opl163-qfano-spread-partial/OPL163SpreadData.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.dot_plus
+    file: opl163-qfano-spread-partial/OPL163SpreadModel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.zeroLabel_iff
+    file: opl163-qfano-spread-partial/OPL163SpreadModel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.zero3_iff
+    file: opl163-qfano-spread-partial/OPL163SpreadModel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.zero4_iff
+    file: opl163-qfano-spread-partial/OPL163SpreadModel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.mem_later
+    file: opl163-qfano-spread-partial/OPL163SpreadModel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.mem_third
+    file: opl163-qfano-spread-partial/OPL163SpreadModel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.mem_fourth
+    file: opl163-qfano-spread-partial/OPL163SpreadModel.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.witnessData31
+    file: opl163-qfano-spread-partial/OPL163SpreadWitnessData.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.witnessData35
+    file: opl163-qfano-spread-partial/OPL163SpreadWitnessData.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.witnessData36
+    file: opl163-qfano-spread-partial/OPL163SpreadWitnessData.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.witnessData39
+    file: opl163-qfano-spread-partial/OPL163SpreadWitnessData.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.witnessData41
+    file: opl163-qfano-spread-partial/OPL163SpreadWitnessData.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.witnessData43
+    file: opl163-qfano-spread-partial/OPL163SpreadWitnessData.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.witnessData46
+    file: opl163-qfano-spread-partial/OPL163SpreadWitnessData.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.witnessData48
+    file: opl163-qfano-spread-partial/OPL163SpreadWitnessData.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.witnessData50
+    file: opl163-qfano-spread-partial/OPL163SpreadWitnessData.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.witnessData54
+    file: opl163-qfano-spread-partial/OPL163SpreadWitnessData.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.tripleTwo
+    file: opl163-qfano-spread-partial/OPL163SpreadWitnessFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.tripleSeven
+    file: opl163-qfano-spread-partial/OPL163SpreadWitnessFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.quadrupleTwo
+    file: opl163-qfano-spread-partial/OPL163SpreadWitnessFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.quadrupleSeven
+    file: opl163-qfano-spread-partial/OPL163SpreadWitnessFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.unpack_xor
+    file: opl163-qfano-spread-partial/OPL163PackedData.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.unpack_packed
+    file: opl163-qfano-spread-partial/OPL163PackedData.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.laterFast_eq
+    file: opl163-qfano-spread-partial/OPL163PackedData.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.good3Fast_eq
+    file: opl163-qfano-spread-partial/OPL163PackedCheck.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.good4Fast_eq
+    file: opl163-qfano-spread-partial/OPL163PackedCheck.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.fastRow_triple
+    file: opl163-qfano-spread-partial/OPL163PackedCheck.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.fastRow_quad
+    file: opl163-qfano-spread-partial/OPL163PackedCheck.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast0
+    file: opl163-qfano-spread-partial/OPL163PackedPilot.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast1
+    file: opl163-qfano-spread-partial/OPL163PackedRows0.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast2
+    file: opl163-qfano-spread-partial/OPL163PackedRows0.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast3
+    file: opl163-qfano-spread-partial/OPL163PackedRows0.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast4
+    file: opl163-qfano-spread-partial/OPL163PackedRows1.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast5
+    file: opl163-qfano-spread-partial/OPL163PackedRows1.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast6
+    file: opl163-qfano-spread-partial/OPL163PackedRows1.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast7
+    file: opl163-qfano-spread-partial/OPL163PackedRows2.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast8
+    file: opl163-qfano-spread-partial/OPL163PackedRows2.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast9
+    file: opl163-qfano-spread-partial/OPL163PackedRows2.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast10
+    file: opl163-qfano-spread-partial/OPL163PackedRows2.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast11
+    file: opl163-qfano-spread-partial/OPL163PackedRows3.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast12
+    file: opl163-qfano-spread-partial/OPL163PackedRows3.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast13
+    file: opl163-qfano-spread-partial/OPL163PackedRows3.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast14
+    file: opl163-qfano-spread-partial/OPL163PackedRows3.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast15
+    file: opl163-qfano-spread-partial/OPL163PackedRows4.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast16
+    file: opl163-qfano-spread-partial/OPL163PackedRows4.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast17
+    file: opl163-qfano-spread-partial/OPL163PackedRows4.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast18
+    file: opl163-qfano-spread-partial/OPL163PackedRows4.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast19
+    file: opl163-qfano-spread-partial/OPL163PackedRows4.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast20
+    file: opl163-qfano-spread-partial/OPL163PackedRows4.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast21
+    file: opl163-qfano-spread-partial/OPL163PackedRows4.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast22
+    file: opl163-qfano-spread-partial/OPL163PackedRows4.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast23
+    file: opl163-qfano-spread-partial/OPL163PackedRows5.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast24
+    file: opl163-qfano-spread-partial/OPL163PackedRows5.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast25
+    file: opl163-qfano-spread-partial/OPL163PackedRows5.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast26
+    file: opl163-qfano-spread-partial/OPL163PackedRows5.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast27
+    file: opl163-qfano-spread-partial/OPL163PackedRows5.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast28
+    file: opl163-qfano-spread-partial/OPL163PackedRows5.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast29
+    file: opl163-qfano-spread-partial/OPL163PackedRows5.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast30
+    file: opl163-qfano-spread-partial/OPL163PackedRows5.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast31
+    file: opl163-qfano-spread-partial/OPL163PackedRows5.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast32
+    file: opl163-qfano-spread-partial/OPL163PackedRows6.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast33
+    file: opl163-qfano-spread-partial/OPL163PackedRows6.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast34
+    file: opl163-qfano-spread-partial/OPL163PackedRows6.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast35
+    file: opl163-qfano-spread-partial/OPL163PackedRows6.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast36
+    file: opl163-qfano-spread-partial/OPL163PackedRows6.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast37
+    file: opl163-qfano-spread-partial/OPL163PackedRows6.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast38
+    file: opl163-qfano-spread-partial/OPL163PackedRows7.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast39
+    file: opl163-qfano-spread-partial/OPL163PackedRows7.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast40
+    file: opl163-qfano-spread-partial/OPL163PackedRows7.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast41
+    file: opl163-qfano-spread-partial/OPL163PackedRows7.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast42
+    file: opl163-qfano-spread-partial/OPL163PackedRows7.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast43
+    file: opl163-qfano-spread-partial/OPL163PackedRows7.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast44
+    file: opl163-qfano-spread-partial/OPL163PackedRows7.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast45
+    file: opl163-qfano-spread-partial/OPL163PackedRows8.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast46
+    file: opl163-qfano-spread-partial/OPL163PackedRows8.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast47
+    file: opl163-qfano-spread-partial/OPL163PackedRows8.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast48
+    file: opl163-qfano-spread-partial/OPL163PackedRows8.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast49
+    file: opl163-qfano-spread-partial/OPL163PackedRows8.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast50
+    file: opl163-qfano-spread-partial/OPL163PackedRows8.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast51
+    file: opl163-qfano-spread-partial/OPL163PackedRows8.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast52
+    file: opl163-qfano-spread-partial/OPL163PackedRows8.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast53
+    file: opl163-qfano-spread-partial/OPL163PackedRows8.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast54
+    file: opl163-qfano-spread-partial/OPL163PackedRows8.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.rowFast55
+    file: opl163-qfano-spread-partial/OPL163PackedRows8.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.allRowsFast
+    file: opl163-qfano-spread-partial/OPL163PackedTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.spread_table_iff_fast
+    file: opl163-qfano-spread-partial/OPL163PackedTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.all_labels_valid_fast
+    file: opl163-qfano-spread-partial/OPL163PackedTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.triple_spectrum_fast
+    file: opl163-qfano-spread-partial/OPL163PackedTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL163.quadruple_spectrum_fast
+    file: opl163-qfano-spread-partial/OPL163PackedTerminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentOPL163PackedFresh.literal_triples
+    file: opl163-qfano-spread-partial/IndependentOPL163PackedFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentOPL163PackedFresh.literal_quads
+    file: opl163-qfano-spread-partial/IndependentOPL163PackedFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.normalize_pair
+    file: fc-st-four-hub-local/FCSTFourCore.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.word8_represent
+    file: fc-st-four-hub-local/FCSTFourCore.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.route_pull
+    file: fc-st-four-hub-local/FCSTFourCore.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.template_count
+    file: fc-st-four-hub-local/FCSTFourTemplates.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.covered_third_zero
+    file: fc-st-four-hub-local/FCSTFourCheck.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.covered_third_two
+    file: fc-st-four-hub-local/FCSTFourCheck.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.covered_third_three
+    file: fc-st-four-hub-local/FCSTFourCheck.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.covered_normalized
+    file: fc-st-four-hub-local/FCSTFourCheck.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.four_hub_word_detour
+    file: fc-st-four-hub-local/FCSTFourCheck.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.interp_key_reflect
+    file: fc-st-four-hub-local/FCSTFourGraph.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: FCSTFour.consecutive_adj
+    file: fc-st-four-hub-local/FCSTFourGraph.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.interp_adj
+    file: fc-st-four-hub-local/FCSTFourGraph.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.four_hub_list_detour
+    file: fc-st-four-hub-local/FCSTFourGraph.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.four_hub_native_detour
+    file: fc-st-four-hub-local/FCSTFourGraph.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.sample_route_valid
+    file: fc-st-four-hub-local/FCSTFourAudit.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.sample_route_renamed_invalid
+    file: fc-st-four-hub-local/FCSTFourAudit.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.sample_hub_alias
+    file: fc-st-four-hub-local/FCSTFourAudit.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.literal_graph_consumer
+    file: fc-st-four-hub-local/FCSTFourAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.key_comp
+    file: fc-st-four-hub-local/FCSTFourCore.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: FCSTFour.token_adj_pull
+    file: fc-st-four-hub-local/FCSTFourCore.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: FCSTFour.fin4_values
+    file: fc-st-four-hub-local/FCSTFourCheck.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.no_same_middle
+    file: fc-st-four-hub-local/FCSTFourCheck.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.covered_01
+    file: fc-st-four-hub-local/FCSTFourSlice01.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.covered_02
+    file: fc-st-four-hub-local/FCSTFourSlice02.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.covered_03
+    file: fc-st-four-hub-local/FCSTFourSlice03.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.covered_20
+    file: fc-st-four-hub-local/FCSTFourSlice20.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.covered_21
+    file: fc-st-four-hub-local/FCSTFourSlice21.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.covered_23
+    file: fc-st-four-hub-local/FCSTFourSlice23.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.covered_30
+    file: fc-st-four-hub-local/FCSTFourSlice30.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.covered_31
+    file: fc-st-four-hub-local/FCSTFourSlice31.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.covered_32
+    file: fc-st-four-hub-local/FCSTFourSlice32.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: IndependentFCSTFourFresh.literal_local
+    file: fc-st-four-hub-local/IndependentFCSTFourFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.splice_chain
+    file: fc-st-four-hub-local/FCSTFourSplice.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.arbitrary_path_window_detour
+    file: fc-st-four-hub-local/FCSTFourSplice.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.outside_alias_positive
+    file: fc-st-four-hub-local/FCSTFourSplice.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: FCSTFour.longer_from_splice
+    file: fc-st-four-hub-local/FCSTFourPairRoute.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.pairMiddle_perm
+    file: fc-st-four-hub-local/FCSTFourPairRoute.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.pairMiddle_chain
+    file: fc-st-four-hub-local/FCSTFourPairRoute.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.two_hub_reverse_detour
+    file: fc-st-four-hub-local/FCSTFourPairRoute.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.one_hub_insert
+    file: fc-st-four-hub-local/FCSTFourPairRoute.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.vertexAt_injective
+    file: fc-st-four-hub-local/FCSTFourIndexed.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.adjacent_decomp
+    file: fc-st-four-hub-local/FCSTFourIndexed.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.vertexAt_adj
+    file: fc-st-four-hub-local/FCSTFourIndexed.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.indexed_one_hub
+    file: fc-st-four-hub-local/FCSTFourIndexed.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.indexed_two_hubs
+    file: fc-st-four-hub-local/FCSTFourIndexed.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.no_short_cover
+    file: fc-st-four-hub-local/FCSTFourShortMasks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.short6_pair
+    file: fc-st-four-hub-local/FCSTFourShortMasks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.short7_pair
+    file: fc-st-four-hub-local/FCSTFourShortMasks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.twoMask_cover
+    file: fc-st-four-hub-local/FCSTFourShortMasks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.twoMask_degree
+    file: fc-st-four-hub-local/FCSTFourShortMasks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.twoMask_noPair
+    file: fc-st-four-hub-local/FCSTFourShortMasks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.pathMask_card_eq
+    file: fc-st-four-hub-local/FCSTFourShortGraph.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.short_cover_hasPair
+    file: fc-st-four-hub-local/FCSTFourShortGraph.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.revised_ST_short
+    file: fc-st-four-hub-local/FCSTFourShortGraph.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.revised_ST_long_four
+    file: fc-st-four-hub-local/FCSTFourComplete.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.revised_ST_four
+    file: fc-st-four-hub-local/FCSTFourComplete.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.literal_revised_ST_four
+    file: fc-st-four-hub-local/FCSTFourComplete.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.outside_sides
+    file: fc-st-four-hub-local/FCSTFourPairRoute.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: FCSTFour.old_middle_avoids
+    file: fc-st-four-hub-local/FCSTFourPairRoute.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.vertexAt_some
+    file: fc-st-four-hub-local/FCSTFourIndexed.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.vertexAt_mem
+    file: fc-st-four-hub-local/FCSTFourIndexed.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.no_mask1
+    file: fc-st-four-hub-local/FCSTFourShortMasks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.no_mask2
+    file: fc-st-four-hub-local/FCSTFourShortMasks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.no_mask3
+    file: fc-st-four-hub-local/FCSTFourShortMasks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.no_mask4
+    file: fc-st-four-hub-local/FCSTFourShortMasks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.mask5_omits_one
+    file: fc-st-four-hub-local/FCSTFourShortMasks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.mask6_one
+    file: fc-st-four-hub-local/FCSTFourShortMasks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.mask6_four
+    file: fc-st-four-hub-local/FCSTFourShortMasks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.mask7_two
+    file: fc-st-four-hub-local/FCSTFourShortMasks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.mask7_one
+    file: fc-st-four-hub-local/FCSTFourShortMasks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.mask7_five
+    file: fc-st-four-hub-local/FCSTFourShortMasks.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTFour.mem_pathMask
+    file: fc-st-four-hub-local/FCSTFourShortGraph.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentFCSTFourBoundedFresh.literal_original_bounded4
+    file: fc-st-four-hub-local/IndependentFCSTFourBoundedFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTParity.endAt_append
+    file: fc-st-four-hub-local/FCSTParityRotate.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTParity.revFrom_append
+    file: fc-st-four-hub-local/FCSTParityRotate.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTParity.endAt_revFrom
+    file: fc-st-four-hub-local/FCSTParityRotate.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTParity.revFrom_involution
+    file: fc-st-four-hub-local/FCSTParityRotate.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTParity.revFrom_vertices
+    file: fc-st-four-hub-local/FCSTParityRotate.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTParity.revFrom_labels
+    file: fc-st-four-hub-local/FCSTParityRotate.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTParity.legs_append
+    file: fc-st-four-hub-local/FCSTParityRotate.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTParity.legs_revFrom_iff
+    file: fc-st-four-hub-local/FCSTParityRotate.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTParity.rotate_vertices
+    file: fc-st-four-hub-local/FCSTParityRotate.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTParity.rotate_labels
+    file: fc-st-four-hub-local/FCSTParityRotate.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTParity.rotate_endpoint
+    file: fc-st-four-hub-local/FCSTParityRotate.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTParity.rotate_legs
+    file: fc-st-four-hub-local/FCSTParityRotate.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTParity.rotate_back
+    file: fc-st-four-hub-local/FCSTParityRotate.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: FCSTParityAudit.reversed_exact
+    file: fc-st-four-hub-local/FCSTParityRotateAudit.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: FCSTParityAudit.pivot_exact
+    file: fc-st-four-hub-local/FCSTParityRotateAudit.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: FCSTParityAudit.inverse_exact
+    file: fc-st-four-hub-local/FCSTParityRotateAudit.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: FCSTParity.paired_card_even
+    file: fc-st-four-hub-local/FCSTParityCount.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTParity.even_options
+    file: fc-st-four-hub-local/FCSTParityCount.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTParity.exists_other_closing
+    file: fc-st-four-hub-local/FCSTParityCount.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTParityCountAudit.concrete_pair
+    file: fc-st-four-hub-local/FCSTParityCountAudit.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: FCSTParityCountAudit.concrete_second
+    file: fc-st-four-hub-local/FCSTParityCountAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentSTParityFresh.literal_rotation
+    file: fc-st-four-hub-local/IndependentSTParityFresh.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: IndependentSTParityFresh.literal_second_closing
+    file: fc-st-four-hub-local/IndependentSTParityFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.boundary_shift
+    file: opl180-outward-permutive-temporal-words/OPL180Extreme.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.boundary_last
+    file: opl180-outward-permutive-temporal-words/OPL180Extreme.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.run_upper
+    file: opl180-outward-permutive-temporal-words/OPL180Extreme.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.run_extreme
+    file: opl180-outward-permutive-temporal-words/OPL180Extreme.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.rightCopy_permutive
+    file: opl180-outward-permutive-temporal-words/OPL180Extreme.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: OPL180.run_rightCopy
+    file: opl180-outward-permutive-temporal-words/OPL180Extreme.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.pivot_strict
+    file: opl180-outward-permutive-temporal-words/OPL180Trace.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.fill_at
+    file: opl180-outward-permutive-temporal-words/OPL180Trace.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.fill_outside
+    file: opl180-outward-permutive-temporal-words/OPL180Trace.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.fill_agree_below
+    file: opl180-outward-permutive-temporal-words/OPL180Trace.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.temporal_trace_injective
+    file: opl180-outward-permutive-temporal-words/OPL180Trace.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.temporal_trace_bijective
+    file: opl180-outward-permutive-temporal-words/OPL180Trace.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.temporal_trace_unique
+    file: opl180-outward-permutive-temporal-words/OPL180Trace.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.temporal_trace_rightCopy
+    file: opl180-outward-permutive-temporal-words/OPL180Trace.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.trace_mass_exact
+    file: opl180-outward-permutive-temporal-words/OPL180WordMass.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.bit_mass_nonneg
+    file: opl180-outward-permutive-temporal-words/OPL180WordMass.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.min_le_bit_mass
+    file: opl180-outward-permutive-temporal-words/OPL180WordMass.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.bit_mass_le_max
+    file: opl180-outward-permutive-temporal-words/OPL180WordMass.lean
+    axioms:
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.word_mass_bounds
+    file: opl180-outward-permutive-temporal-words/OPL180WordMass.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.temporal_word_mass_bounds
+    file: opl180-outward-permutive-temporal-words/OPL180WordMass.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.max_bias_lt_one
+    file: opl180-outward-permutive-temporal-words/OPL180WordMass.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.symmetric_radius_step
+    file: opl180-outward-permutive-temporal-words/OPL180Audit.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.right_shift_control
+    file: opl180-outward-permutive-temporal-words/OPL180Audit.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: OPL180.constant_false_control
+    file: opl180-outward-permutive-temporal-words/OPL180Audit.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: OPL180.constant_false_not_permutive
+    file: opl180-outward-permutive-temporal-words/OPL180Audit.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.stationary_trace_same
+    file: opl180-outward-permutive-temporal-words/OPL180Audit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.stationary_trace_not_surjective
+    file: opl180-outward-permutive-temporal-words/OPL180Audit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentOPL180Fresh.exact_run_iterate
+    file: opl180-outward-permutive-temporal-words/IndependentOPL180Fresh.lean
+    axioms:
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentOPL180Fresh.literal_trace_eq
+    file: opl180-outward-permutive-temporal-words/IndependentOPL180Fresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentOPL180Fresh.literal_unique
+    file: opl180-outward-permutive-temporal-words/IndependentOPL180Fresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentOPL180Fresh.literal_finite_mass
+    file: opl180-outward-permutive-temporal-words/IndependentOPL180Fresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180Prob.constant_tail_null
+    file: opl180-outward-permutive-temporal-words/OPL180ProbLimit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180Prob.eventual_constant_null
+    file: opl180-outward-permutive-temporal-words/OPL180ProbLimit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180Prob.ae_both_values
+    file: opl180-outward-permutive-temporal-words/OPL180ProbLimit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180Prob.constant_trace_is_eventual
+    file: opl180-outward-permutive-temporal-words/OPL180ProbLimitAudit.lean
+    axioms: []
+    sorry_count: 0
+  - declaration: OPL180.run_congr_support
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderSupport.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.run_support_mem_word
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderSupport.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.word_congr_support
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderSupport.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.mem_pivotSet_iff
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderSupport.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.outside_not_pivot
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderSupport.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.support_subset_pivots_union
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderSupport.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.pivot_outside_disjoint
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderSupport.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.baseOn_mem
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderSupport.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180.fill_finite_agree
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderSupport.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180Prob.cylinder_law_univ
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderBound.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180Prob.cylinder_law_singleton
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderBound.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180Prob.finite_complement_mass_one
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderBound.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180Prob.filled_cylinder_bound
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderBound.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180Prob.chosen_word_spec
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderBound.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180Prob.finite_cylinder_word_bound
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderBound.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180Prob.cylinder_initial_ae_both
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderBound.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180Prob.bernoulli_weights_sum
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderOriginal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180Prob.bernoulli_weight_le_max
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderOriginal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180Prob.symmetric_bernoulli_cylinders_ae_both
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderOriginal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180CylinderAudit.support_deduplicates
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180CylinderAudit.empty_word_support
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180CylinderAudit.shared_bit_marginal_control
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180CylinderAudit.shared_bit_joint_control
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: OPL180CylinderAudit.shared_bit_violates_product_bound
+    file: opl180-outward-permutive-temporal-words/OPL180CylinderAudit.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentCover1943Fresh.literal_profile
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Fresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.summand_le
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Excess.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.pair_le
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Excess.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.triple_le
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Excess.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.unique_excess_pair
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Excess.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.sum_indicator
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Incidence.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.point_total
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Incidence.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.pair_symm
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Incidence.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.pair_diag
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Incidence.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.pair_row
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Incidence.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.triple_row
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Incidence.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.triple_lower
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Incidence.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.pair_lower
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Incidence.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.point_lower
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Incidence.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.point_restore
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Terminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.pair_restore
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Terminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.base_row
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Terminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.point_excess_total
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Terminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.pair_excess_row
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Terminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.pair_excess_symm
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Terminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.pair_excess_diag
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Terminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.critical_profile
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Terminal.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentCover1943RepeatFresh.literal_count_nodup
+    file: iar-cover-19-4-3-critical-profile/IARCover1943RepeatFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IndependentCover1943RepeatFresh.literal_matchings
+    file: iar-cover-19-4-3-critical-profile/IARCover1943RepeatFresh.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.triple_restore
+    file: iar-cover-19-4-3-critical-profile/IARCover1943TripleExcess.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.triple_swap12
+    file: iar-cover-19-4-3-critical-profile/IARCover1943TripleExcess.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.triple_swap23
+    file: iar-cover-19-4-3-critical-profile/IARCover1943TripleExcess.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.excess_swap12
+    file: iar-cover-19-4-3-critical-profile/IARCover1943TripleExcess.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.excess_swap23
+    file: iar-cover-19-4-3-critical-profile/IARCover1943TripleExcess.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.excess_zero_repeat
+    file: iar-cover-19-4-3-critical-profile/IARCover1943TripleExcess.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.triple_base_row
+    file: iar-cover-19-4-3-critical-profile/IARCover1943TripleExcess.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.excess_row
+    file: iar-cover-19-4-3-critical-profile/IARCover1943TripleExcess.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.ordinary_excess_row
+    file: iar-cover-19-4-3-critical-profile/IARCover1943TripleExcess.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.unique_positive_in_unit_row
+    file: iar-cover-19-4-3-critical-profile/IARCover1943TripleExcess.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.ordinary_excess_bound
+    file: iar-cover-19-4-3-critical-profile/IARCover1943TripleExcess.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.all_excess_binary
+    file: iar-cover-19-4-3-critical-profile/IARCover1943TripleExcess.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.triple_multiplicity_le_two
+    file: iar-cover-19-4-3-critical-profile/IARCover1943TripleExcess.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.sum3_add
+    file: iar-cover-19-4-3-critical-profile/IARCover1943RepeatMass.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.sum3_swap12
+    file: iar-cover-19-4-3-critical-profile/IARCover1943RepeatMass.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.sum3_swap23
+    file: iar-cover-19-4-3-critical-profile/IARCover1943RepeatMass.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.sum3_swap13
+    file: iar-cover-19-4-3-critical-profile/IARCover1943RepeatMass.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.triple_total
+    file: iar-cover-19-4-3-critical-profile/IARCover1943RepeatMass.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.triple_base_total
+    file: iar-cover-19-4-3-critical-profile/IARCover1943RepeatMass.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.total_excess_ordered
+    file: iar-cover-19-4-3-critical-profile/IARCover1943RepeatMass.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.sorted_partition
+    file: iar-cover-19-4-3-critical-profile/IARCover1943RepeatMass.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.ordered_six_sorted
+    file: iar-cover-19-4-3-critical-profile/IARCover1943RepeatMass.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.exact_repeated_triples
+    file: iar-cover-19-4-3-critical-profile/IARCover1943RepeatMass.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.sortedExcess_is_indicator
+    file: iar-cover-19-4-3-critical-profile/IARCover1943RepeatMass.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.exact_repeat_count
+    file: iar-cover-19-4-3-critical-profile/IARCover1943RepeatMass.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.duplicate_triple_ge_two
+    file: iar-cover-19-4-3-critical-profile/IARCover1943NoDuplicate.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.no_duplicate_blocks
+    file: iar-cover-19-4-3-critical-profile/IARCover1943NoDuplicate.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.exceptional_card
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Matchings.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.low_mem
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Matchings.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.exceptional_subset
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Matchings.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.gap_card
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Matchings.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.gap_mem
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Matchings.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.gap_swap
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Matchings.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.ordinary_of_low
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Matchings.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.matching_at_a
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Matchings.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.matching_disjoint
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Matchings.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.matching_symm
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Matchings.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.regular_swap
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Matchings.lean
+    axioms:
+    - Classical.choice
+    - Quot.sound
+    - propext
+    sorry_count: 0
+  - declaration: IARCover1943.critical_matchings
+    file: iar-cover-19-4-3-critical-profile/IARCover1943Matchings.lean
     axioms:
     - Classical.choice
     - Quot.sound

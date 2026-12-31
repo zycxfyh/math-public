@@ -1,0 +1,141 @@
+{
+  "scope": "Exact finite temporal trace bijection and product weights; for a supplied native measure finite-joint cylinder law, nondegenerate weights yield the finite word bound and simultaneously at every integer site almost-everywhere both values arbitrarily late. Conditional cylinder law; no verified canonical infinite-product identification or unrestricted density classification.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "native_scopes": [
+    {
+      "native_scope": "opl180-outward-permutive-temporal-words",
+      "source_archive_sha256": "dd3a94e6260e1065635d943282a017da4e33c0cc15429fc258e28f92ea415be3",
+      "full_archive_sha256": "41c313fe4e48a1c9014536269c42fcb4829dfe883a5dcc4812366fba26fc6542",
+      "original_receipt_sha256": "bb729630fbf002313804adee504fa3b1d5eaf151d8e31a0045b8c92ad5d525b2",
+      "accepted_module_count": 5,
+      "unique_audit_count": 31,
+      "negative_controls": [
+        {
+          "source": "OPL180Wrong.lean.txt",
+          "source_sha256": "f1cce1cd76578aeb4044ffb99ddc34ab28de5ad893335c69538e183d287063db",
+          "status": "actual false rejected; exit1/no object; original receipt binds actual evidence"
+        }
+      ],
+      "terminal_declarations": [
+        "IndependentOPL180Fresh.literal_trace_eq",
+        "IndependentOPL180Fresh.literal_unique",
+        "IndependentOPL180Fresh.literal_finite_mass"
+      ]
+    },
+    {
+      "native_scope": "opl180-conditional-probability-limit",
+      "source_archive_sha256": "a7540b4a1411d00cd5fa7b205e1511f4c2cab8b3a7b5ff053b34ee4891239b3b",
+      "full_archive_sha256": "e3135e9e95e71917139a7e5615bedeffded20db42ec77424916410ab31231490",
+      "original_receipt_sha256": "fcf85324957f1550437fdad7d98afbb2191102ab2f553ad16060903461a62bd0",
+      "accepted_module_count": 2,
+      "unique_audit_count": 4,
+      "negative_controls": [
+        {
+          "source": "OPL180ProbLimitWrong.lean.txt",
+          "source_sha256": "8e5ae843be68ab756690dce5fae396a7357680550d52c1ad5ee3eb20da3e6f93",
+          "status": "actual false rejected; exit1/no object; original receipt binds actual evidence"
+        }
+      ],
+      "terminal_declarations": [
+        "OPL180Prob.constant_tail_null",
+        "OPL180Prob.eventual_constant_null",
+        "OPL180Prob.ae_both_values"
+      ]
+    },
+    {
+      "native_scope": "opl180-native-finite-cylinder-probability-bridge",
+      "source_archive_sha256": "6d0f7f687ea6f40e8816de4a7b3cce632beb6e7d1e3e4631570bee6499109aee",
+      "full_archive_sha256": "56c2bbf6373f55ec650ebed0f11dab5b7d3d53f14486c1352e2d7ecebeeb94f7",
+      "original_receipt_sha256": "09861f907632f4be5bdeee101d2f587be871f7434988855ca6c304f5d3520bdc",
+      "accepted_module_count": 5,
+      "unique_audit_count": 24,
+      "negative_controls": [
+        {
+          "source": "OPL180CylinderWrong.lean.txt",
+          "source_sha256": "b2cc163df99ca75ce84161342e75dcb5890cb3a32982fb413a06668b801c8d6f",
+          "status": "actual false rejected; exit1/no object; original receipt binds actual evidence"
+        }
+      ],
+      "terminal_declarations": [
+        "OPL180Prob.finite_cylinder_word_bound",
+        "OPL180Prob.cylinder_initial_ae_both",
+        "OPL180Prob.symmetric_bernoulli_cylinders_ae_both"
+      ]
+    }
+  ],
+  "unique_catalogued_declarations": 59,
+  "accepted_module_count": 12,
+  "accepted_sources": [
+    {
+      "module": "IndependentOPL180CylinderFresh",
+      "source_sha256": "934afc285f4f41850e69f428456054e8b20e0295e9a1d138e2575e22662e24db",
+      "bytes": 1074
+    },
+    {
+      "module": "IndependentOPL180Fresh",
+      "source_sha256": "122fc05b0d2861c5b5062db5cfcb23fa3df482e6730e7297572d31b31d798448",
+      "bytes": 3764
+    },
+    {
+      "module": "OPL180Audit",
+      "source_sha256": "3b9ab88aaab24ca8e6039c102c68621ce067e7544c5a9011ef762d2e9633a54c",
+      "bytes": 2707
+    },
+    {
+      "module": "OPL180CylinderAudit",
+      "source_sha256": "80162ba6b55498f9ee2760cd49f15fd96aa32fc9d8ed8b203337bac0dda6b71f",
+      "bytes": 2472
+    },
+    {
+      "module": "OPL180CylinderBound",
+      "source_sha256": "504afb311004300700b84bd7ec15bcf24e1d0e82f2affd0b26316440bcf31692",
+      "bytes": 8128
+    },
+    {
+      "module": "OPL180CylinderOriginal",
+      "source_sha256": "f03a14c29b5c8fa609dc24bc8a2db574ac0dc99eb93f05d2099423e003df55ac",
+      "bytes": 1877
+    },
+    {
+      "module": "OPL180CylinderSupport",
+      "source_sha256": "88d28eec14e6340fe868b6896f16df921eefdfc5e32a97123c903e673193d7bc",
+      "bytes": 3774
+    },
+    {
+      "module": "OPL180Extreme",
+      "source_sha256": "4b16469e2ace75f0475ff6b1b0a8b7a1bc33560d76e0e61924991019eb1836bb",
+      "bytes": 3622
+    },
+    {
+      "module": "OPL180ProbLimit",
+      "source_sha256": "0ff20737e2334451d60560e13014e513dbfdcf5a33a816196e99c4d52da5904d",
+      "bytes": 2695
+    },
+    {
+      "module": "OPL180ProbLimitAudit",
+      "source_sha256": "540df256f2b3af0c72c3fa6e687ea54135f07536783d76da6273102dbd9f9ba9",
+      "bytes": 459
+    },
+    {
+      "module": "OPL180Trace",
+      "source_sha256": "843ccca4fcfc4de9205f3612a0c4f98f3cc91d2205522dc2e72d3951c5fa202d",
+      "bytes": 5388
+    },
+    {
+      "module": "OPL180WordMass",
+      "source_sha256": "e273e33904fff43334605c95d4a907d385237eef1c8d257889cdc47c0de4ce1c",
+      "bytes": 3989
+    }
+  ],
+  "terminal_declarations": [
+    "OPL180Prob.symmetric_bernoulli_cylinders_ae_both"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded prepublication",
+  "public_clean_replay": "separately qualified by protected CI"
+}

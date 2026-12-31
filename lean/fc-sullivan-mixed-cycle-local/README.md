@@ -12,3 +12,13 @@ Under specified shortest positive cycle, missing-neighbour caps and local hypoth
 - Scope fc-sullivan-native-four-window-mixed-cross: 14 audit names; terminals FCSullivanGraph.actual_no_mixed_to_sending, FCSullivanGraph.actual_no_receiving_to_mixed
 - Scope fc-sullivan-native-level-strong-order: 15 audit names; terminals FCSullivanGraph.original_strong_order_bound, FCSullivanGraph.graph_level_mono
 - Scope fc-sullivan-native-middle-one-cut: 21 audit names; terminals FCSullivanGraph.middle_one_cut_rank, FCSullivanGraph.middle_one_cut_acyclic
+
+
+## Capped feedback extension
+
+For m >= 6, OriginalFree finite digraphs with at most m-1 non-neighbours per vertex satisfy the original Sullivan directed-deletion feedback inequality, with the exact gamma count and coefficient. Earlier local, strongly connected and middle-cut scopes are retained. Conditional capped subclass only, not unrestricted Sullivan or priority. Formal Conjectures Authors Apache-2.0 predicate attribution remains. Liang–Xu arXiv:1204.4516, Kai Lum high-girth small-order result, and CFZ arXiv:2612.38920 (distinct second-neighbourhood scope) are prior context.
+
+[Exact terminal](FCSullivanGraphFeedback.lean) | [Combined qualification](NATIVE-PUBLIC-VERIFICATION.json). 10 additional accepted modules and 45 distinct audited declarations.
+
+- Scope fc-sullivan-native-gamma-induced-cycle-budget: 20 audit names; terminals FCSullivanGraph.twice_gamma_eq_missing_sum, FCSullivanGraph.induced_original_free, FCSullivanGraph.induced_missing_cap, FCSullivanGraph.induced_gamma_le_rooted, FCSullivanGraph.cycle_image_missing_sum, FCSullivanGraph.level_gamma_budget
+- Scope fc-sullivan-native-complete-capped-feedback-variant: 25 audit names; terminals FCSullivanGraph.capped_sullivan_feedback, FCSullivanGraph.original_sullivan_capped_variant, IndependentSullivanFeedbackFresh.literal_capped_sullivan

@@ -1,0 +1,6 @@
+import OPL168SelectRows
+open Matrix
+
+-- Omitting the common-kernel premise cannot give a nonsingular submatrix.
+example : (0 : Matrix (Fin 1) (Fin 1) ℤ).det ≠ 0 := by
+  simp [Matrix.det_fin_one]

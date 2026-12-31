@@ -1,0 +1,49 @@
+{
+  "scope": "Finite fixed supported word repetition endpoint equivalences and nonstrict mass bound, including exact kite repetition for all real 0<A<1. Not infinite unboundedness or the almost-everywhere conjecture; known irrational kite results credited.",
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+  },
+  "native_scopes": [
+    {
+      "source_archive_sha256": "745c9321ce3967f7b62beae8a2d9136a4d8d88b46fcbde1c7a601a1134c22af3",
+      "full_archive_sha256": "d82b4427bbeec2eed516020fc7453831bba4d76a28bc2ad5f553ec3cfe35f0e9",
+      "original_receipt_sha256": "e40a3df97c283dee4ef4bdf975c559b6a68541191d43293b1b637ec3dcfa6591",
+      "accepted_module_count": 3,
+      "unique_audit_count": 18,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "42c3333bd04241c46b544c5a19fca4fecc6bfc61f1e55b8b76b7e8419f77c729",
+        "log_sha256": "bf110d769d6ed18e88f16fa315e39e8dcaa85b2309d20e72d91367904be5aeda"
+      }
+    }
+  ],
+  "unique_catalogued_declarations": 18,
+  "accepted_module_count": 3,
+  "accepted_sources": [
+    {
+      "module": "PC691IndependentAudit",
+      "source_sha256": "cbb9b5e536636deaea2ae65343ffe31c489ca17fcf45ac4a9df0486637f7b4f6",
+      "bytes": 1186
+    },
+    {
+      "module": "PC691KiteRepeat",
+      "source_sha256": "f238fbd2100d294ff3d76112d603df08139002b73c5b3512effd800e0977e991",
+      "bytes": 3146
+    },
+    {
+      "module": "PC691RepeatMargin",
+      "source_sha256": "df5762b32cbd297cd73455bd014811daf7e666e1e63ccd1336e761f660488bf3",
+      "bytes": 7049
+    }
+  ],
+  "terminal_declarations": [
+    "PC691.kite_repetition_exact"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded",
+  "public_clean_replay": "separately qualified",
+  "prior_provenance": {}
+}

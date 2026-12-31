@@ -1,0 +1,54 @@
+{
+  "scope": "For every finite alphabet size q, length-two avoiding families with sizes a,b exist exactly when an integer x satisfies the stated finite inequalities, including the full-word overlap. Exact finite length-two profile only; general original solved by Zakharov, no first-discovery or general-length claim.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "native_scopes": [
+    {
+      "source_archive_sha256": "97d8454173b2349c9a2adbb01df15b4b28fb2edf6148cf67de33b996e9ace420",
+      "full_archive_sha256": "6255d14aba32d6b2705961f2f280ac8204d59e2a598cc5727ef2b47126abb8fe",
+      "original_receipt_sha256": "2488702379e8b92b7fdf270ed334ff618ff30b9049dad90b8ee9af2ba8d883fc",
+      "accepted_module_count": 4,
+      "unique_audit_count": 15,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "ce3d1e6a90ada9761a1ffddbf0ef003343567ee18576a34dd35c82dda0dd6a96",
+        "log_sha256": "3f60dd05bd3c157710843515043094103f97d7dae76d01c40e34273ca902e8a3"
+      }
+    }
+  ],
+  "unique_catalogued_declarations": 15,
+  "accepted_module_count": 4,
+  "accepted_sources": [
+    {
+      "module": "FCSuffixPrefixTwoAttainment",
+      "source_sha256": "202142705bd45470d863fda1104a3d60889babda149c3b8cbd8b0aa86963fefa",
+      "bytes": 4588
+    },
+    {
+      "module": "FCSuffixPrefixTwoAudit",
+      "source_sha256": "c1d60bd183436ab3734d26b0033c70fb9b195083fa7344db4906bc24a3d71834",
+      "bytes": 1445
+    },
+    {
+      "module": "FCSuffixPrefixTwoBounds",
+      "source_sha256": "dbbb47426c159b302e4b83af5e59dd51b3b26452f6cffe26d54807d12583fe78",
+      "bytes": 3833
+    },
+    {
+      "module": "FCSuffixPrefixTwoOriginal",
+      "source_sha256": "91b013464fe4540deae6dd5feaa6fe4255ebb35a2e83eab68f78f11d29f1c544",
+      "bytes": 3545
+    }
+  ],
+  "terminal_declarations": [
+    "FCSuffixPrefixTwo.exact_pair_profile"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded",
+  "public_clean_replay": "separately qualified",
+  "prior_provenance": {}
+}

@@ -1,0 +1,6 @@
+import FCDeVosCycles
+open FCDeVos
+-- The restored old arc has a real rainbow directed 4-cycle.
+example : ¬ Function.Injective (fun i : Fin 4 ↦ mutantCol (mutantCycle i) (mutantCycle (i+1))) := by
+  unfold Function.Injective mutantCol col
+  decide +kernel

@@ -1,0 +1,4 @@
+import OPL168IntegerScale
+import Mathlib.Tactic.NormNum
+-- Omitting determinant scaling and claiming the half-coordinate is already one.
+example : (1:ℚ)/2 = 1 := by norm_num

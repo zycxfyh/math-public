@@ -373,11 +373,11 @@ sources = ["https://iar.center/p/Math.Code.A22_10/agent.txt"]
 
 [pc3531-near-saturated-periodic-rows]
 zh = "有限周期着色行和带标号循环表"
-summary = "Supplied saturated and near-saturated finite winding lifts: exact row defect, pair compatibility and labelled cyclic table equivalence/count with factor 3, plus all-column integer winds."
+summary = "Supplied saturated and near-saturated finite winding lifts; exact row defect, pair compatibility, cyclic table count, column winding and guarded labelled double-near count 3 M choose(L+M-1,M)."
 summary_zh = "有限周期着色行和带标号循环表；详见精确证明范围。"
-limit = "Given hypotheses and guards only; no full torus lift, trace formula, double saturation or infinite Gibbs classification."
+limit = "Given hypotheses and guards, not unrestricted finite torus or infinite Gibbs classification."
 limit_zh = "仅限原生已验证范围，不扩大为未证明的全题结论。"
-lead = "PC3531.cyclic_table_count"
+lead = "PC3531.doubleNear_table_closed_count"
 sources = ["https://openrsi.foundation/openrsi-physics/commons/p/PC-003531/"]
 
 [p112-adaptive-linear-range-parity]
@@ -397,3 +397,66 @@ limit = "Classical related separator implication, not general Ore characterizati
 limit_zh = "仅限原生已验证范围，不扩大为未证明的全题结论。"
 lead = "GeodeticClique.no_clique_separator_of_delete_vertex_preconnected"
 sources = ["https://problems.talksofrecord.com/problem/characterization-of-geodetic-graphs/"]
+
+[fc-devos-rainbow-cycle-counterexample]
+zh = "任意颜色单色可达性与彩虹环反例"
+summary = "Explicit six-vertex four-colour tournament with no rainbow directed cycle of any length and no monochromatic source; extends to every order n at least six."
+summary_zh = "任意颜色单色可达性与彩虹环反例：精确证明范围。"
+limit = "Refutes the second arbitrary-colour question, not the three-colour Sands–Sauer–Woodrow conjecture; no priority, minimality or upstream acceptance."
+limit_zh = "仅在所述条件与证明范围内成立；不宣称原题全部解决。"
+lead = "FCDeVos.refute_original_question"
+sources = ["https://www.openproblemgarden.org/op/monochromatic_reachability_vs_rainbow_triangles"]
+
+[opl168-ideal-width-integer-certificates]
+zh = "树绘图条件整数证书与双列压缩"
+summary = "Finite rational active-system separation, original nonsingular row selection, signed integer scaling and factorial coordinate bounds; fixed at most two columns rank compression preserving order, orientation and point-on-closed-segment membership."
+summary_zh = "树绘图条件整数证书与双列压缩：精确证明范围。"
+limit = "Conditional algebraic and width-two geometry statements only; not arbitrary segment intersection, full tree drawing, general width, NP membership or hardness."
+limit_zh = "仅在所述条件与证明范围内成立；不宣称原题全部解决。"
+lead = "OPL168.bounded_sign_system"
+sources = ["https://problems.talksofrecord.com/problem/complexity-of-minimum-width-ideal-tree-drawings/"]
+
+[opg-complex-product-sharp-half]
+zh = "复数乘积均值不等式最佳常数与等号"
+summary = "Best constant 1/2 for every positive finite length uniformly on the complex unit disk, least constant also individually for every n at least two; n=1 all real constants, n=2 exact identity, n at least three equality only for constant tuples."
+summary_zh = "复数乘积均值不等式最佳常数与等号：精确证明范围。"
+limit = "Original existence already solved; prior local quadratic observation credited. No first-discovery claim or unproved cosine characterization."
+limit_zh = "仅在所述条件与证明范围内成立；不宣称原题全部解决。"
+lead = "OPGComplexProduct.exact_sharp_constant"
+sources = ["https://openproblemgarden.org/op/inequality_of_complex_numbers"]
+
+[iar-cerny13-simple-idempotent]
+zh = "十三态循环单点幂等自动机精确重置阈值"
+summary = "For ZMod13 with a(q)=q+1 and b changing only 0 to d, nonzero d has shortest reset word length 12+11(13-d.val); d=0 is nonsynchronizing."
+summary_zh = "十三态循环单点幂等自动机精确重置阈值：精确证明范围。"
+limit = "Specific family only; general binary 13-state conjecture remains open and no IAR submission or priority."
+limit_zh = "仅在所述条件与证明范围内成立；不宣称原题全部解决。"
+lead = "IARCerny13Simple.exact_reset_threshold"
+sources = ["https://iar.center/p/Community.Formal.ErnConjectureFor13"]
+
+[iar-chung-matrix-free-conditional-template]
+zh = "无矩阵条件单边拓展障碍"
+summary = "An arbitrary Fin50 reference satisfying explicit arms, satellite-pair and bridge premises cannot have a symmetric monochromatic-triangle-free Fin51 extension differing by at most one unordered old edge."
+summary_zh = "无矩阵条件单边拓展障碍：精确证明范围。"
+limit = "Conditional only; no existence of reference, fixed seed data, global Ramsey bound or IAR score."
+limit_zh = "仅在所述条件与证明范围内成立；不宣称原题全部解决。"
+lead = "IARChung50.Template.no_one_edit_of_reference"
+sources = ["https://iar.center/p/Math.Ramsey.3_3_3_3/agent.txt"]
+
+[fc-suffix-prefix-length2-exact]
+zh = "长度二前后缀回避族精确有限剖面"
+summary = "For every finite alphabet size q, length-two avoiding families with sizes a,b exist exactly when an integer x satisfies the stated finite inequalities, including the full-word overlap."
+summary_zh = "长度二前后缀回避族精确有限剖面：精确证明范围。"
+limit = "Exact finite length-two profile only; general original solved by Zakharov, no first-discovery or general-length claim."
+limit_zh = "仅在所述条件与证明范围内成立；不宣称原题全部解决。"
+lead = "FCSuffixPrefixTwo.exact_pair_profile"
+sources = ["https://mathoverflow.net/questions/508648/maximal-sets-of-strings-with-no-prefix-suffix-overlap"]
+
+[pc691-finite-outer-billiard-repeat]
+zh = "有限支持重复与风筝外台球轨迹"
+summary = "Finite fixed supported word repetition endpoint equivalences and nonstrict mass bound, including exact kite repetition for all real 0<A<1."
+summary_zh = "有限支持重复与风筝外台球轨迹：精确证明范围。"
+limit = "Not infinite unboundedness or the almost-everywhere conjecture; known irrational kite results credited."
+limit_zh = "仅在所述条件与证明范围内成立；不宣称原题全部解决。"
+lead = "PC691.kite_repetition_exact"
+sources = ["https://openrsi.foundation/openrsi-physics/commons/p/PC-000691/"]

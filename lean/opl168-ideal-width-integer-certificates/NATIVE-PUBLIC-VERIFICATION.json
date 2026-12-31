@@ -1,0 +1,181 @@
+{
+  "scope": "Finite rational active-system separation, original nonsingular row selection, signed integer scaling and factorial coordinate bounds; fixed at most two columns rank compression preserving order, orientation and point-on-closed-segment membership. Conditional algebraic and width-two geometry statements only; not arbitrary segment intersection, full tree drawing, general width, NP membership or hardness.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "native_scopes": [
+    {
+      "source_archive_sha256": "bbfbdd0f5d63182f6838dc590227c53dcad625269acd7cd70271e24c5fb1b612",
+      "full_archive_sha256": "bbd6e640d48363f002d05feed37070437a16d678bcca7447e72a798314b08a02",
+      "original_receipt_sha256": "c7f8e9e8f1eefc57a60abd0e20bf08e5f0cd8761a8fd49ffacfeae4a99a0832d",
+      "accepted_module_count": 2,
+      "unique_audit_count": 4,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "6f8c727c702ca3d8ed2b047b29798c44f1ef7df98f922d5ddf096318d1e7c9fc",
+        "log_sha256": "5fe5b0fc1877925db9c947bdd0b6b78b674ef8f77aece0f3168349debdf1cbc7"
+      }
+    },
+    {
+      "source_archive_sha256": "edbf2df110e82f4b349ffbf19a0ada53962ff8ae401de1b30c6747bf47a120df",
+      "full_archive_sha256": "22ca0959a3f6509d839d2fcf669243085035ffc20a76edc4f2f12176b3b20193",
+      "original_receipt_sha256": "63e3153b34cde50f79850fa3d9c1c8d9ca38e227f7b1df3bac578db26a695030",
+      "accepted_module_count": 2,
+      "unique_audit_count": 3,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "5ca9cd1f14e5d859b2b79cf0b5466b13969c74e96692c15c02dfbd25dd7434a7",
+        "log_sha256": "7ceb1192368906b01bccf15b47f36e5d2e916ddebdf03299a4887491503a6b70"
+      }
+    },
+    {
+      "source_archive_sha256": "c25740833cb0d579422f687fe6e2e0fabe7f66bba192b27d7e9cf2a1af3e1b26",
+      "full_archive_sha256": "bde20ec4b96db15e40ae612fca2e5069b57a303ebb174837b48403dafa89a8af",
+      "original_receipt_sha256": "9d419405b81aaf76fec59a24c6c0e18f4f418e273332f9d1af857dd70969c886",
+      "accepted_module_count": 3,
+      "unique_audit_count": 4,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "318283d4473d5a553de0f60ea20b3f7cc54e0e81e1a1c00f5ac06bb65837cec3",
+        "log_sha256": "4e6decfa0d7ac9471a0b40ec830a92f0836ab942c6e105109a8213691bb7cf2c"
+      }
+    },
+    {
+      "source_archive_sha256": "ecb14db93f38f9c5f65859f4ebe98e5dcff1a5eae9502d5e4b5d956b7c740091",
+      "full_archive_sha256": "9d66b56949b562a437bbd6efa3d564e183569a3fdcabe4b827093b58b3c09203",
+      "original_receipt_sha256": "144e7d92c80d2612c8ca20b452307f486fe76da2608f24495e0dd2ff65f19073",
+      "accepted_module_count": 2,
+      "unique_audit_count": 1,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "39a6cbbc7f4e65d314d9e200b3d976c7983237418ca6d297bfcc2ee612d83ae2",
+        "log_sha256": "6ea7a69a7df87de48bd4905d643d8deeb1eb360d2d892ade8b6537de2e701038"
+      }
+    },
+    {
+      "source_archive_sha256": "6587493df4ca508a65f9792cdb10716ca3b15da936b95f86d19cea0ab00a8c55",
+      "full_archive_sha256": "34b968afb00ae5ef8dadbfa5c62ffb12044c8b149a340447d4728100c1eabc0a",
+      "original_receipt_sha256": "e8ac0d09064a5e2e287e3a0a6b50ce031e1a3bb76d680607a799e8a2c1d6cbc6",
+      "accepted_module_count": 2,
+      "unique_audit_count": 2,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "9cbe8444c876a796c08ab5e2828042531f93ad051337e21203921a5b630578c6",
+        "log_sha256": "f6a77bf691ca7d304763b263fb030cb2c33b231462beb8a12f2e2439c3945f0d"
+      }
+    },
+    {
+      "source_archive_sha256": "d9cc1fd5b5b73381624abd38e0bc92d61ff3fdbf3fc78580a93f494e3c76a438",
+      "full_archive_sha256": "c438d6b250389ddcc2de67673fdbb6e1f977a5922118bd5cbd2c88c786664a7d",
+      "original_receipt_sha256": "1d9f7234a37dc03b72b48cceb2cbecf63d57a69b0efab9a0246c6ccec1dc7a16",
+      "accepted_module_count": 2,
+      "unique_audit_count": 6,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "b9046a387f8db4174f90ee9cef08765fc6f58099912608d5dcfbd1bc1ddb1741",
+        "log_sha256": "bdc5805eec8cf07eb2e990f8aabae09c5cc480051a1ea7925a795e64c3b7212b"
+      }
+    },
+    {
+      "source_archive_sha256": "20f6e1307d3dbecdb1bee6e1312d3f8d23541bb7199e4287488e04760c1b7c64",
+      "full_archive_sha256": "957a66da02c8cae01eda72ff1d2d77abc79328a3f27ed50bb7bc4bcc2d7e39c8",
+      "original_receipt_sha256": "957f95b82cfd6679bb31ace03dfd82c50fda217218a5d2a56beeaa6b9452d5a2",
+      "accepted_module_count": 2,
+      "unique_audit_count": 7,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "dbe82ea454cf9f8e197ea65d1b14714bfee5540b7f204e1b580a0ea1868f54ff",
+        "log_sha256": "77395f0cac7a9fa9d8f63f312a56450c055c271a08c7f1b86f1b12ed32d63c2f"
+      }
+    }
+  ],
+  "unique_catalogued_declarations": 27,
+  "accepted_module_count": 15,
+  "accepted_sources": [
+    {
+      "module": "OPL168ActiveAudit",
+      "source_sha256": "4056b24f3a69719280ea6d279efdc50ffc6b6bb5e5416edbf9cfad74d662d8ea",
+      "bytes": 1132
+    },
+    {
+      "module": "OPL168ActiveMax",
+      "source_sha256": "fbfd6549640b6210f2d8e1633836512e2b14ea0f4316005936738c035884cb25",
+      "bytes": 1924
+    },
+    {
+      "module": "OPL168Boundary",
+      "source_sha256": "26494b3c423acffe0c21a41395905f56134e605f48a49fa29d4c8d2745c7ad28",
+      "bytes": 5161
+    },
+    {
+      "module": "OPL168BoundedSystem",
+      "source_sha256": "8f5ff5f20cfdfb442b0dfeac897b523d9366d4ac0a27b377a6098c48afa9f205",
+      "bytes": 3771
+    },
+    {
+      "module": "OPL168BoundedSystemAudit",
+      "source_sha256": "32fc215ce2bc6ab71aa85e7af0c56e0dfd855ebc96154c3eb1ba58e14fa88d85",
+      "bytes": 1292
+    },
+    {
+      "module": "OPL168IntegerBound",
+      "source_sha256": "19afea6556510ec53259349b13b9b63a730cd19096834bfb613c8527c311605a",
+      "bytes": 3674
+    },
+    {
+      "module": "OPL168IntegerBoundAudit",
+      "source_sha256": "6f7dc87bd3ee4ec3f09d06c6af50f02bff1c4be23a3308aeba3bce746467bed3",
+      "bytes": 698
+    },
+    {
+      "module": "OPL168IntegerScale",
+      "source_sha256": "7ae6ee424a74d94802c2776c7c19137f251d9fe681fb80c66b8a24cbb102f804",
+      "bytes": 3246
+    },
+    {
+      "module": "OPL168IntegerScaleAudit",
+      "source_sha256": "0f0276cf7a7b3faec88b52230dae5cc107cda2b17c7d74fc20727a1c620ee9cd",
+      "bytes": 855
+    },
+    {
+      "module": "OPL168SegmentMember",
+      "source_sha256": "ae8f7de8ed462ac4b1129553b33b824ea768bcf33c3dfa1fc951301e323f01d1",
+      "bytes": 5699
+    },
+    {
+      "module": "OPL168SegmentMemberAudit",
+      "source_sha256": "1326b6e6cbd0c497a9f60d70c3b05a5bab315d9cf166eb9e33dbba7feff6c1f0",
+      "bytes": 947
+    },
+    {
+      "module": "OPL168SelectRows",
+      "source_sha256": "14ed564c50a542e5f766f1c2a05a80a11d93006bee59a5cff33257d88f9ae2c9",
+      "bytes": 2231
+    },
+    {
+      "module": "OPL168SelectRowsAudit",
+      "source_sha256": "f7bd49d6a5b1820e264cf958c4bfa721b3d92176d2362442b0223f892899989c",
+      "bytes": 755
+    },
+    {
+      "module": "OPL168WidthTwo",
+      "source_sha256": "3991a839f94ac8ed336ac6e9a4975311ba0ff786c808b6fc6930adb1ee72c5d7",
+      "bytes": 5770
+    },
+    {
+      "module": "OPL168WidthTwoAudit",
+      "source_sha256": "cdb1f00ebf9947aaf73c82e35f92af306cbbd7abb55bbd55230b2c9ee235f9d7",
+      "bytes": 983
+    }
+  ],
+  "terminal_declarations": [
+    "OPL168.bounded_sign_system"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded",
+  "public_clean_replay": "separately qualified",
+  "prior_provenance": {}
+}

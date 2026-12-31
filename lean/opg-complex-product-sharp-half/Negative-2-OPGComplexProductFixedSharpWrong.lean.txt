@@ -1,0 +1,9 @@
+import OPGComplexProductFixedSharp
+open scoped BigOperators
+open OPGComplexProduct
+-- Concrete n=3, e=1/4: ratio 3/8, so c=1/3 is false.
+example : ‖(∏ i, fixedWitness 1 (1/4) i) - (finMean (fixedWitness 1 (1/4)))^3‖ ≤
+    (1/3:ℝ)*(∑ i, ‖fixedWitness 1 (1/4) i-finMean (fixedWitness 1 (1/4))‖^2) := by
+  rw [fixedWitness_error 1 (1/4) (by norm_num) (by norm_num),
+    fixedWitness_variance 1 (1/4) (by norm_num)]
+  norm_num

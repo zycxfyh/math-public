@@ -1,0 +1,4 @@
+import OPL168IntegerBound
+import Mathlib.Tactic.NormNum
+-- A one-coordinate RHS 2 cannot satisfy the unit RHS bound.
+example : |(2:ℤ)| ≤ (1:ℤ) := by norm_num

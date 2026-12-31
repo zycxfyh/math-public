@@ -1,0 +1,108 @@
+{
+  "scope": "Best constant 1/2 for every positive finite length uniformly on the complex unit disk, least constant also individually for every n at least two; n=1 all real constants, n=2 exact identity, n at least three equality only for constant tuples. Original existence already solved; prior local quadratic observation credited. No first-discovery claim or unproved cosine characterization.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "native_scopes": [
+    {
+      "source_archive_sha256": "60485ab292fa430200de59cf7c9ebd3660f5fd54c202ad67d0b8d5bd1227a077",
+      "full_archive_sha256": "935f905b591bc305bc7dec365744ac27a9bc8dd3891f12d3142998ce420856d4",
+      "original_receipt_sha256": "6cb22fedb0b2fe2cfafa888e46d22b7d81da3a0cb13258b1ff1e798c96166993",
+      "accepted_module_count": 4,
+      "unique_audit_count": 26,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "4d16f89ad0e501e84508cd188ee2756658fb5f040799d9d9ef8e835f43622a56",
+        "log_sha256": "9ab09e903705a35dbd8c16b2365613bccccf21a319f2b4f02003d82310011d90"
+      }
+    },
+    {
+      "source_archive_sha256": "626869491a69b935d9db7f5f7329636d18c853cefb3574cd8d5571e5a13363fe",
+      "full_archive_sha256": "53225b2bb88b947f4ba09f666d3010ef7e48c565ff94d6b456dde6092a3acbfc",
+      "original_receipt_sha256": "c2ad75dfc584f720f1bc865f2201799915fd62748a2ba2b9406c393a86a622de",
+      "accepted_module_count": 3,
+      "unique_audit_count": 10,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "58216af5e81313fdd111a2c21bc5347c61b05cd0718b77c559591ae5f5b9a691",
+        "log_sha256": "1aeba723a2acdc343a088d0d2bd0418d7bdb6faad9d44dc7179d6fccc7ebd2bf"
+      }
+    },
+    {
+      "source_archive_sha256": "0c45740fe5d24285d57a983f7396a36247ab7687c81f2b7bdb1e40dd55f10d31",
+      "full_archive_sha256": "ecbbef3c29cf30ee3500ae5a683d6ff52b8f59e39fd95f73c3df6b3b49e07bdf",
+      "original_receipt_sha256": "79ee994c70c5763867b308775fc5cea5e6067eb5215a701986bad0e5c6814360",
+      "accepted_module_count": 3,
+      "unique_audit_count": 11,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "df96661647df300a7ef4b64f0af642f12ec3aee52329e292179b2a319166757b",
+        "log_sha256": "0624f8c614ac805b1f9c9f468f35830870a0055f15eed1de7e999074349d18fa"
+      }
+    }
+  ],
+  "unique_catalogued_declarations": 47,
+  "accepted_module_count": 10,
+  "accepted_sources": [
+    {
+      "module": "IndependentOPGComplexProductAudit",
+      "source_sha256": "2d83abc3402fce6817b72b47a166c30012034f93a76880ce3dbc827159b535fc",
+      "bytes": 1916
+    },
+    {
+      "module": "OPGComplexProductBlock",
+      "source_sha256": "c67eebd1fdbca1e296e1011c01b323fc7471523454b414c22c613177a091d80b",
+      "bytes": 3707
+    },
+    {
+      "module": "OPGComplexProductFixedSharp",
+      "source_sha256": "8de8d4f7bb31728f2f5c64d6ab7a5c0cafa5674eeb70a6da006cf544cc463012",
+      "bytes": 2849
+    },
+    {
+      "module": "OPGComplexProductFixedSharpAudit",
+      "source_sha256": "49a96dfb40bd54a025cc846e4015fea5f0e52b8a0f575c73247153ae2c8d653a",
+      "bytes": 608
+    },
+    {
+      "module": "OPGComplexProductFixedWitness",
+      "source_sha256": "164cc10592140087b2386309ec92707049712772f31f0793cbebe16f63847dc4",
+      "bytes": 2581
+    },
+    {
+      "module": "OPGComplexProductList",
+      "source_sha256": "95708ab2cdc52f6fc908ade5f1258f2e7523e889d20a624868ecea15ac17cbea",
+      "bytes": 4716
+    },
+    {
+      "module": "OPGComplexProductOriginal",
+      "source_sha256": "cdb744ad39332fd08273ebc1c43a543194a0bb72164ef1b4cfc5fcd4f98ec0e1",
+      "bytes": 2916
+    },
+    {
+      "module": "OPGComplexProductStrictAudit",
+      "source_sha256": "8669d56610a93e48a33337f9d1b3d90c137d22b7110410e9c695a3436f6d0880",
+      "bytes": 858
+    },
+    {
+      "module": "OPGComplexProductStrictBlock",
+      "source_sha256": "4403e79c1874a6927f0929c009d706dd64ca72c11560ee4acfbb80f5044d741e",
+      "bytes": 4228
+    },
+    {
+      "module": "OPGComplexProductStrictEquality",
+      "source_sha256": "4034e1eda2290b2b4d8541469547ac4938bb52d2a0e30fa66a58265cfc8c3eb9",
+      "bytes": 4562
+    }
+  ],
+  "terminal_declarations": [
+    "OPGComplexProduct.exact_sharp_constant"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded",
+  "public_clean_replay": "separately qualified",
+  "prior_provenance": {}
+}

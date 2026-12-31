@@ -1,0 +1,4 @@
+/- Genuine false mathematical bridge claim with constant reference. -/
+import ChungTemplate
+open IARChung50.Template
+example : ∃ q ∈ block 0, (0 : IARChung50.Col) = 1 := by decide +kernel

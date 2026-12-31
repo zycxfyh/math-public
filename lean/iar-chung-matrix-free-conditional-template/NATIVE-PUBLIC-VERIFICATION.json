@@ -1,0 +1,49 @@
+{
+  "scope": "An arbitrary Fin50 reference satisfying explicit arms, satellite-pair and bridge premises cannot have a symmetric monochromatic-triangle-free Fin51 extension differing by at most one unordered old edge. Conditional only; no existence of reference, fixed seed data, global Ramsey bound or IAR score.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "native_scopes": [
+    {
+      "source_archive_sha256": "bba209cdd09a3e501265edc56f1c56e01eeb79fecfe3d43533fa85b35df87687",
+      "full_archive_sha256": "022ebbc05435f1b9329bfbc7b2226c2f5263d8969743c4069c1206df5cbe98c9",
+      "original_receipt_sha256": "e63eb848afd6b60b80dfcf22ca30ddbd19a285e1cd2c956fcee27c1d6eabf271",
+      "accepted_module_count": 3,
+      "unique_audit_count": 10,
+      "negative_control": {
+        "status": "rejected_exit1_no_object",
+        "source_sha256": "5fabf26b2e8fd7b1d200173bca57d09b3f3b7c20f511f8e755d16a31012c0bcb",
+        "log_sha256": "11ae61f87bdb32fd9142d8ffc4cadb39d362d76f6b05374574f1f4375da46ff9"
+      }
+    }
+  ],
+  "unique_catalogued_declarations": 10,
+  "accepted_module_count": 3,
+  "accepted_sources": [
+    {
+      "module": "ChungTemplate",
+      "source_sha256": "98785f9014736a44eca73aba3cbeb3e4792617e25c31891e01df9d8158a24de7",
+      "bytes": 9186
+    },
+    {
+      "module": "ChungTemplateFresh",
+      "source_sha256": "4b6c107e013459a2bc836e73a33e2c3a8bb5f098618ac4a0d71190c0347277d8",
+      "bytes": 935
+    },
+    {
+      "module": "IARChung50Degree",
+      "source_sha256": "e813bae3bb8e29230c0b9974301257a204fc0f75b913cd06d5a00c4716bc6ed3",
+      "bytes": 10349
+    }
+  ],
+  "terminal_declarations": [
+    "IARChung50.Template.no_one_edit_of_reference"
+  ],
+  "all_axioms_standard_three_or_subset": true,
+  "sorry_count": 0,
+  "independent_actual_review": "recorded",
+  "public_clean_replay": "separately qualified",
+  "prior_provenance": {}
+}

@@ -1,0 +1,6 @@
+import FCDeVosSinkChain
+open FCDeVos.SinkChain
+-- Truly false: an appended sink has no arc back into the old tournament.
+example : (joinG 1).Adj (.inr 0) (.inl 0) := by
+  change False
+  decide +kernel

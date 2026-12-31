@@ -1,0 +1,3 @@
+import OPL144MatrixAudit
+-- Identity matrix on two coordinates does not have rank one.
+example : Matrix.rank (1 : Matrix (Fin 2) (Fin 2) (ZMod 2)) = 1 := by simp

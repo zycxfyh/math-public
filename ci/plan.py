@@ -518,7 +518,7 @@ def qualify_retired_owners(groups, statuses, base, inventory):
                     or set(p for p in head if p.startswith(prefix)) != {readme}):
                 return set()
             archived = f"https://github.com/zycxfyh/math-public/tree/{base}/lean/{owner}".encode()
-            if archived not in (inventory.ROOT / readme).read_bytes():
+            if archived not in git("cat-file", "blob", head[readme]):
                 return set()
         # Current helper binds exact HEAD bytes and all current proof sources.
         # The extra generated preprint guide, if changed, is bound below too.

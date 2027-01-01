@@ -7,6 +7,7 @@ import subprocess as sp
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from test_readme_selection import make_repo, git, put, commit, source
 
 class RetiredOwnerTests(unittest.TestCase):
@@ -166,3 +167,39 @@ class RetiredOwnerTests(unittest.TestCase):
         git(self.repo,"update-index","--chmod=+x","lean/alpha/README.md")
         commit(self.repo,"different redirect mode")
         self.assertEqual(self.run_plan(),["beta"])
+
+    def check_dirty_redirect_not_read(self, *, symlink):
+        import plan as planner
+        self.start()
+        self.retire()
+        commit(self.repo, "retirement")
+        readme = self.repo / "lean/alpha/README.md"
+        if symlink:
+            sentinel = self.root / "sentinel.txt"
+            sentinel.write_bytes(b"never read this symlink target")
+            readme.unlink()
+            try:
+                readme.symlink_to(sentinel)
+            except OSError as err:
+                self.skipTest("native symlink unavailable: " + str(err))
+            self.assertTrue(readme.is_symlink())
+        else:
+            readme.write_bytes(b"dirty redirect")
+        self.assertTrue(git(self.repo, "status", "--porcelain", "-z").stdout)
+        fields = git(self.repo, "diff", "--name-status", "-z", "--no-renames",
+                     self.base, "HEAD").stdout.decode().split("\0")
+        statuses = list(zip(fields[0:-1:2], fields[1:-1:2]))
+        original_read = Path.read_bytes
+        def guarded_read(path):
+            self.assertNotEqual(path, readme, "retired redirect read before worktree validation")
+            return original_read(path)
+        with patch.object(planner.inventory, "ROOT", self.repo), patch.object(Path, "read_bytes", guarded_read):
+            self.assertEqual(planner.qualify_retired_owners({"beta": object()},
+                                                           statuses, self.base, planner.inventory), set())
+        self.assertEqual(self.run_plan(), ["beta"])
+
+    def test_dirty_regular_redirect_not_read_before_validation(self):
+        self.check_dirty_redirect_not_read(symlink=False)
+
+    def test_dirty_symlink_redirect_not_read_before_validation(self):
+        self.check_dirty_redirect_not_read(symlink=True)

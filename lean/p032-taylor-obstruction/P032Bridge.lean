@@ -49,7 +49,6 @@ theorem closure_without_product_test {R k : Type} [CommRing R] [Field k] (x y z 
   rw [map_one] at h
   exact one_ne_zero h
 
-
 /-- All nontrivial positive-degree DG identities, and the reduced product table,
 specialized to the actual localized polynomial ring. -/
 theorem rational_dg_identities :
@@ -75,5 +74,15 @@ theorem rational_dg_identities :
   exact ⟨h₁,h₂,h₃,alternating _ _,skew _ _,associative _ _,leibniz₁₁ _ _ _,
     leibniz₁₂ _ _ _,leibniz₁₃ _ _ _,leibniz₂₂ _ _ _,
     fibre₁₁ _ _ _ (residue_var 0) (residue_var 1),fibre₁₂ _ _ _ (residue_var 0) (residue_var 1)⟩
+
+/-- Even after any change of module coordinates, no surjective functional
+kills a nonzero scalar multiple of the column. In particular, the image cannot
+lie in a direct summand with a free complement of rank one. -/
+theorem no_rational_hyperplane {M : Type} [AddCommGroup M] [Module Local M]
+    (e : Three Local ≃ₗ[Local] M) (q : M →ₗ[Local] Local) (hq : Function.Surjective q)
+    {t : Local} (ht : t ≠ 0) :
+    q (e (D₃ (Xloc 0) (Xloc 1) (Xloc 2) t)) ≠ 0 :=
+  no_hyperplane local_regular (IsLocalRing.residue Local) (residue_var 0) (residue_var 1)
+    (residue_var 2) e q hq ht
 
 end P032Taylor

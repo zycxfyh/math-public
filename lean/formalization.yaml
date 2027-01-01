@@ -20827,6 +20827,7 @@ status:
   - {"declaration":"P032Taylor.Strands.six_letters","file":"p032-taylor-obstruction/P032Fibre.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
   - {"declaration":"P032Taylor.rational_dg_identities","file":"p032-taylor-obstruction/P032Bridge.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
   - {"declaration":"P032Taylor.no_rational_split","file":"p032-taylor-obstruction/P032Bridge.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.no_rational_hyperplane","file":"p032-taylor-obstruction/P032Bridge.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

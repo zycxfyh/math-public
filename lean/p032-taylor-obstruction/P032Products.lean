@@ -265,4 +265,54 @@ theorem no_split_data [IsDomain R] (h : Regular x y z) (π : R →+* k)
 
 end Lifts
 
+/-- Over this regular sequence every scalar row killing the top column
+has zero reduction on the entire free module. No choice of product is used. -/
+theorem syzygy_row_zero (h : Regular x y z) (π : R →+* k)
+    (hx : π x = 0) (hy : π y = 0) (hz : π z = 0)
+    (l : Three R →ₗ[R] R) (kill : l (D₃ x y z 1) = 0) (v : Three R) :
+    π (l v) = 0 := by
+  rw [top_expansion,map_add,map_add,map_smul,map_smul,map_smul] at kill
+  simp only [smul_eq_mul,mul_one,neg_mul] at kill
+  let r := l (e₁ R)
+  let s := l (e₂ R)
+  let w := l (e₃ R)
+  change z*r + -(y*s) + x*w = 0 at kill
+  obtain ⟨a,b,hr⟩ := h.modXY (-w) s r (by
+    calc z*r = (z*r + -(y*s) + x*w) + (x*(-w) + y*s) := by ring1
+         _ = _ := by rw [kill,zero_add])
+  have e : x*(z*a+w) + y*(z*b-s) = 0 := by
+    rw [hr] at kill
+    calc x*(z*a+w) + y*(z*b-s) = z*(x*a+y*b) + -(y*s) + x*w := by ring1
+         _ = 0 := kill
+  obtain ⟨t,ht,hu⟩ := syzygy h e
+  have hw : w = -(y*t)-z*a := by rw [← ht]; ring1
+  have hs : s = z*b-x*t := by rw [← hu]; ring1
+  have h₁ : π (l (e₁ R)) = 0 := by change π r = 0; rw [hr]; simp [hx,hy]
+  have h₂ : π (l (e₂ R)) = 0 := by change π s = 0; rw [hs]; simp [hx,hz]
+  have h₃ : π (l (e₃ R)) = 0 := by change π w = 0; rw [hw]; simp [hy,hz]
+  rw [expand_three v,map_add l,map_add l,map_smul l,map_smul l,map_smul l]
+  simp [h₁,h₂,h₃]
+
+/-- Even after any change of module coordinates, no surjective functional
+kills a nonzero scalar multiple of the column. In particular, the image cannot
+lie in a direct summand with a free complement of rank one. -/
+theorem no_hyperplane (h : Regular x y z) (π : R →+* k)
+    (hx : π x = 0) (hy : π y = 0) (hz : π z = 0)
+    {M : Type} [AddCommGroup M] [Module R M]
+    (e : Three R ≃ₗ[R] M) (q : M →ₗ[R] R) (hq : Function.Surjective q)
+    {t : R} (ht : t ≠ 0) :
+    q (e (D₃ x y z t)) ≠ 0 := by
+  intro kill
+  have eq : D₃ x y z t =
+      t • D₃ x y z 1 := by
+    simp [D₃,Prod.smul_mk,mul_comm]
+  rw [eq,map_smul,map_smul,smul_eq_mul] at kill
+  obtain ⟨v,hv⟩ := hq 1
+  have hb := syzygy_row_zero h π
+    hx hy hz (q.comp e.toLinearMap)
+    ((mul_eq_zero.mp kill).resolve_left ht) (e.symm v)
+  change π (q (e (e.symm v))) = 0 at hb
+  rw [e.apply_symm_apply,hv,map_one] at hb
+  exact one_ne_zero hb
+
 end P032Taylor

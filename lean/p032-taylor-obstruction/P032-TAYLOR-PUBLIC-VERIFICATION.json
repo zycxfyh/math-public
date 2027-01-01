@@ -13,7 +13,8 @@
     "P032Taylor.all_pairings",
     "P032Taylor.Strands.six_letters",
     "P032Taylor.rational_dg_identities",
-    "P032Taylor.no_rational_split"
+    "P032Taylor.no_rational_split",
+    "P032Taylor.no_rational_hyperplane"
   ],
   "hypothesis_controls": [
     "P032Taylor.fibre_without_closure",

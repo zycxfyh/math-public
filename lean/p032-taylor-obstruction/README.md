@@ -119,6 +119,13 @@ required.
   modulo $(x,y)$. The proposed projections force both factors to equal one.
   The two controls in [P032Bridge.lean](P032Bridge.lean) show why the fibre
   tests and the unary condition are both needed.
+* **no_rational_hyperplane** verifies the alternative rank argument directly.
+  After **any** linear isomorphism in degree two, a surjection onto the
+  coefficient ring is nonzero on the image of every nonzero top vector.
+  Indeed, the regular sequence relations force every row killing the column
+  to reduce to zero on the entire module. A projection onto a free rank-one
+  complement would be surjective. This argument is independent of the
+  product comparison.
 
 | File | Checked statement or role |
 | --- | --- |

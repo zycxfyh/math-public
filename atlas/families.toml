@@ -309,15 +309,6 @@ limit_zh = "高度至少三时三阶对称在偶数元数至少八及全部至�
 lead = "P113Ternary.original_global_order_two_exact"
 sources = ["2612.39321v2"]
 
-[p032-radical-matrix-signed-words]
-zh = "根基矩阵的正合性与带符号词卷积"
-summary = "Auxiliary finite-structure formalization: radical-coordinate ranks, split-coordinate exactness, augmentation, signed words and Dynkin/convolution coefficient identities."
-summary_zh = "辅助有限结构形式化：根基坐标矩阵秩、分裂坐标正合性、增广、带符号词及 Dynkin 卷积系数恒等式。"
-limit = "No established implication from these four scopes to Question 5.3.9; no arbitrary strictly Koszul presentation, higher-homotopy construction or rational counterexample."
-limit_zh = "四组结果未建立对原问题 5.3.9 的逻辑蕴涵；不构造任意严格 Koszul 展示、高阶同伦系统或基环含有理数域的反例。"
-lead = "P032.matrix_rank_recurrence"
-sources = ["2612.39843v1"]
-
 [p045-conditional-honeycomb-factors]
 zh = "条件离散蜂窝因子"
 summary = "Explicit finite scalar honeycomb bounds beyond the original radical factor, sharp abstract conditional factors and numerical mean-rate accounting."

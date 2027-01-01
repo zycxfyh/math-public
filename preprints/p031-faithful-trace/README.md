@@ -34,7 +34,7 @@ prior facts. The present argument handles arbitrary normalization via
 the intersection of finite monogenic overrings and a complete native
 formalization of the original definitions.
 
-## Question 5.2: the dimension-one dichotomy
+## Question 5.2: the one-dimensional Noetherian local domain dichotomy
 
 [Theorem](../../lean/p031-faithful-trace/Q52HSMultiplicity.lean):
 the set of natural-valued eventual constants of the actual m-adic
@@ -52,8 +52,9 @@ trace by the length filtration and Nakayama, contradicting their
 zero intersection. In the finite case the normalization itself is a
 finite faithful MCM module, whose trace is c.
 
-This settles the dimension-one component in the degree-zero quotient
-sense. In the nonfinite case the quotient at faithful trace zero is R,
+This settles the one-dimensional Noetherian local domain case in the
+degree-zero quotient sense; general one-dimensional Cohen–Macaulay local
+rings with zero divisors are not covered. In the nonfinite case the quotient at faithful trace zero is R,
 which has infinite length and an m-adic Hilbert–Samuel function that
 is not eventually constant. The actual multiplicity of R is not
 asserted to be infinite. The unit-ideal quotient has value zero.

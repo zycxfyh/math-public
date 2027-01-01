@@ -53,7 +53,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`fc-devos-rainbow-cycle-counterexample`](fc-devos-rainbow-cycle-counterexample/) | 4.35.0 | [Arbitrary-colour monochromatic reachability versus rainbow cycles](../lean/fc-devos-rainbow-cycle-counterexample/README.md) |
 | [`opl168-ideal-width-integer-certificates`](opl168-ideal-width-integer-certificates/) | 4.35.0 | [Exact finite arithmetic certificates for ideal-width tree drawing](../lean/opl168-ideal-width-integer-certificates/README.md) |
 | [`iar-chung-matrix-free-conditional-template`](iar-chung-matrix-free-conditional-template/) | 4.35.0 | [Matrix-free conditional one-edge extension obstruction](../lean/iar-chung-matrix-free-conditional-template/README.md) |
-| [`fc-adam-tournament-local-reversal`](fc-adam-tournament-local-reversal/) | 4.35.0 | [Local tournament arc reversal and cyclic triangles](../lean/fc-adam-tournament-local-reversal/README.md) |
+| [`fc-adam-tournament-local-reversal`](fc-adam-tournament-local-reversal/) | 4.35.0 | [Local tournament arc reversal and directed simple cycles](../lean/fc-adam-tournament-local-reversal/README.md) |
 | [`fc-multipartite-path-removal-toughness`](fc-multipartite-path-removal-toughness/) | 4.35.0 | [Complete multipartite connectivity, path removal and edge toughness](../lean/fc-multipartite-path-removal-toughness/README.md) |
 | [`fc-sullivan-mixed-cycle-local`](fc-sullivan-mixed-cycle-local/) | 4.35.0 | [Capped Sullivan feedback bound for finite digraphs](../lean/fc-sullivan-mixed-cycle-local/README.md) |
 | [`opl154-one-tail-dangerous-graph`](opl154-one-tail-dangerous-graph/) | 4.35.0 | [A dangerous acyclic one-tail reference graph](../lean/opl154-one-tail-dangerous-graph/README.md) |
@@ -103,7 +103,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 
 ### [Heisenberg rational group finite-ultraproduct obstruction](../lean/p022-heisenberg-finite-ultraproduct/README.md)
 
-H(Q) is not elementarily equivalent to an ultraproduct of arbitrary finite groups; literal first-order group sentence and Los. Limited first block of Q6.1, not a general characterization. The native upper-unitriangular Heisenberg group H(Q) is not elementarily equivalent in the actual first-order group language to any ultraproduct of finite arbitrary groups. The separating sentence uses a definable injective but non-surjective square map on the restricted rational squares; finite subtype pigeonhole and native Los theorem establish the contradiction. Finite H(F3) and square witness controls are actual. This is a limited first block of Fazyl and Markhabatov Question6.1, not a full H(K), pseudo-minimax or finitely generated center characterization. Malcev 1960 interpretation and Alvir et al. Lemma2.3 are prior; no priority claimed for standard techniques.
+H(Q) is not elementarily equivalent to an ultraproduct of arbitrary finite groups; literal first-order group sentence and Los. Related finite-group obstruction, not an answer to Q6.1. The native upper-unitriangular Heisenberg group H(Q) is not elementarily equivalent in the actual first-order group language to any ultraproduct of finite arbitrary groups. The separating sentence uses a definable injective but non-surjective square map on the restricted rational squares; finite subtype pigeonhole and native Los theorem establish the contradiction. Finite H(F3) and square witness controls are actual. This is a related finite-group obstruction: H(Q) is not pseudofinite. It does not exclude ultraproducts of arbitrary infinite polycyclic, Chernikov, soluble minimax or finitely generated nilpotent groups of class at most two, and does not answer Question 6.1. Malcev 1960 interpretation and Alvir et al. Lemma2.3 are prior; no priority claimed for standard techniques.
 
 [`P022.not_ultraproduct_finite`](../lean/p022-heisenberg-finite-ultraproduct/P022SquareSentence.lean#L137)
 
@@ -115,7 +115,7 @@ With closed matching cells, a rollback condition and label gains killed by 2, th
 
 ### [Prescribed spanning path covers](../lean/p058-multipartite-paired-paths/README.md)
 
-Three inequalities characterize disjoint spanning paths with prescribed pairs of endpoints in a complete multipartite graph. The cutoffs for equal parts and for balanced bipartite endpoints use different hypotheses.
+Three inequalities characterize disjoint spanning paths with prescribed pairs of endpoints in a complete multipartite graph. The equal-part cutoff assumes t≥3 and m≥2. The balanced K_m,m cutoff uses total endpoint balance; the separately sufficient individually cross-part pairing theorem assumes the same balanced graph and p>0. Neither condition is claimed sufficient for arbitrary unbalanced bipartite graphs.
 
 [`P058.cover_iff`](../lean/p058-multipartite-paired-paths/P058Criterion.lean#L176)
 
@@ -179,9 +179,9 @@ An arbitrary Fin50 reference satisfying explicit arms, satellite-pair and bridge
 
 [`IARChung50.Template.no_one_edit_of_reference`](../lean/iar-chung-matrix-free-conditional-template/ChungTemplate.lean#L176)
 
-### [Local tournament arc reversal and cyclic triangles](../lean/fc-adam-tournament-local-reversal/README.md)
+### [Local tournament arc reversal and directed simple cycles](../lean/fc-adam-tournament-local-reversal/README.md)
 
-Under the stated out-/in-neighbourhood inclusion conditions, reversing the given arc in a finite tournament does not increase cyclic triangles, and strictly decreases them when the specified triangle exists. Local transfer only, no existence of such an arc or full Adam tournament conjecture. Prior directed-graph counterexamples credited; no priority.
+Under the stated out-/in-neighbourhood inclusion conditions, reversing the given arc in a finite tournament does not increase the total number of directed simple cycles over all lengths, and strictly decreases that total when the specified directed triangle exists. Local transfer only, no existence of such an arc or full Adam tournament conjecture. Prior directed-graph counterexamples credited; no priority.
 
 [`FCAdamLocal.local_cycle_nonincrease`](../lean/fc-adam-tournament-local-reversal/FCAdamLocalCount.lean#L65)
 
@@ -211,7 +211,7 @@ Exact 35 XOR lines and all 56 spreads of the given sorted coordinate-mask model;
 
 ### [Revised ST bounded four hubs and conditional native hub detour](../lean/fc-st-four-hub-local/README.md)
 
-Earlier at-most-four attached-vertex result retains its exact scope. For supplied finite degree-two direct-cycle state, symmetric loopless actual legs, protected seam, parity conditions and injective embedding, exact labelled nonclosing involution and finite closing parity yield a second closure with a hub; expanding and removing the seam yields a longer same-endpoint simple graph path containing all original vertices and at least one hub. Not a proof that the needed direct-cycle state and parity subgraph arise from an arbitrary original path; not unrestricted revised ST.
+Earlier at-most-four attached-vertex result retains its exact scope. For supplied finite degree-two direct-cycle state, symmetric loopless actual legs, protected seam, parity conditions and injective embedding, exact labelled nonclosing involution and finite closing parity yield a second closure with a hub; expanding and removing the seam yields a longer same-endpoint simple graph path containing the embedded vertices of the supplied S-state and at least one embedded hub. The theorem does not identify that S-state with the support of the supplied comparison path P. If every vertex of P is in the embedded S-set, it also certifies preservation of all P vertices. Not a proof that the needed direct-cycle state and parity subgraph arise from an arbitrary original path; not unrestricted revised ST.
 
 [`IndependentSTHubFresh.literal_parity_detour`](../lean/fc-st-four-hub-local/IndependentSTHubFresh.lean#L14)
 
@@ -223,7 +223,7 @@ A hypothetical 257 four-block triple cover on 19 points has the earlier exact cr
 
 ### [Native quotient-field, rank-minimum and matrix certificates for a q-matroid direct-sum subproblem](../lean/opl144-native-finite-bit-code-certificates/README.md)
 
-Exact degree11 and13 quotient fields over F2 and dimension-four subspace product injectivity; the original Ceria–Jurrius direct-sum rank minimum equals K-span rank. Actual two-by-eight matrices G over the respective native fields, for every finite row matrix Y over F2, satisfy rank(G Y^T) equal to the original minimum on the submodule generated by the rows of Y (each component rank is capped at one). Degree9, global minimum extension degree and general direct-sum representability remain open here; priority not asserted.
+Native degree-11 and degree-13 quotient fields, rank minimum and actual 2×8 matrix representations for the fixed U_{1,4}(2) sum. The catalogue also records five independent degree-nine finite bit-code assertions. The fixed sum's minimum extension degree 8 is known from Alfarano et al., Corollary 4.2 and Theorem 4.4(1). The degree-nine bit-code checks do not settle native field transport or degree-nine representation/exclusion; general direct-sum representability remains open.
 
 [`OPL144.matrix_representation13`](../lean/opl144-native-finite-bit-code-certificates/OPL144MatrixAudit.lean#L21)
 
@@ -259,7 +259,7 @@ Under literal prime-power and window guards, exact central-binomial valuation sp
 
 ### [Radical-matrix exactness and signed-word convolution](../lean/p032-radical-matrix-signed-words/README.md)
 
-Exact adjacent radical matrix ranks and strict-factor dimension filter, explicit split complexes and augmentation, integral signed word and Dynkin convolution identities. Only exact finite matrix models and word coefficient tests; no complete A-infinity/strict Koszul/PBW/Hopf/DGA or rational counterexample.
+Auxiliary finite-structure formalization: radical-coordinate ranks, split-coordinate exactness, augmentation, signed words and Dynkin/convolution coefficient identities. No established implication from these four scopes to Question 5.3.9; no arbitrary strictly Koszul presentation, higher-homotopy construction or rational counterexample.
 
 [`P032.matrix_rank_recurrence`](../lean/p032-radical-matrix-signed-words/P032RadicalMatrix.lean#L112)
 
@@ -283,7 +283,7 @@ Best constant 1/2 for every positive finite length uniformly on the complex unit
 
 ### [Finite supported repetition and kite itinerary bounds](../lean/pc691-finite-outer-billiard-repeat/README.md)
 
-Finite fixed supported word repetition endpoint equivalences and nonstrict mass bound, including exact kite repetition for all real 0<A<1. Not infinite unboundedness or the almost-everywhere conjecture; known irrational kite results credited.
+Finite fixed supported word repetition endpoint equivalences and nonstrict mass bound, including exact kite repetition for all real 0<A<1. This finite local itinerary verification does not imply the original fixed m≥4, Lebesgue-almost-everywhere single-orbit unboundedness assertion for strictly convex polygons; known irrational kite results credited.
 
 [`PC691.kite_repetition_exact`](../lean/pc691-finite-outer-billiard-repeat/PC691KiteRepeat.lean#L54)
 
@@ -319,7 +319,7 @@ Exact binary indexed-subword low-order length spectra and divisibility, ternary 
 
 ### [Finite adaptive linear range parity](../lean/p112-adaptive-linear-range-parity/README.md)
 
-Finite deterministic adaptive linear-read transcript ambiguity bound and literal fixed-site inclusive rectangle parity adapter. Not general dynamic cell-probe complexity, nonlinear memory, full range-parity problem or randomized lower bound.
+Auxiliary finite adaptive linear-read affine-fibre ambiguity proof and fixed-site inclusive rectangle parity adapter. No dynamic update/query cost theorem or lower-bound advance on Ko Question 1.4; standard parity-decision-tree mechanism, not general nonlinear or randomized cell-probe complexity.
 
 [`RangeParityLinear.uniform_ambiguous_bound`](../lean/p112-adaptive-linear-range-parity/RangeParityAmbiguityBridge.lean#L34)
 
@@ -337,7 +337,7 @@ For every finite alphabet size q, length-two avoiding families with sizes a,b ex
 
 ### [Finite periodic color rows and labelled cyclic tables](../lean/pc3531-near-saturated-periodic-rows/README.md)
 
-Supplied saturated and near-saturated finite winding lifts; exact row defect, pair compatibility, cyclic table count, column winding and guarded labelled double-near count 3 M choose(L+M-1,M). Given hypotheses and guards, not unrestricted finite torus or infinite Gibbs classification.
+Supplied saturated and near-saturated finite winding lifts; exact row defect, pair compatibility, cyclic table count, column winding and guarded labelled double-near count 3 M choose(L+M-1,M). A related auxiliary finite model: labelled periodic Z/3 row tables with supplied winding lifts; no established implication to the original d>=3 infinite homomorphism-height Gibbs-measure classification, its ergodicity hypothesis or the exhaustiveness of a shift orbit.
 
 [`PC3531.doubleNear_table_closed_count`](../lean/pc3531-near-saturated-periodic-rows/PC3531DoubleNearCount.lean#L107)
 

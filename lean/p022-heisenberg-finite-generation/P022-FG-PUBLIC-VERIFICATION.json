@@ -1,0 +1,57 @@
+{
+  "scope": "The rational Heisenberg group is not elementarily equivalent to an ultraproduct of finitely generated groups (arbitrary factors with finite generation). In particular the result excludes the polycyclic and finitely generated nilpotent class-at-most-two factor classes in Question 6.1. It does not characterize the entire class or address Chernikov/soluble minimax factors.",
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+  },
+  "source_manifest": "SHA256SUMS",
+  "verification_mode": "Native Lean direct kernel compilation and axiom inspection on the stated pin; repository CI separately checks the exact revision.",
+  "historical_reused_dependencies": [
+    {
+      "file": "P022HeisenbergCore.lean",
+      "sha256": "84b7a83f753a9dfd040a971ab1182cd01e84a6b7c4b57db34e12e09123ce704c"
+    },
+    {
+      "file": "P022HeisenbergInterpret.lean",
+      "sha256": "e9d7be51949e319f8704e0084a83013b212e93bd1803b23330dae0ad7cce08dd"
+    },
+    {
+      "file": "P022SquareObstruction.lean",
+      "sha256": "171c155c3ca3f89be6492cc351cf0a333f7e31707ce7d858fed77090f04a642c"
+    },
+    {
+      "file": "P022SquareSentence.lean",
+      "sha256": "6872e69139a2f924a52b31539278dbbc9e35f633bed297a542dab54a5203eebd"
+    }
+  ],
+  "catalogue_targets": [
+    "P022.finite_commGroup_of_sqSurj",
+    "P022.finite_abelianization",
+    "P022.commutator_le_center_of_literal",
+    "P022.finite_commutatorSet_of_fg",
+    "P022.squareSet_mem_commutatorSet",
+    "P022.finite_square_domain",
+    "P022.finite_domain_no_witness",
+    "P022.squareRootSentence_realize",
+    "P022.classTwoSentence_realize",
+    "P022.rational_square_surjective",
+    "P022.rational_literal_class_two",
+    "P022.rational_squareRootSentence",
+    "P022.rational_classTwoSentence",
+    "P022.fg_class_two_square_surj_not_witness",
+    "P022.not_ultraproduct_finitely_generated",
+    "P022.sqSurj_zmod3",
+    "P022.not_sqSurj_int",
+    "P022.not_sqSurj_zmod2",
+    "P022.finite_commSet_control",
+    "P022.literal_fresh_terminal"
+  ],
+  "negative_control_source": "P022FGWrong.lean.txt",
+  "negative_controls": [
+    "Square surjectivity of ZMod 2 is false",
+    "Failure of square surjectivity of ZMod 3 is false",
+    "The incorrect rational Heisenberg root product central coordinate is false"
+  ],
+  "scope_limit": "One explicit exclusion for the original question; no general classification or priority claim."
+}

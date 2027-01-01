@@ -23,7 +23,8 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 
 | Group relative to `lean/` | Lean | Research notes |
 | --- | --- | --- |
-| [`p022-heisenberg-finite-ultraproduct`](p022-heisenberg-finite-ultraproduct/) | 4.35.0 | [Heisenberg rational group finite-ultraproduct obstruction](../lean/p022-heisenberg-finite-ultraproduct/README.md) |
+| [`p022-heisenberg-finite-generation`](p022-heisenberg-finite-generation/) | 4.38.0-rc2 | [Heisenberg rational group finite and finitely generated ultraproduct obstructions](../lean/p022-heisenberg-finite-ultraproduct/README.md) |
+| [`p022-heisenberg-finite-ultraproduct`](p022-heisenberg-finite-ultraproduct/) | 4.35.0 | [Heisenberg rational group finite and finitely generated ultraproduct obstructions](../lean/p022-heisenberg-finite-ultraproduct/README.md) |
 | [`erdos934-abelian`](erdos934-abelian/) | 4.35.0 | [Abelian Cayley extrema for Erdős #934](../preprints/erdos934-abelian/README.md) |
 | [`lovasz-deletion-matchings`](lovasz-deletion-matchings/) | 4.35.0 | [Vertex-deletion perfect matchings](../preprints/lovasz-deletion-matchings/README.md) |
 | [`wang-wu-ore-trees`](wang-wu-ore-trees/) | 4.37.0-rc1 | [Prescribed odd-degree spanning trees](../preprints/wang-wu-ore-trees/README.md) |
@@ -102,11 +103,11 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 
 ## Source-only projects
 
-### [Heisenberg rational group finite-ultraproduct obstruction](../lean/p022-heisenberg-finite-ultraproduct/README.md)
+### [Heisenberg rational group finite and finitely generated ultraproduct obstructions](../lean/p022-heisenberg-finite-ultraproduct/README.md)
 
-H(Q) is not elementarily equivalent to an ultraproduct of arbitrary finite groups; literal first-order group sentence and Los. Related finite-group obstruction, not an answer to Q6.1. The native upper-unitriangular Heisenberg group H(Q) is not elementarily equivalent in the actual first-order group language to any ultraproduct of finite arbitrary groups. The separating sentence uses a definable injective but non-surjective square map on the restricted rational squares; finite subtype pigeonhole and native Los theorem establish the contradiction. Finite H(F3) and square witness controls are actual. This is a related finite-group obstruction: H(Q) is not pseudofinite. It does not exclude ultraproducts of arbitrary infinite polycyclic, Chernikov, soluble minimax or finitely generated nilpotent groups of class at most two, and does not answer Question 6.1. Malcev 1960 interpretation and Alvir et al. Lemma2.3 are prior; no priority claimed for standard techniques.
+H(Q) is not elementarily equivalent to an ultraproduct of arbitrary finite groups or of finitely generated groups. The latter is a specific obstruction related to Q6.1. The historical finite-factor result uses a definable injective but non-surjective square map on restricted rational squares and native Los. The new finitely generated-factor result uses literal class-two and square-surjectivity sentences, finite abelianization and commutator-domain arguments, and native Los. These are exact exclusions for H(Q), not a classification of all soluble groups or finitely generated nilpotent groups of class at most two. No general H(K), Chernikov or soluble minimax classification, or priority claim. Malcev 1960 interpretation and Alvir et al. Lemma2.3 are prior.
 
-[`P022.not_ultraproduct_finite`](../lean/p022-heisenberg-finite-ultraproduct/P022SquareSentence.lean#L137)
+[`P022.not_ultraproduct_finitely_generated`](../lean/p022-heisenberg-finite-generation/P022FGTerminal.lean#L18)
 
 ### [Two-torsion forbidden-sum matching proximity](../lean/p111-forbidden-sum-matching/README.md)
 

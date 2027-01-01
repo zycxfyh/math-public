@@ -27,7 +27,7 @@ the count of selected moves modulo two. The abstract
 [finite bounded poset result](../../lean/nci-height3/Height3RawFamily.lean)
 is also established. These are the original semantics, not a
 restricted representation imposed as an additional hypothesis.
-No fixed-polarity strengthening or unrestricted conjecture is claimed.
+No fixed-polarity or exact-occurrence strengthening or unrestricted conjecture is claimed. The repository's version 0.2 is dated 28 December 2026. Wilhelm's subsequent [version 3](https://arxiv.org/abs/2608.27416v3), published 31 December 2026, Theorem 36, establishes the stronger exact Möbius-occurrence left-linear statement at depth at most three. Our earlier dated unrestricted-use existence proof is an independent concurrent formalization; the new literature subsumes its mathematical existence scope without retroactively predating it.
 
 The proof distinguishes private/shared atoms in the incidence graph
 of interior atoms and coatoms, handles the bottom Möbius coefficient
@@ -67,6 +67,7 @@ a first discovery of the refutation.
   counterexamples at height four; its note added acknowledges a related
   independent result by A. Walz. These mathematical results are properly
   prior to the present formalization.
+- Hermann Wilhelm, [version 3 of the same preprint](https://arxiv.org/abs/2608.27416v3) (31 December 2026), Theorem 36: exact absolute Möbius-coefficient occurrence counts at depth at most three; Theorems 31 and 34 give further height-four counterexamples. This version appeared after the dated repository version 0.2.
 
 The earlier [crown-free lattice discussion](https://cstheory.stackexchange.com/questions/45679/lighting-up-all-elements-of-a-poset-by-toggling-upsets)
 (2019–2020) covers a structural special case with older toggle conventions,

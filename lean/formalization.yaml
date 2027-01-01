@@ -744,6 +744,8 @@ sources:
 - {"title":"Asymptotic growth of 1324-avoiding permutations (OPL-000295)","id":"https://problems.talksofrecord.com/problem/asymptotic-growth-of-1324-avoiding-permutations/","location":"Original growth problem; here a guarded fixed-inversion high-strip cardinal inequality.","relationship":"background","author_endorsement":"not-contacted"}
 - {"title":"Enumerating 1324-avoiders with few inversions","authors":["Svante Linusson","Emil Verkama"],"id":"https://arxiv.org/abs/2408.15075v2","location":"Prior exact low-inversion enumeration and partial inversion monotonicity.","relationship":"background","author_endorsement":"not-contacted"}
 - {"title":"Residual structure and growing inversion-monotonicity regions for 1324-avoiding permutations","authors":["Lingsen Meng"],"id":"https://arxiv.org/abs/2609.06717v2","location":"Prior low-frontier and growing-region inversion monotonicity; no priority or novelty claim.","relationship":"background","author_endorsement":"not-contacted"}
+- {"title":"Systems of higher homotopies and Koszul homomorphisms","authors":["Dorian Kalir","Kory Pollicove","Ryan Watson"],"id":"https://arxiv.org/html/2612.39843v1#S5.SS3.Thmtheorem9","location":"Definition 5.1.3 and Question 5.3.9. New Taylor quotient argument with a formal obstruction to compatible projections. The general presentation interpretation is written.","relationship":"adapts","author_endorsement":"not-contacted"}
+- {"title":"Koszul homomorphisms and universal resolutions in local algebra","authors":["Benjamin Briggs","James C. Cameron","Janina C. Letz","Josh Pollitz"],"id":"https://doi.org/10.1017/fms.2025.21","location":"Proposition 3.22, Theorem 7.1 and Definition 7.3. Dominant monomial quotients, Taylor products and presentation conditions.","relationship":"background","author_endorsement":"not-contacted"}
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -20819,6 +20821,15 @@ status:
   - {"declaration":"OPL295.fixed_inversion_strip_card_le","file":"opl295-high-inversion-strip-count/OPL295StripCard.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
   - {"declaration":"OPL295.avoidingCount_zero","file":"opl295-high-inversion-strip-count/OPL295StripCard.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
   - {"declaration":"OPL295CardAudit.actual_strip_count","file":"opl295-high-inversion-strip-count/OPL295StripCardAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.Origin.rational_resolution","file":"p032-taylor-obstruction/P032Taylor.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.Origin.equations_proper","file":"p032-taylor-obstruction/P032Taylor.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.all_pairings","file":"p032-taylor-obstruction/P032Products.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.Strands.six_letters","file":"p032-taylor-obstruction/P032Fibre.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.rational_dg_identities","file":"p032-taylor-obstruction/P032Bridge.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.no_rational_split","file":"p032-taylor-obstruction/P032Bridge.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.no_rational_hyperplane","file":"p032-taylor-obstruction/P032Bridge.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.no_rational_presentation","file":"p032-taylor-obstruction/P032Rational.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.rational_boundary","file":"p032-taylor-obstruction/P032Rational.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

@@ -75,6 +75,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p028-imm-localization`](p028-imm-localization/) | 4.35.0 | [IMM localization, Problem 9.2](../preprints/p028-imm-localization/README.md) |
 | [`p029-imm-split3`](p029-imm-split3/) | 4.35.0 | [Faithful IMM modules over a split ring](../preprints/p029-imm-split3/README.md) |
 | [`p032-radical-matrix-signed-words`](p032-radical-matrix-signed-words/) | 4.35.0 | [Radical-matrix exactness and signed-word convolution](../lean/p032-radical-matrix-signed-words/README.md) |
+| [`p032-taylor-obstruction`](p032-taylor-obstruction/) | 4.38.0-rc2 | [A Taylor obstruction to strict Koszul presentations](../lean/p032-taylor-obstruction/README.md) |
 | [`p033-positive-quadratic`](p033-positive-quadratic/) | 4.38.0-rc2 | [Nonnegative quadratic plenary maps](../preprints/p033-positive-quadratic/README.md) |
 | [`p036-rank5-squarezero`](p036-rank5-squarezero/) | 4.38.0-rc2 | [Monogenic rank-five square-zero ideal subclass](../preprints/p036-rank5-squarezero/README.md) |
 | [`p036-rank5-squarezero/q0-native-435`](p036-rank5-squarezero/q0-native-435/) | 4.35.0 | [Monogenic rank-five square-zero ideal subclass](../preprints/p036-rank5-squarezero/README.md) |
@@ -262,6 +263,12 @@ Under literal prime-power and window guards, exact central-binomial valuation sp
 Auxiliary finite-structure formalization: radical-coordinate ranks, split-coordinate exactness, augmentation, signed words and Dynkin/convolution coefficient identities. No established implication from these four scopes to Question 5.3.9; no arbitrary strictly Koszul presentation, higher-homotopy construction or rational counterexample.
 
 [`P032.matrix_rank_recurrence`](../lean/p032-radical-matrix-signed-words/P032RadicalMatrix.lean#L112)
+
+### [A Taylor obstruction to strict Koszul presentations](../lean/p032-taylor-obstruction/README.md)
+
+The localized quotient by (x²,y²,xyz) has a Koszul fibre. Its top Taylor differential rules out compatible length-one projections, even after varying the binary chain products. The passage from the published definitions to the coordinate conditions is a written argument. The Lean statements concern the explicit resolution, weight strands and projection obstruction.
+
+[`P032Taylor.no_rational_split`](../lean/p032-taylor-obstruction/P032Bridge.lean#L15)
 
 ### [Projective orbit termination in the F15 algebra](../lean/p037-projective-orbit-termination/README.md)
 

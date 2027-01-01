@@ -1,0 +1,146 @@
+{
+  "schema": "native-public-verification/v1",
+  "status": "previously native accepted; independent review; public replay pending",
+  "original": "https://problems.talksofrecord.com/problem/asymptotic-growth-of-1324-avoiding-permutations/",
+  "toolchain": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "scope": "For k ≤ tri n, 2 ≤ m, m−1 ≤ n ≤ tri m and m*(tri n−k+1) ≤ n+1, the finite number of length-n 1324-avoiding permutations with k inversions is at most the corresponding number for n+1.",
+  "limitations": "Exact guarded high-inversion strip only; no unrestricted monotonicity, asymptotic growth-rate bound or priority claim.",
+  "source_count": 13,
+  "sources": [
+    {
+      "path": "OPL295Charge.lean",
+      "bytes": 6540,
+      "sha256": "161ae93e269f2d5a6b558fbc8c71d7163183ddf28570a37eb5f87ae223009079"
+    },
+    {
+      "path": "OPL295Decode.lean",
+      "bytes": 5858,
+      "sha256": "f2a5ba6e87cf3132be05431fd96b6e3593f7d6cfd90f21e4f68fa320ced4c4d2"
+    },
+    {
+      "path": "OPL295Endpoints.lean",
+      "bytes": 4505,
+      "sha256": "f2ea1e50f4dbd51a4588e63b052fff6237bb444cfc4c20fe0faaefb2cdec88cd"
+    },
+    {
+      "path": "OPL295InversionStrip.lean",
+      "bytes": 3366,
+      "sha256": "a032e538d45d28b0391269a842452a23107c25ce88cd13723748df102a36f3e3"
+    },
+    {
+      "path": "OPL295Marker.lean",
+      "bytes": 6317,
+      "sha256": "a7b5f76eb69f6f14ca78b111f147da814020a4a40a77993bc85db03afd33daa5"
+    },
+    {
+      "path": "OPL295RankInsert.lean",
+      "bytes": 9772,
+      "sha256": "f5f80623acaf293cf5f17b8c7c22c785f3b0ea2d513163c539ce30aa9ea8ec29"
+    },
+    {
+      "path": "OPL295RankSplit.lean",
+      "bytes": 6645,
+      "sha256": "03a183ff7239f1038176dc178a855fef513e2ad60135a20a9b2c6396a4ae7e47"
+    },
+    {
+      "path": "OPL295Run.lean",
+      "bytes": 3080,
+      "sha256": "b5ea28e414edefb1d5a5bfe0935d77f26d33c616aa324ed05c27696de5e8ae8f"
+    },
+    {
+      "path": "OPL295RunCount.lean",
+      "bytes": 3992,
+      "sha256": "f3c549310a2086ea0f2584abd01426596edb626b0fe852b7b29bb60c1c53dcf6"
+    },
+    {
+      "path": "OPL295Skew.lean",
+      "bytes": 3843,
+      "sha256": "2f83ee5115038dd008d5952f166086d6f2d0ec8260827c768a3ffebb05ea8646"
+    },
+    {
+      "path": "OPL295StripChoice.lean",
+      "bytes": 5049,
+      "sha256": "103bac766b6631dd1872872851b986393140e29266d829b6482d934490dcd23a"
+    },
+    {
+      "path": "OPL295StripCard.lean",
+      "bytes": 2758,
+      "sha256": "9dcbd573af721ec456c630f243166c388a6dc3389cd43d42bb712a8992aa357d"
+    },
+    {
+      "path": "OPL295StripCardAudit.lean",
+      "bytes": 527,
+      "sha256": "685963d2fa6c53c8bc1b8f6e87fa5d7f8d0f88e4a997fc201bc41f9c0dd7db46"
+    }
+  ],
+  "audit_count": 6,
+  "audited_declarations": [
+    {
+      "declaration": "OPL295.invWord_length",
+      "file": "OPL295StripCard.lean",
+      "axioms": [
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL295.invWordCoordinates_injective",
+      "file": "OPL295StripCard.lean",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL295.invWord_finite",
+      "file": "OPL295StripCard.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL295.fixed_inversion_strip_card_le",
+      "file": "OPL295StripCard.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL295.avoidingCount_zero",
+      "file": "OPL295StripCard.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL295CardAudit.actual_strip_count",
+      "file": "OPL295StripCardAudit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    }
+  ],
+  "receipt_sha256": [
+    "b69a536027ef6cbbdc70ebc8bd574350f4332c80e54ad168ecbec6bf29c71510"
+  ],
+  "zero_sorry": true,
+  "true_negative_rejected": true,
+  "public_replay": "pending"
+}

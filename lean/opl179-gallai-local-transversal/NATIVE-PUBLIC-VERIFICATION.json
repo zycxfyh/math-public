@@ -1,0 +1,354 @@
+{
+  "schema": "native-public-verification/v1",
+  "status": "previously native accepted; independent review; public replay pending",
+  "original": "https://problems.talksofrecord.com/problem/gallai-family-status-of-p5-free-graphs/",
+  "toolchain": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "scope": "For a finite graph, a deletion set retaining a nonisolated vertex and hitting every edge between its non-neighbors yields a transversal of all native longest paths of size at most the deletion-set cardinality plus one.",
+  "limitations": "Guarded sufficient conditions and deletion bound; no solution of the general connected P5-free Gallai question, optimality, or historical priority.",
+  "source_count": 7,
+  "sources": [
+    {
+      "path": "OPL179Audit.lean",
+      "bytes": 2858,
+      "sha256": "3f343a0fff84a84acb843f8469123e7f50a3fe3765f691f1931113011f3e0b5d"
+    },
+    {
+      "path": "OPL179Deletion.lean",
+      "bytes": 3636,
+      "sha256": "6b9acc2d7e67c524647c3d0dbf0384e0969c898f10a0efb5d5b422fb8a02d747"
+    },
+    {
+      "path": "OPL179DeletionAudit.lean",
+      "bytes": 2619,
+      "sha256": "5e8932fd6b6ef8d68d6c68dd9f16baeb861500ffe40fd889c3f332ef28b81b91"
+    },
+    {
+      "path": "OPL179PathEdits.lean",
+      "bytes": 3896,
+      "sha256": "b2df7c8d7541606fa252776fadf6ed09b62204378daf135e7cfb193477d029ef"
+    },
+    {
+      "path": "OPL179ShoreCount.lean",
+      "bytes": 4435,
+      "sha256": "1496641117534a5339ff303707c10102498276867178e716f9f69778fa0fd024"
+    },
+    {
+      "path": "OPL179Triangle.lean",
+      "bytes": 1999,
+      "sha256": "9738a53132b8332d158d0d92893bfef3e98549462176e7109ded2427587de59f"
+    },
+    {
+      "path": "OPL179WalkBridge.lean",
+      "bytes": 2596,
+      "sha256": "4b7b5792a2aaffc3ec524e1826967f54869b6378a69b101c9daa0a8ae054ffad"
+    }
+  ],
+  "audit_count": 31,
+  "audited_declarations": [
+    {
+      "declaration": "OPL179.edge_path",
+      "file": "OPL179PathEdits.lean",
+      "axioms": [
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.longest_two",
+      "file": "OPL179PathEdits.lean",
+      "axioms": [
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.prepend_path",
+      "file": "OPL179PathEdits.lean",
+      "axioms": [
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.omit_head",
+      "file": "OPL179PathEdits.lean",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.omit_last",
+      "file": "OPL179PathEdits.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.omit_pair",
+      "file": "OPL179PathEdits.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.omitted_neighbor_in_path",
+      "file": "OPL179PathEdits.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.shore_upper",
+      "file": "OPL179ShoreCount.lean",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.shore_lower",
+      "file": "OPL179ShoreCount.lean",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.filter_card",
+      "file": "OPL179ShoreCount.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.coSimplicial_dichotomy",
+      "file": "OPL179ShoreCount.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.coSimplicial_gallai",
+      "file": "OPL179ShoreCount.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.triangle_corner_coSimplicial",
+      "file": "OPL179Triangle.lean",
+      "axioms": [
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.triangle_two_attachment_gallai",
+      "file": "OPL179Triangle.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "fixture_longest",
+      "file": "OPL179Audit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "fixture_neighbors_gallai",
+      "file": "OPL179Audit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.support_pathList",
+      "file": "OPL179WalkBridge.lean",
+      "axioms": [
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.ofSupport_isPath",
+      "file": "OPL179WalkBridge.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.longestWalk_iff",
+      "file": "OPL179WalkBridge.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.walkGallai_iff",
+      "file": "OPL179WalkBridge.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.native_coSimplicial_dichotomy",
+      "file": "OPL179WalkBridge.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.native_triangle_gallai",
+      "file": "OPL179WalkBridge.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.longest_induce",
+      "file": "OPL179Deletion.lean",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.deletion_transversal",
+      "file": "OPL179Deletion.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "OPL179.antiNeighborhood_cover_transversal",
+      "file": "OPL179Deletion.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "fixture_native_longest",
+      "file": "OPL179DeletionAudit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "fixture_native_edgeLength",
+      "file": "OPL179DeletionAudit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "fixture_native_neighbors",
+      "file": "OPL179DeletionAudit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "pathFour_cover",
+      "file": "OPL179DeletionAudit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "pathFour_two_transversal",
+      "file": "OPL179DeletionAudit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "pathFour_not_cosimplicial",
+      "file": "OPL179DeletionAudit.lean",
+      "axioms": [
+        "propext"
+      ],
+      "sorry_count": 0
+    }
+  ],
+  "receipt_sha256": [
+    "7424fd6765fbb313544de53bf1b0d73d0538856526c94be66a645be30d20c93d",
+    "be69c8f9c4f5e0d5c5e1d4762535a9c4e59b772fed00a8c341dc31061cbd94b4"
+  ],
+  "zero_sorry": true,
+  "true_negative_rejected": true,
+  "public_replay": "pending"
+}

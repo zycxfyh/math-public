@@ -70,7 +70,7 @@ Manuscript · 05C35 · [All versions](p065-bipartite-profile/) · [Lean source](
 
 ### [Non-cancelling intersections height boundary](nci-height-boundary/README.md)
 
-Intersection lattices of height at most three admit the required left-linear construction. A known height-four counterexample shows the boundary. Height counts strict edges. The height-four result formalizes Wilhelm’s earlier counterexample.
+The dated 28 December 2026 version gives left-linear existence at height at most three. Wilhelm v3 (31 December 2026, Theorem 36) proves the stronger exact Möbius-occurrence statement; the height-four counterexample was previously known. Height counts strict edges. The positive proof is an earlier dated independent concurrent formalization without the exact-occurrence strengthening. Height four independently formalizes a known refutation; no exclusive priority claim.
 
 Manuscript · 06A07 · [All versions](nci-height-boundary/) · [Lean source](../lean/nci-height3/Height3RawSubfamilies.lean)
 
@@ -98,7 +98,7 @@ Technical note · 11B25 · [All versions](erdos938-finite/) · [Lean source](../
 
 ### [Weaver Q5.1 and one-dimensional Q5.2](p031-faithful-trace/README.md)
 
-For a one-dimensional Noetherian local domain the faithful trace equals the conductor. The Hilbert–Samuel quotient constant has a maximum exactly when normalization is finite. The second question is treated in dimension one. The finite-normalization equality follows from earlier work.
+For a one-dimensional Noetherian local domain the faithful trace equals the conductor. The Hilbert–Samuel quotient constant has a maximum exactly when normalization is finite. Both statements use the stated one-dimensional Noetherian local domain. Q5.2 does not extend here to arbitrary one-dimensional Cohen–Macaulay local rings or higher dimensions; the finite-normalization equality follows from earlier work.
 
 Manuscript · 13C14 · [All versions](p031-faithful-trace/) · [Lean source](../lean/p031-faithful-trace/OriginalWeaver.lean)
 

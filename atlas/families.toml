@@ -88,10 +88,10 @@ lab = "shores"
 
 [nci-height-boundary]
 zh = "非抵消交猜想的高度分界"
-summary = "Intersection lattices of height at most three admit the required left-linear construction. A known height-four counterexample shows the boundary."
-summary_zh = "高度至多为 3 的交格具有所需的左线性构造。已有的高度 4 反例给出了分界。"
-limit = "Height counts strict edges. The height-four result formalizes Wilhelm’s earlier counterexample."
-limit_zh = "高度按严格序边数计算。高度 4 的结果形式化了 Wilhelm 已有的反例。"
+summary = "The dated 28 December 2026 version gives left-linear existence at height at most three. Wilhelm v3 (31 December 2026, Theorem 36) proves the stronger exact Möbius-occurrence statement; the height-four counterexample was previously known."
+summary_zh = "2026 年 12 月 28 日标记版本给出高度至多 3 时左线性存在性。Wilhelm 12 月 31 日发布的 v3 定理 36 给出更强的 Möbius 精确出现次数结论；高度 4 反例先前已知。"
+limit = "Height counts strict edges. The positive proof is an earlier dated independent concurrent formalization without the exact-occurrence strengthening. Height four independently formalizes a known refutation; no exclusive priority claim."
+limit_zh = "高度按严格序边数计算。较早标记日期的正向证明为独立同期形式化，不含精确出现次数加强；高度 4 独立形式化已有反例，不主张独占优先权。"
 lead = "NCIHeight3.Poset.height3AmbientFamily"
 sources = ["2401.16210v1", "2608.19414v1", "2608.27416v2"]
 roots = ["nci-height3", "nci-height4"]
@@ -126,11 +126,11 @@ sources = ["/938", "2605.06697", "/powerful-progressions"]
 note = true
 
 [p031-faithful-trace]
-zh = "Weaver 问题 5.1 与一维的 5.2"
+zh = "Weaver 问题 5.1 与一维诺特局部整环中的 5.2"
 summary = "For a one-dimensional Noetherian local domain the faithful trace equals the conductor. The Hilbert–Samuel quotient constant has a maximum exactly when normalization is finite."
 summary_zh = "对一维诺特局部整环，忠实迹等于导子。Hilbert–Samuel 商常数有最大值当且仅当正规化是有限的。"
-limit = "The second question is treated in dimension one. The finite-normalization equality follows from earlier work."
-limit_zh = "第二问只涉及一维情形。有限正规化时的等式可由已有工作推出。"
+limit = "Both statements use the stated one-dimensional Noetherian local domain. Q5.2 does not extend here to arbitrary one-dimensional Cohen–Macaulay local rings or higher dimensions; the finite-normalization equality follows from earlier work."
+limit_zh = "两条定理均要求一维诺特局部整环。5.2 此处不覆盖一般一维 Cohen–Macaulay 局部环及更高维；有限正规化时的等式来自已有工作。"
 lead = "WeaverTrace.original_weaver_question_5_1"
 sources = ["2612.39942v1", "a004.pdf#page=11", "1907.02150#page=18"]
 
@@ -230,8 +230,8 @@ sources = ["2612.39145v1"]
 zh = "完全多部图中指定端点的覆盖路径"
 summary = "Three inequalities characterize disjoint spanning paths with prescribed pairs of endpoints in a complete multipartite graph."
 summary_zh = "在完全多部图中，三个不等式精确刻画了哪些指定端点对可以用互不相交的路径覆盖全部顶点。"
-limit = "The cutoffs for equal parts and for balanced bipartite endpoints use different hypotheses."
-limit_zh = "等大多部图与端点总数平衡的二部图有不同的临界条件。"
+limit = "The equal-part cutoff assumes t≥3 and m≥2. The balanced K_m,m cutoff uses total endpoint balance; the separately sufficient individually cross-part pairing theorem assumes the same balanced graph and p>0. Neither condition is claimed sufficient for arbitrary unbalanced bipartite graphs."
+limit_zh = "等大多部图临界条件要求 t≥3、m≥2。平衡 K_m,m 的临界条件是端点总数平衡；逐对跨部的另一充分条件同样要求平衡图及 p>0。不将其扩张到任意不平衡二部图。"
 lead = "P058.cover_iff"
 sources = ["2612.40234v1"]
 
@@ -283,10 +283,10 @@ sources = ["2612.40224v1"]
 
 [p022-heisenberg-finite-ultraproduct]
 zh = "有理 Heisenberg 群的有限超积障碍"
-summary = "H(Q) is not elementarily equivalent to an ultraproduct of arbitrary finite groups; literal first-order group sentence and Los. Limited first block of Q6.1, not a general characterization."
-summary_zh = "实际一阶群语言下，有理 Heisenberg 群不与任意有限群的超积初等等价。"
-limit = "The native upper-unitriangular Heisenberg group H(Q) is not elementarily equivalent in the actual first-order group language to any ultraproduct of finite arbitrary groups. The separating sentence uses a definable injective but non-surjective square map on the restricted rational squares; finite subtype pigeonhole and native Los theorem establish the contradiction. Finite H(F3) and square witness controls are actual. This is a limited first block of Fazyl and Markhabatov Question6.1, not a full H(K), pseudo-minimax or finitely generated center characterization. Malcev 1960 interpretation and Alvir et al. Lemma2.3 are prior; no priority claimed for standard techniques."
-limit_zh = "仅原问题6.1第一部分的有限群障碍；不声称一般 H(K) 或 pseudo-minimax 分类。"
+summary = "H(Q) is not elementarily equivalent to an ultraproduct of arbitrary finite groups; literal first-order group sentence and Los. Related finite-group obstruction, not an answer to Q6.1."
+summary_zh = "实际一阶群语言下，有理 Heisenberg 群不与任意有限群的超积初等等价；这是相关有限群障碍，不回答原问题 6.1。"
+limit = "The native upper-unitriangular Heisenberg group H(Q) is not elementarily equivalent in the actual first-order group language to any ultraproduct of finite arbitrary groups. The separating sentence uses a definable injective but non-surjective square map on the restricted rational squares; finite subtype pigeonhole and native Los theorem establish the contradiction. Finite H(F3) and square witness controls are actual. This is a related finite-group obstruction: H(Q) is not pseudofinite. It does not exclude ultraproducts of arbitrary infinite polycyclic, Chernikov, soluble minimax or finitely generated nilpotent groups of class at most two, and does not answer Question 6.1. Malcev 1960 interpretation and Alvir et al. Lemma2.3 are prior; no priority claimed for standard techniques."
+limit_zh = "仅排除任意有限群的超积；不能排除无限多循环群、Chernikov 群、可解 minimax 群或二阶以内有限生成幂零群作为因子的超积，不回答原问题 6.1。"
 lead = "P022.not_ultraproduct_finite"
 sources = ["2612.41135v1", "2006.11805v2"]
 
@@ -310,10 +310,10 @@ sources = ["2612.39321v2"]
 
 [p032-radical-matrix-signed-words]
 zh = "根基矩阵的正合性与带符号词卷积"
-summary = "Exact adjacent radical matrix ranks and strict-factor dimension filter, explicit split complexes and augmentation, integral signed word and Dynkin convolution identities."
-summary_zh = "精确根基矩阵秩、严格因子维数限制、分裂复形与增广，以及带符号词卷积恒等式。"
-limit = "Only exact finite matrix models and word coefficient tests; no complete A-infinity/strict Koszul/PBW/Hopf/DGA or rational counterexample."
-limit_zh = "仅明确有限矩阵和词系数模型；不声称整个严格Koszul问题或完整Hopf、DGA结构。"
+summary = "Auxiliary finite-structure formalization: radical-coordinate ranks, split-coordinate exactness, augmentation, signed words and Dynkin/convolution coefficient identities."
+summary_zh = "辅助有限结构形式化：根基坐标矩阵秩、分裂坐标正合性、增广、带符号词及 Dynkin 卷积系数恒等式。"
+limit = "No established implication from these four scopes to Question 5.3.9; no arbitrary strictly Koszul presentation, higher-homotopy construction or rational counterexample."
+limit_zh = "四组结果未建立对原问题 5.3.9 的逻辑蕴涵；不构造任意严格 Koszul 展示、高阶同伦系统或基环含有理数域的反例。"
 lead = "P032.matrix_rank_recurrence"
 sources = ["2612.39843v1"]
 
@@ -374,18 +374,18 @@ sources = ["https://iar.center/p/Math.Code.A22_10/agent.txt"]
 [pc3531-near-saturated-periodic-rows]
 zh = "有限周期着色行和带标号循环表"
 summary = "Supplied saturated and near-saturated finite winding lifts; exact row defect, pair compatibility, cyclic table count, column winding and guarded labelled double-near count 3 M choose(L+M-1,M)."
-summary_zh = "有限周期着色行和带标号循环表；详见精确证明范围。"
-limit = "Given hypotheses and guards, not unrestricted finite torus or infinite Gibbs classification."
-limit_zh = "仅限原生已验证范围，不扩大为未证明的全题结论。"
+summary_zh = "给定绕数提升的有限周期着色行、缺陷兼容和带标号循环表计数。"
+limit = "A related auxiliary finite model: labelled periodic Z/3 row tables with supplied winding lifts; no established implication to the original d>=3 infinite homomorphism-height Gibbs-measure classification, its ergodicity hypothesis or the exhaustiveness of a shift orbit."
+limit_zh = "相关有限辅助模型：给定绕数提升的周期 Z/3 表；未建立对 d≥3 无限同态高程 Gibbs 遍历测度分类或移位轨道穷尽的蕴涵。"
 lead = "PC3531.doubleNear_table_closed_count"
 sources = ["https://openrsi.foundation/openrsi-physics/commons/p/PC-003531/"]
 
 [p112-adaptive-linear-range-parity]
 zh = "有限自适应线性范围奇偶性"
-summary = "Finite deterministic adaptive linear-read transcript ambiguity bound and literal fixed-site inclusive rectangle parity adapter."
-summary_zh = "有限自适应线性范围奇偶性；详见精确证明范围。"
-limit = "Not general dynamic cell-probe complexity, nonlinear memory, full range-parity problem or randomized lower bound."
-limit_zh = "仅限原生已验证范围，不扩大为未证明的全题结论。"
+summary = "Auxiliary finite adaptive linear-read affine-fibre ambiguity proof and fixed-site inclusive rectangle parity adapter."
+summary_zh = "辅助有限自适应线性读取仿射纤维歧义证明，及固定格点矩形奇偶性适配。"
+limit = "No dynamic update/query cost theorem or lower-bound advance on Ko Question 1.4; standard parity-decision-tree mechanism, not general nonlinear or randomized cell-probe complexity."
+limit_zh = "没有动态更新或查询代价定理，不属于 Ko 问题 1.4 的下界推进；这是标准奇偶决策树机制的有限形式化。"
 lead = "RangeParityLinear.uniform_ambiguous_bound"
 sources = ["https://arxiv.org/abs/2612.38361v1"]
 
@@ -456,15 +456,15 @@ sources = ["https://mathoverflow.net/questions/508648/maximal-sets-of-strings-wi
 zh = "有限支持重复与风筝外台球轨迹"
 summary = "Finite fixed supported word repetition endpoint equivalences and nonstrict mass bound, including exact kite repetition for all real 0<A<1."
 summary_zh = "有限支持重复与风筝外台球轨迹：精确证明范围。"
-limit = "Not infinite unboundedness or the almost-everywhere conjecture; known irrational kite results credited."
-limit_zh = "仅在所述条件与证明范围内成立；不宣称原题全部解决。"
+limit = "This finite local itinerary verification does not imply the original fixed m≥4, Lebesgue-almost-everywhere single-orbit unboundedness assertion for strictly convex polygons; known irrational kite results credited."
+limit_zh = "此有限局部轨迹验证不蕴涵原问题固定 m≥4 的严格凸多边形中，Lebesgue 几乎处处存在单条轨道任意远离的结论；已知无理风筝结果保留归因。"
 lead = "PC691.kite_repetition_exact"
 sources = ["https://openrsi.foundation/openrsi-physics/commons/p/PC-000691/"]
 
 [fc-adam-tournament-local-reversal]
-zh = "竞赛图局部反向与三圈"
-summary = "Under the stated out-/in-neighbourhood inclusion conditions, reversing the given arc in a finite tournament does not increase cyclic triangles, and strictly decreases them when the specified triangle exists."
-summary_zh = "给定满足邻域包含条件的弧，反向后有向三圈不增，指定三角形存在时严格减少。"
+zh = "竞赛图局部反向与有向简单环"
+summary = "Under the stated out-/in-neighbourhood inclusion conditions, reversing the given arc in a finite tournament does not increase the total number of directed simple cycles over all lengths, and strictly decreases that total when the specified directed triangle exists."
+summary_zh = "给定满足邻域包含条件的弧，反向后所有长度的有向简单环总数不增加；指定有向三角环存在时，总数严格减少。"
 limit = "Local transfer only, no existence of such an arc or full Adam tournament conjecture. Prior directed-graph counterexamples credited; no priority."
 limit_zh = "仅限局部条件，不断言一般 Adam 猜想或合适弧存在。"
 lead = "FCAdamLocal.local_cycle_nonincrease"
@@ -526,8 +526,8 @@ sources = ["https://problems.talksofrecord.com/problem/existence-of-the-q-fano-p
 
 [fc-st-four-hub-local]
 zh = "修订 ST 有界四枢纽和条件原生绕行"
-summary = "Earlier at-most-four attached-vertex result retains its exact scope. For supplied finite degree-two direct-cycle state, symmetric loopless actual legs, protected seam, parity conditions and injective embedding, exact labelled nonclosing involution and finite closing parity yield a second closure with a hub; expanding and removing the seam yields a longer same-endpoint simple graph path containing all original vertices and at least one hub."
-summary_zh = "保留原至多四枢纽结果。给定满足度二直接环状态、对称无环腿、保护缝、奇偶条件与单射嵌入的有限实例，精确标记反转及闭合计数推出含枢纽第二闭合，去缝扩张为包含原点及额外枢纽的更长同端点简单路径。"
+summary = "Earlier at-most-four attached-vertex result retains its exact scope. For supplied finite degree-two direct-cycle state, symmetric loopless actual legs, protected seam, parity conditions and injective embedding, exact labelled nonclosing involution and finite closing parity yield a second closure with a hub; expanding and removing the seam yields a longer same-endpoint simple graph path containing the embedded vertices of the supplied S-state and at least one embedded hub. The theorem does not identify that S-state with the support of the supplied comparison path P. If every vertex of P is in the embedded S-set, it also certifies preservation of all P vertices."
+summary_zh = "保留原至多四枢纽结果。给定度二直接环状态、对称无环腿、保护缝、奇偶条件与单射嵌入，第二闭合去缝扩张为包含给定 S 状态所有嵌入顶点及至少一个嵌入枢纽的更长同端点简单路径。若比较路径 P 的顶点均属于嵌入 S 集，定理亦保证保留 P 的全部顶点。"
 limit = "Not a proof that the needed direct-cycle state and parity subgraph arise from an arbitrary original path; not unrestricted revised ST."
 limit_zh = "未从任意原路径导出所需的环状态与附接奇偶子图，不是无限制修订 ST。"
 lead = "IndependentSTHubFresh.literal_parity_detour"
@@ -553,10 +553,10 @@ sources = ["https://iar.center/problems?category=math-combinatorics-extremal&sta
 
 [opl144-native-finite-bit-code-certificates]
 zh = "q-拟阵直和的原生有限域与矩阵表示证书"
-summary = "Exact degree11 and13 quotient fields over F2 and dimension-four subspace product injectivity; the original Ceria–Jurrius direct-sum rank minimum equals K-span rank. Actual two-by-eight matrices G over the respective native fields, for every finite row matrix Y over F2, satisfy rank(G Y^T) equal to the original minimum on the submodule generated by the rows of Y (each component rank is capped at one)."
-summary_zh = "11阶和13阶原生商域与两维数4的F2子空间非零乘积单射；直接和秩最小值等于扩域张成秩。实际2×8矩阵G对任意有限F2行矩阵Y，rank(GYᵀ)等于Y行张成子模上的原始直和秩最小值。"
-limit = "Degree9, global minimum extension degree and general direct-sum representability remain open here; priority not asserted."
-limit_zh = "未解决9阶、全局最小扩域次数或一般直和可表示性，不主张优先权。"
+summary = "Native degree-11 and degree-13 quotient fields, rank minimum and actual 2×8 matrix representations for the fixed U_{1,4}(2) sum. The catalogue also records five independent degree-nine finite bit-code assertions."
+summary_zh = "固定 U_{1,4}(2) 直和的 11 次和 13 次扩域、秩最小值及实际 2×8 矩阵表示；目录还含五项 9 次有限 bit-code 断言。"
+limit = "The fixed sum's minimum extension degree 8 is known from Alfarano et al., Corollary 4.2 and Theorem 4.4(1). The degree-nine bit-code checks do not settle native field transport or degree-nine representation/exclusion; general direct-sum representability remains open."
+limit_zh = "该固定直和的最小扩张次数 8 已由 Alfarano 等的推论 4.2 和定理 4.4(1) 确定。9 次 bit-code 检查尚不证明原生域传递、9 次表示或排除；一般直和可表示性仍未解决。"
 lead = "OPL144.matrix_representation13"
 sources = ["https://problems.talksofrecord.com/problem/representability-of-direct-sums-of-q-matroids/", "https://arxiv.org/abs/2211.11626v2", "https://arxiv.org/abs/2408.00630v3"]
 

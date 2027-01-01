@@ -728,6 +728,15 @@ sources:
   location: "Prior sufficiently large field constructions and specific sufficient cases; no priority claim."
   relationship: background
   author_endorsement: not-contacted
+- {"title":"Common vertex among k longest paths in connected graphs (OPL-000181)","id":"https://problems.talksofrecord.com/problem/common-vertex-among-k-longest-paths/","location":"Question for k in {3,4,5,6}; this concrete graph refutes k=6 only.","relationship":"adapts","author_endorsement":"not-contacted"}
+- {"title":"Six longest paths with empty intersection","authors":["Ivan Agarsky"],"id":"https://arxiv.org/abs/2612.39454v1","location":"Credit Agarsky v1 Section2, Theorem4 uniform edge subdivision and Appendix B earlier192/25 and length inequalities; Jung v1.0.1 uniform shortening on fixed original weights. Formal symbolic equal extension from separately derived 192-vertex weights, V=192+3t, E=200+3t, maximum path length138+2t, sharp μ6. No novelty, minimum order or k3–5.","relationship":"adapts","author_endorsement":"not-contacted"}
+- {"title":"A Smaller Graph with μ = 6 on Agarsky's Core","authors":["Henry Chan Jung"],"id":"https://www.transoperability.com/research/1290/","location":"25 December 2026, v1.0.1, DOI 10.5281/zenodo.25628243; public abstract reports 282/279-vertex μ=6 examples from uniform arm-shortening with the fixed original 342-vertex Agarsky core weights.","relationship":"background","author_endorsement":"not-contacted"}
+- {"title":"Written on the Wall II, Graph Conjecture 40","id":"https://raw.githubusercontent.com/google-deepmind/formal-conjectures/86db5cb427001427c05557c9bfb2d099974337a5/FormalConjectures/WrittenOnTheWallII/GraphConjecture40.lean","location":"Original graph inequality and literal quantities p, b and f, restricted here to the verified subclasses and defect-one condition.","relationship":"adapts","author_endorsement":"not-contacted"}
+- {"title":"Formal Conjectures: path cover definitions","id":"https://raw.githubusercontent.com/google-deepmind/formal-conjectures/86db5cb427001427c05557c9bfb2d099974337a5/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/PathCover.lean","location":"Original path-cover semantics; literal derived definition, upstream Apache-2.0 notice retained.","relationship":"adapts","author_endorsement":"not-contacted"}
+- {"title":"Formal Conjectures: induced subgraph definitions","id":"https://raw.githubusercontent.com/google-deepmind/formal-conjectures/86db5cb427001427c05557c9bfb2d099974337a5/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Induced.lean","location":"Original induced subgraph semantics; upstream Apache-2.0 notice retained.","relationship":"adapts","author_endorsement":"not-contacted"}
+- {"title":"Mathlib: graph acyclicity","id":"https://raw.githubusercontent.com/leanprover-community/mathlib4/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/SimpleGraph/Acyclic.lean","authors":["Kyle Miller"],"location":"Exact prior literal acyclicity predicate and graph semantics under pinned Mathlib, Apache-2.0.","relationship":"adapts","author_endorsement":"not-contacted"}
+- {"title":"Prior WOW40 formalization and special cases","authors":["Ying Chen"],"id":"https://raw.githubusercontent.com/yingchen066/lhd-extremal-graphs-lean/c5d87a43eda6/LHDExtremalGraphs/WOW40.lean","location":"Prior tree, unicyclic and bipartite cases and endpoint/forest bounds discussed in the prior source. Citation only; no external proof code copied or priority claimed.","relationship":"background","author_endorsement":"not-contacted"}
+- {"title":"PALOMAR-2026-12-04-000016","id":"https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016","location":"Prior related public research record, not an endorsement or priority claim.","relationship":"background","author_endorsement":"not-contacted"}
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -20667,6 +20676,105 @@ status:
     - Classical.choice
     - propext
     sorry_count: 0
+  - {"declaration":"OPL181.chain_coordinate_reachable","file":"opl181-longest-path-intersection/OPL181ExpandedConnected.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.chain_last_reachable","file":"opl181-longest-path-intersection/OPL181ExpandedConnected.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.connected_chain_endpoints","file":"opl181-longest-path-intersection/OPL181ExpandedConnected.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.core_root_reachable","file":"opl181-longest-path-intersection/OPL181ExpandedConnected.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.expanded_root_reachable","file":"opl181-longest-path-intersection/OPL181ExpandedConnected.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.expanded_connected","file":"opl181-longest-path-intersection/OPL181ExpandedConnected.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.native_walk_upper","file":"opl181-longest-path-intersection/OPL181ExpandedNativeWalk.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.native_list_lift","file":"opl181-longest-path-intersection/OPL181ExpandedNativeWalk.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.support_138_longest","file":"opl181-longest-path-intersection/OPL181ExpandedNativeWalk.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.native_walk_138_exists","file":"opl181-longest-path-intersection/OPL181ExpandedNativeWalk.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.native_longest_support_valid","file":"opl181-longest-path-intersection/OPL181ExpandedNativeWalk.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.native_six_longest","file":"opl181-longest-path-intersection/OPL181ExpandedNativeWalk.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.native_five_longest_common","file":"opl181-longest-path-intersection/OPL181ExpandedNativeWalk.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.concrete_six_native_obstruction","file":"opl181-longest-path-intersection/OPL181ExpandedNativeTerminal.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.native_obstruction_minimum","file":"opl181-longest-path-intersection/OPL181ExpandedNativeTerminal.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.expanded_native_counterexample","file":"opl181-longest-path-intersection/OPL181ExpandedNativeTerminal.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.tipVertex_injective","file":"opl181-longest-path-intersection/OPL181PendantGraph.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.pendant_vertex_card","file":"opl181-longest-path-intersection/OPL181PendantGraph.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.pendant_edge_card","file":"opl181-longest-path-intersection/OPL181PendantGraph.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.pendant_connected","file":"opl181-longest-path-intersection/OPL181PendantGraph.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.route_attachments_ne","file":"opl181-longest-path-intersection/OPL181PendantEndpoints.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.route1_ends","file":"opl181-longest-path-intersection/OPL181PendantEndpoints.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.route2_ends","file":"opl181-longest-path-intersection/OPL181PendantEndpoints.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.route3_ends","file":"opl181-longest-path-intersection/OPL181PendantEndpoints.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.route4_ends","file":"opl181-longest-path-intersection/OPL181PendantEndpoints.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.route5_ends","file":"opl181-longest-path-intersection/OPL181PendantEndpoints.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.route6_ends","file":"opl181-longest-path-intersection/OPL181PendantEndpoints.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.routeAt_ends","file":"opl181-longest-path-intersection/OPL181PendantEndpoints.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.pendant_route_project","file":"opl181-longest-path-intersection/OPL181PendantRoutes.lean","axioms":["Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.pendant_route_valid","file":"opl181-longest-path-intersection/OPL181PendantRoutes.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.pendant_route_native","file":"opl181-longest-path-intersection/OPL181PendantRoutes.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.pendant_route_contacts_old","file":"opl181-longest-path-intersection/OPL181PendantRoutes.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.pendant_six_project","file":"opl181-longest-path-intersection/OPL181PendantRoutes.lean","axioms":["Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.pendant_six_count","file":"opl181-longest-path-intersection/OPL181PendantRoutes.lean","axioms":["propext"],"sorry_count":0}
+  - {"declaration":"OPL181.pendant_six_distinct","file":"opl181-longest-path-intersection/OPL181PendantRoutes.lean","axioms":["Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.pendant_six_valid","file":"opl181-longest-path-intersection/OPL181PendantRoutes.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.pendant_six_empty","file":"opl181-longest-path-intersection/OPL181PendantRoutes.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.pendant_walk_upper","file":"opl181-longest-path-intersection/OPL181PendantTerminal.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.pendant_longest_attained","file":"opl181-longest-path-intersection/OPL181PendantTerminal.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.pendant_native_longest_valid","file":"opl181-longest-path-intersection/OPL181PendantTerminal.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.pendant_six_longest","file":"opl181-longest-path-intersection/OPL181PendantTerminal.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.pendant_five_longest_common","file":"opl181-longest-path-intersection/OPL181PendantTerminal.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.pendant_six_obstruction","file":"opl181-longest-path-intersection/OPL181PendantTerminal.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.pendant_obstruction_minimum","file":"opl181-longest-path-intersection/OPL181PendantTerminal.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL181.pendant_native_counterexample","file":"opl181-longest-path-intersection/OPL181PendantTerminal.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40CactusRepresentative.exists_rooted_cycle","file":"fc-wow40-path-cover-forest/FCWOW40CactusRepresentative.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40CactusRepresentative.RootedCycle.ordered_overlap","file":"fc-wow40-path-cover-forest/FCWOW40CactusRepresentative.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40CactusRepresentative.RootedCycle.covers_actual_cycle","file":"fc-wow40-path-cover-forest/FCWOW40CactusRepresentative.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40CactusComplete.outside_edge_enumeration","file":"fc-wow40-path-cover-forest/FCWOW40CactusCompleteNat.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40CactusComplete.ordered_family_from_cactus","file":"fc-wow40-path-cover-forest/FCWOW40CactusCompleteNat.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40CactusComplete.cactus_original_nat","file":"fc-wow40-path-cover-forest/FCWOW40CactusCompleteNat.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40CactusComplete.cactus_original_ceiling","file":"fc-wow40-path-cover-forest/FCWOW40CactusCompleteCeiling.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40CactusCompleteAudit.triangle_all_three_edges","file":"fc-wow40-path-cover-forest/FCWOW40CactusCompleteAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40CactusCompleteAudit.triangle_cactus","file":"fc-wow40-path-cover-forest/FCWOW40CactusCompleteAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40CactusCompleteAudit.triangle_from_standard_cactus","file":"fc-wow40-path-cover-forest/FCWOW40CactusCompleteAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40CactusCompleteAudit.literal_native_consumer","file":"fc-wow40-path-cover-forest/FCWOW40CactusCompleteAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40PathCoverMerge.minimum_cover_exists","file":"fc-wow40-path-cover-forest/FCWOW40PathCoverMerge.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40PathCoverMerge.path_cover_succ_le_order_of_edge","file":"fc-wow40-path-cover-forest/FCWOW40PathCoverMerge.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40PathCoverMerge.merge_cover_endpoints","file":"fc-wow40-path-cover-forest/FCWOW40PathCoverMerge.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40PathCoverMerge.minimum_cross_endpoint","file":"fc-wow40-path-cover-forest/FCWOW40PathCoverMerge.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40EndpointForest.minimum_starts_independent","file":"fc-wow40-path-cover-forest/FCWOW40EndpointForest.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40EndpointForest.pathCover_succ_le_forest_of_edge","file":"fc-wow40-path-cover-forest/FCWOW40EndpointForest.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40EvenHole.even_hole_free_induced","file":"fc-wow40-path-cover-forest/FCWOW40EvenHole.lean","axioms":["Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40EvenHole.shorter_cycle_of_chord","file":"fc-wow40-path-cover-forest/FCWOW40EvenHole.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40EvenHole.bipartite_closed_even","file":"fc-wow40-path-cover-forest/FCWOW40EvenHole.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40EvenHole.bipartite_even_hole_free_acyclic","file":"fc-wow40-path-cover-forest/FCWOW40EvenHole.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40EvenHole.forest_le_bip","file":"fc-wow40-path-cover-forest/FCWOW40EvenHole.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40EvenHole.bip_eq_forest_of_even_hole_free","file":"fc-wow40-path-cover-forest/FCWOW40EvenHole.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40EvenHole.even_hole_free_original_nat","file":"fc-wow40-path-cover-forest/FCWOW40EvenHole.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40EvenHole.even_hole_free_original_ceiling","file":"fc-wow40-path-cover-forest/FCWOW40EvenHole.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40EvenHoleAudit.complete4_even_hole_free_not_cactus","file":"fc-wow40-path-cover-forest/FCWOW40EvenHoleAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40EvenHoleAudit.c4_not_even_hole_free","file":"fc-wow40-path-cover-forest/FCWOW40EvenHoleAudit.lean","axioms":["Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40EvenHoleAudit.literal_even_hole_consumer","file":"fc-wow40-path-cover-forest/FCWOW40EvenHoleAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40FlexibleEndpoint.path_start_flexible_of_adjacent","file":"fc-wow40-path-cover-forest/FCWOW40FlexibleEndpoint.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40ConnectedEndpoints.piece_all_starts","file":"fc-wow40-path-cover-forest/FCWOW40ConnectedEndpointCore.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40ConnectedEndpoints.minimum_piece_endpoints_nonadjacent","file":"fc-wow40-path-cover-forest/FCWOW40ConnectedEndpointCore.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40ConnectedEndpoints.connected_cover_has_separate_endpoints","file":"fc-wow40-path-cover-forest/FCWOW40ConnectedEndpointCore.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40ConnectedEndpoints.connected_independent_succ","file":"fc-wow40-path-cover-forest/FCWOW40ConnectedEndpoints.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40ConnectedEndpoints.independent_insert_forest","file":"fc-wow40-path-cover-forest/FCWOW40ConnectedEndpoints.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40ConnectedEndpoints.connected_pathCover_add_two_le_forest","file":"fc-wow40-path-cover-forest/FCWOW40ConnectedEndpoints.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40ConnectedEndpointsAudit.tri_middle_can_start","file":"fc-wow40-path-cover-forest/FCWOW40ConnectedEndpointsAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40ConnectedEndpointsAudit.edge_isolate_not_connected","file":"fc-wow40-path-cover-forest/FCWOW40ConnectedEndpointsAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40ConnectedEndpointsAudit.edge_isolate_pathCover_two","file":"fc-wow40-path-cover-forest/FCWOW40ConnectedEndpointsAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40ConnectedEndpointsAudit.edge_isolate_refutes_unguarded","file":"fc-wow40-path-cover-forest/FCWOW40ConnectedEndpointsAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40DefectOne.bipartite_induced_subset","file":"fc-wow40-path-cover-forest/FCWOW40DefectOne.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40DefectOne.bipartite_card_le_three_acyclic","file":"fc-wow40-path-cover-forest/FCWOW40DefectOne.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40DefectOne.three_le_forest_of_three_le_bip","file":"fc-wow40-path-cover-forest/FCWOW40DefectOne.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40DefectOne.two_le_forest_of_edge","file":"fc-wow40-path-cover-forest/FCWOW40DefectOne.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40DefectOne.defect_one_original_nat","file":"fc-wow40-path-cover-forest/FCWOW40DefectOne.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40DefectOne.defect_one_original_ceiling","file":"fc-wow40-path-cover-forest/FCWOW40DefectOne.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40ApexEvenHole.even_hole_free_of_embedding","file":"fc-wow40-path-cover-forest/FCWOW40ApexEvenHole.lean","axioms":["Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40ApexEvenHole.bip_le_forest_add_one_of_apex","file":"fc-wow40-path-cover-forest/FCWOW40ApexEvenHole.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40ApexEvenHole.apex_even_hole_free_original_nat","file":"fc-wow40-path-cover-forest/FCWOW40ApexEvenHole.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40ApexEvenHole.apex_even_hole_free_original_ceiling","file":"fc-wow40-path-cover-forest/FCWOW40ApexEvenHole.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40ApexEvenHoleAudit.c4_apex_not_even_hole_free","file":"fc-wow40-path-cover-forest/FCWOW40ApexEvenHoleAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40ApexEvenHoleAudit.c4_original_from_apex","file":"fc-wow40-path-cover-forest/FCWOW40ApexEvenHoleAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40ApexEvenHoleAudit.k33_not_apex","file":"fc-wow40-path-cover-forest/FCWOW40ApexEvenHoleAudit.lean","axioms":["Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40ApexEvenHoleAudit.k33_connected","file":"fc-wow40-path-cover-forest/FCWOW40ApexEvenHoleAudit.lean","axioms":["Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"FCWOW40ApexEvenHoleAudit.literal_apex_consumer","file":"fc-wow40-path-cover-forest/FCWOW40ApexEvenHoleAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

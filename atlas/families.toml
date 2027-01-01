@@ -559,3 +559,20 @@ limit = "Degree9, global minimum extension degree and general direct-sum represe
 limit_zh = "未解决9阶、全局最小扩域次数或一般直和可表示性，不主张优先权。"
 lead = "OPL144.matrix_representation13"
 sources = ["https://problems.talksofrecord.com/problem/representability-of-direct-sums-of-q-matroids/", "https://arxiv.org/abs/2211.11626v2", "https://arxiv.org/abs/2408.00630v3"]
+
+[opl181-longest-path-intersection]
+zh = "六条最长路径空交的参数图族"
+summary = "For each nonnegative integer t, a connected native SimpleGraph with 192+3t vertices and 200+3t edges has longest paths of length 138+2t, and minimum empty-intersection obstruction size six."
+summary_zh = "每个非负整数 t 对应一个原生连通简单图，顶点数192+3t、边数200+3t、最长路径长度138+2t，最小空交见证数始终为六。"
+limit = "Kernel verification of an independently reweighted Agarsky construction, extending its three pendant tips. Prior k=6 refutation, earlier 192-vertex case, prior infinite subdivision family and related fixed-core arm variation credited. No minimality/priority, exact total count or k=3,4,5 claim."
+limit_zh = "原生形式化独立重新赋权的 Agarsky 构造及三条悬垂臂的同时延长；尊重已有 k=6 反例、192顶点报告、无限细分家族和固定赋权臂变化先行。不主张首创、最小图阶、最长路径总数或 k=3,4,5 已解决。"
+lead = "OPL181.pendant_native_counterexample"
+sources = ["https://problems.talksofrecord.com/problem/common-vertex-among-k-longest-paths/", "https://arxiv.org/abs/2612.39454v1", "https://www.transoperability.com/research/1290/"]
+[fc-wow40-path-cover-forest]
+zh = "WOWII40：仙人掌图、无偶洞图与单点删除推广"
+summary = "The literal p+b+1≤2f and ceiling inequality hold for finite connected nontrivial conventional cacti and even-hole-free graphs, and more generally whenever b≤f+1, including graphs whose one-vertex deletion is even-hole-free. The connected endpoint strengthening gives f≥p+2 when p≥2."
+summary_zh = "有限连通非平凡仙人掌图、无偶洞图，以及更一般满足 b≤f+1 的图（包括删除一点后无偶洞的图）满足原 p+b+1≤2f 与取整界；连通端点加强在 p≥2 时给出 f≥p+2。"
+limit = "Exact original quantities and restricted graph hypotheses only; no unrestricted WOWII40, priority or first-discovery claim. Prior source and Apache-2.0 notices retained."
+limit_zh = "仅原始图参数与明确限制范围；不主张无条件 WOWII40、首创或优先权。保留先行来源与适用的 Apache-2.0 署名。"
+lead = "FCWOW40ApexEvenHole.apex_even_hole_free_original_ceiling"
+sources = ["https://raw.githubusercontent.com/google-deepmind/formal-conjectures/86db5cb427001427c05557c9bfb2d099974337a5/FormalConjectures/WrittenOnTheWallII/GraphConjecture40.lean", "https://raw.githubusercontent.com/yingchen066/lhd-extremal-graphs-lean/c5d87a43eda6/LHDExtremalGraphs/WOW40.lean", "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016"]

@@ -20830,6 +20830,26 @@ status:
   - {"declaration":"P032Taylor.no_rational_hyperplane","file":"p032-taylor-obstruction/P032Bridge.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
   - {"declaration":"P032Taylor.no_rational_presentation","file":"p032-taylor-obstruction/P032Rational.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
   - {"declaration":"P032Taylor.rational_boundary","file":"p032-taylor-obstruction/P032Rational.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P022.finite_commGroup_of_sqSurj","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGGroup.lean"}
+  - {"declaration":"P022.finite_abelianization","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGGroup.lean"}
+  - {"declaration":"P022.commutator_le_center_of_literal","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGGroup.lean"}
+  - {"declaration":"P022.finite_commutatorSet_of_fg","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGGroup.lean"}
+  - {"declaration":"P022.squareSet_mem_commutatorSet","axioms":["propext"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGGroup.lean"}
+  - {"declaration":"P022.finite_square_domain","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGGroup.lean"}
+  - {"declaration":"P022.finite_domain_no_witness","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGGroup.lean"}
+  - {"declaration":"P022.squareRootSentence_realize","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGSentences.lean"}
+  - {"declaration":"P022.classTwoSentence_realize","axioms":["propext","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGSentences.lean"}
+  - {"declaration":"P022.rational_square_surjective","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGSentences.lean"}
+  - {"declaration":"P022.rational_literal_class_two","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGSentences.lean"}
+  - {"declaration":"P022.rational_squareRootSentence","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGSentences.lean"}
+  - {"declaration":"P022.rational_classTwoSentence","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGSentences.lean"}
+  - {"declaration":"P022.fg_class_two_square_surj_not_witness","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGTerminal.lean"}
+  - {"declaration":"P022.not_ultraproduct_finitely_generated","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGTerminal.lean"}
+  - {"declaration":"P022.sqSurj_zmod3","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGAudit.lean"}
+  - {"declaration":"P022.not_sqSurj_int","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGAudit.lean"}
+  - {"declaration":"P022.not_sqSurj_zmod2","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGAudit.lean"}
+  - {"declaration":"P022.finite_commSet_control","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGAudit.lean"}
+  - {"declaration":"P022.literal_fresh_terminal","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGAudit.lean"}
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

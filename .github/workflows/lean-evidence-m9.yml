@@ -1,0 +1,51 @@
+name: OPL144 incremental two-scope evidence pilot
+on:
+  workflow_dispatch:
+    inputs:
+      approved_sha:
+        description: Independently approved merged main policy commit
+        required: true
+        type: string
+      approved_tree:
+        description: Exact approved main policy tree
+        required: true
+        type: string
+      candidate_sha:
+        description: Exact separately approved public source-only candidate commit
+        required: true
+        type: string
+      candidate_tree:
+        description: Exact separately approved source candidate tree
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pilot:
+    name: OPL144 one old target plus five new
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Test two-scope boundary
+        run: /usr/bin/python3 -B -m unittest discover -s evidence -p test_m9_delta.py
+      - name: Validate old evidence and prove new M9 scope
+        env:
+          HOST_KIND: ${{ runner.environment }}
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+          APPROVED_TREE: ${{ inputs.approved_tree }}
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+          CANDIDATE_TREE: ${{ inputs.candidate_tree }}
+          GH_TOKEN: ${{ github.token }}
+        run: /usr/bin/python3 -B -u evidence/opl144_m9_delta.py
+      - name: Upload new-scope evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: opl144-m9-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/m9-payload.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

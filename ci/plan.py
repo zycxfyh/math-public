@@ -440,6 +440,131 @@ def qualify_planner_only(statuses, base, inventory):
         return False
 
 
+def qualify_retired_owners(groups, statuses, base, inventory):
+    """Pure retirement of complete, existing flat standalone proof owners.
+
+    Retain exactly a regular README linking the immutable old source tree.
+    No surviving source, catalogue row, pin, receipt, dependency or policy
+    may change. This is a planning classification, not a fresh proof check.
+    """
+    try:
+        changes = dict((p, s) for s, p in statuses)
+        if (not changes or len(changes) != len(statuses)
+                or changes.get(CATALOGUE) != "M"
+                or any(s not in {"D", "M"} or not safe_path(p)
+                       for p, s in changes.items())):
+            return set()
+        nav = NAV | {GUIDE, "preprints/README.md"}
+        owner_paths = {}
+        for p, s in changes.items():
+            if p == CATALOGUE or p in nav:
+                if s != "M":
+                    return set()
+                continue
+            parts = PurePosixPath(p).parts
+            if len(parts) != 3 or parts[0] != "lean":
+                return set()
+            owner = parts[1]
+            if (not re.fullmatch(r"[a-z0-9][a-z0-9-]*", owner)
+                    or owner in {inventory.NCI3, inventory.NCI4, inventory.HUGHES,
+                                 inventory.WANG, inventory.HALF_CODE}
+                    or any(g == owner or g.startswith(owner + "/") for g in groups)
+                    or (parts[2] == "README.md") != (s == "M")):
+                return set()
+            owner_paths.setdefault(owner, set()).add(p)
+        roots = set(owner_paths)
+        if not roots:
+            return set()
+        if any(consumer in roots or roots.intersection(producers)
+               for consumer, producers in inventory.FOREIGN.items()):
+            return set()
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=inventory.ROOT)
+        actual = git("diff", "--name-status", "-z", "--no-renames", base, "HEAD").decode("utf8").split("\0")
+        if (actual[-1] != "" or len(actual[:-1]) != 2 * len(statuses)
+                or list(zip(actual[0:-1:2], actual[1:-1:2])) != statuses):
+            return set()
+        # Bind every old and surviving path to exact normal Git blobs and
+        # require the whole retired owner subtree, not just its .lean files.
+        scopes = [f"lean/{r}/" for r in sorted(roots)]
+        scopes += sorted(p for p in changes if p == CATALOGUE or p in nav)
+        def blobs(rev):
+            records = git("ls-tree", "-r", "-z", rev, "--", *scopes).split(b"\0")
+            if records[-1] != b"":
+                raise ValueError("retirement tree")
+            result = {}
+            for rec in records[:-1]:
+                hdr, rel = rec.split(b"\t", 1)
+                mode, kind, oid = hdr.split()
+                name = rel.decode("utf8")
+                if (mode != b"100644" or kind != b"blob"
+                        or name in result or not safe_path(name)):
+                    raise ValueError("retirement blob")
+                result[name] = oid.decode("ascii")
+            return result
+        old, head = blobs(base), blobs("HEAD")
+        remaining_paths = {p for p, s in changes.items() if s == "M"}
+        if set(old) != set(changes) or set(head) != remaining_paths:
+            return set()
+        for owner in roots:
+            prefix = f"lean/{owner}/"
+            known = owner_paths[owner]
+            readme = prefix + "README.md"
+            if (not {readme, prefix + "PIN.txt", prefix + "SHA256SUMS"} <= known
+                    or not any(p.endswith(".lean") for p in known)
+                    or any(p in known for p in (prefix + "lean-toolchain",
+                                               prefix + "lakefile.toml",
+                                               prefix + "lakefile.lean"))
+                    or set(p for p in head if p.startswith(prefix)) != {readme}):
+                return set()
+            archived = f"https://github.com/zycxfyh/math-public/tree/{base}/lean/{owner}".encode()
+            if archived not in (inventory.ROOT / readme).read_bytes():
+                return set()
+        # Current helper binds exact HEAD bytes and all current proof sources.
+        # The extra generated preprint guide, if changed, is bound below too.
+        checked = [(s, p) for s, p in statuses
+                   if s == "M" and p != "preprints/README.md"]
+        if exact_changed_head_paths(checked, groups, inventory) != {p for _, p in checked}:
+            return set()
+        for p, oid in head.items():
+            path = inventory.ROOT / p
+            if (old[p] == oid or not path.is_file() or path.is_symlink()
+                    or path.resolve() != path.absolute()
+                    or path.read_bytes() != git("cat-file", "blob", oid)):
+                return set()
+        for p, s in changes.items():
+            if s == "D" and ((inventory.ROOT / p).exists() or (inventory.ROOT / p).is_symlink()):
+                return set()
+        before = strict_yaml(git("cat-file", "blob", old[CATALOGUE]))
+        after = strict_yaml((inventory.ROOT / CATALOGUE).read_bytes())
+        previous = before["status"]["main_results"]
+        if not isinstance(previous, list):
+            return set()
+        removed = {r: set() for r in roots}
+        retained = []
+        for row in previous:
+            file, name = row["file"], row["declaration"]
+            if not isinstance(file, str) or not isinstance(name, str) or not safe_path(file):
+                return set()
+            owner = PurePosixPath(file).parts[0]
+            if owner not in roots:
+                retained.append(row)
+                continue
+            if (f"lean/{file}" not in owner_paths[owner]
+                    or not file.endswith(".lean") or name in removed[owner]):
+                return set()
+            removed[owner].add(name)
+        if any(not names for names in removed.values()):
+            return set()
+        from copy import deepcopy
+        expected = deepcopy(before)
+        expected["status"]["main_results"] = retained
+        return roots if after == expected else set()
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, UnicodeError,
+            yaml.YAMLError, subprocess.SubprocessError):
+        return set()
+
+
 def select(groups, changed, catalogue_changes=None, qualified_new=(), qualified_migrations=(), qualified_docs=()):
     chosen = set()
     for path in changed:
@@ -519,7 +644,11 @@ def plan(groups):
                     qualified_new=set()
         qualified_migrations = (qualify_existing_pin_migrations(groups,statuses,base,inventory)
                                 if any(Path(p).name=="PIN.txt" for p in changed) else set())
-        if qualify_planner_only(statuses, base, inventory):
+        retired = qualify_retired_owners(groups, statuses, base, inventory) if CATALOGUE in changed else set()
+        if retired:
+            print("Archived complete proof owners:", ", ".join(sorted(retired)), "; no surviving proof input changed")
+            chosen = set()
+        elif qualify_planner_only(statuses, base, inventory):
             print("Planner/test policy-only delta: no changed proof input; prior proof evidence is historical")
             chosen = set()
         else:

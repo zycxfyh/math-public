@@ -344,9 +344,107 @@ def qualify_existing_pin_migrations(groups, statuses, base, inventory):
         return set()
 
 
-def select(groups, changed, catalogue_changes=None, qualified_new=(), qualified_migrations=()):
+def qualify_existing_readmes(groups, statuses, base, inventory):
+    """Only existing, regular top-level owner README changes in a pure doc diff.
+
+    The plan still validates the complete catalogue, source manifests and
+    foreign bindings before selection; Atlas checks documentation separately.
+    Unknown, accompanying semantic or physical changes retain the old rule.
+    """
+    try:
+        changes = dict((p, s) for s, p in statuses)
+        if (not changes or len(changes) != len(statuses)
+                or any(s != "M" or not safe_path(p) for p, s in changes.items())):
+            return set()
+        docs = set()
+        for p in changes:
+            if p == GUIDE or p in NAV:
+                continue
+            parts = PurePosixPath(p).parts
+            if (len(parts) != 3 or parts[0] != "lean" or parts[2] != "README.md"
+                    or parts[1] not in groups
+                    or inventory.tree(inventory.ROOT / p) != parts[1]):
+                return set()
+            docs.add(p)
+        if not docs or exact_changed_head_paths(statuses, groups, inventory) != set(changes):
+            return set()
+        # A modified README must have been an ordinary tracked blob at base.
+        raw = subprocess.check_output(["git", "ls-tree", "-r", "-z", base, "--",
+                                        *sorted(docs)], cwd=inventory.ROOT)
+        records = raw.split(b"\0")
+        if records[-1] != b"":
+            return set()
+        old = set()
+        for rec in records[:-1]:
+            hdr, rel = rec.split(b"\t", 1)
+            mode, kind, oid = hdr.split()
+            path = rel.decode("utf8")
+            if mode != b"100644" or kind != b"blob" or path in old:
+                return set()
+            old.add(path)
+        return docs if old == docs else set()
+    except (OSError, ValueError, TypeError, KeyError, UnicodeError, subprocess.SubprocessError):
+        return set()
+
+
+def qualify_planner_only(statuses, base, inventory):
+    """Planning-only classification for an externally reviewed policy delta.
+
+    This is not an independent policy authorization or a new kernel check.
+    The workflow must still run its tests and current catalogue validation.
+    A mixed, missing, or unqualified Git/physical input keeps the old rule.
+    """
+    try:
+        changes = dict((p, s) for s, p in statuses)
+        if (not changes or len(changes) != len(statuses)
+                or changes.get("ci/plan.py") != "M"):
+            return False
+        for path, status in changes.items():
+            if not safe_path(path) or status not in {"A", "M"}:
+                return False
+            if path != "ci/plan.py" and not re.fullmatch(r"ci/test_[A-Za-z0-9_]+\.py", path):
+                return False
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=inventory.ROOT)
+        # Confirm the supplied path list against the actual complete Git delta.
+        actual = git("diff", "--name-status", "-z", "--no-renames", base, "HEAD").decode("utf8").split("\0")
+        if actual[-1] != "" or list(zip(actual[0:-1:2], actual[1:-1:2])) != statuses or len(actual[:-1]) != 2*len(statuses):
+            return False
+        if git("status", "--porcelain", "-z", "--untracked-files=all", "--ignored"):
+            return False
+        def blobs(rev):
+            records = git("ls-tree", "-r", "-z", rev, "--", *sorted(changes)).split(b"\0")
+            if records[-1] != b"":
+                raise ValueError("malformed Git tree")
+            out = {}
+            for rec in records[:-1]:
+                hdr, rel = rec.split(b"\t", 1)
+                mode, kind, oid = hdr.split()
+                name = rel.decode("utf8")
+                if mode != b"100644" or kind != b"blob" or name in out:
+                    raise ValueError("policy path not a regular blob")
+                out[name] = oid.decode("ascii")
+            return out
+        old, head = blobs(base), blobs("HEAD")
+        if set(old) != {p for p, status in changes.items() if status == "M"} or set(head) != set(changes):
+            return False
+        for p, oid in head.items():
+            if old.get(p) == oid:
+                return False
+            path = inventory.ROOT / p
+            if (not path.is_file() or path.is_symlink() or path.resolve() != path.absolute()
+                    or path.read_bytes() != git("cat-file", "blob", oid)):
+                return False
+        return True
+    except (OSError, ValueError, TypeError, KeyError, UnicodeError, subprocess.SubprocessError):
+        return False
+
+
+def select(groups, changed, catalogue_changes=None, qualified_new=(), qualified_migrations=(), qualified_docs=()):
     chosen = set()
     for path in changed:
+        if path in qualified_docs:
+            continue
         if path == CATALOGUE and catalogue_changes is not None:
             chosen.update(catalogue_changes)
             continue
@@ -421,7 +519,12 @@ def plan(groups):
                     qualified_new=set()
         qualified_migrations = (qualify_existing_pin_migrations(groups,statuses,base,inventory)
                                 if any(Path(p).name=="PIN.txt" for p in changed) else set())
-        chosen = select(groups, changed, owners, qualified_new, qualified_migrations)
+        if qualify_planner_only(statuses, base, inventory):
+            print("Planner/test policy-only delta: no changed proof input; prior proof evidence is historical")
+            chosen = set()
+        else:
+            qualified_docs = qualify_existing_readmes(groups, statuses, base, inventory)
+            chosen = select(groups, changed, owners, qualified_new, qualified_migrations, qualified_docs)
     else:
         target = os.environ.get("PROOF_GROUP") or "all"
         chosen = set(groups) if target == "all" else {target}

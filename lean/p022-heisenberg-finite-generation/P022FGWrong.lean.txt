@@ -1,0 +1,6 @@
+import P022FGAudit
+open P022
+example : ∀ x : ZMod 2, ∃ y : ZMod 2, y+y=x := by decide +kernel
+example : ∃ x : ZMod 3, ∀ y : ZMod 3, y+y≠x := by decide +kernel
+example : ((⟨1/2,1/2,0⟩ : Heisenberg ℚ) *
+    ⟨1/2,1/2,0⟩).c = 0 := by norm_num

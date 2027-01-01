@@ -282,12 +282,13 @@ lead = "P060.original_compressed_bound"
 sources = ["2612.40224v1"]
 
 [p022-heisenberg-finite-ultraproduct]
-zh = "有理 Heisenberg 群的有限超积障碍"
-summary = "H(Q) is not elementarily equivalent to an ultraproduct of arbitrary finite groups; literal first-order group sentence and Los. Related finite-group obstruction, not an answer to Q6.1."
-summary_zh = "实际一阶群语言下，有理 Heisenberg 群不与任意有限群的超积初等等价；这是相关有限群障碍，不回答原问题 6.1。"
-limit = "The native upper-unitriangular Heisenberg group H(Q) is not elementarily equivalent in the actual first-order group language to any ultraproduct of finite arbitrary groups. The separating sentence uses a definable injective but non-surjective square map on the restricted rational squares; finite subtype pigeonhole and native Los theorem establish the contradiction. Finite H(F3) and square witness controls are actual. This is a related finite-group obstruction: H(Q) is not pseudofinite. It does not exclude ultraproducts of arbitrary infinite polycyclic, Chernikov, soluble minimax or finitely generated nilpotent groups of class at most two, and does not answer Question 6.1. Malcev 1960 interpretation and Alvir et al. Lemma2.3 are prior; no priority claimed for standard techniques."
-limit_zh = "仅排除任意有限群的超积；不能排除无限多循环群、Chernikov 群、可解 minimax 群或二阶以内有限生成幂零群作为因子的超积，不回答原问题 6.1。"
-lead = "P022.not_ultraproduct_finite"
+zh = "有理 Heisenberg 群的有限与有限生成群超积障碍"
+summary = "H(Q) is not elementarily equivalent to an ultraproduct of arbitrary finite groups or of finitely generated groups. The latter is a specific obstruction related to Q6.1."
+summary_zh = "有理 Heisenberg 群与任意有限群的超积、有限生成群的超积均不初等等价；后者是针对问题 6.1 的一个具体障碍。"
+limit = "The historical finite-factor result uses a definable injective but non-surjective square map on restricted rational squares and native Los. The new finitely generated-factor result uses literal class-two and square-surjectivity sentences, finite abelianization and commutator-domain arguments, and native Los. These are exact exclusions for H(Q), not a classification of all soluble groups or finitely generated nilpotent groups of class at most two. No general H(K), Chernikov or soluble minimax classification, or priority claim. Malcev 1960 interpretation and Alvir et al. Lemma2.3 are prior."
+limit_zh = "历史有限群结果保持原样；新增有限生成群障碍使用实际一阶二阶幂零性与平方根满射性语句、有限阿贝尔化与交换子域及 Los 定理。结论只针对有理 Heisenberg 群，不是全部可解群或二阶以内有限生成幂零群的分类，不推出一般 H(K)、Chernikov 群或可解 minimax 群的分类，不主张首创。"
+lead = "P022.not_ultraproduct_finitely_generated"
+roots = ["p022-heisenberg-finite-ultraproduct", "p022-heisenberg-finite-generation"]
 sources = ["2612.41135v1", "2006.11805v2"]
 
 [p105-aou-regularity]

@@ -1,13 +1,9 @@
 """Select isolated proof trees, verify published checksums and read main results."""
-from collections import Counter
 from dataclasses import dataclass, field
 from functools import cache
 from hashlib import sha256
-import json
-import os
 from pathlib import Path
 import re
-import subprocess
 
 import yaml
 
@@ -17,6 +13,9 @@ LEAN = ROOT / "lean"
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 COPIES = "native-mathlib-cache-source"
 NCI3, NCI4 = "nci-height3", "nci-height4"
+# Explicit new same-pin foreign module allowlist. NCI source-only legacy is separate.
+FOREIGN = {}
+RESERVED_PREFIXES = {"Init", "Std", "Lean", "Lake", "Mathlib", "Batteries", "Aesop", "Qq", "Plausible"}
 HUGHES = "hughes-normal65-onset"
 WANG = "wang-wu-ore-trees"
 HALF_CODE = "first-nonzero-half-code"
@@ -117,95 +116,41 @@ def catalog():
     return groups
 
 
-CATALOGUE = "lean/formalization.yaml"
+def validate_foreign(groups):
+    """Validate bindings globally, including consumers not selected for this run."""
+    from graphlib import TopologicalSorter
+    dependencies = {consumer: set(producers) for consumer, producers in FOREIGN.items()}
+    if NCI3 in groups and NCI4 in groups:
+        dependencies.setdefault(NCI4, set()).add(NCI3)
+    TopologicalSorter(dependencies).prepare()
+    for consumer, producers in FOREIGN.items():
+        if consumer not in groups:
+            raise ValueError(f"Missing foreign consumer {consumer}")
+        for producer, modules in producers.items():
+            if producer not in groups or producer == consumer:
+                raise ValueError(f"Missing or invalid foreign producer {producer}")
+            for module in modules:
+                path = groups[producer].files.get(module)
+                if (path is None or not path.is_file() or path.is_symlink() or
+                        path.resolve() != path.absolute() or
+                        not path.resolve().is_relative_to(LEAN / producer) or
+                        module.split(".")[0] in RESERVED_PREFIXES):
+                    raise ValueError(f"Unqualified foreign module {producer}:{module}")
+                resolve_owner(groups, consumer, module)
 
 
-def result_delta(groups, before, after):
-    """Compare multisets of complete rows. Moves affect both owners."""
-    def rows(doc):
-        return Counter((row["file"], json.dumps(row, sort_keys=True))
-                       for row in doc["status"]["main_results"])
-
-    try:
-        old, new = rows(before), rows(after)
-        changed = (old - new) + (new - old)
-        result = set()
-        for filename, _ in changed:
-            path = LEAN / filename
-            if not path.is_file() or not path.resolve().is_relative_to(LEAN):
-                return set(groups)
-            name = tree(path)
-            if name not in groups:
-                return set(groups)
-            result.add(name)
-        return result
-    except (KeyError, TypeError, ValueError, OSError):
-        return set(groups)
-
-
-def select(groups, changed, catalogue_changes=None):
-    chosen = set()
-    for path in changed:
-        if path == CATALOGUE and catalogue_changes is not None:
-            chosen.update(catalogue_changes)
-            continue
-        if path == "ci/README.md" or re.fullmatch(r"ci/test_\w+\.py", path):
-            continue  # The plan still runs the complete test suite.
-        if path.startswith("ci/") or path == ".github/workflows/lean.yml":
-            return set(groups)
-        if path == "lean/README.md":
-            guide = ROOT / path
-            if guide.is_file() and not guide.is_symlink():
-                continue  # Generated navigation; Atlas independently checks it.
-        if not path.startswith("lean/"):
-            continue
-        # Treat unknown, removed or shared files conservatively.
-        if path.count("/") < 2:
-            return set(groups)
-        name = tree(ROOT / path)
-        if name not in groups:
-            return set(groups)
-        chosen.add(name)
-    if NCI3 in chosen:
-        chosen.add(NCI4)
-    return chosen
-
-
-def plan(groups):
-    if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
-        base = os.environ["BASE_SHA"]
-        if not re.fullmatch("[0-9a-f]{40}", base):
-            raise ValueError("Missing PR base")
-        delta = subprocess.check_output(["git", "diff", "--name-only", "-z", "--no-renames",
-                                         base, "HEAD"], cwd=ROOT)
-        changed = delta.decode("utf8").split("\0")
-        owners = None
-        if CATALOGUE in changed:
-            old = subprocess.run(["git", "show", f"{base}:{CATALOGUE}"], cwd=ROOT,
-                                 stdout=subprocess.PIPE)
-            if old.returncode == 0:
-                try:
-                    owners = result_delta(groups, yaml.safe_load(old.stdout),
-                                          yaml.safe_load((ROOT / CATALOGUE).read_bytes()))
-                except yaml.YAMLError:
-                    pass  # A missing or unreadable base catalogue selects all groups.
-        chosen = select(groups, changed, owners)
-    else:
-        target = os.environ.get("PROOF_GROUP") or "all"
-        chosen = set(groups) if target == "all" else {target}
-        if not chosen <= groups.keys():
-            raise ValueError("Choose all or a proof tree listed by the plan")
-    # Give both the small controls and long-running proof trees an early slot.
-    order = sorted(chosen, key=lambda name: (name not in {NCI3, "p077-pfree-without-integers"},
-                                             -len(groups[name].files), name))
-    print(f"Verified {sum(len(g.files) + len(g.copies) for g in groups.values())} sources, "
-          f"{sum(len(g.results) for g in groups.values())} declarations across {len(groups)} groups")
-    for name in order:
-        print(f"{name} ({len(groups[name].files)} modules, {len(groups[name].results)} results)")
-    if "GITHUB_OUTPUT" in os.environ:
-        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as output:
-            print("groups=" + json.dumps(order), file=output)
-
-
-if __name__ == "__main__":
-    plan(catalog())
+def resolve_owner(groups, group, module):
+    """Owner-relative explicit binding, shared by proof replay and Atlas."""
+    owners = []
+    if module in groups[group].files:
+        owners.append(group)
+    if group == NCI4 and NCI3 in groups and module in groups[NCI3].files:
+        owners.append(NCI3)
+    for producer, modules in FOREIGN.get(group, {}).items():
+        if module in modules:
+            if producer not in groups or module not in groups[producer].files:
+                raise ValueError(f"Missing foreign module {producer}:{module}")
+            owners.append(producer)
+    if len(owners) > 1:
+        raise ValueError(f"Ambiguous import {module} in {group}: {owners}")
+    return owners[0] if owners else None

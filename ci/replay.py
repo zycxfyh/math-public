@@ -1,6 +1,7 @@
 """Compile one proof tree, audit the catalogue, then replay its exported proof closure."""
 from pathlib import Path
 import os
+import json
 import re
 import shutil
 import subprocess as sp
@@ -8,7 +9,8 @@ import sys
 import tempfile
 import time
 
-from catalog import AXIOMS, HUGHES, NCI3, NCI4, catalog
+from catalog import AXIOMS, HUGHES, NCI3, NCI4, LEAN, tree, catalog
+import catalog as catalogue
 from incremental import environment, fingerprints, remaining, restore, save
 from scheduler import sample, schedule
 from toolchain import EXTRA, PINS, checkout, install, packages, version
@@ -22,17 +24,81 @@ def source(module):
     return Path(*module.split(".")).with_suffix(".lean")
 
 
-def dependencies(files, upstream=None):
-    """Order local sources. Only fetch the reachable part of a pinned upstream project."""
+def native_imports(path):
+    """Exact pinned compiler header parser, not elaboration or path resolution."""
+    result = sp.run(["lean", "--deps-json", str(path)], text=True,
+                    stdout=sp.PIPE, stderr=sp.PIPE, timeout=90)
+    if result.returncode:
+        raise ValueError(f"Native header parser rejected {path}: {result.stderr}")
+    try:
+        items = json.loads(result.stdout)["imports"]
+        if not isinstance(items, list) or len(items) != 1:
+            raise ValueError("Expected one result")
+        item = items[0]
+        if item["errors"] != []:
+            raise ValueError(f"Native header errors: {item['errors']}")
+        h = item["result"]
+        if type(h["isModule"]) is not bool or not isinstance(h["imports"], list):
+            raise ValueError("Invalid header")
+        for row in h["imports"]:
+            if not re.fullmatch(r"\w+(?:\.\w+)*", row["module"]):
+                raise ValueError("Unsupported module name")
+            if any(type(row[k]) is not bool for k in ("importAll", "isExported", "isMeta")):
+                raise ValueError("Invalid import flag")
+        return [row["module"] for row in h["imports"]]
+    except (KeyError, TypeError, ValueError) as error:
+        raise ValueError(f"Invalid native header report for {path}: {error}") from error
+
+
+def navigation_imports(path):
+    """Existing Python-only navigation preview. Never used for replay."""
+    return IMPORT.findall(path.read_text(encoding="utf-8-sig"))
+
+
+def dependencies(files, upstream=None, *, header, groups=None, group=None, origins=None):
+    """Resolve each file in its original owner; flatten only unambiguous closure."""
     graph, roots = {}, set()
     todo = list(files)
+    origins = dict(origins or {})
+    upstream_names = set()
     while todo:
         name = todo.pop()
         deps = set()
-        for m in IMPORT.findall(files[name].read_text(encoding="utf-8-sig")):
+        path = files[name]
+        if not path.is_file() or path.is_symlink() or path.resolve() != path.absolute():
+            raise ValueError(f"Invalid source for {name}: {path}")
+        for m in header(path):
             prefix = m.split(".")[0]
+            # Local adapters may share an upstream prefix (e.g. RunGameZ),
+            # but may not shadow an actual pinned module. An upstream source
+            # must not silently import a repository-owned staged module.
+            if m in files and m not in upstream_names and (
+                    name in upstream_names or
+                    (upstream and prefix == upstream[0]
+                     and (upstream[1] / source(m)).is_file())):
+                raise ValueError(f"Upstream/local module shadow: {m} in {name}")
+            owner = (catalogue.resolve_owner(groups, origins[name], m)
+                     if groups is not None and name in origins else None)
+            if owner is not None:
+                if upstream and prefix == upstream[0] and (upstream[1] / source(m)).is_file():
+                    raise ValueError(f"Upstream/local module shadow: {m} in {name}")
+                if owner != group and prefix in catalogue.RESERVED_PREFIXES:
+                    raise ValueError(f"Foreign module uses reserved package prefix: {m}")
+                if m in files and origins.get(m) != owner:
+                    raise ValueError(f"Owner collision for {m}: {origins.get(m)}, {owner}")
+                if m not in files:
+                    if owner != group and not (group == NCI4 and owner == NCI3):
+                        if (version(owner) != version(group) or EXTRA.get(owner) != EXTRA.get(group)
+                                or (owner == HUGHES) != (group == HUGHES)):
+                            raise ValueError(f"Incompatible foreign source context: {owner}")
+                    files[m] = groups[owner].files[m]
+                    origins[m] = owner
+                    todo.append(m)
+            elif groups is not None and name in origins and m in files and m in origins:
+                raise ValueError(f"Unauthorized cross-owner import {m} in {name}")
             if m not in files and upstream and prefix == upstream[0]:
                 files[m] = upstream[1] / source(m)
+                upstream_names.add(m)
                 todo.append(m)
             if m in files:
                 deps.add(m)
@@ -41,6 +107,8 @@ def dependencies(files, upstream=None):
             elif prefix not in {"Std", "Init", "Lean", "Lake"}:
                 raise ValueError(f"Unresolved import {m} in {name}")
         graph[name] = sorted(deps)
+    from graphlib import TopologicalSorter
+    tuple(TopologicalSorter(graph).static_order())
     return graph, roots
 
 
@@ -132,19 +200,44 @@ def audit(work, group):
     return size
 
 
+def source_identities(files, upstream, group):
+    """Stable checkout-independent identities; never accept unbound source roots."""
+    ids = {}
+    base = LEAN.resolve()
+    upstream_root = upstream[1].resolve() if upstream else None
+    for name, path in files.items():
+        real = path.resolve()
+        if not path.is_file() or path.is_symlink() or real != path.absolute():
+            raise ValueError(f"Invalid source for {name}: {path}")
+        if real.is_relative_to(base):
+            ids[name] = ("repo", tree(real), real.relative_to(base).as_posix())
+        elif upstream_root is not None and real.is_relative_to(upstream_root):
+            ids[name] = ("upstream", EXTRA[group], real.relative_to(upstream_root).as_posix())
+        else:
+            raise ValueError(f"Unbound source for {name}: {path}")
+    return ids
+
+
 def replay(work, groups, name):
     group = groups[name]
     v = version(name)
     install(work, v)
+    catalogue.validate_foreign(groups)
     files = dict(group.files)
+    origins = dict.fromkeys(files, name)
     upstream = None
     if name in EXTRA:
         prefix, repo, rev = EXTRA[name]
         checkout(repo, rev, work / "upstream")
         upstream = prefix, work / "upstream"
     if name == NCI4:
+        # Historical cross-pin SOURCE-only recompilation under NCI4's pin.
+        if set(files) & set(groups[NCI3].files):
+            raise ValueError("NCI source ownership collision")
         files.update(groups[NCI3].files)
-    graph, roots = dependencies(files, upstream)
+        origins.update(dict.fromkeys(groups[NCI3].files, NCI3))
+    graph, roots = dependencies(files, upstream, header=native_imports,
+                                groups=groups, group=name, origins=origins)
     libs = packages(work, v, roots, group.copies)
     output = work / "proof"
     output.mkdir()
@@ -155,7 +248,7 @@ def replay(work, groups, name):
     print(f"Runner budget before compilation: {sample()}")
     opts = ["-DautoImplicit=false", "-DrelaxedAutoImplicit=false"] if name == HUGHES else []
     env = environment(name, PINS[v], EXTRA.get(name), opts)
-    keys = fingerprints(files, graph, env)
+    keys = fingerprints(files, graph, env, source_ids=source_identities(files, upstream, name))
     archive = Path(os.environ["RUNNER_TEMP"]) / "lean-build.zip"
     reuse = restore(None if os.environ.get("FRESH") == "true" else archive, output, keys, graph)
     pending = remaining(graph, reuse)

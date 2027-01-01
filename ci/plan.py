@@ -304,7 +304,7 @@ def qualify_existing_pin_migrations(groups, statuses, base, inventory):
         if not roots:return set()
         def entries(raw,p):
             out=set()
-            for line in raw.decode("utf8-sig").splitlines():
+            for line in raw.decode("utf-8-sig").splitlines():
                 if not line.strip():continue
                 h,name=line.split(maxsplit=1)
                 name=name.lstrip("*")

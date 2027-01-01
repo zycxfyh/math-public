@@ -75,7 +75,6 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p031-faithful-trace`](p031-faithful-trace/) | 4.38.0-rc2 | [Weaver Q5.1 and one-dimensional Q5.2](../preprints/p031-faithful-trace/README.md) |
 | [`p028-imm-localization`](p028-imm-localization/) | 4.35.0 | [IMM localization, Problem 9.2](../preprints/p028-imm-localization/README.md) |
 | [`p029-imm-split3`](p029-imm-split3/) | 4.35.0 | [Faithful IMM modules over a split ring](../preprints/p029-imm-split3/README.md) |
-| [`p032-radical-matrix-signed-words`](p032-radical-matrix-signed-words/) | 4.35.0 | [Radical-matrix exactness and signed-word convolution](../lean/p032-radical-matrix-signed-words/README.md) |
 | [`p032-taylor-obstruction`](p032-taylor-obstruction/) | 4.38.0-rc2 | [A Taylor obstruction to strict Koszul presentations](../lean/p032-taylor-obstruction/README.md) |
 | [`p033-positive-quadratic`](p033-positive-quadratic/) | 4.38.0-rc2 | [Nonnegative quadratic plenary maps](../preprints/p033-positive-quadratic/README.md) |
 | [`p036-rank5-squarezero`](p036-rank5-squarezero/) | 4.38.0-rc2 | [Monogenic rank-five square-zero ideal subclass](../preprints/p036-rank5-squarezero/README.md) |
@@ -258,12 +257,6 @@ For k ≤ tri n, 2 ≤ m, m−1 ≤ n ≤ tri m and m*(tri n−k+1) ≤ n+1, the
 Under literal prime-power and window guards, exact central-binomial valuation split and descending-factorial valuation formula yield necessary prime-power demand inequalities for a proposed witness. Local necessary conditions only; original existential divisibility remains open. Pomerance and previous ordinary carry/barrier results credited.
 
 [`FCErdos396Blocks.supply_prime_power_split`](../lean/fc-erdos396-prime-power-factorial-window/FCErdos396Blocks.lean#L54)
-
-### [Radical-matrix exactness and signed-word convolution](../lean/p032-radical-matrix-signed-words/README.md)
-
-Auxiliary finite-structure formalization: radical-coordinate ranks, split-coordinate exactness, augmentation, signed words and Dynkin/convolution coefficient identities. No established implication from these four scopes to Question 5.3.9; no arbitrary strictly Koszul presentation, higher-homotopy construction or rational counterexample.
-
-[`P032.matrix_rank_recurrence`](../lean/p032-radical-matrix-signed-words/P032RadicalMatrix.lean#L112)
 
 ### [A Taylor obstruction to strict Koszul presentations](../lean/p032-taylor-obstruction/README.md)
 

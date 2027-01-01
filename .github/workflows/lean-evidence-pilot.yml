@@ -1,0 +1,64 @@
+name: OPL144 certificate evidence pilot
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Native producer, clean consumer, or independent fresh proof
+        required: true
+        type: choice
+        options: [producer, consumer, fresh]
+      approved_sha:
+        description: Exact approved merged main commit
+        required: true
+        type: string
+      approved_tree:
+        description: Exact approved Git tree
+        required: true
+        type: string
+      prior_run:
+        description: Completed approved producer run ID (consumer)
+        type: string
+      prior_attempt:
+        description: Approved run attempt (consumer)
+        type: string
+      artifact_id:
+        description: Exact producer artifact ID (consumer)
+        type: string
+      artifact_sha:
+        description: Approved API artifact digest, lowercase hex without prefix (consumer)
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pilot:
+    name: OPL144 evidence pilot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Test pilot boundary
+        run: /usr/bin/python3 -B -m unittest discover -s evidence
+      - name: Audit and seal
+        env:
+          HOST_KIND: ${{ runner.environment }}
+          MODE: ${{ inputs.mode }}
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+          APPROVED_TREE: ${{ inputs.approved_tree }}
+          PRIOR_RUN: ${{ inputs.prior_run }}
+          PRIOR_ATTEMPT: ${{ inputs.prior_attempt }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+          ARTIFACT_SHA: ${{ inputs.artifact_sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: /usr/bin/python3 -B -u evidence/opl144_pilot.py
+      - name: Upload evidence
+        if: ${{ inputs.mode == 'producer' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: opl144-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/payload.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

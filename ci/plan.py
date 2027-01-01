@@ -1,6 +1,6 @@
 """Select replay jobs. This entry runs in the separate Python-only plan job."""
 from collections import Counter
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import json
 import os
 import re
@@ -11,6 +11,239 @@ from catalog import NCI3, NCI4, catalog
 
 
 CATALOGUE = "lean/formalization.yaml"
+CATALOG=CATALOGUE
+GUIDE="lean/README.md"
+NEW_GROUP_MARKERS={"PIN.txt","lean-toolchain","SOURCE-SHA256SUMS.txt"}
+
+
+NAV={"README.md","README.zh-CN.md","CONTENTS.md","atlas/families.toml"}
+
+def safe_path(path):
+    if not isinstance(path,str) or "\\" in path or "\0" in path:return False
+    p=PurePosixPath(path)
+    return (not p.is_absolute() and len(p.parts)>0 and p.as_posix()==path
+            and all(x not in (".","..") for x in p.parts))
+
+def strict_yaml(raw):
+    class StrictLoader(yaml.SafeLoader): pass
+    def strict_mapping(loader,node):
+        result={}
+        for key_node,value_node in node.value:
+            key=loader.construct_object(key_node)
+            if key in result:raise ValueError("duplicate catalogue key")
+            result[key]=loader.construct_object(value_node)
+        return result
+    StrictLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG,strict_mapping)
+    return yaml.load(raw,Loader=StrictLoader)
+
+NOTICE="NOTICE.md"
+ATTRIBUTION="## Attribution notice"
+
+def attribution_paragraph(path):
+    # One explicit final README section and one plain Markdown paragraph.
+    # No arbitrary root extra paragraph, hidden newline or inherited group.
+    if not path.is_file() or path.is_symlink() or path.resolve()!=path.absolute():
+        raise ValueError("unqualified attribution README")
+    text=path.read_bytes().decode("utf8")
+    lines=text.split("\n")
+    if lines.count(ATTRIBUTION)!=1:
+        raise ValueError("missing or duplicate attribution section")
+    tail=lines[lines.index(ATTRIBUTION)+1:]
+    if len(tail)!=3 or tail[0]!="" or tail[2]!="" or not tail[1].strip() or tail[1]!=tail[1].strip():
+        raise ValueError("attribution must be exactly one final paragraph")
+    body=tail[1]
+    if any(ord(c)<32 or ord(c)==127 for c in body):
+        raise ValueError("unsupported attribution control")
+    return body
+
+def notice_append_matches(pair, roots, changes, inventory):
+    """Root byte-exact prefix plus deterministic new-owner README suffix."""
+    if changes.get(NOTICE)!="M" or pair is None or not roots:return False
+    old,new=pair
+    if not isinstance(old,bytes) or not isinstance(new,bytes) or not old.endswith(b"\n"):
+        return False
+    path=inventory.ROOT/NOTICE
+    if (not path.is_file() or path.is_symlink() or path.resolve()!=path.absolute()
+            or path.read_bytes()!=new):return False
+    try:
+        pieces=[]
+        for owner in sorted(roots):
+            rel=f"lean/{owner}/README.md"
+            if changes.get(rel)!="A":return False
+            para=attribution_paragraph(inventory.ROOT/rel)
+            pieces.append(f"- [{owner}](lean/{owner}/): {para}\n".encode("utf8"))
+        return new==old+b"".join(pieces)
+    except (OSError,UnicodeError,ValueError):
+        return False
+
+def read_notice_pair(base,inventory):
+    # Verify both Git blobs and regular mode from actual approved checkout.
+    import subprocess
+    def git(*args):return subprocess.check_output(["git",*args],cwd=inventory.ROOT)
+    try:
+        for rev in (base,"HEAD"):
+            record=git("ls-tree","-z",rev,"--",NOTICE).split(b"\0")
+            if len(record)!=2 or record[1] or b"\t" not in record[0]:return None
+            hdr,path=record[0].split(b"\t",1)
+            mode,typ,oid=hdr.split()
+            if mode!=b"100644" or typ!=b"blob" or path!=b"NOTICE.md":return None
+        old=git("show",f"{base}:{NOTICE}")
+        new=git("show",f"HEAD:{NOTICE}")
+        physical=inventory.ROOT/NOTICE
+        if (not physical.is_file() or physical.is_symlink()
+                or physical.resolve()!=physical.absolute() or physical.read_bytes()!=new):return None
+        return old,new
+    except (OSError,ValueError,subprocess.SubprocessError):
+        return None
+
+
+def exact_changed_head_paths(statuses,groups,inventory):
+    """Bind every candidate changed proof/metadata file to actual HEAD bytes.
+
+    This is a planning-time guard, not cryptographic proof identity. Old scope
+    must be in the clean checked-out Git tree too; reject untracked/ignored
+    worktree contents rather than silently admit new source/owner boundaries.
+    """
+    import subprocess
+    def git(*args,input=None):
+        return subprocess.check_output(["git",*args],cwd=inventory.ROOT,input=input)
+    try:
+        if git("status","--porcelain","-z","--untracked-files=all","--ignored"):
+            return set()
+        # Obtain exact regular HEAD objects in one tree query. Include both
+        # proof tree and only the explicitly accepted navigation/NOTICE files.
+        records=git("ls-tree","-r","-z","HEAD","--","lean/",NOTICE,*sorted(NAV)).split(b"\0")
+        if records[-1]!="".encode():return set()
+        blobs={}
+        for rec in records[:-1]:
+            hdr,rawpath=rec.split(b"\t",1)
+            mode,typ,oid=hdr.split()
+            path=rawpath.decode("utf8")
+            if path in blobs:return set()
+            if mode==b"100644" and typ==b"blob":
+                blobs[path]=oid
+        # No physical source/copy from any owner may enter through an
+        # untracked or special-file path in the current catalogue.
+        for group in groups.values():
+            for path in [*group.files.values(),*group.copies]:
+                rel=path.relative_to(inventory.ROOT).as_posix()
+                if rel not in blobs:return set()
+        required=[p for _,p in statuses if p.startswith("lean/") or p==NOTICE or p in NAV]
+        if len(required)!=len(set(required)) or not required or not set(required)<=set(blobs):
+            return set()
+        # Git blob contents, not a hash-only approximation. Batch avoids
+        # N process startups and path argument limits for 184 new Lean files.
+        oids=[blobs[p] for p in required]
+        data=git("cat-file","--batch",input=b"".join(x+b"\n" for x in oids))
+        pos=0
+        for rel,oid in zip(required,oids):
+            end=data.find(b"\n",pos)
+            if end<0:return set()
+            hdr=data[pos:end].split()
+            if len(hdr)!=3 or hdr[:2]!=[oid,b"blob"]:return set()
+            size=int(hdr[2]);start=end+1;stop=start+size
+            if size<0 or stop>=len(data) or data[stop:stop+1]!=b"\n":return set()
+            path=inventory.ROOT/rel
+            if (not path.is_file() or path.is_symlink() or path.resolve()!=path.absolute()
+                    or path.read_bytes()!=data[start:stop]):return set()
+            pos=stop+1
+        if pos!=len(data):return set()
+        return set(required)
+    except (OSError,ValueError,TypeError,KeyError,UnicodeError,subprocess.SubprocessError):
+        return set()
+
+
+def qualify_additive_roots(groups, statuses, old_paths, before, after, inventory, notice_pair=None):
+    """Return exact newly isolated top-level owners, else empty (old rule).
+
+    statuses: exact NUL Git name-status --no-renames diff records (status,path).
+    old_paths: exact old tree tracked paths from git ls-tree -r -z.
+    before/after: strict complete catalogue documents from immutable base/head.
+    inventory: unchanged production catalog/tree/resolver; groups already
+    complete current catalog and global foreign validation.
+    """
+    try:
+        changes=dict((path,status) for status,path in statuses)
+        if len(changes)!=len(statuses) or not all(safe_path(p) for p in changes):return set()
+        if any(s not in {"A","M"} for s in changes.values()):return set()
+        if changes.get(CATALOG)!="M":return set()
+        # No policy, shared dependencies, or unknown non-Lean path exceptions.
+        if any(not p.startswith("lean/") and p not in NAV and p!=NOTICE for p in changes):return set()
+        if exact_changed_head_paths(statuses,groups,inventory)!=set(changes):return set()
+        old_roots={PurePosixPath(p).parts[1] for p in old_paths
+                   if p.startswith("lean/") and len(PurePosixPath(p).parts)>1}
+        lean_adds=[p for p in changes if p.startswith("lean/") and p not in {CATALOG,GUIDE}]
+        if not lean_adds:return set()
+        roots=set()
+        for p in lean_adds:
+            parts=PurePosixPath(p).parts
+            if len(parts)<3 or changes[p]!="A":return set()
+            owner=parts[1]
+            if owner in old_roots or owner not in groups or "/" in owner:return set()
+            path=inventory.ROOT/p
+            if (not path.is_file() or path.is_symlink() or
+                    path.resolve()!=path.absolute() or inventory.tree(path)!=owner):return set()
+            roots.add(owner)
+        if roots & {inventory.NCI3,inventory.NCI4}:return set()
+        if NOTICE in changes and not notice_append_matches(notice_pair,roots,changes,inventory):return set()
+        # New owners must be completely isolated in the unchanged authoritative
+        # resolver. No old observer can resolve into a newly added namespace
+        # absent a registered edge; NCI legacy pair is separately excluded.
+        for consumer,producers in inventory.FOREIGN.items():
+            if consumer in roots or roots.intersection(producers):return set()
+
+        # Exact previous catalogue rows unchanged as an ordered prefix; every
+        # new row belongs to one and only one genuinely new owner.
+        old_rows=before["status"]["main_results"]
+        new_rows=after["status"]["main_results"]
+        if new_rows[:len(old_rows)]!=old_rows:return set()
+        extra=new_rows[len(old_rows):]
+        if not extra:return set()
+        # No other catalogue metadata changes in the initial strict phase.
+        from copy import deepcopy
+        reduced=deepcopy(after)
+        reduced["status"]["main_results"]=old_rows
+        # Formalization v0.4 top-level scholarly citations are not consumed
+        # by the proof catalogue (only status.main_results is). Preserve
+        # every historical citation unchanged, allow only list append.
+        if "sources" in before:
+            old_sources=before["sources"]
+            new_sources=after["sources"]
+            if not isinstance(old_sources,list) or not isinstance(new_sources,list):return set()
+            if new_sources[:len(old_sources)]!=old_sources:return set()
+            extra_sources=new_sources[len(old_sources):]
+            if any(not isinstance(x,dict) or not all(isinstance(x.get(k),str)
+                   and x[k] for k in ("id","title","location")) for x in extra_sources):
+                return set()
+            reduced["sources"]=old_sources
+        if reduced!=before:return set()
+        seen={r:set() for r in roots}
+        for row in extra:
+            f=row["file"]
+            p=inventory.LEAN/f
+            if not p.is_file() or p.is_symlink() or p.resolve()!=p.absolute():return set()
+            owner=inventory.tree(p)
+            if owner not in roots:return set()
+            g=groups[owner];name=row["declaration"]
+            if (name in seen[owner] or g.files[g.owners[name]]!=p or
+                    set(row["axioms"])!=g.results[name] or row["sorry_count"]!=0):
+                return set()
+            seen[owner].add(name)
+        if any(not seen[r] or seen[r]!=set(groups[r].results) for r in roots):return set()
+        # All current source files/copies of each new owner must be part of
+        # this real A-only diff, rather than inherited, untracked or external.
+        for r in roots:
+            group=groups[r]
+            if any(m.split(".")[0] in inventory.RESERVED_PREFIXES for m in group.files):return set()
+            for path in [*group.files.values(),*group.copies]:
+                p=path.relative_to(inventory.ROOT).as_posix()
+                if changes.get(p)!="A":return set()
+        if GUIDE in changes:
+            p=inventory.ROOT/GUIDE
+            if changes[GUIDE]!="M" or not p.is_file() or p.is_symlink():return set()
+        return roots
+    except (KeyError,TypeError,ValueError,OSError,AttributeError):
+        return set()
 
 
 def result_delta(groups, before, after):
@@ -36,7 +269,7 @@ def result_delta(groups, before, after):
         return set(groups)
 
 
-def select(groups, changed, catalogue_changes=None):
+def select(groups, changed, catalogue_changes=None, qualified_new=()):
     chosen = set()
     for path in changed:
         if path == CATALOGUE and catalogue_changes is not None:
@@ -55,8 +288,13 @@ def select(groups, changed, catalogue_changes=None):
         # Treat unknown, removed or shared files conservatively.
         if path.count("/") < 2:
             return set(groups)
-        if Path(path).name in {"lean-toolchain", "PIN.txt", "SOURCE-SHA256SUMS.txt"}:
-            return set(groups)  # Owner boundary may be different in the old tree.
+        if Path(path).name in NEW_GROUP_MARKERS:
+            if qualified_new:
+                owner=inventory.tree(inventory.ROOT/path)
+                if owner in qualified_new:
+                    chosen.add(owner)
+                    continue
+            return set(groups)  # An existing/unknown owner boundary may differ.
         name = inventory.tree(inventory.ROOT / path)
         if name not in groups:
             return set(groups)
@@ -77,25 +315,44 @@ def plan(groups):
         base = os.environ["BASE_SHA"]
         if not re.fullmatch("[0-9a-f]{40}", base):
             raise ValueError("Missing PR base")
-        delta = subprocess.check_output(["git", "diff", "--name-only", "-z", "--no-renames",
+        delta = subprocess.check_output(["git", "diff", "--name-status", "-z", "--no-renames",
                                          base, "HEAD"], cwd=inventory.ROOT)
-        changed = delta.decode("utf8").split("\0")
+        fields=delta.decode("utf8").split("\0")
+        if fields[-1]!="" or len(fields[:-1])%2:
+            chosen=set(groups)
+            return emit_plan(groups,chosen)
+        statuses=list(zip(fields[0:-1:2],fields[1:-1:2]))
+        changed=[p for _,p in statuses]
         owners = None
+        qualified_new=set()
         if CATALOGUE in changed:
             old = subprocess.run(["git", "show", f"{base}:{CATALOGUE}"], cwd=inventory.ROOT,
                                  stdout=subprocess.PIPE)
             if old.returncode == 0:
                 try:
-                    owners = result_delta(groups, yaml.safe_load(old.stdout),
-                                          yaml.safe_load((inventory.ROOT / CATALOGUE).read_bytes()))
-                except yaml.YAMLError:
-                    pass  # A missing or unreadable base catalogue selects all groups.
-        chosen = select(groups, changed, owners)
+                    before=yaml.safe_load(old.stdout)
+                    after=yaml.safe_load((inventory.ROOT / CATALOGUE).read_bytes())
+                    owners = result_delta(groups,before,after)
+                    if any(Path(p).name in NEW_GROUP_MARKERS for p in changed):
+                        # Strict duplicate-key parsing only for the exception;
+                        # unknown/malformed input never gains narrowed scope.
+                        before_strict=strict_yaml(old.stdout)
+                        after_strict=strict_yaml((inventory.ROOT/CATALOGUE).read_bytes())
+                        old_paths=subprocess.check_output(["git","ls-tree","-r","--name-only","-z",base,"--","lean/"],cwd=inventory.ROOT).decode("utf8").split("\0")
+                        if old_paths[-1]=="":
+                            notice_pair=read_notice_pair(base,inventory) if NOTICE in changed else None
+                            qualified_new=qualify_additive_roots(groups,statuses,old_paths[:-1],before_strict,after_strict,inventory,notice_pair)
+                except (yaml.YAMLError,ValueError,KeyError,TypeError,OSError,subprocess.SubprocessError):
+                    qualified_new=set()
+        chosen = select(groups, changed, owners, qualified_new)
     else:
         target = os.environ.get("PROOF_GROUP") or "all"
         chosen = set(groups) if target == "all" else {target}
         if not chosen <= groups.keys():
             raise ValueError("Choose all or a proof tree listed by the plan")
+    emit_plan(groups,chosen)
+
+def emit_plan(groups,chosen):
     # Give both the small controls and long-running proof trees an early slot.
     order = sorted(chosen, key=lambda name: (name not in {NCI3, "p077-pfree-without-integers"},
                                              -len(groups[name].files), name))

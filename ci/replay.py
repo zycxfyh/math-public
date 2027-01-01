@@ -14,6 +14,7 @@ import catalog as catalogue
 from incremental import environment, fingerprints, remaining, restore, save
 from scheduler import sample, schedule
 from toolchain import EXTRA, PINS, checkout, install, packages, version
+from ordinary_publication import try_qualified_ordinary
 
 
 IMPORT = re.compile(r"(?m)^[ \t]*(?:(?:public|meta|private|all)[ \t]+)*import[ \t]+(?:all[ \t]+)?([\w.]+)")
@@ -223,21 +224,27 @@ def replay(work, groups, name):
     v = version(name)
     install(work, v)
     catalogue.validate_foreign(groups)
-    files = dict(group.files)
-    origins = dict.fromkeys(files, name)
-    upstream = None
-    if name in EXTRA:
-        prefix, repo, rev = EXTRA[name]
-        checkout(repo, rev, work / "upstream")
-        upstream = prefix, work / "upstream"
-    if name == NCI4:
-        # Historical cross-pin SOURCE-only recompilation under NCI4's pin.
-        if set(files) & set(groups[NCI3].files):
-            raise ValueError("NCI source ownership collision")
-        files.update(groups[NCI3].files)
-        origins.update(dict.fromkeys(groups[NCI3].files, NCI3))
-    graph, roots = dependencies(files, upstream, header=native_imports,
-                                groups=groups, group=name, origins=origins)
+    qualified = try_qualified_ordinary(work, groups, name, catalogue, sys.modules[__name__], v, PINS)
+    if qualified is None:
+        files = dict(group.files)
+        origins = dict.fromkeys(files, name)
+        upstream = None
+        if name in EXTRA:
+            prefix, repo, rev = EXTRA[name]
+            checkout(repo, rev, work / "upstream")
+            upstream = prefix, work / "upstream"
+        if name == NCI4:
+            # Historical cross-pin SOURCE-only recompilation under NCI4's pin.
+            if set(files) & set(groups[NCI3].files):
+                raise ValueError("NCI source ownership collision")
+            files.update(groups[NCI3].files)
+            origins.update(dict.fromkeys(groups[NCI3].files, NCI3))
+        graph, roots = dependencies(files, upstream, header=native_imports,
+                                    groups=groups, group=name, origins=origins)
+    else:
+        delta, group, files, graph, roots = qualified
+        upstream = None
+        print(f"Historical unchanged requests: {len(delta.inherited)}; fresh required requests: {len(delta.fresh)}")
     libs = packages(work, v, roots, group.copies)
     output = work / "proof"
     output.mkdir()

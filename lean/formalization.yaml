@@ -20637,6 +20637,36 @@ status:
     - Quot.sound
     - propext
     sorry_count: 0
+  - declaration: OPL144.irreducible_check9
+    file: opl144-native-finite-bit-code-certificates/OPL144M9Orbit.lean
+    axioms:
+    - Classical.choice
+    - propext
+    sorry_count: 0
+  - declaration: OPL144.fixed8_codes_exact
+    file: opl144-native-finite-bit-code-certificates/OPL144M9Orbit.lean
+    axioms:
+    - Classical.choice
+    - propext
+    sorry_count: 0
+  - declaration: OPL144.orbit9_size
+    file: opl144-native-finite-bit-code-certificates/OPL144M9Orbit.lean
+    axioms:
+    - Classical.choice
+    - propext
+    sorry_count: 0
+  - declaration: OPL144.orbit9_avoids_fixed
+    file: opl144-native-finite-bit-code-certificates/OPL144M9Orbit.lean
+    axioms:
+    - Classical.choice
+    - propext
+    sorry_count: 0
+  - declaration: OPL144.orbit9_covers_outside
+    file: opl144-native-finite-bit-code-certificates/OPL144M9Orbit.lean
+    axioms:
+    - Classical.choice
+    - propext
+    sorry_count: 0
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

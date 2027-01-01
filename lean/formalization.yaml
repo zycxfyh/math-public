@@ -737,6 +737,13 @@ sources:
 - {"title":"Mathlib: graph acyclicity","id":"https://raw.githubusercontent.com/leanprover-community/mathlib4/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/SimpleGraph/Acyclic.lean","authors":["Kyle Miller"],"location":"Exact prior literal acyclicity predicate and graph semantics under pinned Mathlib, Apache-2.0.","relationship":"adapts","author_endorsement":"not-contacted"}
 - {"title":"Prior WOW40 formalization and special cases","authors":["Ying Chen"],"id":"https://raw.githubusercontent.com/yingchen066/lhd-extremal-graphs-lean/c5d87a43eda6/LHDExtremalGraphs/WOW40.lean","location":"Prior tree, unicyclic and bipartite cases and endpoint/forest bounds discussed in the prior source. Citation only; no external proof code copied or priority claimed.","relationship":"background","author_endorsement":"not-contacted"}
 - {"title":"PALOMAR-2026-12-04-000016","id":"https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016","location":"Prior related public research record, not an endorsement or priority claim.","relationship":"background","author_endorsement":"not-contacted"}
+- {"title":"Gallai family status of P5-free graphs (OPL-000179)","id":"https://problems.talksofrecord.com/problem/gallai-family-status-of-p5-free-graphs/","location":"Original connected P5-free Gallai problem; this work proves guarded local sufficient conditions and a transversal bound, not general P5-free.","relationship":"background","author_endorsement":"not-contacted"}
+- {"title":"Cerioli–Lima (Discrete Applied Mathematics, DOI 10.1016/j.dam.2019.03.022)","id":"https://doi.org/10.1016/j.dam.2019.03.022","location":"Cerioli–Lima, opposite-shore universal-vertex case; related prior work.","relationship":"background","author_endorsement":"not-contacted"}
+- {"title":"Non-empty intersection of longest paths in P5-free and claw-free graphs","authors":["Paloma T. Lima","Amir Nikabadi"],"id":"https://arxiv.org/abs/2409.07366","location":"Known (P5,H)-free Gallai results for triangle, paw, diamond; constructive classification.","relationship":"background","author_endorsement":"not-contacted"}
+- {"title":"Hitting all longest paths in H-free graphs and H-graphs","id":"https://arxiv.org/abs/2510.17312v2","location":"Prior longest-path hitting work by de Lima, Nikabadi and Rzążewski.","relationship":"background","author_endorsement":"not-contacted"}
+- {"title":"Asymptotic growth of 1324-avoiding permutations (OPL-000295)","id":"https://problems.talksofrecord.com/problem/asymptotic-growth-of-1324-avoiding-permutations/","location":"Original growth problem; here a guarded fixed-inversion high-strip cardinal inequality.","relationship":"background","author_endorsement":"not-contacted"}
+- {"title":"Enumerating 1324-avoiders with few inversions","authors":["Svante Linusson","Emil Verkama"],"id":"https://arxiv.org/abs/2408.15075v2","location":"Prior exact low-inversion enumeration and partial inversion monotonicity.","relationship":"background","author_endorsement":"not-contacted"}
+- {"title":"Residual structure and growing inversion-monotonicity regions for 1324-avoiding permutations","authors":["Lingsen Meng"],"id":"https://arxiv.org/abs/2609.06717v2","location":"Prior low-frontier and growing-region inversion monotonicity; no priority or novelty claim.","relationship":"background","author_endorsement":"not-contacted"}
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -20775,6 +20782,43 @@ status:
   - {"declaration":"FCWOW40ApexEvenHoleAudit.k33_not_apex","file":"fc-wow40-path-cover-forest/FCWOW40ApexEvenHoleAudit.lean","axioms":["Quot.sound","propext"],"sorry_count":0}
   - {"declaration":"FCWOW40ApexEvenHoleAudit.k33_connected","file":"fc-wow40-path-cover-forest/FCWOW40ApexEvenHoleAudit.lean","axioms":["Quot.sound","propext"],"sorry_count":0}
   - {"declaration":"FCWOW40ApexEvenHoleAudit.literal_apex_consumer","file":"fc-wow40-path-cover-forest/FCWOW40ApexEvenHoleAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL179.edge_path","file":"opl179-gallai-local-transversal/OPL179PathEdits.lean","axioms":["propext"],"sorry_count":0}
+  - {"declaration":"OPL179.longest_two","file":"opl179-gallai-local-transversal/OPL179PathEdits.lean","axioms":["propext"],"sorry_count":0}
+  - {"declaration":"OPL179.prepend_path","file":"opl179-gallai-local-transversal/OPL179PathEdits.lean","axioms":["propext"],"sorry_count":0}
+  - {"declaration":"OPL179.omit_head","file":"opl179-gallai-local-transversal/OPL179PathEdits.lean","axioms":["Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL179.omit_last","file":"opl179-gallai-local-transversal/OPL179PathEdits.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL179.omit_pair","file":"opl179-gallai-local-transversal/OPL179PathEdits.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL179.omitted_neighbor_in_path","file":"opl179-gallai-local-transversal/OPL179PathEdits.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL179.shore_upper","file":"opl179-gallai-local-transversal/OPL179ShoreCount.lean","axioms":["Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL179.shore_lower","file":"opl179-gallai-local-transversal/OPL179ShoreCount.lean","axioms":["Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL179.filter_card","file":"opl179-gallai-local-transversal/OPL179ShoreCount.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL179.coSimplicial_dichotomy","file":"opl179-gallai-local-transversal/OPL179ShoreCount.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL179.coSimplicial_gallai","file":"opl179-gallai-local-transversal/OPL179ShoreCount.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL179.triangle_corner_coSimplicial","file":"opl179-gallai-local-transversal/OPL179Triangle.lean","axioms":["propext"],"sorry_count":0}
+  - {"declaration":"OPL179.triangle_two_attachment_gallai","file":"opl179-gallai-local-transversal/OPL179Triangle.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"fixture_longest","file":"opl179-gallai-local-transversal/OPL179Audit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"fixture_neighbors_gallai","file":"opl179-gallai-local-transversal/OPL179Audit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL179.support_pathList","file":"opl179-gallai-local-transversal/OPL179WalkBridge.lean","axioms":["propext"],"sorry_count":0}
+  - {"declaration":"OPL179.ofSupport_isPath","file":"opl179-gallai-local-transversal/OPL179WalkBridge.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL179.longestWalk_iff","file":"opl179-gallai-local-transversal/OPL179WalkBridge.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL179.walkGallai_iff","file":"opl179-gallai-local-transversal/OPL179WalkBridge.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL179.native_coSimplicial_dichotomy","file":"opl179-gallai-local-transversal/OPL179WalkBridge.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL179.native_triangle_gallai","file":"opl179-gallai-local-transversal/OPL179WalkBridge.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL179.longest_induce","file":"opl179-gallai-local-transversal/OPL179Deletion.lean","axioms":["Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL179.deletion_transversal","file":"opl179-gallai-local-transversal/OPL179Deletion.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL179.antiNeighborhood_cover_transversal","file":"opl179-gallai-local-transversal/OPL179Deletion.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"fixture_native_longest","file":"opl179-gallai-local-transversal/OPL179DeletionAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"fixture_native_edgeLength","file":"opl179-gallai-local-transversal/OPL179DeletionAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"fixture_native_neighbors","file":"opl179-gallai-local-transversal/OPL179DeletionAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"pathFour_cover","file":"opl179-gallai-local-transversal/OPL179DeletionAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"pathFour_two_transversal","file":"opl179-gallai-local-transversal/OPL179DeletionAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"pathFour_not_cosimplicial","file":"opl179-gallai-local-transversal/OPL179DeletionAudit.lean","axioms":["propext"],"sorry_count":0}
+  - {"declaration":"OPL295.invWord_length","file":"opl295-high-inversion-strip-count/OPL295StripCard.lean","axioms":["propext"],"sorry_count":0}
+  - {"declaration":"OPL295.invWordCoordinates_injective","file":"opl295-high-inversion-strip-count/OPL295StripCard.lean","axioms":["Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL295.invWord_finite","file":"opl295-high-inversion-strip-count/OPL295StripCard.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL295.fixed_inversion_strip_card_le","file":"opl295-high-inversion-strip-count/OPL295StripCard.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL295.avoidingCount_zero","file":"opl295-high-inversion-strip-count/OPL295StripCard.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"OPL295CardAudit.actual_strip_count","file":"opl295-high-inversion-strip-count/OPL295StripCardAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

@@ -63,6 +63,8 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`opl144-native-finite-bit-code-certificates`](opl144-native-finite-bit-code-certificates/) | 4.38.0-rc2 | [Native quotient-field, rank-minimum and matrix certificates for a q-matroid direct-sum subproblem](../lean/opl144-native-finite-bit-code-certificates/README.md) |
 | [`opl181-longest-path-intersection`](opl181-longest-path-intersection/) | 4.35.0 | [Six longest paths with empty intersection in a parametric graph family](../lean/opl181-longest-path-intersection/README.md) |
 | [`fc-wow40-path-cover-forest`](fc-wow40-path-cover-forest/) | 4.35.0 | [WOWII40 path-cover and induced-forest bounds in restricted graph classes](../lean/fc-wow40-path-cover-forest/README.md) |
+| [`opl179-gallai-local-transversal`](opl179-gallai-local-transversal/) | 4.35.0 | [Local Gallai conditions and longest-path transversals](../lean/opl179-gallai-local-transversal/README.md) |
+| [`opl295-high-inversion-strip-count`](opl295-high-inversion-strip-count/) | 4.35.0 | [Fixed-inversion monotonicity in a guarded high-inversion strip](../lean/opl295-high-inversion-strip-count/README.md) |
 | [`nci-height3`](nci-height3/) | 4.38.0-rc2 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`nci-height4`](nci-height4/) | 4.35.0 | [Non-cancelling intersections height boundary](../preprints/nci-height-boundary/README.md) |
 | [`zelinsky-nine-prime`](zelinsky-nine-prime/) | 4.35.0 | [Zelinsky’s nine-prime cases](../preprints/zelinsky-nine-prime/README.md) |
@@ -236,6 +238,18 @@ For each nonnegative integer t, a connected native SimpleGraph with 192+3t verti
 The literal p+b+1≤2f and ceiling inequality hold for finite connected nontrivial conventional cacti and even-hole-free graphs, and more generally whenever b≤f+1, including graphs whose one-vertex deletion is even-hole-free. The connected endpoint strengthening gives f≥p+2 when p≥2. Exact original quantities and restricted graph hypotheses only; no unrestricted WOWII40, priority or first-discovery claim. Prior source and Apache-2.0 notices retained.
 
 [`FCWOW40ApexEvenHole.apex_even_hole_free_original_ceiling`](../lean/fc-wow40-path-cover-forest/FCWOW40ApexEvenHole.lean#L78)
+
+### [Local Gallai conditions and longest-path transversals](../lean/opl179-gallai-local-transversal/README.md)
+
+For a finite graph, a deletion set retaining a nonisolated vertex and hitting every edge between its non-neighbors yields a transversal of all native longest paths of size at most the deletion-set cardinality plus one. Guarded sufficient conditions and deletion bound; no solution of the general connected P5-free Gallai question, optimality, or historical priority.
+
+[`OPL179.antiNeighborhood_cover_transversal`](../lean/opl179-gallai-local-transversal/OPL179Deletion.lean#L74)
+
+### [Fixed-inversion monotonicity in a guarded high-inversion strip](../lean/opl295-high-inversion-strip-count/README.md)
+
+For k ≤ tri n, 2 ≤ m, m−1 ≤ n ≤ tri m and m*(tri n−k+1) ≤ n+1, the finite number of length-n 1324-avoiding permutations with k inversions is at most the corresponding number for n+1. Exact guarded high-inversion strip only; no unrestricted monotonicity, asymptotic growth-rate bound or priority claim.
+
+[`OPL295.fixed_inversion_strip_card_le`](../lean/opl295-high-inversion-strip-count/OPL295StripCard.lean#L42)
 
 ### [Erdős 396 prime-power carry and factorial-window demands](../lean/fc-erdos396-prime-power-factorial-window/README.md)
 

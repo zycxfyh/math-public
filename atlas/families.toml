@@ -424,6 +424,7 @@ limit = "Original existence already solved; prior local quadratic observation cr
 limit_zh = "仅在所述条件与证明范围内成立；不宣称原题全部解决。"
 lead = "OPGComplexProduct.exact_sharp_constant"
 sources = ["https://openproblemgarden.org/op/inequality_of_complex_numbers"]
+note = true
 
 [iar-cerny13-simple-idempotent]
 zh = "十三态循环单点幂等自动机精确重置阈值"

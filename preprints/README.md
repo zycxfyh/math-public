@@ -128,6 +128,14 @@ In the codimension-one square-zero setting, a canonical basis exists over the al
 
 Manuscripts · 17D92 · [All versions](p036-rank5-squarezero/) · [Lean source](../lean/p036-rank5-squarezero/RankFiveCanonical.lean)
 
+## Real functions and inequalities
+
+### [Sharp complex product–mean inequality and equality cases](opg-complex-product-sharp-half/README.md)
+
+Best constant 1/2 for every positive finite length uniformly on the complex unit disk, least constant also individually for every n at least two; n=1 all real constants, n=2 exact identity, n at least three equality only for constant tuples. Original existence already solved; prior local quadratic observation credited. No first-discovery claim or unproved cosine characterization.
+
+Technical note · 26D15 · [All versions](opg-complex-product-sharp-half/) · [Lean source](../lean/opg-complex-product-sharp-half/OPGComplexProductOriginal.lean)
+
 ## Geometry and metric spaces
 
 ### [First-nonzero half coding of integer row pairs](first-nonzero-half-code/README.md)

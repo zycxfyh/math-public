@@ -81,7 +81,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p036-rank5-squarezero/q0-native-435`](p036-rank5-squarezero/q0-native-435/) | 4.35.0 | [Monogenic rank-five square-zero ideal subclass](../preprints/p036-rank5-squarezero/README.md) |
 | [`p037-projective-orbit-termination`](p037-projective-orbit-termination/) | 4.38.0-rc2 | [Projective orbit termination in the F15 algebra](../lean/p037-projective-orbit-termination/README.md) |
 | [`p042-sl23-diameter`](p042-sl23-diameter/) | 4.35.0 | [Exact symmetric generating diameter of SL(2,F3)](../lean/p042-sl23-diameter/README.md) |
-| [`opg-complex-product-sharp-half`](opg-complex-product-sharp-half/) | 4.35.0 | [Sharp complex product–mean inequality and equality cases](../lean/opg-complex-product-sharp-half/README.md) |
+| [`opg-complex-product-sharp-half`](opg-complex-product-sharp-half/) | 4.35.0 | [Sharp complex product–mean inequality and equality cases](../preprints/opg-complex-product-sharp-half/README.md) |
 | [`pc691-finite-outer-billiard-repeat`](pc691-finite-outer-billiard-repeat/) | 4.38.0-rc2 | [Finite supported repetition and kite itinerary bounds](../lean/pc691-finite-outer-billiard-repeat/README.md) |
 | [`opl180-outward-permutive-temporal-words`](opl180-outward-permutive-temporal-words/) | 4.35.0 | [Outward-permutive cellular automata: finite words and conditional cylinder-law oscillation](../lean/opl180-outward-permutive-temporal-words/README.md) |
 | [`p105-aou-regularity`](p105-aou-regularity/) | 4.35.0 | [Standard Archimedean order unitization and KB regularity](../lean/p105-aou-regularity/README.md) |
@@ -281,12 +281,6 @@ Original F15 projective orbit over any field, nonzero parameters: termination if
 Over inverse-closed generating sets of the 24-element group SL(2, F₃), the largest word diameter is four. The result is for this fixed group. It gives an extremal example without classifying all maximizers.
 
 [`SL23Research.worst_symmetric_diameter_exact`](../lean/p042-sl23-diameter/P042SL23Terminal.lean#L98)
-
-### [Sharp complex product–mean inequality and equality cases](../lean/opg-complex-product-sharp-half/README.md)
-
-Best constant 1/2 for every positive finite length uniformly on the complex unit disk, least constant also individually for every n at least two; n=1 all real constants, n=2 exact identity, n at least three equality only for constant tuples. Original existence already solved; prior local quadratic observation credited. No first-discovery claim or unproved cosine characterization.
-
-[`OPGComplexProduct.exact_sharp_constant`](../lean/opg-complex-product-sharp-half/OPGComplexProductOriginal.lean#L59)
 
 ### [Finite supported repetition and kite itinerary bounds](../lean/pc691-finite-outer-billiard-repeat/README.md)
 

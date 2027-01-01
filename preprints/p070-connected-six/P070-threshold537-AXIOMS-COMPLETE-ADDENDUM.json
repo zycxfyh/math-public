@@ -1,0 +1,34 @@
+{
+  "kind": "documentation-only additive projection correction",
+  "source_commit": "530eb2eb1934fdd310befa8012e3874c7ee8d2b5",
+  "original_public_path": "lean/p070-connected-six/threshold537/AXIOMS.txt",
+  "original_public_blob_sha1": "566146b2c7d1096155c25cb9b74ed83f0889f9f5",
+  "original_public_projection_sha256": "66416deeb31108e5e0c0086e23e8bceff1acbea00171efcd02272ea4ab8969b2",
+  "original_public_projection_bytes": 5954,
+  "raw_native_audit_sha256": "b2117dbc654d8f733dd5a60a3e8e1dd1ea3ec84b68d40b04ad3d253d876ab9e1",
+  "raw_native_audit_bytes": 8628,
+  "original_native_receipt_path": "lean/p070-connected-six/threshold537/THRESHOLD537-RECEIPT.json",
+  "original_native_receipt_blob_sha1": "07ea60662f79b7b1bfafd74363c53c3c073aba48",
+  "original_native_receipt_sha256": "fb7e45f6f7331a28b10d273977c24e885bcb7e3fd1ea514d9a8f71d1f66a3d4d",
+  "original_projection_receipt_path": "lean/p070-connected-six/threshold537/PROJECTION-RECEIPT.json",
+  "original_projection_receipt_blob_sha1": "16f3d64da8ee05e0f9351583c5e7755a4df4e4d7",
+  "original_projection_receipt_sha256": "1dfd48e0b8230553bd50e81e0fa706697220b8d049f74a81fd4df1c3f9bcf971",
+  "complete_projection_file": "P070-threshold537-AXIOMS-COMPLETE.txt",
+  "complete_projection_sha256": "06ea50396d825a4bd4abb4840a698a3721d59a5ab4a31de574d6f6861a0813b2",
+  "complete_projection_bytes": 6044,
+  "complete_declarations": 62,
+  "axiom_sets": {
+    "propext, Classical.choice, Quot.sound": 48,
+    "propext": 3,
+    "propext, Quot.sound": 3,
+    "[]": 8
+  },
+  "corrected_records": [
+    "ConnectedEdgePartitions.exists_cubic_graph_without_partition",
+    "ConnectedEdgePartitions.exists_cubic_graph_without_partition_ge537",
+    "ConnectedEdgePartitions.exists_cubic_graph_without_exact_partition"
+  ],
+  "cause": "Filtering only first physical lines of wrapped Lean axiom reports dropped continuation lines. Independently reproducing that line filter on digest-matched original native bytes gives the old projection SHA-256; bracket-aware joining gives full records.",
+  "parser_contract": "Retain exact ordered declaration records. For each starting declaration report parse either the complete no-axiom form or a balanced [] axiom list allowing whitespace-separated physical line wrapping; join continuation whitespace to single spaces. Reject unterminated lists, new record starts inside a list, unknown axioms, duplicate names unless explicitly expected, extra fragments, or mismatched expected audit names/count. Never infer missing axioms.",
+  "scope": "No Lean re-execution, theorem, proof, source pin, or original receipt change. This corrects only the displayed archival projection. Original raw log remains private; no private identifiers or full diagnostic log published."
+}

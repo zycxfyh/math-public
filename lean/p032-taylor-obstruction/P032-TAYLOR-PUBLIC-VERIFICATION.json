@@ -1,0 +1,23 @@
+{
+  "scope": "Explicit free resolution of Q[x,y,z]_(x,y,z)/(x^2,y^2,xyz), DG identities, fixed-weight exactness at every weight >=2, binary comparison and a universal necessary-condition obstruction.",
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+  },
+  "source_manifest": "SHA256SUMS",
+  "verification_mode": "Repository Lean proof replay on the prospective pull-request merge. Use the job for the exact revision as the evidence of compilation, axiom checks and kernel replay.",
+  "catalogue_targets": [
+    "P032Taylor.Origin.rational_resolution",
+    "P032Taylor.Origin.equations_proper",
+    "P032Taylor.all_pairings",
+    "P032Taylor.Strands.six_letters",
+    "P032Taylor.rational_dg_identities",
+    "P032Taylor.no_rational_split"
+  ],
+  "hypothesis_controls": [
+    "P032Taylor.fibre_without_closure",
+    "P032Taylor.closure_without_product_test"
+  ],
+  "scope_limit": "The derived-fibre and general presentation interpretations are written arguments. No end-to-end A-infinity formalization or priority claim."
+}

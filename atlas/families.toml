@@ -594,3 +594,12 @@ limit = "Exact guarded high-inversion strip only; no unrestricted monotonicity, 
 limit_zh = "只证明明确高逆序条带条件，不主张无条件单调性、原题渐近增长率或历史首创。"
 lead = "OPL295.fixed_inversion_strip_card_le"
 sources = ["https://problems.talksofrecord.com/problem/asymptotic-growth-of-1324-avoiding-permutations/","https://arxiv.org/abs/2408.15075v2","https://arxiv.org/abs/2609.06717v2"]
+
+[p032-taylor-obstruction]
+zh = "严格 Koszul 表示的 Taylor 分解障碍"
+summary = "The localized quotient by (x²,y²,xyz) has a Koszul fibre. Its top Taylor differential rules out compatible length-one projections, even after varying the binary chain products."
+summary_zh = "对有理数上的局部商环 (x²,y²,xyz)，导出纤维是 Koszul 的。即使改变二元链乘法，最高微分仍排除相容的长度一投影。"
+limit = "The passage from the published definitions to the coordinate conditions is a written argument. The Lean statements concern the explicit resolution, weight strands and projection obstruction."
+limit_zh = "原文定义与坐标条件之间的推导为书面论证。Lean 声明限于显式分解、各权次正合性与投影障碍。"
+lead = "P032Taylor.no_rational_split"
+sources = ["https://arxiv.org/html/2612.39843v1#S5.SS3.Thmtheorem9", "https://doi.org/10.1017/fms.2025.21"]

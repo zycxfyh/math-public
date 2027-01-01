@@ -85,6 +85,51 @@ def outer_payload(raw,digest):
 def prior_context_matches(previous,current):
     return isinstance(previous,dict) and "products" in previous and request_matches(
         {k:v for k,v in previous.items() if k!="products"},current)
+# Explicit, independently reviewed compatibility for exactly ONE actual v1
+# producer. Do not generalize to arbitrary old reader code or certificates.
+LEGACY_ID=(53081334387,1,18377857424,"647d50585733ba734e4ad0aa72ab6347c8be99f251eac6b83c78d38fbbd009e5")
+LEGACY_COMMIT="24c4c300947db9d9300a69cd8a74b47c6e2d3368"
+LEGACY_TREE="3d6527a09419b237555703a4605b0f9fdc8c5f81"
+LEGACY_PILOT="9335a56aded33ff23bb6da9e6b831460c1e282c7f5051287a871039df9b01792"
+LEGACY_WORKFLOW="d468b291fb048e8b534304045b34b58d5b0225b9595598e28bbdec426d5d4d91"
+LEGACY_RECEIPT="c967e1b422c4781d8ade7ebc1efcc16990befb74279dbdcc230dcd7d8e8c270c"
+
+def is_legacy_identity(run,attempt,artifact,digest):
+    return all(type(v) is int for v in (run,attempt,artifact)) and (run,attempt,artifact,digest)==LEGACY_ID
+
+def require_legacy_ancestry(comparison):
+    require(comparison["status"] in {"ahead","identical"}
+            and comparison["base_commit"]["sha"]==LEGACY_COMMIT
+            and comparison["merge_base_commit"]["sha"]==LEGACY_COMMIT,
+            "approved legacy producer is not current main ancestor")
+
+def project_legacy_request(raw,current):
+    # P is the original authenticated native receipt. Never rewrite its bytes.
+    # This narrow adapter permits only commit/tree and reader identity change;
+    # original workflow and every other semantic field remain exact.
+    # Exact compatible reader bytes are separately pinned in the reviewed
+    # current checkout. Approval of the current commit/tree is still external.
+    reader_pin=Path(__file__).with_name("legacy-compat-reader.sha256").read_text(encoding="ascii").strip()
+    require(re.fullmatch("[0-9a-f]{64}",reader_pin) is not None
+            and file_sha(Path(__file__))==reader_pin and current["pilot"]==reader_pin,
+            "unqualified current compatibility reader")
+    require(sha(raw)==LEGACY_RECEIPT,"unapproved legacy receipt digest")
+    doc=exact_json(raw)
+    require(doc["schema"]=="opl144-pilot-v1" and doc["producer"]=={"run":LEGACY_ID[0],"attempt":LEGACY_ID[1]}
+            and type(doc["checker_exit"]) is int and doc["checker_exit"]==0,"legacy receipt schema/status")
+    old=doc["request"]
+    for k,v in {"commit":LEGACY_COMMIT,"tree":LEGACY_TREE,"pilot":LEGACY_PILOT,"workflow":LEGACY_WORKFLOW}.items():
+        require(old[k]==v,"legacy producer identity differs")
+    # The current commit/tree/workflow have already been checked against the
+    # independently approved checkout by run_pilot. This function only
+    # compares S and supplies the exact expected current object inventory.
+    coordinates={"commit","tree","pilot"}
+    projected={k:v for k,v in old.items() if k not in coordinates|{"products"}}
+    require(request_matches(projected,{k:v for k,v in current.items() if k not in coordinates}),
+            "legacy semantic context differs")
+    require(set(current)==set(old)-{"products"},"legacy context fields differ")
+    return {**current,"products":old["products"]}
+
 def validate_inner(raw,keys,suffixes):
     require(len(raw)<=MAX,"object archive size")
     with ZipFile(io.BytesIO(raw)) as z:
@@ -210,14 +255,28 @@ def run_pilot():
                 run,attempt,artifact=(int(os.environ[k]) for k in ("PRIOR_RUN","PRIOR_ATTEMPT","ARTIFACT_ID"))
                 digest=os.environ["ARTIFACT_SHA"]
                 require(run>0 and attempt>0 and artifact>0 and re.fullmatch("[0-9a-f]{64}",digest),"bad artifact input")
-                evidence=fetch_prior(approved,run,attempt,artifact,digest,token)
+                legacy=is_legacy_identity(run,attempt,artifact,digest)
+                producer_commit=approved
+                if legacy:
+                    require(bool(token),"missing read-only GitHub API token")
+                    prior_commit=github_json(f"repos/{REPO}/git/commits/{LEGACY_COMMIT}",token)
+                    require(prior_commit["sha"]==LEGACY_COMMIT and prior_commit["tree"]["sha"]==LEGACY_TREE,
+                            "legacy producer commit/tree differs")
+                    comparison=github_json(f"repos/{REPO}/compare/{LEGACY_COMMIT}...{approved}",token)
+                    require_legacy_ancestry(comparison)
+                    producer_commit=LEGACY_COMMIT
+                evidence=fetch_prior(producer_commit,run,attempt,artifact,digest,token)
                 doc=exact_json(evidence["receipt.json"])
                 require(set(doc)=={"schema","request","producer","files","checker_exit"} and
                         doc["schema"]=="opl144-pilot-v1" and type(doc["checker_exit"]) is int
                         and doc["checker_exit"]==0,"receipt schema")
                 require(doc["producer"]=={"run":run,"attempt":attempt},"receipt attempt mismatch")
                 require(doc["files"]=={n:sha(evidence[n]) for n in PAYLOAD-{"receipt.json"}},"payload mismatch")
-                require(prior_context_matches(doc["request"],context),"receipt build/policy context differs")
+                if legacy:
+                    expected_request=project_legacy_request(evidence["receipt.json"],context)
+                else:
+                    require(prior_context_matches(doc["request"],context),"receipt build/policy context differs")
+                    expected_request=doc["request"]
                 require(evidence["probe.lean"]==replay.consumer(scoped.owners).encode(),"prior probe differs")
                 replay.verify_report(scoped.results,evidence["axiom.log"].decode())
                 require(evidence["proof.export"],"empty prior export")
@@ -248,10 +307,10 @@ def run_pilot():
             return {**context,"products":actual}
         t=time.monotonic()
         if evidence is not None:
-            output,reuse,reason=admit_restored(work,output,reuse,graph,doc["request"],request)
+            output,reuse,reason=admit_restored(work,output,reuse,graph,expected_request,request)
             if reason is None:
                 timings["receipt_identity"]=time.monotonic()-t
-                print(json.dumps({"scope":context["scope"],"mode":"reused","counts":counts,"timings":timings,
+                print(json.dumps({"scope":context["scope"],"mode":"reused","compatibility":"approved-v1-legacy" if legacy else "same-reader","counts":counts,"timings":timings,
                                   "headers":len(graph),"external_files":len(inventory),"restored":sorted(reuse),"certificate":sha(evidence["receipt.json"])},sort_keys=True))
                 return
             fallback=fallback or reason

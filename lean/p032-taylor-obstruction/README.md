@@ -5,9 +5,9 @@
 This source-only project gives a proposed negative answer to Question 5.3.9
 of Kalir, Pollicove and Watson. The argument below is a mathematical proof
 for review. Lean checks the displayed resolution, algebraic identities, exact
-weight strands and a universal obstruction to the required projections.
-The interpretation of a general strict presentation in these coordinates
-is explained below and remains a written step.
+weight strands and a universal obstruction for arbitrary minimal resolution
+beginnings. The interpretation of the published definitions is explained
+below and remains a written step.
 
 ## The quotient
 
@@ -92,27 +92,69 @@ Minimal resolutions over the local ring are chain isomorphic. The actual
 entry ideal is $\mathfrak m$ and needs three generators because
 $\dim_k\mathfrak m/\mathfrak m^2=3$. This is a contradiction.
 
-## Quantifiers in the Lean result
+## From a hypothetical presentation to the Lean statement
 
-A comparison lifting the identity on $S$ has a homotopy inverse. On minimal
-resolutions the composites become identities after reduction, so the
-comparison is invertible degree by degree. Transport the proposed structure
-to the Taylor coordinates. No monomial grading on the change of basis is
-required.
+The outer negative theorem is **no_rational_presentation** in
+[P032Rational.lean](P032Rational.lean). Its quantifiers range over all
+finite projective modules in the first three positive degrees, all
+differentials satisfying **Beginning** and the specified augmentation,
+and arbitrary modules of letters in those degrees. It takes no basis,
+Betti numbers, comparison maps or projections as input.
 
+Here is the dictionary for the published definitions.
+
+1. Use the unit in degree zero to identify $A_0$ with $R$. The augmentation
+   is the quotient map in this identification. A minimal free resolution
+   gives **Beginning**. Exactness gives $\ker d_i=\mathrm{im}\,d_{i+1}$.
+   Minimality puts that image inside $\mathfrak m A_i$ for $i=1,2,3$.
+   Degree four need not be zero in this input.
+2. Write $U,V,W$ for the *letters* in homological degrees one, two and
+   three in the Lean code. Here $W$ names letters, while the relation
+   submodule in the paper is called **rel** in the code. Put
+   $T_2=V\oplus(U\otimes_R U)$. In degree two the word map from $T_2$
+   is onto, with kernel $0\oplus\mathrm{rel}$. Indeed all relations have
+   tensor length two and all letters have positive homological degree.
+   In degree three the images of $W$, $U\otimes_R T_2$ and $V\otimes_R U$
+   together generate. The middle term includes the three-letter words.
+   We require no information on the kernel in degree three.
+3. **ChainProduct** uses only the arity-two Leibniz rule in the indicated
+   degrees. Use the product and its graded opposite. The Koszul sign on
+   reversing a degree-one and a degree-two input is positive. The unit
+   condition in degree zero is required only after reduction. The three
+   **concat** fields express the agreement of word multiplication and
+   these products modulo $\mathfrak m$ on the corresponding pure tensors.
+4. These data constitute **WordData**. **LowPresentation** adds just the
+   inclusion $d_3(W)\subseteq V$ on their images, a consequence of the
+   unary clause in Definition 5.1.3. This explains why any strict
+   presentation of the published kind supplies the inputs ruled out here.
+
+**rational_boundary** is a control at exactly this interface. It exhibits
+a beginning with the right augmentation and actual **WordData** on it,
+using $U=R^3$, $V=R^2$, $W=R$. It rules out **LowPresentation** for the
+same modules and beginning. The construction of the word maps and the
+two binary operations is in [P032Witness.lean](P032Witness.lean).
+
+## What Lean derives
+
+* **comparison** constructs the chain isomorphisms in degrees one through
+  three. Each step compares surjections onto the same image. Projectivity
+  gives a lift and Nakayama's lemma makes it surjective. A section of the
+  lift is surjective by the same argument. Transport of products, word
+  maps and congruences along these isomorphisms is checked in
+  [P032Transfer.lean](P032Transfer.lean).
 * The arity-two chain rule gives the equations in **Pairing**. In degree zero
   use the scalar $m_2(1,1)$, which reduces to one in unit-preserving
   coordinates. Left and right multiplication by the degree-zero generator
   may be different chain maps. Use the graded opposite product for the
   reversed order. **all_pairings** proves the fibre product comparison
   without assuming associativity of the candidate maps.
-* Project to length one in degrees two and three. The first projection
+* **Words.projections** constructs both maps from the word data. The first projection
   kills binary products after reduction. The difference of the second
   projection from the identity is decomposable on the fibre, hence in the
   span of the two orders of mixed products. The unary closure condition
   says the degree-two projection fixes the differential of every
   degree-three projected vector. These are precisely the three conditions
-  used in **SplitData**. They even omit idempotence as a separate hypothesis.
+  used in **SplitData**. They omit idempotence as a separate hypothesis.
 * **no_rational_split** rules out such data for the specified localization.
   In row form a functional $\lambda$ annihilating $(zt,-yt,xt)$ must
   satisfy $\bar t\,\overline{\lambda(e_{12})}=0$ by reducing the relation
@@ -134,13 +176,19 @@ required.
 | [P032Products.lean](P032Products.lean) | Low-degree comparison for arbitrary binary chain operations and the split obstruction |
 | [P032Fibre.lean](P032Fibre.lean) | Short exact sequence in every weight $n+2$ for six letters |
 | [P032Bridge.lean](P032Bridge.lean) | Rational obstruction, rational identities and hypothesis controls |
+| [P032Covers.lean](P032Covers.lean) | Uniqueness of finite minimal projective covers via Nakayama's lemma |
+| [P032Coordinates.lean](P032Coordinates.lean) | Comparison with any competing minimal beginning |
+| [P032Words.lean](P032Words.lean) | Derivation of both projections from the tensor word maps |
+| [P032Transfer.lean](P032Transfer.lean) | Transport and the universal low-degree obstruction |
+| [P032Witness.lean](P032Witness.lean) | Explicit word data before unary closure is imposed |
+| [P032Rational.lean](P032Rational.lean) | Rational nonexistence theorem and non-vacuity test |
 
-The formal statements use explicit coordinates. The general derived-fibre
-interpretation, the passage from the weight strands to a Koszul algebra,
-and the passage from the published definition of a strict presentation to
-**SplitData** are written arguments. There is no claim of an end-to-end
-Lean formalization of the published definitions. The [earlier group](../p032-radical-matrix-signed-words/README.md)
-has separate scope and supplies no lemma to this proof.
+The general derived-fibre interpretation, the identification of the
+linear strands with the Koszul resolution and the dictionary from the
+published definitions to **LowPresentation** above are written arguments.
+The code does not define the full theory of $A_\infty$ algebras.
+The [earlier group](../p032-radical-matrix-signed-words/README.md) has
+separate scope and supplies no lemma to this proof.
 
 ## Attribution notice
 

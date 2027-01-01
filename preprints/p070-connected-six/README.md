@@ -1,5 +1,7 @@
 # Connected six-edge partitions of inflated bipartite cubic skeletons
 
+**Threshold 537 verification note.** The [complete axiom projection](P070-threshold537-AXIOMS-COMPLETE.txt) restores the three wrapped records from the original native audit. The [projection addendum](P070-threshold537-AXIOMS-COMPLETE-ADDENDUM.json) binds the old and new digests and parsing rules. The original `AXIOMS.txt` and verification receipts remain unchanged; no theorem or proof was changed or re-executed.
+
 ## Uniform counterexamples from size 646
 
 For every integer $s\ge646$ a finite simple cubic graph exists with both

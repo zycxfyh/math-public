@@ -1,0 +1,11 @@
+import OPL181PendantAudit
+
+namespace OPL181
+
+example : Fintype.card (PendantVertex 2)=199 := by
+  rw [pendant_vertex_card]
+  decide
+
+example : tipEmbedding 0=tipEmbedding 1 := by decide
+
+end OPL181

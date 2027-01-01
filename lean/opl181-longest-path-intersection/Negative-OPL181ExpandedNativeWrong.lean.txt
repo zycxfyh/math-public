@@ -1,0 +1,13 @@
+import OPL181ExpandedNativeAudit
+
+namespace OPL181
+
+example : returnFixture.IsPath := by
+  rw [SimpleGraph.Walk.isPath_def]
+  decide
+
+example : concreteRoute1.length-1=139 := by
+  rw [concreteRoute1_length]
+  decide
+
+end OPL181

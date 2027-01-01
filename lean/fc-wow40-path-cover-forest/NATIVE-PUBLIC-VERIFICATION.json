@@ -1,0 +1,921 @@
+{
+  "scope": "Four independently qualified actual native terminal scopes within one original WOWII40 family; source projection only, ordinary public clean replay remains pending.",
+  "pin": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38"
+  },
+  "sources": [
+    {
+      "file": "FCWOW40Ambient.lean",
+      "bytes": 5508,
+      "sha256": "967e3f380b72bd8ac8734c896860027e77e9843a472785ba0a94f68f8514016d",
+      "imports": [
+        "FCWOW40BridgeGain",
+        "Mathlib.Order.Lattice.Nat"
+      ]
+    },
+    {
+      "file": "FCWOW40AmbientAudit.lean",
+      "bytes": 5412,
+      "sha256": "9a8552e6819cf4de0dc86b74e7062e3ddc99cf5cdd7fe7b967e4ba4557159da3",
+      "imports": [
+        "FCWOW40AmbientTerminal",
+        "FCWOW40BridgeGainAudit"
+      ]
+    },
+    {
+      "file": "FCWOW40AmbientCeiling.lean",
+      "bytes": 2331,
+      "sha256": "361e1da679f55170b4e6e931b726ccb6f3bea5181da91aff74a155741b4066f5",
+      "imports": [
+        "FCWOW40AmbientAudit",
+        "Mathlib.Algebra.Order.Archimedean.Real.Basic"
+      ]
+    },
+    {
+      "file": "FCWOW40AmbientTerminal.lean",
+      "bytes": 2260,
+      "sha256": "bb21a74c53154cc75a643cfdc8ffbc135da1ac11d9ef2753e5b05e4abcd44133",
+      "imports": [
+        "FCWOW40Ambient"
+      ]
+    },
+    {
+      "file": "FCWOW40ApexEvenHole.lean",
+      "bytes": 3303,
+      "sha256": "12b3492eec1d8f03e67344e28924637e32a530bd3a37199cfe39a18f927bcad0",
+      "imports": [
+        "FCWOW40DefectOne"
+      ]
+    },
+    {
+      "file": "FCWOW40ApexEvenHoleAudit.lean",
+      "bytes": 4802,
+      "sha256": "098ed7be05c85f261becd2110d75f5ad5f2cd0890e8c2472365f6cd18ba149f0",
+      "imports": [
+        "FCWOW40ApexEvenHole",
+        "FCWOW40EvenHoleAudit"
+      ]
+    },
+    {
+      "file": "FCWOW40BridgeFiber.lean",
+      "bytes": 2903,
+      "sha256": "27887129df6b788d2d9ae41c386205b69099dae79d559b321200a25f8097aace",
+      "imports": [
+        "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected"
+      ]
+    },
+    {
+      "file": "FCWOW40BridgeFiberStandaloneAudit.lean",
+      "bytes": 3297,
+      "sha256": "1d3a22240982da9a2e7ab12356b3d3e82a21935b1ed06fa4a63c25a225a58564",
+      "imports": [
+        "FCWOW40BridgeFiber"
+      ]
+    },
+    {
+      "file": "FCWOW40BridgeGain.lean",
+      "bytes": 5705,
+      "sha256": "f78cbc2834d0e8cdcebfe11230131a4b13d155ef119c10c4bc858a58b12c8ce3",
+      "imports": [
+        "FCWOW40LocalShore",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+      ]
+    },
+    {
+      "file": "FCWOW40BridgeGainAudit.lean",
+      "bytes": 2889,
+      "sha256": "c6ca2a03fde6cd3f29fc848f5858db75d0e6e2eba593459c47d9d0f1b4e32a85",
+      "imports": [
+        "FCWOW40BridgeGain",
+        "FCWOW40BridgeFiberStandaloneAudit"
+      ]
+    },
+    {
+      "file": "FCWOW40CactusCompleteAudit.lean",
+      "bytes": 3400,
+      "sha256": "e2782b7217df32faee3fa4f544737d25e1affe584b9b8516251b59a2d38d1a68",
+      "imports": [
+        "FCWOW40CactusCompleteCeiling",
+        "FCWOW40OddBipartiteAudit"
+      ]
+    },
+    {
+      "file": "FCWOW40CactusCompleteCeiling.lean",
+      "bytes": 630,
+      "sha256": "35eacdf19d6ec00a344b0c9c2f7714a99ec669cb17324a24392ca23961359ba8",
+      "imports": [
+        "FCWOW40CactusCompleteNat",
+        "FCWOW40AmbientCeiling"
+      ]
+    },
+    {
+      "file": "FCWOW40CactusCompleteNat.lean",
+      "bytes": 4835,
+      "sha256": "e6a3455819d33295e9681c48d9f83f7f4468430a725cb32313e5ddfefe2357fb",
+      "imports": [
+        "FCWOW40CactusRepresentative",
+        "FCWOW40CactusTree",
+        "Mathlib.Data.Fintype.Prod"
+      ]
+    },
+    {
+      "file": "FCWOW40CactusFundamental.lean",
+      "bytes": 5611,
+      "sha256": "8c8fe1bd0880ed135504373ac554a8648313adea9dff8e4a289493fa0455c7ce",
+      "imports": [
+        "FCWOW40OrderedCycleCertificate"
+      ]
+    },
+    {
+      "file": "FCWOW40CactusFundamentalAudit.lean",
+      "bytes": 2555,
+      "sha256": "05e3d89b344a932d8d91286a6c01260e3ec37047679189a01713e4a157702ff5",
+      "imports": [
+        "FCWOW40CactusTree",
+        "FCWOW40CactusFundamental"
+      ]
+    },
+    {
+      "file": "FCWOW40CactusRepresentative.lean",
+      "bytes": 3793,
+      "sha256": "e600741b435d791d94dec6719f88e8e9d5b6080926a30d6ec548e142c0c23a2a",
+      "imports": [
+        "FCWOW40FiniteDepthOrder"
+      ]
+    },
+    {
+      "file": "FCWOW40CactusTree.lean",
+      "bytes": 1766,
+      "sha256": "5de5f764ef645f36ffe5c7ccd2927107f2e1acb02b0b44ffe14460556ba8d47c",
+      "imports": [
+        "FCWOW40OrderedCycleCertificate"
+      ]
+    },
+    {
+      "file": "FCWOW40ConnectedEndpointCore.lean",
+      "bytes": 4736,
+      "sha256": "ffc254a378bf8da5e2fc2351b0f8e1f1a26d5029b1822466d4b106aa3640ead9",
+      "imports": [
+        "FCWOW40FlexibleEndpoint",
+        "FCWOW40EndpointForest"
+      ]
+    },
+    {
+      "file": "FCWOW40ConnectedEndpoints.lean",
+      "bytes": 4581,
+      "sha256": "92b47ab39e9adf5b566b2cc0b071d723b49c68f80ad5fc40bcfc15e5a0cb0402",
+      "imports": [
+        "FCWOW40ConnectedEndpointCore"
+      ]
+    },
+    {
+      "file": "FCWOW40ConnectedEndpointsAudit.lean",
+      "bytes": 3864,
+      "sha256": "a9512947c157dfa7244f7c1b5651710d341cee82ee5d9d9b455eec49ab34b75b",
+      "imports": [
+        "FCWOW40ConnectedEndpoints",
+        "FCWOW40EvenHole",
+        "FCWOW40OddBipartiteAudit"
+      ]
+    },
+    {
+      "file": "FCWOW40CycleOrder.lean",
+      "bytes": 5394,
+      "sha256": "dc00010c3eaf1fba65e22bb521f32885543165f830c89901cd79e783b213563e",
+      "imports": [
+        "FCWOW40CyclePaths",
+        "FCWOW40PathFamily"
+      ]
+    },
+    {
+      "file": "FCWOW40CyclePaths.lean",
+      "bytes": 1959,
+      "sha256": "9e86edd358a753aefd12010e49ff7e18c85f6b038dc279a000198ab67ec87fdc",
+      "imports": [
+        "FCWOW40Ambient"
+      ]
+    },
+    {
+      "file": "FCWOW40DefectOne.lean",
+      "bytes": 3360,
+      "sha256": "4fff621240e114becfd3761b237018fb68936c5971d8bef8188a0797f1080317",
+      "imports": [
+        "FCWOW40ConnectedEndpoints",
+        "FCWOW40EvenHole"
+      ]
+    },
+    {
+      "file": "FCWOW40EndpointForest.lean",
+      "bytes": 3633,
+      "sha256": "900ed049ae0a45b545580a9d6e998c55a0ec1c0a5421f86dcf152fe32f5bb4df",
+      "imports": [
+        "FCWOW40PathCoverMerge"
+      ]
+    },
+    {
+      "file": "FCWOW40EvenHit.lean",
+      "bytes": 4724,
+      "sha256": "daae9e5da28db3934dafbda2049d227b09c7b497ea17497daa7cb67b352fb4cf",
+      "imports": [
+        "FCWOW40Ambient"
+      ]
+    },
+    {
+      "file": "FCWOW40EvenHole.lean",
+      "bytes": 6362,
+      "sha256": "05b2ef80c53ae5b6965ae9558c596b202280002f6133ac8558887d57d73a45d6",
+      "imports": [
+        "FCWOW40EndpointForest",
+        "FCWOW40OddBipartite",
+        "FCWOW40AmbientCeiling"
+      ]
+    },
+    {
+      "file": "FCWOW40EvenHoleAudit.lean",
+      "bytes": 3971,
+      "sha256": "eb1d9f8d7cb2a11056be570a9e6c84ddd3418d4de3bb009bb35e65233ad69132",
+      "imports": [
+        "FCWOW40EvenHole",
+        "FCWOW40CactusFundamentalAudit"
+      ]
+    },
+    {
+      "file": "FCWOW40FiniteDepthOrder.lean",
+      "bytes": 1955,
+      "sha256": "fa3e6618a7e3c0a6ade48d4eba89f32ae73030be3389f695469a1c84fe4d6d6e",
+      "imports": [
+        "FCWOW40RootAnchor"
+      ]
+    },
+    {
+      "file": "FCWOW40FlexibleEndpoint.lean",
+      "bytes": 2276,
+      "sha256": "19ed110b4bd0dd711b65260007562d46da87b46e1c10eb7c891f5427159c000b",
+      "imports": [
+        "FCWOW40CyclePaths"
+      ]
+    },
+    {
+      "file": "FCWOW40LiteralSpanning.lean",
+      "bytes": 6118,
+      "sha256": "954300f474bb9fad959a6e7572d08fb56f6a904a5d86e9b704033ae953bb76d2",
+      "imports": [
+        "FCWOW40CactusFundamental"
+      ]
+    },
+    {
+      "file": "FCWOW40LocalShore.lean",
+      "bytes": 5617,
+      "sha256": "2031e5a072ec766cb9ee7ca8234dd0f36759e8d45fd9db0164ffd888ec281361",
+      "imports": [
+        "FCWOW40BridgeFiber",
+        "Init.Omega"
+      ]
+    },
+    {
+      "file": "FCWOW40OddBipartite.lean",
+      "bytes": 3859,
+      "sha256": "4be7086747500d8c49a8d0603cbab2a62856a1ec5f92acfc01b3c5ce13890fe8",
+      "imports": [
+        "FCWOW40Ambient"
+      ]
+    },
+    {
+      "file": "FCWOW40OddBipartiteAudit.lean",
+      "bytes": 2272,
+      "sha256": "ee199a23dcd977e1a0346534e98ca3120d5d2426592806b1a1ec8a83d86fc625",
+      "imports": [
+        "FCWOW40OddBipartite"
+      ]
+    },
+    {
+      "file": "FCWOW40OrderedCycleCertificate.lean",
+      "bytes": 2954,
+      "sha256": "ae299ae6be618b5dbdaf2ea281d40cf9e982d1515e1f7ec396724e217e20da91",
+      "imports": [
+        "FCWOW40CycleOrder",
+        "FCWOW40EvenHit",
+        "FCWOW40OddBipartite"
+      ]
+    },
+    {
+      "file": "FCWOW40PathCoverMerge.lean",
+      "bytes": 5385,
+      "sha256": "6218a628f99ac03bdf9ee90a7579db0d73993bf96812fcfbf22cf984bfbaaad5",
+      "imports": [
+        "FCWOW40PathFamily"
+      ]
+    },
+    {
+      "file": "FCWOW40PathFamily.lean",
+      "bytes": 3371,
+      "sha256": "7faeccb19826fbd71d247f513c47c9605f6743fafda31a10843e436d5fb93f85",
+      "imports": [
+        "FCWOW40Ambient"
+      ]
+    },
+    {
+      "file": "FCWOW40RootAnchor.lean",
+      "bytes": 6450,
+      "sha256": "26bdf63b5be4aa7bf64662bd8d713ae327e32095058ba9d8519af34bbc1be662",
+      "imports": [
+        "FCWOW40RootDepth"
+      ]
+    },
+    {
+      "file": "FCWOW40RootDepth.lean",
+      "bytes": 3556,
+      "sha256": "3d64d13a10f57615a71588e1eb5fabc5ca04bf21d00c39997fc111664d85a636",
+      "imports": [
+        "FCWOW40LiteralSpanning"
+      ]
+    }
+  ],
+  "terminal_audit_rows": [
+    {
+      "declaration": "FCWOW40CactusRepresentative.exists_rooted_cycle",
+      "file": "FCWOW40CactusRepresentative.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40CactusRepresentative.RootedCycle.ordered_overlap",
+      "file": "FCWOW40CactusRepresentative.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40CactusRepresentative.RootedCycle.covers_actual_cycle",
+      "file": "FCWOW40CactusRepresentative.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40CactusComplete.outside_edge_enumeration",
+      "file": "FCWOW40CactusCompleteNat.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40CactusComplete.ordered_family_from_cactus",
+      "file": "FCWOW40CactusCompleteNat.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40CactusComplete.cactus_original_nat",
+      "file": "FCWOW40CactusCompleteNat.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40CactusComplete.cactus_original_ceiling",
+      "file": "FCWOW40CactusCompleteCeiling.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40CactusCompleteAudit.triangle_all_three_edges",
+      "file": "FCWOW40CactusCompleteAudit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40CactusCompleteAudit.triangle_cactus",
+      "file": "FCWOW40CactusCompleteAudit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40CactusCompleteAudit.triangle_from_standard_cactus",
+      "file": "FCWOW40CactusCompleteAudit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40CactusCompleteAudit.literal_native_consumer",
+      "file": "FCWOW40CactusCompleteAudit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40PathCoverMerge.minimum_cover_exists",
+      "file": "FCWOW40PathCoverMerge.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40PathCoverMerge.path_cover_succ_le_order_of_edge",
+      "file": "FCWOW40PathCoverMerge.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40PathCoverMerge.merge_cover_endpoints",
+      "file": "FCWOW40PathCoverMerge.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40PathCoverMerge.minimum_cross_endpoint",
+      "file": "FCWOW40PathCoverMerge.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40EndpointForest.minimum_starts_independent",
+      "file": "FCWOW40EndpointForest.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40EndpointForest.pathCover_succ_le_forest_of_edge",
+      "file": "FCWOW40EndpointForest.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40EvenHole.even_hole_free_induced",
+      "file": "FCWOW40EvenHole.lean",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40EvenHole.shorter_cycle_of_chord",
+      "file": "FCWOW40EvenHole.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40EvenHole.bipartite_closed_even",
+      "file": "FCWOW40EvenHole.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40EvenHole.bipartite_even_hole_free_acyclic",
+      "file": "FCWOW40EvenHole.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40EvenHole.forest_le_bip",
+      "file": "FCWOW40EvenHole.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40EvenHole.bip_eq_forest_of_even_hole_free",
+      "file": "FCWOW40EvenHole.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40EvenHole.even_hole_free_original_nat",
+      "file": "FCWOW40EvenHole.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40EvenHole.even_hole_free_original_ceiling",
+      "file": "FCWOW40EvenHole.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40EvenHoleAudit.complete4_even_hole_free_not_cactus",
+      "file": "FCWOW40EvenHoleAudit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40EvenHoleAudit.c4_not_even_hole_free",
+      "file": "FCWOW40EvenHoleAudit.lean",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40EvenHoleAudit.literal_even_hole_consumer",
+      "file": "FCWOW40EvenHoleAudit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40FlexibleEndpoint.path_start_flexible_of_adjacent",
+      "file": "FCWOW40FlexibleEndpoint.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40ConnectedEndpoints.piece_all_starts",
+      "file": "FCWOW40ConnectedEndpointCore.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40ConnectedEndpoints.minimum_piece_endpoints_nonadjacent",
+      "file": "FCWOW40ConnectedEndpointCore.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40ConnectedEndpoints.connected_cover_has_separate_endpoints",
+      "file": "FCWOW40ConnectedEndpointCore.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40ConnectedEndpoints.connected_independent_succ",
+      "file": "FCWOW40ConnectedEndpoints.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40ConnectedEndpoints.independent_insert_forest",
+      "file": "FCWOW40ConnectedEndpoints.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40ConnectedEndpoints.connected_pathCover_add_two_le_forest",
+      "file": "FCWOW40ConnectedEndpoints.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40ConnectedEndpointsAudit.tri_middle_can_start",
+      "file": "FCWOW40ConnectedEndpointsAudit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40ConnectedEndpointsAudit.edge_isolate_not_connected",
+      "file": "FCWOW40ConnectedEndpointsAudit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40ConnectedEndpointsAudit.edge_isolate_pathCover_two",
+      "file": "FCWOW40ConnectedEndpointsAudit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40ConnectedEndpointsAudit.edge_isolate_refutes_unguarded",
+      "file": "FCWOW40ConnectedEndpointsAudit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40DefectOne.bipartite_induced_subset",
+      "file": "FCWOW40DefectOne.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40DefectOne.bipartite_card_le_three_acyclic",
+      "file": "FCWOW40DefectOne.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40DefectOne.three_le_forest_of_three_le_bip",
+      "file": "FCWOW40DefectOne.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40DefectOne.two_le_forest_of_edge",
+      "file": "FCWOW40DefectOne.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40DefectOne.defect_one_original_nat",
+      "file": "FCWOW40DefectOne.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40DefectOne.defect_one_original_ceiling",
+      "file": "FCWOW40DefectOne.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40ApexEvenHole.even_hole_free_of_embedding",
+      "file": "FCWOW40ApexEvenHole.lean",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40ApexEvenHole.bip_le_forest_add_one_of_apex",
+      "file": "FCWOW40ApexEvenHole.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40ApexEvenHole.apex_even_hole_free_original_nat",
+      "file": "FCWOW40ApexEvenHole.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40ApexEvenHole.apex_even_hole_free_original_ceiling",
+      "file": "FCWOW40ApexEvenHole.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40ApexEvenHoleAudit.c4_apex_not_even_hole_free",
+      "file": "FCWOW40ApexEvenHoleAudit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40ApexEvenHoleAudit.c4_original_from_apex",
+      "file": "FCWOW40ApexEvenHoleAudit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40ApexEvenHoleAudit.k33_not_apex",
+      "file": "FCWOW40ApexEvenHoleAudit.lean",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40ApexEvenHoleAudit.k33_connected",
+      "file": "FCWOW40ApexEvenHoleAudit.lean",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCWOW40ApexEvenHoleAudit.literal_apex_consumer",
+      "file": "FCWOW40ApexEvenHoleAudit.lean",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "sorry_count": 0
+    }
+  ],
+  "counts": {
+    "source_modules": 38,
+    "unique_terminal_audit_rows": 54,
+    "standard_three": 49,
+    "propext_Quot_sound": 5
+  },
+  "actual_prior_native_qualifications": [
+    {
+      "scope": "conventional cactus, no supplied decomposition",
+      "accepted_modules": 4,
+      "unique_audit_rows": 11,
+      "positive_controls": 2,
+      "genuine_false_controls": 2,
+      "receipt_sha256": "1178d6a8e8439d461bd1af52dc0ed2848fcdd4045f0390267a79605ec1fe4469",
+      "independent_raw_review": "PASS"
+    },
+    {
+      "scope": "even-hole-free plus edge-only path-cover primitive",
+      "accepted_modules": 4,
+      "unique_audit_rows": 17,
+      "positive_controls": 2,
+      "genuine_false_controls": 2,
+      "receipt_sha256": "5af55789edb9255b0383427565ded509e8946ed9880479a3942ef50b7d7ef713",
+      "independent_raw_review": "PASS"
+    },
+    {
+      "scope": "connected endpoint strengthening, p>=2",
+      "accepted_modules": 4,
+      "unique_audit_rows": 11,
+      "positive_controls": 2,
+      "genuine_false_controls": 2,
+      "receipt_sha256": "f164a5a0c41b077c4a19cc0843e8177de5a90947dc638222bad0d5c009432f80",
+      "independent_raw_review": "PASS"
+    },
+    {
+      "scope": "defect-one and one-vertex deletion to even-hole-free",
+      "accepted_modules": 3,
+      "unique_audit_rows": 15,
+      "positive_controls": 2,
+      "genuine_false_controls": 2,
+      "receipt_sha256": "06551abe064a4563fc43a14a0c27775365d9b090355634bf4ed6f801cd6ef14a",
+      "independent_raw_review": "PASS"
+    }
+  ],
+  "qualification": "Source byte identities and actual prior named axiom rows; no new proof run for projection. The four terminal audit log streams were already independently checked. Source owner mapping for the 54 rows was resolved from the exact 15 terminal source texts without compiling. 38 modules include necessary earlier supporting audit modules, not 38 newly discovered results.",
+  "public_clean_replay": "pending",
+  "negative_controls": "Excluded from published source projection; genuine false rejections are preserved in the prior qualification record, not counted as positive."
+}

@@ -269,7 +269,82 @@ def result_delta(groups, before, after):
         return set(groups)
 
 
-def select(groups, changed, catalogue_changes=None, qualified_new=()):
+def qualify_existing_pin_migrations(groups, statuses, base, inventory):
+    """Existing standalone owner -> exact canonical pin; no topology or roster change.
+
+    The normal replay still recompiles and checks every affected owner under its
+    new pin. Mixed or unknown changes retain the conservative existing rule.
+    """
+    from toolchain import PINS, version
+    def git(*args):return subprocess.check_output(["git",*args],cwd=inventory.ROOT)
+    try:
+        changes=dict((p,s) for s,p in statuses)
+        if (not changes or len(changes)!=len(statuses)
+                or any(s!="M" or not safe_path(p) for p,s in changes.items())):return set()
+        if exact_changed_head_paths(statuses,groups,inventory)!=set(changes):return set()
+        canonical="4.38.0-rc2"
+        def pin_bytes(v):
+            _,compiler,mathlib=PINS[v]
+            return f"Lean v{v} {compiler}\nMathlib {mathlib}\n".encode("utf8")
+        old_pins={pin_bytes(v) for v in PINS if v!=canonical}
+        roots=set()
+        for p in changes:
+            parts=PurePosixPath(p).parts
+            if len(parts)==3 and parts[0]=="lean" and parts[2]=="PIN.txt":
+                owner=parts[1]
+                if (owner not in groups or owner in {inventory.NCI3,inventory.NCI4,inventory.HUGHES}
+                        or any(x.startswith(owner+"/") for x in groups)
+                        or (inventory.LEAN/owner/"lean-toolchain").exists()
+                        or (inventory.LEAN/owner/"lakefile.toml").exists()
+                        or (inventory.LEAN/owner/"lakefile.lean").exists()):return set()
+                old=git("show",f"{base}:{p}")
+                if (old not in old_pins or (inventory.ROOT/p).read_bytes()!=pin_bytes(canonical)
+                        or version(owner)!=canonical):return set()
+                roots.add(owner)
+        if not roots:return set()
+        def entries(raw,p):
+            out=set()
+            for line in raw.decode("utf-8-sig").splitlines():
+                if not line.strip():continue
+                h,name=line.split(maxsplit=1)
+                name=name.lstrip("*")
+                if (not re.fullmatch(r"[0-9a-f]{64}",h) or not safe_path(name)
+                        or name in out):raise ValueError("manifest")
+                out.add(name)
+            if not out:raise ValueError("empty manifest")
+            return out
+        # Every changed path was already a normal tracked blob in the old tree.
+        # No file addition/deletion/rename, owner-boundary or catalogue change.
+        old_blobs={}
+        for rec in git("ls-tree","-r","-z",base,"--","lean/").split(b"\0")[:-1]:
+            hdr,rawpath=rec.split(b"\t",1);mode,typ,oid=hdr.split()
+            if mode==b"100644" and typ==b"blob":old_blobs[rawpath.decode("utf8")]=oid
+        if not set(changes)<=old_blobs.keys():return set()
+        for p in changes:
+            parts=PurePosixPath(p).parts
+            if len(parts)<3 or parts[0]!="lean" or parts[1] not in roots:return set()
+            owner=parts[1];file=inventory.ROOT/p
+            if inventory.tree(file)!=owner:return set()
+            if p==f"lean/{owner}/PIN.txt":continue
+            g=groups[owner]
+            if file in g.files.values():continue
+            if inventory.is_manifest(file.name):
+                old_entries=entries(git("show",f"{base}:{p}"),p)
+                new_entries=entries(file.read_bytes(),p)
+                if old_entries!=new_entries:return set()
+                for name in new_entries:
+                    target=file.parent/name
+                    if (not target.is_relative_to(inventory.LEAN/owner)
+                            or inventory.tree(target)!=owner
+                            or target.relative_to(inventory.ROOT).as_posix() not in old_blobs):return set()
+                continue
+            return set()
+        return roots
+    except (OSError,ValueError,KeyError,TypeError,AttributeError,UnicodeError,subprocess.SubprocessError):
+        return set()
+
+
+def select(groups, changed, catalogue_changes=None, qualified_new=(), qualified_migrations=()):
     chosen = set()
     for path in changed:
         if path == CATALOGUE and catalogue_changes is not None:
@@ -289,9 +364,9 @@ def select(groups, changed, catalogue_changes=None, qualified_new=()):
         if path.count("/") < 2:
             return set(groups)
         if Path(path).name in NEW_GROUP_MARKERS:
-            if qualified_new:
+            if qualified_new or qualified_migrations:
                 owner=inventory.tree(inventory.ROOT/path)
-                if owner in qualified_new:
+                if owner in set(qualified_new) | set(qualified_migrations):
                     chosen.add(owner)
                     continue
             return set(groups)  # An existing/unknown owner boundary may differ.
@@ -344,7 +419,9 @@ def plan(groups):
                             qualified_new=qualify_additive_roots(groups,statuses,old_paths[:-1],before_strict,after_strict,inventory,notice_pair)
                 except (yaml.YAMLError,ValueError,KeyError,TypeError,OSError,subprocess.SubprocessError):
                     qualified_new=set()
-        chosen = select(groups, changed, owners, qualified_new)
+        qualified_migrations = (qualify_existing_pin_migrations(groups,statuses,base,inventory)
+                                if any(Path(p).name=="PIN.txt" for p in changed) else set())
+        chosen = select(groups, changed, owners, qualified_new, qualified_migrations)
     else:
         target = os.environ.get("PROOF_GROUP") or "all"
         chosen = set(groups) if target == "all" else {target}

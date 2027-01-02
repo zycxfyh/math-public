@@ -763,7 +763,7 @@ sources:
 - title: Tournaments with kernels by monochromatic paths
   id: https://www.matem.unam.mx/~eugenia/papers/NucTrayMono.pdf
   location: Theorem 2 proof gives prior asymmetric-closure three-cycle exclusion. Prior reasoning credited; no priority claim.
-  relationship: builds-on
+  relationship: background
   author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279

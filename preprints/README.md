@@ -56,9 +56,9 @@ Manuscript · 05C12 · [All versions](p059-abelian-cayley/) · [Lean source](../
 
 ### [Connected six-edge partitions of inflated bipartite cubic skeletons](p070-connected-six/README.md)
 
-Published sufficiency for connected six-edge partitions of the specified inflated bipartite cubic skeleton; prior necessity (Lemma 6.2) remains external to the public Lean proof. A separate threshold construction strengthens earlier counterexamples to 153s edges for every s ≥ 537. 537 is a sufficient threshold, not optimality or the first counterexample. The separate two-terminal inflation has two-edge cuts and is not the general 3-edge-connected conjecture. Earlier counterexamples and their formalization are credited.
+For the specified two-terminal inflation of an arbitrary finite simple cubic skeleton, connected six-edge partitionability is equivalent to bipartiteness, for any endpoint ordering. Both directions are formally checked. A separate refinement gives general counterexamples with 153s edges for every s ≥ 537. The prior necessity on the original 2-edge-connected class is Lemma 6.2. The inflation has two-edge cuts; the iff is not the general three-edge-connected conjecture. The separate threshold 537 is sufficient, not optimality or the first refutation.
 
-Manuscripts · 05C70 · [All versions](p070-connected-six/) · [Lean source](../lean/p070-connected-six/threshold537/ThresholdAudit.lean)
+Manuscripts · 05C70 · [All versions](p070-connected-six/) · [Lean source](../lean/p070-inflation-iff-438/ConnectedSixRawExtraction.lean)
 
 ### [Balanced partitions of bipartite graphs for finite real powers](p065-bipartite-profile/README.md)
 

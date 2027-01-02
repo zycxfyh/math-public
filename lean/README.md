@@ -41,6 +41,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p070-connected-six/threshold658`](p070-connected-six/threshold658/) | 4.35.0 | [Connected six-edge partitions of inflated bipartite cubic skeletons](../preprints/p070-connected-six/README.md) |
 | [`p070-connected-six/threshold802`](p070-connected-six/threshold802/) | 4.35.0 | [Connected six-edge partitions of inflated bipartite cubic skeletons](../preprints/p070-connected-six/README.md) |
 | [`p070-connected-six/threshold936`](p070-connected-six/threshold936/) | 4.35.0 | [Connected six-edge partitions of inflated bipartite cubic skeletons](../preprints/p070-connected-six/README.md) |
+| [`p070-inflation-iff-438`](p070-inflation-iff-438/) | 4.38.0-rc2 | [Connected six-edge partitions of inflated bipartite cubic skeletons](../preprints/p070-connected-six/README.md) |
 | [`p065-bipartite-profile`](p065-bipartite-profile/) | 4.35.0 | [Balanced partitions of bipartite graphs for finite real powers](../preprints/p065-bipartite-profile/README.md) |
 | [`p111-forbidden-sum-matching`](p111-forbidden-sum-matching/) | 4.35.0 | [Two-torsion forbidden-sum matching proximity](../lean/p111-forbidden-sum-matching/README.md) |
 | [`p058-multipartite-paired-paths`](p058-multipartite-paired-paths/) | 4.35.0 | [Prescribed spanning path covers](../lean/p058-multipartite-paired-paths/README.md) |

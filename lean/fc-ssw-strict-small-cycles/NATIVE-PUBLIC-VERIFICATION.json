@@ -1,0 +1,1734 @@
+{
+  "scope": "Actual current-pin native source-only projection of small strict cycles, finite tournament order at most six, generic soundness and exactly representatives 2 and 8; no full SSW or full seven-cycle assertion. Public clean CI replay pending.",
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc",
+    "compiler_sha256": "f79edd623480783806074fe59bb1713856f94dccf1d82adad37f3204185f3c3a",
+    "mathlib_lock_sha256": "c32560c12451bc7a8f1e6f91c91ee6ba37850dda4c1126f758dabdb25bcda6e0"
+  },
+  "sources": [
+    {
+      "file": "FCSSWFiveAudit.lean",
+      "bytes": 3908,
+      "sha256": "67d7d49b242158fe2578e112fe5066f29edcf9c45fb3f6d4a2553070997c5de5",
+      "imports": [
+        "FCSSWFiveGraph",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWFiveGraph"
+        }
+      ],
+      "stage": "small strict cycles (4.38 requalification)"
+    },
+    {
+      "file": "FCSSWFiveChecks.lean",
+      "bytes": 7952,
+      "sha256": "bd4e85898a888aa38d84c4f683ce9913a0973d1bc29673b7b119a8d7ab4ba71e",
+      "imports": [
+        "Init",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Data.Fintype.Pi"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Mathlib.Data.Fintype.Pi"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Mathlib.Data.Fintype.Card"
+        }
+      ],
+      "stage": "small strict cycles (4.38 requalification)"
+    },
+    {
+      "file": "FCSSWFiveForward.lean",
+      "bytes": 3720,
+      "sha256": "9e785cad2b2959e56a80ddd22a24066b3bc9c5a1acbd41a6646e745d891099ca",
+      "imports": [
+        "FCSSWFiveChecks",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWFiveChecks"
+        }
+      ],
+      "stage": "small strict cycles (4.38 requalification)"
+    },
+    {
+      "file": "FCSSWFiveGraph.lean",
+      "bytes": 7664,
+      "sha256": "83079348e6902ce580027feda3bdec27b6c90f9555076c12eecd1612c80f0c14",
+      "imports": [
+        "FCSSWFiveForward",
+        "FCSSWStrictCycle",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWStrictCycle"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWFiveForward"
+        }
+      ],
+      "stage": "small strict cycles (4.38 requalification)"
+    },
+    {
+      "file": "FCSSWSevenArc.lean",
+      "bytes": 3914,
+      "sha256": "f7acaff68589517a93119ec521ff3a762816e6ce55c5c00a93b34304a4139b7e",
+      "imports": [
+        "FCSSWSevenState",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenState"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWSevenCut.lean",
+      "bytes": 2454,
+      "sha256": "2814edabdbaaf9ca086c4b697a691a42d4da1be180b5bf3326bce32d81bc0298",
+      "imports": [
+        "FCSSWSevenArc",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenArc"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWSevenInit.lean",
+      "bytes": 3235,
+      "sha256": "0730c82cc552920249117510619fd3dfa01ae177195a8cbaeb253d0dd7398b77",
+      "imports": [
+        "FCSSWSevenCut",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenCut"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWSevenInterval.lean",
+      "bytes": 7728,
+      "sha256": "1c3c5ab7174beaedb766483d273883a16756b59a72ef3857842a95159ecc77d9",
+      "imports": [
+        "FCSSWSevenSource",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenSource"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWSevenMigrationAudit.lean",
+      "bytes": 1752,
+      "sha256": "288f3e03a2752f1ff81a261da23ee465110075fe8cc2995aef2ef37ca63ae47d",
+      "imports": [
+        "FCSSWSevenNormCore",
+        "FCSSWSevenStateJoin",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenNormCore"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenStateJoin"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWSevenNormCore.lean",
+      "bytes": 6609,
+      "sha256": "aea0c3fb4370f0533a012fb5e8e50c71abc268fbca3b48b1c2a81e0d3d00aa7c",
+      "imports": [
+        "FCSSWSevenTreePilot",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenTreePilot"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWSevenSource.lean",
+      "bytes": 7022,
+      "sha256": "03b3b8f775bf6726a0a4d96db6984a26b9f42d7a64a45f59b0f1cda5e21e89d5",
+      "imports": [
+        "FCSSWSixGraph",
+        "Init",
+        "Mathlib.Data.Nat.Find"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSixGraph"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Mathlib.Data.Nat.Find"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWSevenState.lean",
+      "bytes": 5857,
+      "sha256": "31b53e986b07c860fef1e012265b75667592d5e8eee2f94080a053619d3b9224",
+      "imports": [
+        "FCSSWSevenInterval",
+        "Init",
+        "Init.Data.Vector.OfFn"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenInterval"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init.Data.Vector.OfFn"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWSevenStateJoin.lean",
+      "bytes": 1926,
+      "sha256": "27863ba291b58e2db931f053836fcedef9b030d9ca926a2602c47332e3436b05",
+      "imports": [
+        "FCSSWSevenTree",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenTree"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWSevenTree.lean",
+      "bytes": 4802,
+      "sha256": "4f7153ac752e62b3b956a9a66a912e7d950da9e171ca5ce28167f1fb2a6022fd",
+      "imports": [
+        "FCSSWSevenInit",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenInit"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWSevenTreePilot.lean",
+      "bytes": 2031,
+      "sha256": "cd7452b7c8630257c6da558ed5165bf1038eabea77e609860a249e54fa69de09",
+      "imports": [
+        "FCSSWSevenTree",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenTree"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWSevenWord08Audit.lean",
+      "bytes": 1223,
+      "sha256": "6800aca0c2bc0e9e16a025633366abe649fdc86f67cc3ba0ac71f16fbe252209",
+      "imports": [
+        "FCSSWSevenWordGroup04",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenWordGroup04"
+        }
+      ],
+      "stage": "new strict representative 8"
+    },
+    {
+      "file": "FCSSWSevenWord08Join5.lean",
+      "bytes": 1384,
+      "sha256": "f2c954ebef00e116d664be800f11f82d2980a0be9842e932f6e027f813053749",
+      "imports": [
+        "FCSSWSevenWord08Leaf54",
+        "FCSSWSevenWord08Leaf55",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenWord08Leaf54"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenWord08Leaf55"
+        }
+      ],
+      "stage": "new strict representative 8"
+    },
+    {
+      "file": "FCSSWSevenWord08JoinRoot.lean",
+      "bytes": 1408,
+      "sha256": "6d824e8cfa0108af3e4b2fde23d09ffefe66f7a0e475eb10518c8cd1a5d1ea18",
+      "imports": [
+        "FCSSWSevenWord08Join5",
+        "FCSSWSevenWord08Leaf4",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenWord08Leaf4"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenWord08Join5"
+        }
+      ],
+      "stage": "new strict representative 8"
+    },
+    {
+      "file": "FCSSWSevenWord08Leaf4.lean",
+      "bytes": 3529,
+      "sha256": "aa28eca10fa9b7ef5488befd37d00b585e3b7255b2ae63a5aac8f6490f42a49b",
+      "imports": [
+        "FCSSWSevenStateJoin",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenStateJoin"
+        }
+      ],
+      "stage": "new strict representative 8"
+    },
+    {
+      "file": "FCSSWSevenWord08Leaf54.lean",
+      "bytes": 2882,
+      "sha256": "9fa3f2a69c525100da3712adfdbb379750107f0843fca82a54d8d5dbe46150cb",
+      "imports": [
+        "FCSSWSevenStateJoin",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenStateJoin"
+        }
+      ],
+      "stage": "new strict representative 8"
+    },
+    {
+      "file": "FCSSWSevenWord08Leaf55.lean",
+      "bytes": 2882,
+      "sha256": "88558152f35ee64c35b2dc038e8349aa2af7f1837be8244543536a4d3aeda4da",
+      "imports": [
+        "FCSSWSevenStateJoin",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenStateJoin"
+        }
+      ],
+      "stage": "new strict representative 8"
+    },
+    {
+      "file": "FCSSWSevenWordGroup04.lean",
+      "bytes": 483,
+      "sha256": "d96d912c832c3bbabd4b7db3f35d18bd53df2fd311eba4b6897b66e464599d13",
+      "imports": [
+        "FCSSWSevenNormCore",
+        "FCSSWSevenWord08JoinRoot",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenNormCore"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSevenWord08JoinRoot"
+        }
+      ],
+      "stage": "new strict representative 8"
+    },
+    {
+      "file": "FCSSWSixCatalog.lean",
+      "bytes": 1350,
+      "sha256": "9cd16af1756e57afe3764d26b99df4a6ccb3a7c502fdc93ecc3d08cdd35e09b9",
+      "imports": [
+        "FCSSWSixCertGroup0",
+        "FCSSWSixCertGroup1",
+        "FCSSWSixCertGroup2",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSixCertGroup0"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSixCertGroup1"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSixCertGroup2"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWSixCertGroup0.lean",
+      "bytes": 6936,
+      "sha256": "4ba805ed20a6a99d8e69775b2f07ade3873c0a72cdbbdc0e646d35d0e46e2ca3",
+      "imports": [
+        "FCSSWSixChecker",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSixChecker"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWSixCertGroup1.lean",
+      "bytes": 5461,
+      "sha256": "3e07d40e509942f1f63becf0de88bb9a6d3e1ddd4f975f7a571c57e5cb20d341",
+      "imports": [
+        "FCSSWSixChecker",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSixChecker"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWSixCertGroup2.lean",
+      "bytes": 4875,
+      "sha256": "4ebce837d32eb4a15e945604befee56e1d095b5a859bd02fc597fb885d3bf1ba",
+      "imports": [
+        "FCSSWSixChecker",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSixChecker"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWSixChecker.lean",
+      "bytes": 6723,
+      "sha256": "7749941f75a520b433c5d1c0c3cea1595a11947df12eb3d7486fcf9b7512a4e8",
+      "imports": [
+        "FCSSWFiveGraph",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWFiveGraph"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWSixGraph.lean",
+      "bytes": 8245,
+      "sha256": "53be0fe33259c2e88b52e093875a76be3912c59ecf3baaf58ca21c334383a9ec",
+      "imports": [
+        "FCSSWSixNormalize",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSixNormalize"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWSixNormCore.lean",
+      "bytes": 2610,
+      "sha256": "c3f5f7a7426bbcd2f017c94ea051313b2e4d0af30fa66b66b4e26dbfb67c84e5",
+      "imports": [
+        "FCSSWSixCatalog",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSixCatalog"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWSixNormGroup0.lean",
+      "bytes": 1668,
+      "sha256": "11001034d27641245f6877ab90e582aa5f71ab3f567b9cb5ae172dbe06a65a97",
+      "imports": [
+        "FCSSWSixNormCore",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSixNormCore"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWSixNormGroup1.lean",
+      "bytes": 1671,
+      "sha256": "3c15fa0cbc014ee8706f1d41b46c61ff3f93c8473a094b247e2e812842a827c4",
+      "imports": [
+        "FCSSWSixNormCore",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSixNormCore"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWSixNormalize.lean",
+      "bytes": 2899,
+      "sha256": "44b56ff6acbce9a12ea651159589c21fa515c0d01202a71360defe822d39ae5d",
+      "imports": [
+        "FCSSWSixNormGroup0",
+        "FCSSWSixNormGroup1",
+        "Init"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSixNormGroup0"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "FCSSWSixNormGroup1"
+        }
+      ],
+      "stage": "six-cycle and seven-cycle active prerequisite migration"
+    },
+    {
+      "file": "FCSSWStrictCycle.lean",
+      "bytes": 6705,
+      "sha256": "adf968aa5824ad03afe02dd97bcf853a0c7f100912747d9dc89f3dc42c1d687b",
+      "imports": [
+        "Init",
+        "Mathlib.Combinatorics.Digraph.Basic",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Logic.Relation"
+      ],
+      "native_imports": [
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": true,
+          "module": "Init"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Mathlib.Combinatorics.Digraph.Basic"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Mathlib.Logic.Relation"
+        },
+        {
+          "importAll": false,
+          "isExported": true,
+          "isMeta": false,
+          "module": "Mathlib.Data.Fintype.Card"
+        }
+      ],
+      "stage": "small strict cycles (4.38 requalification)"
+    }
+  ],
+  "native_external_imports": [
+    "Init",
+    "Init.Data.Vector.OfFn",
+    "Mathlib.Combinatorics.Digraph.Basic",
+    "Mathlib.Data.Fintype.Card",
+    "Mathlib.Data.Fintype.Pi",
+    "Mathlib.Data.Nat.Find",
+    "Mathlib.Logic.Relation"
+  ],
+  "topological_order": [
+    "FCSSWFiveChecks.lean",
+    "FCSSWStrictCycle.lean",
+    "FCSSWFiveForward.lean",
+    "FCSSWFiveGraph.lean",
+    "FCSSWFiveAudit.lean",
+    "FCSSWSixChecker.lean",
+    "FCSSWSixCertGroup0.lean",
+    "FCSSWSixCertGroup1.lean",
+    "FCSSWSixCertGroup2.lean",
+    "FCSSWSixCatalog.lean",
+    "FCSSWSixNormCore.lean",
+    "FCSSWSixNormGroup0.lean",
+    "FCSSWSixNormGroup1.lean",
+    "FCSSWSixNormalize.lean",
+    "FCSSWSixGraph.lean",
+    "FCSSWSevenSource.lean",
+    "FCSSWSevenInterval.lean",
+    "FCSSWSevenState.lean",
+    "FCSSWSevenArc.lean",
+    "FCSSWSevenCut.lean",
+    "FCSSWSevenInit.lean",
+    "FCSSWSevenTree.lean",
+    "FCSSWSevenStateJoin.lean",
+    "FCSSWSevenTreePilot.lean",
+    "FCSSWSevenWord08Leaf4.lean",
+    "FCSSWSevenWord08Leaf54.lean",
+    "FCSSWSevenWord08Leaf55.lean",
+    "FCSSWSevenNormCore.lean",
+    "FCSSWSevenWord08Join5.lean",
+    "FCSSWSevenMigrationAudit.lean",
+    "FCSSWSevenWord08JoinRoot.lean",
+    "FCSSWSevenWordGroup04.lean",
+    "FCSSWSevenWord08Audit.lean"
+  ],
+  "audited_declarations": [
+    {
+      "declaration": "FCSSWStrictCycle.asymmetric_iff_strict",
+      "axioms": [],
+      "file": "fc-ssw-strict-small-cycles/FCSSWStrictCycle.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWStrictCycle.no_asym_three_cycle",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWStrictCycle.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWStrictCycle.no_asym_four_cycle",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWStrictCycle.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWFiveChecks.mask_normalize",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWFiveChecks.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWFiveChecks.no_mask_1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWFiveChecks.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWFiveChecks.no_mask_3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWFiveChecks.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWFiveChecks.no_mask_5",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWFiveChecks.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWFiveChecks.no_mask_7",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWFiveChecks.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWFiveChecks.no_mask_11",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWFiveChecks.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWFiveChecks.no_mask_15",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWFiveChecks.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWFiveChecks.no_mask_31",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWFiveChecks.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWFiveChecks.forward_five_colours",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWFiveForward.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWStrictCycle.actual_five_checks",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWFiveGraph.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWStrictCycle.strict_five_colour_embedding",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWFiveGraph.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWStrictCycle.asym_five_needs_five_colours",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWFiveGraph.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWStrictCycle.no_asym_five_of_at_most_four",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWFiveGraph.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWStrictCycle.no_asym_five_fin_three",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWFiveGraph.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWFiveAudit.fixture_tournament",
+      "axioms": [
+        "propext"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWFiveAudit.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWFiveAudit.fixture_no_rainbow",
+      "axioms": [
+        "propext"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWFiveAudit.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWFiveAudit.fixture_asym_five",
+      "axioms": [
+        "propext"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWFiveAudit.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWFiveAudit.fixture_no_monosource",
+      "axioms": [
+        "propext"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWFiveAudit.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWFiveAudit.literal_three_colour_local",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWFiveAudit.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSix.no_strict_six_of_at_most_three",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSixGraph.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSix.no_asymmetric_six_of_at_most_three",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSixGraph.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSeven.no_short_strict_cycle",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenSource.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSeven.small_tournament_source",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenSource.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSeven.forward_mono_of_not_prev",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenInterval.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSeven.forced_third_step_two",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenInterval.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.empty_valid",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenState.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.try_reach_actual",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenState.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.try_arc_actual",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenArc.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.interval_cut_contradiction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenCut.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.init_word_actual",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenInit.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.check_tree_sound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenTree.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.word_refuted",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenTree.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.pilot_checked",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenTreePilot.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.checked_child_none_intro",
+      "axioms": [
+        "propext"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenStateJoin.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.checked_child_some_intro",
+      "axioms": [],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenStateJoin.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.arc_join_check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenStateJoin.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.reach_join_check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenStateJoin.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.word_join_check",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenStateJoin.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.digit_encode",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenNormCore.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.norm_group_covers",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenNormCore.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.norm_word_of_digits",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenNormCore.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.literal_migrated_pilot",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenMigrationAudit.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.word08_block4_checked",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenWord08Leaf4.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.word08_block54_checked",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenWord08Leaf54.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.word08_block55_checked",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenWord08Leaf55.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.word08_edge5_4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenWord08Join5.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.word08_edge5_5",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenWord08Join5.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.word08_block5_checked",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenWord08Join5.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.word08_edgeRoot_4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenWord08JoinRoot.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.word08_edgeRoot_5",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenWord08JoinRoot.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.word08_blockRoot_checked",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenWord08JoinRoot.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.word08_init_exact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenWordGroup04.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.word_rep08_checked",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenWordGroup04.lean",
+      "sorry_count": 0
+    },
+    {
+      "declaration": "FCSSWSevenCert.literal_split_word08",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "file": "fc-ssw-strict-small-cycles/FCSSWSevenWord08Audit.lean",
+      "sorry_count": 0
+    }
+  ],
+  "counts": {
+    "positive_modules": 33,
+    "distinct_audit_declarations": 57,
+    "standard_three": 50,
+    "propext_only": 5,
+    "axiom_free": 2,
+    "sorry": 0,
+    "current_pin_checked_representatives": [
+      2,
+      8
+    ],
+    "current_pin_concrete_normalization": 0
+  },
+  "prior_native_verification": {
+    "status": "all three exact source archives independently actually checked and byte-readback verified; no public CI claim",
+    "source_archive_sha256": [
+      "5592ae90e915a264f3f4f70ec0c72852a0f130a665595facfbf991cdff549ff1",
+      "e273ce651631c39ad9c265d6ea7344eaeb13080be180c7ed80ad26d5feb4341f",
+      "c598b64eb98a15219f8b8fb4e1bd264f46f0431c200d66049fb8850e906c6352"
+    ],
+    "receipt_sha256": [
+      "41026f38213c5c97e9dcc64e1ecbfd626cd92d4034d1f2d83990e380ed9ed8d4",
+      "193eeacaac02bb12b2450df229507911df9c3eccddd6aeb074bc7daff6a8678f",
+      "1996f64cd87e6510d0ce8cecbdef625df23055980c2bebf3576dd419ed239f17"
+    ],
+    "positive_modules_by_stage": [
+      5,
+      21,
+      7
+    ],
+    "audit_declarations_by_stage": [
+      22,
+      23,
+      12
+    ],
+    "false_controls_excluded": [
+      3,
+      2,
+      3
+    ]
+  },
+  "original_problem": "https://raw.githubusercontent.com/google-deepmind/formal-conjectures/b6fe7d859c0423d83266ac31f855021101e0bb55/FormalConjectures/Other/SandsSauerWoodrow.lean",
+  "public_ci_status": "pending normal protected source-group replay"
+}

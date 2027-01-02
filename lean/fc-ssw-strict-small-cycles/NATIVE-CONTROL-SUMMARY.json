@@ -1,0 +1,46 @@
+{
+  "status": "Sanitized historical native evidence, not a new run",
+  "stages": [
+    {
+      "stage": 1,
+      "source_name": "FCSSWFiveWrong.lean",
+      "source_sha256": "6fd5a6baf0c6b391aa685b65c98e0ade35cfc3858a0c55a15ffc3845dded5b3c",
+      "log_sha256": "47aa1fd7b37c2d5c1434cb90959ba7c5068482828272bbd5e8145f0ea052e26a",
+      "return_code": 1,
+      "object_exists": false,
+      "false_propositions": [
+        "colour 0 1=0",
+        "ReachSet 1 1 0",
+        "Back2 (maskOf 0) 0 1"
+      ],
+      "actual_diagnostic": "decide proved the proposition is false"
+    },
+    {
+      "stage": 2,
+      "source_name": "FCSSWSevenMigrationWrong.lean",
+      "source_sha256": "4a73dce5aa6325013e77360805a836f163030bbc039d41badaae422828848d69",
+      "log_sha256": "bd1d191f3d1e72fd3ba9b3199302291cda1d60767ef4d9e8e4f0d3ee76348db4",
+      "return_code": 1,
+      "object_exists": false,
+      "false_propositions": [
+        "initWord (repWord 2)=none",
+        "checkWord (repWord 2) .dead=true"
+      ],
+      "actual_diagnostic": "decide proved the proposition is false"
+    },
+    {
+      "stage": 3,
+      "source_name": "FCSSWSevenWord08Wrong.lean",
+      "source_sha256": "ff492446c734ae6577ee14ef9e5b0e1545e5587340cc6a56a266b3e38a604d56",
+      "log_sha256": "c28d930a20ca2004eea7ab29f499aafcb3aba87497177ecbb0be137c285495de",
+      "return_code": 1,
+      "object_exists": false,
+      "false_propositions": [
+        "tryArc word08State5 4 0 1=some word08State55",
+        "tryArc word08StateRoot 5 0 1=some word08State5",
+        "checkWord (repWord 8) .dead=true"
+      ],
+      "actual_diagnostic": "decide proved the proposition is false"
+    }
+  ]
+}

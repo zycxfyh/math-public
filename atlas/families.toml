@@ -401,6 +401,15 @@ limit_zh = "仅在所述条件与证明范围内成立；不宣称原题全部�
 lead = "FCDeVos.refute_original_question"
 sources = ["https://www.openproblemgarden.org/op/monochromatic_reachability_vs_rainbow_triangles"]
 
+[fc-ssw-strict-small-cycles]
+zh = "Sands–Sauer–Woodrow 三色竞赛图的短严格环与七点词"
+summary = "No strict asymmetric reachability three- or four-cycle with any colours; a strict five-cycle requires five distinct forward step-two diagonal colours, attained by a five-colour witness; no strict six-cycle with at most three colours in arbitrary ambient tournaments. Every nonempty finite tournament on at most six vertices with three colours and no rainbow directed triangle has a monochromatic source."
+summary_zh = "任意颜色时不存在严格非对称可达三、四环；严格五环须有五种不同的正向跨二步对角边颜色，且有实际五色见证；至多三色时，任意环境竞赛图中不存在严格六环。非空至多六点的三色无彩虹有向三角形竞赛图必有单色源。"
+limit = "For the complete seven-vertex tournament only the exact labelled cycle words 0000011 and 0000121 are refuted. The normalization interface remains conditional; no concrete coverage, full seven-cycle exclusion or general SSW conjecture. The prior asymmetric-closure three-cycle observation is credited; historical ABI migration is not new mathematics, no priority claim. This is the first question, distinct from DeVos's second arbitrary-colour question."
+limit_zh = "七点竞赛图仅实际排除两个精确标号环颜色词 0000011 与 0000121；归一化接口仍有条件，未完成具体覆盖、全部七环排除或一般 SSW 猜想。先行非对称闭包三环观察已归因，历史 ABI 迁移不计新数学，不主张首创。此为三色首问，区别于 DeVos 任意颜色第二问。"
+lead = "FCSSWSeven.small_tournament_source"
+sources = ["SandsSauerWoodrow.lean", "NucTrayMono.pdf"]
+
 [opl168-ideal-width-integer-certificates]
 zh = "理想宽度树绘图的有限算术证书"
 summary = "For supplied finite parent/order relations and fixed integer x in a positive width interval, a rational ideal geometry exists iff a bounded integer-height grid exists, with factorial bound n! max(1,W−1)^(n−1); exact six geometric constraints and finite decidable verification. Earlier algebraic, width-two rank and all closed intersection scopes retained."

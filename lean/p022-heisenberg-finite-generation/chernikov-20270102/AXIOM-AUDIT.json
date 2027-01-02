@@ -1,0 +1,52 @@
+{
+  "P022.periodic_radicable_central": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P022.finite_commutatorSet_of_central_quotient": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P022.periodic_radicable_not_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P022.not_ultraproduct_fg_or_periodic_radicable": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P022.not_ultraproduct_periodic_radicable": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P022.cyclic3Presentation": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P022.cyclic3_literal_class_two": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P022.cyclic3_presentation_no_witness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P022.cyclic3_top_not_radicable": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "P022.literal_periodic_fresh": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

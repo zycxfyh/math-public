@@ -746,6 +746,15 @@ sources:
 - {"title":"Residual structure and growing inversion-monotonicity regions for 1324-avoiding permutations","authors":["Lingsen Meng"],"id":"https://arxiv.org/abs/2609.06717v2","location":"Prior low-frontier and growing-region inversion monotonicity; no priority or novelty claim.","relationship":"background","author_endorsement":"not-contacted"}
 - {"title":"Systems of higher homotopies and Koszul homomorphisms","authors":["Dorian Kalir","Kory Pollicove","Ryan Watson"],"id":"https://arxiv.org/html/2612.39843v1#S5.SS3.Thmtheorem9","location":"Definitions 5.1.1–3 and Question 5.3.9. Concrete rational Taylor quotient with explicit Koszul derived-fibre witness and exclusion of the weaker global strict-presentation necessary conditions. No generic higher-A-infinity formalization.","relationship":"adapts","author_endorsement":"not-contacted"}
 - {"title":"Koszul homomorphisms and universal resolutions in local algebra","authors":["Benjamin Briggs","James C. Cameron","Janina C. Letz","Josh Pollitz"],"id":"https://doi.org/10.1017/fms.2025.21","location":"Proposition 3.22, Theorem 7.1 and Definition 7.3. Dominant monomial quotients, Taylor products and presentation conditions.","relationship":"background","author_endorsement":"not-contacted"}
+- title: On Chernikov-by-nilpotent groups
+  authors:
+  - Martina Capasso
+  - Liliana Lancellotti
+  - Pavel Shumyatsky
+  id: https://link.springer.com/article/10.1007/s12215-026-01402-0
+  location: Introduction, structural definition of Chernikov groups; Lemma 2, prior centrality in periodic nilpotent groups.
+  relationship: background
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -20674,6 +20683,16 @@ status:
   - {"declaration":"ConnectedSix.raw_k4_no_partition","file":"p070-inflation-iff-438/ConnectedSixRawExtractionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
   - {"declaration":"ConnectedSix.raw_k2_no_partition","file":"p070-inflation-iff-438/ConnectedSixRawExtractionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
   - {"declaration":"ConnectedSix.orientation_partition_iff","file":"p070-inflation-iff-438/ConnectedSixRawExtractionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.periodic_radicable_central","file":"p022-heisenberg-finite-generation/P022Chernikov.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.finite_commutatorSet_of_central_quotient","file":"p022-heisenberg-finite-generation/P022Chernikov.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.periodic_radicable_not_witness","file":"p022-heisenberg-finite-generation/P022Chernikov.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.not_ultraproduct_fg_or_periodic_radicable","file":"p022-heisenberg-finite-generation/P022Chernikov.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.not_ultraproduct_periodic_radicable","file":"p022-heisenberg-finite-generation/P022Chernikov.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.cyclic3Presentation","file":"p022-heisenberg-finite-generation/P022ChernikovAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.cyclic3_literal_class_two","file":"p022-heisenberg-finite-generation/P022ChernikovAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.cyclic3_presentation_no_witness","file":"p022-heisenberg-finite-generation/P022ChernikovAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.cyclic3_top_not_radicable","file":"p022-heisenberg-finite-generation/P022ChernikovAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.literal_periodic_fresh","file":"p022-heisenberg-finite-generation/P022ChernikovAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

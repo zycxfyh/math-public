@@ -1,0 +1,6 @@
+P022.not_ultraproduct_fg_or_periodic_radicable.{u_1, u_2} {ι : Type u_1} (M : ι → Type u_2) [(i : ι) → Group (M i)]
+  (hM : ∀ (i : ι), IsMulFG (M i) ∨ Nonempty (P022.PeriodicRadicableFiniteQuotient (M i))) (U : Ultrafilter ι) :
+  ¬P022.groupLanguage.ElementarilyEquivalent (P022.Heisenberg ℚ) ((↑U).Product M)
+P022.not_ultraproduct_periodic_radicable.{u_1, u_2} {ι : Type u_1} (M : ι → Type u_2) [(i : ι) → Group (M i)]
+  (hM : ∀ (i : ι), Nonempty (P022.PeriodicRadicableFiniteQuotient (M i))) (U : Ultrafilter ι) :
+  ¬P022.groupLanguage.ElementarilyEquivalent (P022.Heisenberg ℚ) ((↑U).Product M)

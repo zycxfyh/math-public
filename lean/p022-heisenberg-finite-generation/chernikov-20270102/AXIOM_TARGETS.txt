@@ -1,0 +1,10 @@
+P022.periodic_radicable_central
+P022.finite_commutatorSet_of_central_quotient
+P022.periodic_radicable_not_witness
+P022.not_ultraproduct_fg_or_periodic_radicable
+P022.not_ultraproduct_periodic_radicable
+P022.cyclic3Presentation
+P022.cyclic3_literal_class_two
+P022.cyclic3_presentation_no_witness
+P022.cyclic3_top_not_radicable
+P022.literal_periodic_fresh

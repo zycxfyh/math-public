@@ -287,6 +287,7 @@ sources:
   location: "Section 1 literal P-free definition; Section 4 Open Problem 4.1; independently verified general semantic theorem with paper bridge to ordinary forms without integers."
   relationship: other
   note: "Uses the literal P-free definition. The connection to the original game library is a mathematical argument."
+  author_endorsement: not-contacted
 - title: "On sums of P-free forms under misère play"
   authors:
   - Alfie Davies
@@ -295,7 +296,6 @@ sources:
   id: https://arxiv.org/abs/2506.05257v1
   location: "Section 5: the only strict P-free dicot is zero; the P-free subgroup of a universe is trivial iff 1 is absent. The present independent generic Lean formalization uses explicit ordinary-form predicates and comparison reduction."
   relationship: background
-  author_endorsement: not-contacted
   author_endorsement: not-contacted
 - title: "The maximum oriented diameter of bridgeless cubic graphs"
   authors:

@@ -1,0 +1,15 @@
+P022.finite_minimax_of_scalar
+P022.finite_center_of_scalar_minimax
+P022.minimax_scalar_no_witness
+P022.centerF_realize
+P022.productF_realize
+P022.scalarSentence_realize
+P022.Heisenberg.central_mem_center
+P022.Heisenberg.center_mem_central
+P022.Heisenberg.std_product
+P022.Heisenberg.standard_scalar_axioms
+P022.rational_scalarSentence
+P022.not_ultraproduct_minimax_center
+P022.rational_center_infinite
+P022.rational_center_no_minimax_presentation
+P022.cyclic3_nontrivial_unit_order

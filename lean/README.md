@@ -23,8 +23,8 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 
 | Group relative to `lean/` | Lean | Research notes |
 | --- | --- | --- |
-| [`p022-heisenberg-finite-generation`](p022-heisenberg-finite-generation/) | 4.38.0-rc2 | [Heisenberg rational group finite, finitely generated and Chernikov ultraproduct obstructions](../lean/p022-heisenberg-finite-ultraproduct/README.md) |
-| [`p022-heisenberg-finite-ultraproduct`](p022-heisenberg-finite-ultraproduct/) | 4.35.0 | [Heisenberg rational group finite, finitely generated and Chernikov ultraproduct obstructions](../lean/p022-heisenberg-finite-ultraproduct/README.md) |
+| [`p022-heisenberg-finite-generation`](p022-heisenberg-finite-generation/) | 4.38.0-rc2 | [Heisenberg rational group finite, finitely generated, Chernikov and minimax-center ultraproduct obstructions](../lean/p022-heisenberg-finite-ultraproduct/README.md) |
+| [`p022-heisenberg-finite-ultraproduct`](p022-heisenberg-finite-ultraproduct/) | 4.35.0 | [Heisenberg rational group finite, finitely generated, Chernikov and minimax-center ultraproduct obstructions](../lean/p022-heisenberg-finite-ultraproduct/README.md) |
 | [`erdos934-abelian`](erdos934-abelian/) | 4.35.0 | [Abelian Cayley extrema for Erdős #934](../preprints/erdos934-abelian/README.md) |
 | [`lovasz-deletion-matchings`](lovasz-deletion-matchings/) | 4.35.0 | [Vertex-deletion perfect matchings](../preprints/lovasz-deletion-matchings/README.md) |
 | [`wang-wu-ore-trees`](wang-wu-ore-trees/) | 4.37.0-rc1 | [Prescribed odd-degree spanning trees](../preprints/wang-wu-ore-trees/README.md) |
@@ -103,11 +103,11 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 
 ## Source-only projects
 
-### [Heisenberg rational group finite, finitely generated and Chernikov ultraproduct obstructions](../lean/p022-heisenberg-finite-ultraproduct/README.md)
+### [Heisenberg rational group finite, finitely generated, Chernikov and minimax-center ultraproduct obstructions](../lean/p022-heisenberg-finite-ultraproduct/README.md)
 
-Specific progress on Q6.1: H(Q) is not elementarily equivalent to an ultraproduct of finite groups, finitely generated groups, or arbitrary mixtures of finitely generated groups and groups with a periodic radicable finite-quotient presentation, which includes every Chernikov group. The native presentation is a sufficient condition supplied by every Chernikov group, not a characterization. Class-two and square-root sentences transfer by Łoś to a common large set; the mixed obstruction does not assume all factors are class two. The earlier finite and finitely generated proofs remain unchanged. This excludes the polycyclic and Chernikov branches for H(Q), not a classification of all soluble groups, general H(K), Chernikov groups or soluble minimax groups, or a priority claim. Prior structural definition, Malcev and Alvir et al. are credited.
+Specific progress on Q6.1: H(Q) is not elementarily equivalent to ultraproducts of finite groups, finitely generated groups, arbitrary mixtures of finitely generated and periodic-radicable-finite-quotient factors (including Chernikov groups), or factors with an explicit minimax-center presentation. Every Chernikov group and soluble minimax group supplies the respective native structural data by the cited external structure results (for minimax, subgroup inheritance and original §2.4); no Lean equivalence with a general named class is asserted. The finite scalar-operation, class-two and witness sentences transfer by Łoś in the minimax proof. These results exclude the polycyclic, Chernikov and soluble minimax branches for H(Q), not all H(K), arbitrary mixtures of all three presentations, a classification of all soluble groups, a full Q6.1 solution or priority. The earlier sources and evidence are unchanged. Prior structural definitions, Malcev and Alvir et al. are credited.
 
-[`P022.not_ultraproduct_fg_or_periodic_radicable`](../lean/p022-heisenberg-finite-generation/P022Chernikov.lean#L81)
+[`P022.not_ultraproduct_minimax_center`](../lean/p022-heisenberg-finite-generation/P022MinimaxSentence.lean#L127)
 
 ### [Two-torsion forbidden-sum matching proximity](../lean/p111-forbidden-sum-matching/README.md)
 

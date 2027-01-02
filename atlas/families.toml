@@ -283,14 +283,15 @@ lead = "P060.original_compressed_bound"
 sources = ["2612.40224v1"]
 
 [p022-heisenberg-finite-ultraproduct]
-zh = "有理 Heisenberg 群的有限、有限生成群与 Chernikov 群超积障碍"
-summary = "Specific progress on Q6.1: H(Q) is not elementarily equivalent to an ultraproduct of finite groups, finitely generated groups, or arbitrary mixtures of finitely generated groups and groups with a periodic radicable finite-quotient presentation, which includes every Chernikov group."
-summary_zh = "问题 6.1 的具体推进：有理 Heisenberg 群与有限群的超积、有限生成群的超积、任意混合有限生成群和具有周期可开方有限商结构的群（含所有 Chernikov 群）的超积均不初等等价。"
-limit = "The native presentation is a sufficient condition supplied by every Chernikov group, not a characterization. Class-two and square-root sentences transfer by Łoś to a common large set; the mixed obstruction does not assume all factors are class two. The earlier finite and finitely generated proofs remain unchanged. This excludes the polycyclic and Chernikov branches for H(Q), not a classification of all soluble groups, general H(K), Chernikov groups or soluble minimax groups, or a priority claim. Prior structural definition, Malcev and Alvir et al. are credited."
-limit_zh = "原生结构条件由所有 Chernikov 群满足，但不刻画全部 Chernikov 群；二阶幂零性和平方根语句经 Łoś 定理转移到同一大集，不预设所有因子二阶幂零。历史有限群与有限生成群证明保持不变。仅排除有理 Heisenberg 群的相应多循环与 Chernikov 因子，不是全部可解群、一般 H(K)、Chernikov 群或可解 minimax 群的分类，不主张首创；先前结构定义和 Malcev、Alvir 等解释均予归因。"
-lead = "P022.not_ultraproduct_fg_or_periodic_radicable"
+zh = "有理 Heisenberg 群的有限、有限生成、Chernikov 群及 minimax 中心超积障碍"
+summary = "Specific progress on Q6.1: H(Q) is not elementarily equivalent to ultraproducts of finite groups, finitely generated groups, arbitrary mixtures of finitely generated and periodic-radicable-finite-quotient factors (including Chernikov groups), or factors with an explicit minimax-center presentation."
+summary_zh = "问题 6.1 的具体推进：有理 Heisenberg 群与有限群、有限生成群、任意混合有限生成群和周期可开方有限商群（含所有 Chernikov 群），以及具有显式 minimax 中心呈示的群的超积均不初等等价。"
+limit = "Every Chernikov group and soluble minimax group supplies the respective native structural data by the cited external structure results (for minimax, subgroup inheritance and original §2.4); no Lean equivalence with a general named class is asserted. The finite scalar-operation, class-two and witness sentences transfer by Łoś in the minimax proof. These results exclude the polycyclic, Chernikov and soluble minimax branches for H(Q), not all H(K), arbitrary mixtures of all three presentations, a classification of all soluble groups, a full Q6.1 solution or priority. The earlier sources and evidence are unchanged. Prior structural definitions, Malcev and Alvir et al. are credited."
+limit_zh = "Chernikov 群及可解 minimax 群分别由所引外部结构定理满足对应原生呈示（minimax 用子群继承及原文 §2.4），未将一般命名群类与呈示的蕴涵或等价在 Lean 内形式化。minimax 证明通过 Łoś 转移有限标量操作、二阶幂零及见证语句。仅排除有理 Heisenberg 群的多循环、Chernikov 和可解 minimax 因子分支，不是一般 H(K)、三种呈示的任意混合、全部可解群分类、问题 6.1 全解或首创声明。历史源码与证据不变，先前结构定义及 Malcev、Alvir 等解释均归因。"
+lead = "P022.not_ultraproduct_minimax_center"
 roots = ["p022-heisenberg-finite-ultraproduct", "p022-heisenberg-finite-generation"]
 sources = ["2612.41135v1", "2006.11805v2", "s12215-026-01402-0"]
+
 
 [p105-aou-regularity]
 zh = "标准阿基米德序单位化与 KB 正则性"

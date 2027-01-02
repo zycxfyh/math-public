@@ -1,0 +1,167 @@
+[
+  {
+    "name": "P022.finite_minimax_of_scalar",
+    "defining_module": "P022MinimaxScalar",
+    "source": "P022MinimaxScalar.lean",
+    "line": 24,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "P022.finite_center_of_scalar_minimax",
+    "defining_module": "P022MinimaxScalar",
+    "source": "P022MinimaxScalar.lean",
+    "line": 83,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "P022.minimax_scalar_no_witness",
+    "defining_module": "P022MinimaxScalar",
+    "source": "P022MinimaxScalar.lean",
+    "line": 118,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "P022.centerF_realize",
+    "defining_module": "P022MinimaxSentence",
+    "source": "P022MinimaxSentence.lean",
+    "line": 10,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "P022.productF_realize",
+    "defining_module": "P022MinimaxSentence",
+    "source": "P022MinimaxSentence.lean",
+    "line": 30,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "P022.scalarSentence_realize",
+    "defining_module": "P022MinimaxSentence",
+    "source": "P022MinimaxSentence.lean",
+    "line": 53,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "P022.Heisenberg.central_mem_center",
+    "defining_module": "P022MinimaxSentence",
+    "source": "P022MinimaxSentence.lean",
+    "line": 61,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "P022.Heisenberg.center_mem_central",
+    "defining_module": "P022MinimaxSentence",
+    "source": "P022MinimaxSentence.lean",
+    "line": 68,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "P022.Heisenberg.std_product",
+    "defining_module": "P022MinimaxSentence",
+    "source": "P022MinimaxSentence.lean",
+    "line": 77,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "P022.Heisenberg.standard_scalar_axioms",
+    "defining_module": "P022MinimaxSentence",
+    "source": "P022MinimaxSentence.lean",
+    "line": 83,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "P022.rational_scalarSentence",
+    "defining_module": "P022MinimaxSentence",
+    "source": "P022MinimaxSentence.lean",
+    "line": 123,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "P022.not_ultraproduct_minimax_center",
+    "defining_module": "P022MinimaxSentence",
+    "source": "P022MinimaxSentence.lean",
+    "line": 127,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "P022.rational_center_infinite",
+    "defining_module": "P022MinimaxAudit",
+    "source": "P022MinimaxAudit.lean",
+    "line": 8,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "P022.rational_center_no_minimax_presentation",
+    "defining_module": "P022MinimaxAudit",
+    "source": "P022MinimaxAudit.lean",
+    "line": 14,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "P022.cyclic3_nontrivial_unit_order",
+    "defining_module": "P022MinimaxAudit",
+    "source": "P022MinimaxAudit.lean",
+    "line": 24,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+]

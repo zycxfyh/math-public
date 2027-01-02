@@ -1,0 +1,17 @@
+import P022MinimaxAudit
+
+#check P022.finite_minimax_of_scalar
+#check P022.finite_center_of_scalar_minimax
+#check P022.minimax_scalar_no_witness
+#check P022.centerF_realize
+#check P022.productF_realize
+#check P022.scalarSentence_realize
+#check P022.Heisenberg.central_mem_center
+#check P022.Heisenberg.center_mem_central
+#check P022.Heisenberg.std_product
+#check P022.Heisenberg.standard_scalar_axioms
+#check P022.rational_scalarSentence
+#check P022.not_ultraproduct_minimax_center
+#check P022.rational_center_infinite
+#check P022.rational_center_no_minimax_presentation
+#check P022.cyclic3_nontrivial_unit_order

@@ -42,10 +42,10 @@ sources = ["2612.41321v1", "2025.114689", "2612.37290v1"]
 
 [p073-ulam-n5]
 zh = "五个与六个符号上的 Ulam 反码"
-summary = "At diameter two the largest non-lifted-ball families have 18 permutations on five symbols and 24 on six. Each size has four extremal orbits."
-summary_zh = "直径为 2 时，非提升球型反码在 5、6 个符号上分别最多含 18、24 个排列。两种规模各有 4 个极值轨道。"
-limit = "Only the indicated sizes and diameter are classified. The unrestricted conjecture remains open."
-limit_zh = "分类限于上述规模和直径，一般猜想仍未解决。"
+summary = "Independent finite Lean certification at diameter two outside both lifted-ball types: maxima 18 on five symbols and 24 on six, each with four extremal symbol-relabeling orbits."
+summary_zh = "独立 Lean 验证直径二且排除两种提升球的有限情形：5、6 个符号上的最大规模分别为 18、24，各有四个极值重标轨道。"
+limit = "Jung's earlier computation (DOI 10.5281/zenodo.25737799) reports outside-cylinder 18 at n=5 and the (n−1)²+1 bound for n≥6; Sun, Zhao and Ge give a prior 18-member witness. Our result excludes both lifted-ball types. No general n,d, unrestricted 20/30, or priority claim."
+limit_zh = "Jung 的先前计算（DOI 10.5281/zenodo.25737799）报告排除柱体时 n=5 的界为 18，n≥6 的界为 (n−1)²+1；Sun、Zhao、Ge 已给出 18 元见证。本结果排除两种提升球。未声称一般 n,d、不受限的 20/30 结果或首创。"
 lead = "UlamSix.original_nonlifted_maximum"
 sources = ["2612.40620v1", "2403.02276"]
 
@@ -69,10 +69,10 @@ sources = ["2612.40225v1"]
 
 [p070-connected-six]
 zh = "膨胀二分三正则图的连通边分割"
-summary = "One paper treats connected six-edge partitions. A companion construction gives cubic counterexamples with 153s edges for every s ≥ 537."
-summary_zh = "一篇论文研究每块含 6 条边的连通分割。另一篇对每个 s ≥ 537 构造具有 153s 条边的三正则反例。"
-limit = "537 is a sufficient threshold. Earlier counterexamples and the prior formalization are credited in the notes."
-limit_zh = "537 是充分阈值，未证明最优。研究说明列出了先前的反例与形式化工作。"
+summary = "Published sufficiency for connected six-edge partitions of the specified inflated bipartite cubic skeleton; prior necessity (Lemma 6.2) remains external to the public Lean proof. A separate threshold construction strengthens earlier counterexamples to 153s edges for every s ≥ 537."
+summary_zh = "公开 Lean 证明指定膨胀二分三正则骨架的六边连通分割充分性；必要性由原文引理 6.2 给出，尚未进入这套公开 Lean 证明。独立阈值构造改进先前反例，对每个 s ≥ 537 给出 153s 条边。"
+limit = "537 is a sufficient threshold, not optimality or the first counterexample. The separate two-terminal inflation has two-edge cuts and is not the general 3-edge-connected conjecture. Earlier counterexamples and their formalization are credited."
+limit_zh = "537 是充分阈值，未证明最优或首个反例。独立的二端膨胀具有二边割，不是一般三边连通猜想。先前反例及其形式化均予归因。"
 lead = "ConnectedEdgePartitions.counterexample_537"
 sources = ["2612.40746v1", "/Conjectures/ConnectedEdgePartitions"]
 
@@ -163,10 +163,10 @@ sources = ["2612.40168v1", "locallyFinitePolynomialEndomorphisms.pdf"]
 
 [p036-rank5-squarezero]
 zh = "秩至多为五的单生成列车代数与平方零理想"
-summary = "In the codimension-one square-zero setting, a canonical basis exists over the algebraic closure. A companion paper treats plenary recurrences."
-summary_zh = "在余维为 1 的平方零理想条件下，代数闭包上存在典范基。另一篇论文研究全幂递推。"
-limit = "The canonical basis theorem assumes the stated stability conditions and characteristic other than two or three. Recurrence index and polynomial degree are distinct."
-limit_zh = "典范基定理要求指定的稳定性条件，且特征不为 2、3。递推指标与多项式次数是不同的量。"
+summary = "Restricted original Q5.13 canonical-basis and structural-obstruction results. Separate related plenary recurrence/index and polynomial-coordinate-degree studies address different questions."
+summary_zh = "原题 Q5.13 的受限典范基与结构障碍结果；另外的相关全幂递推指标和坐标多项式次数研究针对不同问题。"
+limit = "The canonical basis theorem assumes the stated stability conditions and characteristic other than two or three; the original unrestricted Q5.13 remains open. Characteristic-three studies lie outside the original characteristic assumption. Recurrence index neither implies geneticity nor equals polynomial-coordinate degree."
+limit_zh = "典范基定理要求指定的稳定性条件，且特征不为 2、3；一般 Q5.13 尚未解决。特征三的研究不在原题范围内；递推指标既不推出遗传性，也不等同于坐标多项式次数。"
 lead = "RankFiveCanonical.original_gonshor_after_algebraicClosure"
 sources = ["2612.40145v1", "2612.40168v1"]
 
@@ -283,8 +283,8 @@ sources = ["2612.40224v1"]
 
 [p022-heisenberg-finite-ultraproduct]
 zh = "有理 Heisenberg 群的有限与有限生成群超积障碍"
-summary = "H(Q) is not elementarily equivalent to an ultraproduct of arbitrary finite groups or of finitely generated groups. The latter is a specific obstruction related to Q6.1."
-summary_zh = "有理 Heisenberg 群与任意有限群的超积、有限生成群的超积均不初等等价；后者是针对问题 6.1 的一个具体障碍。"
+summary = "Specific progress on Q6.1: H(Q) is not elementarily equivalent to an ultraproduct of arbitrary finite groups or of finitely generated groups."
+summary_zh = "问题 6.1 的具体推进：有理 Heisenberg 群与任意有限群的超积、有限生成群的超积均不初等等价。"
 limit = "The historical finite-factor result uses a definable injective but non-surjective square map on restricted rational squares and native Los. The new finitely generated-factor result uses literal class-two and square-surjectivity sentences, finite abelianization and commutator-domain arguments, and native Los. These are exact exclusions for H(Q), not a classification of all soluble groups or finitely generated nilpotent groups of class at most two. No general H(K), Chernikov or soluble minimax classification, or priority claim. Malcev 1960 interpretation and Alvir et al. Lemma2.3 are prior."
 limit_zh = "历史有限群结果保持原样；新增有限生成群障碍使用实际一阶二阶幂零性与平方根满射性语句、有限阿贝尔化与交换子域及 Los 定理。结论只针对有理 Heisenberg 群，不是全部可解群或二阶以内有限生成幂零群的分类，不推出一般 H(K)、Chernikov 群或可解 minimax 群的分类，不主张首创。"
 lead = "P022.not_ultraproduct_finitely_generated"
@@ -302,8 +302,8 @@ sources = ["2612.38015v1", "2204.13688v2", "2409.19768v1"]
 
 [p113-indexed-subword-spectra]
 zh = "索引子词谱与原始项对称性"
-summary = "Exact binary indexed-subword low-order length spectra and divisibility, ternary support parity, and effective original constant-free term arity/modulus symmetry results including the exact order-two spectrum."
-summary_zh = "精确二值低阶索引子词长度谱与整除、三值支撑奇偶性，以及原始无常量项的阶数、元数和模数对称结果。"
+summary = "Substantive source-facing appendix term-symmetry progress: exact binary indexed-subword low-order length spectra and divisibility, ternary support parity, and original constant-free term arity/modulus symmetry including the exact order-two spectrum."
+summary_zh = "原题附录项对称子问题的实质推进：精确二值低阶索引子词长度谱与整除、三值支撑奇偶性，以及原始无常量项精确二阶元数与模数对称结果。"
 limit = "Third order fails for even arity at least eight and all arity at least fourteen for height at least three; arity seven middle projection succeeds for modulus at least 36. No odd9/11/13 or full CSP Question1/general order spectrum."
 limit_zh = "高度至少三时三阶对称在偶数元数至少八及全部至少十四时失败；元数七中间投影在模数至少36时可行。不声称奇数9/11/13、完整阶谱或CSP原问题一。"
 lead = "P113Ternary.original_global_order_two_exact"
@@ -311,10 +311,10 @@ sources = ["2612.39321v2"]
 
 [p045-conditional-honeycomb-factors]
 zh = "条件离散蜂窝因子"
-summary = "Explicit finite scalar honeycomb bounds beyond the original radical factor, sharp abstract conditional factors and numerical mean-rate accounting."
-summary_zh = "明确有限标量蜂窝不等式改进、抽象条件锐界和数值均值速率。"
-limit = "Finite side and area input assumptions; abstract sharp examples are not geometry, and no tiling, topology or real-limit theorem is claimed."
-limit_zh = "前提是有限边数和面积输入；抽象锐界不等于几何实现，未证整体铺砌、拓扑或极限定理。"
+summary = "Conditional auxiliary finite scalar refinement of the original radical factor, sharp for the abstract numerical hypotheses only."
+summary_zh = "原文根式因子的条件有限标量辅助改进，仅在抽象数值假设下为锐界。"
+limit = "Finite side-count and area input assumptions; abstract sharp examples are not geometric realizations. No established implication to the original tiling, topology or real-limit theorem."
+limit_zh = "以前提有限边数与面积输入为条件；抽象锐界不等于几何实现。未建立到原题铺砌、拓扑或实数极限定理的蕴涵。"
 lead = "P045.finite_factor0"
 sources = ["2612.40015v1"]
 
@@ -448,7 +448,7 @@ sources = ["https://mathoverflow.net/questions/508648/maximal-sets-of-strings-wi
 [pc691-finite-outer-billiard-repeat]
 zh = "有限支持重复与风筝外台球轨迹"
 summary = "Finite fixed supported word repetition endpoint equivalences and nonstrict mass bound, including exact kite repetition for all real 0<A<1."
-summary_zh = "有限支持重复与风筝外台球轨迹：精确证明范围。"
+summary_zh = "有限固定支持词重复的端点等价与非严格质量界，包括所有实数 0<A<1 的精确风筝重复结果。"
 limit = "This finite local itinerary verification does not imply the original fixed m≥4, Lebesgue-almost-everywhere single-orbit unboundedness assertion for strictly convex polygons; known irrational kite results credited."
 limit_zh = "此有限局部轨迹验证不蕴涵原问题固定 m≥4 的严格凸多边形中，Lebesgue 几乎处处存在单条轨道任意远离的结论；已知无理风筝结果保留归因。"
 lead = "PC691.kite_repetition_exact"

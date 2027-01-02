@@ -1,5 +1,7 @@
 # A sharp degree bound for nonnegative quadratic plenary maps
 
+> **Related Section 5 recurrence studies.** The separate [P036 plenary-recurrence dossier](../../lean/p036-rank5-squarezero/q0-native-435/README.md) and [companion manuscript](../p036-rank5-squarezero/recurrence/v0.2/paper.pdf) study conditional recurrence indices; they are not additional resolutions of Question 9.3 and are not counted again in this family.
+
 Consider the weight-one squaring map in a finite-dimensional rational
 baric algebra with a weight-one idempotent. In a fixed basis of its
 weight-zero space, assume each coordinate is a nonempty sum of linear

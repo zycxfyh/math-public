@@ -30,6 +30,7 @@ DISCIPLINES = {
 TAGS = {
     "progress/refinement": "推进与改进",
     "exact characterization": "精确刻画",
+    "auxiliary formalization": "辅助形式化",
     "reproof": "另一种证明",
     "certified computation": "可核验计算",
     "answer/refutation": "回答与反驳",

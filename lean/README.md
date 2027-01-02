@@ -104,7 +104,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 
 ### [Heisenberg rational group finite and finitely generated ultraproduct obstructions](../lean/p022-heisenberg-finite-ultraproduct/README.md)
 
-H(Q) is not elementarily equivalent to an ultraproduct of arbitrary finite groups or of finitely generated groups. The latter is a specific obstruction related to Q6.1. The historical finite-factor result uses a definable injective but non-surjective square map on restricted rational squares and native Los. The new finitely generated-factor result uses literal class-two and square-surjectivity sentences, finite abelianization and commutator-domain arguments, and native Los. These are exact exclusions for H(Q), not a classification of all soluble groups or finitely generated nilpotent groups of class at most two. No general H(K), Chernikov or soluble minimax classification, or priority claim. Malcev 1960 interpretation and Alvir et al. Lemma2.3 are prior.
+Specific progress on Q6.1: H(Q) is not elementarily equivalent to an ultraproduct of arbitrary finite groups or of finitely generated groups. The historical finite-factor result uses a definable injective but non-surjective square map on restricted rational squares and native Los. The new finitely generated-factor result uses literal class-two and square-surjectivity sentences, finite abelianization and commutator-domain arguments, and native Los. These are exact exclusions for H(Q), not a classification of all soluble groups or finitely generated nilpotent groups of class at most two. No general H(K), Chernikov or soluble minimax classification, or priority claim. Malcev 1960 interpretation and Alvir et al. Lemma2.3 are prior.
 
 [`P022.not_ultraproduct_finitely_generated`](../lean/p022-heisenberg-finite-generation/P022FGTerminal.lean#L18)
 
@@ -290,7 +290,7 @@ Explicit standard AOU gauge; for the stated Banach lattice structure KB iff sequ
 
 ### [Conditional discrete honeycomb factors](../lean/p045-conditional-honeycomb-factors/README.md)
 
-Explicit finite scalar honeycomb bounds beyond the original radical factor, sharp abstract conditional factors and numerical mean-rate accounting. Finite side and area input assumptions; abstract sharp examples are not geometry, and no tiling, topology or real-limit theorem is claimed.
+Conditional auxiliary finite scalar refinement of the original radical factor, sharp for the abstract numerical hypotheses only. Finite side-count and area input assumptions; abstract sharp examples are not geometric realizations. No established implication to the original tiling, topology or real-limit theorem.
 
 [`P045.finite_factor0`](../lean/p045-conditional-honeycomb-factors/P045FiniteFactor.lean#L153)
 
@@ -302,7 +302,7 @@ Exact finite one-step critical four-state Potts Hamming obstruction for an expli
 
 ### [Indexed subword spectra and original term symmetry](../lean/p113-indexed-subword-spectra/README.md)
 
-Exact binary indexed-subword low-order length spectra and divisibility, ternary support parity, and effective original constant-free term arity/modulus symmetry results including the exact order-two spectrum. Third order fails for even arity at least eight and all arity at least fourteen for height at least three; arity seven middle projection succeeds for modulus at least 36. No odd9/11/13 or full CSP Question1/general order spectrum.
+Substantive source-facing appendix term-symmetry progress: exact binary indexed-subword low-order length spectra and divisibility, ternary support parity, and original constant-free term arity/modulus symmetry including the exact order-two spectrum. Third order fails for even arity at least eight and all arity at least fourteen for height at least three; arity seven middle projection succeeds for modulus at least 36. No odd9/11/13 or full CSP Question1/general order spectrum.
 
 [`P113Ternary.original_global_order_two_exact`](../lean/p113-indexed-subword-spectra/P113GlobalTwoExact.lean#L93)
 

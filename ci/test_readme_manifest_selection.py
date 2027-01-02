@@ -223,10 +223,12 @@ class ManifestReadmeTests(unittest.TestCase):
         self.change()
         self.finish(("alpha",))
 
-    def test_second_active_manifest_does_not_qualify(self):
+    def test_unchanged_source_only_second_manifest_qualifies(self):
+        # The second manifest covers only the source; the complete root
+        # manifest also covers its unchanged bytes. No second doc hash changes.
         self.start(extra="second-manifest")
         self.change()
-        self.finish(("alpha",))
+        self.finish()
 
     def test_changed_source_without_updated_checksum_fails_before_selection(self):
         self.start()

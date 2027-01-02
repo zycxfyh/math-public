@@ -435,7 +435,7 @@ def qualified_readme_checksum_pair(base, readme, manifest, inventory):
     return not any(value.casefold() in receipt for value in bindings)
 
 
-def qualify_existing_readmes(groups, statuses, base, inventory):
+def _qualify_flat_readmes(groups, statuses, base, inventory):
     """Existing regular owner README changes, including exact checksum updates.
 
     The plan still validates the complete catalogue, source manifests and
@@ -484,6 +484,257 @@ def qualify_existing_readmes(groups, statuses, base, inventory):
         return docs | manifests
     except (OSError, ValueError, TypeError, KeyError, UnicodeError, subprocess.SubprocessError):
         return set()
+
+
+def qualify_document_projections(groups, statuses, base, inventory):
+    """Broader doc-only projection: sources and historical evidence stay immutable.
+
+    Historical links identify existing Git ancestry, not new proof authority.
+    Unknown or ambiguous bindings retain ordinary replay classification.
+    """
+    from hashlib import sha256
+    from functools import lru_cache
+    import posixpath
+    def need(ok):
+        if not ok: raise ValueError("Unqualified document projection")
+    def digest(raw): return sha256(raw).hexdigest()
+    def hexsha(raw,n): return isinstance(raw,str) and re.fullmatch(f"[0-9a-f]{{{n}}}",raw) is not None
+    def git(*args): return subprocess.check_output(["git",*args],cwd=inventory.ROOT)
+    @lru_cache(None)
+    def roster(rev):
+        records=git("ls-tree","-r","-z",rev,"--","lean/").split(b"\0")
+        need(records[-1]==b"")
+        out={}
+        for rec in records[:-1]:
+            hdr,path=rec.split(b"\t"); path=path.decode()
+            need(safe_path(path) and path not in out)
+            out[path]=tuple(hdr.decode().split())
+        return out
+    @lru_cache(None)
+    def data(oid): return git("cat-file","blob",oid)
+    def read(tree,path):
+        mode,kind,oid=tree[path];need(mode in {"100644","100755"} and kind=="blob")
+        return data(oid)
+    def owner(path): return inventory.tree(inventory.ROOT/path)
+    def entries(raw):
+        out={}
+        for line in raw.splitlines(keepends=True):
+            m=re.fullmatch(rb"([0-9a-f]{64})  ([^\r\n]+)\n",line)
+            need(m is not None)
+            name=m[2].decode();need(safe_path(name) and name not in out)
+            out[name]=m[1].decode()
+        need(bool(out))
+        return out
+    def join(directory,rel):
+        need(safe_path(rel));return str(PurePosixPath(directory)/rel)
+    def strict_object(raw):
+        def unique(pairs):
+            out={}
+            for k,v in pairs:
+                need(k not in out);out[k]=v
+            return out
+        def invalid(_): raise ValueError("Invalid JSON constant")
+        value=json.loads(raw,object_pairs_hook=unique,parse_constant=invalid)
+        need(isinstance(value,(dict,list)));return value
+    try:
+        changes={p:s for s,p in statuses}
+        need(bool(changes) and len(changes)==len(statuses) and all(s=="M" and safe_path(p) for p,s in changes.items()))
+        actual=git("diff","--name-status","-z","--no-renames",base,"HEAD").decode().split("\0")
+        need(actual[-1]=="" and len(actual[:-1])==2*len(statuses) and list(zip(actual[0:-1:2],actual[1:-1:2]))==statuses)
+        need(exact_changed_head_paths(statuses,groups,inventory)==set(changes))
+        docset={p for p in changes if p.startswith("lean/") and p!=GUIDE and PurePosixPath(p).name=="README.md"}
+        manifests=set(changes)-docset-NAV-{GUIDE}
+        need(bool(docset) and bool(manifests))
+        selected={owner(p) for p in docset}
+        need(all(o in groups and p==f"lean/{o}/README.md" for p in docset for o in (owner(p),)))
+        need(all(p.startswith("lean/") and inventory.is_manifest(PurePosixPath(p).name) and owner(p) in selected for p in manifests))
+        old,new=roster(base),roster("HEAD")
+        need(set(old)==set(new) and {p for p in old if old[p]!=new[p]}==docset|manifests|({GUIDE}&set(changes)))
+        need(all(old[p][:2]==new[p][:2]==("100644","blob") for p in docset|manifests))
+        # Full old coverage of every selected owner, including ancillary evidence.
+        # Multiple manifests can partition an owner, but cannot omit any blob.
+        covered={o:set() for o in selected}
+        owner_paths={o:{p for p in old if p.startswith(f"lean/{o}/") and owner(p)==o} for o in selected}
+        for o,paths in owner_paths.items():
+            need(all(old[p][:2]==new[p][:2]==("100644","blob") for p in paths))
+            active={p for p in paths if inventory.is_manifest(PurePosixPath(p).name)}
+            for manifest in active:
+                directory=str(PurePosixPath(manifest).parent)
+                for rel,h in entries(read(old,manifest)).items():
+                    q=join(directory,rel)
+                    need(q in paths and digest(read(old,q))==h)
+                    covered[o].add(q)
+            need(paths-active<=covered[o])
+        # Discover every active checksum reference, even outside selected owners.
+        refs={p:set() for p in docset}
+        for manifest in old:
+            if not inventory.is_manifest(PurePosixPath(manifest).name):continue
+            raw=read(old,manifest);directory=str(PurePosixPath(manifest).parent)
+            for line in raw.decode("utf-8-sig").splitlines():
+                if not line.strip():continue
+                h,name=line.split(maxsplit=1);rel=name.lstrip("*")
+                target=posixpath.normpath(posixpath.join(directory,rel))
+                if target in docset:
+                    need(name==rel and safe_path(rel) and owner(manifest)==owner(target))
+                    refs[target].add(manifest)
+        need(set().union(*refs.values())==manifests)
+        for manifest in manifests:
+            directory=str(PurePosixPath(manifest).parent);raw=read(old,manifest);expected=raw
+            oldentries=entries(raw)
+            for rel,h in oldentries.items():
+                p=join(directory,rel)
+                need(p in old and owner(p)==owner(manifest) and digest(read(old,p))==h)
+                if p in docset:
+                    expected=expected.replace((h+"  "+rel+"\n").encode(),(digest(read(new,p))+"  "+rel+"\n").encode(),1)
+            need(expected!=raw and read(new,manifest)==expected)
+        # Exact approved-history discovery; a new README URL alone is not evidence.
+        history=None
+        def origin_for(o,receipt,manifest):
+            nonlocal history
+            note=read(new,f"lean/{o}/README.md").decode()
+            url=r"https://github\.com/zycxfyh/math-public/blob/([0-9a-f]{40})/"
+            found=set(re.findall(url+re.escape(receipt)+r"(?=\))",note))
+            found&=set(re.findall(url+re.escape(manifest)+r"(?=\))",note))
+            need(len(found)==1);origin=next(iter(found))
+            if history is None:history=set(git("rev-list","--first-parent",base).decode().splitlines())
+            if origin not in history and os.environ.get("GITHUB_ACTIONS")=="true" and git("rev-parse","--is-shallow-repository").strip()==b"true":
+                # Read only public history of the actual immutable base, bounded.
+                remote=git("config","--get","remote.origin.url").decode().strip()
+                need(remote in {"https://github.com/zycxfyh/math-public.git","https://github.com/zycxfyh/math-public"})
+                # Named remote also records the promisor for on-demand historical blobs.
+                subprocess.run(["git","fetch","--no-tags","--filter=blob:none","--depth=128",
+                                "origin",base],cwd=inventory.ROOT,
+                               check=True,timeout=120,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
+                history=set(git("rev-list","--first-parent",base).decode().splitlines())
+            need(origin in history)
+            hdr=git("cat-file","commit",origin).split(b"\n\n",1)[0]
+            parents=[line.split(b" ",1)[1].decode() for line in hdr.splitlines() if line.startswith(b"parent ")]
+            need(len(parents)==2 and parents[0] in history)
+            tree=roster(origin)
+            need(tree[receipt]==old[receipt] and roster(parents[0]).get(receipt)!=old[receipt])
+            return tree,note
+        def historical_manifest(o,receipt,manifest):
+            tree,note=origin_for(o,receipt,manifest);directory=str(PurePosixPath(manifest).parent)
+            current=entries(read(old,manifest))
+            for rel,h in entries(read(tree,manifest)).items():
+                p=join(directory,rel)
+                need(p in tree and owner(p)==o and digest(read(tree,p))==h)
+                if p not in docset:need(old.get(p)==tree[p] and current.get(rel)==h)
+            need(f"lean/{o}/README.md" in tree)
+            return tree,note
+        def archived_mapping(o,mapping,migrations=None):
+            need(isinstance(mapping,dict) and bool(mapping) and len(set(mapping.values()))==len(mapping))
+            migrations={} if migrations is None else migrations
+            need(isinstance(migrations,dict))
+            inherited={}
+            for record in migrations.values():
+                need(isinstance(record,dict) and set(record)=={"file","published_source_sha256","windows_native_source_sha256",
+                     "deferred_old_inline_axioms","transform","equal_lean_object_sha256"})
+                rel=record["file"]
+                need(safe_path(rel) and rel.endswith(".lean") and rel not in inherited and rel not in mapping)
+                need(all(hexsha(record[k],64) for k in ("published_source_sha256","windows_native_source_sha256","equal_lean_object_sha256")))
+                inherited[rel]=record
+            need(set(mapping.values()).isdisjoint(inherited))
+            root=f"lean/{o}"
+            for src,dst in mapping.items():
+                need(safe_path(src) and safe_path(dst));p=join(root,dst)
+                need(p in old and owner(p)==o and p not in docset|manifests and old[p]==new[p])
+            # The archived manifest is a different actual file; check its full
+            # namespace through the immutable map (unchanged identity for inherited files).
+            archived=[k for k in mapping if inventory.is_manifest(PurePosixPath(k).name)]
+            need(len(archived)==1)
+            m=join(root,mapping[archived[0]])
+            seen=set()
+            archive_entries=entries(read(old,m))
+            need(set(archive_entries)==(set(mapping)-set(archived))|set(inherited))
+            for rel,h in archive_entries.items():
+                p=join(root,mapping.get(rel,rel))
+                need(p in old and owner(p)==o and p not in docset|manifests and old[p]==new[p])
+                raw=read(old,p)
+                if rel in inherited:
+                    # Existing migration descriptor reconstructs archive bytes;
+                    # no inference about compiled objects or fresh proof identity.
+                    rec=inherited[rel];seen.add(rel)
+                    need(digest(raw)==rec["published_source_sha256"] and h==rec["windows_native_source_sha256"])
+                    count=rec["deferred_old_inline_axioms"];mode=rec["transform"]
+                    need(type(count) is int and count>=0)
+                    if mode=="identity":need(count==0)
+                    elif mode=="Prefix every exact line beginning #print axioms with -- ":
+                        lines=raw.splitlines(keepends=True)
+                        need(sum(line.startswith(b"#print axioms") for line in lines)==count and count>0)
+                        raw=b"".join(b"-- "+line if line.startswith(b"#print axioms") else line for line in lines)
+                    else:raise ValueError("Unknown historical source transform")
+                need(digest(raw)==h)
+            need(seen==set(inherited))
+        def archived_projection(o,path,obj):
+            need(set(obj)=={"archive","bytes","sha256","members","source_count","source_bytes","audit_count","group","exact_materialized_input_sha256","rows"})
+            need(obj["group"]==o and safe_path(obj["archive"]) and PurePosixPath(obj["archive"]).name==obj["archive"] and obj["archive"].endswith(".zip") and hexsha(obj["sha256"],64))
+            need(all(type(obj[k]) is int and obj[k]>0 for k in ("bytes","members","source_count","source_bytes","audit_count")))
+            need(isinstance(obj["exact_materialized_input_sha256"],list) and bool(obj["exact_materialized_input_sha256"]) and all(hexsha(x,64) for x in obj["exact_materialized_input_sha256"]))
+            manifest=f"lean/{o}/SHA256SUMS";tree,note=historical_manifest(o,path,manifest)
+            need(obj["sha256"] in note and isinstance(obj["rows"],list) and len(obj["rows"])==obj["members"])
+            rows={}
+            for row in obj["rows"]:
+                need(isinstance(row,dict) and set(row)=={"path","bytes","sha256"} and safe_path(row["path"]) and row["path"] not in rows and type(row["bytes"]) is int and row["bytes"]>=0 and hexsha(row["sha256"],64))
+                need(not row["path"].startswith("lean/") or row["path"].startswith(f"lean/{o}/"))
+                rows[row["path"]]=row
+            source={p for p in rows if p.endswith(".lean")}
+            expected={p for p in tree if p.startswith(f"lean/{o}/") and p.endswith(".lean")}
+            need(source==expected and len(source)==obj["source_count"] and sum(rows[p]["bytes"] for p in source)==obj["source_bytes"])
+            for p in rows:
+                if not p.startswith(f"lean/{o}/") or p in {manifest,f"lean/{o}/README.md"}:continue
+                need(p in tree and owner(p)==o and old.get(p)==tree[p] and digest(read(tree,p))==rows[p]["sha256"] and len(read(tree,p))==rows[p]["bytes"])
+            # Archive documentation is explicitly of a distinct historical
+            # namespace, not a checksum of the current Git documentation.
+            for p in (manifest,f"lean/{o}/README.md"):
+                need(p in rows and rows[p]["sha256"] not in {digest(read(tree,p)),digest(read(old,p)),digest(read(new,p))})
+        # A foreign immutable receipt may name a changed document directly.
+        # Match only exact full paths or blob/digest identities, not basenames.
+        foreign_tokens={o:set() for o in selected}
+        for p in docset|manifests:
+            foreign_tokens[owner(p)].update({p,p.removeprefix("lean/"),old[p][2],new[p][2],digest(read(old,p)),digest(read(new,p))})
+        for o,tokens in foreign_tokens.items():
+            tokens.update(git("rev-parse",f"{rev}:lean/{o}").decode().strip() for rev in (base,"HEAD"))
+        parsed={}
+        for p in old:
+            if p.endswith(".json"):
+                o=owner(p);obj=strict_object(read(old,p));parsed[p]=obj
+                raw=json.dumps(obj,ensure_ascii=False).casefold()
+                need(not any(token.casefold() in raw for other,tokens in foreign_tokens.items() if other!=o for token in tokens))
+        for o in selected:
+            docs={p for p in docset|manifests if owner(p)==o}
+            tokens={PurePosixPath(p).name.casefold() for p in docs}
+            bound=set(tokens)
+            for p in docs:
+                bound.update({old[p][2],new[p][2],digest(read(old,p)),digest(read(new,p))})
+            for rev in (base,"HEAD"):
+                bound.add(git("rev-parse",f"{rev}:lean/{o}").decode().strip())
+            receipts=[p for p in old if p.startswith(f"lean/{o}/") and p.endswith(".json") and owner(p)==o]
+            need(bool(receipts) and any(PurePosixPath(p).name.endswith(("VERIFICATION.json","RECEIPT.json","QUALIFICATION.json")) for p in receipts))
+            for p in receipts:
+                obj=parsed[p]
+                if isinstance(obj,dict):
+                    obj=dict(obj)
+                    if "source_manifest" in obj:
+                        rel=obj["source_manifest"]
+                        if isinstance(rel,str) and rel.casefold() in tokens:
+                            m=join(str(PurePosixPath(p).parent),rel)
+                            need(m in manifests and owner(m)==o);historical_manifest(o,p,m);obj.pop("source_manifest")
+                    for key in ("original_zip_path_mapping","exact_new_and_ancillary_package_path_mapping"):
+                        if key in obj:
+                            archived_mapping(o,obj.pop(key),obj.get("migration_source_reconstruction") if key=="exact_new_and_ancillary_package_path_mapping" else None)
+                    if {"archive","rows","source_count"}<=obj.keys():
+                        archived_projection(o,p,obj);obj.pop("rows")
+                raw=json.dumps(obj,ensure_ascii=False).casefold()
+                need(not any(token in raw for token in bound))
+        return docset|manifests
+    except (OSError,ValueError,KeyError,TypeError,AttributeError,UnicodeError,subprocess.SubprocessError):
+        return set()
+
+
+def qualify_existing_readmes(groups, statuses, base, inventory):
+    return (_qualify_flat_readmes(groups,statuses,base,inventory)
+            or qualify_document_projections(groups,statuses,base,inventory))
 
 
 def qualify_planner_only(statuses, base, inventory):
@@ -792,7 +1043,7 @@ P036_TRANSITION = {'ci/ordinary_publication.py': ('M',
                                              ('100644',
                                               '711eeabe7e73dc4c6cc0691269fae49c48f992438148d7203f411b61ab29cc3a'))}
 
-def qualify_p036_policy_transition(statuses, base, inventory, env=None):
+def qualify_exact_policy_transition(statuses, base, inventory, env, anchor, plan_files, transition):
     """Consume only the preauthorized exact prospective policy diff.
 
     No proof sources, registry, compiler, checker or workflow changes.
@@ -835,7 +1086,7 @@ def qualify_p036_policy_transition(statuses, base, inventory, env=None):
                 or pr["base"]["repo"]["id"]!=1515083157 or pr["head"]["repo"]["id"]!=1515083157
                 or env.get("GITHUB_WORKFLOW_REF")!=f"zycxfyh/math-public/.github/workflows/lean.yml@refs/pull/{n}/merge"
                 or env.get("GITHUB_WORKFLOW_SHA")!=merge):return False
-        if len(statuses)!=len(P036_TRANSITION) or dict((p,s) for s,p in statuses)!={p:v[0] for p,v in P036_TRANSITION.items()}:return False
+        if len(statuses)!=len(transition) or dict((p,s) for s,p in statuses)!={p:v[0] for p,v in transition.items()}:return False
         actual=git("diff","--name-status","-z","--no-renames",base,"HEAD").decode("utf8").split("\0")
         if actual[-1]!="" or list(zip(actual[0:-1:2],actual[1:-1:2]))!=statuses or len(actual[:-1])!=2*len(statuses):return False
         if git("status","--porcelain","-z","--untracked-files=all","--ignored"):return False
@@ -843,12 +1094,12 @@ def qualify_p036_policy_transition(statuses, base, inventory, env=None):
         # Base must match the entire frozen anchor except its prior
         # externally reviewed planner/test admission. No unrelated changes
         # or future reuse even if all four transition blobs happen to match.
-        if digest(b"".join(r[3]+b"\0" for path,r in old.items() if path not in P036_TRANSITION_PLAN_FILES))!=P036_TRANSITION_ANCHOR:return False
-        for path in P036_TRANSITION_PLAN_FILES:
+        if digest(b"".join(r[3]+b"\0" for path,r in old.items() if path not in plan_files))!=anchor:return False
+        for path in plan_files:
             if entry(old,path) is None or old[path]!=new.get(path):return False
-        for path,(status,before,after) in P036_TRANSITION.items():
+        for path,(status,before,after) in transition.items():
             if (entry(old,path),entry(new,path))!=(before,after):return False
-        for path in set(P036_TRANSITION)|P036_TRANSITION_PLAN_FILES:
+        for path in set(transition)|plan_files:
             phys=inventory.ROOT/path
             if not phys.is_file() or phys.is_symlink() or phys.resolve()!=phys.absolute():return False
             if phys.read_bytes()!=git("cat-file","blob",new[path][2].decode()):return False
@@ -856,7 +1107,37 @@ def qualify_p036_policy_transition(statuses, base, inventory, env=None):
     except (OSError,ValueError,TypeError,KeyError,UnicodeError,subprocess.SubprocessError):
         return False
 
+def qualify_p036_policy_transition(statuses, base, inventory, env=None):
+    return qualify_exact_policy_transition(statuses,base,inventory,env,P036_TRANSITION_ANCHOR,P036_TRANSITION_PLAN_FILES,P036_TRANSITION)
+
+
+# Separate new one-shot generic infrastructure admission. The old P036
+# certificate remains unchanged and spent; this is not a per-group escape.
+GENERIC_TRANSITION_ANCHOR = '05fbd2c98b3237964c9b601fc2e30a35ac81c58414288d236c0329ab9ff080a6'
+GENERIC_TRANSITION_PLAN_FILES = frozenset({"ci/plan.py","ci/test_policy_transition_generic.py",
+                                           "ci/test_documentation_projection.py","ci/test_readme_manifest_selection.py"})
+GENERIC_TRANSITION = {'ci/ordinary_publication.py': ('M',
+                                ('100644', '95ea375c207026507c9e0539a419cab093da76a0480b6dabb4bff99c05bd657a'),
+                                ('100644', '15fe9a2174e364b0c815aa0d65af2abac5c52024ec10d4df0994e2f6b8a1ea2b')),
+ 'ci/publication_p036_append_only.py': ('M',
+                                        ('100644', 'eb546fed86de307d57f876f6f5ec7d82a3eb43b247324edbee4718f240096765'),
+                                        ('100644', '49a8311a8448d135dfee1f18d5fb041d3b693ffb8156a4a09e07d623a18d9da2')),
+ 'ci/publication_verified_append.py': ('A',
+                                       None,
+                                       ('100644', 'a35b3ee5f51e17a13dbf33f8f20a2c9c3062794ee9cf14f1cb3cc0752465f59d')),
+ 'ci/test_publication_verified_append.py': ('A',
+                                            None,
+                                            ('100644',
+                                             'ba62a4982d0de4e628422dca73a4d2d6a78a89ec9d583ad26aae8d19855fc6e6'))}
+
+def qualify_generic_policy_transition(statuses, base, inventory, env=None):
+    return qualify_exact_policy_transition(statuses,base,inventory,env,GENERIC_TRANSITION_ANCHOR,GENERIC_TRANSITION_PLAN_FILES,GENERIC_TRANSITION)
+
+
 def plan(groups):
+    # One consistent metadata contract for all modes, including ordinary
+    # doc-only planning and later base-admitted incremental publications.
+    strict_yaml((inventory.ROOT / CATALOGUE).read_bytes())
     inventory.validate_foreign(groups)
     if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
         base = resolve_pr_base(inventory.ROOT, os.environ)
@@ -868,6 +1149,17 @@ def plan(groups):
             return emit_plan(groups,chosen)
         statuses=list(zip(fields[0:-1:2],fields[1:-1:2]))
         changed=[p for _,p in statuses]
+        # An explicit receipt/append opt-in never falls through to a broad
+        # replay on malformed or mixed input. The helper is activated only by
+        # the separately preapproved generic B policy transition.
+        opt_in=any(p.startswith("lean/") and ("full-replay-acceptance" in PurePosixPath(p).parts
+                   or (s=="A" and PurePosixPath(p).name.startswith("APPEND-ONLY-"))) for s,p in statuses)
+        if opt_in:
+            from publication_verified_append import plan_opt_in
+            chosen=plan_opt_in(groups,statuses,base,inventory)
+            if chosen and select(groups,changed,chosen)!=chosen:
+                raise ValueError("Generic append selector mismatch")
+            return emit_plan(groups,chosen)
         owners = None
         qualified_new=set()
         if CATALOGUE in changed:
@@ -900,6 +1192,9 @@ def plan(groups):
             chosen = set()
         elif qualify_p036_policy_transition(statuses, base, inventory):
             print("Exact previously approved P036 policy transition; no proof input changed; prior evidence remains historical")
+            chosen = set()
+        elif qualify_generic_policy_transition(statuses, base, inventory):
+            print("Exact previously approved generic append policy transition; no proof input changed; prior evidence remains historical")
             chosen = set()
         else:
             qualified_docs = qualify_existing_readmes(groups, statuses, base, inventory)

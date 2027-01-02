@@ -1,0 +1,1182 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Reducing the connected-partition counterexample threshold]{Smaller cubic counterexamples to connected edge partitions: from 53868 to 537}
+\date{Research manuscript, version 0.4, 2 January 2027}
+\begin{document}
+\begin{abstract}
+We refine the counterexample construction of Claude and Davis
+for the connected edge-partition conjecture, building on the
+existing formalization by Hossain and Claude. Our earlier local
+port and hub counts reduce its sufficient uniform threshold
+from 53868 to 2008 and 1204. A degree-sensitive count gives 936,
+and an isolated-path analysis gives 802, all for graphs on
+\(267s\) edges. A concentration property of the degree exceptions
+allows four Ellingham--Horton copies instead of five. This yields
+graphs on \(215s\) edges for \(s\ge648\) divisible by three,
+and a separate construction on \(219s\) edges for every
+\(s\ge658\). The last residue-specific thresholds are
+660, 550 and 440. Combining the two certified ranges by residue
+therefore covers every integer $s\ge646$ (also verified by
+a separate native combination). With three copies, a
+pendant-link reduction and a copy boundary count give a new
+native uniform threshold 579, using graphs on $165s$ edges.
+Replacing the 54-vertex gadget by the known 50-vertex
+Georges--Kelmans graph then gives the native uniform threshold
+537 with $153s$ edges. All stated counterexamples are finite simple
+cubic graphs, both 3-vertex-connected and 3-edge-connected,
+without an \(s\)-partition in the original sense. The individual threshold theorems and their constructions have
+accepted native Lean proofs. The thresholds are sufficient and not claimed optimal.
+\end{abstract}
+\maketitle
+\section{The improvement}
+For a positive integer \(s\), an \(s\)-partition divides the edge set
+into nonempty connected edge sets, all of size \(s\) except possibly
+one of smaller size. The conjecture attributed to
+J\"unger, Reinelt and Pulleyblank \cite{jrp} is that every
+3-edge-connected graph has such a partition for every \(s\);
+see \cite[Conjecture 1.1]{bbmm}. Claude and Davis \cite{davis}
+already refuted the conjecture for all \(s\ge53868\) using a
+construction on a fixed bipartite cubic skeleton. Their corresponding
+formal theorem was supplied by Hossain and Claude \cite{hossain};
+we retain this construction and improve its sufficient numerical
+threshold.
+\begin{theorem}
+Suppose that one of the following conditions holds:
+\[
+\begin{array}{c|ccc}
+s\bmod3&0&1&2\\ \hline
+s\text{ at least}&1206&1072&938
+\end{array}
+\]
+Then a finite simple cubic graph exists that is both 3-vertex-connected
+and 3-edge-connected, has exactly \(267s\) edges and admits no
+\(s\)-partition. In particular the conclusion holds for every
+\(s\ge1204\).
+\end{theorem}
+The first version of this note reduced the threshold to 2008. The uniform sufficient threshold now improves upon 53868 by a factor of
+\(53868/1204\approx44.74\). We make no assertion of an optimal threshold.
+This result uses a different replacement family from the two-terminal
+six-partition characterization.
+\section{The inherited construction}
+We use the notation and skeleton of \cite[Sections 2--4]{davis}.
+Its bipartition \(A,C\) has \(n=134\) vertices on either side.
+It is a simple 3-edge-connected cubic graph \(B\).
+The five disjoint substitutions of the vertex-deleted
+Ellingham--Horton graph of order 54 \cite{eh} give the essential
+obstruction: every connected subgraph of \(B\) has at least five
+vertices of degree different from two, counting omitted vertices
+as having degree zero. This is the cited construction's Lemma 2.
+For each \(c\in C\), replace \(c\) by three ports and two hubs;
+each port joins both hubs and the corresponding neighbour in \(A\).
+Substitute a vertex-deleted cubic 3-connected graph for each hub,
+with respective internal edge counts \(h_{c,1},h_{c,2}\).
+Let \(G_c\) include the two substituted hubs, the three ports
+and their six connections. Its three edges to \(A\) are called
+port edges, and \(G_c^+\) includes them.
+The total number of port edges is \(3n\).
+As in the original proof, valid hub sizes are positive multiples
+of three (at least three); the substitutions preserve simplicity,
+cubic degree and 3-connectivity.
+We will require deficits and hub sizes satisfying
+\begin{equation}\label{eq:deficits}
+10\le d_c<s,\qquad d_c\equiv2s\pmod3,\qquad
+\sum_{c\in C}d_c=s+3n,
+\end{equation}
+and
+\begin{equation}\label{eq:hubs}
+h_{c,1}+h_{c,2}=2s-d_c-6,\qquad
+3\le h_{c,i}\le s-7 .
+\end{equation}
+Thus the number of internal edges of block \(c\) is \(2s-d_c\),
+and the whole graph has \((2n-1)s=267s\) edges.
+Any putative partition has exactly \(2n-1\) parts, each of size \(s\):
+a smaller final nonempty part cannot leave a multiple of \(s\) edges.
+\section{Port locality}
+Assume a partition exists. As in the original proof, an inside part
+uses at most one edge at each vertex of \(A\), and consequently
+lies in a single \(G_c^+\). Write \(I\subseteq C\) for the
+blocks having such a part \(Q_c\); the deficit condition ensures
+at most one per block. The remaining parts form a set \(X\).
+For \(P\in X\) write \(A_P\) for the vertices in \(A\)
+incident to at least two edges of \(P\) and \(C_P\) for the
+blocks whose internal edges meet \(P\).
+The sets \(A_P\) are nonempty and pairwise disjoint.
+In the skeleton, retain a link \(ac\) for \(P\) if
+\(a\in A_P\) and the corresponding port edge and an internal
+edge at its port both belong to \(P\).
+The original Claim 2 establishes that the resulting graph on
+\(A_P\cup C_P\) is connected and \(C_P\ne\varnothing\).
+Its proof needs only \(s>3n\), satisfied here.
+\begin{lemma}[Local port bound]\label{lem:ports}
+If a collection of parts uses internal edges only in blocks of
+a set \(S\subseteq C\), then its total number of port edges
+is at most \(9|S|\).
+\end{lemma}
+\begin{proof}
+Ports at blocks of \(S\) contribute at most \(3|S|\).
+Consider a selected port edge at a block outside \(S\).
+The part containing it has no other edge at that port.
+Since the part is connected and has more than one edge,
+there must be another edge of that part at the endpoint \(a\)
+in \(A\). Thus \(a\in A_P\) for a crossing part \(P\).
+The connected link graph of \(P\) and its nonempty \(C_P\subseteq S\)
+give at least one retained link from \(a\) to a block in \(S\).
+The number of such vertices \(a\) is at most \(3|S|\),
+by the degree of the vertices in \(S\). At each such \(a\),
+at least one of its three port edges already leads to \(S\),
+leaving at most two that can lead outside. Hence the outside
+contribution is at most \(6|S|\), as required.
+\end{proof}
+To replace the original Claim 3, form the bipartite incidence
+graph on \(X,C\) with edges \(Pc\) for \(c\in C_P\).
+Suppose it is disconnected and take a nonempty proper union
+of components, with crossing-part set \(Y\) and block set \(S\).
+Both \(S\) and \(C\setminus S\) are nonempty because
+all \(C_P\) are nonempty. The corresponding crossing parts
+and the inside parts \(Q_c\) for \(c\in S\cap I\)
+partition the internal edges of \(S\), plus some \(t\) port edges.
+Their total cardinality gives
+\[
+\Delta_S:=\sum_{c\in S}d_c-t
+=s\bigl(2|S|-|Y|-|S\cap I|\bigr).
+\]
+By Lemma~\ref{lem:ports} and \eqref{eq:deficits}, this multiple
+of \(s\) is at least \(|S|>0\).
+The complementary collection gives another strictly positive
+multiple of \(s\). Yet their sum equals \(s\), because they
+partition all port edges and \(\sum d_c=s+3n\).
+This is impossible. Hence the incidence graph is connected,
+so the union \(F\) of retained link graphs is connected.
+For the original Claim 4, suppose a crossing part with
+\(C_P=\{c\}\) coexists either with another such crossing
+part or with \(Q_c\). These two disjoint parts use only
+internal edges of \(c\) and port edges. Their cardinalities,
+using Lemma~\ref{lem:ports}, satisfy
+\[
+2s\le (2s-d_c)+9<2s,
+\]
+again impossible. Thus for a given singleton \(C_P\) the
+crossing part is unique and its block cannot belong to \(I\).
+The strengthened conclusion of Claim 1, proved in Lemma~\ref{lem:inside-improve} below, gives degree at most two at every \(c\in I\).
+There are \(2n-1\) parts with \(|I|\le n\) and
+\(|X|\le n\). The original Claim 5 applies to these
+same cardinalities, the connected link graphs, the now-connected
+\(F\), and the singleton exclusion. It bounds the number
+of degree exceptions of \(F\) by four, contradicting Lemma 2
+of the inherited skeleton. The original proof relied on a
+global \(3n\) port budget in Claims 3 and 4; the new local
+budget discharges both without altering the final argument.
+\section{Recovering three more edges of hub slack}
+
+In the first version, the local-port estimate allowed us to reduce the
+sufficient deficit from the global port budget to \(14\), with each
+hub bounded by \(s-10\). The limitation was the proof of the
+inside-part degree bound, not the estimate \(9|S|\).
+We now prove that the same inside-part conclusion holds under the
+weaker assumptions
+\[
+                  d_c\ge10,\qquad h_{c,i}\le s-7.
+\]
+\begin{lemma}[Inside-part improvement]\label{lem:inside-improve}
+For the inherited block construction and a putative \(s\)-partition,
+let a part \(Q\) have no crossing at a vertex of \(A\).
+If \(Q\) meets a block \(c\), at least one of the three skeleton
+links at \(c\) is absent, even with \(h_{c,i}\le s-7\).
+\end{lemma}
+\begin{proof}
+As in the original Claim 1, \(Q\) lies in \(G_c^+\), because
+each vertex of \(A\) meets at most one edge of \(Q\).
+Assume all three links at \(c\) are present in the union of retained
+links. By definition of a link, for each port \(k=0,1,2\), there
+is a crossing part owning both the port edge and at least one of
+the two adjacent hub edges. Choose one such hub edge \(e_k\).
+It cannot belong to the crossing-free part \(Q\).
+The three chosen edges are distinct because their port indices
+are distinct. Thus
+\[
+ E=\{e_0,e_1,e_2\},\qquad E\cap Q=\varnothing,\qquad |E|=3 .
+\]
+For \(i=0,1\), the set of edges in \(G_c^+\) outside the interior
+of hub \(i\) consists of the other hub's interior, the six hub
+connections and the three port edges. Its exact cardinality is
+\(h_{c,1-i}+9\le s+2\).
+If \(Q\) avoided the interior of hub \(i\), then all \(s\) edges of
+\(Q\) and the three edges in \(E\) would belong to that same side set.
+Their disjoint union would have cardinality \(s+3>s+2\),
+a contradiction. Hence \(Q\) meets both hub interiors.
+Since \(Q\) is connected and cannot cross at a vertex of \(A\),
+it must contain both hub edges at some one port in order to connect
+the two interiors. In the inherited finite edge representation,
+this is the connectivity argument separating the two hub sides:
+an adjacency changing sides cannot occur within one hub, and
+an adjacency through \(A\) between distinct ports contradicts
+the crossing-free hypothesis. Thus the change occurs at a port,
+forcing both its hub edges into \(Q\).
+But the link at that port is present by assumption, so one of those
+hub edges belongs to a crossing part, a contradiction.
+\end{proof}
+This strengthens the degree-at-most-two conclusion of the original
+Claim 1 without changing the local-port lemma, the connected
+incidence argument, or the singleton exclusion. Since both use
+only \(d_c>9\), the deficit may now be lowered to \(10\).
+
+\section{Residue arithmetic}
+For residues \(0,1,2\) of \(s\) modulo three, choose
+\(d_0=12,11,10\), respectively. Assign \(d_0\) to 133 of the
+134 blocks and the remaining block the deficit
+\[
+d_* = s+402-133d_0.
+\]
+Its congruence is \(2s\) modulo three because \(134\equiv2\pmod3\).
+The condition \(d_*\ge d_0\) is equivalent to
+\(s\ge134d_0-402\), giving 1206, 1072 and 938, respectively.
+The exceptional deficit is smaller than \(s\), since
+\(133d_0>402\). Thus \eqref{eq:deficits} holds.
+Split \(2s-d_c-6\) into two multiples of three differing by at most
+three. The larger is at most \((2s-d_c-3)/2\).
+For residue zero, \(d_c\ge12\) makes this at most
+\(s-7.5\), and the largest multiple of three is at most \(s-9\).
+For residue one, \(d_c\ge11\) gives at most \(s-7\), and
+for residue two, \(d_c\ge10\) gives at most \(s-6.5\),
+hence at most \(s-8\) by divisibility. Both hubs are therefore
+at most \(s-7\). The smaller hub has at least three edges,
+since \(d_c<s\) and \(s\ge938\).
+All remaining hypotheses hold, including \(s>3n=402\).
+The consecutive integers 1204, 1205 and 1206 meet
+the three appropriate residue guards, and adding three
+preserves the guards, proving the uniform result.
+\section{Formalization}
+We retain the exact MIT-licensed upstream Lean tree \cite{hossain}
+(commit \texttt{27a25a7c8ba6}) and the previous version's
+local port bound. In this version four sources (Horton, Skeleton,
+EdgeGraph and Graph) remain byte-identical, and only Blocks, the
+terminal file and ThresholdAudit are revised. Three prior checked
+objects are reused, and Graph is rechecked along with the three
+changed sources. Its rechecked object is byte-identical.
+The native theorem \texttt{Setup.inside\_degree}
+uses the exact owner fibers, the injective choice of three
+distinct omitted hub edges, and the inherited side-cardinality
+identity, with the new slack seven. The old \texttt{Setup.port\_bound}
+is unchanged in scope. The terminal theorems are
+\begin{quote}\ttfamily
+exists\_cubic\_graph\_without\_partition\\
+exists\_cubic\_graph\_without\_partition\_ge1204
+\end{quote}
+in the original partition, regular degree, vertex- and
+edge-connectivity definitions. The independent audit checks
+the boundary instances 938, 1072, 1204 and 1206, including
+the actual edge counts 250446, 286224 and 321468 for the first
+three. The guard controls at 935, 1069 and 1203 reject only
+the sufficient arithmetic predicate, not the existence of
+smaller counterexamples. All four dependent native checks
+were accepted and the audit records 45 standard/subset
+axiom reports. The original skeleton and proof architecture remain
+those of the cited work; the two numerical improvements are
+local counting refinements of that construction.
+\noindent\emph{Proof artifact.} \href{https://github.com/zycxfyh/math-public/tree/14c6e45a6d7ad32653c4f57e16028be6e2f6bbee/lean/p070-connected-six/threshold1204}{Immutable Lean source and replay instructions.}
+\section{A refined local count and threshold 936}
+The preceding threshold can be reduced without changing the skeleton,
+hub substitutions, or the definition of an \(s\)-partition.
+The key is to use the crossing degrees before bounding the number of
+port edges, and to count both kinds of omitted edge at a linked port.
+
+\begin{theorem}\label{thm:threshold936}
+Suppose that one of the following conditions holds:
+\[
+\begin{array}{c|ccc}
+s\bmod3&0&1&2\\\hline
+s\text{ at least}&804&670&938
+\end{array}
+\]
+Then there exists a finite simple cubic graph that is both
+3-vertex-connected and 3-edge-connected, has \(267s\) edges,
+and admits no \(s\)-partition.
+In particular the conclusion holds for every \(s\ge936\).
+The bound is sufficient, not asserted to be minimal.
+\end{theorem}
+
+\paragraph{Retaining the crossing-vertex count.}
+For a part \(P\), let \(N(P)=|A_P|\), where \(A_P\) is its set
+of crossing vertices in the skeleton shore \(A\).
+Given a collection \(\mathcal P\) of parts whose non-port edges
+all lie in a set \(S\) of blocks, define
+\[
+ A_0=\bigcup_{P\in\mathcal P}A_P.
+\]
+Write \(t(\mathcal P)\) for the number of port edges in the
+collection, and \(D(a)\) for the number of retained links at \(a\).
+The proof of the previous local-port lemma, before using the crude
+upper bound on \(|A_0|\), gives
+\[
+             t(\mathcal P)\le3|S|+2|A_0|. \tag{T1}
+\]
+Each \(a\in A_0\) has a retained link. The uniqueness of the crossing
+part at \(a\) implies that every retained link at \(a\) is owned by
+that same member of \(\mathcal P\). The corresponding hub edge is
+a non-port edge belonging to a block in \(S\). Counting the retained
+links terminating in \(S\) gives
+\[
+              \sum_{a\in A_0}D(a)\le 3|S|. \tag{T2}
+\]
+These two assertions do not require global link connectivity.
+
+\paragraph{Restricted singleton exclusion and order of the argument.}
+Suppose two distinct parts \(P,Q\) both have non-port edges only
+in a single block \(c\), and \(N(P)+N(Q)\le2\).
+By (T1) the combined number of port edges is at most
+\(3+2(N(P)+N(Q))\le7\).
+The combined cardinality of the two parts is \(2s\), whereas
+the entire block has only \(2s-d_c\) non-port edges. Therefore
+\(d_c\ge8\) gives a contradiction. We need this restricted statement,
+not the previous unrestricted singleton exclusion.
+To make the dependence order explicit, apply the inherited counting
+argument in the original near-cycle proof first, before invoking
+global link connectivity. In its first singleton exclusion both
+parts have no crossing vertex. The resulting balance identity is
+\[
+       \sum_{P\text{ crossing}}(N(P)-1)+|U|+|J|=1 ,
+\]
+with \(U,J\) the exceptional sets of that argument.
+Every crossing part has \(N(P)\ge1\), so each has \(N(P)\le2\).
+The comparison of a crossing part with an inside part is therefore
+within the restricted exclusion; in the final comparison used
+to bound the vertices of link degree one, both crossing parts
+have \(N=1\). Thus every old use of the singleton exclusion in this
+portion is legitimate with the revised bound. It gives
+\[
+          |\{a\in A:D(a)=1\}|\le1 .
+\]
+This is the early portion of the inherited near-cycle count,
+using the original single- and double-crossing facts, uniqueness
+and (T1), not the later global connectivity conclusion.
+The new native proof uses this order of implications precisely.
+
+Since every \(a\in A_0\) has positive link degree, with at most
+one of degree one, (T2) now gives
+\[
+    2|A_0|\le \sum_{a\in A_0}D(a)+1\le3|S|+1,
+    \qquad t(\mathcal P)\le6|S|+1. \tag{T3}
+\]
+For a nonempty set \(S\), if \(d_c\ge8\) then
+\[
+       t(\mathcal P)\le6|S|+1<8|S|\le\sum_{c\in S}d_c .
+\]
+Apply this to a nonempty proper closed block component and its
+complement, with their associated part sets as in the previous
+connectivity proof. The two deficit-minus-port counts are strictly
+positive multiples of \(s\), and sum to \(s\), an impossibility.
+Hence the retained link graph is connected. The remaining part
+of the original near-cycle proof (positive block degrees and
+the degree count) now applies in its original dependency order.
+It gives at most four degree exceptions, against the same
+five-exception property of the inherited skeleton.
+
+\paragraph{Six omitted edges instead of three.}
+For the inside-part degree bound, suppose all three links of
+a block \(c\) are present and \(Q\) is an inside part there.
+The owner of a link is a crossing part; neither its port edge
+nor the chosen adjacent hub edge can belong to \(Q\).
+Choosing both edges independently at each of the three ports
+gives six pairwise distinct edges omitted by \(Q\): the port index
+distinguishes different ports, and the two edge constructors
+distinguish the two choices at one port. All six are in either
+side set. With the new cap \(h_{c,i}\le s-4\), a side set has
+cardinality at most \(s+5\). If \(Q\) avoided the interior of
+one hub, its \(s\) edges and the six omitted edges would be
+disjoint subsets of that side set, contradicting
+\(s+6>s+5\). Hence \(Q\) meets both interiors. The unchanged
+crossing-free connectivity argument forces both hub connections
+at a port into \(Q\), contradicting the presence of that link.
+Thus a blocked port exists with the weaker cap \(s-4\).
+
+\paragraph{Residues and actual instances.}
+Take the same 134 blocks with 133 equal deficits, choosing
+\(d_0=9,8,10\) for the three residues \(0,1,2\) respectively,
+and \(d_*=s+402-133d_0\).
+The conditions \(d_c\ge8\), \(d_c<s\), \(d_c\equiv2s\pmod3\),
+and \(\sum d_c=s+402\) follow as before, provided
+\(s\ge134d_0-402\). These three thresholds are
+\(804,670,938\). To split the total hub count
+\(2s-d_c-6\) into positive multiples of three, choose two
+multiples differing by at most three. The required bound
+follows from
+\[
+       2s-d_0-6\le6\left\lfloor\frac{s-4}{3}\right\rfloor
+\]
+in each residue (directly writing \(s=3q+r\)
+gives the left sides \(6q-15,6q-12,6q-12\) and the right
+sides \(6q-12,6q-6,6q-6\), respectively).
+The smaller hub has at least three edges, since \(d_c<s\)
+and \(s\ge670\). The three successive integers 936, 937,
+and 938 pass the guards, proving the uniform threshold.
+The actual native concrete graph counts at \(s=670,804,936,938\)
+are \(178890,214668,249912,250446\), respectively.
+The lower-boundary controls are checks of the sufficient guards,
+not nonexistence results for smaller graphs.
+
+The theorem
+\texttt{exists\_\allowbreak{}cubic\_\allowbreak{}graph\_\allowbreak{}without\_\allowbreak{}partition\_\allowbreak{}ge936}
+uses the unchanged original graph and partition semantics.
+The revised dependency order, the restricted exclusion,
+the six-edge injection and the ordinary finite cardinalities
+are checked by the four accepted native dependent checks;
+the audit records 48 standard/subset axiom reports.
+The seven source files preserve the original MIT provenance.
+We refine the same Claude--Davis construction formalized by Hossain and Claude, reducing the sufficient threshold to 537.
+
+\paragraph{Source of the formal proof.}
+The immutable source version is available at
+\href{https://github.com/zycxfyh/math-public/tree/1ee76b037c0b21d7db8d591665f23456628728e6/lean/p070-connected-six/threshold936}{Immutable native Lean source}.
+
+\section{One exceptional path and the threshold 802}
+Both the local bound at 1204 and the six-omission improvement at
+936 above are independently verified. We now obtain a further
+reduction of the sufficient deficit from eight to seven. Instead
+of forcing connectivity of the entire retained link graph, we
+allow one isolated two-edge path and show that the original
+five-copy obstruction still applies.
+
+\begin{theorem}\label{thm:threshold802}
+For an integer \(s\) satisfying one of the residue conditions
+\[
+\begin{array}{c|ccc}
+s\bmod3&0&1&2\\\hline
+s\text{ at least}&804&670&536
+\end{array}
+\]
+there exists a finite simple cubic graph, both
+3-vertex-connected and 3-edge-connected, on \(267s\) edges
+having no \(s\)-partition. In particular the result holds for
+every \(s\ge802\). The construction is unchanged and the
+threshold is not asserted to be optimal.
+\end{theorem}
+
+\subsection*{Restricted exclusivity at deficit seven}
+Continue the preceding notation: \(N(P)=|A_P|\) counts
+crossing vertices of a part, \(I\) is the set of inside parts,
+\(J\) the blocks without an inside part, \(U\) the uncrossed
+vertices in \(A\), and \(D(a)\) the degree of \(a\) in the
+retained link graph. A collection of parts confined in its
+non-port edges to \(S\) still satisfies (T1)--(T2).
+
+If two parts \(P,Q\) are both confined to one block \(c\)
+and \(N(P)+N(Q)\le1\), then (T1) bounds their port usage
+by five. Since their total cardinality is \(2s\), whereas
+their non-port edges lie among the \(2s-d_c\) such edges
+of \(c\), deficit \(d_c\ge7\) forbids this pair.
+For total crossing count at most two, the same argument
+bounds the port usage by seven. If two such parts coexist,
+we must have
+\[
+                d_c=7=t(\{P,Q\}). \tag{V1}
+\]
+Moreover all non-port edges of \(c\) lie in their two
+owner fibers, because the non-port edge count is exactly
+\(2s-7\). This is a conditional equality conclusion;
+we no longer assert exclusivity for all confined pairs.
+
+The first restricted exclusion suffices to give the
+injection of inside parts into their blocks and the original
+balance identity
+\[
+       \sum_{P\text{ crossing}}(N(P)-1)+|U|+|J|=1 .
+       \tag{V2}
+\]
+In particular every crossing part has at most two crossing
+vertices. The original single- and double-crossing arguments
+do not require global link connectivity. If a degree-one
+vertex of \(A\) belongs to a part with exactly one crossing
+vertex, that part is confined to its unique linked block.
+This block must lie in \(J\), since sharing it with an inside
+part violates the restricted exclusion.
+
+\subsection*{The two degree-one vertices force an isolated path}
+Write \(\gamma=|\{a\in A:D(a)=1\}|\).
+There are three exhaustive possibilities in (V2).
+
+If \(|U|=1\), then \(J=\varnothing\), all crossing parts
+have \(N=1\), and no degree-one vertex is possible.
+If \(|J|=1\), then \(U=\varnothing\), all crossing parts
+have \(N=1\), and every degree-one vertex at \(A\)
+determines a distinct part confined to the unique block
+in \(J\). Three such parts would require \(3s\) edges
+but the block contributes at most \(2s-d_c\) non-port
+edges and at most nine port edges by (T1). As \(s>402\)
+this is impossible. Thus \(\gamma\le2\).
+If \(\gamma=2\), the two confined parts have total crossing
+count two and satisfy (V1).
+
+In the remaining case \(J=U=\varnothing\) and the excess
+sum in (V2) equals one. There is exactly one crossing part
+with \(N=2\), all others having \(N=1\). A degree-one
+vertex cannot belong to a single-crossing part because
+\(J\) is empty. Therefore \(\gamma\le2\), and if
+\(\gamma=2\) the two crossings belong to that same part.
+The inherited double-crossing lemma confines this part
+to one block \(c\); since \(J=\varnothing\), an inside
+part also belongs to \(c\). These two parts again satisfy
+(V1).
+
+In either case with \(\gamma=2\) denote the exceptional
+block by \(c_0\) and its two parts by \(\mathcal P_0\).
+Their seven port edges exhaust the upper bound
+three inside and four outside; thus all three inside
+port edges belong to them, and both degree-one vertices
+have their unique links in \(c_0\). The two crossing
+vertices are distinct and the third port of \(c_0\)
+has a different neighbor in \(A\), by simplicity of the
+skeleton. Since its owner lies in \(\mathcal P_0\),
+whose only crossing vertices are the two already found,
+that third port cannot link. Hence \(c_0\) has degree
+exactly two, and its two linked neighbors have degree
+one. This is an isolated path of length two.
+
+\subsection*{Connectivity after removing the exceptional block}
+First suppose \(\gamma\le1\).
+Equation (T3) again gives \(t(\mathcal P)\le6|S|+1\).
+For \(|S|\ge2\) this is strictly below \(7|S|\);
+for a singleton \(S\), every vertex in \(A_0\)
+has all its links into that singleton block. Distinct
+neighbors in the simple skeleton imply that it has
+degree one. Thus \(|A_0|\le1\) and (T1) gives
+\(t(\mathcal P)\le5<7\). The preceding positive-deficit
+cut argument proves full connectivity of the retained
+link graph.
+
+Now let \(\gamma=2\) and suppose a closed cut of the retained
+link graph separates two nonexceptional blocks.
+Both sides then contain a block other than \(c_0\).
+On the side containing \(c_0\), remove that block and
+the two parts of \(\mathcal P_0\).
+All non-port edges of \(c_0\) belong to these parts by
+(V1), so the residual collection still has all non-port
+edges confined to its residual block set \(S'\).
+Each member of \(\mathcal P_0\) has non-port edges in
+\(c_0\), by the inherited fact that a part of size
+\(s>402\) cannot contain only port edges.
+Consequently neither part of \(\mathcal P_0\) belongs
+to the opposite cut collection.
+
+By uniqueness of the crossing part owning a crossing
+vertex, the two degree-one vertices do not occur in
+either of the residual crossing sets. Thus
+\(\sum_{a\in A_0}D(a)\ge2|A_0|\) on both collections,
+and (T1)--(T2) give
+\[
+                  t(\mathcal P')\le6|S'|<7|S'|.
+\]
+This is strictly below the deficit sum on each
+nonempty residual side. Restoring \(c_0,\mathcal P_0\)
+adds \(d_{c_0}-t(\mathcal P_0)=0\) to one of the
+deficit differences. The original equation expressing
+each side's deficit minus port count as a multiple of
+\(s\), with their sum equal to \(s\), is unchanged.
+We again obtain two strictly positive multiples of \(s\)
+adding to \(s\), impossible.
+Hence all blocks except \(c_0\) belong to a single
+connected component. Every such block has a link because
+there are at least two other blocks in that component;
+the exceptional block has exactly two links.
+
+\subsection*{The final exception count and the five copies}
+For \(\gamma\le1\) the original degree accounting applies.
+For \(\gamma=2\) we have \(U=\varnothing\).
+Every block outside \(J\) has degree at most two
+by the six-omission inside-degree argument of the
+preceding section, with hub cap \(s-4\); if \(J\)
+is nonempty its only member is \(c_0\), also of degree two.
+All blocks have positive link degree. Let
+\(\alpha\) be the number of degree-three vertices in
+\(A\), and \(\beta\) the number of degree-one blocks.
+Counting links from the two shores gives
+\[
+ 2n-2+\alpha=2n-\beta,\qquad \alpha+\beta=2.
+\]
+The total number of degree exceptions is therefore
+\(2+\alpha+\beta=4\).
+
+It remains to adapt the inherited five-copy obstruction
+to the possible excluded block. For each of the five
+vertex-deleted Ellingham--Horton gadgets, the finite
+skeleton table verifies the following two facts:
+every interior \(C\)-vertex has at most one neighbor in
+\(A\) outside that gadget, and at least two distinct
+\(C\)-vertices lie outside the gadget. In a gadget with
+no degree exception, \(c_0\) cannot be interior:
+its two selected neighbors in \(A\) have degree one,
+so the first table fact would put one of those
+exceptions inside the gadget.
+Choose an outside \(C\)-vertex distinct from the
+possible excluded \(c_0\) using the second table fact.
+All interior \(C\)-vertices of this no-exception
+gadget are nonexceptional, so the retained-link
+connectivity argument establishing the original
+copy exception can still be performed from its
+interior cut witness to this outside vertex.
+The original Hamiltonian obstruction in the gadget
+and the disjointness of the five copies are unchanged.
+Thus the five-copy argument still forces at least five
+degree exceptions, contradicting the bound of four.
+The new proof checks the two finite table properties
+natively; no Hamiltonian search is repeated.
+
+\subsection*{Arithmetic and native scope}
+The revised constraints are \(d_c\ge7\) and
+\(h_{c,i}\le s-4\).
+Choose \(d_0=9,8,7\) for residues \(0,1,2\),
+and the exceptional deficit \(d_*=s+402-133d_0\).
+The condition \(d_*\ge d_0\) yields
+\(s\ge134d_0-402\), namely \(804,670,536\).
+The congruence and total sum are unchanged.
+The split into balanced multiples of three gives
+\(h_{c,i}\le s-4\) because
+\[
+  2s-d_0-6\le6\lfloor(s-4)/3\rfloor
+\]
+in each of the three residues: for \(s=3q,3q+1,3q+2\)
+the left sides are \(6q-15,6q-12,6q-9\), and the
+right sides \(6q-12,6q-6,6q-6\).
+Both hubs are positive since \(d_c<s\) and \(s\ge536\).
+The three successive sizes 802, 803 and 804 satisfy
+the residue guards; the uniform bound follows.
+
+The native terminal
+\texttt{exists\_\allowbreak{}cubic\_\allowbreak{}graph\_\allowbreak{}without\_\allowbreak{}partition\_\allowbreak{}ge802}
+uses the original finite simple graph, exact regular
+degree three, both connectivity predicates, edge-set
+cardinality and original partition convention.
+Eleven physical source modules include the three
+unchanged object pairs and eight newly accepted checks
+and 56 independent standard/subset axiom reports.
+The concrete graph edge counts at the first residue-one,
+residue-two and uniform boundaries are
+\(178890,143112,214134\), respectively.
+The guard failures at 667, 533 and 801 reject
+the sufficient arithmetic predicate only.
+The prior 936, 1204 and 2008 proof releases retain
+their own immutable provenance; the new result is
+the same Davis--Claude construction in the original
+Hossain--Claude MIT formalization, with the isolated-path
+case eliminated by the strengthened counting argument.
+
+\paragraph{Source of the formal proof.}
+The immutable source version is available at
+\href{https://github.com/zycxfyh/math-public/tree/b944f306d3ba31aa02e65909e97e9892fc8c0aff/lean/p070-connected-six/threshold802}{Immutable native Lean source}.
+
+\section{Four copies and a smaller uniform threshold}
+\label{sec:fourcopy}
+The preceding refinements preserve the original five-copy
+skeleton, with \(n=134\) vertices in each bipartition shore.
+The case of four degree exceptions in its retained-link graph
+contains more information than their number: two of them
+are concentrated in one star. This makes it possible to
+replace the five copies by four, reducing the size of the
+skeleton and hence the required deficit sum.
+
+\begin{theorem}\label{thm:four-copy}
+There is a finite simple cubic graph, both \(3\)-vertex-connected
+and \(3\)-edge-connected, without an \(s\)-partition, in each of
+the following two cases:
+\begin{enumerate}
+\item every \(s\ge648\) divisible by three, with \(215s\) edges;
+\item every \(s\ge658\), with \(219s\) edges.
+\end{enumerate}
+More precisely the second conclusion holds under the residue
+conditions
+\[
+\begin{array}{c|ccc}
+s\bmod3&0&1&2\\ \hline
+s\text{ at least}&660&550&440 .
+\end{array}
+\]
+The first construction is a distinct, smaller graph family;
+neither threshold is asserted optimal.
+\end{theorem}
+
+\paragraph{Concentration of exceptions.}
+Keep the notation \(U,J,\alpha,\beta,\gamma\) from the preceding
+near-cycle analysis, and let \(\kappa\) denote the number
+of degree-three vertices on shore \(C\), the blocks.
+Every block has positive link degree, including the possible
+isolated-path block. The six-omission inside-degree argument
+gives \(\kappa\le |J|\). On shore \(A\), the vertices
+of degree zero are precisely \(U\); on \(C\) there are none.
+The two counts of the links are
+\[
+ 2n-2|U|-\gamma+\alpha=2n-\beta+\kappa.
+\]
+Consequently the total number of exceptions to degree two
+is
+\[
+ |U|+\gamma+\alpha+\beta+\kappa
+       =3|U|+2\gamma+2\kappa. \tag{F1}
+\]
+The balance identity (V2) implies \(|U|+|J|\le1\).
+If \(|U|=1\), the preceding singleton-crossing argument
+gives \(\gamma=0\) and \(\kappa=0\), so there are three
+exceptions. Otherwise \(\gamma\le2\). When \(\gamma=2\),
+the isolated-path conclusion proved above ensures
+\(\kappa=0\): there are four exceptions and two of them
+are the degree-one neighbors of \(c_0\).
+When \(\gamma\le1\), equation (F1) and \(\kappa\le1\)
+give at most four exceptions. Equality requires
+\(\gamma=\kappa=1\), so \(J\) consists of the sole
+degree-three block. All crossing parts then have \(N=1\).
+The degree-one vertex lies in a part confined to its
+unique linked block, which must belong to \(J\) by
+restricted singleton exclusion. Thus this degree-one
+vertex and the degree-three block are adjacent exceptions.
+In both equality cases two exceptional vertices belong
+to the star of a single \(C\)-vertex: either two leaves,
+or the center and a leaf.
+
+\paragraph{New skeletons.}
+Use four disjoint copies of the same one-vertex-deleted
+Ellingham--Horton gadget as in the original construction,
+attached at the three ports of replaced base vertices
+on one bipartition shore. For the unrestricted theorem
+take a cubic bipartite graph with shores
+\(A_i,C_i\), \(i\in\mathbb Z/6\mathbb Z\), and adjacency
+\[
+ C_i\sim A_{i-1}, A_i,A_{i+1}.
+\]
+Replace \(C_0,C_1,C_2,C_3\) by the four gadgets, leaving
+\(C_4,C_5\) unreplaced. The resulting skeleton has 110
+vertices in each shore and 330 edges. For the restricted
+family take the cube described as $K_{4,4}$ minus a perfect
+matching, and replace all four vertices of its $C$ shore.
+This gives 108 vertices per shore and 324 edges. For both skeletons,
+the finite native table certifies simplicity, the
+three-crossing property used by the hub substitution,
+and the attachment properties in the preceding
+copy-exception argument.
+
+Recall that each gadget forces a degree exception in its
+interior, even when there is the single excluded
+two-edge path. Thus the four gadgets require at least
+four distinct exceptions. By (F1) this number must be
+exactly four, with one in each gadget and none outside.
+But the exceptional pair found above cannot lie in two
+different gadget interiors. Indeed the replacements
+occur only on shore \(C\) of the base. An unreplaced
+\(C\)-vertex has no neighbor in the interiors of the
+gadgets; each interior \(C\)-vertex has neighbors in
+its own gadget or outside all gadget interiors. In
+particular any two exceptional vertices in its star,
+if both belong to gadget interiors, belong to the same
+one. These incidence properties are checked in the
+native finite skeleton construction (see the
+\texttt{neighbor\_own\_copy} and
+\texttt{four\_obstruction} lemmas).
+This contradicts exactly one exception per gadget.
+The original Hamiltonian obstruction is reused.
+This argument uses the isolated-path result at deficit
+seven, not the stronger, earlier assumption of global
+retained-link connectivity.
+
+\paragraph{Arithmetic for \(n\) blocks.}
+The balance equation for a cubic bipartite skeleton
+with \(n\) vertices in each shore is
+\[
+ \sum_c d_c=s+3n.
+\]
+The edge total after hub substitution is \((2n-1)s\).
+Use \(n-1\) equal deficits \(d_0\) and one
+\(d_*=s+3n-(n-1)d_0\).
+The previous local bounds require \(d_c\ge7\) and hub
+sizes at most \(s-4\); additionally
+\(d_c\equiv2s\pmod3\) makes the corresponding total hub
+size \(2s-d_c-6\) divisible by three.
+For \(n=110\), choose \(d_0=9,8,7\) for the three
+residues \(0,1,2\). The inequality \(d_*\ge d_0\) is
+equivalent to \(s\ge110d_0-330\), exactly the three
+thresholds in Theorem \ref{thm:four-copy}. The congruence
+holds for the exceptional deficit as well, since
+\(3\mid(2n-1)\). The other bounds follow by the same
+balanced split into multiples of three as in the
+\(n=134\) proof: \(d_*<s\), all hub counts are positive,
+and \(2s-d_0-6\le6\lfloor(s-4)/3\rfloor\).
+The consecutive sizes 658, 659 and 660 satisfy the
+three guards, respectively, giving the uniform
+conclusion. The edge count is \(219s\).
+
+For \(n=108\), the corresponding calculation at
+\(s\equiv0\pmod3\), \(d_0=9\), gives
+\(s\ge108\cdot9-324=648\) and the edge count \(215s\).
+It is essential to keep the congruence hypothesis here.
+Summing \(d_c\equiv2s\pmod3\) requires
+\((2n-1)s\equiv0\pmod3\). Independently, the degree-sum
+identity in a cubic graph makes its edge cardinality
+divisible by three. Since \(215\not\equiv0\pmod3\),
+neither requirement can hold for the intended \(215s\)
+graph when \(3\nmid s\). The initially considered
+unrestricted bound 646 therefore fails for this
+specific construction. This is not a nonexistence
+result for arbitrary cubic counterexamples at such
+values of \(s\). The 110-per-shore skeleton removes
+that obstruction.
+
+\paragraph{Combined coverage of the two verified ranges.}
+The two constructions can be used separately according to the
+residue of the requested part size:
+\[
+\begin{array}{c|ccc}
+s\bmod3&0&1&2\\ \hline
+s\text{ at least}&648&550&440\\
+\text{edge count}&215s&219s&219s
+\end{array}
+\]
+In particular, for every integer \(s\ge646\) there is a cubic
+counterexample with both three-connectivity properties, using
+the indicated construction. Indeed, the first integer at
+least 646 of residue zero is 648; the two other residues
+satisfy their respective guards. One may also view this as
+filling the four missing residue-zero cases \(648,651,654,657\)
+of the unrestricted construction's guarded range.
+This is an immediate mathematical corollary of the two native
+theorems, also certified by the separate combination
+\href{https://github.com/zycxfyh/math-public/blob/9f470dc2b3a95d6a3367e70ab9db2c97a5f6d0f0/lean/p070-connected-six/threshold658/Combined646.lean}{\texttt{Combined646.lean}}.
+It does
+not resurrect a uniform \(215s\)-edge construction at 646:
+the nonzero residues use \(219s\) edges. Nor does the failure
+of both chosen guards at 645 establish a lower bound for
+counterexamples in general.
+
+\paragraph{Formal verification and provenance.}
+Both constructions preserve the literal original
+\texttt{HasSPartition} convention, including allowance
+for a final smaller part. The new terminal
+\texttt{ConnectedEdgePartitions.\allowbreak{}exists\_\allowbreak{}cubic\_\allowbreak{}graph\_\allowbreak{}without\_\allowbreak{}partition\_\allowbreak{}ge648\_\allowbreak{}mod3}
+has the two hypotheses \(648\le s\) and \(s\bmod3=0\),
+and concludes actual cubic regularity, both
+three-connectivity predicates, edge-set cardinality
+\(215s\) and nonexistence of the partition.
+The corresponding unrestricted terminal
+\texttt{exists\_\allowbreak{}cubic\_\allowbreak{}graph\_\allowbreak{}without\_\allowbreak{}partition\_\allowbreak{}ge658}
+has hypothesis \(658\le s\), cardinality \(219s\),
+and the same other conclusions. Each version has
+ten newly accepted dependent modules, reuses two
+prior object pairs, and records respectively 53 and
+60 standard/subset axiom reports. Concrete verified
+instances are \(648\) in the restricted family
+(\(139320\) edges); and \(440,550,658,660\) in the
+unrestricted family (\(96360,120450,144102,144540\)
+edges). Negative guard checks at \(437,547,657\)
+reject only the chosen sufficient arithmetic guards.
+All original constructions and the derivative sources
+retain the MIT attribution to the Hossain--Claude
+formalization of the Davis--Claude argument.
+Compared to the prior formal uniform threshold
+53868, the new threshold 658 is smaller by a factor
+\(53868/658\approx81.87\). This comparison refers
+to sufficient uniform bounds, not to the unknown
+least threshold for cubic counterexamples.
+
+\paragraph{Source of the restricted formal proof.}
+\href{https://github.com/zycxfyh/math-public/tree/0505cfa81c951a53a57cebda7c8fcb7fc11cb334/lean/p070-connected-six/threshold648-mod3}{Immutable native Lean source}.
+
+\paragraph{Source of the unrestricted formal proof.}
+\href{https://github.com/zycxfyh/math-public/tree/ef1c1657be9e302a49fe9ab6383d9ce9322d91cb/lean/p070-connected-six/threshold658}{Immutable native Lean source}.
+\section{Three copies and the uniform threshold 579}
+\label{sec:threecopy}
+
+The four-copy proof uses the concentration of two exceptions
+when the total reaches four. Under the slightly stronger local
+deficit condition \(d_c\ge8\), a different reduction permits
+only three copies. The improvement combines deletion of a
+single pendant retained link with an imbalance between the
+two shores inside a copy.
+
+\begin{theorem}\label{thm:threshold579}
+For every integer \(s\ge579\), there is a finite simple cubic
+graph, both \(3\)-vertex-connected and \(3\)-edge-connected,
+having exactly \(165s\) edges and no \(s\)-partition.
+The same construction works under the sharper residue guards
+\[
+\begin{array}{c|ccc}
+s\bmod3&0&1&2\\ \hline
+s\text{ at least}&498&415&581 .
+\end{array}
+\]
+No optimality of the sufficient threshold is asserted.
+\end{theorem}
+
+\paragraph{A third smaller skeleton.}
+Take a base with shores \(A_i,C_i\), \(i\in\mathbb Z/5\mathbb Z\),
+in which \(C_i\) is adjacent to the three \(A_j\) with
+\(j\notin\{i,i+1\}\). Replace \(C_0,C_1,C_2\) by
+copies of the same vertex-deleted Ellingham--Horton gadget.
+Each copy has 26 interior vertices in shore \(A\), and
+27 in shore \(C\); its three boundary edges go from an
+interior \(C\)-vertex to an exterior \(A\)-vertex.
+No interior \(A\)-vertex has an exterior \(C\)-neighbor.
+The resulting skeleton has 83 vertices per shore
+(166 vertices and 249 edges). Its necessary incidence
+and connectivity properties, and its copy boundaries,
+are checked with exact finite tables in the native proof.
+The inherited hub and port substitutions are unchanged.
+
+\paragraph{At most one degree-one vertex in shore \(A\).}
+With \(d_c\ge8\), the equality \(d_c=7\) in (V1) is
+impossible. Thus the earlier classification of
+\(\gamma=2\) rules that case out, giving \(\gamma\le1\).
+The retained link graph has every block in one connected
+component, by the previous deficit-cut argument for
+\(\gamma\le1\). We call this \(C\)-connectivity; it does
+not require every vertex of \(A\) to have a link.
+All blocks have positive degree, and the six-omission
+argument with hub cap \(s-4\) implies that a block of
+degree three belongs to \(J\).
+Let a bad vertex mean a vertex whose link degree is not
+two, including an uncrossed vertex of degree zero.
+Equation (F1) gives its total count.
+
+If \(|U|=1\), then \(|J|=\gamma=0\), hence \(\kappa=0\).
+If every \(A\)-vertex has positive degree, no degree-one
+vertex remains, so all \(A\)-degrees are at least two
+and all \(C\)-degrees at most two. Equality of the
+degree sums forces degree two at every vertex.
+This is already impossible by the copy obstruction.
+Otherwise there is a zero-degree \(A\)-vertex and at most
+three bad vertices.
+
+If \(U=\varnothing\) and either \(\gamma=0\) or
+\(J=\varnothing\), (F1) gives at most two bad vertices.
+The same holds for \(\gamma=1\), \(|J|=1\), \(\kappa=0\).
+The only remaining case has \(\gamma=\kappa=|J|=1\).
+The unique degree-one vertex \(a\in A\) has its crossing
+part confined to the sole block \(c\in J\), by the
+single-crossing exclusion; hence its unique link goes to
+\(c\). This is also the unique degree-three block.
+
+Delete just the selected link \(ac\), obtaining a new
+retained subgraph \(F'\). The uniqueness of the port
+follows from simplicity of the skeleton. The degrees
+of \(a,c\) change from one and three to zero and two;
+all others are unchanged. Thus \(F'\) has a zero-degree
+\(A\)-vertex and at most three bad vertices. Crucially
+\(F'\) still has \(C\)-connectivity. To see this in cut form,
+let Boolean labels \(T_A,T_C\) agree on endpoints of every
+selected link of \(F'\). Extend to labels for the original
+\(F\) by setting \(T'_A(a)=T_C(c)\) and leaving the other
+labels unchanged. Since \(a\) had exactly one link, all
+original links now respect these labels. The original
+\(C\)-connectivity forces the same closure on the
+\(C\)-vertices. We do not require that the modified
+\(F'\) itself arises from a putative partition.
+
+\paragraph{A zero-degree vertex cannot account for a whole copy.}
+Every one of the three disjoint gadgets requires a bad
+vertex in its interior, by the original non-Hamiltonian
+copy obstruction applied to a subgraph with
+\(C\)-connectivity. In particular at most two bad
+vertices are impossible.
+
+For an arbitrary selected subgraph \(F\) of the skeleton
+(not necessarily a partition-induced subgraph), fix one
+copy and denote its interior shores by \(C_i,A_i\).
+Double-counting selected edges within the copy gives
+\[
+ \sum_{c\in C_i}\deg_F(c)-\sum_{a\in A_i}\deg_F(a)
+       = \bigl|\{\text{selected boundary edges of }i\}\bigr|
+       \le3.
+\]
+Internal selected edges cancel, no edge leaves an
+interior \(A\)-vertex for an exterior \(C\)-vertex, and
+there are exactly three potential boundary edges.
+The native proof checks the exact slot incidences and
+performs this fiberwise double count.
+
+If an interior \(A\)-vertex of degree zero were the only
+bad vertex of that copy, the left side would be
+\(27\cdot2-(25\cdot2+0)=4\), contradiction.
+Thus in the case of at most three bad vertices and a
+degree-zero vertex in \(A\), if the zero-degree vertex
+is exterior to all copies, at most two bad vertices
+remain available to the three copies. If it is interior,
+its own copy requires an additional bad vertex, again
+leaving too few for the other two copies.
+Both are impossible. This covers the original selected
+link subgraph and the modified one after deletion of
+the pendant edge. The argument uses the stronger deficit
+eight, not a proposed deficit-seven argument for three
+copies.
+
+\paragraph{Arithmetic.}
+With \(n=83\), set \(d_0=9,8,10\) in residues
+\(0,1,2\) of \(s\) modulo three, respectively, and let
+\[
+ d_*=s+249-82d_0,\qquad
+ d_c=d_0\quad\text{on the other 82 blocks}.
+\]
+The required conditions \(8\le d_c<s\),
+\(d_c\equiv2s\pmod3\), and \(\sum d_c=s+249\)
+hold under \(s\ge83d_0-249\), giving thresholds
+498, 415, 581. In particular \(d_*<s\) because
+\(82d_0>249\), and the congruence holds since
+\(83\equiv2\pmod3\). For the actual two-hub sizes the
+balanced multiples of three obey \(h_{c,i}\le s-4\)
+as in the deficit-eight proof: for \(s=3q+r\),
+\(2s-d_0-6\) is \(6q-15,6q-12,6q-12\) in
+the three residues, whereas
+\(6\lfloor(s-4)/3\rfloor\) is
+\(6q-12,6q-6,6q-6\), respectively.
+The lower hub size is positive from \(d_c<s\) and
+\(s\ge415\). The consecutive sizes \(579,580,581\)
+pass the corresponding guards; increasing by three
+preserves them. The edge count after the substitutions
+is \((2n-1)s=165s\).
+The previous 646 combined range combines the two four-copy
+results and now has its own native terminal; the present
+single three-copy construction has a smaller native
+uniform threshold.
+
+\paragraph{Formal scope.}
+The final actual theorem
+\texttt{ConnectedEdgePartitions.\allowbreak{}exists\_\allowbreak{}cubic\_\allowbreak{}graph\_\allowbreak{}without\_\allowbreak{}partition\_\allowbreak{}ge579}
+has hypothesis \(579\le s\), and concludes the
+three regular-degree/vertex-connectivity/edge-connectivity
+predicates, edge-set cardinality \(165s\), and nonexistence
+of an original \texttt{HasSPartition}.
+The nine affected native modules include the new
+three-copy skeleton, its incidence and boundary lemmas,
+the refined final count, and the pendant-edge deletion
+obstruction. The independent audit gives 61 accepted
+standard/subset axiom reports. Exact concrete controls
+at \(s=415,498,579,581\) give edge counts
+\(68475,82170,95535,95865\). Negative controls at
+\(412,495,578\) reject only the sufficient arithmetic
+guards, not the existence of smaller counterexamples.
+The original MIT provenance remains intact. Relative to
+the original sufficient bound \(53868\), the new one is
+smaller by a factor \(53868/579\approx93.04\).
+
+\paragraph{Source of the threshold-579 proof.}
+\href{https://github.com/zycxfyh/math-public/tree/8c2d1f21ec637e804f55658893132f03a11ce2b6/lean/p070-connected-six/threshold579}{Immutable Lean source, independently verified audit and replay instructions}.
+
+\section{Replacing the gadgets: the uniform threshold 537}
+\label{sec:gk537}
+
+The preceding proof of the three-copy obstruction uses only
+the existence of a non-Hamiltonian, simple, cubic,
+3-connected bipartite graph, its three-terminal
+vertex-deleted gadget, and the interior bipartition imbalance
+of one. The smaller Georges--Kelmans graph has order 50
+rather than 54. Its non-Hamiltonicity is classical \cite{georges1989}; indeed
+Brinkmann, Goedgebeur and McKay proved that no smaller simple
+3-connected bipartite cubic graph is non-Hamiltonian
+\cite{bggm}. We use this known graph, not a claim of a new
+non-Hamiltonian graph or a new minimality theorem.
+
+\begin{theorem}\label{thm:threshold537}
+For every integer \(s\ge537\), there exists a finite simple
+cubic graph, both \(3\)-vertex-connected and
+\(3\)-edge-connected, with exactly \(153s\) edges and no
+\(s\)-partition. More precisely, the sufficient residue
+guards for this construction are
+\[
+\begin{array}{c|ccc}
+s\bmod3&0&1&2\\ \hline
+s\text{ at least}&462&385&539 .
+\end{array}
+\]
+No minimality of this counterexample threshold is claimed.
+\end{theorem}
+
+\paragraph{The reduced skeleton.}
+Apply the same three-copy substitution to the simple cubic
+\(5+5\) base of Section \ref{sec:threecopy}, replacing three
+vertices on shore \(C\), now by copies of the
+vertex-deleted Georges--Kelmans graph.
+A root deleted from shore \(A\) leaves a gadget with
+24 interior \(A\)-vertices and 25 interior \(C\)-vertices.
+The three terminal edges go from interior \(C\)-vertices
+to exterior \(A\)-vertices. The two full shores of the
+skeleton consequently each contain \(5+3\cdot24=77\)
+vertices, with 154 vertices and 231 edges in total.
+The native construction verifies its finite adjacency,
+terminal incidences and three-crossing property.
+
+For the copy obstruction, the new formal proof uses
+the exact finite Georges--Kelmans graph rather than
+assuming that its known non-Hamiltonicity automatically
+transports to a new Lean representation. In particular
+the independent audit explicitly checks
+\texttt{Georges.check\_sound},
+\texttt{Georges.checkLeft}, \texttt{Georges.checkRight},
+\texttt{Georges.center\_check}, \texttt{Georges.union\_cut}
+and \texttt{Georges.no\_hamiltonian}. All are accepted
+native declarations, independent of the previous Horton
+encoding. The fixed graph data use Gr\"unbaum's incidence table \cite{grunbaumGK}. The native finite certificate splits the 50 vertices into pieces of sizes 22, 22 and 6: the two large-piece proof trees have 2941 and 4959 nodes, and the center checks 288 combinations, of which four meet the local degree conditions but each has a disconnected cut. The soundness checker establishes non-Hamiltonicity of this fixed graph, not by an external enumeration oracle. The separate five-module graph certificate has 18 accepted standard/subset reports. The source data and scholarly reference identify a fixed known graph; we make no claim of having established
+the classical minimality computationally.
+
+The generic low-eight final-count lemma is unchanged.
+It yields \(C\)-connectivity and the same three alternatives
+for the bad-vertex count, as in Section \ref{sec:threecopy}.
+The boundary argument still applies exactly: if a
+zero-degree interior \(A\)-vertex were the only bad vertex
+of its copy, the degree imbalance would be
+\(25\cdot2-(23\cdot2+0)=4\), larger than the three
+boundary edges. Thus the zero-degree case with at most
+three bad vertices is impossible, and the pendant-link
+deletion converts the last remaining degree-three/degree-one
+case to precisely this one. This discharges the
+three-copy obstruction on the new, smaller skeleton.
+The inherited port and hub replacement suffices as before.
+
+\paragraph{Arithmetic and formal conclusion.}
+Now \(n=77\), and set the base deficits to \(9,8,10\)
+in residues \(0,1,2\), with one exceptional deficit
+\(d_*=s+231-76d_0\).
+The sum is \(s+231\), and the constraints \(d_*\ge d_0\),
+\(d_*<s\), and \(d_*\equiv2s\pmod3\) follow as above
+from \(77\equiv2\pmod3\) and \(s\ge77d_0-231\).
+Those three lower bounds are \(462,385,539\).
+The balanced two-hub split still obeys \(h_{c,i}\le s-4\);
+the same residue-specific inequality for \(d_0=9,8,10\)
+used in the 83-per-shore proof is independent of \(n\).
+The first three successive integers \(537,538,539\)
+satisfy these respective guards, so all \(s\ge537\)
+are covered. The final cubic graph has
+\((2n-1)s=153s\) edges, compatible with degree-sum
+divisibility in every residue.
+
+The actual native terminal
+\texttt{exists\_\allowbreak{}cubic\_\allowbreak{}graph\_\allowbreak{}without\_\allowbreak{}partition\_\allowbreak{}ge537}
+has the single threshold hypothesis \(537\le s\) and
+concludes the original simplicity, cubic regularity,
+both three-connectivity predicates, exact edge-set
+cardinality \(153s\), and absence of an original
+\(s\)-partition. The guarded terminal further covers
+the three residue bounds above. Nine new or affected
+modules and 62 accepted standard/subset axiom reports
+qualify this construction. Explicit checked instances
+\(s=385,462,537,539\) have respectively
+\(58905,70686,82161,82467\) edges. The guard negatives
+\(382,459,536\) are only failures of the sufficient
+arithmetic predicates. Earlier proofs remain available
+separately; the new actual uniform bound is smaller than
+53868 by a factor \(53868/537\approx100.31\).
+
+\paragraph{Source of the threshold-537 proof.}
+\href{https://github.com/zycxfyh/math-public/blob/d6f8e6d1c426b1f4400b06c5ab0bbed395113bf3/lean/p070-connected-six/threshold537/Conjectures/ConnectedEdgePartitions.lean}{Immutable original threshold theorem} and
+\href{https://github.com/zycxfyh/math-public/tree/d6f8e6d1c426b1f4400b06c5ab0bbed395113bf3/lean/p070-connected-six/threshold537}{source archive, audit and replay instructions}.
+This release contains fifteen versioned Lean sources:
+nine new or rechecked modules and six reused sources.
+The earlier MIT-licensed formalization by Hossain and
+Claude and each intervening verified construction retain
+their own immutable source provenance. None of the
+sufficient thresholds asserts an optimal counterexample
+size or excludes counterexamples below its stated range.
+
+If readers know of related prior work or equivalent results that we may have overlooked, we welcome correspondence.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
+
+

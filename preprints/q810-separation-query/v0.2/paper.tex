@@ -1,0 +1,176 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\lefthyphenmin=2
+\righthyphenmin=3
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dist}{d}
+\newcommand{\toggle}[2]{#1\mathbin{\triangle}#2}
+\newcommand{\ind}[1]{[#1]}
+\title[One-edge nearest neighbours in separation distance]{A one-edge nearest neighbour in separation distance for recursively decomposable graphs}
+\author{Zihan Xi}
+\date{Research manuscript, version 0.2, 2 January 2027}
+\subjclass[2020]{05C40, 05C76, 68T37}
+\keywords{Markov networks, separation distance, nearest neighbour, cographs, formal verification}
+% Reproducibility links pin the reviewed source and completed replay.
+\begin{document}
+\begin{abstract}
+Harviainen, Parviainen and Sharma conjectured that a nearest distinct undirected graph in conditional-independence query distance can always be obtained by adding or deleting one edge. We prove the conjecture for finite graphs admitting a recursive decomposition into disjoint unions and complete joins of singletons, equivalently the cograph class under its classical recursive description. Competitors are arbitrary simple graphs on the same labelled vertex set, not necessarily graphs in the recursive class. A restriction argument handles joins, while a weighted distance identity and an upper bound on an available single-edge edit handle disjoint unions. The result has a Lean formalization on supplied finite-depth decompositions. No general resolution of the conjecture is claimed.
+\end{abstract}
+\maketitle
+
+\section{Problem and result}
+Harviainen, Parviainen and Sharma \cite{HPS}, Section 3.2 and Conjecture 1, ask whether a nearest neighbour of an undirected Markov network in separation distance can be obtained by adding or deleting a single edge. They prove this for chains of order $n\geq3$, where the distance to a nearest graph is $2^{n-2}-1$ (Theorem 2). We address a different family using its recursive graph structure. An October 2026 non-peer-reviewed research report \cite{catalogue2026}, Section 4, gives a sufficient endpoint criterion, proves the conjecture for complete multipartite graphs (a subclass of cographs), and reports exhaustive checks through seven vertices; we have not independently reproduced those computational checks.
+
+Throughout, the graphs are finite, simple and undirected, and a comparison is between graphs on the same labelled set $V$. A query is an unordered pair $\{u,v\}\subseteq V$ of distinct vertices and a conditioning set $S\subseteq V\setminus\{u,v\}$. It is a separation query: the outcome is independent precisely when $u$ and $v$ are in different components of $G[V\setminus S]$. It is convenient to record the retained set $T=V\setminus S$ instead. Write
+\[
+ \mathcal{Q}(V)=\{(\{u,v\},T):u\ne v,\ \{u,v\}\subseteq T\subseteq V\}.
+\]
+For $q=(\{u,v\},T)\in\mathcal{Q}(V)$, let $r_G(q)$ be the truth value of connectivity between $u$ and $v$ in $G[T]$. Thus the separation answer is the negation of $r_G(q)$. The separation distance in \cite{HPS} is exactly
+\[
+ \dist(G,H)=\big|\{q\in\mathcal{Q}(V):r_G(q)\ne r_H(q)\}\big|.
+\]
+Each pair is counted once and, when $n=|V|\geq2$, there are $\binom n2 2^{n-2}$ admissible queries. We denote a single unordered edge toggle by $\toggle{G}{e}$, where $e=\{u,v\}$ with $u\ne v$; it deletes $e$ if present and adds it if absent.
+
+The recursive family is defined as follows. A graph on at most one vertex belongs to the family. For a larger graph, there must be a partition $V=A\sqcup B$ into two nonempty sets such that the two induced graphs belong to the family and either no cross edges are present (a disjoint union), or every cross edge is present (a complete join). Equivalently, a graph in the family admits a finite binary decomposition of this form. For nonempty graphs this is the classical recursive description of cographs: Corneil, Lerchs and Stewart Burlingham \cite{Corneil} use union and complementation, which give the same class because a join is the complement of the union of the complements, and the union/join class is closed under complementation. The latter follows immediately by induction on a decomposition.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a graph in the recursive family on a labelled set $V$ with $|V|\geq2$. There is an unordered pair $e$ of distinct vertices such that $K=\toggle{G}{e}$ differs from $G$ exactly on $e$ and
+\[
+ \dist(G,K)\leq\dist(G,H)
+ \qquad\text{for every graph $H$ on $V$ with $H\ne G$.}
+\]
+In addition, there exists a single-edge toggle of $G$ with distance at most $2^{|V|-2}$.
+\end{theorem}
+
+In particular, the nearest-neighbour assertion holds for every finite cograph of order at least two. The quantifier over $H$ is not restricted to cographs. The assertion is existential; it does not say that every minimizing competitor is a single-edge edit.
+
+\section{Query comparisons}
+We use three elementary facts about the distance. Write $H\subseteq G$ for inclusion of edge sets on the same fixed vertex set.
+
+\begin{lemma}\label{lem:basic}
+\begin{enumerate}
+\item The distance is symmetric, $\dist(G,G)=0$, and $\dist(G,H)>0$ when $H\ne G$. If $H\subsetneq G$, some deleted edge $e\in E(G)\setminus E(H)$ satisfies
+\[
+ \dist(G,\toggle{G}{e})\leq\dist(G,H).
+\]
+\item For any $A\subseteq V$ and any $G,H$ on $V$,
+\[
+ \dist(G[A],H[A])\leq\dist(G,H).
+\]
+If $V=A\sqcup B$, both $G$ and $H$ are complete across the partition, and $G[B]=H[B]$, then
+\[
+ \dist(G,H)=\dist(G[A],H[A]).
+\]
+\item If $u\ne v$ are in different connected components of $G$ and $uv\in E(H)$, then
+\[
+ \dist(G,H)\geq 2^{|V|-2}.
+\]
+The last bound has no restriction on other edits in $H$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Symmetry and the zero diagonal follow from counting disagreements. If $G\ne H$, some pair of vertices has different adjacency. The query retaining exactly those two vertices detects the difference. Reachability in every retained set is monotone under edge inclusion. For $H\subseteq J\subseteq G$, every query on which $G$ and $J$ differ also differs between $G$ and $H$. Take $J=G-e$ for an edge missing in $H$.
+
+Queries on $A$ are exactly the queries on $V$ whose retained set lies in $A$, with the same connectivity answers. This gives the restriction inequality. Under the complete-join assumptions, every retained set meeting both shores is connected in both graphs: two vertices on one shore can be joined through a vertex of the other, and opposite-shore vertices are adjacent. Retained sets wholly in $B$ have identical induced graphs. Hence only queries wholly retained in $A$ contribute, giving equality.
+
+Finally, endpoints in different components of $G$ remain disconnected in every retained set containing them. The direct edge in $H$ connects them in all such sets. There are exactly $2^{|V|-2}$ choices, obtained by selecting the other retained vertices independently.
+\end{proof}
+
+\begin{lemma}[Disjoint-union distance]\label{lem:union}
+Suppose $V=A\sqcup B$, and neither $G$ nor $H$ has a cross edge. Then
+\[
+ \dist(G,H)
+ =2^{|B|}\dist(G[A],H[A])
+  +2^{|A|}\dist(G[B],H[B]).
+\]
+\end{lemma}
+\begin{proof}
+Queries with endpoints on opposite shores give the same answer in both graphs. If both endpoints lie in $A$, their connectivity depends only on the retained vertices in $A$, since no path can leave that set of vertices for $B$. For each disagreeing query on $A$, the retained vertices in $B$ may be chosen arbitrarily, giving exactly $2^{|B|}$ distinct disagreements on $V$. Every disagreement with endpoints in $A$ occurs uniquely in this way. The analogous count for endpoints in $B$ is disjoint from it, giving the identity.
+\end{proof}
+
+An edge toggle inside one shore changes precisely the corresponding induced graph, leaving all adjacency on the other shore and across the partition unchanged. Consequently, if $e\subseteq A$, toggling it in a join has exactly the child distance on $A$ by Lemma \ref{lem:basic}(2). Toggling it in a disjoint union has exactly $2^{|B|}$ times that distance by Lemma \ref{lem:union}. The corresponding statements hold for the other shore. Importantly, these equalities concern the selected toggle of $G$, not an arbitrary competitor.
+
+\section{Recursive dominance}
+For a graph $G$ on $V$ consider the following properties:
+\begin{align*}
+ D(G):\ &\forall H\ne G\quad\exists e\subseteq V,\ |e|=2,\quad
+          \dist(G,\toggle{G}{e})\leq\dist(G,H),\\
+ B(G):\ &\exists e\subseteq V,\ |e|=2,\quad
+          \dist(G,\toggle{G}{e})\leq2^{|V|-2}.
+\end{align*}
+Only graphs of order at least two are considered in $B(G)$. Say that $G$ is good if $D(G)$ holds and either $|V|\leq1$ or $B(G)$ holds. Graphs on at most one vertex are good because they admit no distinct graph on the same vertex set. The extra bound in $B(G)$ will be used to handle arbitrary competitors that add a cross edge to a union.
+
+\begin{lemma}[Join step]\label{lem:joinstep}
+A complete join of two good graphs on disjoint nonempty shores $A,B$ is good.
+\end{lemma}
+\begin{proof}
+Let $G$ be the join and $H\ne G$ an arbitrary graph on $A\sqcup B$. If $H[A]\ne G[A]$, the child's property $D(G[A])$ provides a toggle $e$ in $A$ such that
+\[
+ \dist(G,\toggle{G}{e})
+ =\dist(G[A],\toggle{G[A]}{e})
+ \leq \dist(G[A],H[A])\leq\dist(G,H).
+\]
+The same argument applies if the restriction to $B$ differs. Otherwise both restrictions agree. Every cross edge is already present in $G$, so $H\subsetneq G$. Lemma \ref{lem:basic}(1) gives a single deleted edge that dominates $H$. This proves $D(G)$ even when $H$ makes simultaneous cross and internal edits.
+
+For the bound $B(G)$, if a child on $A$ has at least two vertices, lift its bounded toggle. Its distance is unchanged and is at most $2^{|A|-2}\leq2^{|V|-2}$. The same applies if the child on $B$ has at least two vertices. In the remaining case both shores are singletons, $G=K_2$, and deleting its sole edge changes exactly the one query. Its distance is $1=2^{|V|-2}$, as required.
+\end{proof}
+
+\begin{lemma}[Union step]\label{lem:unionstep}
+A disjoint union of two good graphs on disjoint nonempty shores $A,B$ is good.
+\end{lemma}
+\begin{proof}
+First obtain $B(G)$. If $|A|\geq2$, a bounded child toggle $e$ lifts to a toggle of distance
+\[
+ \dist(G,\toggle{G}{e})
+ =2^{|B|}\dist(G[A],\toggle{G[A]}{e})
+ \leq2^{|B|}2^{|A|-2}=2^{|V|-2}.
+\]
+The case $|B|\geq2$ is symmetric. If both shores are singletons, adding the edge to the empty graph on two vertices changes its only query, again giving the bound.
+
+Now let $H\ne G$ be arbitrary. If $H$ has any cross edge, its endpoints lie in different components of $G$, and Lemma \ref{lem:basic}(3) gives $\dist(G,H)\geq2^{|V|-2}$. The bounded toggle just found is therefore no farther away than $H$, regardless of the other edits in $H$.
+
+Otherwise $H$ has no cross edge. At least one restriction differs, as equality of both restrictions and absence of cross edges would imply $H=G$. If the restriction to $A$ differs, use $D(G[A])$ and the weighted identity:
+\begin{align*}
+ \dist(G,\toggle{G}{e})
+ &=2^{|B|}\dist(G[A],\toggle{G[A]}{e})\\
+ &\leq2^{|B|}\dist(G[A],H[A])\\
+ &\leq\dist(G,H).
+\end{align*}
+The other case is symmetric. This proves $D(G)$ and completes the step.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Induction on the supplied finite decomposition, with the at-most-one-vertex base and Lemmas \ref{lem:joinstep} and \ref{lem:unionstep}, proves that $G$ is good.
+
+Since $|V|\geq2$, a toggle exists and gives a graph distinct from $G$. The nonempty set
+\[
+ \{\dist(G,H):H\ne G,\ H\text{ a graph on }V\}\subseteq\mathbb{N}
+\]
+has a least member $m$ attained by some $H_0$. Apply $D(G)$ to $H_0$. It supplies a toggle with distance at most $m$, and the resulting graph is itself a distinct competitor, so its distance equals $m$. The separate bound is $B(G)$.
+\end{proof}
+
+\section{Formal verification and contribution scope}
+The proof has been formalized in Lean using native \texttt{SimpleGraph}, queries with ordered endpoints $u<v$ to represent an unordered pair once, and reachability on the induced retained vertex set. The terminal declaration
+\[
+\texttt{Q810.original\_closest\_on\_recursive\_family}
+\]
+uses an explicit finite-depth \texttt{SplitCertificate} on actual induced subgraphs, and two distinct vertices. Its conclusion includes distinctness of the toggled graph, reversal of adjacency for the selected pair, invariance for every other unordered pair, and the distance inequality over every distinct labelled competitor. Attainment uses the least natural distance via \texttt{Nat.find}. The proof does not assume the desired inequality as one of the decomposition conditions. The separate upper bound in Theorem \ref{thm:main} follows from the second component \texttt{Good.2} of the verified result \texttt{Q810.good\_of\_split}, which yields \texttt{Subsingleton V} or \texttt{B G}; the distinct vertices exclude the first case. In Lean, \texttt{B G} is the bounded-toggle existential on every finite vertex type, so it is false on an at-most-one-vertex type. This is equivalent to the paper's convention of requiring $B$ only in the nontrivial case.
+
+The recursive description of classical cographs is prior graph theory \cite{Corneil}; the Lean terminal does not include a separate native equivalence between general $P_4$-free presentations and \texttt{SplitCertificate}. The proof also does not establish the conjecture for arbitrary graphs, address the directed Bayesian-network conjecture, characterize all minimizers, or assert an exact numerical recurrence for the optimum.
+
+\paragraph{Reproducibility.}
+Lean version 4.38.0-rc2 and the exact pinned Mathlib source were used for the terminal proof.
+The \href{https://github.com/zycxfyh/math-public/tree/f2611e11d7e3df3cbb8a40c105eb77f164774076/lean/q810-separation-query}{immutable source tree}, \href{https://github.com/zycxfyh/math-public/blob/f2611e11d7e3df3cbb8a40c105eb77f164774076/lean/q810-separation-query/Q810Recursive.lean}{terminal proof}, and \href{https://github.com/zycxfyh/math-public/blob/f2611e11d7e3df3cbb8a40c105eb77f164774076/lean/q810-separation-query/NATIVE-PUBLIC-VERIFICATION.json}{native verification receipt} are available at the merged revision. The native audit covers 168 named declarations in 23 modules, using only subsets of the standard Lean axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, with no \texttt{sorry}. The subsequent \href{https://github.com/zycxfyh/math-public/actions/runs/53266633319/job/164957645325}{independent Linux CI replay} of the accepted pull request compiled all 23 modules without reusing project objects, checked the names, defining modules and axiom sets of all 168 declarations, and completed kernel replay.
+
+\paragraph{Contribution and AI disclosure.}
+Zihan Xi set the research direction and problem priorities, coordinated the research and verification work, and specified the standards for formal verification and disclosure. ChatGPT agents contributed literature research, mathematical exploration and proof construction, Lean formalization, computational verification, and preparation of this manuscript. The mathematical derivations are not attributed solely to the human contributor.
+
+If readers know of related prior work or equivalent results that we may have overlooked, we welcome correspondence.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

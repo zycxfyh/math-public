@@ -1,5 +1,10 @@
 # Connected six-edge partitions of inflated cubic skeletons
 
+## Current editorial edition (threshold2008) v0.4
+
+[PDF](threshold2008/v0.4/paper.pdf) · [Editable LaTeX](threshold2008/v0.4/paper.tex) · [Bibliography](threshold2008/v0.4/references.bib) · [Version record](threshold2008/v0.4/VERSION.md) · [Proof and render evidence](threshold2008/v0.4/ARTIFACT.md) · [Render quality](threshold2008/v0.4/RENDER-QUALITY.json). Editorial revision of the [preceding edition](threshold2008/v0.3/paper.pdf): specific prior-work attribution and contribution wording are clarified; the mathematical statements, proof scope and existing Lean evidence are unchanged.
+
+
 **Threshold 537 verification note.** The [complete axiom projection](P070-threshold537-AXIOMS-COMPLETE.txt) restores the three wrapped records from the original native audit. The [projection addendum](P070-threshold537-AXIOMS-COMPLETE-ADDENDUM.json) binds the old and new digests and parsing rules. The original `AXIOMS.txt` and verification receipts remain unchanged; no theorem or proof was changed or re-executed.
 
 ## Uniform counterexamples from size 646

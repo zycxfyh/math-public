@@ -1,5 +1,10 @@
 # Erdős #938: a finite interval of powerful numbers
 
+## Current editorial edition v0.2
+
+[PDF](v0.2/paper.pdf) · [Editable LaTeX](v0.2/paper.tex) · [Bibliography](v0.2/references.bib) · [Version record](v0.2/VERSION.md) · [Proof and render evidence](v0.2/ARTIFACT.md) · [Render quality](v0.2/RENDER-QUALITY.json). Editorial revision of the [preceding edition](v0.1/paper.pdf): specific prior-work attribution and contribution wording are clarified; the mathematical statements, proof scope and existing Lean evidence are unchanged.
+
+
 A powerful number has every prime divisor p appearing with p^2 also
 dividing the number. In the closed interval
 

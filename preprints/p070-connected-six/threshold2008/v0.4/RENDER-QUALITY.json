@@ -1,0 +1,380 @@
+{
+  "scope": "Editorial manuscript revision only; no mathematical statement or proof rerun.",
+  "status": "PASS_ALL_PAGES_VISUAL_AUTHOR",
+  "source_revision": {
+    "old": "preprints/p070-connected-six/threshold2008/v0.3",
+    "new": "preprints/p070-connected-six/threshold2008/v0.4",
+    "old_pdf_sha256": "7134ae4d920ca8c4c46ec6c164dd49b64976d12215e802056ce180c962c4d0e1",
+    "render_predecessor": "pdfLaTeX",
+    "kind": "research manuscript",
+    "sources": [
+      {
+        "file": "paper.tex",
+        "old_sha256": "f42bb67953f7738118ea14a22f660cb2d6dab81bba3a76a7543171d962e997bc",
+        "new_sha256": "c51a6b9d78f87ba14bd5dd32de5af76caba9b68199a4ac9d188fdffaf10b0c06",
+        "old_bytes": 55898,
+        "new_bytes": 56002,
+        "modified": true,
+        "reviewed_source_sha256": "c51a6b9d78f87ba14bd5dd32de5af76caba9b68199a4ac9d188fdffaf10b0c06"
+      },
+      {
+        "file": "references.bib",
+        "old_sha256": "8a81f8938a7420f245c292551d63692ad04834d0c051ae40890e4758cba6749f",
+        "new_sha256": "8a81f8938a7420f245c292551d63692ad04834d0c051ae40890e4758cba6749f",
+        "old_bytes": 2222,
+        "new_bytes": 2222,
+        "modified": false,
+        "reviewed_source_sha256": "8a81f8938a7420f245c292551d63692ad04834d0c051ae40890e4758cba6749f"
+      }
+    ],
+    "edits": [
+      {
+        "file": "paper.tex",
+        "kind": "specific attribution/scope",
+        "before": "The result is a refinement of the same Claude--Davis construction as formalized by Hossain and Claude, not a separate first refutation of the conjecture.",
+        "after": "We refine the same Claude--Davis construction formalized by Hossain and Claude, reducing the sufficient threshold to 537."
+      },
+      {
+        "file": "paper.tex",
+        "kind": "one invitation before references",
+        "after": "If readers know of related prior work or equivalent results that we may have overlooked, we welcome correspondence."
+      },
+      {
+        "file": "paper.tex",
+        "kind": "edition label",
+        "version": "0.4",
+        "date": "2 January 2027"
+      }
+    ],
+    "status": "SOURCE_DRAFT_NOT_RENDERED"
+  },
+  "old_public_base": "cf75ea64ad12555bdef9e5b86f3380fafc71c9a8",
+  "new_pdf_sha256": "4b29ab393554867120956bb168e809040f5cc80cab8bf2b9a1e3cd35ad75e0a0",
+  "new_pdf_bytes": 331346,
+  "pages": 19,
+  "old_pages": 19,
+  "render_tool": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian); bibtex 0.99d where used",
+  "render_config": "Isolated configured format and font map from existing installed TeX files. No new package or installation.",
+  "render_steps": [
+    {
+      "argv": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "seconds": 2.021,
+      "log": "pass1-pdflatex.stdout.txt",
+      "sha256": "0fe70e280e567bc8759734e27dc54158e2ed0c2808a0b3113648aadee0692541"
+    },
+    {
+      "argv": [
+        "bibtex",
+        "paper"
+      ],
+      "exit": 0,
+      "seconds": 0.009,
+      "log": "pass2-bibtex.stdout.txt",
+      "sha256": "2a9a1324296a15e4c11c69c5a6f9d728b127ba6bb1bda285b871e7e211de6ef4"
+    },
+    {
+      "argv": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "seconds": 1.523,
+      "log": "pass3-pdflatex.stdout.txt",
+      "sha256": "0fa02ef376a8d097b6cdf4f0b3190f52b9a2a8f8fb84210a9b81e9907248c369"
+    },
+    {
+      "argv": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "seconds": 1.752,
+      "log": "pass4-pdflatex.stdout.txt",
+      "sha256": "a5ca928601869dedff3d73443c9acbb05da580b31cf08d1f5dbfbeb9fb22eef2"
+    }
+  ],
+  "final_log_sha256": "09ccda0db42d2f3e3bbc393ba47ad587546fec0bc8748bedc59490ce1ca3946f",
+  "warnings": [
+    "Underfull \\vbox (badness 1939) has occurred while \\output is active []",
+    "Underfull \\vbox (badness 5681) has occurred while \\output is active []",
+    "Underfull \\hbox (badness 3482) in paragraph at lines 1039--1057",
+    "Underfull \\hbox (badness 1603) in paragraph at lines 1039--1057",
+    "Underfull \\hbox (badness 5245) in paragraph at lines 1039--1057",
+    "Underfull \\hbox (badness 10000) in paragraph at lines 1104--1116",
+    "Underfull \\hbox (badness 1117) in paragraph at lines 1104--1116",
+    "Underfull \\vbox (badness 10000) has occurred while \\output is active []"
+  ],
+  "one_correspondence_invitation": true,
+  "all_fonts_embedded": true,
+  "all_page_text_within_page": true,
+  "no_undefined_refs_missing_glyphs_or_errors": true,
+  "no_lost_external_uris": true,
+  "old_distinct_uri_count": 9,
+  "new_distinct_uri_count": 9,
+  "page_bounds": [
+    {
+      "page": 1,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67193603515625,
+        149.36720275878906,
+        485.39678955078125,
+        711.564208984375
+      ]
+    },
+    {
+      "page": 2,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67198944091797,
+        95.87310791015625,
+        485.3961181640625,
+        701.7987670898438
+      ]
+    },
+    {
+      "page": 3,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.671875,
+        95.87310791015625,
+        485.3841857910156,
+        700.251220703125
+      ]
+    },
+    {
+      "page": 4,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67198181152344,
+        95.87310791015625,
+        485.40692138671875,
+        700.2510986328125
+      ]
+    },
+    {
+      "page": 5,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6719970703125,
+        95.87310791015625,
+        485.3970031738281,
+        700.2513427734375
+      ]
+    },
+    {
+      "page": 6,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67190551757812,
+        95.87310791015625,
+        485.40679931640625,
+        700.953125
+      ]
+    },
+    {
+      "page": 7,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67198181152344,
+        95.87310791015625,
+        485.3849792480469,
+        701.8871459960938
+      ]
+    },
+    {
+      "page": 8,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67193603515625,
+        95.87310791015625,
+        485.40692138671875,
+        700.2512817382812
+      ]
+    },
+    {
+      "page": 9,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6729965209961,
+        95.87310791015625,
+        485.3860168457031,
+        701.2451171875
+      ]
+    },
+    {
+      "page": 10,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6719970703125,
+        95.87310791015625,
+        485.3860778808594,
+        700.2511596679688
+      ]
+    },
+    {
+      "page": 11,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67195129394531,
+        95.87310791015625,
+        485.4068603515625,
+        700.251220703125
+      ]
+    },
+    {
+      "page": 12,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6719741821289,
+        95.87310791015625,
+        485.3849792480469,
+        700.2511596679688
+      ]
+    },
+    {
+      "page": 13,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67198944091797,
+        95.87310791015625,
+        485.39605712890625,
+        700.251220703125
+      ]
+    },
+    {
+      "page": 14,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67198181152344,
+        95.87310791015625,
+        485.385986328125,
+        700.251220703125
+      ]
+    },
+    {
+      "page": 15,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67195129394531,
+        95.87310791015625,
+        485.3740539550781,
+        702.842041015625
+      ]
+    },
+    {
+      "page": 16,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67178344726562,
+        95.87310791015625,
+        485.40679931640625,
+        700.251220703125
+      ]
+    },
+    {
+      "page": 17,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67192840576172,
+        95.87310791015625,
+        485.3959045410156,
+        700.7753295898438
+      ]
+    },
+    {
+      "page": 18,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67196655273438,
+        95.87310791015625,
+        485.385009765625,
+        672.3563232421875
+      ]
+    },
+    {
+      "page": 19,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67193603515625,
+        95.87310791015625,
+        485.3849792480469,
+        457.335693359375
+      ]
+    }
+  ],
+  "visual_inspection": "Author viewed every page of final raster layout. No clipping or overlap."
+}

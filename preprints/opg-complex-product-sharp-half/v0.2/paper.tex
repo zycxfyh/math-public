@@ -1,0 +1,112 @@
+\documentclass[11pt,a4paper]{article}
+% Native LaTeX lengths (geometry.sty is not installed).
+\setlength{\textwidth}{162mm}
+\setlength{\textheight}{249mm}
+\setlength{\oddsidemargin}{-1.4mm}
+\setlength{\evensidemargin}{-1.4mm}
+\setlength{\topmargin}{-1.4mm}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\footskip}{10mm}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,hyperref}
+\newcommand{\Abs}[1]{\left|#1\right|}
+\begin{document}
+{\LARGE\bfseries Sharp product--mean deviation\\on the complex unit disk\par}
+{\large A finite proof, optimal constants, and equality cases}\\
+{\small Zihan Xi, research collection; ChatGPT-assisted research and writing}\\
+{\small Technical note v0.2, 2 January 2027}
+
+\textbf{Abstract.} For any positive integer $n$ and complex numbers $z_1,\ldots,z_n$ in the closed unit disk, with arithmetic mean $m$, the product deviation from $m^n$ is at most one half the sum of squared deviations from $m$. The constant $1/2$ is best for every fixed $n\ge2$, even though for $n\ge3$ equality occurs only on constant tuples. For $n=2$ the estimate is an algebraic identity. This note explains the finite block proof and the exact sharpness and equality statements already verified in Lean.
+
+\section*{1. Statement and provenance}
+For $n\ge1$, put
+\[
+m=\frac1n\sum_{i=1}^n z_i,\qquad P=\prod_{i=1}^n z_i,\qquad V=\sum_{i=1}^n\Abs{z_i-m}^2.
+\]
+\textbf{Theorem.} Assume $\Abs{z_i}\le1$ for all $i$. Then
+\[
+\boxed{\Abs{P-m^n}\le\frac12 V.}
+\]
+The least constant in this estimate, simultaneously for all positive lengths or separately for each $n\ge2$, is $1/2$. For $n=1$ any real constant works. For $n=2$ equality holds for every complex pair (without the unit disk assumption). For $n\ge3$, under the stated disk condition, equality holds exactly when every $z_i=m$.
+
+The \href{https://openproblemgarden.org/op/inequality_of_complex_numbers/}{Open Problem Garden question} posted by feanor on 7 April 2010 asked for existence of a positive uniform constant, not specifically its optimum. Christian Blatter's 1 August 2010 comment (correcting his 29 July anonymous post) noted the local second-order coefficient $1/2$; Fedor Petrov's 5 January 2011 comment proved existence with, for example, $c=10^6$. The problem is marked solved. Our scope is the global sharp constant, its fixed-length optimality, and equality cases, with an explicit finite algebraic proof formalized in Lean.
+
+\section*{2. A repeated block estimate}
+For $a,m\in\mathbb C$ and $k\ge0$, define
+\[
+r_k=m+k(m-a),\qquad D_k=a^k r_k-m^{k+1}.
+\]
+Direct expansion gives the exact identity
+\[
+D_{k+1}=mD_k-(k+1)a^k(a-m)^2.
+\]
+Since $D_0=0$, if $\Abs a,\Abs m\le1$, induction and the triangle inequality yield
+\[
+\Abs{D_k}\le \frac{k(k+1)}2\Abs{a-m}^2.
+\]
+The residual $r_k$ need not lie in the disk. This is useful because it will become an actual coordinate on splitting a larger tuple.
+
+\newpage
+\section*{3. Energy telescoping gives the global bound}
+The block has the exact energy identity
+\[
+k\Abs a^2+\Abs{r_k}^2-(k+1)\Abs m^2=k(k+1)\Abs{a-m}^2.
+\]
+It follows from the expression for $r_k$ and the identity for squared complex norms. Thus
+\[
+\Abs{D_k}\le\tfrac12\big(k\Abs a^2+\Abs{r_k}^2-(k+1)\Abs m^2\big).
+\]
+For a nonempty tuple $x,z_1,\ldots,z_k$ in the unit disk, let $a$ be the mean of the tail, $m$ the mean of the full tuple, and $Q$ the tail product. For $k=0$ put $a=0$ and $Q=1$. The sum condition gives $x=r_k$. The product difference decomposes as
+\[
+xQ-m^{k+1}=x(Q-a^k)+(a^kx-m^{k+1}).
+\]
+By convexity of the disk the means lie in it. The tail induction hypothesis and $\Abs x\le1$ bound the first term by half the tail energy loss $\sum_{i=1}^k\Abs{z_i}^2-k\Abs a^2$. The block estimate bounds the second term. Adding cancels the intermediate term $k\Abs a^2$, leaving
+\[
+\Abs{xQ-m^{k+1}}\le\tfrac12\left(\Abs x^2+\sum_{i=1}^k\Abs{z_i}^2-(k+1)\Abs m^2\right).
+\]
+The empty tail gives the base case, and the centered-energy identity $\sum_i\Abs{z_i-m}^2=\sum_i\Abs{z_i}^2-n\Abs m^2$ converts this to the asserted inequality. This argument uses finite sums, products and exact identities, without logarithms, analytic approximation, or a limiting assumption.
+
+\section*{4. Sharpness separately at every length}
+For $n=2$ the pair $(1,-1)$ has $m=0$, product error $1$ and variance $2$, proving the uniform lower bound $c\ge1/2$.
+
+For arbitrary fixed length $n=k+2$, choose a real $0<e\le1/2$ and the tuple
+\[
+(1,\ 1-2e,\ \underbrace{1-e,\ldots,1-e}_{k\text{ entries}}).
+\]
+Its mean is $1-e$. The exact variance and error are
+\[
+ V=2e^2,\qquad \Abs{P-m^{k+2}}=e^2(1-e)^k.
+\]
+Hence the quotient is $(1-e)^k/2$. To obtain a finite counterexample for every proposed $c<1/2$ without invoking a limit, take
+\[
+e=\min\left(\frac14,\frac{1-2c}{2(k+1)}\right).
+\]
+Then $e>0$, $e\le1/4$, and Bernoulli's inequality $(1-e)^k\ge1-ke>2c$ applies. This explicit tuple violates the proposed bound. Combined with Section 3, this proves the least constant at each length at least two. The sharp constant is a supremal ratio for $n\ge3$, not attained by any nonconstant tuple.
+
+\newpage
+\section*{5. Equality: the two-point exception}
+For one entry, the error and variance are both zero. For two entries $u,v\in\mathbb C$,
+\[
+uv-\left(\frac{u+v}2\right)^2=-\left(\frac{u-v}2\right)^2.
+\]
+Also the two centered deviations are $\pm(u-v)/2$. Taking absolute values gives the exact equality without any disk restriction.
+
+For $n\ge3$, a nonconstant tuple has positive variance. Since $\sum_i\Abs{z_i}^2\le n$, the centered-energy identity forces $\Abs m<1$. Write the first entry as $x$ and the mean of the tail as $a$, with tail length $k=n-1\ge2$. In the repeated block estimate, whenever $a\ne m$ and $\Abs m<1$, the bound for $D_k$ is strict: the preceding bound for $D_{k-1}$ is the positive number
+\[
+B_{k-1}=\frac{(k-1)k}{2}\Abs{a-m}^2>0,
+\]
+and multiplication by $m$ reduces that bound strictly. The other term retains its nonstrict bound in the recurrence. Thus the energy estimate for the block with mean $m$ and residual $x$ is strict.
+
+If $a\ne m$, the full energy telescope is therefore strict. If $a=m$, the sum relation implies $x=m$, the block error is zero, and the tail energy loss equals the positive full variance. Multiplying the tail product error by $x=m$ gives a strictly smaller bound because $\Abs m<1$. In either case every nonconstant tuple of length at least three satisfies the strict inequality. Conversely, a constant tuple makes both sides zero.
+
+\section*{6. Formal verification record}
+The exact public proof sources and \href{https://github.com/zycxfyh/math-public/blob/530eb2eb1934fdd310befa8012e3874c7ee8d2b5/lean/opg-complex-product-sharp-half/NATIVE-PUBLIC-VERIFICATION.json}{native qualification} lie in the same \href{https://github.com/zycxfyh/math-public/tree/530eb2eb1934fdd310befa8012e3874c7ee8d2b5/lean/opg-complex-product-sharp-half}{immutable proof group}. The original pin is Lean 4.35.0, commit \texttt{eb6cafb7290e8bd5f2937522d8d804f58f02bafc}; Mathlib commit \texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}. Three native scopes contain ten accepted modules and 47 distinct audited declarations with zero \texttt{sorry}; their catalogue axiom set is \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. Each scope records a rejected control. This exposition adds no new Lean theorem or fresh replay.
+
+Key declarations (namespace \texttt{OPGComplexProduct}): \href{https://github.com/zycxfyh/math-public/blob/530eb2eb1934fdd310befa8012e3874c7ee8d2b5/lean/opg-complex-product-sharp-half/OPGComplexProductOriginal.lean}{\texttt{exact\_sharp\_constant}}; \href{https://github.com/zycxfyh/math-public/blob/530eb2eb1934fdd310befa8012e3874c7ee8d2b5/lean/opg-complex-product-sharp-half/OPGComplexProductFixedSharp.lean}{\texttt{fixed\_sharp}, \texttt{fixed\_one\_all}, \texttt{two\_equality}}; \href{https://github.com/zycxfyh/math-public/blob/530eb2eb1934fdd310befa8012e3874c7ee8d2b5/lean/opg-complex-product-sharp-half/OPGComplexProductStrictEquality.lean}{\texttt{equality\_iff\_all\_mean}}.
+
+\textbf{Credit.} Zihan Xi directed the research program, verification methodology, problem selection, coordination and dissemination. ChatGPT agents contributed literature research, mathematical exploration, proof construction, Lean formalization, verification and manuscript preparation. Original question and earlier contributions on Open Problem Garden are credited above.
+If readers know of related prior work or equivalent results that we may have overlooked, we welcome correspondence.
+
+\end{document}

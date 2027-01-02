@@ -1,0 +1,167 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\title[The 209 plateau for Erd\H{o}s 962]{The exact 209 plateau for Erd\H{o}s Problem 962}
+\date{Technical note, version 0.2, 2 January 2027}
+\subjclass[2020]{11N25, 11Y55}
+\begin{document}
+\begin{abstract}
+For the extremal window parameter in Erd\H{o}s Problem 962,
+we certify that \(k(N)=209\) holds exactly for
+\(9176328\le N\le11687024\), followed by the jump to \(238\)
+at \(N=11687025\). We identify every admissible start for
+window lengths at least \(209\) up to the jump and record
+the exact histogram near the maximum at \(N=10^7\).
+The finite arithmetic evidence and its completeness argument
+are checked in Lean. The asymptotic question is not resolved.
+\end{abstract}
+\maketitle
+\section{Statement}
+For \(m,t\in\mathbb N\), let \(G(m,t)\) assert that
+\[
+ \forall i\in\{1,\ldots,t\}\quad
+ \exists p\text{ prime},\quad p>t,\quad p\mid m+i.
+\]
+We use the bounded maximum in the pinned Formal Conjectures
+statement \cite{fc962},
+\[
+ k(N)=\max\{t\in\mathbb N:t\le N,\ \exists m\le N,\ G(m,t)\}.
+\]
+In particular \(m\) may be zero, the window extends to
+\(m+t\) rather than necessarily stopping at \(N\), and
+the empty window is allowed. Both the prime threshold and
+the window length are \(t\). These conventions matter at
+the endpoints. The source problem asks whether the logarithm
+of this maximum has the asymptotic upper bound
+\((\log N)^{1/2+o(1)}\); see Erd\H{o}s \cite{erdos76,erdos65}
+and the Formal Conjectures entry. The same entry records
+asymptotic bounds attributed to Tang and Tao; our finite
+calculation does not use or improve those estimates.
+\begin{theorem}\label{thm:plateau}
+For every \(N\in\mathbb N\),
+\[
+ k(N)=209\quad\Longleftrightarrow\quad
+ 9176328\le N\le11687024.
+\]
+Moreover \(k(11687025)=238\).
+For \(m\le11687025,\ t\ge209\), the condition \(G(m,t)\)
+holds precisely in the following cases:
+\begin{equation}\label{eq:class}
+\begin{array}{c|c}
+m & t\\ \hline
+9176328,\ 11466126 &209\\
+11687025 &209\le t\le238.
+\end{array}
+\end{equation}
+\end{theorem}
+The first two starts therefore describe the entire plateau,
+with the second available only once \(N\ge11466126\).
+For every \(210\le t\le238\), the jump start is the only
+admissible one up to the jump. In particular, at \(N=10^7\)
+the maximizer is unique. The exact counts of starts there
+are:
+\[
+\begin{array}{c|rrrrrrr}
+t&190&191&192&193&194&195&196\\ \hline
+\#&157&114&107&65&61&57&53\\[2pt]
+t&197&198&199&200&201&202&203\\ \hline
+\#&13&12&11&10&9&8&7\\[2pt]
+t&204&205&206&207&208&209&210\\ \hline
+\#&6&5&4&3&2&1&0
+\end{array}
+\]
+The counts refer to all \(0\le m\le10^7\), not to
+disjoint windows.
+
+\section{A finite certificate with exact coverage}
+Monotonicity gives \(G(m,t)\Rightarrow G(m,u)\) whenever
+\(0\le u\le t\): retain the first \(u\) prime witnesses,
+each still larger than \(u\).
+The verified certificate works at a given base \(B\).
+A blocked interval of starts \([\ell,r)\) is supported by
+an integer \(s\) with \(r\le s\le\ell+B\), together with
+a factor list whose product is \(s\) and whose entries
+are positive and at most \(B\). Primality of individual
+entries is not needed for this certificate. Every prime
+divisor of their product divides an entry and is at most
+\(B\). For every \(m\in[\ell,r)\) we have
+\(m<s\le m+B\), giving \(\neg G(m,B)\), and hence no
+higher admissible length.
+
+An accepted singleton start \(m\) instead supplies a height
+\(H\ge B\), a list of \(H\) prime divisors, one for each
+successive entry of the window, and a blocked witness
+for \(H+1\). The checker verifies primality, divisibility,
+all strict size conditions, and the exact factor product.
+Thus \(G(m,H)\) and \(\neg G(m,H+1)\); monotonicity gives
+\(G(m,t)\) if and only if \(t\le H\).
+
+The checker scans a concatenation of these two kinds of
+pieces with an explicit cursor, starting at the prescribed
+lower endpoint and requiring the final cursor to equal the
+upper endpoint plus one. Every piece advances the cursor
+strictly, and every chunk begins at the preceding chunk's
+successor. Consequently no start can be omitted or
+silently moved outside the certified range. The generic
+soundness lemma \texttt{scan\_spec}, and its chunked form
+\texttt{chain\_spec}, identify the actual valid-start set
+for every \(t\ge B\). The projection to accepted pairs
+\((m,H)\) preserves that set, so checking the compact
+projection is adequate even when the original range is large.
+
+\begin{proof}[Proof of Theorem~\ref{thm:plateau}]
+For the prefix \([0,10^7]\), the verified base-\(190\)
+chain has exactly one height-\(209\) start, at \(9176328\),
+and none of height at least \(210\). Kernel evaluation
+of the same projection gives the histogram above.
+For the remaining range \([10000001,11687025]\),
+the base-\(209\) certificate has 8937 pieces in 38 blocks.
+Its complete positive projection consists of just
+\((11466126,209)\) and \((11687025,238)\).
+Together the two verified projections give
+\eqref{eq:class}.
+
+For \(9176328\le N\le11687024\), the first start attains
+209, while the classification excludes every greater
+length. For smaller \(N\), a length of 209 is impossible.
+At the jump, the last start attains 238 and no higher
+length occurs, by the same classification. For all greater
+\(N\) this last witness remains eligible; since \(238\le N\),
+the maximum can never return to 209. These implications
+give the global equivalence claimed, not merely an
+interval search.
+\end{proof}
+\section{Formal evidence and reproducibility}
+The prefix uses 29 groups, 226 checked certificate proofs,
+six projection summaries and 40 source modules. The
+extension adds nine accepted modules, without changing
+the original 40-file manifest. Five prefix negative controls
+and the extension's rejected false jump value exercise
+the checker. The terminal statements and independent
+consumer report only the usual Lean axioms
+\texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}.
+
+The exact public source snapshot is
+\href{https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos962-finite/Original962.lean}{Original962.lean}
+for the predicate, maximum and histogram;
+\href{https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos962-finite/Plateau962.lean}{Plateau962.lean}
+for the interval, classification and jump;
+\href{https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos962-finite/PlateauData.lean}{PlateauData.lean}
+for coverage and the extension projection; and
+\href{https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos962-finite/AuditPlateau.lean}{AuditPlateau.lean}
+for an independent restatement and endpoint consumer.
+The \href{https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos962-finite/VERIFICATION.md}{verification record}
+and \href{https://github.com/zycxfyh/math-public/blob/9b47a51b5111c77a9211edf65bd1cd4a7bcd694b/lean/erdos962-finite/README.md}{replay instructions}
+identify Lean 4.35.0 and Mathlib commit
+\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.
+The historical native kernel qualification is the evidence
+for this note; no new public-checkout execution or external
+checker run is asserted by this document. This note documents the publicly verified exact plateau, endpoint jump and finite histogram; the asymptotic conjecture remains outside its scope.
+If readers know of related prior work or equivalent results that we may have overlooked, we welcome correspondence.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

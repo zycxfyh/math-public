@@ -1,5 +1,10 @@
 # A rational Taylor counterexample to strict Koszul presentations
 
+## Current editorial edition v0.2
+
+[PDF](v0.2/paper.pdf) · [Editable LaTeX](v0.2/paper.tex) · [Version record](v0.2/VERSION.md) · [Proof and render evidence](v0.2/ARTIFACT.md) · [Render quality](v0.2/RENDER-QUALITY.json). Editorial revision of the [preceding edition](v0.1/paper.pdf): specific prior-work attribution and contribution wording are clarified; the mathematical statements, proof scope and existing Lean evidence are unchanged.
+
+
 The localization of the rational polynomial ring at (x,y,z) maps onto its quotient by (x²,y²,xyz). This map is Koszul and admits no strictly Koszul presentation, giving a negative answer to Question 5.3.9 of Kalir, Pollicove and Watson. The proof exhibits a concrete Koszul derived-fibre witness, then excludes even the broader class of global presentations satisfying the relevant necessary conditions. It does not formalize unrelated higher A∞ operations.
 
 ## Research manuscript v0.1

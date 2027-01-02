@@ -1,0 +1,856 @@
+{
+  "scope": "Editorial manuscript revision only; no mathematical statement or proof rerun.",
+  "status": "PASS_ALL_PAGES_VISUAL_INDEPENDENT_AND_PIXEL_IDENTITY_AFTER_LINK_FIX",
+  "source_revision": {
+    "old": "preprints/p065-bipartite-profile/v0.9",
+    "new": "preprints/p065-bipartite-profile/v0.10",
+    "old_pdf_sha256": "c185292243a5f3b1d02db387c87326de7377c4e84b14f5afb29dfae7098c21ea",
+    "render_predecessor": "pdfLaTeX",
+    "kind": "research manuscript",
+    "sources": [
+      {
+        "file": "paper.tex",
+        "old_sha256": "2918a22b6763bd1a0335cf28c658c7178a67342ff822b1eabcd8766fa7a6add3",
+        "new_sha256": "6aa707cb4dca9563a47b07b7320825b9137407c5e6a88f08b25a6f2a3809f72c",
+        "old_bytes": 148352,
+        "new_bytes": 148535,
+        "modified": true,
+        "reviewed_source_sha256": "e22d73c0a80091439db2c1a69f2a3c5357e0fbf2fef832946d2119fc2da00661"
+      },
+      {
+        "file": "references.bib",
+        "old_sha256": "35827f111c40b0c014ff82a5c35e5d744d35ac270c56391b6a09287c4cd40c8a",
+        "new_sha256": "35827f111c40b0c014ff82a5c35e5d744d35ac270c56391b6a09287c4cd40c8a",
+        "old_bytes": 482,
+        "new_bytes": 482,
+        "modified": false,
+        "reviewed_source_sha256": "35827f111c40b0c014ff82a5c35e5d744d35ac270c56391b6a09287c4cd40c8a"
+      }
+    ],
+    "edits": [
+      {
+        "file": "paper.tex",
+        "kind": "specific attribution/scope",
+        "before": "No priority or least global-size claim is made.",
+        "after": "The least possible global graph size is not determined by this statement."
+      },
+      {
+        "file": "paper.tex",
+        "kind": "one invitation before references",
+        "after": "If readers know of related prior work or equivalent results that we may have overlooked, we welcome correspondence."
+      },
+      {
+        "file": "paper.tex",
+        "kind": "edition label",
+        "version": "0.10",
+        "date": "2 January 2027"
+      },
+      {
+        "file": "paper.tex",
+        "kind": "hyperlink anchor correction only",
+        "after": "Unique hyperref anchor names via hypertexnames=false. All 50 page rasters pixel-identical, two equation (4) links repaired, and external URI set unchanged."
+      }
+    ],
+    "status": "SOURCE_DRAFT_NOT_RENDERED"
+  },
+  "old_public_base": "cf75ea64ad12555bdef9e5b86f3380fafc71c9a8",
+  "new_pdf_sha256": "0e0b67793bcd8d689f7d76f3dde04630a562132f51341bf0cf0699160987fdbf",
+  "new_pdf_bytes": 471843,
+  "pages": 50,
+  "old_pages": 50,
+  "render_tool": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian); bibtex 0.99d where used",
+  "render_config": "Isolated configured format and font map from existing installed TeX files. No new package or installation.",
+  "render_steps": [
+    {
+      "argv": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "seconds": 2.269,
+      "log": "pass1-pdflatex.stdout.txt",
+      "sha256": "ac7e41037e80d4bc03e17ebb3067e0afe75498d94acf06dd3b57032814117879"
+    },
+    {
+      "argv": [
+        "bibtex",
+        "paper"
+      ],
+      "exit": 0,
+      "seconds": 0.006,
+      "log": "pass2-bibtex.stdout.txt",
+      "sha256": "2a9a1324296a15e4c11c69c5a6f9d728b127ba6bb1bda285b871e7e211de6ef4"
+    },
+    {
+      "argv": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "seconds": 1.628,
+      "log": "pass3-pdflatex.stdout.txt",
+      "sha256": "e92930ea58636e56015f04de8fef825add07c6f0e4f68c8c4ac5fb43200d5bc8"
+    },
+    {
+      "argv": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "seconds": 1.703,
+      "log": "pass4-pdflatex.stdout.txt",
+      "sha256": "d1a55e632317f51d3c3c7cdc2ac0e3abfc8b537116c5c11f790202c70d6b0f12"
+    },
+    {
+      "argv": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "log": "links-pass1.stdout.txt",
+      "sha256": "4bca084a61d4236797722a3370aee211b1928b41c09e91351cbcf960e814881a"
+    },
+    {
+      "argv": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "log": "links-pass2.stdout.txt",
+      "sha256": "516e5964b15d49889c3239515df61e1173c7c27c17e40c17d39c486f54153f36"
+    },
+    {
+      "argv": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "log": "links-pass3.stdout.txt",
+      "sha256": "516e5964b15d49889c3239515df61e1173c7c27c17e40c17d39c486f54153f36"
+    }
+  ],
+  "final_log_sha256": "b33c2a75d2499a5b9a781bd8f7041f9f8ea6d980932baadbedf432bee1c46d2c",
+  "warnings": [
+    "Underfull \\hbox (badness 1158) in paragraph at lines 494--501",
+    "Underfull \\hbox (badness 10000) in paragraph at lines 626--651",
+    "Underfull \\hbox (badness 10000) in paragraph at lines 626--651",
+    "Underfull \\hbox (badness 1939) in paragraph at lines 1134--1156",
+    "Underfull \\hbox (badness 10000) in paragraph at lines 1134--1156",
+    "Underfull \\hbox (badness 1270) in paragraph at lines 1652--1675",
+    "Underfull \\hbox (badness 2435) in paragraph at lines 1755--1767",
+    "Underfull \\hbox (badness 1946) in paragraph at lines 2087--2102",
+    "Underfull \\hbox (badness 1337) in paragraph at lines 3084--3096",
+    "Underfull \\hbox (badness 1286) in paragraph at lines 3458--3472"
+  ],
+  "one_correspondence_invitation": true,
+  "all_fonts_embedded": true,
+  "all_page_text_within_page": true,
+  "no_undefined_refs_missing_glyphs_or_errors": true,
+  "no_lost_external_uris": true,
+  "old_distinct_uri_count": 27,
+  "new_distinct_uri_count": 27,
+  "page_bounds": [
+    {
+      "page": 1,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        134.9239959716797,
+        149.36720275878906,
+        477.0989685058594,
+        711.564208984375
+      ]
+    },
+    {
+      "page": 2,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6719970703125,
+        95.87310791015625,
+        485.3959655761719,
+        700.2513427734375
+      ]
+    },
+    {
+      "page": 3,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67193603515625,
+        95.87310791015625,
+        485.3853759765625,
+        700.2513427734375
+      ]
+    },
+    {
+      "page": 4,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67198181152344,
+        95.87310791015625,
+        485.3851623535156,
+        701.8591918945312
+      ]
+    },
+    {
+      "page": 5,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67189025878906,
+        95.87310791015625,
+        485.38079833984375,
+        700.351318359375
+      ]
+    },
+    {
+      "page": 6,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6719970703125,
+        95.87310791015625,
+        485.4177551269531,
+        701.2451171875
+      ]
+    },
+    {
+      "page": 7,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67198181152344,
+        95.87310791015625,
+        485.385009765625,
+        700.2512817382812
+      ]
+    },
+    {
+      "page": 8,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67196655273438,
+        95.87310791015625,
+        485.39593505859375,
+        700.2512817382812
+      ]
+    },
+    {
+      "page": 9,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67198181152344,
+        95.87310791015625,
+        485.4078674316406,
+        700.2511596679688
+      ]
+    },
+    {
+      "page": 10,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67196655273438,
+        95.87310791015625,
+        485.38507080078125,
+        701.8012084960938
+      ]
+    },
+    {
+      "page": 11,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67196655273438,
+        95.87310791015625,
+        485.3959045410156,
+        700.251220703125
+      ]
+    },
+    {
+      "page": 12,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67193603515625,
+        95.87310791015625,
+        485.41802978515625,
+        701.8869018554688
+      ]
+    },
+    {
+      "page": 13,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6719970703125,
+        95.87310791015625,
+        485.4068908691406,
+        689.51513671875
+      ]
+    },
+    {
+      "page": 14,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67196655273438,
+        95.87310791015625,
+        485.3961181640625,
+        700.251220703125
+      ]
+    },
+    {
+      "page": 15,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67190551757812,
+        95.87310791015625,
+        485.37890625,
+        701.50927734375
+      ]
+    },
+    {
+      "page": 16,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67196655273438,
+        95.87310791015625,
+        485.3809814453125,
+        700.2513427734375
+      ]
+    },
+    {
+      "page": 17,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67198944091797,
+        95.87310791015625,
+        485.3879699707031,
+        700.251220703125
+      ]
+    },
+    {
+      "page": 18,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6719970703125,
+        95.87310791015625,
+        485.39581298828125,
+        700.2512817382812
+      ]
+    },
+    {
+      "page": 19,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67196655273438,
+        95.87310791015625,
+        485.3839416503906,
+        700.2513427734375
+      ]
+    },
+    {
+      "page": 20,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6719970703125,
+        95.87310791015625,
+        485.41888427734375,
+        700.2513427734375
+      ]
+    },
+    {
+      "page": 21,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6719970703125,
+        95.87310791015625,
+        485.3955383300781,
+        701.50927734375
+      ]
+    },
+    {
+      "page": 22,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67196655273438,
+        95.87310791015625,
+        485.3961486816406,
+        700.251220703125
+      ]
+    },
+    {
+      "page": 23,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67190551757812,
+        95.87310791015625,
+        485.38507080078125,
+        700.2512817382812
+      ]
+    },
+    {
+      "page": 24,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6719970703125,
+        95.87310791015625,
+        485.406982421875,
+        700.2512817382812
+      ]
+    },
+    {
+      "page": 25,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6719970703125,
+        95.87310791015625,
+        485.4068298339844,
+        701.2451171875
+      ]
+    },
+    {
+      "page": 26,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67185974121094,
+        95.87310791015625,
+        485.3861083984375,
+        700.2512817382812
+      ]
+    },
+    {
+      "page": 27,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67202758789062,
+        95.87310791015625,
+        485.38616943359375,
+        701.50927734375
+      ]
+    },
+    {
+      "page": 28,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67184448242188,
+        95.87310791015625,
+        485.3959045410156,
+        700.2512817382812
+      ]
+    },
+    {
+      "page": 29,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6719970703125,
+        95.87310791015625,
+        485.3738098144531,
+        700.251220703125
+      ]
+    },
+    {
+      "page": 30,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67195129394531,
+        95.87310791015625,
+        485.3959655761719,
+        700.2512817382812
+      ]
+    },
+    {
+      "page": 31,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67181396484375,
+        95.87310791015625,
+        485.3830261230469,
+        700.351318359375
+      ]
+    },
+    {
+      "page": 32,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67194366455078,
+        95.87310791015625,
+        485.3867492675781,
+        700.2512817382812
+      ]
+    },
+    {
+      "page": 33,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.671875,
+        95.87310791015625,
+        485.3858947753906,
+        700.2512817382812
+      ]
+    },
+    {
+      "page": 34,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67190551757812,
+        95.87310791015625,
+        488.66998291015625,
+        700.2512817382812
+      ]
+    },
+    {
+      "page": 35,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67155456542969,
+        95.87310791015625,
+        485.3959045410156,
+        700.775390625
+      ]
+    },
+    {
+      "page": 36,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67196655273438,
+        95.87310791015625,
+        485.4176940917969,
+        702.044189453125
+      ]
+    },
+    {
+      "page": 37,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67196655273438,
+        95.87310791015625,
+        485.4068298339844,
+        700.251220703125
+      ]
+    },
+    {
+      "page": 38,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67198181152344,
+        95.87310791015625,
+        485.3851013183594,
+        700.251220703125
+      ]
+    },
+    {
+      "page": 39,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.671875,
+        95.87310791015625,
+        485.3786926269531,
+        700.2511596679688
+      ]
+    },
+    {
+      "page": 40,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67195129394531,
+        95.87310791015625,
+        485.4068908691406,
+        700.84716796875
+      ]
+    },
+    {
+      "page": 41,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6719970703125,
+        95.87310791015625,
+        485.3970642089844,
+        700.2510986328125
+      ]
+    },
+    {
+      "page": 42,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67198944091797,
+        95.87310791015625,
+        485.3851013183594,
+        700.251220703125
+      ]
+    },
+    {
+      "page": 43,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67196655273438,
+        95.87310791015625,
+        485.3960876464844,
+        700.2512817382812
+      ]
+    },
+    {
+      "page": 44,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67193603515625,
+        95.87310791015625,
+        485.4066162109375,
+        700.2512817382812
+      ]
+    },
+    {
+      "page": 45,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67196655273438,
+        95.87310791015625,
+        485.385986328125,
+        700.2512817382812
+      ]
+    },
+    {
+      "page": 46,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6719970703125,
+        95.87310791015625,
+        485.3738708496094,
+        700.251220703125
+      ]
+    },
+    {
+      "page": 47,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6719970703125,
+        95.87310791015625,
+        485.3751220703125,
+        700.2510986328125
+      ]
+    },
+    {
+      "page": 48,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.671875,
+        95.87310791015625,
+        485.3841247558594,
+        700.251220703125
+      ]
+    },
+    {
+      "page": 49,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6719970703125,
+        95.87310791015625,
+        485.39678955078125,
+        700.251220703125
+      ]
+    },
+    {
+      "page": 50,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67195129394531,
+        95.87310791015625,
+        485.3960266113281,
+        562.9398193359375
+      ]
+    }
+  ],
+  "hyperlink_repair": {
+    "previous_misroute": 9,
+    "corrected": [
+      {
+        "source_page": 18,
+        "target_page": 18,
+        "target_coordinate": [
+          126.672,
+          468.952
+        ]
+      },
+      {
+        "source_page": 19,
+        "target_page": 18,
+        "target_coordinate": [
+          126.672,
+          468.952
+        ]
+      }
+    ],
+    "all_50_pages_raster_identical": true,
+    "pre_fix_source_sha256": "e22d73c0a80091439db2c1a69f2a3c5357e0fbf2fef832946d2119fc2da00661",
+    "pre_fix_pdf_sha256": "cd98f832e9ffe653c6a2670bf7101d2134ea082b07c755906e08403b404bb0b8",
+    "pre_fix_log_sha256": "631f2560a46d9331148e883089c824deb29dec1880b7e1acda8e186ba4041d90",
+    "no_duplicate_destination_warning": true,
+    "external_uri_set_identical": true
+  },
+  "visual_inspection": "Independent reviewer viewed all 50 pages; no clipping or overlapping. Exact post-hyperlink-fix raster identity confirms same layout."
+}

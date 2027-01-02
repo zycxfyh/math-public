@@ -1,5 +1,10 @@
 # A one-edge nearest neighbour in separation distance for recursively decomposable graphs
 
+## Current editorial edition v0.2
+
+[PDF](v0.2/paper.pdf) · [Editable LaTeX](v0.2/paper.tex) · [Bibliography](v0.2/references.bib) · [Version record](v0.2/VERSION.md) · [Proof and render evidence](v0.2/ARTIFACT.md) · [Render quality](v0.2/RENDER-QUALITY.json). Editorial revision of the [preceding edition](v0.1/paper.pdf): specific prior-work attribution and contribution wording are clarified; the mathematical statements, proof scope and existing Lean evidence are unchanged.
+
+
 For finite labelled simple graphs on at least two vertices with a supplied recursive decomposition into disjoint unions and complete joins of empty or singleton leaves, a nearest distinct graph in separation-query distance is obtained by toggling one unordered edge. The comparison ranges over all distinct graphs on the same labels. The paper proves the result for the classical recursively described cograph family; the native terminal requires a supplied finite-depth split certificate and does not separately establish equivalence with general P4-free presentations. This is scoped progress on Conjecture 1 of Harviainen, Parviainen and Sharma; it does not resolve the unrestricted conjecture, characterize all minimizers, assert a numerical nearest-distance recurrence or address the directed Bayesian-network Conjecture 2.
 
 ## Research manuscript v0.1

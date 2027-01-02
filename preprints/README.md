@@ -68,9 +68,9 @@ Manuscript · 05C35 · [All versions](p065-bipartite-profile/) · [Lean source](
 
 ### [One-edge nearest neighbor in recursive separation-query graphs](q810-separation-query/README.md)
 
-For finite labelled graphs admitting a supplied recursive split certificate with subsingleton leaves and nonempty complete-join or no-cross-union shores, and at least two labels, a nearest distinct graph among all distinct comparison graphs is attained by one unordered edge toggle. Actual native separation-query metric, restriction, internal join, cross-deletion geometry/count and union metric transport. Scoped positive result for Harviainen–Parviainen–Sharma Conjecture 1. Prior chain Theorem 2, classical decomposition, and the 5 October 2026 endpoint criterion, complete-multipartite overlap and reported n=2–7 checks credited (not independently reproduced). No all-minimizer characterization, general cograph/P4-free equivalence, full Conjecture 1, Bayesian DAG Conjecture 2 or exact numerical nearest-distance recurrence.
+The universal one-edge nearest-neighbor assertion of Conjecture 1 is refuted: a distinct labelled native simple graph is strictly closer than every single unordered edge toggle in the actual separation-query metric. The historical recursive-split and modular positive theorems retain their scoped statements. A single-edge scan may miss the exact nearest distance. No claim about learning algorithm failure, necessary integer-tolerance changes, DAG Conjecture 2, minimal counterexample order, or all graph classes. Prior chain, classical decomposition and reported October 2026 endpoint/multipartite overlap credited for scoped positive results; reported finite checks not independently reproduced.
 
-Manuscript · 05C75 · [All versions](q810-separation-query/) · [Lean source](../lean/q810-separation-query/Q810Recursive.lean)
+Manuscript · 05C75 · [All versions](q810-separation-query/) · [Lean source](../lean/q810-separation-query/Q810CounterexampleTerminal.lean)
 
 ## Order, lattices and ordered structures
 

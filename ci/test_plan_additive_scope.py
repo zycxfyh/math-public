@@ -44,8 +44,12 @@ class NewOwnerPlanTests(TestCase):
     def selected(self):
         inv.independent.cache_clear();groups=inv.catalog()
         out=self.scope/"output.txt";out.unlink(missing_ok=True)
-        with patch.dict(os.environ,{"GITHUB_EVENT_NAME":"pull_request","BASE_SHA":self.base,
-                                   "GITHUB_OUTPUT":str(out)}),redirect_stdout(io.StringIO()):
+        env={**os.environ,"GITHUB_EVENT_NAME":"pull_request","BASE_SHA":self.base,
+             "GITHUB_OUTPUT":str(out)}
+        for name in ("GITHUB_ACTIONS", "GITHUB_SHA", "GITHUB_EVENT_PATH", "GITHUB_REF",
+                     "GITHUB_BASE_REF", "GITHUB_HEAD_REF", "GITHUB_REPOSITORY"):
+            env.pop(name,None)
+        with patch.dict(os.environ,env,clear=True),redirect_stdout(io.StringIO()):
             plan.plan(groups)
         return set(json.loads(out.read_text().split("groups=",1)[1]))
     def test_exact_new_owner_and_notice(self):

@@ -75,6 +75,8 @@ class QualifiedReadmeTests(unittest.TestCase):
         env = dict(os.environ, GITHUB_EVENT_NAME="pull_request",
                    BASE_SHA=self.base, GITHUB_OUTPUT=str(output),
                    GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
+        for name in ("GITHUB_ACTIONS", "GITHUB_SHA", "GITHUB_EVENT_PATH", "GITHUB_REF",                      "GITHUB_BASE_REF", "GITHUB_HEAD_REF", "GITHUB_REPOSITORY"):
+            env.pop(name, None)
         result = sp.run([sys.executable, "-B", "ci/plan.py"], cwd=self.repo,
                         env=env, capture_output=True)
         if fail:

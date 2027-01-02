@@ -49,6 +49,8 @@ def check_case(case):
   output=outer/"planner-output.txt"
   if output.exists():output.unlink()
   env={**os.environ,"GITHUB_EVENT_NAME":"pull_request","BASE_SHA":base,"GITHUB_OUTPUT":str(output),"PYTHONDONTWRITEBYTECODE":"1"}
+  for name in ("GITHUB_ACTIONS", "GITHUB_SHA", "GITHUB_EVENT_PATH", "GITHUB_REF",                      "GITHUB_BASE_REF", "GITHUB_HEAD_REF", "GITHUB_REPOSITORY"):
+   env.pop(name, None)
   out=subprocess.run([sys.executable,"-B",str(root/"ci/plan.py")],cwd=root,env=env,capture_output=True,text=True)
   if out.returncode:raise AssertionError(out.stdout+out.stderr)
   line=output.read_text().strip();chosen=json.loads(line.removeprefix("groups="))

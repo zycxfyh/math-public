@@ -1,5 +1,10 @@
 # Balanced partitions of bipartite graphs for finite real powers
 
+## Current editorial edition v0.10
+
+[PDF](v0.10/paper.pdf) · [Editable LaTeX](v0.10/paper.tex) · [Bibliography](v0.10/references.bib) · [Version record](v0.10/VERSION.md) · [Proof and render evidence](v0.10/ARTIFACT.md) · [Render quality](v0.10/RENDER-QUALITY.json). Editorial revision of the [preceding edition](v0.9/paper.pdf): specific prior-work attribution and contribution wording are clarified; the mathematical statements, proof scope and existing Lean evidence are unchanged.
+
+
 ## Exact three-part formula for every real p ≥ 3
 
 On 3m vertices with m ≥ 2, the minimum powered cost for a complete

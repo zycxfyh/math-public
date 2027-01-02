@@ -1,5 +1,10 @@
 # The height boundary for non-cancelling intersections
 
+## Current editorial edition v0.3
+
+[PDF](v0.3/paper.pdf) · [Editable LaTeX](v0.3/paper.tex) · [Typst](v0.3/paper.typ) · [Bibliography](v0.3/references.bib) · [Version record](v0.3/VERSION.md) · [Proof and render evidence](v0.3/ARTIFACT.md) · [Render quality](v0.3/RENDER-QUALITY.json). Editorial revision of the [preceding edition](v0.2/paper.pdf): specific prior-work attribution and contribution wording are clarified; the mathematical statements, proof scope and existing Lean evidence are unchanged.
+
+
 The unrestricted Non-Cancelling Intersections (NCI) conjecture is known
 to be false. This note records a verified structural positive result and
 an independent formalization of the known counterexample boundary.

@@ -1,0 +1,222 @@
+{
+  "scope": "Editorial manuscript revision only; no mathematical statement or proof rerun.",
+  "status": "PASS_ALL_PAGES_VISUAL_AUTHOR",
+  "source_revision": {
+    "old": "preprints/p032-taylor-obstruction/v0.1",
+    "new": "preprints/p032-taylor-obstruction/v0.2",
+    "old_pdf_sha256": "d5b51ec05c203cd5445f11f518fd75f5406ff4eca5a4b616d145eb071da519c7",
+    "render_predecessor": "pdfLaTeX",
+    "kind": "research manuscript",
+    "sources": [
+      {
+        "file": "paper.tex",
+        "old_sha256": "c00019e2d9e2027b5210f5f585c1d742a78820c8bef8a57ae8b9086e1110215a",
+        "new_sha256": "55f5655f3a39a7e16781f7030a37a99cb63718c3044e22034f63d124ab663ab0",
+        "old_bytes": 29409,
+        "new_bytes": 29600,
+        "modified": true,
+        "reviewed_source_sha256": "55f5655f3a39a7e16781f7030a37a99cb63718c3044e22034f63d124ab663ab0"
+      }
+    ],
+    "edits": [
+      {
+        "file": "paper.tex",
+        "kind": "specific attribution/scope",
+        "before": "No third-party endorsement, independent human refereeing, or priority claim is made.",
+        "after": "The record documents native Lean validation and the official CI replay, rather than independent human refereeing or third-party endorsement."
+      },
+      {
+        "file": "paper.tex",
+        "kind": "one invitation before references",
+        "after": "If readers know of related prior work or equivalent results that we may have overlooked, we welcome correspondence."
+      },
+      {
+        "file": "paper.tex",
+        "kind": "edition label",
+        "version": "0.2",
+        "date": "2 January 2027"
+      }
+    ],
+    "status": "SOURCE_DRAFT_NOT_RENDERED"
+  },
+  "old_public_base": "cf75ea64ad12555bdef9e5b86f3380fafc71c9a8",
+  "new_pdf_sha256": "72ce449618a94d31271f841330815f6a5be128b65beae2c94dbb7990192cefb1",
+  "new_pdf_bytes": 257717,
+  "pages": 9,
+  "old_pages": 9,
+  "render_tool": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian); bibtex 0.99d where used",
+  "render_config": "Isolated configured format and font map from existing installed TeX files. No new package or installation.",
+  "render_steps": [
+    {
+      "argv": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "seconds": 2.206,
+      "log": "pass1-pdflatex.stdout.txt",
+      "sha256": "301f30bdf7d52b36f01fec869b015b157ccc514950c33255391c69bd1ed6aebd"
+    },
+    {
+      "argv": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "seconds": 1.532,
+      "log": "pass2-pdflatex.stdout.txt",
+      "sha256": "ff469bd0e72576a8f11bc9be47a902b24ea5e8c19632fd4f669fbf6eade27586"
+    },
+    {
+      "argv": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "seconds": 1.672,
+      "log": "pass3-pdflatex.stdout.txt",
+      "sha256": "ff469bd0e72576a8f11bc9be47a902b24ea5e8c19632fd4f669fbf6eade27586"
+    }
+  ],
+  "final_log_sha256": "d8e6ae7bfa21f0b8956d14baa30c4d27b2fd21160c24fef18eaa7d260d6ed95b",
+  "warnings": [],
+  "one_correspondence_invitation": true,
+  "all_fonts_embedded": true,
+  "all_page_text_within_page": true,
+  "no_undefined_refs_missing_glyphs_or_errors": true,
+  "no_lost_external_uris": true,
+  "old_distinct_uri_count": 6,
+  "new_distinct_uri_count": 6,
+  "page_bounds": [
+    {
+      "page": 1,
+      "size_pt": [
+        595.2760009765625,
+        841.8900146484375
+      ],
+      "text_bbox": [
+        85.03897857666016,
+        124.60579681396484,
+        510.2974853515625,
+        756.251220703125
+      ]
+    },
+    {
+      "page": 2,
+      "size_pt": [
+        595.2760009765625,
+        841.8900146484375
+      ],
+      "text_bbox": [
+        85.0389404296875,
+        85.78321838378906,
+        510.3083801269531,
+        756.2513427734375
+      ]
+    },
+    {
+      "page": 3,
+      "size_pt": [
+        595.2760009765625,
+        841.8900146484375
+      ],
+      "text_bbox": [
+        85.03897094726562,
+        85.64183044433594,
+        510.3084716796875,
+        756.2514038085938
+      ]
+    },
+    {
+      "page": 4,
+      "size_pt": [
+        595.2760009765625,
+        841.8900146484375
+      ],
+      "text_bbox": [
+        85.03890991210938,
+        85.64183044433594,
+        510.308349609375,
+        756.2513427734375
+      ]
+    },
+    {
+      "page": 5,
+      "size_pt": [
+        595.2760009765625,
+        841.8900146484375
+      ],
+      "text_bbox": [
+        85.03900146484375,
+        85.78321838378906,
+        510.33026123046875,
+        756.2514038085938
+      ]
+    },
+    {
+      "page": 6,
+      "size_pt": [
+        595.2760009765625,
+        841.8900146484375
+      ],
+      "text_bbox": [
+        85.03887939453125,
+        85.78321838378906,
+        510.3301696777344,
+        756.2513427734375
+      ]
+    },
+    {
+      "page": 7,
+      "size_pt": [
+        595.2760009765625,
+        841.8900146484375
+      ],
+      "text_bbox": [
+        85.03900146484375,
+        84.96565246582031,
+        510.30859375,
+        756.25146484375
+      ]
+    },
+    {
+      "page": 8,
+      "size_pt": [
+        595.2760009765625,
+        841.8900146484375
+      ],
+      "text_bbox": [
+        85.03897094726562,
+        85.78321838378906,
+        510.2974853515625,
+        756.2513427734375
+      ]
+    },
+    {
+      "page": 9,
+      "size_pt": [
+        595.2760009765625,
+        841.8900146484375
+      ],
+      "text_bbox": [
+        85.0389404296875,
+        85.64183044433594,
+        510.3301696777344,
+        756.25146484375
+      ]
+    }
+  ],
+  "visual_inspection": "Author viewed every page of final raster layout. No clipping or overlap."
+}

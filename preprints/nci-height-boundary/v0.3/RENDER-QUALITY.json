@@ -1,0 +1,242 @@
+{
+  "scope": "Editorial manuscript revision only; no mathematical statement or proof rerun.",
+  "status": "PASS_ALL_PAGES_VISUAL_AUTHOR",
+  "source_revision": {
+    "old": "preprints/nci-height-boundary/v0.2",
+    "new": "preprints/nci-height-boundary/v0.3",
+    "old_pdf_sha256": "3d96deaa3a17ec6202bed1aed70526df901e04ff861b7193096c9f6dbf78cd78",
+    "render_predecessor": "Typst",
+    "kind": "research manuscript",
+    "sources": [
+      {
+        "file": "paper.tex",
+        "old_sha256": "1e55e316e1a1078e2843f7b4d2336b867bd74e5651d0f51ae167cfe4eb1b89e8",
+        "new_sha256": "dafd2b71632d9ea7764c617a4507813861127527453f9a25c61ade9dfd11bc27",
+        "old_bytes": 27753,
+        "new_bytes": 28237,
+        "modified": true,
+        "reviewed_source_sha256": "dafd2b71632d9ea7764c617a4507813861127527453f9a25c61ade9dfd11bc27"
+      },
+      {
+        "file": "paper.typ",
+        "old_sha256": "89f1e043a3bc62485817fd15ffbf9499a97cfc860073ef0e85972bbd0bb12868",
+        "new_sha256": "2da7a419f30a5fb81cd1590422415e7350378cef38c7a6f22c7b181ac0ba264c",
+        "old_bytes": 23413,
+        "new_bytes": 24124,
+        "modified": true,
+        "reviewed_source_sha256": "2da7a419f30a5fb81cd1590422415e7350378cef38c7a6f22c7b181ac0ba264c"
+      },
+      {
+        "file": "references.bib",
+        "old_sha256": "41c1c8f9f32ed407227c9acc6e6845873294992af5718b8150cb831781152d97",
+        "new_sha256": "d3a1cc095b4eea474d7810f2f89f1d8abb5ac3b810178bf9839d49939f769f12",
+        "old_bytes": 1961,
+        "new_bytes": 2201,
+        "modified": true,
+        "reviewed_source_sha256": "d3a1cc095b4eea474d7810f2f89f1d8abb5ac3b810178bf9839d49939f769f12"
+      }
+    ],
+    "edits": [
+      {
+        "file": "paper.tex",
+        "kind": "specific attribution/scope",
+        "before": "In contrast, we did not locate the full positive height-three statement in the public sources surveyed. The combined mathematical corollary is that four is the minimum counterexample height. We do not infer bibliographic priority from the absence of a matching search result.",
+        "after": "Our height-three argument appeared in version 0.2 of this manuscript, dated 28 December 2026. Wilhelm's subsequent version 3, dated 31 December 2026, proves the stronger exact absolute M\\\"obius-occurrence statement in Theorem 36 \\cite{wilhelm-v3}. Our contribution is the independent native formalization of height-three existence and the sharp height boundary; the exact-occurrence strengthening is outside our proof. The combined mathematical corollary is that four is the minimum counterexample height."
+      },
+      {
+        "file": "paper.tex",
+        "kind": "specific attribution/scope",
+        "before": "Our upper theorem is therefore a formalization and alternative proof of a known result, not a new first refutation. Its purpose in the sharp boundary is to close the formal other direction using the same original semantics. The precise lower theorem may be an increment in mathematics; its priority remains subject to broader literature clearance.",
+        "after": "We independently formalize Wilhelm's height-four construction using finite counting and residual arguments. This closes the other endpoint of the sharp height boundary in the same original semantics; our height-three proof establishes existence, while Wilhelm's subsequent version gives the stronger exact occurrence result."
+      },
+      {
+        "file": "paper.tex",
+        "kind": "one invitation before references",
+        "after": "If readers know of related prior work or equivalent results that we may have overlooked, we welcome correspondence."
+      },
+      {
+        "file": "paper.tex",
+        "kind": "edition label",
+        "version": "0.3",
+        "date": "2 January 2027"
+      },
+      {
+        "file": "paper.typ",
+        "kind": "specific attribution/scope",
+        "before": "In contrast, we did not locate the full positive height-three statement in the public sources surveyed. The combined mathematical corollary is that four is the minimum counterexample height.",
+        "after": "Our height-three argument appeared in version 0.2 of this manuscript, dated 28 December 2026. Wilhelm's subsequent version 3, dated 31 December 2026, proves the stronger exact absolute Möbius-occurrence statement in Theorem 36 @wilhelm-v3. Our contribution is the independent native formalization of height-three existence and the sharp height boundary; the exact-occurrence strengthening is outside our proof. The combined mathematical corollary is that four is the minimum counterexample height."
+      },
+      {
+        "file": "paper.typ",
+        "kind": "specific attribution/scope",
+        "before": "Our upper theorem is therefore a formalization and alternative proof of a known result, not a new first refutation. Its purpose in the sharp boundary is to close the formal other direction using the same original semantics.",
+        "after": "We independently formalize Wilhelm's height-four construction using finite counting and residual arguments. This closes the other endpoint of the sharp height boundary in the same original semantics; our height-three proof establishes existence, while Wilhelm's subsequent version gives the stronger exact occurrence result."
+      },
+      {
+        "file": "paper.typ",
+        "kind": "one invitation before references",
+        "after": "If readers know of related prior work or equivalent results that we may have overlooked, we welcome correspondence."
+      },
+      {
+        "file": "paper.typ",
+        "kind": "edition label",
+        "version": "0.3",
+        "date": "2 January 2027"
+      },
+      {
+        "file": "references.bib",
+        "kind": "add specific contemporaneous prior",
+        "reference": "arXiv:2608.27416v3 Theorem 36; current family README lines 30,70"
+      },
+      {
+        "file": "paper.tex",
+        "kind": "precise prior chronology evidence; commit-date, not asserted publication precedence",
+        "before": "Our height-three argument appeared in version 0.2 of this manuscript, dated 28 December 2026.",
+        "after": "Our height-three proof is recorded in the \\href{https://github.com/zycxfyh/math-public/tree/3304957bd323a91fb4012f0e281d0a7072513d7e/lean/nci-height3}{immutable repository commit} dated 28 December 2026, 12:21:57 UTC; manuscript version 0.2 bears that same date."
+      },
+      {
+        "file": "paper.typ",
+        "kind": "precise prior chronology evidence; commit-date, not asserted publication precedence",
+        "before": "Our height-three argument appeared in version 0.2 of this manuscript, dated 28 December 2026.",
+        "after": "Our height-three proof is recorded in the #link(\"https://github.com/zycxfyh/math-public/tree/3304957bd323a91fb4012f0e281d0a7072513d7e/lean/nci-height3\")[immutable repository commit] dated 28 December 2026, 12:21:57 UTC; manuscript version 0.2 bears that same date."
+      }
+    ],
+    "status": "SOURCE_DRAFT_NOT_RENDERED"
+  },
+  "old_public_base": "cf75ea64ad12555bdef9e5b86f3380fafc71c9a8",
+  "new_pdf_sha256": "6146babdc934c25638fcd656750034a17c09a547d1010a545e8d56555978a2a4",
+  "new_pdf_bytes": 176841,
+  "pages": 7,
+  "old_pages": 7,
+  "render_tool": "Python 3.15.3; existing Typst Python binding 0.15.2; PDF metadata engine Typst 0.15.1",
+  "render_config": "Existing native Typst environment, same renderer as predecessor; no install. LaTeX retained as reviewed mirror, not rendered.",
+  "render_steps": [
+    {
+      "argv": [
+        "python",
+        "-c",
+        "import typst; typst.compile('paper.typ', output='paper.pdf')"
+      ],
+      "exit": 0,
+      "qualification_id": "d11e8b5864704842b83e9be5ef7d5eca",
+      "workload": "paper.render",
+      "time_limit_seconds": 90,
+      "actual_render_log_sha256": "9fe172c507e899527b96d2c449687c8830f861613edb34dd0c6486014efb7d24"
+    }
+  ],
+  "source_pdf_log_archive_sha256": "c8aeac71d0439e09e761d1fc675dd1244ce97f644c59bed5ece0e03b7f2fadf9",
+  "warnings": [],
+  "one_correspondence_invitation": true,
+  "all_fonts_embedded": true,
+  "all_page_text_within_page": true,
+  "no_undefined_refs_missing_glyphs_or_errors": true,
+  "no_lost_external_uris": true,
+  "old_distinct_uri_count": 7,
+  "new_distinct_uri_count": 9,
+  "added_external_uris": [
+    "https://arxiv.org/abs/2608.27416v3",
+    "https://github.com/zycxfyh/math-public/tree/3304957bd323a91fb4012f0e281d0a7072513d7e/lean/nci-height3"
+  ],
+  "internal_valid_goto_count": 26,
+  "page_bounds": [
+    {
+      "page": 1,
+      "size_pt": [
+        595.2755737304688,
+        841.8897705078125
+      ],
+      "text_bbox": [
+        76.53543090820312,
+        38.485816955566406,
+        523.213134765625,
+        805.7439575195312
+      ],
+      "rendered_page_image_sha256": "266451a4d7bc40181e28e5a3a024e71554a7604f232c1762dd14ac25cad5159d"
+    },
+    {
+      "page": 2,
+      "size_pt": [
+        595.2755737304688,
+        841.8897705078125
+      ],
+      "text_bbox": [
+        76.53543090820312,
+        38.485816955566406,
+        523.213134765625,
+        805.7439575195312
+      ],
+      "rendered_page_image_sha256": "8693f0b334a12fbb625c01705627ac91897d8e0ec41bf61c31cfffa405384e1f"
+    },
+    {
+      "page": 3,
+      "size_pt": [
+        595.2755737304688,
+        841.8897705078125
+      ],
+      "text_bbox": [
+        76.53543090820312,
+        38.485816955566406,
+        523.213134765625,
+        805.7439575195312
+      ],
+      "rendered_page_image_sha256": "58306343afe6e112c89b65983754310ef043be8bb2901a403c9f373d2f33ecd4"
+    },
+    {
+      "page": 4,
+      "size_pt": [
+        595.2755737304688,
+        841.8897705078125
+      ],
+      "text_bbox": [
+        76.53543090820312,
+        38.485816955566406,
+        523.2131958007812,
+        805.7439575195312
+      ],
+      "rendered_page_image_sha256": "c4b86aac00eff7b35e5adbf6d9a2e18043a723281106f9d16587a9f8c8c363b9"
+    },
+    {
+      "page": 5,
+      "size_pt": [
+        595.2755737304688,
+        841.8897705078125
+      ],
+      "text_bbox": [
+        76.53543090820312,
+        38.485816955566406,
+        523.213134765625,
+        805.7439575195312
+      ],
+      "rendered_page_image_sha256": "5f8652ebf343e7c90eeab19337747e44a5a68136fa9a5584c2a3cc1251b72735"
+    },
+    {
+      "page": 6,
+      "size_pt": [
+        595.2755737304688,
+        841.8897705078125
+      ],
+      "text_bbox": [
+        76.53543090820312,
+        38.485816955566406,
+        523.2131958007812,
+        805.7439575195312
+      ],
+      "rendered_page_image_sha256": "a8cd0cecef49098ae44dad3719ebf6840bb957f0543435df3497e70d9c506b71"
+    },
+    {
+      "page": 7,
+      "size_pt": [
+        595.2755737304688,
+        841.8897705078125
+      ],
+      "text_bbox": [
+        76.53543090820312,
+        38.485816955566406,
+        523.2132568359375,
+        805.7439575195312
+      ],
+      "rendered_page_image_sha256": "719ffc514306d3d80da8caf9e2ec020cca4858ddc5f778330e304942247ac3e6"
+    }
+  ],
+  "visual_inspection": "All seven pages viewed at 95 DPI in compact contact sheets: title, theorem boxes, math equations, tabular data, page numbers, references and footers legible; no clipping or overlap. Page 6 table is moved naturally to next page."
+}

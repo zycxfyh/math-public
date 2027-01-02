@@ -1,0 +1,329 @@
+{
+  "scope": "Editorial manuscript revision only; no mathematical statement or proof rerun.",
+  "status": "PASS_ALL_PAGES_VISUAL_AUTHOR",
+  "source_revision": {
+    "old": "preprints/first-nonzero-half-code/v0.3",
+    "new": "preprints/first-nonzero-half-code/v0.4",
+    "old_pdf_sha256": "3415061217932208edf55970af15fac32734288e4e75b4ef517fee58624c4999",
+    "render_predecessor": "pdfLaTeX",
+    "kind": "technical note",
+    "sources": [
+      {
+        "file": "paper.tex",
+        "old_sha256": "4ee76323bc9c13f42f14db987e8a2dd0e1133072fed789d288e076bbb14819f2",
+        "new_sha256": "d10332ae55862faf574052940311e25b80a0192d7b0c33c15383ace027f75d32",
+        "old_bytes": 37883,
+        "new_bytes": 38156,
+        "modified": true,
+        "reviewed_source_sha256": "e02ccca7e73c8dd1c524de5c579e49486e7e775f708c1d34d20b7abac5f99ba6"
+      },
+      {
+        "file": "refs.bib",
+        "old_sha256": "dc42382a712073b94a56dc9aae17c0b7a432e7c6c8bdea0c05d3330b3adcf6df",
+        "new_sha256": "dc42382a712073b94a56dc9aae17c0b7a432e7c6c8bdea0c05d3330b3adcf6df",
+        "old_bytes": 799,
+        "new_bytes": 799,
+        "modified": false,
+        "reviewed_source_sha256": "dc42382a712073b94a56dc9aae17c0b7a432e7c6c8bdea0c05d3330b3adcf6df"
+      }
+    ],
+    "edits": [
+      {
+        "file": "paper.tex",
+        "kind": "specific attribution/scope",
+        "before": "No claim about learning accuracy, code rate, communications reliability, or novelty of ultrafilter compactness is made.",
+        "after": "The contribution is the exact integer row-pair coding and metric analysis, using standard ultrafilter compactness as a proof tool. Learning accuracy, code rate and communications reliability are outside the mathematical scope."
+      },
+      {
+        "file": "paper.tex",
+        "kind": "one invitation before references",
+        "after": "If readers know of related prior work or equivalent results that we may have overlooked, we welcome correspondence."
+      },
+      {
+        "file": "paper.tex",
+        "kind": "edition label",
+        "version": "0.4",
+        "date": "2 January 2027"
+      },
+      {
+        "file": "paper.tex",
+        "kind": "typography only",
+        "after": "\\enlargethispage{3\\baselineskip} before Context; eliminates orphan reference page; final pages 1–12 pixel-identical with first editorial PDF, final page 13 separately inspected."
+      }
+    ],
+    "status": "SOURCE_DRAFT_NOT_RENDERED"
+  },
+  "old_public_base": "cf75ea64ad12555bdef9e5b86f3380fafc71c9a8",
+  "new_pdf_sha256": "da50cc818ec9b1ceb6b5cb2d1847f45e305a572055acdfe9467c06b3da8b0498",
+  "new_pdf_bytes": 307503,
+  "pages": 13,
+  "old_pages": 13,
+  "render_tool": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian); bibtex 0.99d where used",
+  "render_config": "Isolated configured format and font map from existing installed TeX files. No new package or installation.",
+  "render_steps": [
+    {
+      "argv": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "seconds": 2.201,
+      "log": "pass1-pdflatex.stdout.txt",
+      "sha256": "c73feee646993383fb768e76399661da2cb36899791cc6f3e1d6dcc3a33930a2"
+    },
+    {
+      "argv": [
+        "bibtex",
+        "paper"
+      ],
+      "exit": 0,
+      "seconds": 0.006,
+      "log": "pass2-bibtex.stdout.txt",
+      "sha256": "9cbace4daa3eab61821ac32d80fda53a855f06bdaefec47eef18a3a781df4e3a"
+    },
+    {
+      "argv": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "seconds": 1.422,
+      "log": "pass3-pdflatex.stdout.txt",
+      "sha256": "a54a6569be85f7f7c9ca1728bb56001975bdc2b83bfdf609943f8d2692b113c6"
+    },
+    {
+      "argv": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "seconds": 1.718,
+      "log": "pass4-pdflatex.stdout.txt",
+      "sha256": "2710029a60c13df2be7431758b08d6c95f565d9cc65a18333428d746dcf47759"
+    },
+    {
+      "argv": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "log": "layout-pass3.stdout.txt",
+      "sha256": "c70de50c9b63c28a2ab84f20f67298fb839a86e0b89b98b384c9b3813c4bb199"
+    },
+    {
+      "argv": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "log": "layout-pass4.stdout.txt",
+      "sha256": "c70de50c9b63c28a2ab84f20f67298fb839a86e0b89b98b384c9b3813c4bb199"
+    }
+  ],
+  "final_log_sha256": "d51538808c610eee72b908d9086a2db72e1c523df6faead725e9f91a15203ae2",
+  "warnings": [
+    "Underfull \\hbox (badness 10000) in paragraph at lines 11--15",
+    "Underfull \\hbox (badness 10000) in paragraph at lines 11--15",
+    "Underfull \\hbox (badness 3724) in paragraph at lines 11--15",
+    "Underfull \\hbox (badness 1454) in paragraph at lines 22--25"
+  ],
+  "one_correspondence_invitation": true,
+  "all_fonts_embedded": true,
+  "all_page_text_within_page": true,
+  "no_undefined_refs_missing_glyphs_or_errors": true,
+  "no_lost_external_uris": true,
+  "old_distinct_uri_count": 25,
+  "new_distinct_uri_count": 25,
+  "page_bounds": [
+    {
+      "page": 1,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67198181152344,
+        149.36720275878906,
+        485.396484375,
+        711.564208984375
+      ]
+    },
+    {
+      "page": 2,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6719741821289,
+        95.87310791015625,
+        485.40704345703125,
+        702.5031127929688
+      ]
+    },
+    {
+      "page": 3,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67200469970703,
+        95.87310791015625,
+        485.37603759765625,
+        700.251220703125
+      ]
+    },
+    {
+      "page": 4,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6717529296875,
+        95.87310791015625,
+        485.4068908691406,
+        701.3861694335938
+      ]
+    },
+    {
+      "page": 5,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67193603515625,
+        95.87310791015625,
+        485.3959045410156,
+        701.984130859375
+      ]
+    },
+    {
+      "page": 6,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67184448242188,
+        95.87310791015625,
+        485.3957214355469,
+        702.25
+      ]
+    },
+    {
+      "page": 7,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6719970703125,
+        95.87310791015625,
+        485.3960876464844,
+        700.2513427734375
+      ]
+    },
+    {
+      "page": 8,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67192077636719,
+        95.87310791015625,
+        485.3959655761719,
+        700.2513427734375
+      ]
+    },
+    {
+      "page": 9,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67193603515625,
+        95.87310791015625,
+        485.3960876464844,
+        701.8873291015625
+      ]
+    },
+    {
+      "page": 10,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67192077636719,
+        95.87310791015625,
+        485.4284362792969,
+        700.2511596679688
+      ]
+    },
+    {
+      "page": 11,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67196655273438,
+        95.87310791015625,
+        485.3851013183594,
+        700.2512817382812
+      ]
+    },
+    {
+      "page": 12,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.67195129394531,
+        95.87310791015625,
+        485.40667724609375,
+        700.0444946289062
+      ]
+    },
+    {
+      "page": 13,
+      "size_pt": [
+        612.0,
+        792.0
+      ],
+      "text_bbox": [
+        126.6719970703125,
+        95.87310791015625,
+        485.37567138671875,
+        711.65771484375
+      ]
+    }
+  ],
+  "visual_inspection": "Author viewed every page of final raster layout. No clipping or overlap."
+}

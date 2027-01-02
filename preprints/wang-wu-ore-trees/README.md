@@ -1,5 +1,10 @@
 # Prescribed odd-degree spanning trees and bounded legal routes
 
+## Current editorial edition v0.3
+
+[PDF](v0.3/paper.pdf) · [Editable LaTeX](v0.3/paper.tex) · [Bibliography](v0.3/references.bib) · [Version record](v0.3/VERSION.md) · [Proof and render evidence](v0.3/ARTIFACT.md) · [Render quality](v0.3/RENDER-QUALITY.json). Editorial revision of the [preceding edition](v0.2/paper.pdf): specific prior-work attribution and contribution wording are clarified; the mathematical statements, proof scope and existing Lean evidence are unchanged.
+
+
 The Wang-Wu question asks about prescribing the odd-degree vertex set
 of a spanning tree with degree bounded by three. Under the original
 hypotheses, every pair of distinct nonadjacent vertices has degree sum

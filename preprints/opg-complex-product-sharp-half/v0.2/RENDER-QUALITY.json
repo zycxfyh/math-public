@@ -1,0 +1,154 @@
+{
+  "scope": "Editorial manuscript revision only; no mathematical statement or proof rerun.",
+  "status": "PASS_ALL_PAGES_VISUAL_AUTHOR",
+  "source_revision": {
+    "old": "preprints/opg-complex-product-sharp-half/v0.1",
+    "new": "preprints/opg-complex-product-sharp-half/v0.2",
+    "old_pdf_sha256": "5c1a338ed4041a312c15f3b6c5ce17732b056658ab4f424e374724b48942055b",
+    "render_predecessor": "pdfLaTeX",
+    "kind": "technical note",
+    "sources": [
+      {
+        "file": "paper.tex",
+        "old_sha256": "34d1d6077b5e4c93ca4bc1043eb39eb67447f4d03b97bc87e74292a1e0a7cb6a",
+        "new_sha256": "e60d2aff2c6aec3757feff06a798d22a181b630d1b04444c798f2a5054371c6d",
+        "old_bytes": 8561,
+        "new_bytes": 8593,
+        "modified": true,
+        "reviewed_source_sha256": "e60d2aff2c6aec3757feff06a798d22a181b630d1b04444c798f2a5054371c6d"
+      }
+    ],
+    "edits": [
+      {
+        "file": "paper.tex",
+        "kind": "specific attribution/scope",
+        "before": "Historical priority is not asserted.",
+        "after": ""
+      },
+      {
+        "file": "paper.tex",
+        "kind": "specific attribution/scope",
+        "before": "This note makes no historical first-discovery claim and does not assert unverified extensions.",
+        "after": ""
+      },
+      {
+        "file": "paper.tex",
+        "kind": "one invitation before references",
+        "after": "If readers know of related prior work or equivalent results that we may have overlooked, we welcome correspondence."
+      },
+      {
+        "file": "paper.tex",
+        "kind": "edition label",
+        "version": "0.2",
+        "date": "2 January 2027"
+      },
+      {
+        "file": "paper.tex",
+        "kind": "trim trailing space after removed clause"
+      }
+    ],
+    "status": "SOURCE_DRAFT_NOT_RENDERED"
+  },
+  "old_public_base": "cf75ea64ad12555bdef9e5b86f3380fafc71c9a8",
+  "new_pdf_sha256": "8435bea95f0aa89b9fa8ea0510b6c22b9e2fee0e42f403c06eb386d4cdd8345b",
+  "new_pdf_bytes": 205791,
+  "pages": 3,
+  "old_pages": 3,
+  "render_tool": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian); bibtex 0.99d where used",
+  "render_config": "Isolated configured format and font map from existing installed TeX files. No new package or installation.",
+  "render_steps": [
+    {
+      "argv": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "seconds": 1.863,
+      "log": "pass1-pdflatex.stdout.txt",
+      "sha256": "ef57d1af440d9f259c38d635a9a99aa8fe5a9679b0cfdd7e742bd9d6359a77f5"
+    },
+    {
+      "argv": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "seconds": 1.59,
+      "log": "pass2-pdflatex.stdout.txt",
+      "sha256": "6565144a456170facde71788712e3cfccfb7503ed5dda44d0fb78300ba50cb93"
+    },
+    {
+      "argv": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "-no-shell-escape",
+        "paper.tex"
+      ],
+      "exit": 0,
+      "seconds": 1.402,
+      "log": "pass3-pdflatex.stdout.txt",
+      "sha256": "6565144a456170facde71788712e3cfccfb7503ed5dda44d0fb78300ba50cb93"
+    }
+  ],
+  "final_log_sha256": "5d0c862b6ec3c4eccf8b6d458d61cc8c8f54d2b2f54fdfd53ebbc02be2b3edad",
+  "warnings": [],
+  "one_correspondence_invitation": true,
+  "all_fonts_embedded": true,
+  "all_page_text_within_page": true,
+  "no_undefined_refs_missing_glyphs_or_errors": true,
+  "no_lost_external_uris": true,
+  "old_distinct_uri_count": 6,
+  "new_distinct_uri_count": 6,
+  "page_bounds": [
+    {
+      "page": 1,
+      "size_pt": [
+        595.2760009765625,
+        841.8900146484375
+      ],
+      "text_bbox": [
+        68.03097534179688,
+        66.39045715332031,
+        527.50146484375,
+        804.601806640625
+      ]
+    },
+    {
+      "page": 2,
+      "size_pt": [
+        595.2760009765625,
+        841.8900146484375
+      ],
+      "text_bbox": [
+        68.03096771240234,
+        67.8147201538086,
+        527.5011596679688,
+        804.601806640625
+      ]
+    },
+    {
+      "page": 3,
+      "size_pt": [
+        595.2760009765625,
+        841.8900146484375
+      ],
+      "text_bbox": [
+        68.03097534179688,
+        67.8147201538086,
+        527.523193359375,
+        804.6019287109375
+      ]
+    }
+  ],
+  "visual_inspection": "Author viewed every page of final raster layout. No clipping or overlap."
+}

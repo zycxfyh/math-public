@@ -1,5 +1,10 @@
 # First-nonzero half coding: exact quotient and instability
 
+## Current editorial edition v0.4
+
+[PDF](v0.4/paper.pdf) · [Editable LaTeX](v0.4/paper.tex) · [Bibliography](v0.4/refs.bib) · [Version record](v0.4/VERSION.md) · [Proof and render evidence](v0.4/ARTIFACT.md) · [Render quality](v0.4/RENDER-QUALITY.json). Editorial revision of the [preceding edition](v0.3/paper.pdf): specific prior-work attribution and contribution wording are clarified; the mathematical statements, proof scope and existing Lean evidence are unchanged.
+
+
 Explicit standalone fixed-length integer two-row orbit encoder: surjective onto fixed-length Int^n x Nat^n, exact whole-row-exchange fibers, n=1 exact L1 and sharp factor2 both directions, every fixed n>=2 this specific encoder has unbounded forward and inverse ratios. Older separate first-discount rule distance2 on one forward counterfamily; not a general impossibility result.
 
 [Verified sources and replay](../../lean/first-nonzero-half-code/README.md), [original exact surjection and fibers](../../lean/first-nonzero-half-code/HLHalfResult.lean), [forward and one-column bounds](../../lean/first-nonzero-half-code/HLHalfCompare.lean), [inverse counterexample](../../lean/first-nonzero-half-code/HLHalfInverseMetric.lean), [independent audit](../../lean/first-nonzero-half-code/HLHalfAudit.lean). Earlier source release had no standalone manuscript PDF.

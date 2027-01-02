@@ -91,7 +91,7 @@ def require_policy_transition(root,base,head):
     require(blob(root,base,"ci/replay.py")==expected_replay(blob(root,authority.TREE,"ci/replay.py")),
             "original replay implementation changed beyond exact scope hook")
     additions=set(cm)-set(om)
-    require(CORE_NEW_FILES<=additions and all(p in CORE_NEW_FILES or
+    require(CORE_NEW_FILES<=additions and all(p in CORE_NEW_FILES or p=="ci/publication_p036_append_only.py" or
               (p.startswith("ci/test_") and p.endswith(".py")) for p in additions),
             "unknown added policy input")
     require(all(p in cm for p in om),"removed historical policy input")
@@ -143,6 +143,9 @@ def try_qualified_ordinary(work,groups,name,catalogue,replay_api,v,pins):
     The surrounding existing replay still compiles/restores current prerequisites
     and runs existing native audit/export/checker on every fresh requested name.
     """
+    if name=="p036-rank5-squarezero":
+        from publication_p036_append_only import try_qualified_p036
+        return try_qualified_p036(work,groups,name,catalogue,replay_api,v,pins)
     if name!=GROUP or os.environ.get("FRESH")=="true":return None
     if len(groups[name].files)!=18 or len(groups[name].results)!=72:return None
     try:

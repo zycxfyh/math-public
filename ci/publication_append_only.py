@@ -49,8 +49,8 @@ class Delta:
     new_modules: tuple[str, ...]
     build_closure: tuple[str, ...]
 
-def valid_context(c):
-    if c.group!=GROUP or not c.semantic_policy: return False
+def valid_context(c, group=GROUP):
+    if c.group!=group or not c.semantic_policy: return False
     mods=dict(c.modules)
     if len(mods)!=len(c.modules) or not mods:return False
     if any(not x.identity or not isinstance(x.source,bytes)
@@ -63,7 +63,8 @@ def valid_context(c):
     except CycleError:return False
     return bool(c.rows)
 
-def classify_append_only(history, before, after, origin, authorized):
+def classify_append_only(history, before, after, origin, authorized, *,
+                         group=GROUP, historical=HISTORICAL, new_roots=frozenset()):
     """Return exact fresh request / inherited historical scopes, or None (full fallback).
 
     'before' is reconstructed in old owner namespace from actual immutable
@@ -71,8 +72,8 @@ def classify_append_only(history, before, after, origin, authorized):
     'history' is that exact originating accepted historical context; authorized
     consumes both context and origin with independent official provenance.
     """
-    if not all(valid_context(c) for c in (history,before,after)):return None
-    if origin!=HISTORICAL or history!=before:return None
+    if not all(valid_context(c,group) for c in (history,before,after)):return None
+    if origin!=historical or history!=before:return None
     if not authorized(history,origin):return None
     if before.semantic_policy!=after.semantic_policy:return None
     old,new=dict(before.modules),dict(after.modules)
@@ -82,8 +83,16 @@ def classify_append_only(history, before, after, origin, authorized):
     added=set(new)-set(old)
     if not fresh or not added:return None
     if any(m not in new or new[m]!=obs for m,obs in old.items()):return None
-    # This strict first phase permits no additional external source root.
-    if before.external_roots!=after.external_roots:return None
+    # Default original OPL144 phase permits no new roots. An independently
+    # approved same-owner policy may bind an exact set of new pinned roots;
+    # no old root removal is permitted.
+    if not new_roots:
+        if before.external_roots!=after.external_roots:return None
+    else:
+        if len(set(before.external_roots))!=len(before.external_roots) or len(set(after.external_roots))!=len(after.external_roots):
+            return None
+        old_roots,new_root_set=set(before.external_roots),set(after.external_roots)
+        if not old_roots<=new_root_set or new_root_set-old_roots!=set(new_roots):return None
     if any(r.owner not in added for r in fresh):return None
     closure=set(added);todo=list(added)
     while todo:

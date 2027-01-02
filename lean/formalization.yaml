@@ -744,7 +744,7 @@ sources:
 - {"title":"Asymptotic growth of 1324-avoiding permutations (OPL-000295)","id":"https://problems.talksofrecord.com/problem/asymptotic-growth-of-1324-avoiding-permutations/","location":"Original growth problem; here a guarded fixed-inversion high-strip cardinal inequality.","relationship":"background","author_endorsement":"not-contacted"}
 - {"title":"Enumerating 1324-avoiders with few inversions","authors":["Svante Linusson","Emil Verkama"],"id":"https://arxiv.org/abs/2408.15075v2","location":"Prior exact low-inversion enumeration and partial inversion monotonicity.","relationship":"background","author_endorsement":"not-contacted"}
 - {"title":"Residual structure and growing inversion-monotonicity regions for 1324-avoiding permutations","authors":["Lingsen Meng"],"id":"https://arxiv.org/abs/2609.06717v2","location":"Prior low-frontier and growing-region inversion monotonicity; no priority or novelty claim.","relationship":"background","author_endorsement":"not-contacted"}
-- {"title":"Systems of higher homotopies and Koszul homomorphisms","authors":["Dorian Kalir","Kory Pollicove","Ryan Watson"],"id":"https://arxiv.org/html/2612.39843v1#S5.SS3.Thmtheorem9","location":"Definition 5.1.3 and Question 5.3.9. New Taylor quotient argument with a formal obstruction to compatible projections. The general presentation interpretation is written.","relationship":"adapts","author_endorsement":"not-contacted"}
+- {"title":"Systems of higher homotopies and Koszul homomorphisms","authors":["Dorian Kalir","Kory Pollicove","Ryan Watson"],"id":"https://arxiv.org/html/2612.39843v1#S5.SS3.Thmtheorem9","location":"Definitions 5.1.1–3 and Question 5.3.9. Concrete rational Taylor quotient with explicit Koszul derived-fibre witness and exclusion of the weaker global strict-presentation necessary conditions. No generic higher-A-infinity formalization.","relationship":"adapts","author_endorsement":"not-contacted"}
 - {"title":"Koszul homomorphisms and universal resolutions in local algebra","authors":["Benjamin Briggs","James C. Cameron","Janina C. Letz","Josh Pollitz"],"id":"https://doi.org/10.1017/fms.2025.21","location":"Proposition 3.22, Theorem 7.1 and Definition 7.3. Dominant monomial quotients, Taylor products and presentation conditions.","relationship":"background","author_endorsement":"not-contacted"}
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
@@ -20553,6 +20553,101 @@ status:
   - {"declaration":"P022.not_sqSurj_zmod2","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGAudit.lean"}
   - {"declaration":"P022.finite_commSet_control","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGAudit.lean"}
   - {"declaration":"P022.literal_fresh_terminal","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0,"file":"p022-heisenberg-finite-generation/P022FGAudit.lean"}
+  - {"declaration":"P032Taylor.QuotientPieces.gen₂","file":"p032-taylor-obstruction/P032StrictProjection.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.QuotientPieces.gen₃","file":"p032-taylor-obstruction/P032StrictProjection.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.QuotientPieces.relations","file":"p032-taylor-obstruction/P032StrictProjection.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.BinaryFragment.opposite","file":"p032-taylor-obstruction/P032StrictProjection.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.fibre_difference","file":"p032-taylor-obstruction/P032StrictProjection.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.project_pieces","file":"p032-taylor-obstruction/P032StrictProjection.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.quadratic_ideal_length_one","file":"p032-taylor-obstruction/P032LengthIdeal.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.quadratic_ideal_length_two","file":"p032-taylor-obstruction/P032LengthIdeal.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.degreeTwo_kernel_from_span","file":"p032-taylor-obstruction/P032ActualQuotient.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.project_actual_quotient","file":"p032-taylor-obstruction/P032ActualQuotient.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.lengthZero_vanish_ideal","file":"p032-taylor-obstruction/P032AlphabetPositive.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.alphabet_positive","file":"p032-taylor-obstruction/P032AlphabetPositive.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.MinimalPrefix.beginning","file":"p032-taylor-obstruction/P032ArityProjection.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.ArityTwoData.fragment","file":"p032-taylor-obstruction/P032ArityProjection.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.ArityTwoData.fibre","file":"p032-taylor-obstruction/P032ArityProjection.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.residue_tmul_iff_fibre","file":"p032-taylor-obstruction/P032FibreTensor.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.residue_tmul_difference","file":"p032-taylor-obstruction/P032FibreTensor.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.GradedQuotient.onGrade_surjective","file":"p032-taylor-obstruction/P032GradedQuotient.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.actualHomogeneousMaps","file":"p032-taylor-obstruction/P032GradedQuotient.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.gradeCoeffs","file":"p032-taylor-obstruction/P032GradeIso.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.gradeOneIso","file":"p032-taylor-obstruction/P032GradeIso.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.gradeTwoIso","file":"p032-taylor-obstruction/P032GradeIso.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.gradeThreeIso","file":"p032-taylor-obstruction/P032GradeIso.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.wordEmbedOne_basis","file":"p032-taylor-obstruction/P032GradeIso.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.wordEmbedTwo_basis","file":"p032-taylor-obstruction/P032GradeIso.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.wordEmbedThree_basis","file":"p032-taylor-obstruction/P032GradeIso.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.letterTwo_eq","file":"p032-taylor-obstruction/P032Letter.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.letterThree_eq","file":"p032-taylor-obstruction/P032Letter.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.rank_one_no_letter","file":"p032-taylor-obstruction/P032NoZeroLetters.lean","axioms":["Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.tensorWordIso","file":"p032-taylor-obstruction/P032PositiveWords.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.word_length_le_degree","file":"p032-taylor-obstruction/P032PositiveWords.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.degree_one_shape","file":"p032-taylor-obstruction/P032PositiveWords.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.degree_two_shape","file":"p032-taylor-obstruction/P032PositiveWords.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.degree_three_shape","file":"p032-taylor-obstruction/P032PositiveWords.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.degreeTwoKey_bijective","file":"p032-taylor-obstruction/P032PositiveWords.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.degreeThreeKey_bijective","file":"p032-taylor-obstruction/P032PositiveWords.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.no_rational_strict_presentation","file":"p032-taylor-obstruction/P032StrictRational.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.no_rational_tensor_presentation","file":"p032-taylor-obstruction/P032StrictRational.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.strict_projection","file":"p032-taylor-obstruction/P032StrictTerminal.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.span_transport","file":"p032-taylor-obstruction/P032TensorTransport.lean","axioms":["Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.relationInWords_length","file":"p032-taylor-obstruction/P032TensorTransport.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.transportTensorQuotient","file":"p032-taylor-obstruction/P032TensorTransport.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.tensorWordIso_ι_letter","file":"p032-taylor-obstruction/P032TensorTransport.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.tensor_unary_transport","file":"p032-taylor-obstruction/P032TensorTransport.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.word_concat₂","file":"p032-taylor-obstruction/P032WordConcat.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.word_concat₁₂_map","file":"p032-taylor-obstruction/P032WordConcat.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.word_concat₂₁_map","file":"p032-taylor-obstruction/P032WordConcat.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.lengthGrade_zero_scalar","file":"p032-taylor-obstruction/P032WordLength.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.wordEmbedOne_length","file":"p032-taylor-obstruction/P032WordLength.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.wordEmbedTwo_letter_length","file":"p032-taylor-obstruction/P032WordLength.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.wordEmbedTwo_tensor_length","file":"p032-taylor-obstruction/P032WordLength.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.H.homogeneous_mul","file":"p032-taylor-obstruction/P032FibreAlgebra.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.reduce_product","file":"p032-taylor-obstruction/P032FibreAlgebra.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.weight_product","file":"p032-taylor-obstruction/P032FibreAlgebra.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.Rep.coordEquiv","file":"p032-taylor-obstruction/P032FibreLinearResolution.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.boundary_exact","file":"p032-taylor-obstruction/P032FibreLinearResolution.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.augmentation_exact","file":"p032-taylor-obstruction/P032FibreLinearResolution.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.linear_resolution","file":"p032-taylor-obstruction/P032FibreLinearResolution.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.DerivedNative.resolution","file":"p032-taylor-obstruction/P032DerivedNative.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.DerivedNative.fibre_d_zero","file":"p032-taylor-obstruction/P032DerivedNative.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.DerivedNative.actualTor","file":"p032-taylor-obstruction/P032DerivedNative.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.TaylorAlg.differential_square","file":"p032-taylor-obstruction/P032TaylorDGA.lean","axioms":["Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.TaylorAlg.graded_leibniz","file":"p032-taylor-obstruction/P032TaylorDGA.lean","axioms":["Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.TaylorAlg.degree_product","file":"p032-taylor-obstruction/P032TaylorDGA.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.TaylorAlg.homogeneous_sign","file":"p032-taylor-obstruction/P032TaylorDGA.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.fibreAlgEquiv","file":"p032-taylor-obstruction/P032TensorDGA.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.fibre_total_d_zero","file":"p032-taylor-obstruction/P032TensorDGA.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.insert_d","file":"p032-taylor-obstruction/P032TensorDGA.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.splitInternal","file":"p032-taylor-obstruction/P032FibreBigrading.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.grade_projections_commute","file":"p032-taylor-obstruction/P032FibreBigrading.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.gradedFreeBasis_homogeneous","file":"p032-taylor-obstruction/P032FibreBigrading.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.internal_action","file":"p032-taylor-obstruction/P032FibreBigrading.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.weight_action","file":"p032-taylor-obstruction/P032FibreBigrading.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.dgBoundary_exact","file":"p032-taylor-obstruction/P032FibreDGTotal.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.dgBoundary_signed","file":"p032-taylor-obstruction/P032FibreDGTotal.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.actualCommonResidue","file":"p032-taylor-obstruction/P032KoszulModel.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.rationalAugAlg","file":"p032-taylor-obstruction/P032KoszulGradeAdapters.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.termGradeEquiv","file":"p032-taylor-obstruction/P032KoszulGradeAdapters.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.fibre_insert_homogeneous","file":"p032-taylor-obstruction/P032KoszulGradeAdapters.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.residueAug_bidegree","file":"p032-taylor-obstruction/P032KoszulGradeAdapters.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.fBiproj_sum","file":"p032-taylor-obstruction/P032KoszulGradeAdapters.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.fBiproj_fixed","file":"p032-taylor-obstruction/P032KoszulGradeAdapters.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.fBiproj_orthogonal","file":"p032-taylor-obstruction/P032KoszulGradeAdapters.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.resolutionAug_bidegree","file":"p032-taylor-obstruction/P032KoszulGradeAdapters.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.actual_koszul_model","file":"p032-taylor-obstruction/P032KoszulModel.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.native_model_consumer","file":"p032-taylor-obstruction/P032KoszulAudit.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.FibreKoszul.SourceFacing.actual_BCLPSourceKoszul","file":"p032-taylor-obstruction/P032OriginalSourceKoszul.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.SourceStrict.GlobalData.arityTwo","file":"p032-taylor-obstruction/P032OriginalGlobalStrict.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.SourceStrict.GlobalData.augmentation_kernel","file":"p032-taylor-obstruction/P032OriginalGlobalStrict.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.SourceStrict.GlobalData.residue_bideg","file":"p032-taylor-obstruction/P032OriginalGlobalStrict.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.SourceStrict.no_global_strict_presentation","file":"p032-taylor-obstruction/P032OriginalGlobalStrict.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.SourceStrict.globalUnarySource_restrict","file":"p032-taylor-obstruction/P032OriginalUnaryRestriction.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.SourceStrict.sigmaHomogeneousBasis_inclusion","file":"p032-taylor-obstruction/P032OriginalUnaryRestriction.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.SourceStrict.no_original_global_strict_presentation","file":"p032-taylor-obstruction/P032OriginalUnaryRestriction.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"P032Taylor.original_rational_Koszul_and_no_globalStrict","file":"p032-taylor-obstruction/P032OriginalSourceCounterexample.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

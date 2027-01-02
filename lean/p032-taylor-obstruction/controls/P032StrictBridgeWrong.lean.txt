@@ -1,0 +1,14 @@
+/-
+Genuine negative controls: homological degree is not tensor length, and
+nonnegative labels can contain a degree-zero letter.
+-/
+module
+public import P032StrictBridgeAudit
+
+@[expose] public section
+namespace P032Taylor
+example : wordDegree (fun _ : Fin 1 => (2:ℕ))
+    (Additive.ofMul (FreeMonoid.of (0 : Fin 1)))=1 := by decide
+example : wordDegree (fun _ : Fin 1 => (0:ℕ))
+    (Additive.ofMul (FreeMonoid.of (0 : Fin 1)))=1 := by decide
+end P032Taylor

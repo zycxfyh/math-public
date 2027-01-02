@@ -1,0 +1,21 @@
+/-
+  Genuine negative controls, UNCOMPILED. Each should report False
+  after using the corresponding exact positive consumer theorem.
+-/
+module
+public import P032KoszulAudit
+
+@[expose] public section
+noncomputable section
+namespace P032Taylor.FibreKoszul
+
+-- Erasing the nonzero product would change the derived fibre algebra.
+example : (controlA*controlB).top=0 := by
+  rw [control_ab_top]
+  decide
+
+-- Omitting the Koszul sign would incorrectly give +1 in odd degree.
+example : signCoefficient ℚ 1=1 := by
+  decide
+
+end P032Taylor.FibreKoszul

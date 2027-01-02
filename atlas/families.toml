@@ -283,14 +283,14 @@ lead = "P060.original_compressed_bound"
 sources = ["2612.40224v1"]
 
 [p022-heisenberg-finite-ultraproduct]
-zh = "有理 Heisenberg 群的有限与有限生成群超积障碍"
-summary = "Specific progress on Q6.1: H(Q) is not elementarily equivalent to an ultraproduct of arbitrary finite groups or of finitely generated groups."
-summary_zh = "问题 6.1 的具体推进：有理 Heisenberg 群与任意有限群的超积、有限生成群的超积均不初等等价。"
-limit = "The historical finite-factor result uses a definable injective but non-surjective square map on restricted rational squares and native Los. The new finitely generated-factor result uses literal class-two and square-surjectivity sentences, finite abelianization and commutator-domain arguments, and native Los. These are exact exclusions for H(Q), not a classification of all soluble groups or finitely generated nilpotent groups of class at most two. No general H(K), Chernikov or soluble minimax classification, or priority claim. Malcev 1960 interpretation and Alvir et al. Lemma2.3 are prior."
-limit_zh = "历史有限群结果保持原样；新增有限生成群障碍使用实际一阶二阶幂零性与平方根满射性语句、有限阿贝尔化与交换子域及 Los 定理。结论只针对有理 Heisenberg 群，不是全部可解群或二阶以内有限生成幂零群的分类，不推出一般 H(K)、Chernikov 群或可解 minimax 群的分类，不主张首创。"
-lead = "P022.not_ultraproduct_finitely_generated"
+zh = "有理 Heisenberg 群的有限、有限生成群与 Chernikov 群超积障碍"
+summary = "Specific progress on Q6.1: H(Q) is not elementarily equivalent to an ultraproduct of finite groups, finitely generated groups, or arbitrary mixtures of finitely generated groups and groups with a periodic radicable finite-quotient presentation, which includes every Chernikov group."
+summary_zh = "问题 6.1 的具体推进：有理 Heisenberg 群与有限群的超积、有限生成群的超积、任意混合有限生成群和具有周期可开方有限商结构的群（含所有 Chernikov 群）的超积均不初等等价。"
+limit = "The native presentation is a sufficient condition supplied by every Chernikov group, not a characterization. Class-two and square-root sentences transfer by Łoś to a common large set; the mixed obstruction does not assume all factors are class two. The earlier finite and finitely generated proofs remain unchanged. This excludes the polycyclic and Chernikov branches for H(Q), not a classification of all soluble groups, general H(K), Chernikov groups or soluble minimax groups, or a priority claim. Prior structural definition, Malcev and Alvir et al. are credited."
+limit_zh = "原生结构条件由所有 Chernikov 群满足，但不刻画全部 Chernikov 群；二阶幂零性和平方根语句经 Łoś 定理转移到同一大集，不预设所有因子二阶幂零。历史有限群与有限生成群证明保持不变。仅排除有理 Heisenberg 群的相应多循环与 Chernikov 因子，不是全部可解群、一般 H(K)、Chernikov 群或可解 minimax 群的分类，不主张首创；先前结构定义和 Malcev、Alvir 等解释均予归因。"
+lead = "P022.not_ultraproduct_fg_or_periodic_radicable"
 roots = ["p022-heisenberg-finite-ultraproduct", "p022-heisenberg-finite-generation"]
-sources = ["2612.41135v1", "2006.11805v2"]
+sources = ["2612.41135v1", "2006.11805v2", "s12215-026-01402-0"]
 
 [p105-aou-regularity]
 zh = "标准阿基米德序单位化与 KB 正则性"

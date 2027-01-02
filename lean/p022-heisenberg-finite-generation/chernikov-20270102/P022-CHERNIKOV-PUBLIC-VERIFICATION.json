@@ -1,0 +1,220 @@
+{
+  "status": "SCOPED_NATIVE_WINDOWS_PASS; public-checkout Linux replay not yet asserted",
+  "scope": "question 6.1 arXiv:2612.41135v1. For arbitrary groups with PeriodicRadicableFiniteQuotient structural data (every Chernikov group has such data), the Heisenberg group over Q is not elementarily equivalent to ultraproducts of arbitrary mixed finitely generated or periodic-radicable-finite-quotient factors. Class-two and square-root FO sentences transferred by Los; no extra global class-two assumption. No general soluble minimax classification, no priority or complete Q6.1 claim.",
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+  },
+  "source_package_sha256": "c5bd38423b07cfaef4aeec54528aad39b28da89d0333b0c1c010b4653cc914dc",
+  "native_receipt_sha256": "8183358e04ba07b264366e939eaaa7f6f416019b124a962789b2232a94d27103",
+  "prior_native_linux_bundle_sha256": "63aba25907d27644f5bbe849738076092e73a5fcf1be895d682303d4ec95a65c",
+  "prior_native_linux_receipt_sha256": "9ce3bea0eca51c9984767d0c3e4c9dff834e702e38e2f9502159fa67c50141e5",
+  "source_projection_relative_to": "lean/p022-heisenberg-finite-generation",
+  "historical_abi_migration_not_new_mathematics": 7,
+  "new_accepted_modules": 2,
+  "actual_audit_count": 10,
+  "migration_source_reconstruction": {
+    "P022HeisenbergCore": {
+      "file": "P022HeisenbergCore.lean",
+      "published_source_sha256": "84b7a83f753a9dfd040a971ab1182cd01e84a6b7c4b57db34e12e09123ce704c",
+      "windows_native_source_sha256": "84b7a83f753a9dfd040a971ab1182cd01e84a6b7c4b57db34e12e09123ce704c",
+      "deferred_old_inline_axioms": 0,
+      "transform": "identity",
+      "equal_lean_object_sha256": "a835d5f831e21e4ca46df6d151d40bdc7a213b3cf64f87f90650e9a3357ce181"
+    },
+    "P022HeisenbergInterpret": {
+      "file": "P022HeisenbergInterpret.lean",
+      "published_source_sha256": "e9d7be51949e319f8704e0084a83013b212e93bd1803b23330dae0ad7cce08dd",
+      "windows_native_source_sha256": "e72978db2fb45b8dbecd08cea87d0e7c148a874ace0215e6bc25dcab796f2608",
+      "deferred_old_inline_axioms": 4,
+      "transform": "Prefix every exact line beginning #print axioms with -- ",
+      "equal_lean_object_sha256": "e7c3d59c7111b4eef27829782a0baae93d19b90f764b1ea10176cb9e558ff00b"
+    },
+    "P022SquareObstruction": {
+      "file": "P022SquareObstruction.lean",
+      "published_source_sha256": "171c155c3ca3f89be6492cc351cf0a333f7e31707ce7d858fed77090f04a642c",
+      "windows_native_source_sha256": "e93c54689ed3abf8ff5f4219187260cc3b5434c43252333a20ef57cf645efa9b",
+      "deferred_old_inline_axioms": 2,
+      "transform": "Prefix every exact line beginning #print axioms with -- ",
+      "equal_lean_object_sha256": "9c253b5b1db593831c4254b428ea59255bf6f0fdbf1896db5e4694a76308087a"
+    },
+    "P022FGGroup": {
+      "file": "P022FGGroup.lean",
+      "published_source_sha256": "f18957e80d959c9ef8afb4c72e89167436b32ff4013e8fecdfeebd9764850b70",
+      "windows_native_source_sha256": "f18957e80d959c9ef8afb4c72e89167436b32ff4013e8fecdfeebd9764850b70",
+      "deferred_old_inline_axioms": 0,
+      "transform": "identity",
+      "equal_lean_object_sha256": "f8fe64a22eff38942b6173f3eb3a0f4389fc5897b5107435016e652fa47d8e49"
+    },
+    "P022SquareSentence": {
+      "file": "P022SquareSentence.lean",
+      "published_source_sha256": "6872e69139a2f924a52b31539278dbbc9e35f633bed297a542dab54a5203eebd",
+      "windows_native_source_sha256": "611cf049ddca2b980cef807f788aa5f916f3bcaf1ee209ab1ffd00810ae1b824",
+      "deferred_old_inline_axioms": 4,
+      "transform": "Prefix every exact line beginning #print axioms with -- ",
+      "equal_lean_object_sha256": "16cbb1acea3f0dff46fe600a40e56311f4f2849910d68ffbeb6b1ea30245f176"
+    },
+    "P022FGSentences": {
+      "file": "P022FGSentences.lean",
+      "published_source_sha256": "46038218215da8954a06129239433c0e70ae65fd05fcce776f8d0169b060bc34",
+      "windows_native_source_sha256": "46038218215da8954a06129239433c0e70ae65fd05fcce776f8d0169b060bc34",
+      "deferred_old_inline_axioms": 0,
+      "transform": "identity",
+      "equal_lean_object_sha256": "25f9101f36402b5f74c232dad967f21a7aecd93c86aeb848f298dd72ce6351d0"
+    },
+    "P022FGTerminal": {
+      "file": "P022FGTerminal.lean",
+      "published_source_sha256": "38e8d3c71b3b7fadb16f656f86f91b99ce0088cc5b67e156af55de4f3f7bb364",
+      "windows_native_source_sha256": "38e8d3c71b3b7fadb16f656f86f91b99ce0088cc5b67e156af55de4f3f7bb364",
+      "deferred_old_inline_axioms": 0,
+      "transform": "identity",
+      "equal_lean_object_sha256": "19a6ee7397e47d513e96d3afe436f24215e0036b42d3786b5bdad21b92e10121"
+    }
+  },
+  "new_results": [
+    {
+      "declaration": "P022.periodic_radicable_central",
+      "file": "P022Chernikov.lean",
+      "source_line": 19,
+      "source_sha256": "c0cf1ae9c07a1091f4775480ec4a3ecacddec0bd7800b0d7200ba30ed85e3a60",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "P022.finite_commutatorSet_of_central_quotient",
+      "file": "P022Chernikov.lean",
+      "source_line": 42,
+      "source_sha256": "c0cf1ae9c07a1091f4775480ec4a3ecacddec0bd7800b0d7200ba30ed85e3a60",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "P022.periodic_radicable_not_witness",
+      "file": "P022Chernikov.lean",
+      "source_line": 67,
+      "source_sha256": "c0cf1ae9c07a1091f4775480ec4a3ecacddec0bd7800b0d7200ba30ed85e3a60",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "P022.not_ultraproduct_fg_or_periodic_radicable",
+      "file": "P022Chernikov.lean",
+      "source_line": 81,
+      "source_sha256": "c0cf1ae9c07a1091f4775480ec4a3ecacddec0bd7800b0d7200ba30ed85e3a60",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "P022.not_ultraproduct_periodic_radicable",
+      "file": "P022Chernikov.lean",
+      "source_line": 107,
+      "source_sha256": "c0cf1ae9c07a1091f4775480ec4a3ecacddec0bd7800b0d7200ba30ed85e3a60",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "P022.cyclic3Presentation",
+      "file": "P022ChernikovAudit.lean",
+      "source_line": 8,
+      "source_sha256": "1df57063240cae8e723fad27388444d9baf1a17f1b66cff520d15200cb569583",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "P022.cyclic3_literal_class_two",
+      "file": "P022ChernikovAudit.lean",
+      "source_line": 24,
+      "source_sha256": "1df57063240cae8e723fad27388444d9baf1a17f1b66cff520d15200cb569583",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "P022.cyclic3_presentation_no_witness",
+      "file": "P022ChernikovAudit.lean",
+      "source_line": 28,
+      "source_sha256": "1df57063240cae8e723fad27388444d9baf1a17f1b66cff520d15200cb569583",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "P022.cyclic3_top_not_radicable",
+      "file": "P022ChernikovAudit.lean",
+      "source_line": 31,
+      "source_sha256": "1df57063240cae8e723fad27388444d9baf1a17f1b66cff520d15200cb569583",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "P022.literal_periodic_fresh",
+      "file": "P022ChernikovAudit.lean",
+      "source_line": 35,
+      "source_sha256": "1df57063240cae8e723fad27388444d9baf1a17f1b66cff520d15200cb569583",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    }
+  ],
+  "exact_new_and_ancillary_package_path_mapping": {
+    "AXIOM-AUDIT.json": "chernikov-20270102/AXIOM-AUDIT.json",
+    "AXIOM_TARGETS.txt": "chernikov-20270102/AXIOM_TARGETS.txt",
+    "BUILD-ORDER.txt": "chernikov-20270102/BUILD-ORDER.txt",
+    "NATIVE-PROOF-RECEIPT.json": "chernikov-20270102/NATIVE-PROOF-RECEIPT.json",
+    "README.txt": "chernikov-20270102/README.txt",
+    "TERMINAL-CHECK.txt": "chernikov-20270102/TERMINAL-CHECK.txt",
+    "SHA256SUMS.txt": "chernikov-20270102/NATIVE-PACKAGE-MANIFEST.txt",
+    "lakefile.toml": "chernikov-20270102/NATIVE-lakefile.toml.txt",
+    "lean-toolchain": "chernikov-20270102/NATIVE-lean-toolchain.txt",
+    "P022ChernikovWrong.lean": "chernikov-20270102/expected-failure/P022ChernikovWrong.lean.txt",
+    "TargetsCheck.lean": "chernikov-20270102/native-audit/TargetsCheck.lean.txt",
+    "P022Chernikov.lean": "P022Chernikov.lean",
+    "P022ChernikovAudit.lean": "P022ChernikovAudit.lean"
+  },
+  "native_wrong_source": {
+    "path": "chernikov-20270102/expected-failure/P022ChernikovWrong.lean.txt",
+    "source_sha256": "58f8afd22c8b41843ce0f5caddaf4e6582a358bb1dd12b30b3e4fd2efe06f012",
+    "native_log_sha256": "d783482c61cc2fd2d8abe88c26b19335e772794c3d655816d7193525daf74334",
+    "rc": 1,
+    "true_negative": true,
+    "statement": "the nonidentity element of C3 has a cube root (false)"
+  }
+}

@@ -1,0 +1,11 @@
+import P022ChernikovAudit
+#check P022.periodic_radicable_central
+#check P022.finite_commutatorSet_of_central_quotient
+#check P022.periodic_radicable_not_witness
+#check P022.not_ultraproduct_fg_or_periodic_radicable
+#check P022.not_ultraproduct_periodic_radicable
+#check P022.cyclic3Presentation
+#check P022.cyclic3_literal_class_two
+#check P022.cyclic3_presentation_no_witness
+#check P022.cyclic3_top_not_radicable
+#check P022.literal_periodic_fresh

@@ -53,6 +53,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`iar-mols22-fixed-qdm`](iar-mols22-fixed-qdm/) | 4.38.0-rc2 | [Fixed Rosin QDM seventh-column obstruction](../lean/iar-mols22-fixed-qdm/README.md) |
 | [`opl362-geodetic-clique-separator`](opl362-geodetic-clique-separator/) | 4.38.0-rc2 | [Geodetic graph clique separator implications](../lean/opl362-geodetic-clique-separator/README.md) |
 | [`fc-devos-rainbow-cycle-counterexample`](fc-devos-rainbow-cycle-counterexample/) | 4.35.0 | [Arbitrary-colour monochromatic reachability versus rainbow cycles](../lean/fc-devos-rainbow-cycle-counterexample/README.md) |
+| [`fc-ssw-strict-small-cycles`](fc-ssw-strict-small-cycles/) | 4.38.0-rc2 | [Sands–Sauer–Woodrow small strict cycles and seven-vertex words](../lean/fc-ssw-strict-small-cycles/README.md) |
 | [`opl168-ideal-width-integer-certificates`](opl168-ideal-width-integer-certificates/) | 4.35.0 | [Exact finite arithmetic certificates for ideal-width tree drawing](../lean/opl168-ideal-width-integer-certificates/README.md) |
 | [`iar-chung-matrix-free-conditional-template`](iar-chung-matrix-free-conditional-template/) | 4.35.0 | [Matrix-free conditional one-edge extension obstruction](../lean/iar-chung-matrix-free-conditional-template/README.md) |
 | [`fc-adam-tournament-local-reversal`](fc-adam-tournament-local-reversal/) | 4.35.0 | [Local tournament arc reversal and directed simple cycles](../lean/fc-adam-tournament-local-reversal/README.md) |
@@ -168,6 +169,12 @@ Native geodetic graphs: two separated multi-attached exterior regions impossible
 Explicit six-vertex four-colour tournament with no rainbow directed cycle of any length and no monochromatic source; extends to every order n at least six. Refutes the second arbitrary-colour question, not the three-colour Sands–Sauer–Woodrow conjecture; no priority, minimality or upstream acceptance.
 
 [`FCDeVos.refute_original_question`](../lean/fc-devos-rainbow-cycle-counterexample/FCDeVosOriginal.lean#L23)
+
+### [Sands–Sauer–Woodrow small strict cycles and seven-vertex words](../lean/fc-ssw-strict-small-cycles/README.md)
+
+No strict asymmetric reachability three- or four-cycle with any colours; a strict five-cycle requires five distinct forward step-two diagonal colours, attained by a five-colour witness; no strict six-cycle with at most three colours in arbitrary ambient tournaments. Every nonempty finite tournament on at most six vertices with three colours and no rainbow directed triangle has a monochromatic source. For the complete seven-vertex tournament only the exact labelled cycle words 0000011 and 0000121 are refuted. The normalization interface remains conditional; no concrete coverage, full seven-cycle exclusion or general SSW conjecture. The prior asymmetric-closure three-cycle observation is credited; historical ABI migration is not new mathematics, no priority claim. This is the first question, distinct from DeVos's second arbitrary-colour question.
+
+[`FCSSWSeven.small_tournament_source`](../lean/fc-ssw-strict-small-cycles/FCSSWSevenSource.lean#L164)
 
 ### [Exact finite arithmetic certificates for ideal-width tree drawing](../lean/opl168-ideal-width-integer-certificates/README.md)
 

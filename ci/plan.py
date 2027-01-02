@@ -607,12 +607,77 @@ def select(groups, changed, catalogue_changes=None, qualified_new=(), qualified_
         chosen.update(affected)
 
 
+def resolve_pr_base(root, env):
+    """Use the actual immutable GitHub prospective-merge parent, not a stale
+    pull_request.base.sha. The normal local planner fixture remains explicit.
+    This validates planning provenance, not independent authorization.
+    """
+    hexsha = r"[0-9a-f]{40}"
+    old_base = env.get("BASE_SHA", "")
+    if not re.fullmatch(hexsha, old_base):
+        raise ValueError("Missing PR base")
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=root)
+    if env.get("GITHUB_ACTIONS") != "true":
+        # Tests/local callers explicitly clear inherited Actions identity.
+        identity = ("GITHUB_ACTIONS", "GITHUB_SHA", "GITHUB_EVENT_PATH", "GITHUB_REF",
+                    "GITHUB_BASE_REF", "GITHUB_HEAD_REF", "GITHUB_REPOSITORY")
+        if any(name in env for name in identity):
+            raise ValueError("Partial GitHub Actions identity")
+        return old_base
+
+    expected_merge = env.get("GITHUB_SHA", "")
+    event_path = env.get("GITHUB_EVENT_PATH", "")
+    if not re.fullmatch(hexsha, expected_merge) or not event_path:
+        raise ValueError("Missing immutable GitHub PR context")
+    try:
+        event = json.loads(Path(event_path).read_bytes())
+        pr = event["pull_request"]
+        number = event["number"]
+        event_base = pr["base"]["sha"]
+        event_head = pr["head"]["sha"]
+        base_ref = pr["base"]["ref"]
+        base_repo = pr["base"]["repo"]["full_name"]
+        head_ref = pr["head"]["ref"]
+        head_repo = pr["head"]["repo"]["full_name"]
+        if (type(number) is not int or number <= 0 or
+                type(pr["number"]) is not int or pr["number"] != number or
+                not all(isinstance(value, str) and value.strip() for value in
+                        (base_ref, base_repo, head_ref, head_repo)) or
+                env.get("GITHUB_REF") != f"refs/pull/{number}/merge" or
+                env.get("GITHUB_BASE_REF") != base_ref or
+                env.get("GITHUB_HEAD_REF") != head_ref or
+                env.get("GITHUB_REPOSITORY", "").lower() != base_repo.lower() or
+                event_base != old_base or
+                not re.fullmatch(hexsha, event_head)):
+            raise ValueError("Inconsistent GitHub PR context")
+    except (OSError, KeyError, TypeError, AttributeError, UnicodeError,
+            json.JSONDecodeError) as exc:
+        raise ValueError("Malformed GitHub PR context") from exc
+
+    if git("rev-parse", "--verify", "HEAD^{commit}").decode("ascii").strip() != expected_merge:
+        raise ValueError("Checkout is not the immutable GitHub merge commit")
+    headers = git("cat-file", "commit", expected_merge).split(b"\n\n", 1)[0]
+    parents = [line[len(b"parent "):].decode("ascii") for line in headers.split(b"\n")
+               if line.startswith(b"parent ")]
+    if (len(parents) != 2 or parents[0] == parents[1] or
+            not all(re.fullmatch(hexsha, p) for p in parents) or
+            parents[1] != event_head):
+        raise ValueError("Checkout is not the two-parent merge of the expected PR head")
+    try:
+        if any(git("cat-file", "-t", p).strip() != b"commit" for p in parents):
+            raise ValueError("Actual merge parent is not a commit")
+    except subprocess.CalledProcessError as exc:
+        raise ValueError("Missing actual GitHub merge parent") from exc
+    if parents[0] != old_base:
+        print(f"Stale PR event base {old_base}; using immutable merge first parent {parents[0]}")
+    return parents[0]
+
+
 def plan(groups):
     inventory.validate_foreign(groups)
     if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
-        base = os.environ["BASE_SHA"]
-        if not re.fullmatch("[0-9a-f]{40}", base):
-            raise ValueError("Missing PR base")
+        base = resolve_pr_base(inventory.ROOT, os.environ)
         delta = subprocess.check_output(["git", "diff", "--name-status", "-z", "--no-renames",
                                          base, "HEAD"], cwd=inventory.ROOT)
         fields=delta.decode("utf8").split("\0")

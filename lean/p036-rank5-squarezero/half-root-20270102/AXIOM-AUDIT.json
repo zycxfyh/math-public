@@ -1,0 +1,272 @@
+{
+  "RankFiveHalfRoot.rank_le_two_cube_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.square_range_line": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.common_kernel_R_square_ne_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.distinct_moments_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.distinct_shifted_moments_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.rank_one_factor": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.rank_one_trace_moment": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.common_kernel_R_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.rank_one_pencil_moments": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.rank_one_pencil_common_kernel": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.common_kernel_R_zero_of_pencil": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.dim_two_nilpotent_square_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.dim_two_ada_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.dim_two_common_kernel": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.common_kernel_R_square_zero_rank_two": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.lift_flag_one_line": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.basis_to_flag": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.quotient_conditions": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.image_weightZero_dim_le_three": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.original_genetic_of_line_closed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.original_genetic_of_line_after_algebraicClosure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.cubic_vector_coefficients_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.reduced_pencil_expand": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.reduced_pencil_coefficients": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.pencil_reduced": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.rank_le_three_fourth_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.cube_zero_of_rank_le_two_fourth_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.nonzero_functional_kernel_dim": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.common_kernel_R_rank_one": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.common_kernel_of_nilpotent_reduced_pencil": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.common_kernel_of_nilpotent_full_pencil": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.fixed_cubic_from_differences": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.half_root_cyclic_two": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.shifted_delta_expansion": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.full_pencil_from_half_relation": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.actual_kernel_from_three_maps": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.ambient_quotient_dim_two": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.ambient_half_root_pencil_and_transport": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.trace_dpow": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.pderiv_totalDegree_le_pred": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.universal_pencil_poly_eq": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.pencil_trace_degree_le_three": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.trace_product_diagonal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.trace_product_power": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.spectral_trace_data": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.evalBi_interpolate": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.spectral_support_finite": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.constant_trace_polynomials": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.matrix_spectral_trace_data": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.affine_pencil_nilpotent_closed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.affine_pencil_nilpotent_field": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.homogeneous_pencil_fourth": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.half_root_full_pencil_nilpotent": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "RankFiveHalfRoot.original_half_root_cubic_seven": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

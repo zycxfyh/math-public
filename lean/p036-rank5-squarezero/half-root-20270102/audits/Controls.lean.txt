@@ -1,0 +1,11 @@
+import RankFiveHalfRootOriginal
+open RankFiveHalfRoot
+example : (0 : BiPoly ℚ).support = ∅ := by simp
+example : ∀ n : ℕ, (1:ℚ)*(0:ℚ)^(1+n)=0 := by
+  intro n
+  simp [zero_pow (by omega : 1+n ≠ 0)]
+example : (LinearMap.id : ℚ →ₗ[ℚ] ℚ).smulRight (0:ℚ)=0 := by
+  apply LinearMap.ext
+  intro x
+  simp
+example : imageRank (0 : Module.End ℚ ℚ)=0 := by simp [imageRank]

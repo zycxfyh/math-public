@@ -1,0 +1,1065 @@
+{
+  "status": "NATIVE_SCOPED_PASS; public Linux checkout replay not yet asserted",
+  "scope": "Piontkovski–Zitan Q5.13 only arbitrary characteristic-zero field, dim V=7, stable square-zero W dim4 contains N², generated weight-one E, rank≤5, fixed cubic (x−1/2)^3; actual algebraic closure extension canonical basis. Not general conjecture or exact rank 5.",
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+  },
+  "source_package_sha256": "f63bce04f5d3f7ebf7b85a9b21b9c61119d2896dbf4e24ede014f3745ce81c28",
+  "native_receipt_sha256": "bc04faa415cf9db5edfd04d69b5a37b5e444a7e47eaf71508f4990b5229fe615",
+  "source_projection_relative_to": "lean/p036-rank5-squarezero",
+  "historical_abi_reused": 41,
+  "new_accepted_source_modules": 19,
+  "actual_audit_count": 54,
+  "native_qualification_only": true,
+  "prior_source_map": [
+    {
+      "module": "RankFivePencilCore",
+      "file": "RankFivePencilCore.lean",
+      "source_sha256": "34cbf3d178db97d6c61f88b92729481f41a27e4c0627529106a99b339372ddbe",
+      "prior_object_sha256": "aeb5acafcc829f66a3790c7eb5368e83f41d43b13c0cc97288f2a0d13112dd31",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveBlockModel",
+      "file": "RankFiveBlockModel.lean",
+      "source_sha256": "9bcc0f11192229bbebba22f8d1482b58c1fc548759895008a0dc4bc6f45f7d36",
+      "prior_object_sha256": "12372d7ec5c0de4d1571542f8111b23b88f0be80d89fe381e2446aae85ac7b69",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveRelationBridge",
+      "file": "RankFiveRelationBridge.lean",
+      "source_sha256": "6880ec9262f807b181b960079b111c3c31fc447f63256ed455175a7ccee9dc81",
+      "prior_object_sha256": "d4c7219c025d18c6d9a464086faf705d49d96aad17dec148bc87ad60f0478650",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveAmbientRank",
+      "file": "RankFiveAmbientRank.lean",
+      "source_sha256": "3235ff51350f287d7caf59495f4fed7ca21a548a661fe54ef0cd3bd02b6549d1",
+      "prior_object_sha256": "2fd059ab96a523e5499902a0b282335c1089f0e8c93136acdae8795b3b0e50aa",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveGeneralBlock",
+      "file": "RankFiveGeneralBlock.lean",
+      "source_sha256": "923a4547dfacdd150a6f74977f86b9f91e364cbbdad9eef76168a216390444cf",
+      "prior_object_sha256": "2d54761096660acaf88fb260cba7d9f68104192895573ed2d6aacd294ef7690e",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveAffineRelation",
+      "file": "RankFiveAffineRelation.lean",
+      "source_sha256": "5941e4dc78b66cad53413c4f0d67b87450cc8b111479b45eaa1c0c911fcb4cf2",
+      "prior_object_sha256": "edae0a6ef964e19a47480befff13db476ba9feda03aef5f1f79e661161e4405c",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveBaseChangeCore",
+      "file": "RankFiveBaseChangeCore.lean",
+      "source_sha256": "a28f8ec45011c0ad0a3a6b27ff805665f3d5a92745dfa87a3ae67a2fd1ce61fe",
+      "prior_object_sha256": "0e0ed5c716be3692456f273712b1bd186c59860ac8a030211cf735713f1e55ad",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveCubicCoefficient",
+      "file": "RankFiveCubicCoefficient.lean",
+      "source_sha256": "10dadb7b2ea9f3b0be242c8e7ddfd8b5e47287d896379a94f294a208d254f6c3",
+      "prior_object_sha256": "b08fc8d136b1f873aaf496312cb9d8fed7800c6a4980f35548145972e860607a",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveSuttlesBridge",
+      "file": "RankFiveSuttlesBridge.lean",
+      "source_sha256": "31999bf4ef7e6cff77fde20a6ef6a9af0e089b22b6f3e697804620cbb990d093",
+      "prior_object_sha256": "05a5a1ceef8bd172e83ba54f2abc205a29825caf9c3b706dc15445cee25731e9",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveRankOneCore",
+      "file": "RankFiveRankOneCore.lean",
+      "source_sha256": "34880520b1a94e12e9c1763ded7172e7b5e8506324fbda987e3e14fdcbe9fd47",
+      "prior_object_sha256": "3226c5f515d1f0b05471d65e2a5e77f1a226725eaadf5b6435b366114ae86fd6",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveRankOneFamily",
+      "file": "RankFiveRankOneFamily.lean",
+      "source_sha256": "cd382c5d2db35fc12985c0b4a3b3f44be38a2af71c06ab2b3700fd1adf59e862",
+      "prior_object_sha256": "dde5f64765fbc9ea2dcfe4943be6d03610549c3101d1c4a080c8642d0039fdb2",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveGeneralNil",
+      "file": "RankFiveGeneralNil.lean",
+      "source_sha256": "4fd0460123701e4574958a474395158eebf0231403c2c6a9d86f5070395649f6",
+      "prior_object_sha256": "8a559c3f44363f29c26d3ebb3e2930768315c3ae5a202d01e3b53ce9dde40056",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveInvariantTransfer",
+      "file": "RankFiveInvariantTransfer.lean",
+      "source_sha256": "d95a2d93f46c5866146d887ca56b90ec91721ab28c705a2543fdfb58b33b1997",
+      "prior_object_sha256": "e03adfaa07d9337b3a3ff556901c5a4a25877d3f9601fcbb3c749d6459311a71",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveEigenline",
+      "file": "RankFiveEigenline.lean",
+      "source_sha256": "151baf6f8bb2c2ae491ccd4042245bc25ba7384ae798f7f3c7a4ffca592d436f",
+      "prior_object_sha256": "f22fd663028b5744a53a97283b655e1bda47acfdeb8aa3a6dfef9380034ae8f7",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveRankOneStable",
+      "file": "RankFiveRankOneStable.lean",
+      "source_sha256": "9dd0199ea83e4faaed317ab9d74340e665b33072dc6244abdb43f0b979ef8354",
+      "prior_object_sha256": "cd4973a18c893761629e5e9ae310ee8ddd5837b9e50ac0a6df7407d1cbc44c4c",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveCommonEigenline",
+      "file": "RankFiveCommonEigenline.lean",
+      "source_sha256": "9ae81aba1320272fe2e32d7ac23115c90108f9de7266366a220e126beb205010",
+      "prior_object_sha256": "fd4db9c97f1f05171648317ce38a2c6e460a8acc6331e824a1f032475ecaa140",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveFullFlag",
+      "file": "RankFiveFullFlag.lean",
+      "source_sha256": "6c6e5550f907d6aa23ed1e8804855b35c02920e87777d5addff6f985c20144b1",
+      "prior_object_sha256": "794ade79de8b8e84d7cc4d17bf021608d543338a0b47fb3ba1be1b406f976275",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveFamilyFlag",
+      "file": "RankFiveFamilyFlag.lean",
+      "source_sha256": "2c0dc1299329bf8b0b403f67487cf543bf622dd57ab04075d1a2b93ba9bdac0b",
+      "prior_object_sha256": "d875d42b0b72613e329e8c05d12aeb64d67b64b764aace4bd8b4d3ddaebd2225",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveSuttles",
+      "file": "RankFiveSuttles.lean",
+      "source_sha256": "18a46b06daee353b3d77ae1aa6c0d5041c1266ca1ad7b4acb84f62bd4f211502",
+      "prior_object_sha256": "bb2d13423ccc61cfc06ed372515d56006a6fe6003e67a42bf49c8e0d781f0a1c",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveNil3",
+      "file": "RankFiveNil3.lean",
+      "source_sha256": "56e8abfa34d89a0944bfb2161a3955857f0e6c71a9047a05af037fc3dfa5e284",
+      "prior_object_sha256": "1d7f27841807eae002543fe924e3c774285493940058deff0362095a28331bd0",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveJordanChain",
+      "file": "RankFiveJordanChain.lean",
+      "source_sha256": "8c5e268420a532640c50f4810b849bf030a4721a4663951270c61d1cb55642ee",
+      "prior_object_sha256": "3b0960e98ca9cc572ec608b61c0eb802397cfa583dd779533b5974333b4594c1",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveSuttlesOriginal",
+      "file": "RankFiveSuttlesOriginal.lean",
+      "source_sha256": "ba6cf68ec110d9bdda039e9c2ecc2fb6263f90b6e7ebc44feb422021dee626dd",
+      "prior_object_sha256": "8324de0f1fdeb21d007bda360191107991b8b19d0a64306c18ad89405fe43d14",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveCyclicPencil",
+      "file": "RankFiveCyclicPencil.lean",
+      "source_sha256": "72387a6076f5bcf5d97e3f79e1bdee409d0c45e520f4b9630308d95891580bdd",
+      "prior_object_sha256": "b01f0490f4f21f24f23e1f7f575f47759cd36c7fd8c53551695d486c2ce53bb8",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveStrict3",
+      "file": "RankFiveStrict3.lean",
+      "source_sha256": "33fe3e936844290309b85333c7e8f9d9014c79a05e42782c0b1c7e9c6c1cf68e",
+      "prior_object_sha256": "0d38a9f744bd1c42e832f292a3cc6580fc8db20b18844fff80f2efe45e6e01c5",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveRegular3",
+      "file": "RankFiveRegular3.lean",
+      "source_sha256": "d3a07fa75d67017f77bd24c7e040d2767ccbe0eb7ac91c2bb1c286d3f59131c6",
+      "prior_object_sha256": "a1e815043eb7a01475412b3d359f3f01bd34cb6967c8cdc36b9aab4d081c0a57",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveDimThreeFlag",
+      "file": "RankFiveDimThreeFlag.lean",
+      "source_sha256": "f5c2addb1c67b89609a188179920b853b821910c5241231d541722bdd84dad0e",
+      "prior_object_sha256": "109106fce89b05dc8f32cd47a95d6fa4e79c595cc9bdbed85aee0a0f3e973a9f",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveAmbientCoordinates",
+      "file": "RankFiveAmbientCoordinates.lean",
+      "source_sha256": "21b91e033038d9b9fbd612e017864509bc7cbcc29cdb4e98842f3453c72fd612",
+      "prior_object_sha256": "e4d1959ee08878330403dcb1f294a3dc0a2c1df6b2a9298f14682868a18176e2",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveGonshorFlag",
+      "file": "RankFiveGonshorFlag.lean",
+      "source_sha256": "19b262feeb930456b272c43f496077dd241c973dac6fce4494cc2106eedd8066",
+      "prior_object_sha256": "c560df59d98193b01ad234fa91ade71a3a501b6834cf05f8520c166c18cead5a",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveDimThreeGenetic",
+      "file": "RankFiveDimThreeGenetic.lean",
+      "source_sha256": "86dfa14d02af6d172a8b04c3a81cc72fda31db877afa1d29d0a66122cb354013",
+      "prior_object_sha256": "5ffc333a416ab21409d3e335516c03ddcde854e57467bded1521b7766d1433b1",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveSplitTransport",
+      "file": "RankFiveSplitTransport.lean",
+      "source_sha256": "834e1cfc6bba1a409f0809bc4444105bdc22f6c051a30d92a1bef2541b5c76fc",
+      "prior_object_sha256": "5a1f4cee1c60288421941630fbbb907a7a848ff9a660ac162ffd3279c58f9df7",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveOriginal",
+      "file": "RankFiveOriginal.lean",
+      "source_sha256": "434fee9bb023e159cf706364992ab4caaf20a9516482f4082bd5021f4d47a983",
+      "prior_object_sha256": "42cdb560ad4ed3736a117abab8f2a94373cf780674f86a29ab14a712a86ed133",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveMatrixBaseChange",
+      "file": "RankFiveMatrixBaseChange.lean",
+      "source_sha256": "490bce0b56a2a15ec447111f72b8aa635e48a734f88dc8d5b8764d4f601b32d8",
+      "prior_object_sha256": "42515335f740b4461ee3876d984de702b7b2d8c7ca02e1f9a8718907b4355f7a",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveExtension",
+      "file": "RankFiveExtension.lean",
+      "source_sha256": "166cd6c7950209faf02be8f233ab5e76ffd33845ed240c2b39f7692981804311",
+      "prior_object_sha256": "9b37a0fae74b92c83b047558f0b4ff28363184010c300de29c39ea64148d3ff5",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveCanonical",
+      "file": "RankFiveCanonical.lean",
+      "source_sha256": "f2f4aeb004b2a74e6db4e57f09820ffc4ea083e7fc6dc29d6b28a71cccaf5082",
+      "prior_object_sha256": "401d6e6dd89d56c72cacda2a0d6620c1a7f91c549c397b5c5184ef9e93e6a69b",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveDimThreeCanonical",
+      "file": "RankFiveDimThreeCanonical.lean",
+      "source_sha256": "159b9a5ad199d9abb11b5649fa1d35f2b93ba63e1c103b891cdf10e3108d0877",
+      "prior_object_sha256": "3d6984796346f7ac2bf6c81a3d05837327133d5b94ef11f7c4bb0071cef69635",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveDimThreeStructural",
+      "file": "RankFiveDimThreeStructural.lean",
+      "source_sha256": "5ecd39f3173e25d5fff9544912db70c258a337b32a36e46cee0a53829ec06b9b",
+      "prior_object_sha256": "930068e422c780e145745bd51910ac1035a51e92432914b1d354d2ba159d1f22",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveDimThreeAmbient",
+      "file": "RankFiveDimThreeAmbient.lean",
+      "source_sha256": "585b6f907bb0a2916d232df77d63751e5df0e71ea1569c398a7b046d57e2c43d",
+      "prior_object_sha256": "ecfd61de4d45301a6648a4f94db55785234d66de105cc5d5c01a7a923230ace4",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveDimThreeOriginal",
+      "file": "RankFiveDimThreeOriginal.lean",
+      "source_sha256": "12fb61185a25ca347acb8952de09a9a9e4bec925fbc135d0d38a8f7e6215603a",
+      "prior_object_sha256": "42e953d4e90c21ae06849bc2bb9ebfa42ba7e7e53789606b98fad05a9d9e93ba",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveFieldPolynomial",
+      "file": "RankFiveFieldPolynomial.lean",
+      "source_sha256": "a8a14bdbec0e2773f4dae3c08dec75fb8072a71ad7cecddbb885a8b654cc2f07",
+      "prior_object_sha256": "7d1a50641c6bf5d492fecf91e2a596e34a447694a07ae0880de7314cafcd1ea8",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveFieldEmbedding",
+      "file": "RankFiveFieldEmbedding.lean",
+      "source_sha256": "0bb646c1f2000e23896354eeb8f1e6735bd2d613ae98ce983021a81302096e81",
+      "prior_object_sha256": "31168a324d94ca1e4fb94e96755b8ab10f1d1bffa480cf93cb262ee9e4209f0d",
+      "native_reused_without_rebuild": true
+    },
+    {
+      "module": "RankFiveFieldStructural",
+      "file": "RankFiveFieldStructural.lean",
+      "source_sha256": "cb7bb5d8376eb1460ebc97d3908a8bdfd9d5258c7d20bfb4c6a3ecb2cdd25d8f",
+      "prior_object_sha256": "399367ed5101c2c1899f4f470544464f0913287e854535211647b6fe5d29eb81",
+      "native_reused_without_rebuild": true
+    }
+  ],
+  "new_results": [
+    {
+      "declaration": "RankFiveHalfRoot.rank_le_two_cube_zero",
+      "file": "RankFiveHalfRootRank.lean",
+      "source_line": 65,
+      "source_sha256": "b629cdfc396edf4d4f632071f9711eb8763fe9f46c995f5dcb9960a98a08dc7f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.square_range_line",
+      "file": "RankFiveHalfRootRank.lean",
+      "source_line": 86,
+      "source_sha256": "b629cdfc396edf4d4f632071f9711eb8763fe9f46c995f5dcb9960a98a08dc7f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.common_kernel_R_square_ne_zero",
+      "file": "RankFiveHalfRootRank.lean",
+      "source_line": 133,
+      "source_sha256": "b629cdfc396edf4d4f632071f9711eb8763fe9f46c995f5dcb9960a98a08dc7f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.distinct_moments_zero",
+      "file": "RankFiveHalfRootMoments.lean",
+      "source_line": 15,
+      "source_sha256": "d695556dfc6e9d49928bb666a031d36ea77a1266730a4e68c4bc10635e4f5d70",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.distinct_shifted_moments_zero",
+      "file": "RankFiveHalfRootMoments.lean",
+      "source_line": 62,
+      "source_sha256": "d695556dfc6e9d49928bb666a031d36ea77a1266730a4e68c4bc10635e4f5d70",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.rank_one_factor",
+      "file": "RankFiveHalfRootRZero.lean",
+      "source_line": 33,
+      "source_sha256": "9b9f1c5c457a2e27f7fac050a07d924d61e9dbaf317310e331a9ebbb9a411c3e",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.rank_one_trace_moment",
+      "file": "RankFiveHalfRootRZero.lean",
+      "source_line": 50,
+      "source_sha256": "9b9f1c5c457a2e27f7fac050a07d924d61e9dbaf317310e331a9ebbb9a411c3e",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.common_kernel_R_zero",
+      "file": "RankFiveHalfRootRZero.lean",
+      "source_line": 98,
+      "source_sha256": "9b9f1c5c457a2e27f7fac050a07d924d61e9dbaf317310e331a9ebbb9a411c3e",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.rank_one_pencil_moments",
+      "file": "RankFiveHalfRootRankOnePencil.lean",
+      "source_line": 14,
+      "source_sha256": "47a1bdf4d2037c51460d5c8f2af0bd8717c4a43a28d26cafba0324744cb50ccc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.rank_one_pencil_common_kernel",
+      "file": "RankFiveHalfRootRankOnePencil.lean",
+      "source_line": 74,
+      "source_sha256": "47a1bdf4d2037c51460d5c8f2af0bd8717c4a43a28d26cafba0324744cb50ccc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.common_kernel_R_zero_of_pencil",
+      "file": "RankFiveHalfRootRankOnePencil.lean",
+      "source_line": 80,
+      "source_sha256": "47a1bdf4d2037c51460d5c8f2af0bd8717c4a43a28d26cafba0324744cb50ccc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.dim_two_nilpotent_square_zero",
+      "file": "RankFiveHalfRootDimTwo.lean",
+      "source_line": 25,
+      "source_sha256": "d8a6739e983698bed5f05c1ea099bdf43dc5a35d990df565e6f7c306c844830f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.dim_two_ada_zero",
+      "file": "RankFiveHalfRootDimTwo.lean",
+      "source_line": 57,
+      "source_sha256": "d8a6739e983698bed5f05c1ea099bdf43dc5a35d990df565e6f7c306c844830f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.dim_two_common_kernel",
+      "file": "RankFiveHalfRootDimTwo.lean",
+      "source_line": 87,
+      "source_sha256": "d8a6739e983698bed5f05c1ea099bdf43dc5a35d990df565e6f7c306c844830f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.common_kernel_R_square_zero_rank_two",
+      "file": "RankFiveHalfRootRSquare.lean",
+      "source_line": 12,
+      "source_sha256": "94b0a62b0d0e040269c88ab3e8a7717b1397d3ffe6fe4688b2fe621ade0f6229",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.lift_flag_one_line",
+      "file": "RankFiveHalfRootFlag.lean",
+      "source_line": 15,
+      "source_sha256": "0617edf6a0479416013224109fb93839415b158237109162b3c98fc57625be62",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.basis_to_flag",
+      "file": "RankFiveHalfRootFlag.lean",
+      "source_line": 104,
+      "source_sha256": "0617edf6a0479416013224109fb93839415b158237109162b3c98fc57625be62",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.quotient_conditions",
+      "file": "RankFiveHalfRootQuotient.lean",
+      "source_line": 67,
+      "source_sha256": "8ec3f9cf76ce0d5759de2521c329c64cbc753a9ba87e4cfb58f23efad3162682",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.image_weightZero_dim_le_three",
+      "file": "RankFiveHalfRootQuotient.lean",
+      "source_line": 134,
+      "source_sha256": "8ec3f9cf76ce0d5759de2521c329c64cbc753a9ba87e4cfb58f23efad3162682",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.original_genetic_of_line_closed",
+      "file": "RankFiveHalfRootQuotient.lean",
+      "source_line": 156,
+      "source_sha256": "8ec3f9cf76ce0d5759de2521c329c64cbc753a9ba87e4cfb58f23efad3162682",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.original_genetic_of_line_after_algebraicClosure",
+      "file": "RankFiveHalfRootFieldLine.lean",
+      "source_line": 16,
+      "source_sha256": "e7dd16cf60c630a85a6aee2d835415fd9a03ae0e4a0fde8548a6e1558909ffc0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.cubic_vector_coefficients_zero",
+      "file": "RankFiveHalfRootCoefficients.lean",
+      "source_line": 14,
+      "source_sha256": "8434d9d2b3f347cb758673bceacf5eb8fc7c3323cda9ca3226de4b900f6a8326",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.reduced_pencil_expand",
+      "file": "RankFiveHalfRootCoefficients.lean",
+      "source_line": 50,
+      "source_sha256": "8434d9d2b3f347cb758673bceacf5eb8fc7c3323cda9ca3226de4b900f6a8326",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.reduced_pencil_coefficients",
+      "file": "RankFiveHalfRootCoefficients.lean",
+      "source_line": 66,
+      "source_sha256": "8434d9d2b3f347cb758673bceacf5eb8fc7c3323cda9ca3226de4b900f6a8326",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.pencil_reduced",
+      "file": "RankFiveHalfRootCoefficients.lean",
+      "source_line": 111,
+      "source_sha256": "8434d9d2b3f347cb758673bceacf5eb8fc7c3323cda9ca3226de4b900f6a8326",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.rank_le_three_fourth_zero",
+      "file": "RankFiveHalfRootRankOneR.lean",
+      "source_line": 14,
+      "source_sha256": "a90a4453eeaf5d34f8fcc2d14b57feb24d83521eaca3e6de0c4f4c8712f36ca9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.cube_zero_of_rank_le_two_fourth_zero",
+      "file": "RankFiveHalfRootRankOneR.lean",
+      "source_line": 30,
+      "source_sha256": "a90a4453eeaf5d34f8fcc2d14b57feb24d83521eaca3e6de0c4f4c8712f36ca9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.nonzero_functional_kernel_dim",
+      "file": "RankFiveHalfRootRankOneR.lean",
+      "source_line": 74,
+      "source_sha256": "a90a4453eeaf5d34f8fcc2d14b57feb24d83521eaca3e6de0c4f4c8712f36ca9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.common_kernel_R_rank_one",
+      "file": "RankFiveHalfRootRankOneR.lean",
+      "source_line": 90,
+      "source_sha256": "a90a4453eeaf5d34f8fcc2d14b57feb24d83521eaca3e6de0c4f4c8712f36ca9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.common_kernel_of_nilpotent_reduced_pencil",
+      "file": "RankFiveHalfRootCommon.lean",
+      "source_line": 14,
+      "source_sha256": "9936eb3270f73778267b034efcff2eae3d426876d8d4d95ed1782fc8efac6fe5",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.common_kernel_of_nilpotent_full_pencil",
+      "file": "RankFiveHalfRootCommon.lean",
+      "source_line": 46,
+      "source_sha256": "9936eb3270f73778267b034efcff2eae3d426876d8d4d95ed1782fc8efac6fe5",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.fixed_cubic_from_differences",
+      "file": "RankFiveHalfRootCoordinates.lean",
+      "source_line": 28,
+      "source_sha256": "67e05e1e1acb75d2525a915a628d6cea5a232ff91cd2e13ba634c549824a7136",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.half_root_cyclic_two",
+      "file": "RankFiveHalfRootCoordinates.lean",
+      "source_line": 48,
+      "source_sha256": "67e05e1e1acb75d2525a915a628d6cea5a232ff91cd2e13ba634c549824a7136",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.shifted_delta_expansion",
+      "file": "RankFiveHalfRootCoordinates.lean",
+      "source_line": 116,
+      "source_sha256": "67e05e1e1acb75d2525a915a628d6cea5a232ff91cd2e13ba634c549824a7136",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.full_pencil_from_half_relation",
+      "file": "RankFiveHalfRootCoordinates.lean",
+      "source_line": 130,
+      "source_sha256": "67e05e1e1acb75d2525a915a628d6cea5a232ff91cd2e13ba634c549824a7136",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.actual_kernel_from_three_maps",
+      "file": "RankFiveHalfRootCoordinates.lean",
+      "source_line": 201,
+      "source_sha256": "67e05e1e1acb75d2525a915a628d6cea5a232ff91cd2e13ba634c549824a7136",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.ambient_quotient_dim_two",
+      "file": "RankFiveHalfRootAmbient.lean",
+      "source_line": 16,
+      "source_sha256": "df6f9605eac16eef7c4ae74be6a42db02d39591474cfa588562180938a96f288",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.ambient_half_root_pencil_and_transport",
+      "file": "RankFiveHalfRootAmbient.lean",
+      "source_line": 36,
+      "source_sha256": "df6f9605eac16eef7c4ae74be6a42db02d39591474cfa588562180938a96f288",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.trace_dpow",
+      "file": "RankFiveHalfRootTracePolynomial.lean",
+      "source_line": 53,
+      "source_sha256": "fbc37c698facdca5286b2d78718ea2a65aedf75f3791f6b1749aae8553507a12",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.pderiv_totalDegree_le_pred",
+      "file": "RankFiveHalfRootTracePolynomial.lean",
+      "source_line": 60,
+      "source_sha256": "fbc37c698facdca5286b2d78718ea2a65aedf75f3791f6b1749aae8553507a12",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.universal_pencil_poly_eq",
+      "file": "RankFiveHalfRootTracePolynomial.lean",
+      "source_line": 95,
+      "source_sha256": "fbc37c698facdca5286b2d78718ea2a65aedf75f3791f6b1749aae8553507a12",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.pencil_trace_degree_le_three",
+      "file": "RankFiveHalfRootTracePolynomial.lean",
+      "source_line": 158,
+      "source_sha256": "fbc37c698facdca5286b2d78718ea2a65aedf75f3791f6b1749aae8553507a12",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.trace_product_diagonal",
+      "file": "RankFiveHalfRootSpectralTrace.lean",
+      "source_line": 20,
+      "source_sha256": "d7d0242bb03d1a3cfe45c6e3adb7815e3837249c56994fbccb968dfc49a2a874",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.trace_product_power",
+      "file": "RankFiveHalfRootSpectralTrace.lean",
+      "source_line": 61,
+      "source_sha256": "d7d0242bb03d1a3cfe45c6e3adb7815e3837249c56994fbccb968dfc49a2a874",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.spectral_trace_data",
+      "file": "RankFiveHalfRootSpectralTrace.lean",
+      "source_line": 161,
+      "source_sha256": "d7d0242bb03d1a3cfe45c6e3adb7815e3837249c56994fbccb968dfc49a2a874",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.evalBi_interpolate",
+      "file": "RankFiveHalfRootInterpolation.lean",
+      "source_line": 37,
+      "source_sha256": "3338d7b600f9d28d19810def2da50066631dbc20186aac3a46630f0534c16246",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.spectral_support_finite",
+      "file": "RankFiveHalfRootInterpolation.lean",
+      "source_line": 92,
+      "source_sha256": "3338d7b600f9d28d19810def2da50066631dbc20186aac3a46630f0534c16246",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.constant_trace_polynomials",
+      "file": "RankFiveHalfRootInterpolation.lean",
+      "source_line": 203,
+      "source_sha256": "3338d7b600f9d28d19810def2da50066631dbc20186aac3a46630f0534c16246",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.matrix_spectral_trace_data",
+      "file": "RankFiveHalfRootNilpotent.lean",
+      "source_line": 31,
+      "source_sha256": "cf0ba1212a2cadfbdeb02924bb13d4e4aaebd53749540964fb395ff08bb1d782",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.affine_pencil_nilpotent_closed",
+      "file": "RankFiveHalfRootNilpotent.lean",
+      "source_line": 50,
+      "source_sha256": "cf0ba1212a2cadfbdeb02924bb13d4e4aaebd53749540964fb395ff08bb1d782",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.affine_pencil_nilpotent_field",
+      "file": "RankFiveHalfRootNilpotent.lean",
+      "source_line": 122,
+      "source_sha256": "cf0ba1212a2cadfbdeb02924bb13d4e4aaebd53749540964fb395ff08bb1d782",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.homogeneous_pencil_fourth",
+      "file": "RankFiveHalfRootNilpotent.lean",
+      "source_line": 162,
+      "source_sha256": "cf0ba1212a2cadfbdeb02924bb13d4e4aaebd53749540964fb395ff08bb1d782",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.half_root_full_pencil_nilpotent",
+      "file": "RankFiveHalfRootNilpotent.lean",
+      "source_line": 203,
+      "source_sha256": "cf0ba1212a2cadfbdeb02924bb13d4e4aaebd53749540964fb395ff08bb1d782",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    },
+    {
+      "declaration": "RankFiveHalfRoot.original_half_root_cubic_seven",
+      "file": "RankFiveHalfRootOriginal.lean",
+      "source_line": 17,
+      "source_sha256": "a14221b6b90f8c4ed336032d652cc97355650fccb37dcf69d3d477773b1f29da",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0
+    }
+  ],
+  "original_zip_path_mapping": {
+    "RankFivePencilCore.lean": "RankFivePencilCore.lean",
+    "RankFiveBlockModel.lean": "RankFiveBlockModel.lean",
+    "RankFiveRelationBridge.lean": "RankFiveRelationBridge.lean",
+    "RankFiveAmbientRank.lean": "RankFiveAmbientRank.lean",
+    "RankFiveGeneralBlock.lean": "RankFiveGeneralBlock.lean",
+    "RankFiveAffineRelation.lean": "RankFiveAffineRelation.lean",
+    "RankFiveBaseChangeCore.lean": "RankFiveBaseChangeCore.lean",
+    "RankFiveCubicCoefficient.lean": "RankFiveCubicCoefficient.lean",
+    "RankFiveSuttlesBridge.lean": "RankFiveSuttlesBridge.lean",
+    "RankFiveRankOneCore.lean": "RankFiveRankOneCore.lean",
+    "RankFiveRankOneFamily.lean": "RankFiveRankOneFamily.lean",
+    "RankFiveGeneralNil.lean": "RankFiveGeneralNil.lean",
+    "RankFiveInvariantTransfer.lean": "RankFiveInvariantTransfer.lean",
+    "RankFiveEigenline.lean": "RankFiveEigenline.lean",
+    "RankFiveRankOneStable.lean": "RankFiveRankOneStable.lean",
+    "RankFiveCommonEigenline.lean": "RankFiveCommonEigenline.lean",
+    "RankFiveFullFlag.lean": "RankFiveFullFlag.lean",
+    "RankFiveFamilyFlag.lean": "RankFiveFamilyFlag.lean",
+    "RankFiveSuttles.lean": "RankFiveSuttles.lean",
+    "RankFiveNil3.lean": "RankFiveNil3.lean",
+    "RankFiveJordanChain.lean": "RankFiveJordanChain.lean",
+    "RankFiveSuttlesOriginal.lean": "RankFiveSuttlesOriginal.lean",
+    "RankFiveCyclicPencil.lean": "RankFiveCyclicPencil.lean",
+    "RankFiveStrict3.lean": "RankFiveStrict3.lean",
+    "RankFiveRegular3.lean": "RankFiveRegular3.lean",
+    "RankFiveDimThreeFlag.lean": "RankFiveDimThreeFlag.lean",
+    "RankFiveAmbientCoordinates.lean": "RankFiveAmbientCoordinates.lean",
+    "RankFiveGonshorFlag.lean": "RankFiveGonshorFlag.lean",
+    "RankFiveDimThreeGenetic.lean": "RankFiveDimThreeGenetic.lean",
+    "RankFiveSplitTransport.lean": "RankFiveSplitTransport.lean",
+    "RankFiveOriginal.lean": "RankFiveOriginal.lean",
+    "RankFiveMatrixBaseChange.lean": "RankFiveMatrixBaseChange.lean",
+    "RankFiveExtension.lean": "RankFiveExtension.lean",
+    "RankFiveCanonical.lean": "RankFiveCanonical.lean",
+    "RankFiveDimThreeCanonical.lean": "RankFiveDimThreeCanonical.lean",
+    "RankFiveDimThreeStructural.lean": "RankFiveDimThreeStructural.lean",
+    "RankFiveDimThreeAmbient.lean": "RankFiveDimThreeAmbient.lean",
+    "RankFiveDimThreeOriginal.lean": "RankFiveDimThreeOriginal.lean",
+    "RankFiveFieldPolynomial.lean": "RankFiveFieldPolynomial.lean",
+    "RankFiveFieldEmbedding.lean": "RankFiveFieldEmbedding.lean",
+    "RankFiveFieldStructural.lean": "RankFiveFieldStructural.lean",
+    "RankFiveHalfRootRank.lean": "RankFiveHalfRootRank.lean",
+    "RankFiveHalfRootMoments.lean": "RankFiveHalfRootMoments.lean",
+    "RankFiveHalfRootRZero.lean": "RankFiveHalfRootRZero.lean",
+    "RankFiveHalfRootRankOnePencil.lean": "RankFiveHalfRootRankOnePencil.lean",
+    "RankFiveHalfRootDimTwo.lean": "RankFiveHalfRootDimTwo.lean",
+    "RankFiveHalfRootRSquare.lean": "RankFiveHalfRootRSquare.lean",
+    "RankFiveHalfRootFlag.lean": "RankFiveHalfRootFlag.lean",
+    "RankFiveHalfRootQuotient.lean": "RankFiveHalfRootQuotient.lean",
+    "RankFiveHalfRootFieldLine.lean": "RankFiveHalfRootFieldLine.lean",
+    "RankFiveHalfRootCoefficients.lean": "RankFiveHalfRootCoefficients.lean",
+    "RankFiveHalfRootRankOneR.lean": "RankFiveHalfRootRankOneR.lean",
+    "RankFiveHalfRootCommon.lean": "RankFiveHalfRootCommon.lean",
+    "RankFiveHalfRootCoordinates.lean": "RankFiveHalfRootCoordinates.lean",
+    "RankFiveHalfRootAmbient.lean": "RankFiveHalfRootAmbient.lean",
+    "RankFiveHalfRootTracePolynomial.lean": "RankFiveHalfRootTracePolynomial.lean",
+    "RankFiveHalfRootSpectralTrace.lean": "RankFiveHalfRootSpectralTrace.lean",
+    "RankFiveHalfRootInterpolation.lean": "RankFiveHalfRootInterpolation.lean",
+    "RankFiveHalfRootNilpotent.lean": "RankFiveHalfRootNilpotent.lean",
+    "RankFiveHalfRootOriginal.lean": "RankFiveHalfRootOriginal.lean",
+    "AXIOM-AUDIT.json": "half-root-20270102/AXIOM-AUDIT.json",
+    "AXIOM_TARGETS.txt": "half-root-20270102/AXIOM_TARGETS.txt",
+    "BUILD-ORDER.txt": "half-root-20270102/BUILD-ORDER.txt",
+    "NATIVE-PROOF-RECEIPT.json": "half-root-20270102/NATIVE-PROOF-RECEIPT.json",
+    "README.txt": "half-root-20270102/README.txt",
+    "TERMINAL-CHECK.txt": "half-root-20270102/TERMINAL-CHECK.txt",
+    "SHA256SUMS.txt": "half-root-20270102/NATIVE-PACKAGE-MANIFEST.txt",
+    "lakefile.toml": "half-root-20270102/NATIVE-lakefile.toml.txt",
+    "lean-toolchain": "half-root-20270102/NATIVE-lean-toolchain.txt",
+    "audits/Controls.lean": "half-root-20270102/audits/Controls.lean.txt",
+    "audits/TargetsCheck.lean": "half-root-20270102/audits/TargetsCheck.lean.txt",
+    "audits/WrongShiftedZero.lean": "half-root-20270102/audits/WrongShiftedZero.lean.txt",
+    "audits/WrongZeroFactor.lean": "half-root-20270102/audits/WrongZeroFactor.lean.txt",
+    "audits/WrongZeroSupport.lean": "half-root-20270102/audits/WrongZeroSupport.lean.txt"
+  },
+  "native_controls": {
+    "Controls": {
+      "path": "half-root-20270102/audits/Controls.lean.txt",
+      "source_sha256": "49f25a5b1485fcc4e27f9e541861103c36a781a2004cfa9f88bc409b487f7629",
+      "log_sha256": "10915cb7cc6e95178fe8b8fbe4d81e6acb33184591ac21d54f93a7b200790e98",
+      "exit": 0,
+      "literal_false": false,
+      "positive_cases": 4
+    },
+    "WrongZeroSupport": {
+      "path": "half-root-20270102/audits/WrongZeroSupport.lean.txt",
+      "source_sha256": "fcc02b49aeaf658537acfb763628bbe163ce46c6f36a49c4828eff084bc1c185",
+      "log_sha256": "307664bf59ba52c19cb660a12330e0c6bd2182573930e9e3e61cfa8d9cd754c5",
+      "exit": 1,
+      "literal_false": true,
+      "positive_cases": 0
+    },
+    "WrongShiftedZero": {
+      "path": "half-root-20270102/audits/WrongShiftedZero.lean.txt",
+      "source_sha256": "bf5ed69d229526266fb063f024cef4ebc195d1704d60c5241378650b894a7f91",
+      "log_sha256": "54098a118de0a7d1ea7dac9cb5cd50545ce5429925659f257edc92e898fdbc70",
+      "exit": 1,
+      "literal_false": true,
+      "positive_cases": 0
+    },
+    "WrongZeroFactor": {
+      "path": "half-root-20270102/audits/WrongZeroFactor.lean.txt",
+      "source_sha256": "0f445778770e16034363fa83aab503991e863d884a66548d4bd56ca799f03906",
+      "log_sha256": "54970a3b525ce9db51626fe002e436b03511a3e7f31369000e11f7f0654ac233",
+      "exit": 1,
+      "literal_false": true,
+      "positive_cases": 0
+    }
+  }
+}

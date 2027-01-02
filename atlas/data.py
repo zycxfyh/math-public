@@ -27,6 +27,15 @@ REPO = "https://github.com/zycxfyh/math-public"
 PAGES = "https://zycxfyh.github.io/math-public/"
 RESEARCH_PATHS = ("lean/**/*.lean", "lean/*/README.md", "lean/*/*PUBLIC-VERIFICATION.json", "preprints/*/*")
 ARCHIVE_REF = "91e00c65d5067c2d214cc8f310c8dca95d81833b"
+# Explicit accepted import: native VERIFICATION ef0b2a3b4ba78ee51bfa2065457fec5c3b538d0418fe61a1e2fc4fdd1a739e52
+# and its actual .ilean objects supply generated names and keyword ranges. The
+# digest binds a public navigation-only projection, not new kernel authority.
+GENERATED_INSTANCE_RECEIPTS = {
+    "lean/q810-separation-query/append-only-original-counterexample/ATLAS-GENERATED-INSTANCES.json":
+        "add24073099b9a6594de2efa38d8aabfe499ddc441e015784a4815c6fda96aef",
+}
+ANONYMOUS_INSTANCE = re.compile(r"^instance\s+(?=[:({\[])")
+HEX_SHA = re.compile(r"[0-9a-f]{64}")
 LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 DECL = re.compile(
     r"^\s*(?:@\[[^\]]+\]\s*)*(?:(?:noncomputable|protected|private|public|unsafe)\s+)*"
@@ -229,10 +238,86 @@ def source_lines(path):
     return lines, locations
 
 
-def locate(name, path):
+def generated_instances(formal_rows):
+    """Resolve only explicitly admitted, source-bound Lean navigation ranges.
+
+    The native collector and .ilean data identify generated kernel names; this
+    consumer checks the immutable imported projection and actual source bytes.
+    It does not infer names from text or substitute for the kernel replay.
+    """
+    locations = {}
+    used_lines = set()
+    registered = defaultdict(list)
+    for row in formal_rows:
+        registered[row["declaration"], "lean/" + row["file"]].append(row)
+    for found in sorted((ROOT / "lean").rglob("ATLAS-GENERATED-INSTANCES.json")):
+        nav_path = found.relative_to(ROOT).as_posix()
+        def require(condition):
+            if not condition:
+                raise ValueError(f"Unvalidated generated instance navigation: {nav_path}")
+
+        require(nav_path in GENERATED_INSTANCE_RECEIPTS and
+                digest(checked(nav_path)) == GENERATED_INSTANCE_RECEIPTS[nav_path])
+        nav = json.loads(read(nav_path))
+        require(set(nav) == {"schema", "owner", "native_receipt_sha256", "native_verification_sha256",
+                             "native_source_zip_sha256", "rows"} and
+                nav["schema"] == "native-generated-instance-navigation-v1" and
+                all(isinstance(nav[k], str) and HEX_SHA.fullmatch(nav[k]) for k in
+                    ("native_receipt_sha256", "native_verification_sha256", "native_source_zip_sha256")))
+        phase = found.parent
+        owner = nav["owner"]
+        require(proofs.tree(found) == owner)
+        receipt_path = (phase / "NATIVE-PROOF-RECEIPT.json").relative_to(ROOT).as_posix()
+        require(digest(checked(receipt_path)) == nav["native_receipt_sha256"])
+        receipt = json.loads(read(receipt_path))
+        require(receipt.get("status") == "NATIVE_WINDOWS_PASS" and
+                all(receipt.get(k) == nav[k] for k in ("native_verification_sha256", "native_source_zip_sha256")))
+        projections = list(phase.glob("*-PUBLIC-VERIFICATION.json"))
+        require(len(projections) == 1)
+        projection = json.loads(read(checked(projections[0].relative_to(ROOT).as_posix())))
+        require(all(projection.get(k) == nav[k] for k in ("native_receipt_sha256", "native_source_zip_sha256")))
+        require(isinstance(nav["rows"], list) and bool(nav["rows"]))
+        for entry in nav["rows"]:
+            require(set(entry) == {"name", "kind", "module", "file", "source_sha256", "ilean_sha256", "line", "range"}
+                    and entry["kind"] == "instance" and
+                    all(isinstance(entry[k], str) and HEX_SHA.fullmatch(entry[k]) for k in ("source_sha256", "ilean_sha256")))
+            name, module, file = (entry[k] for k in ("name", "module", "file"))
+            require(isinstance(name, str) and bool(name) and isinstance(module, str) and
+                    re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", module) and file == module + ".lean")
+            path = checked(f"lean/{owner}/{file}")
+            key = name, path
+            require(proofs.tree(ROOT / path) == owner and key not in locations and len(registered[key]) == 1)
+            row = registered[key][0]
+            projected = [r for r in projection["new_results"] if r.get("declaration") == name]
+            require(len(projected) == 1 and projected[0].get("file") == file and
+                    projected[0].get("source_sha256") == entry["source_sha256"] == digest(path) and
+                    projected[0].get("axioms") == row["axioms"] and projected[0].get("sorry_count") == row["sorry_count"] == 0)
+            sources = [r for r in receipt["new_sources"] if r.get("file") == file]
+            require(len(sources) == 1 and sources[0].get("sha256") == entry["source_sha256"] and
+                    sources[0].get("bytes") == (ROOT / path).stat().st_size)
+            line, span = entry["line"], entry["range"]
+            lines, positions = source_lines(path)
+            require(type(line) is int and 1 <= line <= len(lines) and isinstance(span, list) and len(span) == 8 and
+                    all(type(n) is int and n >= 0 for n in span) and span[0:2] == [line - 1, 0] and
+                    span[4:] == [line - 1, 0, line - 1, 8] and line - 1 <= span[2] < len(lines) and
+                    span[3] <= len(lines[span[2]].encode("utf-16-le")) // 2 and
+                    (span[2] > line - 1 or span[3] >= 8) and
+                    bool(ANONYMOUS_INSTANCE.match(lines[line - 1])) and not positions.get(name.rsplit(".", 1)[-1]) and
+                    (path, line) not in used_lines)
+            locations[key] = line - 1
+            used_lines.add((path, line))
+    return locations
+
+
+def locate(name, path, generated=None):
     """A navigation aid only. The kernel audit checks the defining module separately."""
     lines, positions = source_lines(path)
     hits = positions[name.rsplit(".", 1)[-1]]
+    generated_location = (generated or {}).get((name, path))
+    if generated_location is not None:
+        if hits:
+            raise ValueError(f"Ambiguous named and generated source location for {name} in {path}")
+        hits = [generated_location]
     if len(hits) != 1:
         raise ValueError(f"Expected one source location for {name} in {path}, got {hits}")
     start = hits[0]
@@ -293,10 +378,11 @@ def collect():
     groups = proof_index(old)
     formal = yaml.safe_load(read("lean/formalization.yaml"))
     targets = defaultdict(list)
+    generated = generated_instances(formal["status"]["main_results"])
     for row in formal["status"]["main_results"]:
         path = "lean/" + row["file"]
         group = proofs.tree(ROOT / path)
-        line, excerpt = locate(row["declaration"], path)
+        line, excerpt = locate(row["declaration"], path, generated)
         targets[group].append(
             {
                 "name": row["declaration"],

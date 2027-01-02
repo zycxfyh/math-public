@@ -54,7 +54,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`opl362-geodetic-clique-separator`](opl362-geodetic-clique-separator/) | 4.38.0-rc2 | [Geodetic graph clique separator implications](../lean/opl362-geodetic-clique-separator/README.md) |
 | [`fc-devos-rainbow-cycle-counterexample`](fc-devos-rainbow-cycle-counterexample/) | 4.35.0 | [Arbitrary-colour monochromatic reachability versus rainbow cycles](../lean/fc-devos-rainbow-cycle-counterexample/README.md) |
 | [`fc-ssw-strict-small-cycles`](fc-ssw-strict-small-cycles/) | 4.38.0-rc2 | [Sands–Sauer–Woodrow small strict cycles and seven-vertex words](../lean/fc-ssw-strict-small-cycles/README.md) |
-| [`q810-separation-query`](q810-separation-query/) | 4.38.0-rc2 | [One-edge nearest neighbor in recursive separation-query graphs](../preprints/q810-separation-query/README.md) |
+| [`q810-separation-query`](q810-separation-query/) | 4.38.0-rc2 | [Separation-query nearest neighbors: counterexample and recursive theorem](../preprints/q810-separation-query/README.md) |
 | [`opl168-ideal-width-integer-certificates`](opl168-ideal-width-integer-certificates/) | 4.35.0 | [Exact finite arithmetic certificates for ideal-width tree drawing](../lean/opl168-ideal-width-integer-certificates/README.md) |
 | [`iar-chung-matrix-free-conditional-template`](iar-chung-matrix-free-conditional-template/) | 4.35.0 | [Matrix-free conditional one-edge extension obstruction](../lean/iar-chung-matrix-free-conditional-template/README.md) |
 | [`fc-adam-tournament-local-reversal`](fc-adam-tournament-local-reversal/) | 4.35.0 | [Local tournament arc reversal and directed simple cycles](../lean/fc-adam-tournament-local-reversal/README.md) |

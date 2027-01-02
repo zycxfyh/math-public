@@ -11,4 +11,4 @@ Exact degree11 and13 quotient fields over F2 and dimension-four subspace product
 - Scope opl144-native-ceria-jurrius-rank-minimum: 14 audit names; terminals OPL144.sumRank_least, OPL144.original_sum_rank_min, OPL144.native11_rank_min, OPL144.native13_rank_min
 - Scope opl144-native-matrix-representation-degree11-13: 18 audit names; terminals OPL144.block_matrix_represents, OPL144.matrix_representation11, OPL144.matrix_representation13, actual_uniform_objective
 
-[Original matrix definition and direct sum representation criterion (Gluesing-Luerssen and Jany, 2022)](https://arxiv.org/abs/2211.11626v2) | [Prior sufficient cases (Alfarano et al.)](https://arxiv.org/abs/2408.00630v3). No priority claim.
+[Original matrix definition and direct sum representation criterion (Gluesing-Luerssen and Jany, 2022)](https://arxiv.org/abs/2211.11626v2) | [Prior sufficient cases (Alfarano et al.)](https://arxiv.org/abs/2408.00630v3).

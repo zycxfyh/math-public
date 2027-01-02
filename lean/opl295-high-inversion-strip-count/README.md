@@ -8,4 +8,4 @@ The literal finite `InvWord n k` type consists of permutations of `List.range n`
 
 ## Attribution notice
 
-Independently authored Lean proofs using native APIs from the pinned Lean and Mathlib toolchains. Original OPL-000295, [Linusson–Verkama](https://arxiv.org/abs/2408.15075v2) and [Meng](https://arxiv.org/abs/2609.06717v2) are credited for the original problem and prior low-inversion and residual-region results; no third-party code, manuscript text or data is reproduced. No priority claim.
+Independently authored Lean proofs using native APIs from the pinned Lean and Mathlib toolchains. Original OPL-000295, [Linusson–Verkama](https://arxiv.org/abs/2408.15075v2) and [Meng](https://arxiv.org/abs/2609.06717v2) are credited for the original problem and prior low-inversion and residual-region results; no third-party code, manuscript text or data is reproduced.

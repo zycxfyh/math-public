@@ -1,6 +1,6 @@
 # Exact symmetric generating diameter of SL(2,F3)
 
-Exact worst word diameter 4 for finite native G=SL(2,F3) over all inverse-closed finite generating sets, identity optional. Actual native list products and ball membership, 24 group elements, all 576 products and 24 inverses verified; quartic subgroup Q proper and noncentral outside, noncommuting pair, native extremal set from enumerated2/5 with actual -I absent at radius3 and present4. SL(2,F3) is not nonabelian finite simple, not a literal Babai conjecture case, not general SL_n or arbitrary generating sets lacking symmetry. Prior GraphSym minimal Cayley census through 511 and arXiv:2512.05406v1 4-valent census credited; no classification of all extremizers or numerical priority claim.
+Exact worst word diameter 4 for finite native G=SL(2,F3) over all inverse-closed finite generating sets, identity optional. Actual native list products and ball membership, 24 group elements, all 576 products and 24 inverses verified; quartic subgroup Q proper and noncentral outside, noncommuting pair, native extremal set from enumerated2/5 with actual -I absent at radius3 and present4. SL(2,F3) is not nonabelian finite simple, not a literal Babai conjecture case, not general SL_n or arbitrary generating sets lacking symmetry. Prior GraphSym minimal Cayley census through 511 and arXiv:2512.05406v1 4-valent census credited; no classification of all extremizers.
 
 ## Verification and source
 

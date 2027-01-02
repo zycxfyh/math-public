@@ -18,7 +18,7 @@ The nine native Lean sources and build order retain their exact qualified bytes 
 
 ## Subsequent threshold 1204
 
-[Threshold 1204](threshold1204/README.md) sharpens the same MIT derivative without changing the earlier threshold2008 source tree or unrelated Section6 proof. Seven versioned sources (four byte-identical prior sources, three modified; four actual dependent rechecks). The threshold proof remains a separate sufficient bound, 1206/1072/938 by residue, not an optimum or first refutation.
+[Threshold 1204](threshold1204/README.md) sharpens the same MIT derivative without changing the earlier threshold2008 source tree or unrelated Section6 proof. Seven versioned sources (four byte-identical prior sources, three modified; four actual dependent rechecks). The threshold proof remains a separate sufficient bound, 1206/1072/938 by residue, not an optimum threshold.
 
 ## Subsequent threshold 936
 
@@ -38,7 +38,7 @@ The nine native Lean sources and build order retain their exact qualified bytes 
 
 ## Uniform threshold 579
 
-[Threshold 579](threshold579/README.md). For every natural s>=579, the native original theorem gives a finite simple cubic 3-vertex and 3-edge connected graph with exactly 165s edges and no connected s-partition. Residue-specific sufficient bounds 498/415/581 for residues 0/1/2. At s=579 there are 95,535 edges. Neither the least threshold nor first refutation is claimed. The new 166-vertex/249-edge skeleton uses a 5-by-5 cubic circulant with three Ellingham–Horton minus-root copies. All incidence/fan paths and the low-eight and leaf-pruning boundary are certified in the original graph proof. Pruning changes the selected relation only, not the original partition. Eleven physical source files, nine actual checks and two inherited independent objects; prior658/648 modulo three and earlier cases preserved.
+[Threshold 579](threshold579/README.md). For every natural s>=579, the native original theorem gives a finite simple cubic 3-vertex and 3-edge connected graph with exactly 165s edges and no connected s-partition. Residue-specific sufficient bounds 498/415/581 for residues 0/1/2. At s=579 there are 95,535 edges. The bound is sufficient, not established as the least threshold. The new 166-vertex/249-edge skeleton uses a 5-by-5 cubic circulant with three Ellingham–Horton minus-root copies. All incidence/fan paths and the low-eight and leaf-pruning boundary are certified in the original graph proof. Pruning changes the selected relation only, not the original partition. Eleven physical source files, nine actual checks and two inherited independent objects; prior658/648 modulo three and earlier cases preserved.
 
 ## Uniform threshold 537
 

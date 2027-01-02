@@ -1,6 +1,6 @@
 # A dangerous acyclic one-tail reference graph
 
-[Original question 1](https://problems.talksofrecord.com/problem/dangerous-reference-graphs-paradoxicality/). Zeng 2026 arXiv:2612.14981v1 prior dangerous graph construction and status; independently typed local graph statements, no priority.
+[Original question 1](https://problems.talksofrecord.com/problem/dangerous-reference-graphs-paradoxicality/). Zeng 2026 arXiv:2612.14981v1 prior dangerous graph construction and status; independently typed local graph statements.
 
 Literal List Nat × Nat graph appends one index with source-index cutoff: dangerous, acyclic, exact incoming cutoff, outgoing injectivity and strict fibre nesting. No formal finitary-minor/countability/twin result or full original resolution; prior Zeng credited.
 

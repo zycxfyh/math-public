@@ -8,7 +8,7 @@ Actual qualification: six mathematical modules and one independent import in the
 
 Replay instructions: use the exact Lean 4.35.0 and Mathlib commit in MATHLIB_PIN.txt with existing official dependencies and cached objects. Prepend this directory to LEAN_PATH; from it run the seven modules in BUILD_ORDER.txt using the pinned Lean binary and arguments -j1 -o MODULE.olean MODULE.lean. The HLHalfAudit module imports the actual closure. Check SHA256SUMS.txt first. This public checkout has not been separately recompiled.
 
-Related directional prior: [Balan–Zou (2016)](https://arxiv.org/abs/1506.02092); [Cahill–Iverson–Mixon–Packer](https://arxiv.org/abs/2205.14039); [Cahill–Iverson–Mixon](https://arxiv.org/abs/2305.17241), on invariant embedding and Lipschitz questions rather than the specified integer stateful onto encoder. This limited comparison is not a priority claim.
+Related directional prior: [Balan–Zou (2016)](https://arxiv.org/abs/1506.02092); [Cahill–Iverson–Mixon–Packer](https://arxiv.org/abs/2205.14039); [Cahill–Iverson–Mixon](https://arxiv.org/abs/2305.17241), on invariant embedding and Lipschitz questions rather than the specified integer stateful onto encoder.
 
 [Licensing notice](../../NOTICE.md) applies to the new original material and separately linked dependencies.
 

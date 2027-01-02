@@ -10,7 +10,7 @@ class of global strict-presentation necessary conditions for the identical
 local quotient. The source-facing bridge uses actual differential, binary and
 unary data, not independently supplied low-degree projections. The mathematical
 relation to their definition is stated below; we do not formalize the entire
-higher A∞ theory or claim priority.
+higher A∞ theory.
 
 ## The quotient
 
@@ -213,8 +213,7 @@ the weaker relevant global presentation data and hence excludes every original
 strict presentation satisfying those necessary conditions. It is not a generic
 formalization of full higher A∞ objects, nor a generic DGA
 model-category-independence theorem. Earlier characteristic-two examples and
-the dominant monomial criterion are prior work; no priority or endorsement is
-asserted.
+the dominant monomial criterion are prior work. No endorsement is asserted.
 
 The active group has eleven inherited and thirty-one newly verified successful
 Lean modules, with 104 registered declarations (nine inherited and ninety-five
@@ -235,4 +234,6 @@ has separate historical scope and supplies no lemma to this proof.
 
 ## Attribution notice
 
-Independently written, AI-assisted Lean sources and mathematical argument. [Kalir, Pollicove and Watson](https://arxiv.org/abs/2612.39843v1) posed Question 5.3.9. [Briggs, Cameron, Letz and Pollitz](https://doi.org/10.1017/fms.2025.21) give the dominant monomial case, the Taylor algebra description and the presentation conditions. No third-party source or paper text is reproduced. No priority or endorsement claim.
+Independently written, AI-assisted Lean sources and mathematical argument. [Kalir, Pollicove and Watson](https://arxiv.org/abs/2612.39843v1) posed Question 5.3.9. [Briggs, Cameron, Letz and Pollitz](https://doi.org/10.1017/fms.2025.21) give the dominant monomial case, the Taylor algebra description and the presentation conditions. No third-party source or paper text is reproduced. No endorsement claim.
+
+Historical Taylor qualification: the [accepted PR36 source manifest](https://github.com/zycxfyh/math-public/blob/7b713e0c399ef4651827e0ebacad303f12015f19/lean/p032-taylor-obstruction/SHA256SUMS) belongs to the [original Taylor verification receipt](https://github.com/zycxfyh/math-public/blob/7b713e0c399ef4651827e0ebacad303f12015f19/lean/p032-taylor-obstruction/P032-TAYLOR-PUBLIC-VERIFICATION.json). Later source-facing work and current explanatory documentation have their own manifest; the historical receipt and accepted original source bytes remain unchanged.

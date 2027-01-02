@@ -69,11 +69,12 @@ sources = ["2612.40225v1"]
 
 [p070-connected-six]
 zh = "膨胀二分三正则图的连通边分割"
-summary = "Published sufficiency for connected six-edge partitions of the specified inflated bipartite cubic skeleton; prior necessity (Lemma 6.2) remains external to the public Lean proof. A separate threshold construction strengthens earlier counterexamples to 153s edges for every s ≥ 537."
-summary_zh = "公开 Lean 证明指定膨胀二分三正则骨架的六边连通分割充分性；必要性由原文引理 6.2 给出，尚未进入这套公开 Lean 证明。独立阈值构造改进先前反例，对每个 s ≥ 537 给出 153s 条边。"
-limit = "537 is a sufficient threshold, not optimality or the first counterexample. The separate two-terminal inflation has two-edge cuts and is not the general 3-edge-connected conjecture. Earlier counterexamples and their formalization are credited."
-limit_zh = "537 是充分阈值，未证明最优或首个反例。独立的二端膨胀具有二边割，不是一般三边连通猜想。先前反例及其形式化均予归因。"
-lead = "ConnectedEdgePartitions.counterexample_537"
+summary = "For the specified two-terminal inflation of an arbitrary finite simple cubic skeleton, connected six-edge partitionability is equivalent to bipartiteness, for any endpoint ordering. Both directions are formally checked. A separate refinement gives general counterexamples with 153s edges for every s ≥ 537."
+summary_zh = "任意有限三正则简单骨架的指定二端膨胀，对任何端点定向都存在六边连通分割当且仅当骨架为二分图；两个方向均已形式化。另有对每个 s ≥ 537 构造 153s 条边的一般反例阈值改进。"
+limit = "The prior necessity on the original 2-edge-connected class is Lemma 6.2. The inflation has two-edge cuts; the iff is not the general three-edge-connected conjecture. The separate threshold 537 is sufficient, not optimality or the first refutation."
+limit_zh = "原文二边连通类的必要性见引理 6.2。该膨胀存在二边割；等价刻画并非一般三边连通猜想。独立的阈值 537 是充分界，不主张最优或首个反例。"
+lead = "ConnectedSix.raw_cubic_partition_iff"
+roots = ["p070-connected-six", "p070-inflation-iff-438"]
 sources = ["2612.40746v1", "/Conjectures/ConnectedEdgePartitions"]
 
 [p065-bipartite-profile]

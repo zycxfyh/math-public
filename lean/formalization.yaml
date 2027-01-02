@@ -20648,6 +20648,32 @@ status:
   - {"declaration":"P032Taylor.SourceStrict.sigmaHomogeneousBasis_inclusion","file":"p032-taylor-obstruction/P032OriginalUnaryRestriction.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
   - {"declaration":"P032Taylor.SourceStrict.no_original_global_strict_presentation","file":"p032-taylor-obstruction/P032OriginalUnaryRestriction.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
   - {"declaration":"P032Taylor.original_rational_Koszul_and_no_globalStrict","file":"p032-taylor-obstruction/P032OriginalSourceCounterexample.lean","axioms":["Classical.choice","Quot.sound","propext"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.rawEdgeEquiv","file":"p070-inflation-iff-438/ConnectedSixRawInflation.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.rawOrientationIso","file":"p070-inflation-iff-438/ConnectedSixRawInflation.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.colorInflationIso","file":"p070-inflation-iff-438/ConnectedSixRawInflation.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.partition_iso","file":"p070-inflation-iff-438/ConnectedSixRawInflation.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.raw_cubic_bipartite_sufficient","file":"p070-inflation-iff-438/ConnectedSixRawInflation.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.localHeight_touch","file":"p070-inflation-iff-438/ConnectedSixLabelPotential.lean","axioms":["propext"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.cross_branch_touch","file":"p070-inflation-iff-438/ConnectedSixLabelPotential.lean","axioms":["propext"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.profile_charge","file":"p070-inflation-iff-438/ConnectedSixLabelPotential.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.mod_pair_cases","file":"p070-inflation-iff-438/ConnectedSixLabelPotential.lean","axioms":["propext"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.label_system_bipartite","file":"p070-inflation-iff-438/ConnectedSixLabelPotential.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.RawPartition.same_key_anchor","file":"p070-inflation-iff-438/ConnectedSixRawFibres.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.RawPartition.local_anchor_of_anchored","file":"p070-inflation-iff-438/ConnectedSixRawFibres.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.RawPartition.closed_card_dvd","file":"p070-inflation-iff-438/ConnectedSixRawFragments.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.RawPartition.fragment_mod","file":"p070-inflation-iff-438/ConnectedSixRawFragments.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.RawPartition.not_both_unit_fragments","file":"p070-inflation-iff-438/ConnectedSixRawFragments.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.RawPartition.actual_group_sum","file":"p070-inflation-iff-438/ConnectedSixRawExtraction.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.group_weights","file":"p070-inflation-iff-438/ConnectedSixRawExtraction.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.grouped_weights_profile","file":"p070-inflation-iff-438/ConnectedSixRawExtraction.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.group_profile","file":"p070-inflation-iff-438/ConnectedSixRawExtraction.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.RawPartition.extracted_vertex_profiles","file":"p070-inflation-iff-438/ConnectedSixRawExtraction.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.raw_cubic_partition_necessary","file":"p070-inflation-iff-438/ConnectedSixRawExtraction.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.raw_cubic_partition_iff","file":"p070-inflation-iff-438/ConnectedSixRawExtraction.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.raw_k33_partition","file":"p070-inflation-iff-438/ConnectedSixRawExtractionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.raw_k4_no_partition","file":"p070-inflation-iff-438/ConnectedSixRawExtractionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.raw_k2_no_partition","file":"p070-inflation-iff-438/ConnectedSixRawExtractionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"ConnectedSix.orientation_partition_iff","file":"p070-inflation-iff-438/ConnectedSixRawExtractionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

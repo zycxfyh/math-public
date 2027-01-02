@@ -164,11 +164,11 @@ sources = ["2612.40168v1", "locallyFinitePolynomialEndomorphisms.pdf"]
 
 [p036-rank5-squarezero]
 zh = "秩至多为五的单生成列车代数与平方零理想"
-summary = "Restricted original Q5.13 canonical-basis and structural-obstruction results. Separate related plenary recurrence/index and polynomial-coordinate-degree studies address different questions."
-summary_zh = "原题 Q5.13 的受限典范基与结构障碍结果；另外的相关全幂递推指标和坐标多项式次数研究针对不同问题。"
-limit = "The canonical basis theorem assumes the stated stability conditions and characteristic other than two or three; the original unrestricted Q5.13 remains open. Characteristic-three studies lie outside the original characteristic assumption. Recurrence index neither implies geneticity nor equals polynomial-coordinate degree."
-limit_zh = "典范基定理要求指定的稳定性条件，且特征不为 2、3；一般 Q5.13 尚未解决。特征三的研究不在原题范围内；递推指标既不推出遗传性，也不等同于坐标多项式次数。"
-lead = "RankFiveCanonical.original_gonshor_after_algebraicClosure"
+summary = "Restricted original Q5.13 canonical-basis and structural-obstruction results, now including the characteristic-zero dimension-seven fixed half-root cubic subcase with a stable square-zero four-space. Separate related plenary recurrence/index and polynomial-coordinate-degree studies address different questions."
+summary_zh = "原题 Q5.13 的受限典范基与结构障碍结果，新增特征零、七维、四维稳定平方零子空间与固定半根三次关系子情形；另外的相关全幂递推指标和坐标多项式次数研究针对不同问题。"
+limit = "The canonical basis theorem assumes the stated stability conditions and characteristic other than two or three; the new seven-dimensional result additionally needs characteristic zero, rank at most five, and the fixed cubic relation; the original unrestricted Q5.13 remains open. Characteristic-three studies lie outside the original characteristic assumption. Recurrence index neither implies geneticity nor equals polynomial-coordinate degree."
+limit_zh = "典范基定理要求指定的稳定性条件，且特征不为 2、3；新增七维结果还需特征零、秩至多五与固定三次关系；一般 Q5.13 尚未解决。特征三的研究不在原题范围内；递推指标既不推出遗传性，也不等同于坐标多项式次数。"
+lead = "RankFiveHalfRoot.original_half_root_cubic_seven"
 sources = ["2612.40145v1", "2612.40168v1"]
 
 [first-nonzero-half-code]

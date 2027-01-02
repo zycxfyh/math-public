@@ -1,0 +1,5 @@
+import RankFiveHalfRootOriginal
+-- False without nonzero spectral nodes: all positive moments may vanish.
+example : (∀ n : ℕ, (1:ℚ)*(0:ℚ)^(1+n)=0) → (1:ℚ)=0 := by
+  intro h
+  norm_num

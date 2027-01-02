@@ -1,0 +1,11 @@
+import RankFiveHalfRootOriginal
+open RankFiveHalfRoot
+-- False: the zero vector may not serve as the nonzero rank-one image.
+example : imageRank ((LinearMap.id : ℚ →ₗ[ℚ] ℚ).smulRight (0:ℚ))=1 := by
+  have hz : (LinearMap.id : ℚ →ₗ[ℚ] ℚ).smulRight (0:ℚ)=0 := by
+    apply LinearMap.ext
+    intro x
+    simp
+  have hzr : imageRank (0 : Module.End ℚ ℚ)=0 := by simp [imageRank]
+  rw [hz,hzr]
+  norm_num

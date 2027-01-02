@@ -20966,6 +20966,60 @@ status:
   - {"declaration":"Q810.singleton_no_toggle_endpoints","file":"q810-separation-query/Q810RecursiveAudit.lean","axioms":["propext","Quot.sound"],"sorry_count":0}
   - {"declaration":"Q810.singleton_no_original_competitor","file":"q810-separation-query/Q810RecursiveAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
   - {"declaration":"Q810.pair_bot_no_self_competitor","file":"q810-separation-query/Q810RecursiveAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.rank_le_two_cube_zero","file":"p036-rank5-squarezero/RankFiveHalfRootRank.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.square_range_line","file":"p036-rank5-squarezero/RankFiveHalfRootRank.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.common_kernel_R_square_ne_zero","file":"p036-rank5-squarezero/RankFiveHalfRootRank.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.distinct_moments_zero","file":"p036-rank5-squarezero/RankFiveHalfRootMoments.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.distinct_shifted_moments_zero","file":"p036-rank5-squarezero/RankFiveHalfRootMoments.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.rank_one_factor","file":"p036-rank5-squarezero/RankFiveHalfRootRZero.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.rank_one_trace_moment","file":"p036-rank5-squarezero/RankFiveHalfRootRZero.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.common_kernel_R_zero","file":"p036-rank5-squarezero/RankFiveHalfRootRZero.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.rank_one_pencil_moments","file":"p036-rank5-squarezero/RankFiveHalfRootRankOnePencil.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.rank_one_pencil_common_kernel","file":"p036-rank5-squarezero/RankFiveHalfRootRankOnePencil.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.common_kernel_R_zero_of_pencil","file":"p036-rank5-squarezero/RankFiveHalfRootRankOnePencil.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.dim_two_nilpotent_square_zero","file":"p036-rank5-squarezero/RankFiveHalfRootDimTwo.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.dim_two_ada_zero","file":"p036-rank5-squarezero/RankFiveHalfRootDimTwo.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.dim_two_common_kernel","file":"p036-rank5-squarezero/RankFiveHalfRootDimTwo.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.common_kernel_R_square_zero_rank_two","file":"p036-rank5-squarezero/RankFiveHalfRootRSquare.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.lift_flag_one_line","file":"p036-rank5-squarezero/RankFiveHalfRootFlag.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.basis_to_flag","file":"p036-rank5-squarezero/RankFiveHalfRootFlag.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.quotient_conditions","file":"p036-rank5-squarezero/RankFiveHalfRootQuotient.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.image_weightZero_dim_le_three","file":"p036-rank5-squarezero/RankFiveHalfRootQuotient.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.original_genetic_of_line_closed","file":"p036-rank5-squarezero/RankFiveHalfRootQuotient.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.original_genetic_of_line_after_algebraicClosure","file":"p036-rank5-squarezero/RankFiveHalfRootFieldLine.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.cubic_vector_coefficients_zero","file":"p036-rank5-squarezero/RankFiveHalfRootCoefficients.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.reduced_pencil_expand","file":"p036-rank5-squarezero/RankFiveHalfRootCoefficients.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.reduced_pencil_coefficients","file":"p036-rank5-squarezero/RankFiveHalfRootCoefficients.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.pencil_reduced","file":"p036-rank5-squarezero/RankFiveHalfRootCoefficients.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.rank_le_three_fourth_zero","file":"p036-rank5-squarezero/RankFiveHalfRootRankOneR.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.cube_zero_of_rank_le_two_fourth_zero","file":"p036-rank5-squarezero/RankFiveHalfRootRankOneR.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.nonzero_functional_kernel_dim","file":"p036-rank5-squarezero/RankFiveHalfRootRankOneR.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.common_kernel_R_rank_one","file":"p036-rank5-squarezero/RankFiveHalfRootRankOneR.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.common_kernel_of_nilpotent_reduced_pencil","file":"p036-rank5-squarezero/RankFiveHalfRootCommon.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.common_kernel_of_nilpotent_full_pencil","file":"p036-rank5-squarezero/RankFiveHalfRootCommon.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.fixed_cubic_from_differences","file":"p036-rank5-squarezero/RankFiveHalfRootCoordinates.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.half_root_cyclic_two","file":"p036-rank5-squarezero/RankFiveHalfRootCoordinates.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.shifted_delta_expansion","file":"p036-rank5-squarezero/RankFiveHalfRootCoordinates.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.full_pencil_from_half_relation","file":"p036-rank5-squarezero/RankFiveHalfRootCoordinates.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.actual_kernel_from_three_maps","file":"p036-rank5-squarezero/RankFiveHalfRootCoordinates.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.ambient_quotient_dim_two","file":"p036-rank5-squarezero/RankFiveHalfRootAmbient.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.ambient_half_root_pencil_and_transport","file":"p036-rank5-squarezero/RankFiveHalfRootAmbient.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.trace_dpow","file":"p036-rank5-squarezero/RankFiveHalfRootTracePolynomial.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.pderiv_totalDegree_le_pred","file":"p036-rank5-squarezero/RankFiveHalfRootTracePolynomial.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.universal_pencil_poly_eq","file":"p036-rank5-squarezero/RankFiveHalfRootTracePolynomial.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.pencil_trace_degree_le_three","file":"p036-rank5-squarezero/RankFiveHalfRootTracePolynomial.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.trace_product_diagonal","file":"p036-rank5-squarezero/RankFiveHalfRootSpectralTrace.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.trace_product_power","file":"p036-rank5-squarezero/RankFiveHalfRootSpectralTrace.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.spectral_trace_data","file":"p036-rank5-squarezero/RankFiveHalfRootSpectralTrace.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.evalBi_interpolate","file":"p036-rank5-squarezero/RankFiveHalfRootInterpolation.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.spectral_support_finite","file":"p036-rank5-squarezero/RankFiveHalfRootInterpolation.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.constant_trace_polynomials","file":"p036-rank5-squarezero/RankFiveHalfRootInterpolation.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.matrix_spectral_trace_data","file":"p036-rank5-squarezero/RankFiveHalfRootNilpotent.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.affine_pencil_nilpotent_closed","file":"p036-rank5-squarezero/RankFiveHalfRootNilpotent.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.affine_pencil_nilpotent_field","file":"p036-rank5-squarezero/RankFiveHalfRootNilpotent.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.homogeneous_pencil_fourth","file":"p036-rank5-squarezero/RankFiveHalfRootNilpotent.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.half_root_full_pencil_nilpotent","file":"p036-rank5-squarezero/RankFiveHalfRootNilpotent.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"RankFiveHalfRoot.original_half_root_cubic_seven","file":"p036-rank5-squarezero/RankFiveHalfRootOriginal.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

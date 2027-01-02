@@ -130,9 +130,9 @@ Manuscript · 17D92 · [All versions](p033-positive-quadratic/) · [Lean source]
 
 ### [Monogenic rank-five square-zero ideal subclass](p036-rank5-squarezero/README.md)
 
-Restricted original Q5.13 canonical-basis and structural-obstruction results. Separate related plenary recurrence/index and polynomial-coordinate-degree studies address different questions. The canonical basis theorem assumes the stated stability conditions and characteristic other than two or three; the original unrestricted Q5.13 remains open. Characteristic-three studies lie outside the original characteristic assumption. Recurrence index neither implies geneticity nor equals polynomial-coordinate degree.
+Restricted original Q5.13 canonical-basis and structural-obstruction results, now including the characteristic-zero dimension-seven fixed half-root cubic subcase with a stable square-zero four-space. Separate related plenary recurrence/index and polynomial-coordinate-degree studies address different questions. The canonical basis theorem assumes the stated stability conditions and characteristic other than two or three; the new seven-dimensional result additionally needs characteristic zero, rank at most five, and the fixed cubic relation; the original unrestricted Q5.13 remains open. Characteristic-three studies lie outside the original characteristic assumption. Recurrence index neither implies geneticity nor equals polynomial-coordinate degree.
 
-Manuscripts · 17D92 · [All versions](p036-rank5-squarezero/) · [Lean source](../lean/p036-rank5-squarezero/RankFiveCanonical.lean)
+Manuscripts · 17D92 · [All versions](p036-rank5-squarezero/) · [Lean source](../lean/p036-rank5-squarezero/RankFiveHalfRootOriginal.lean)
 
 ## Real functions and inequalities
 

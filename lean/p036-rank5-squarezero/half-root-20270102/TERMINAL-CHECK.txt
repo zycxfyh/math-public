@@ -1,0 +1,14 @@
+RankFiveHalfRoot.original_half_root_cubic_seven.{u_1, u_2} {K : Type u_1} {V : Type u_2} [Field K] [CharZero K]
+  [AddCommGroup V] [Module K V] [FiniteDimensional K V] (m : RankFiveAmbientRank.Mul K V) (ω : V →ₗ[K] K) (E : V)
+  (S : Submodule K ↥ω.ker) (h : RankFiveDimThreeOriginal.Conditions m ω E S) (hdV : Module.finrank K V = 7)
+  (hdS : Module.finrank K ↥S = 4) (hfixed : RankFiveAmbientRank.DifferencesFive m ω (-(3 / 2)) (3 / 4) (-(1 / 8))) :
+  let L := AlgebraicClosure K;
+  let X := Fin (Module.finrank K V) → L;
+  ∃ M η j,
+    Function.Injective ⇑j ∧
+      Submodule.span L (Set.range ⇑j) = ⊤ ∧
+        Module.finrank L X = Module.finrank K V ∧
+          (∀ (x y : V), j ((m x) y) = (M (j x)) (j y)) ∧
+            (∀ (x : V), η (j x) = (algebraMap K L) (ω x)) ∧
+              (∃ S', Module.finrank L ↥S' ≤ Module.finrank K ↥S ∧ RankFiveDimThreeOriginal.Conditions M η (j E) S') ∧
+                RankFiveCanonical.CanonicalBasis M η (j E)

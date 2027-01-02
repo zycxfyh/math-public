@@ -1,0 +1,4 @@
+import RankFiveHalfRootOriginal
+open RankFiveHalfRoot
+-- False: zero polynomial has a nonempty support.
+example : (0 : BiPoly ℚ).support.Nonempty := by simp

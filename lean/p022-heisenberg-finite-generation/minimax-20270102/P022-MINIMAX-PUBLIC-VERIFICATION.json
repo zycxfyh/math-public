@@ -1,0 +1,554 @@
+{
+  "status": "SCOPED_NATIVE_WINDOWS_PASS",
+  "scope": "Excludes H(Q) from elementary equivalence to ultraproducts of groups with explicit minimax center presentation. Every soluble minimax group supplies the data mathematically via subgroup inheritance and the original §2.4 structure of abelian minimax groups; no universal minimax Lean structure/equivalence is asserted. Not a full answer to Q6.1.",
+  "terminal": "P022.not_ultraproduct_minimax_center",
+  "prior_existing_receipt_sha256": "8183358e04ba07b264366e939eaaa7f6f416019b124a962789b2232a94d27103",
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib": "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+  },
+  "admission": {
+    "lean_version": "Lean (version 4.38.0-rc2, x86_64-w64-windows-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)",
+    "pin": {
+      "lean": "4.38.0-rc2",
+      "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+      "mathlib": "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+    },
+    "old_receipt_sha256": "8183358e04ba07b264366e939eaaa7f6f416019b124a962789b2232a94d27103",
+    "reused_old9": {
+      "P022HeisenbergCore": {
+        "source": "84b7a83f753a9dfd040a971ab1182cd01e84a6b7c4b57db34e12e09123ce704c",
+        "object": "a835d5f831e21e4ca46df6d151d40bdc7a213b3cf64f87f90650e9a3357ce181",
+        "bytes": 311888,
+        "actual_ticket": "8f7daaaa43154c1cb3d9cd4d6e3b9344"
+      },
+      "P022HeisenbergInterpret": {
+        "source": "e72978db2fb45b8dbecd08cea87d0e7c148a874ace0215e6bc25dcab796f2608",
+        "object": "e7c3d59c7111b4eef27829782a0baae93d19b90f764b1ea10176cb9e558ff00b",
+        "bytes": 329128,
+        "actual_ticket": "d935123a009d4cbd9700e3be389f45a5"
+      },
+      "P022SquareObstruction": {
+        "source": "e93c54689ed3abf8ff5f4219187260cc3b5434c43252333a20ef57cf645efa9b",
+        "object": "9c253b5b1db593831c4254b428ea59255bf6f0fdbf1896db5e4694a76308087a",
+        "bytes": 309552,
+        "actual_ticket": "41e34e34b6474628959fdbf709194af1"
+      },
+      "P022FGGroup": {
+        "source": "f18957e80d959c9ef8afb4c72e89167436b32ff4013e8fecdfeebd9764850b70",
+        "object": "f8fe64a22eff38942b6173f3eb3a0f4389fc5897b5107435016e652fa47d8e49",
+        "bytes": 247504,
+        "actual_ticket": "bd54b8291a484370834077cbaac1339b"
+      },
+      "P022SquareSentence": {
+        "source": "611cf049ddca2b980cef807f788aa5f916f3bcaf1ee209ab1ffd00810ae1b824",
+        "object": "16cbb1acea3f0dff46fe600a40e56311f4f2849910d68ffbeb6b1ea30245f176",
+        "bytes": 411200,
+        "actual_ticket": "571b6628cb1a45edad1518367d60d78a"
+      },
+      "P022FGSentences": {
+        "source": "46038218215da8954a06129239433c0e70ae65fd05fcce776f8d0169b060bc34",
+        "object": "25f9101f36402b5f74c232dad967f21a7aecd93c86aeb848f298dd72ce6351d0",
+        "bytes": 147832,
+        "actual_ticket": "f7624e34fe004b3cbb9f6711c55c4ad6"
+      },
+      "P022FGTerminal": {
+        "source": "38e8d3c71b3b7fadb16f656f86f91b99ce0088cc5b67e156af55de4f3f7bb364",
+        "object": "19a6ee7397e47d513e96d3afe436f24215e0036b42d3786b5bdad21b92e10121",
+        "bytes": 36832,
+        "actual_ticket": "6e96e9906825478eae5865aa36214431"
+      },
+      "P022Chernikov": {
+        "source": "c0cf1ae9c07a1091f4775480ec4a3ecacddec0bd7800b0d7200ba30ed85e3a60",
+        "object": "a9e7c7807c310e667375392fed0342b570454067fd86265378b3b2fbb03dfc1d",
+        "bytes": 194696,
+        "actual_ticket": "afd74b630c9d4c00b7c32483d3f40d02"
+      },
+      "P022ChernikovAudit": {
+        "source": "1df57063240cae8e723fad27388444d9baf1a17f1b66cff520d15200cb569583",
+        "object": "8ffc46e6a9b8989737fa21f58e44ba19ced2285bb36f24c9467dc3644dec6d4e",
+        "bytes": 52992,
+        "actual_ticket": "422f615230e14db5ad82ad6795e42df8"
+      }
+    },
+    "cache_roots": {
+      "Mathlib.Algebra.Group.IsCommutative": {
+        "sha256": "03ab2c6a8090e76aae192c157405f01e1590a400ff23aec9365a29f493e369f0",
+        "bytes": 58312
+      },
+      "Mathlib.Algebra.Group.Int.TypeTags": {
+        "sha256": "084f9c74cabec8353c1116983eaf243ef60ecb470cb75383ddb6c872cad44bf1",
+        "bytes": 11376
+      }
+    }
+  },
+  "frozen_manifest": {
+    "name": "STATIC-MANIFEST.json",
+    "bytes": 4048,
+    "sha256": "433de56721772b512cdc268c4e4d8dee73e8860621fdc32abb5d540e3c3b59e0"
+  },
+  "cache": {
+    "target": "Mathlib.Algebra.Group.Int.TypeTags",
+    "log": {
+      "name": "cache.native.log",
+      "bytes": 683,
+      "sha256": "41e2d1fadefc00df39d468b27a49c7b922673c1955b1cb24043d038d37e57b18"
+    },
+    "ticket": {
+      "state": "exited",
+      "id": "10f3703c62f3410ba90dd9bb9e32d09b",
+      "launched": true,
+      "reason": "",
+      "code": 0
+    }
+  },
+  "old_reused_count": 9,
+  "new_positive_count": 3,
+  "new": {
+    "P022MinimaxScalar": {
+      "frozen_source": {
+        "name": "P022MinimaxScalar.lean",
+        "bytes": 6319,
+        "sha256": "f03b0195cf87f2f72cb6d0394c98276f3bb130fd007e8ea43bf4f819d794810b"
+      },
+      "accepted_source": {
+        "name": "P022MinimaxScalar.lean",
+        "bytes": 6344,
+        "sha256": "b0b597c41a307eae72abdcd57473bdb4c62a865967416e77590d95cb8384c25a"
+      },
+      "object": {
+        "name": "P022MinimaxScalar.olean",
+        "bytes": 327456,
+        "sha256": "9b7e981e9897589af39cf7db5b5a337da71d63d03c2fc2f8e8b89c2cafbd5af6"
+      },
+      "diff": [
+        "--- frozen",
+        "+++ accepted",
+        "@@ -124,7 +124,7 @@",
+        "   letI : Finite (commutatorSet G) :=",
+        "     Finite.of_injective",
+        "       (fun x : commutatorSet G => (⟨x.val,hZ (by rw [commutator_eq_closure]; exact Subgroup.subset_closure x.property)⟩ : Subgroup.center G))",
+        "-      (fun _ _ h => Subtype.ext (congrArg Subtype.val h))",
+        "+      (fun _ _ h => Subtype.ext (congrArg (fun z : Subgroup.center G => z.val) h))",
+        "   letI := finite_square_domain a b",
+        "   exact finite_domain_no_witness a b",
+        " "
+      ],
+      "attempts": [
+        {
+          "ticket": {
+            "state": "exited",
+            "id": "ee998dbb7f184990a88bc7ddde9761fa",
+            "launched": true,
+            "reason": "",
+            "code": 1
+          },
+          "log": {
+            "name": "P022MinimaxScalar.attempt1.log",
+            "bytes": 3118,
+            "sha256": "57cfaaad9fabcf66a2da57ab833a603cfb7255efdb98fbf0e2570a89938b9589"
+          }
+        },
+        {
+          "ticket": {
+            "state": "exited",
+            "id": "10ebb71319784300b03fc94491785e31",
+            "launched": true,
+            "reason": "",
+            "code": 0
+          },
+          "log": {
+            "name": "P022MinimaxScalar.attempt2.log",
+            "bytes": 2875,
+            "sha256": "2491297acda49599ede7f4dbdf911771c2beeefa54724cf206c4067a170dd6ca"
+          }
+        }
+      ],
+      "semantic_change": "none; only proof body elaboration changes"
+    },
+    "P022MinimaxSentence": {
+      "frozen_source": {
+        "name": "P022MinimaxSentence.lean",
+        "bytes": 7158,
+        "sha256": "0e808184adf3473e22e2d9b283a9f07f9f98210431bf1a3e11c307792e196bb1"
+      },
+      "accepted_source": {
+        "name": "P022MinimaxSentence.lean",
+        "bytes": 7146,
+        "sha256": "93ca82cde6caa3e18768eb23c8bcbbf1ed711fe4fd1de5cdb5ebc72fd365eae7"
+      },
+      "object": {
+        "name": "P022MinimaxSentence.olean",
+        "bytes": 987200,
+        "sha256": "41d183da33989494204183d00922521a6fc1307500da5b3baee7c876cb9418b0"
+      },
+      "diff": [
+        "--- frozen",
+        "+++ accepted",
+        "@@ -53,7 +53,7 @@",
+        " theorem scalarSentence_realize (G : Type*) [Group G] :",
+        "     G ⊨ scalarSentence ↔ ∃ u v e : G, ScalarAxioms u v e := by",
+        "   simp [Sentence.Realize,Formula.Realize,scalarSentence,scalarF,ScalarAxioms,",
+        "-    and_imp,and_assoc,Fin.snoc_castSucc,Fin.snoc_last]",
+        "+    and_imp,and_assoc,Fin.snoc,Fin.castLT]",
+        " ",
+        " namespace Heisenberg",
+        " variable {K : Type*} [Field K]"
+      ],
+      "attempts": [
+        {
+          "ticket": {
+            "state": "exited",
+            "id": "2fa062bdbb1e4ef9af35695571665bf3",
+            "launched": true,
+            "reason": "",
+            "code": 1
+          },
+          "log": {
+            "name": "P022MinimaxSentence.attempt1.log",
+            "bytes": 30052,
+            "sha256": "aab1b64b046db3238694f11ebf5640035555a5efeb47068737fc0946604d6939"
+          }
+        },
+        {
+          "ticket": {
+            "state": "exited",
+            "id": "a9030a134dfd4847a008ac0294083848",
+            "launched": true,
+            "reason": "",
+            "code": 0
+          },
+          "log": {
+            "name": "P022MinimaxSentence.attempt2.log",
+            "bytes": 1306,
+            "sha256": "ae29897d1b5e75b2cba87ec6bab9a1dee984477ceda7c4e3d997f49937a5f24b"
+          }
+        }
+      ],
+      "semantic_change": "none; only proof body elaboration changes"
+    },
+    "P022MinimaxAudit": {
+      "frozen_source": {
+        "name": "P022MinimaxAudit.lean",
+        "bytes": 1159,
+        "sha256": "ba4734bc2bea6325be5abe02d2f10c659f4e790fa8e9a83496d8dffce25722c7"
+      },
+      "accepted_source": {
+        "name": "P022MinimaxAudit.lean",
+        "bytes": 1250,
+        "sha256": "666e79821dc95f3c3e06d8bde466b3ac585ea06a8ce9ca0ea7a1d3b7d5bcfae8"
+      },
+      "object": {
+        "name": "P022MinimaxAudit.olean",
+        "bytes": 26688,
+        "sha256": "8de8902e4c234dfd8230d17cedfac873e1e522c9c2dfdb442801ff270a8fa017"
+      },
+      "diff": [
+        "--- frozen",
+        "+++ accepted",
+        "@@ -15,8 +15,10 @@",
+        "     ¬ Nonempty (MinimaxAbelianPresentation (Subgroup.center (Heisenberg ℚ))) := by",
+        "   rintro ⟨D⟩",
+        "   letI : Infinite (Subgroup.center (Heisenberg ℚ)) := rational_center_infinite",
+        "-  exact not_finite _ (finite_center_of_scalar_minimax D Heisenberg.e1 Heisenberg.e2",
+        "-    (Heisenberg.central 1) Heisenberg.standard_scalar_axioms)",
+        "+  letI : Finite (Subgroup.center (Heisenberg ℚ)) :=",
+        "+    finite_center_of_scalar_minimax D Heisenberg.e1 Heisenberg.e2",
+        "+      (Heisenberg.central 1) Heisenberg.standard_scalar_axioms",
+        "+  exact not_finite (Subgroup.center (Heisenberg ℚ))",
+        " ",
+        " /-- A nontrivial finite scalar unit need not have infinite order. -/",
+        " theorem cyclic3_nontrivial_unit_order :"
+      ],
+      "attempts": [
+        {
+          "ticket": {
+            "state": "exited",
+            "id": "234fdf7226de4ad78481275e84d2b30b",
+            "launched": true,
+            "reason": "",
+            "code": 1
+          },
+          "log": {
+            "name": "P022MinimaxAudit.attempt1.log",
+            "bytes": 1986,
+            "sha256": "a848dde791059e3d8e307770159dee0a44ab7bb1b4acba0d77372309ca990a90"
+          }
+        },
+        {
+          "ticket": {
+            "state": "exited",
+            "id": "0ae91a2cd4824e87b84d28a9c3c48914",
+            "launched": true,
+            "reason": "",
+            "code": 1
+          },
+          "log": {
+            "name": "P022MinimaxAudit.attempt2.log",
+            "bytes": 2698,
+            "sha256": "bf3f0a29e4ed98474c8e330c60654b75f5d2c62f8b6256c7409669d917991e43"
+          }
+        },
+        {
+          "ticket": {
+            "state": "exited",
+            "id": "a297729218fc45f9bfe42a402bdca10d",
+            "launched": true,
+            "reason": "",
+            "code": 0
+          },
+          "log": {
+            "name": "P022MinimaxAudit.attempt3.log",
+            "bytes": 2086,
+            "sha256": "27fabc45cc2b89c845a199b1c561823bab8e31e1946ae8700c44c2ae2eb8897c"
+          }
+        }
+      ],
+      "semantic_change": "none; only proof body elaboration changes"
+    }
+  },
+  "audit": {
+    "count": 15,
+    "targets": [
+      {
+        "name": "P022.finite_minimax_of_scalar",
+        "defining_module": "P022MinimaxScalar",
+        "source": "P022MinimaxScalar.lean",
+        "line": 24,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "P022.finite_center_of_scalar_minimax",
+        "defining_module": "P022MinimaxScalar",
+        "source": "P022MinimaxScalar.lean",
+        "line": 83,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "P022.minimax_scalar_no_witness",
+        "defining_module": "P022MinimaxScalar",
+        "source": "P022MinimaxScalar.lean",
+        "line": 118,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "P022.centerF_realize",
+        "defining_module": "P022MinimaxSentence",
+        "source": "P022MinimaxSentence.lean",
+        "line": 10,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "P022.productF_realize",
+        "defining_module": "P022MinimaxSentence",
+        "source": "P022MinimaxSentence.lean",
+        "line": 30,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "P022.scalarSentence_realize",
+        "defining_module": "P022MinimaxSentence",
+        "source": "P022MinimaxSentence.lean",
+        "line": 53,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "P022.Heisenberg.central_mem_center",
+        "defining_module": "P022MinimaxSentence",
+        "source": "P022MinimaxSentence.lean",
+        "line": 61,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "P022.Heisenberg.center_mem_central",
+        "defining_module": "P022MinimaxSentence",
+        "source": "P022MinimaxSentence.lean",
+        "line": 68,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "P022.Heisenberg.std_product",
+        "defining_module": "P022MinimaxSentence",
+        "source": "P022MinimaxSentence.lean",
+        "line": 77,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "P022.Heisenberg.standard_scalar_axioms",
+        "defining_module": "P022MinimaxSentence",
+        "source": "P022MinimaxSentence.lean",
+        "line": 83,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "P022.rational_scalarSentence",
+        "defining_module": "P022MinimaxSentence",
+        "source": "P022MinimaxSentence.lean",
+        "line": 123,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "P022.not_ultraproduct_minimax_center",
+        "defining_module": "P022MinimaxSentence",
+        "source": "P022MinimaxSentence.lean",
+        "line": 127,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "P022.rational_center_infinite",
+        "defining_module": "P022MinimaxAudit",
+        "source": "P022MinimaxAudit.lean",
+        "line": 8,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "P022.rational_center_no_minimax_presentation",
+        "defining_module": "P022MinimaxAudit",
+        "source": "P022MinimaxAudit.lean",
+        "line": 14,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "P022.cyclic3_nontrivial_unit_order",
+        "defining_module": "P022MinimaxAudit",
+        "source": "P022MinimaxAudit.lean",
+        "line": 24,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ],
+    "existence": {
+      "ticket": {
+        "state": "exited",
+        "id": "9ec904e8db6040619946330306233bdc",
+        "launched": true,
+        "reason": "",
+        "code": 0
+      },
+      "log": {
+        "name": "targets-check.native.log",
+        "bytes": 4014,
+        "sha256": "8f0b2078e109c9ed6feecb380c9bd82cbf32e846b983923f503b169add629b81"
+      },
+      "source": {
+        "name": "TargetsCheck.lean",
+        "bytes": 612,
+        "sha256": "0692a0e17bdb0c86f8592a881bae18284e6b8435803c6b6e452896d1f876f3cf"
+      }
+    },
+    "collector": {
+      "ticket": {
+        "state": "exited",
+        "id": "79f4bf20ea7f4d359b66477a287374c4",
+        "launched": true,
+        "reason": "",
+        "code": 0
+      },
+      "log": {
+        "name": "targets-collector.native.log",
+        "bytes": 1504,
+        "sha256": "1224eac8e7bc3506b1ce3cd2be928d21d5253513f2ba89256d2c3342c62f7d81"
+      },
+      "request": {
+        "name": "targets.request.json",
+        "bytes": 1388,
+        "sha256": "82afdc93c46c434221e9c26c9634788adbd2a442d947c60dba0eb6bb350dabbc"
+      },
+      "response": {
+        "name": "targets.response.json",
+        "bytes": 662,
+        "sha256": "f175e58cdc3f7112593e419fd7f3478fe7ec3bf80ca156c7e951bf9bc720d992"
+      },
+      "stderr": {
+        "name": "targets.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "negative": {
+    "source": {
+      "name": "P022MinimaxWrong.lean",
+      "bytes": 181,
+      "sha256": "07a04b02881d7a58c9e66abcbf8bc900ad981466cf12e97c67604a6ebd12b03e"
+    },
+    "ticket": {
+      "state": "exited",
+      "id": "4cbe3abe167c4da09ae5b011ec4bf01e",
+      "launched": true,
+      "reason": "",
+      "code": 1
+    },
+    "log": {
+      "name": "P022MinimaxWrong.native.log",
+      "bytes": 1405,
+      "sha256": "3bfacfc2321b25aff8d114129949c921025bfbcf5432761253d5e511a1aad45d"
+    },
+    "actual_math_error": "Tactic `decide` proved the proposition Multiplicative.ofAdd (1 : ZMod 3) ^ 3 ≠ 1 is false",
+    "no_object": true,
+    "line": 4,
+    "column": 58
+  },
+  "private_receipt_sha256": "ea484f86b1e5a234896d542d31a4cbb8d035652e13e8fb85a5ce4cfcd2559105",
+  "source_package_scope": "Three newly accepted sources, the native negative and target check as text-only controls, and sanitized exact receipt. Prior nine accepted sources are referenced by digests, not duplicated. No Windows binaries or raw logs included."
+}

@@ -1,0 +1,14 @@
+# Already qualified, exact objects reused; no old compilation:
+P022HeisenbergCore
+P022HeisenbergInterpret
+P022SquareObstruction
+P022FGGroup
+P022SquareSentence
+P022FGSentences
+P022FGTerminal
+P022Chernikov
+P022ChernikovAudit
+# Newly compiled:
+P022MinimaxScalar
+P022MinimaxSentence
+P022MinimaxAudit

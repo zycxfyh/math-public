@@ -1,0 +1,4 @@
+import P022MinimaxAudit
+
+-- Genuinely false: a finite scalar unit of order three has nonzero third power.
+example : (Multiplicative.ofAdd (1 : ZMod 3))^3 ≠ 1 := by decide +kernel

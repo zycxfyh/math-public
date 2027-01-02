@@ -20693,6 +20693,21 @@ status:
   - {"declaration":"P022.cyclic3_presentation_no_witness","file":"p022-heisenberg-finite-generation/P022ChernikovAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
   - {"declaration":"P022.cyclic3_top_not_radicable","file":"p022-heisenberg-finite-generation/P022ChernikovAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
   - {"declaration":"P022.literal_periodic_fresh","file":"p022-heisenberg-finite-generation/P022ChernikovAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.finite_minimax_of_scalar","file":"p022-heisenberg-finite-generation/P022MinimaxScalar.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.finite_center_of_scalar_minimax","file":"p022-heisenberg-finite-generation/P022MinimaxScalar.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.minimax_scalar_no_witness","file":"p022-heisenberg-finite-generation/P022MinimaxScalar.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.centerF_realize","file":"p022-heisenberg-finite-generation/P022MinimaxSentence.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.productF_realize","file":"p022-heisenberg-finite-generation/P022MinimaxSentence.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.scalarSentence_realize","file":"p022-heisenberg-finite-generation/P022MinimaxSentence.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.Heisenberg.central_mem_center","file":"p022-heisenberg-finite-generation/P022MinimaxSentence.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.Heisenberg.center_mem_central","file":"p022-heisenberg-finite-generation/P022MinimaxSentence.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.Heisenberg.std_product","file":"p022-heisenberg-finite-generation/P022MinimaxSentence.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.Heisenberg.standard_scalar_axioms","file":"p022-heisenberg-finite-generation/P022MinimaxSentence.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.rational_scalarSentence","file":"p022-heisenberg-finite-generation/P022MinimaxSentence.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.not_ultraproduct_minimax_center","file":"p022-heisenberg-finite-generation/P022MinimaxSentence.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.rational_center_infinite","file":"p022-heisenberg-finite-generation/P022MinimaxAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.rational_center_no_minimax_presentation","file":"p022-heisenberg-finite-generation/P022MinimaxAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"P022.cyclic3_nontrivial_unit_order","file":"p022-heisenberg-finite-generation/P022MinimaxAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

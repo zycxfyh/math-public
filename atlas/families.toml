@@ -44,8 +44,8 @@ sources = ["2612.41321v1", "2025.114689", "2612.37290v1"]
 zh = "五个与六个符号上的 Ulam 反码"
 summary = "Independent finite Lean certification at diameter two outside both lifted-ball types: maxima 18 on five symbols and 24 on six, each with four extremal symbol-relabeling orbits."
 summary_zh = "独立 Lean 验证直径二且排除两种提升球的有限情形：5、6 个符号上的最大规模分别为 18、24，各有四个极值重标轨道。"
-limit = "Jung's earlier computation (DOI 10.5281/zenodo.25737799) reports outside-cylinder 18 at n=5 and the (n−1)²+1 bound for n≥6; Sun, Zhao and Ge give a prior 18-member witness. Our result excludes both lifted-ball types. No general n,d, unrestricted 20/30, or priority claim."
-limit_zh = "Jung 的先前计算（DOI 10.5281/zenodo.25737799）报告排除柱体时 n=5 的界为 18，n≥6 的界为 (n−1)²+1；Sun、Zhao、Ge 已给出 18 元见证。本结果排除两种提升球。未声称一般 n,d、不受限的 20/30 结果或首创。"
+limit = "Jung's earlier computation (DOI 10.5281/zenodo.25737799) reports outside-cylinder 18 at n=5 and the (n−1)²+1 bound for n≥6; Sun, Zhao and Ge give a prior 18-member witness. Our result excludes both lifted-ball types. This does not resolve general n,d or the unrestricted 20/30 cases."
+limit_zh = "Jung 的先前计算（DOI 10.5281/zenodo.25737799）报告排除柱体时 n=5 的界为 18，n≥6 的界为 (n−1)²+1；Sun、Zhao、Ge 已给出 18 元见证。本结果排除两种提升球。未声称一般 n,d、不受限的 20/30 结果。"
 lead = "UlamSix.original_nonlifted_maximum"
 sources = ["2612.40620v1", "2403.02276"]
 
@@ -71,7 +71,7 @@ sources = ["2612.40225v1"]
 zh = "膨胀二分三正则图的连通边分割"
 summary = "For the specified two-terminal inflation of an arbitrary finite simple cubic skeleton, connected six-edge partitionability is equivalent to bipartiteness, for any endpoint ordering. Both directions are formally checked. A separate refinement gives general counterexamples with 153s edges for every s ≥ 537."
 summary_zh = "任意有限三正则简单骨架的指定二端膨胀，对任何端点定向都存在六边连通分割当且仅当骨架为二分图；两个方向均已形式化。另有对每个 s ≥ 537 构造 153s 条边的一般反例阈值改进。"
-limit = "The prior necessity on the original 2-edge-connected class is Lemma 6.2. The inflation has two-edge cuts; the iff is not the general three-edge-connected conjecture. The separate threshold 537 is sufficient, not optimality or the first refutation."
+limit = "The prior necessity on the original 2-edge-connected class is Lemma 6.2. The inflation has two-edge cuts; the iff is not the general three-edge-connected conjecture. The separate threshold 537 is sufficient, not an established optimum."
 limit_zh = "原文二边连通类的必要性见引理 6.2。该膨胀存在二边割；等价刻画并非一般三边连通猜想。独立的阈值 537 是充分界，不主张最优或首个反例。"
 lead = "ConnectedSix.raw_cubic_partition_iff"
 roots = ["p070-connected-six", "p070-inflation-iff-438"]
@@ -91,8 +91,8 @@ lab = "shores"
 zh = "非抵消交猜想的高度分界"
 summary = "The dated 28 December 2026 version gives left-linear existence at height at most three. Wilhelm v3 (31 December 2026, Theorem 36) proves the stronger exact Möbius-occurrence statement; the height-four counterexample was previously known."
 summary_zh = "2026 年 12 月 28 日标记版本给出高度至多 3 时左线性存在性。Wilhelm 12 月 31 日发布的 v3 定理 36 给出更强的 Möbius 精确出现次数结论；高度 4 反例先前已知。"
-limit = "Height counts strict edges. The positive proof is an earlier dated independent concurrent formalization without the exact-occurrence strengthening. Height four independently formalizes a known refutation; no exclusive priority claim."
-limit_zh = "高度按严格序边数计算。较早标记日期的正向证明为独立同期形式化，不含精确出现次数加强；高度 4 独立形式化已有反例，不主张独占优先权。"
+limit = "Height counts strict edges. The positive proof is an earlier dated independent concurrent formalization without the exact-occurrence strengthening. Height four independently formalizes a known refutation."
+limit_zh = "高度按严格序边数计算。较早标记日期的正向证明为独立同期形式化，不含精确出现次数加强；高度 4 独立形式化已有反例。"
 lead = "NCIHeight3.Poset.height3AmbientFamily"
 sources = ["2401.16210v1", "2608.19414v1", "2608.27416v2"]
 roots = ["nci-height3", "nci-height4"]
@@ -213,10 +213,10 @@ sources = ["2612.05663v1", "math/0602630"]
 zh = "无整数情形下按字面定义的 P-free 博弈比较"
 summary = "Under the literal hereditary hypotheses the only eligible tester is zero, so comparison reduces to the two outcome predicates."
 summary_zh = "按给定的字面遗传条件，唯一可用的测试博弈是零，比较可归结为两个胜负谓词。"
-limit = "Lean checks the generic ordinary-form theorem. The manuscript’s application to the original library has no compiled API bridge."
-limit_zh = "Lean 检查的是一般规范形式定理。论文对原库的应用尚无经编译的接口衔接。"
+limit = "Davies–Miller–Milley (2025), arXiv:2506.05257v1 §5, already identify zero as the only strict P-free dicot and the trivial P-free subgroup criterion when 1 is absent. Lean independently formalizes the explicit generic ordinary-form predicates and comparison reduction. The manuscript’s application to the original library has no compiled API bridge."
+limit_zh = "Davies、Miller、Milley（2025，arXiv:2506.05257v1 §5）已指出零是唯一严格 P-free 二分博弈，并说明不含 1 的宇宙对应平凡 P-free 子群。本工作独立形式化明确的一般博弈形式谓词及比较归约；对原库的应用尚无经编译的接口衔接。"
 lead = "PFreeSemantic.literal_pfree_iff_zero"
-sources = ["2612.41240v1"]
+sources = ["2612.41240v1", "2506.05257v1"]
 
 [p111-forbidden-sum-matching]
 zh = "二阶挠元条件下禁和匹配的接近性"
@@ -286,8 +286,8 @@ sources = ["2612.40224v1"]
 zh = "有理 Heisenberg 群的有限、有限生成、Chernikov 群及 minimax 中心超积障碍"
 summary = "Specific progress on Q6.1: H(Q) is not elementarily equivalent to ultraproducts of finite groups, finitely generated groups, arbitrary mixtures of finitely generated and periodic-radicable-finite-quotient factors (including Chernikov groups), or factors with an explicit minimax-center presentation."
 summary_zh = "问题 6.1 的具体推进：有理 Heisenberg 群与有限群、有限生成群、任意混合有限生成群和周期可开方有限商群（含所有 Chernikov 群），以及具有显式 minimax 中心呈示的群的超积均不初等等价。"
-limit = "Every Chernikov group and soluble minimax group supplies the respective native structural data by the cited external structure results (for minimax, subgroup inheritance and original §2.4); no Lean equivalence with a general named class is asserted. The finite scalar-operation, class-two and witness sentences transfer by Łoś in the minimax proof. These results exclude the polycyclic, Chernikov and soluble minimax branches for H(Q), not all H(K), arbitrary mixtures of all three presentations, a classification of all soluble groups, a full Q6.1 solution or priority. The earlier sources and evidence are unchanged. Prior structural definitions, Malcev and Alvir et al. are credited."
-limit_zh = "Chernikov 群及可解 minimax 群分别由所引外部结构定理满足对应原生呈示（minimax 用子群继承及原文 §2.4），未将一般命名群类与呈示的蕴涵或等价在 Lean 内形式化。minimax 证明通过 Łoś 转移有限标量操作、二阶幂零及见证语句。仅排除有理 Heisenberg 群的多循环、Chernikov 和可解 minimax 因子分支，不是一般 H(K)、三种呈示的任意混合、全部可解群分类、问题 6.1 全解或首创声明。历史源码与证据不变，先前结构定义及 Malcev、Alvir 等解释均归因。"
+limit = "Every Chernikov group and soluble minimax group supplies the respective native structural data by the cited external structure results (for minimax, subgroup inheritance and original §2.4); no Lean equivalence with a general named class is asserted. The finite scalar-operation, class-two and witness sentences transfer by Łoś in the minimax proof. These results exclude the polycyclic, Chernikov and soluble minimax branches for H(Q), not all H(K), arbitrary mixtures of all three presentations, a classification of all soluble groups, a full Q6.1 solution. The earlier sources and evidence are unchanged. Prior structural definitions, Malcev and Alvir et al. are credited."
+limit_zh = "Chernikov 群及可解 minimax 群分别由所引外部结构定理满足对应原生呈示（minimax 用子群继承及原文 §2.4），未将一般命名群类与呈示的蕴涵或等价在 Lean 内形式化。minimax 证明通过 Łoś 转移有限标量操作、二阶幂零及见证语句。仅排除有理 Heisenberg 群的多循环、Chernikov 和可解 minimax 因子分支，不是一般 H(K)、三种呈示的任意混合、全部可解群分类、问题 6.1 全解。历史源码与证据不变，先前结构定义及 Malcev、Alvir 等解释均归因。"
 lead = "P022.not_ultraproduct_minimax_center"
 roots = ["p022-heisenberg-finite-ultraproduct", "p022-heisenberg-finite-generation"]
 sources = ["2612.41135v1", "2006.11805v2", "s12215-026-01402-0"]
@@ -342,7 +342,7 @@ sources = ["Math.Schur.S6/agent.txt", "schur-6-lower-545.yml"]
 zh = "Petersen 图不由邻接谱识别"
 summary = "Explicit simple 11-vertex integer-cospectral host pair, induced canonical Petersen in A but none in B."
 summary_zh = "Petersen 图不由邻接谱识别；详见精确证明范围。"
-limit = "Complete concrete IAR Petersen case; no general Barranca characterization, minimum, priority or IAR submission."
+limit = "Complete concrete IAR Petersen case; no general Barranca characterization, minimum or IAR submission."
 limit_zh = "仅限原生已验证范围，不扩大为未证明的全题结论。"
 lead = "IARPetersen.petersen_not_RS"
 sources = ["https://iar.center/p/Math.OpenConj.BarrancaRS.Petersen/agent.txt"]
@@ -387,7 +387,7 @@ sources = ["https://arxiv.org/abs/2612.38361v1"]
 zh = "测地图团分离推论"
 summary = "Native geodetic graphs: two separated multi-attached exterior regions impossible; preconnected single-vertex complements imply preconnected clique complements, connected if nonempty."
 summary_zh = "测地图团分离推论；详见精确证明范围。"
-limit = "Classical related separator implication, not general Ore characterization, named 2-connectivity equivalence or priority claim."
+limit = "Classical related separator implication, not a general Ore characterization or a 2-connectivity equivalence."
 limit_zh = "仅限原生已验证范围，不扩大为未证明的全题结论。"
 lead = "GeodeticClique.no_clique_separator_of_delete_vertex_preconnected"
 sources = ["https://problems.talksofrecord.com/problem/characterization-of-geodetic-graphs/"]
@@ -396,7 +396,7 @@ sources = ["https://problems.talksofrecord.com/problem/characterization-of-geode
 zh = "任意颜色单色可达性与彩虹环反例"
 summary = "Explicit six-vertex four-colour tournament with no rainbow directed cycle of any length and no monochromatic source; extends to every order n at least six."
 summary_zh = "任意颜色单色可达性与彩虹环反例：精确证明范围。"
-limit = "Refutes the second arbitrary-colour question, not the three-colour Sands–Sauer–Woodrow conjecture; no priority, minimality or upstream acceptance."
+limit = "Refutes the second arbitrary-colour question, not the three-colour Sands–Sauer–Woodrow conjecture; no minimality or upstream acceptance."
 limit_zh = "仅在所述条件与证明范围内成立；不宣称原题全部解决。"
 lead = "FCDeVos.refute_original_question"
 sources = ["https://www.openproblemgarden.org/op/monochromatic_reachability_vs_rainbow_triangles"]
@@ -405,8 +405,8 @@ sources = ["https://www.openproblemgarden.org/op/monochromatic_reachability_vs_r
 zh = "Sands–Sauer–Woodrow 三色竞赛图的短严格环与七点词"
 summary = "No strict asymmetric reachability three- or four-cycle with any colours; a strict five-cycle requires five distinct forward step-two diagonal colours, attained by a five-colour witness; no strict six-cycle with at most three colours in arbitrary ambient tournaments. Every nonempty finite tournament on at most six vertices with three colours and no rainbow directed triangle has a monochromatic source."
 summary_zh = "任意颜色时不存在严格非对称可达三、四环；严格五环须有五种不同的正向跨二步对角边颜色，且有实际五色见证；至多三色时，任意环境竞赛图中不存在严格六环。非空至多六点的三色无彩虹有向三角形竞赛图必有单色源。"
-limit = "For the complete seven-vertex tournament only the exact labelled cycle words 0000011 and 0000121 are refuted. The normalization interface remains conditional; no concrete coverage, full seven-cycle exclusion or general SSW conjecture. The prior asymmetric-closure three-cycle observation is credited; historical ABI migration is not new mathematics, no priority claim. This is the first question, distinct from DeVos's second arbitrary-colour question."
-limit_zh = "七点竞赛图仅实际排除两个精确标号环颜色词 0000011 与 0000121；归一化接口仍有条件，未完成具体覆盖、全部七环排除或一般 SSW 猜想。先行非对称闭包三环观察已归因，历史 ABI 迁移不计新数学，不主张首创。此为三色首问，区别于 DeVos 任意颜色第二问。"
+limit = "For the complete seven-vertex tournament only the exact labelled cycle words 0000011 and 0000121 are refuted. The normalization interface remains conditional; no concrete coverage, full seven-cycle exclusion or general SSW conjecture. The prior asymmetric-closure three-cycle observation is credited; historical ABI migration is not new mathematics. This is the first question, distinct from DeVos's second arbitrary-colour question."
+limit_zh = "七点竞赛图仅实际排除两个精确标号环颜色词 0000011 与 0000121；归一化接口仍有条件，未完成具体覆盖、全部七环排除或一般 SSW 猜想。先行非对称闭包三环观察已归因，历史 ABI 迁移不计新数学。此为三色首问，区别于 DeVos 任意颜色第二问。"
 lead = "FCSSWSeven.small_tournament_source"
 sources = ["SandsSauerWoodrow.lean", "NucTrayMono.pdf"]
 
@@ -414,8 +414,8 @@ sources = ["SandsSauerWoodrow.lean", "NucTrayMono.pdf"]
 zh = "递归 join/union 图的分离查询距离单边最近邻"
 summary = "For finite labelled graphs admitting a supplied recursive split certificate with subsingleton leaves and nonempty complete-join or no-cross-union shores, and at least two labels, a nearest distinct graph among all distinct comparison graphs is attained by one unordered edge toggle. Actual native separation-query metric, restriction, internal join, cross-deletion geometry/count and union metric transport."
 summary_zh = "对于至少两点、具有所给有限递归分解证书的标号图（叶为空或单点、内部为两个非空岸的完全 join 或无跨边 union），在所有不同比较图中存在仅翻转一条无向边的最近邻。使用实际分离查询距离，并给出限制、内部 join、跨边删除精确几何与计数、union 距离传输。"
-limit = "Scoped positive result for Harviainen–Parviainen–Sharma Conjecture 1. Prior chain Theorem 2, classical decomposition, and the 5 October 2026 endpoint criterion, complete-multipartite overlap and reported n=2–7 checks credited (not independently reproduced). No all-minimizer characterization, general cograph/P4-free equivalence, full Conjecture 1, Bayesian DAG Conjecture 2 or exact numerical nearest-distance recurrence; no first-priority claim."
-limit_zh = "原文猜想1的有条件正面结果；已归因原文链式图定理2、经典余可约图分解及 2026 年 10 月 5 日研究包的端点证书、完全多部图重叠与所报告的 2–7 点计算（本工作未独立复现）。不证明所有极小者均单边、不证明一般 cograph/P4-free 等价、完整猜想1、贝叶斯 DAG 猜想2或精确最近距离数值递推，不主张首创。"
+limit = "Scoped positive result for Harviainen–Parviainen–Sharma Conjecture 1. Prior chain Theorem 2, classical decomposition, and the 5 October 2026 endpoint criterion, complete-multipartite overlap and reported n=2–7 checks credited (not independently reproduced). No all-minimizer characterization, general cograph/P4-free equivalence, full Conjecture 1, Bayesian DAG Conjecture 2 or exact numerical nearest-distance recurrence."
+limit_zh = "原文猜想1的有条件正面结果；已归因原文链式图定理2、经典余可约图分解及 2026 年 10 月 5 日研究包的端点证书、完全多部图重叠与所报告的 2–7 点计算（本工作未独立复现）。不证明所有极小者均单边、不证明一般 cograph/P4-free 等价、完整猜想1、贝叶斯 DAG 猜想2或精确最近距离数值递推。"
 lead = "Q810.original_closest_on_recursive_family"
 sources = ["2603.09563v1", "90013-5", "bks_research_results.md"]
 
@@ -432,7 +432,7 @@ sources = ["https://problems.talksofrecord.com/problem/complexity-of-minimum-wid
 zh = "复数乘积均值不等式最佳常数与等号"
 summary = "Best constant 1/2 for every positive finite length uniformly on the complex unit disk, least constant also individually for every n at least two; n=1 all real constants, n=2 exact identity, n at least three equality only for constant tuples."
 summary_zh = "复数乘积均值不等式最佳常数与等号：精确证明范围。"
-limit = "Original existence already solved; prior local quadratic observation credited. No first-discovery claim or unproved cosine characterization."
+limit = "Original existence already solved; prior local quadratic observation credited. No unproved cosine characterization."
 limit_zh = "仅在所述条件与证明范围内成立；不宣称原题全部解决。"
 lead = "OPGComplexProduct.exact_sharp_constant"
 sources = ["https://openproblemgarden.org/op/inequality_of_complex_numbers"]
@@ -442,7 +442,7 @@ note = true
 zh = "十三态循环单点幂等自动机精确重置阈值"
 summary = "For ZMod13 with a(q)=q+1 and b changing only 0 to d, nonzero d has shortest reset word length 12+11(13-d.val); d=0 is nonsynchronizing."
 summary_zh = "十三态循环单点幂等自动机精确重置阈值：精确证明范围。"
-limit = "Specific family only; general binary 13-state conjecture remains open and no IAR submission or priority."
+limit = "Specific family only; general binary 13-state conjecture remains open and no IAR submission."
 limit_zh = "仅在所述条件与证明范围内成立；不宣称原题全部解决。"
 lead = "IARCerny13Simple.exact_reset_threshold"
 sources = ["https://iar.center/p/Community.Formal.ErnConjectureFor13"]
@@ -460,7 +460,7 @@ sources = ["https://iar.center/p/Math.Ramsey.3_3_3_3/agent.txt"]
 zh = "长度二前后缀回避族精确有限剖面"
 summary = "For every finite alphabet size q, length-two avoiding families with sizes a,b exist exactly when an integer x satisfies the stated finite inequalities, including the full-word overlap."
 summary_zh = "长度二前后缀回避族精确有限剖面：精确证明范围。"
-limit = "Exact finite length-two profile only; general original solved by Zakharov, no first-discovery or general-length claim."
+limit = "Exact finite length-two profile only; general original solved by Zakharov, no general-length claim."
 limit_zh = "仅在所述条件与证明范围内成立；不宣称原题全部解决。"
 lead = "FCSuffixPrefixTwo.exact_pair_profile"
 sources = ["https://mathoverflow.net/questions/508648/maximal-sets-of-strings-with-no-prefix-suffix-overlap"]
@@ -478,7 +478,7 @@ sources = ["https://openrsi.foundation/openrsi-physics/commons/p/PC-000691/"]
 zh = "竞赛图局部反向与有向简单环"
 summary = "Under the stated out-/in-neighbourhood inclusion conditions, reversing the given arc in a finite tournament does not increase the total number of directed simple cycles over all lengths, and strictly decreases that total when the specified directed triangle exists."
 summary_zh = "给定满足邻域包含条件的弧，反向后所有长度的有向简单环总数不增加；指定有向三角环存在时，总数严格减少。"
-limit = "Local transfer only, no existence of such an arc or full Adam tournament conjecture. Prior directed-graph counterexamples credited; no priority."
+limit = "Local transfer only, no existence of such an arc or full Adam tournament conjecture. Prior directed-graph counterexamples credited."
 limit_zh = "仅限局部条件，不断言一般 Adam 猜想或合适弧存在。"
 lead = "FCAdamLocal.local_cycle_nonincrease"
 sources = ["https://raw.githubusercontent.com/google-deepmind/formal-conjectures/b6fe7d859c0423d83266ac31f855021101e0bb55/FormalConjectures/Other/AdamConjecture.lean"]
@@ -487,7 +487,7 @@ sources = ["https://raw.githubusercontent.com/google-deepmind/formal-conjectures
 zh = "完全多部图连通、删路与韧度"
 summary = "Two original questions share one dependency development: complete multipartite graphs have exact k+3 threshold for the stated induced-path removal property (k≥2); for a dominating edge, deletion preserves t-toughness exactly under the stated separator condition, specialized to the precise complete multipartite threshold."
 summary_zh = "完全多部图的指定删路性质阈值为 k+3（k≥2）；支配边删除的韧度判据及完全多部图的精确特化。"
-limit = "Lovász threshold only complete multipartite graphs, not arbitrary graphs. MO210811/Kriesell general conjecture not solved; original t-toughness remains prerequisite. No priority or independent first-discovery claim."
+limit = "Lovász threshold only complete multipartite graphs, not arbitrary graphs. MO210811/Kriesell general conjecture not solved; original t-toughness remains prerequisite."
 limit_zh = "分别限定完全多部图删路和带原韧度假设的支配边删除；不解决一般猜想。"
 lead = "FCLovaszMultipartite.multipartite_threshold_isLeast"
 sources = ["https://raw.githubusercontent.com/google-deepmind/formal-conjectures/b6fe7d859c0423d83266ac31f855021101e0bb55/FormalConjectures/Other/LovaszPathRemoval.lean", "https://raw.githubusercontent.com/google-deepmind/formal-conjectures/b6fe7d859c0423d83266ac31f855021101e0bb55/FormalConjectures/Mathoverflow/210811.lean"]
@@ -505,7 +505,7 @@ sources = ["https://raw.githubusercontent.com/google-deepmind/formal-conjectures
 zh = "Sullivan 有界缺失邻居反馈弧界"
 summary = "For m >= 6, OriginalFree finite digraphs with at most m-1 non-neighbours per vertex satisfy the original Sullivan directed-deletion feedback inequality, with the exact gamma count and coefficient. Earlier local, strongly connected and middle-cut scopes are retained."
 summary_zh = "有限有向图 m≥6，每点非邻居不超过 m−1 的子类满足原有向删边反馈界，并保留先前局部与强连通范围。"
-limit = "Conditional capped subclass only, not unrestricted Sullivan or priority."
+limit = "Conditional capped subclass only, not unrestricted Sullivan."
 limit_zh = "仅限上述缺失邻居上界；未证明无限制 Sullivan 猜想。"
 lead = "FCSullivanGraph.original_sullivan_capped_variant"
 sources = ["https://raw.githubusercontent.com/google-deepmind/formal-conjectures/b6fe7d859c0423d83266ac31f855021101e0bb55/FormalConjectures/Other/ChudnovskySeymourSullivan.lean"]
@@ -523,7 +523,7 @@ sources = ["https://problems.talksofrecord.com/problem/dangerous-reference-graph
 zh = "有限四着色的有符号 Kempe 连通恒等式"
 summary = "For arbitrary finite symmetric relation and all proper Bool×Bool color maps, exact 4 times same-colour count minus total equals 3 times the difference of connected equal/connected opposite counts. One-edge signed versus unsigned witness."
 summary_zh = "对任意有限对称关系的四着色，精确给出同色计数与有符号 Kempe 连通计数的恒等式。"
-limit = "Actual finite count even when sample empty, not infinite-volume, torus, exponent, score or priority. Normalization only when sample nonempty."
+limit = "Actual finite count even when sample empty, not infinite-volume, torus, exponent or score. Normalization only when sample nonempty."
 limit_zh = "仅有限计数，不断言热力学极限、临界指数或平台接受。"
 lead = "PC1540.finite_count_identity"
 sources = ["https://openrsi.foundation/openrsi-physics/commons/p/PC-001540/"]
@@ -577,16 +577,16 @@ sources = ["https://problems.talksofrecord.com/problem/representability-of-direc
 zh = "六条最长路径空交的参数图族"
 summary = "For each nonnegative integer t, a connected native SimpleGraph with 192+3t vertices and 200+3t edges has longest paths of length 138+2t, and minimum empty-intersection obstruction size six."
 summary_zh = "每个非负整数 t 对应一个原生连通简单图，顶点数192+3t、边数200+3t、最长路径长度138+2t，最小空交见证数始终为六。"
-limit = "Kernel verification of an independently reweighted Agarsky construction, extending its three pendant tips. Prior k=6 refutation, earlier 192-vertex case, prior infinite subdivision family and related fixed-core arm variation credited. No minimality/priority, exact total count or k=3,4,5 claim."
-limit_zh = "原生形式化独立重新赋权的 Agarsky 构造及三条悬垂臂的同时延长；尊重已有 k=6 反例、192顶点报告、无限细分家族和固定赋权臂变化先行。不主张首创、最小图阶、最长路径总数或 k=3,4,5 已解决。"
+limit = "Kernel verification of an independently reweighted Agarsky construction, extending its three pendant tips. Prior k=6 refutation, earlier 192-vertex case, prior infinite subdivision family and related fixed-core arm variation credited. No minimality, exact total count or k=3,4,5 claim."
+limit_zh = "原生形式化独立重新赋权的 Agarsky 构造及三条悬垂臂的同时延长；尊重已有 k=6 反例、192顶点报告、无限细分家族和固定赋权臂变化先行。不主张最小图阶、最长路径总数或 k=3,4,5 已解决。"
 lead = "OPL181.pendant_native_counterexample"
 sources = ["https://problems.talksofrecord.com/problem/common-vertex-among-k-longest-paths/", "https://arxiv.org/abs/2612.39454v1", "https://www.transoperability.com/research/1290/"]
 [fc-wow40-path-cover-forest]
 zh = "WOWII40：仙人掌图、无偶洞图与单点删除推广"
 summary = "The literal p+b+1≤2f and ceiling inequality hold for finite connected nontrivial conventional cacti and even-hole-free graphs, and more generally whenever b≤f+1, including graphs whose one-vertex deletion is even-hole-free. The connected endpoint strengthening gives f≥p+2 when p≥2."
 summary_zh = "有限连通非平凡仙人掌图、无偶洞图，以及更一般满足 b≤f+1 的图（包括删除一点后无偶洞的图）满足原 p+b+1≤2f 与取整界；连通端点加强在 p≥2 时给出 f≥p+2。"
-limit = "Exact original quantities and restricted graph hypotheses only; no unrestricted WOWII40, priority or first-discovery claim. Prior source and Apache-2.0 notices retained."
-limit_zh = "仅原始图参数与明确限制范围；不主张无条件 WOWII40、首创或优先权。保留先行来源与适用的 Apache-2.0 署名。"
+limit = "Exact original quantities and restricted graph hypotheses only; no unrestricted WOWII40. Prior source and Apache-2.0 notices retained."
+limit_zh = "仅原始图参数与明确限制范围；不主张无条件 WOWII40。保留先行来源与适用的 Apache-2.0 署名。"
 lead = "FCWOW40ApexEvenHole.apex_even_hole_free_original_ceiling"
 sources = ["https://raw.githubusercontent.com/google-deepmind/formal-conjectures/86db5cb427001427c05557c9bfb2d099974337a5/FormalConjectures/WrittenOnTheWallII/GraphConjecture40.lean", "https://raw.githubusercontent.com/yingchen066/lhd-extremal-graphs-lean/c5d87a43eda6/LHDExtremalGraphs/WOW40.lean", "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016"]
 
@@ -594,8 +594,8 @@ sources = ["https://raw.githubusercontent.com/google-deepmind/formal-conjectures
 zh = "局部 Gallai 条件与最长路径横截集"
 summary = "For a finite graph, a deletion set retaining a nonisolated vertex and hitting every edge between its non-neighbors yields a transversal of all native longest paths of size at most the deletion-set cardinality plus one."
 summary_zh = "有限简单图中，若删除集保留一个非孤立顶点及其邻点并击中该顶点所有非邻点间的边，则存在大小不超过删除集基数加一的最长路径横截集。"
-limit = "Guarded sufficient conditions and deletion bound; no solution of the general connected P5-free Gallai question, optimality, or historical priority."
-limit_zh = "仅有明确前提的局部充分条件及删除上界；不声称解决所有连通 P5-free 图、最优性或历史首创。"
+limit = "Guarded sufficient conditions and deletion bound; no solution of the general connected P5-free Gallai question or claim of optimality."
+limit_zh = "仅有明确前提的局部充分条件及删除上界；不声称解决所有连通 P5-free 图、最优性。"
 lead = "OPL179.antiNeighborhood_cover_transversal"
 sources = ["https://problems.talksofrecord.com/problem/gallai-family-status-of-p5-free-graphs/","https://doi.org/10.1016/j.dam.2019.03.022","https://arxiv.org/abs/2409.07366","https://arxiv.org/abs/2510.17312v2"]
 
@@ -603,8 +603,8 @@ sources = ["https://problems.talksofrecord.com/problem/gallai-family-status-of-p
 zh = "1324-规避排列高逆序条带的条件单调性"
 summary = "For k ≤ tri n, 2 ≤ m, m−1 ≤ n ≤ tri m and m*(tri n−k+1) ≤ n+1, the finite number of length-n 1324-avoiding permutations with k inversions is at most the corresponding number for n+1."
 summary_zh = "在 k≤tri n、2≤m、m−1≤n≤tri m 与 m*(tri n−k+1)≤n+1 条件下，固定 k 逆序的 n 阶 1324-规避排列数不超过 n+1 阶的相应排列数。"
-limit = "Exact guarded high-inversion strip only; no unrestricted monotonicity, asymptotic growth-rate bound or priority claim."
-limit_zh = "只证明明确高逆序条带条件，不主张无条件单调性、原题渐近增长率或历史首创。"
+limit = "Exact guarded high-inversion strip only; no unrestricted monotonicity or asymptotic growth-rate bound."
+limit_zh = "只证明明确高逆序条带条件，不主张无条件单调性、原题渐近增长率。"
 lead = "OPL295.fixed_inversion_strip_card_le"
 sources = ["https://problems.talksofrecord.com/problem/asymptotic-growth-of-1324-avoiding-permutations/","https://arxiv.org/abs/2408.15075v2","https://arxiv.org/abs/2609.06717v2"]
 
@@ -612,7 +612,7 @@ sources = ["https://problems.talksofrecord.com/problem/asymptotic-growth-of-1324
 zh = "严格 Koszul 表示的 Taylor 分解障碍"
 summary = "The rational localization quotient by (x²,y²,xyz) has an explicit Koszul derived-fibre witness. Its top Taylor differential rules out even the global necessary strict-presentation data."
 summary_zh = "有理数上的局部商环 (x²,y²,xyz) 具有显式 Koszul 导出纤维见证；最高 Taylor 微分排除更弱的全局严格呈示必要条件。"
-limit = "One explicit counterexample to KPW Question 5.3.9. The terminal excludes a broader global class by restriction of actual differential, binary identities and source unary closure; no generic higher-A∞ library or priority claim."
-limit_zh = "对 KPW 问题 5.3.9 的一个明确反例。终端通过实际微分、二元恒等式与原始一元闭包的限制排除更广泛的全局表示类；不主张完整通用高阶 A∞ 理论或优先权。"
+limit = "One explicit counterexample to KPW Question 5.3.9. The terminal excludes a broader global class by restriction of actual differential, binary identities and source unary closure; no generic higher-A∞ library."
+limit_zh = "对 KPW 问题 5.3.9 的一个明确反例。终端通过实际微分、二元恒等式与原始一元闭包的限制排除更广泛的全局表示类；不主张完整通用高阶 A∞ 理论。"
 lead = "P032Taylor.original_rational_Koszul_and_no_globalStrict"
 sources = ["https://arxiv.org/html/2612.39843v1#S5.SS3.Thmtheorem9", "https://doi.org/10.1017/fms.2025.21"]

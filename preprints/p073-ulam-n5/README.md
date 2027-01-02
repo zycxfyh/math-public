@@ -42,8 +42,7 @@ Pat Devlin and Leo Douhovnikoff,
 JCTA 212 (2025), 106002, report direct computations for unrestricted
 anticodes (arXiv Section 5). That is a different family from the one with
 all lifted balls excluded here. The complete non-lifted-ball extremizer classification for n=5,d=2
-is given below. The general n,d problem is not resolved here;
-no novelty priority is asserted.
+is given below. The general n,d problem is not resolved here.
 
 ## Formal proof
 

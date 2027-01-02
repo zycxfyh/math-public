@@ -131,7 +131,8 @@ def landing(data, zh=False):
             (
                 "Zihan Xi 发起并指导本研究计划，确立其形式化验证方法，确定研究问题的优先级，协调由代理开展的研究，并负责成果传播。"
                 "ChatGPT 代理参与文献研究、数学探索、证明构造、Lean 形式化、计算验证和稿件准备。"
-                "参见[英文贡献说明](README.md#contributions)。"
+                "参见[英文贡献说明](README.md#contributions)。\n\n"
+                "如果您发现我们尚未注意到的相关先行工作或等价结果，欢迎与我们交流。"
             ),
             "## 验证范围",
             (
@@ -176,7 +177,8 @@ def landing(data, zh=False):
                 "Zihan Xi initiated and directed the research program, established its formal-verification methodology, "
                 "prioritized research problems, coordinated agent-based investigations, and managed dissemination. "
                 "ChatGPT agents contributed to literature research, mathematical exploration, proof construction, "
-                "Lean formalization, computational verification, and manuscript preparation."
+                "Lean formalization, computational verification, and manuscript preparation.\n\n"
+                "If readers know of related prior work or equivalent results that we may have overlooked, we welcome correspondence."
             ),
             "## Verification",
             (

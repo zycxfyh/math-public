@@ -41,7 +41,7 @@ checker verifies adjacency and coverage. The witness at the jump stays
 available for all larger bounds, which rules out a return to 209.
 
 This finite result leaves the asymptotic Erdős conjecture open here.
-No priority claim is made.
+
 
 ## Sources
 

@@ -1,6 +1,6 @@
 # A rational Taylor counterexample to strict Koszul presentations
 
-The localization of the rational polynomial ring at (x,y,z) maps onto its quotient by (x²,y²,xyz). This map is Koszul and admits no strictly Koszul presentation, giving a negative answer to Question 5.3.9 of Kalir, Pollicove and Watson. The proof exhibits a concrete Koszul derived-fibre witness, then excludes even the broader class of global presentations satisfying the relevant necessary conditions. It does not formalize unrelated higher A∞ operations or claim historical priority.
+The localization of the rational polynomial ring at (x,y,z) maps onto its quotient by (x²,y²,xyz). This map is Koszul and admits no strictly Koszul presentation, giving a negative answer to Question 5.3.9 of Kalir, Pollicove and Watson. The proof exhibits a concrete Koszul derived-fibre witness, then excludes even the broader class of global presentations satisfying the relevant necessary conditions. It does not formalize unrelated higher A∞ operations.
 
 ## Research manuscript v0.1
 

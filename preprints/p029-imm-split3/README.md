@@ -135,7 +135,7 @@ arXiv:2612.40528v1, Section 6 and Problem 9.1, give the split
 dimension pairs and ask for the isomorphism classes. This result addresses
 the split case in radical dimension three. Nonsplit rings, larger radical
 dimensions and equivalence allowing ring automorphisms lie outside the
-statement. No priority claim is made.
+statement.
 
 The [arbitrary-field version 0.2](v0.2/VERSION.md), [ten-page PDF](v0.2/paper.pdf), [AMS LaTeX](v0.2/paper.tex), and [artifact notes](v0.2/ARTIFACT.md) present the completed fixed-ring classification above. The earlier binary edition remains unchanged.
 

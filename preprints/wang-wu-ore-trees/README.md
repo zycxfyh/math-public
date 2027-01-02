@@ -46,7 +46,7 @@ Lean 4.37.0-rc1, source version 2026-12-28.
 
 ## Technical note v0.1
 
-[PDF](v0.1/paper.pdf), [AMS source](v0.1/paper.tex), [artifact](v0.1/ARTIFACT.md). Alternative argument for already solved Wang-Wu Question 4.2 and finite lawful route bound; conditional charged work only, not a general executable quadratic runtime proof, novel solution, or priority claim. Actual 6-page managed-cloud seal, not a newly claimed research manuscript or new proof.
+[PDF](v0.1/paper.pdf), [AMS source](v0.1/paper.tex), [artifact](v0.1/ARTIFACT.md). Alternative argument for already solved Wang-Wu Question 4.2 and finite lawful route bound; conditional charged work only, not a general executable quadratic runtime proof, novel solution. Actual 6-page managed-cloud seal, not a newly claimed research manuscript or new proof.
 
 ## Technical note v0.2
 

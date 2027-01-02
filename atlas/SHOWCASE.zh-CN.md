@@ -107,7 +107,7 @@ python -B -m atlas find CubeCover4.original_needs_four_iff --json
 
 [声明目录](../lean/formalization.yaml)记录各条 Lean 声明、依赖版本和历史验证信息。复查某次提交时，请同时核对[证明组](../lean/README.md)和[回放说明](../ci/README.md)。网页实验只计算有限实例，不运行 Lean 内核。部分应用涉及尚未编译的原始库接口，对应研究说明中有单独标注。
 
-Zihan Xi 维护本研究集。ChatGPT 参与了数学研究、证明开发、检查和论文准备。Lean 的验收记录只覆盖相应假设和依赖版本下的具体声明。独立人工评审、成果优先权及从公开仓库重新回放均需另行确认。
+Zihan Xi 维护本研究集。ChatGPT 参与了数学研究、证明开发、检查和论文准备。Lean 的验收记录只覆盖相应假设和依赖版本下的具体声明。独立人工评审及从公开仓库重新回放均需另行确认。
 
 ## 引用与许可
 

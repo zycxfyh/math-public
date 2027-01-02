@@ -217,7 +217,7 @@ of subsets of sizes 1 and 2 modulo 3 has period six, starting at length
 zero with 0, 1, 1, 0, −1, −1. [Horizon.lean](Horizon.lean) proves
 the first difference and excludes any adjacency-preserving bijection on
 residues. This expository example is independent of the paper and its
-formalization inventory. No priority claim is made.
+formalization inventory.
 
 短片的八个章节可以直接跳转到相应的走法。钟面侦探在 22 种已知
 格数上检验提问策略，两个问题须事先选好。固定问 17 步在这 22 种

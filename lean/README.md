@@ -260,9 +260,9 @@ Under literal prime-power and window guards, exact central-binomial valuation sp
 
 ### [A Taylor obstruction to strict Koszul presentations](../lean/p032-taylor-obstruction/README.md)
 
-The localized quotient by (x²,y²,xyz) has a Koszul fibre. Its top Taylor differential rules out compatible length-one projections, even after varying the binary chain products. The passage from the published definitions to the coordinate conditions is a written argument. The Lean statements concern the explicit resolution, weight strands and projection obstruction.
+The rational localization quotient by (x²,y²,xyz) has an explicit Koszul derived-fibre witness. Its top Taylor differential rules out even the global necessary strict-presentation data. One explicit counterexample to KPW Question 5.3.9. The terminal excludes a broader global class by restriction of actual differential, binary identities and source unary closure; no generic higher-A∞ library or priority claim.
 
-[`P032Taylor.no_rational_split`](../lean/p032-taylor-obstruction/P032Bridge.lean#L15)
+[`P032Taylor.original_rational_Koszul_and_no_globalStrict`](../lean/p032-taylor-obstruction/P032OriginalSourceCounterexample.lean#L18)
 
 ### [Projective orbit termination in the F15 algebra](../lean/p037-projective-orbit-termination/README.md)
 

@@ -1,0 +1,942 @@
+[
+  {
+    "name": "Q810.ModularChallenge.blockSet",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 12,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.neighboringVertices",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 15,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.freeVertices",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 19,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.weight",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 23,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.neighborSum",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 26,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.SameQuotient",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 30,
+    "axioms": []
+  },
+  {
+    "name": "Q810.ModularChallenge.NoCrossAdd",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 33,
+    "axioms": []
+  },
+  {
+    "name": "Q810.ModularChallenge.Threshold",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 36,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.weightedDistance",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 39,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.childrenGood",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 45,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.qualifyingBlock",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 48,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.WeightGoal",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 52,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.WeightedGoal",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 57,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.NoCrossAddLowerGoal",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 62,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.CrossAddLowerGoal",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 69,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.EnhancedCapGoal",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 76,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.GoodGoal",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 83,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.AllNontrivialGoal",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 87,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.OriginalGoal",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 92,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.SingleUnorderedChange",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 103,
+    "axioms": []
+  },
+  {
+    "name": "Q810.ModularChallenge.SourceNearest",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 108,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.OriginalBridgeGoal",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 113,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.WrongGuardGoal",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 118,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.p4Quotient",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 123,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.p4Block",
+    "defining_module": "Q810ModularChallenge",
+    "source": "Q810ModularChallenge.lean",
+    "line": 126,
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.mem_blockSet",
+    "defining_module": "Q810ModularWeight",
+    "source": "Q810ModularWeight.lean",
+    "line": 9,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.mem_neighboringVertices",
+    "defining_module": "Q810ModularWeight",
+    "source": "Q810ModularWeight.lean",
+    "line": 13,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.mem_freeVertices",
+    "defining_module": "Q810ModularWeight",
+    "source": "Q810ModularWeight.lean",
+    "line": 18,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.free_subset_opposite",
+    "defining_module": "Q810ModularWeight",
+    "source": "Q810ModularWeight.lean",
+    "line": 23,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.block_neighbor_disjoint",
+    "defining_module": "Q810ModularWeight",
+    "source": "Q810ModularWeight.lean",
+    "line": 29,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.free_eq_complement",
+    "defining_module": "Q810ModularWeight",
+    "source": "Q810ModularWeight.lean",
+    "line": 38,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.block_weight_le",
+    "defining_module": "Q810ModularWeight",
+    "source": "Q810ModularWeight.lean",
+    "line": 44,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.weight_eq_neighborSum",
+    "defining_module": "Q810ModularWeight",
+    "source": "Q810ModularWeight.lean",
+    "line": 51,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.free_card",
+    "defining_module": "Q810ModularWeight",
+    "source": "Q810ModularWeight.lean",
+    "line": 69,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.weightGoal",
+    "defining_module": "Q810ModularWeight",
+    "source": "Q810ModularWeight.lean",
+    "line": 77,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.occupiedLabel",
+    "defining_module": "Q810ModularOccupancy",
+    "source": "Q810ModularOccupancy.lean",
+    "line": 9,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.reachable_to_occupied",
+    "defining_module": "Q810ModularOccupancy",
+    "source": "Q810ModularOccupancy.lean",
+    "line": 13,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.reachable_from_occupied",
+    "defining_module": "Q810ModularOccupancy",
+    "source": "Q810ModularOccupancy.lean",
+    "line": 32,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.cross_query_iff_occupied",
+    "defining_module": "Q810ModularOccupancy",
+    "source": "Q810ModularOccupancy.lean",
+    "line": 71,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.connected_of_occupied_neighbor",
+    "defining_module": "Q810ModularOccupancy",
+    "source": "Q810ModularOccupancy.lean",
+    "line": 80,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.retained_adj_same",
+    "defining_module": "Q810ModularOccupancy",
+    "source": "Q810ModularOccupancy.lean",
+    "line": 95,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.retained_reachable_same",
+    "defining_module": "Q810ModularOccupancy",
+    "source": "Q810ModularOccupancy.lean",
+    "line": 113,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.sameQuotient_noCrossAdd",
+    "defining_module": "Q810ModularOccupancy",
+    "source": "Q810ModularOccupancy.lean",
+    "line": 122,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.connected_retain_block",
+    "defining_module": "Q810ModularOccupancy",
+    "source": "Q810ModularOccupancy.lean",
+    "line": 126,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.pad_free_no_neighbor",
+    "defining_module": "Q810ModularTransport",
+    "source": "Q810ModularTransport.lean",
+    "line": 10,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.pad_free_connect",
+    "defining_module": "Q810ModularTransport",
+    "source": "Q810ModularTransport.lean",
+    "line": 21,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.mismatch_same_label",
+    "defining_module": "Q810ModularTransport",
+    "source": "Q810ModularTransport.lean",
+    "line": 38,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.mismatch_no_neighbor",
+    "defining_module": "Q810ModularTransport",
+    "source": "Q810ModularTransport.lean",
+    "line": 47,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.pad_free_injOn",
+    "defining_module": "Q810ModularTransport",
+    "source": "Q810ModularTransport.lean",
+    "line": 57,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.pad_free_mismatch_subset",
+    "defining_module": "Q810ModularTransport",
+    "source": "Q810ModularTransport.lean",
+    "line": 72,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.pad_free_mismatch_eq",
+    "defining_module": "Q810ModularTransport",
+    "source": "Q810ModularTransport.lean",
+    "line": 86,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.pad_free_card",
+    "defining_module": "Q810ModularTransport",
+    "source": "Q810ModularTransport.lean",
+    "line": 113,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.mismatch_fiber_card",
+    "defining_module": "Q810ModularTransport",
+    "source": "Q810ModularTransport.lean",
+    "line": 124,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.weightedGoal",
+    "defining_module": "Q810ModularTransport",
+    "source": "Q810ModularTransport.lean",
+    "line": 131,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.noCrossAddLowerGoal",
+    "defining_module": "Q810ModularTransport",
+    "source": "Q810ModularTransport.lean",
+    "line": 143,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.cross_add_bound_ordered",
+    "defining_module": "Q810ModularBarrier",
+    "source": "Q810ModularBarrier.lean",
+    "line": 9,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.cross_add_bound_side",
+    "defining_module": "Q810ModularBarrier",
+    "source": "Q810ModularBarrier.lean",
+    "line": 84,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.crossAddLowerGoal",
+    "defining_module": "Q810ModularBarrier",
+    "source": "Q810ModularBarrier.lean",
+    "line": 95,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.toggle_sameQuotient",
+    "defining_module": "Q810ModularClosure",
+    "source": "Q810ModularClosure.lean",
+    "line": 10,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.toggle_other_block",
+    "defining_module": "Q810ModularClosure",
+    "source": "Q810ModularClosure.lean",
+    "line": 22,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.toggle_weighted_distance",
+    "defining_module": "Q810ModularClosure",
+    "source": "Q810ModularClosure.lean",
+    "line": 35,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.enhancedCapGoal",
+    "defining_module": "Q810ModularClosure",
+    "source": "Q810ModularClosure.lean",
+    "line": 55,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.child_cap_of_nontrivial",
+    "defining_module": "Q810ModularClosure",
+    "source": "Q810ModularClosure.lean",
+    "line": 72,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.noCrossAdd_equal_children_le",
+    "defining_module": "Q810ModularClosure",
+    "source": "Q810ModularClosure.lean",
+    "line": 82,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.noCrossAdd_dominates",
+    "defining_module": "Q810ModularClosure",
+    "source": "Q810ModularClosure.lean",
+    "line": 95,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.goodGoal",
+    "defining_module": "Q810ModularClosure",
+    "source": "Q810ModularClosure.lean",
+    "line": 112,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.allNontrivialGoal",
+    "defining_module": "Q810ModularClosure",
+    "source": "Q810ModularClosure.lean",
+    "line": 140,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.originalGoal",
+    "defining_module": "Q810ModularOriginal",
+    "source": "Q810ModularOriginal.lean",
+    "line": 9,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.singleChange_eq_toggle",
+    "defining_module": "Q810ModularOriginal",
+    "source": "Q810ModularOriginal.lean",
+    "line": 19,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.originalBridgeGoal",
+    "defining_module": "Q810ModularOriginal",
+    "source": "Q810ModularOriginal.lean",
+    "line": 33,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.modular_source_nearest",
+    "defining_module": "Q810ModularOriginal",
+    "source": "Q810ModularOriginal.lean",
+    "line": 47,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.good_bot_card_two",
+    "defining_module": "Q810ModularAudit",
+    "source": "Q810ModularAudit.lean",
+    "line": 9,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.p4Graph",
+    "defining_module": "Q810ModularAudit",
+    "source": "Q810ModularAudit.lean",
+    "line": 32,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.p4_surjective",
+    "defining_module": "Q810ModularAudit",
+    "source": "Q810ModularAudit.lean",
+    "line": 34,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.p4_block_card",
+    "defining_module": "Q810ModularAudit",
+    "source": "Q810ModularAudit.lean",
+    "line": 36,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.p4_sameQuotient",
+    "defining_module": "Q810ModularAudit",
+    "source": "Q810ModularAudit.lean",
+    "line": 38,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.p4_child_bot",
+    "defining_module": "Q810ModularAudit",
+    "source": "Q810ModularAudit.lean",
+    "line": 42,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.p4_childrenGood",
+    "defining_module": "Q810ModularAudit",
+    "source": "Q810ModularAudit.lean",
+    "line": 50,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.p4_good",
+    "defining_module": "Q810ModularAudit",
+    "source": "Q810ModularAudit.lean",
+    "line": 56,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.p4_closest",
+    "defining_module": "Q810ModularAudit",
+    "source": "Q810ModularAudit.lean",
+    "line": 60,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.p4_sourceNearest",
+    "defining_module": "Q810ModularAudit",
+    "source": "Q810ModularAudit.lean",
+    "line": 63,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.p4_induced_path",
+    "defining_module": "Q810ModularAudit",
+    "source": "Q810ModularAudit.lean",
+    "line": 66,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.guard_edge_top",
+    "defining_module": "Q810ModularAudit",
+    "source": "Q810ModularAudit.lean",
+    "line": 71,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.guard_distance",
+    "defining_module": "Q810ModularAudit",
+    "source": "Q810ModularAudit.lean",
+    "line": 87,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.guard_weighted_zero",
+    "defining_module": "Q810ModularAudit",
+    "source": "Q810ModularAudit.lean",
+    "line": 97,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.guard_sameQuotient",
+    "defining_module": "Q810ModularAudit",
+    "source": "Q810ModularAudit.lean",
+    "line": 122,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ModularChallenge.guard_false",
+    "defining_module": "Q810ModularAudit",
+    "source": "Q810ModularAudit.lean",
+    "line": 128,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+]

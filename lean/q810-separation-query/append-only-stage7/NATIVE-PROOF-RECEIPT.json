@@ -1,0 +1,3450 @@
+{
+  "status": "SCOPED_NATIVE_WINDOWS_PASS",
+  "scope": "Q810 Conjecture 1 (HPS arXiv:2603.09563v1), finite labelled V,I and surjection f:V→I, native quotient Q, G realizes Q across distinct blocks, all induced children Good, qualifying block k with at least two vertices and W_k >= min(W_i,W_j) for every distinct quotient nonedge. Exact same-quotient weighted distance, arbitrary no-cross-add lower and cross-add barrier, enhanced cap and Good closure, all-nontrivial specialization, source nearest distinct competitor attained by one unordered edge toggle with every other pair unchanged among arbitrary H != G. Actual native Fin8 P4 blowup fixture and true Fin2 guard-drop negative. Threshold sufficient only, not necessary; no arbitrary graph solution, cograph/P4-free equivalence, all minimizers, DAG, numeric recurrence, or novelty-priority claim.",
+  "terminal": "Q810.ModularChallenge.modular_source_nearest",
+  "terminal_declarations": [
+    "Q810.ModularChallenge.originalGoal",
+    "Q810.ModularChallenge.originalBridgeGoal",
+    "Q810.ModularChallenge.modular_source_nearest"
+  ],
+  "pin": "4.38.0-rc2 f0762daa887268d43a6198ba4c4eed7f8e3ad59b / b7808c32e98265187e4a9da8ff7380cebbf94efc",
+  "trusted_statement_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9",
+  "opening_plan_sha256": "02afec094c8f5fff56e549593dd967dbdcb871d89d7388195bd48cfcf7c21d5c",
+  "authored_manifest": {
+    "name": "AUTHORED-MANIFEST-v2.json",
+    "bytes": 14885,
+    "sha256": "63ba6ae06dfb7cde3a44e7a6ef57949d5b3660ab89516345aa03d165adf7541c"
+  },
+  "admission": {
+    "pin": "4.38.0-rc2 f0762daa887268d43a6198ba4c4eed7f8e3ad59b / b7808c32e98265187e4a9da8ff7380cebbf94efc",
+    "lean_version": "Lean (version 4.38.0-rc2, x86_64-w64-windows-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)",
+    "prior_receipt_sha256": "852fbfb6546f6e40bacc0d7efeb92a68f3d5d93bfc1c7c40559cbbbb768535a1",
+    "old17": [
+      {
+        "module": "Q810Query",
+        "source": {
+          "name": "Q810Query.lean",
+          "bytes": 5832,
+          "sha256": "72442c0f365e1b2f67ea5efb4a0f7e27ded6860471efe93199710cab8342eeaf"
+        },
+        "objects": [
+          {
+            "name": "Q810Query.ilean",
+            "bytes": 15578,
+            "sha256": "dfa8d0c6fa4d90bd523c3391e92b12e113868789a730db55f7bd2a91fe2635e8"
+          },
+          {
+            "name": "Q810Query.olean",
+            "bytes": 179184,
+            "sha256": "c0b63686e0c6b5109d1b7b608d28ed4567908cf77f36201545e969e2378fd189"
+          }
+        ],
+        "archive": "native438-query/full.zip",
+        "archive_paths": [
+          "Q810Query.lean",
+          "Q810Query.ilean",
+          "Q810Query.olean"
+        ],
+        "acceptedExit": 0,
+        "imports": [
+          "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+          "Mathlib.Data.Fintype.Powerset",
+          "Mathlib.Data.Fintype.Prod"
+        ]
+      },
+      {
+        "module": "Q810Endpoint",
+        "source": {
+          "name": "Q810Endpoint.lean",
+          "bytes": 2549,
+          "sha256": "7105033552f039f3347b1c828caf746dda8c7d584df216c75b1c3d34976e1494"
+        },
+        "objects": [
+          {
+            "name": "Q810Endpoint.ilean",
+            "bytes": 6670,
+            "sha256": "2a701fcd9512ba112718423c3736574c95df3db0497c6ddb4a8ccbdbfb86ec3a"
+          },
+          {
+            "name": "Q810Endpoint.olean",
+            "bytes": 129872,
+            "sha256": "c9516fef85f97278b82cbd12eaf77c441f8050a8a8cff5d9da31745b1a73f18c"
+          }
+        ],
+        "archive": "native438-query/full.zip",
+        "archive_paths": [
+          "Q810Endpoint.lean",
+          "Q810Endpoint.ilean",
+          "Q810Endpoint.olean"
+        ],
+        "acceptedExit": 0,
+        "receipt_sha256": "d1d5f3e21fcd52a28c2b569ba5925b164c9af036d4c510b4f666eecb3fdb0283",
+        "archive_sha256": "a644f0f35a5c6248632f9e9c7c531fead9c1f844107a012f02b5830f0e031577",
+        "imports": [
+          "Q810Query"
+        ]
+      },
+      {
+        "module": "Q810Restriction",
+        "source": {
+          "name": "Q810Restriction.lean",
+          "bytes": 4570,
+          "sha256": "eb68bb6e98db27f7249e81bfdf9e04021e8a3731f1e1bfccee53079f1dfde290"
+        },
+        "objects": [
+          {
+            "name": "Q810Restriction.ilean",
+            "bytes": 14484,
+            "sha256": "478ecb9f0e403b87705c54c874f2e561a2a40fa4fe4ae7ddb3c083770948fe07"
+          },
+          {
+            "name": "Q810Restriction.olean",
+            "bytes": 182112,
+            "sha256": "13c1b1aba7a7cc4bb8b34b3bd04dc9b985d607127ec0384fa988de21d65516f7"
+          }
+        ],
+        "archive": "native438-join-internal/full.zip",
+        "archive_paths": [
+          "Q810Restriction.lean",
+          "Q810Restriction.ilean",
+          "Q810Restriction.olean"
+        ],
+        "acceptedExit": 0,
+        "imports": [
+          "Q810Query"
+        ]
+      },
+      {
+        "module": "Q810JoinInternal",
+        "source": {
+          "name": "Q810JoinInternal.lean",
+          "bytes": 2817,
+          "sha256": "b43a1aa3fe6dd76b2ba6c708498c0728ff1995326d4049756129d43f84f71360"
+        },
+        "objects": [
+          {
+            "name": "Q810JoinInternal.ilean",
+            "bytes": 7524,
+            "sha256": "9504acff79bc1837e2774bb40fb97c9ca0b1fba1d7a888598571d9dce706ebd3"
+          },
+          {
+            "name": "Q810JoinInternal.olean",
+            "bytes": 66800,
+            "sha256": "a8106c780df65e50c32d8bc8a8d3993737646baf20c987b326031e04e8a73015"
+          }
+        ],
+        "archive": "native438-join-internal/full.zip",
+        "archive_paths": [
+          "Q810JoinInternal.lean",
+          "Q810JoinInternal.ilean",
+          "Q810JoinInternal.olean"
+        ],
+        "acceptedExit": 0,
+        "imports": [
+          "Q810Restriction"
+        ]
+      },
+      {
+        "module": "Q810CrossBase",
+        "source": {
+          "name": "Q810CrossBase.lean",
+          "bytes": 3649,
+          "sha256": "028a72d15d91afec3e571a3e70492fb546ca5f6ad08f0dc3457534c7c7a404a5"
+        },
+        "objects": [
+          {
+            "name": "Q810CrossBase.olean",
+            "bytes": 101424,
+            "sha256": "282bdb18ebf7d6279fa8bda3077ac5ba1c6c5b1fc78d418d6f73072e4fd4494b"
+          },
+          {
+            "name": "Q810CrossBase.ilean",
+            "bytes": 8298,
+            "sha256": "cae6a2b395ba9839851f374e37ad269573c67f6e833ab53158e6b1556da59482"
+          }
+        ],
+        "archive": "native438-cross-delete/full.zip",
+        "archive_paths": [
+          "work/Q810CrossBase.lean",
+          "work/obj/Q810CrossBase.olean",
+          "work/obj/Q810CrossBase.ilean"
+        ],
+        "actual_ticket": {
+          "state": "exited",
+          "id": "065d7a474f664c038a91ebefeccc2f2f",
+          "launched": true,
+          "reason": "",
+          "code": 0
+        },
+        "acceptedExit": 0,
+        "imports": [
+          "Q810JoinInternal"
+        ]
+      },
+      {
+        "module": "Q810CrossReach",
+        "source": {
+          "name": "Q810CrossReach.lean",
+          "bytes": 3063,
+          "sha256": "a5efdb0e9acff41ddec6ace3948bcddf5312cd6cc65b3af5c599cc9d05fb4142"
+        },
+        "objects": [
+          {
+            "name": "Q810CrossReach.olean",
+            "bytes": 79536,
+            "sha256": "b2479b84338985064b06bde24e14905e46372543b5e6a2db7ff59c559019023f"
+          },
+          {
+            "name": "Q810CrossReach.ilean",
+            "bytes": 8979,
+            "sha256": "3c851785b972cdd94759e9c5a2e69d9239cfafd3b2215071e0b8d6ca799669e0"
+          }
+        ],
+        "archive": "native438-cross-delete/full.zip",
+        "archive_paths": [
+          "work/Q810CrossReach.lean",
+          "work/obj/Q810CrossReach.olean",
+          "work/obj/Q810CrossReach.ilean"
+        ],
+        "actual_ticket": {
+          "state": "exited",
+          "id": "8ecdfab5c5a54b638237767df614e158",
+          "launched": true,
+          "reason": "",
+          "code": 0
+        },
+        "acceptedExit": 0,
+        "imports": [
+          "Q810CrossBase"
+        ]
+      },
+      {
+        "module": "Q810CrossClassify",
+        "source": {
+          "name": "Q810CrossClassify.lean",
+          "bytes": 3255,
+          "sha256": "2554b421f4c2eb27b9a674701004e384c9f031892123f765a3cd2a2db1b02b1e"
+        },
+        "objects": [
+          {
+            "name": "Q810CrossClassify.olean",
+            "bytes": 80408,
+            "sha256": "36be17a6e690ec05bce43c5f9bcd6e57428586bdbe01a7731ef8bcc2eeaeefae"
+          },
+          {
+            "name": "Q810CrossClassify.ilean",
+            "bytes": 8180,
+            "sha256": "ca5f3d580dcebcea476d5a1d0ef00b42cab7b82de02593e97e18c4c65458db4d"
+          }
+        ],
+        "archive": "native438-cross-delete/full.zip",
+        "archive_paths": [
+          "work/Q810CrossClassify.lean",
+          "work/obj/Q810CrossClassify.olean",
+          "work/obj/Q810CrossClassify.ilean"
+        ],
+        "actual_ticket": {
+          "state": "exited",
+          "id": "ec6446e65d644a4caa3fc77436ccba2c",
+          "launched": true,
+          "reason": "",
+          "code": 0
+        },
+        "acceptedExit": 0,
+        "imports": [
+          "Q810CrossReach"
+        ]
+      },
+      {
+        "module": "Q810ChoiceCount",
+        "source": {
+          "name": "Q810ChoiceCount.lean",
+          "bytes": 5823,
+          "sha256": "a6c2772ba11a2ed2d12cfaf4e333e55b2a7b304b84a4515b7cf49de182fae4af"
+        },
+        "objects": [
+          {
+            "name": "Q810ChoiceCount.olean",
+            "bytes": 267384,
+            "sha256": "be85c7fb3a4a5af76d427ee1d868d244a31f13f780c34ba3563b7c72d4a916d5"
+          },
+          {
+            "name": "Q810ChoiceCount.ilean",
+            "bytes": 15691,
+            "sha256": "57bae31c666b8664311f6d1bdda7c73382b5aee8013f0a1df09b97e4141f193d"
+          }
+        ],
+        "archive": "native438-cross-count/full.zip",
+        "archive_paths": [
+          "work/Q810ChoiceCount.lean",
+          "work/obj/Q810ChoiceCount.olean",
+          "work/obj/Q810ChoiceCount.ilean"
+        ],
+        "actual_ticket": {
+          "state": "exited",
+          "id": "2265dad88a22481c88b06c33f7d7a86a",
+          "launched": true,
+          "reason": "",
+          "code": 0
+        },
+        "acceptedExit": 0,
+        "imports": [
+          "Q810Query",
+          "Mathlib.Algebra.BigOperators.Group.Finset.Sigma"
+        ]
+      },
+      {
+        "module": "Q810ChoiceQuery",
+        "source": {
+          "name": "Q810ChoiceQuery.lean",
+          "bytes": 5328,
+          "sha256": "6046f2b5589e9899676e78b6c8cfdb6bc06ab1c08f177b59e3776143ec4b03d5"
+        },
+        "objects": [
+          {
+            "name": "Q810ChoiceQuery.olean",
+            "bytes": 188384,
+            "sha256": "c2afb1f2469f9dbc424f8450e63b09dcbfa3a2174037bf5e0bbc807d0821d8c1"
+          },
+          {
+            "name": "Q810ChoiceQuery.ilean",
+            "bytes": 14403,
+            "sha256": "b0115f8a495431533a6355a5a8e77de9ca4d0050f05092ca1aeed9ed0425fd3b"
+          }
+        ],
+        "archive": "native438-cross-count/full.zip",
+        "archive_paths": [
+          "work/Q810ChoiceQuery.lean",
+          "work/obj/Q810ChoiceQuery.olean",
+          "work/obj/Q810ChoiceQuery.ilean"
+        ],
+        "actual_ticket": {
+          "state": "exited",
+          "id": "ecc6736aa2d548d888b4d0839cfab514",
+          "launched": true,
+          "reason": "",
+          "code": 0
+        },
+        "acceptedExit": 0,
+        "imports": [
+          "Q810ChoiceCount",
+          "Q810Restriction"
+        ]
+      },
+      {
+        "module": "Q810SideCount",
+        "source": {
+          "name": "Q810SideCount.lean",
+          "bytes": 5171,
+          "sha256": "ddcab5b5ca84773aba5f2d09480cf877ccb2a6ae80a2e8a2b3642f922d50ac2c"
+        },
+        "objects": [
+          {
+            "name": "Q810SideCount.olean",
+            "bytes": 157408,
+            "sha256": "7f1a3898b740160c7c30502f269038999c7bea881d9d7b1bcd3762aec3d642d2"
+          },
+          {
+            "name": "Q810SideCount.ilean",
+            "bytes": 12860,
+            "sha256": "057e5139e91f151b3f30fdb49ff0d2332784bddb957a50dd7a97db230e6d1ccb"
+          }
+        ],
+        "archive": "native438-cross-count/full.zip",
+        "archive_paths": [
+          "work/Q810SideCount.lean",
+          "work/obj/Q810SideCount.olean",
+          "work/obj/Q810SideCount.ilean"
+        ],
+        "actual_ticket": {
+          "state": "exited",
+          "id": "075eb5f1fd5a4574aeb58ddf254447a7",
+          "launched": true,
+          "reason": "",
+          "code": 0
+        },
+        "acceptedExit": 0,
+        "imports": [
+          "Q810ChoiceQuery",
+          "Q810CrossClassify"
+        ]
+      },
+      {
+        "module": "Q810CrossCount",
+        "source": {
+          "name": "Q810CrossCount.lean",
+          "bytes": 4349,
+          "sha256": "8b0ed85b800f608f90f5bf8bbf98f50fd444e1e5d5598ad6aead30514d69d649"
+        },
+        "objects": [
+          {
+            "name": "Q810CrossCount.olean",
+            "bytes": 175872,
+            "sha256": "78c3891dc125814a76f84a6faaef9568582abf0354af40484c9d63841d5e8243"
+          },
+          {
+            "name": "Q810CrossCount.ilean",
+            "bytes": 10796,
+            "sha256": "43d8589f41c728093939b5c00629ddaf3785dc7743b3dc4f842400c19a24c732"
+          }
+        ],
+        "archive": "native438-cross-count/full.zip",
+        "archive_paths": [
+          "work/Q810CrossCount.lean",
+          "work/obj/Q810CrossCount.olean",
+          "work/obj/Q810CrossCount.ilean"
+        ],
+        "actual_ticket": {
+          "state": "exited",
+          "id": "714692bd3ceb4eb7af0b753343c0a2c3",
+          "launched": true,
+          "reason": "",
+          "code": 0
+        },
+        "acceptedExit": 0,
+        "imports": [
+          "Q810SideCount"
+        ]
+      },
+      {
+        "module": "Q810UnionReach",
+        "source": {
+          "name": "Q810UnionReach.lean",
+          "bytes": 3585,
+          "sha256": "babd20756e3f1c45d498fb118fd393b8edb5d2f4c7d20172d8ea9646098e5a30"
+        },
+        "objects": [
+          {
+            "name": "Q810UnionReach.olean",
+            "bytes": 97776,
+            "sha256": "362bcbe1fa370539b6d211a23ae8091516468f307736e933e0f0a915b8cf8b49"
+          },
+          {
+            "name": "Q810UnionReach.ilean",
+            "bytes": 10118,
+            "sha256": "0319c9dca5630158c36b62f2d1f69493c2354dd540e4faf8d51d0e9db699b88b"
+          }
+        ],
+        "archive": "native438-union/full.zip",
+        "archive_paths": [
+          "work/Q810UnionReach.lean",
+          "work/obj/Q810UnionReach.olean",
+          "work/obj/Q810UnionReach.ilean"
+        ],
+        "actual_ticket": {
+          "state": "exited",
+          "id": "8a7af9d5b9ea40558776f4b61c53d713",
+          "launched": true,
+          "reason": "",
+          "code": 0
+        },
+        "acceptedExit": 0,
+        "imports": [
+          "Q810CrossBase",
+          "Q810Restriction"
+        ]
+      },
+      {
+        "module": "Q810UnionTransport",
+        "source": {
+          "name": "Q810UnionTransport.lean",
+          "bytes": 7189,
+          "sha256": "aafb8c487f9dc538ecdc4f2282de6081fc3f770ca37605fbaf1ff07198ab7028"
+        },
+        "objects": [
+          {
+            "name": "Q810UnionTransport.olean",
+            "bytes": 250640,
+            "sha256": "fbec857c94018316f97650f3f70c269ff573b0a6cd425594ab53903375e32a8f"
+          },
+          {
+            "name": "Q810UnionTransport.ilean",
+            "bytes": 21774,
+            "sha256": "43c22f5b22809de96ffc3d51408cf1a4d47f8cf0108dadcb5568317c0b1d062e"
+          }
+        ],
+        "archive": "native438-union/full.zip",
+        "archive_paths": [
+          "work/Q810UnionTransport.lean",
+          "work/obj/Q810UnionTransport.olean",
+          "work/obj/Q810UnionTransport.ilean"
+        ],
+        "actual_ticket": {
+          "state": "exited",
+          "id": "057cace7290b4fdfb83fe9f8138ae280",
+          "launched": true,
+          "reason": "",
+          "code": 0
+        },
+        "acceptedExit": 0,
+        "imports": [
+          "Q810UnionReach"
+        ]
+      },
+      {
+        "module": "Q810Toggle",
+        "source": {
+          "name": "Q810Toggle.lean",
+          "bytes": 4900,
+          "sha256": "d427a8be82d8998109e98bd25cd4a8fa01c3cb46ab082a4a0c9cc4d054e7deb2"
+        },
+        "objects": [
+          {
+            "name": "Q810Toggle.olean",
+            "bytes": 147712,
+            "sha256": "abbbe99e1e8c35c6f18b5d047796faf1fe444a0c116a390810479555d5fad0ab"
+          },
+          {
+            "name": "Q810Toggle.ilean",
+            "bytes": 12682,
+            "sha256": "4a0366f816d530b23d4b79c2dff424db4c5a64248a128aece904551212cbad0d"
+          }
+        ],
+        "archive": "native438-recursive-closest/full.zip",
+        "archive_paths": [
+          "work/Q810Toggle.lean",
+          "work/obj/Q810Toggle.olean",
+          "work/obj/Q810Toggle.ilean"
+        ],
+        "actual_ticket": {
+          "state": "exited",
+          "id": "89f25e0c6ca64292a459a8102e8dc8da",
+          "launched": true,
+          "reason": "",
+          "code": 0
+        },
+        "acceptedExit": 0
+      },
+      {
+        "module": "Q810Dominance",
+        "source": {
+          "name": "Q810Dominance.lean",
+          "bytes": 5490,
+          "sha256": "dd44f7171fca4de3bbc7e5bed8eebc39dcc538b616cf10266efb1d3b26836aa9"
+        },
+        "objects": [
+          {
+            "name": "Q810Dominance.olean",
+            "bytes": 173648,
+            "sha256": "f7a59a4082055ee6827d69adc7bab708acdb8778ad18e9201296922b4e310e1e"
+          },
+          {
+            "name": "Q810Dominance.ilean",
+            "bytes": 13135,
+            "sha256": "f6e18d5f39c486415147cc932551451360db6d4bf4246d3aef0e84d8cc84244c"
+          }
+        ],
+        "archive": "native438-recursive-closest/full.zip",
+        "archive_paths": [
+          "work/Q810Dominance.lean",
+          "work/obj/Q810Dominance.olean",
+          "work/obj/Q810Dominance.ilean"
+        ],
+        "actual_ticket": {
+          "state": "exited",
+          "id": "39a03e1411a44ecab1124968d0f34004",
+          "launched": true,
+          "reason": "",
+          "code": 0
+        },
+        "acceptedExit": 0
+      },
+      {
+        "module": "Q810Caps",
+        "source": {
+          "name": "Q810Caps.lean",
+          "bytes": 6717,
+          "sha256": "8708bd1ed9b667cfabb369c7ff7b83d176b4490aef3bafc84b3a05fa35685c71"
+        },
+        "objects": [
+          {
+            "name": "Q810Caps.olean",
+            "bytes": 312744,
+            "sha256": "506bc23fcd9cfe057d93f85a1043ffe84f6d0e3745eea822257afaaaf678f2a6"
+          },
+          {
+            "name": "Q810Caps.ilean",
+            "bytes": 16480,
+            "sha256": "359da3515521c65fc81d2f31395da20e8fbf57b53e04e27a50155dafa57986d8"
+          }
+        ],
+        "archive": "native438-recursive-closest/full.zip",
+        "archive_paths": [
+          "work/Q810Caps.lean",
+          "work/obj/Q810Caps.olean",
+          "work/obj/Q810Caps.ilean"
+        ],
+        "actual_ticket": {
+          "state": "exited",
+          "id": "a1bffc6a2ef34106a895c2622c9a2a74",
+          "launched": true,
+          "reason": "",
+          "code": 0
+        },
+        "acceptedExit": 0
+      },
+      {
+        "module": "Q810Recursive",
+        "source": {
+          "name": "Q810Recursive.lean",
+          "bytes": 3820,
+          "sha256": "a13a2c1390507bd05e216072f2b49ab2aa12621a3cb71dc712dfa1b748ce5df0"
+        },
+        "objects": [
+          {
+            "name": "Q810Recursive.olean",
+            "bytes": 179968,
+            "sha256": "8794ff121a582d852195006646574185cb8348e2ef805cd8a1fbedbd576bca2d"
+          },
+          {
+            "name": "Q810Recursive.ilean",
+            "bytes": 7241,
+            "sha256": "163a07fe129f910cfcdcd5f92d752f79051940bd987d9a6e24aa29b358e1ae65"
+          }
+        ],
+        "archive": "native438-recursive-closest/full.zip",
+        "archive_paths": [
+          "work/Q810Recursive.lean",
+          "work/obj/Q810Recursive.olean",
+          "work/obj/Q810Recursive.ilean"
+        ],
+        "actual_ticket": {
+          "state": "exited",
+          "id": "94b2e884f3e749e48c437f27600edcce",
+          "launched": true,
+          "reason": "",
+          "code": 0
+        },
+        "acceptedExit": 0
+      }
+    ],
+    "old_archive_receipts": {
+      "native438-query/full.zip": {
+        "receipt_sha256": "d1d5f3e21fcd52a28c2b569ba5925b164c9af036d4c510b4f666eecb3fdb0283",
+        "sha256": "a644f0f35a5c6248632f9e9c7c531fead9c1f844107a012f02b5830f0e031577",
+        "bytes": 1213476
+      },
+      "native438-join-internal/full.zip": {
+        "receipt_sha256": "d606cd22abb7d81310bf33f57ecaef862340866286c21952abc5d435d256adea",
+        "sha256": "2730cfb39aeab36eafb03c7bf2fdb99c20372062561eb060076f7721ac5278dd",
+        "bytes": 144778
+      },
+      "native438-cross-delete/full.zip": {
+        "receipt_sha256": "842d61b5d9d4cbc932a252d181da3e630a1e5381851c55591a17d4c2a9564460",
+        "sha256": "3d44bcde2223e75018834b8b67e6a0bc4593100e74a0bca644796dd3022e63d2",
+        "bytes": 163006
+      },
+      "native438-cross-count/full.zip": {
+        "receipt_sha256": "080d036b784385e825137655d9cdd6c72c9e44c31cf5d96ca4bec547abf067df",
+        "sha256": "87384c06c8042f9deef94cd0af0de87a78d98fafc4532a2f013b464eaac7edf6",
+        "bytes": 344511
+      },
+      "native438-union/full.zip": {
+        "receipt_sha256": "fc5fc33e49ba7f7fce8738f0058a7e268960ea058ea0100999dca6d7a6bf4ca4",
+        "sha256": "0fa01907b5352cc64c7989ae005d587484a4ada32b18165d1a35a734663c97aa",
+        "bytes": 207812
+      },
+      "native438-recursive-closest/full.zip": {
+        "receipt_sha256": "852fbfb6546f6e40bacc0d7efeb92a68f3d5d93bfc1c7c40559cbbbb768535a1",
+        "sha256": "4da8d5c20dff9f8267c4c5db93a0e0a870dcfb8453f7c15f607bb08f6d1fea83",
+        "bytes": 366344
+      }
+    },
+    "new_direct_roots": 0,
+    "new_root_download_count": 0,
+    "additional_api_owner_already_exact_physical_closure": "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "cached_root_parts": {
+      "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected": [
+        {
+          "name": "Connected.lean",
+          "bytes": 46881,
+          "sha256": "b4224d937d7ee62b65c81c4d572afa565660b12f53f1ca34c47c437c2bfe2821"
+        },
+        {
+          "name": "Connected.olean",
+          "bytes": 363648,
+          "sha256": "df8d6fbc8746ba989688ac799d4bdb9e89969f46197337b7cbb657888cecdb20"
+        },
+        {
+          "name": "Connected.olean.private",
+          "bytes": 1325896,
+          "sha256": "eb24df7c9ffd93c19f952d4ec194b06a61bff15a38d050cdf5e7b3dd25cb6ed0"
+        },
+        {
+          "name": "Connected.olean.server",
+          "bytes": 65768,
+          "sha256": "21684bfb7e6908a7a8e51c7becf8c3078937f607c5cd72a5d88a0f58ee462c3b"
+        },
+        {
+          "name": "Connected.ir",
+          "bytes": 29600,
+          "sha256": "5373052aef23f8a52dd7c26d1ad7e67a8df19056f37c8b190bea4a2a85d362af"
+        },
+        {
+          "name": "Connected.ir.sig",
+          "bytes": 248,
+          "sha256": "9348d94909ff8b58c5e83113b50545fa3c13863955a06fda54312e212d123d26"
+        },
+        {
+          "name": "Connected.ilean",
+          "bytes": 152561,
+          "sha256": "8f300e903405570a0db3a67c87d4515938a09bdefb3713ba9a72754d5995bb5a"
+        }
+      ],
+      "Mathlib.Data.Fintype.Powerset": [
+        {
+          "name": "Powerset.lean",
+          "bytes": 2114,
+          "sha256": "45416d59d8c120514919f5072584cf28f51afa71b1ccdb8f1aef5bd64cf54587"
+        },
+        {
+          "name": "Powerset.olean",
+          "bytes": 34976,
+          "sha256": "f50b13170578e2f5ae2d82b16d704c00636b2bdafc5e4210740f02f8713f4ab9"
+        },
+        {
+          "name": "Powerset.olean.private",
+          "bytes": 40312,
+          "sha256": "a7c686446128e6e1a591f427da567f1478a46d0413c699f323141bd34dae5b32"
+        },
+        {
+          "name": "Powerset.olean.server",
+          "bytes": 4128,
+          "sha256": "3c023c330486fde434d74b892b2395a35bdef00e27c516720160caad56c7805e"
+        },
+        {
+          "name": "Powerset.ir",
+          "bytes": 4664,
+          "sha256": "47a507c5e6dde522bf899932fb296056272d6c5ff9016c525ac8bcd747f0f527"
+        },
+        {
+          "name": "Powerset.ir.sig",
+          "bytes": 248,
+          "sha256": "df11e9995da95888e671051f6ef153edf8db01b8b40d4c50f018dfae7ad59d05"
+        },
+        {
+          "name": "Powerset.ilean",
+          "bytes": 6974,
+          "sha256": "a23d804974c142ae1941a2ce0e61d32401e95aee97c08159181762397d73600d"
+        }
+      ],
+      "Mathlib.Data.Fintype.Prod": [
+        {
+          "name": "Prod.lean",
+          "bytes": 3625,
+          "sha256": "2c91b32e3073d946d060f8e4b1497fc716a6e6f49002b42cecdca1cba550775d"
+        },
+        {
+          "name": "Prod.olean",
+          "bytes": 47432,
+          "sha256": "66c90f3e48072ad208f3cc17e5c513232522e22d0b14eb0bde0919612d84876c"
+        },
+        {
+          "name": "Prod.olean.private",
+          "bytes": 70472,
+          "sha256": "fb5cc5efde717134821ff2e56c03fdf077a4669139639ca610518dfe37181b78"
+        },
+        {
+          "name": "Prod.olean.server",
+          "bytes": 6504,
+          "sha256": "3d779219c3cd61a7df407b7208fe8158fe37240dfb690dbdf41036acdc47ce92"
+        },
+        {
+          "name": "Prod.ir",
+          "bytes": 3240,
+          "sha256": "2256dc7d4e9630bee3e9148fbf9b92dc24d9ddd23276e4b9d9bfd08427e465f7"
+        },
+        {
+          "name": "Prod.ir.sig",
+          "bytes": 248,
+          "sha256": "5267b4086ff96db296773c05ed6f147eb426d3498fee1e7f2f681710ac8d0111"
+        },
+        {
+          "name": "Prod.ilean",
+          "bytes": 8836,
+          "sha256": "c849dc5d729eb5a3b1bc854ab483d534e0f9742a18ee86070f735f70c59ae285"
+        }
+      ],
+      "Mathlib.Algebra.BigOperators.Group.Finset.Sigma": [
+        {
+          "name": "Sigma.lean",
+          "bytes": 6458,
+          "sha256": "49aa3ddde7e2d2e2ea92ecce52ff441c7255f17df5746b83f738ba0c73de9cfd"
+        },
+        {
+          "name": "Sigma.olean",
+          "bytes": 51200,
+          "sha256": "6ee1f8e6212519e1c46bc8a4cd3d419c925323faac27644186ab16c88fe9f113"
+        },
+        {
+          "name": "Sigma.olean.private",
+          "bytes": 134088,
+          "sha256": "42d5dbb47cde7aa34acde6bb576f125c0be60a64ecee87126b76f0a95f9fda3d"
+        },
+        {
+          "name": "Sigma.olean.server",
+          "bytes": 11864,
+          "sha256": "09ccbd60789a0e4666cf63ff0251f92bc358f321cec6961ca9a9bd8b8fb28330"
+        },
+        {
+          "name": "Sigma.ir",
+          "bytes": 1952,
+          "sha256": "f640a1fc3d3ece0c62ee8c279b768f25c8cbe307e2f046dfa8abeb6b7da2e88d"
+        },
+        {
+          "name": "Sigma.ir.sig",
+          "bytes": 248,
+          "sha256": "9739213f56e5e0e245b818f559322c00d0787b9dd4162ac75083e2234c1336ce"
+        },
+        {
+          "name": "Sigma.ilean",
+          "bytes": 11875,
+          "sha256": "f2afebdb9cb4bf598e95994439d7a6e3c19ea07c18c6ea75365ccc040663d06b"
+        }
+      ],
+      "Mathlib.Data.Nat.Find": [
+        {
+          "name": "Find.lean",
+          "bytes": 10090,
+          "sha256": "0ee368ce7a21b3ad4dddb8a30511fdac61894b0a3badd81157dff02514a7dd08"
+        },
+        {
+          "name": "Find.olean",
+          "bytes": 71576,
+          "sha256": "6a750085e959fdd01cd4ef3a71b16d0cc521973ab287759189785f3105fc0c64"
+        },
+        {
+          "name": "Find.olean.private",
+          "bytes": 317504,
+          "sha256": "08415dcec97a7b233990c8a04855fd951893cf20854a4d68862efeb6c792ed8c"
+        },
+        {
+          "name": "Find.olean.server",
+          "bytes": 19424,
+          "sha256": "5850c52e8fb8496f91436ccf9036fc01dbda79403c36514213f8d87d3134456b"
+        },
+        {
+          "name": "Find.ir",
+          "bytes": 11456,
+          "sha256": "a067b95651a7a4726cbc7ef52713f1d0336bed6502c5ae79fe2848592e40f528"
+        },
+        {
+          "name": "Find.ir.sig",
+          "bytes": 248,
+          "sha256": "c763d15d13e8c5767e59aa54fee8f099e5cbf52976c4b2e1edc14ec8c9aa6ebf"
+        },
+        {
+          "name": "Find.ilean",
+          "bytes": 18300,
+          "sha256": "04e90d93cd71ab964559f8ff10dd347de37409104e5c7b1ae94583d302ede917"
+        }
+      ],
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic": [
+        {
+          "name": "Basic.lean",
+          "bytes": 53505,
+          "sha256": "9bb73d6509affe2a20a59ee7db83b17039ecf58753a710409f7b066ba4a1cef7"
+        },
+        {
+          "name": "Basic.olean",
+          "bytes": 492632,
+          "sha256": "69b851f7c1459088702edfcb55c90eb64fccd7c79525dcae01881f713a66d08d"
+        },
+        {
+          "name": "Basic.olean.private",
+          "bytes": 2262464,
+          "sha256": "248ec60e37eda3d4324b3fe90155cda73754871825ababe2e03c335f486ae3a5"
+        },
+        {
+          "name": "Basic.olean.server",
+          "bytes": 87344,
+          "sha256": "de7e46a3929e0b0049fa072d0cb43414357761b842b27f1434638dcbd82f71e2"
+        },
+        {
+          "name": "Basic.ir",
+          "bytes": 6096,
+          "sha256": "7c4a3c5cc5e2f1597ed18f924ef66a54b425cbeb20fe47d3976c938729ffcf64"
+        },
+        {
+          "name": "Basic.ir.sig",
+          "bytes": 248,
+          "sha256": "893c96b1789a43c232b64e8eb9552f2ab88d1136a7615328594e302fa83cfa1f"
+        },
+        {
+          "name": "Basic.ilean",
+          "bytes": 115981,
+          "sha256": "39338e603d9bcdfbe765bfae328bdc4bb95c081f2bd3100361ee6a97cd7dcc1d"
+        }
+      ]
+    },
+    "package_pins": {
+      "LeanSearchClient": "a80446b3b976e4057d01185d727bfe095cdd2ee5",
+      "Qq": "8fd9207ab2d145907fc9e34d772fe56a188c195f",
+      "aesop": "f87ccd51e281863b9c2122609584fed4e6146ead",
+      "batteries": "00039a73925e2518a9ad449e39f3f84d8805f8d8",
+      "importGraph": "f056aa77bfb9d33973444dc50bde42e58afbdc39",
+      "mathlib": "b7808c32e98265187e4a9da8ff7380cebbf94efc",
+      "plausible": "727982a6e4429c9700b7922891dc1cc912858e55",
+      "proofwidgets": "1e899575261fdacba2dfae571817964af264aee9"
+    },
+    "prior_physical_manifest_sha256": "450ee0743ff027edf1ef472bad26ccaacd2274ba92db342507ba9e85f4929fdf"
+  },
+  "old_reused_count": 17,
+  "new_positive_count": 8,
+  "new": {
+    "Q810ModularChallenge": {
+      "frozen_source": {
+        "name": "Q810ModularChallenge.lean",
+        "bytes": 6301,
+        "sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+      },
+      "accepted_source": {
+        "name": "Q810ModularChallenge.lean",
+        "bytes": 6301,
+        "sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+      },
+      "objects": [
+        {
+          "name": "Q810ModularChallenge.olean",
+          "bytes": 99984,
+          "sha256": "cb4fca6a1d55117ffcda7dd79d740dd986e8af15cc03fbae3d46f6ad964bfb90"
+        },
+        {
+          "name": "Q810ModularChallenge.ilean",
+          "bytes": 15721,
+          "sha256": "05bf957fdc245c8c36a58d5841c1530e0732735b7ec4a4e5881d145ba3877d6d"
+        }
+      ],
+      "diff": [],
+      "actual_ticket": {
+        "state": "exited",
+        "id": "6aabf828d6fa42aa8a0e939932d38e21",
+        "launched": true,
+        "reason": "",
+        "code": 0
+      },
+      "attempts": [
+        {
+          "ticket": {
+            "state": "exited",
+            "id": "6aabf828d6fa42aa8a0e939932d38e21",
+            "launched": true,
+            "reason": "",
+            "code": 0
+          },
+          "log": {
+            "name": "Q810ModularChallenge.attempt1.log",
+            "bytes": 835,
+            "sha256": "d559fbecb6ff381612d7a5ae10241b2a48bbdf201830d83283f5ca804e9339c4"
+          }
+        }
+      ],
+      "log": {
+        "name": "Q810ModularChallenge.attempt1.log",
+        "bytes": 835,
+        "sha256": "d559fbecb6ff381612d7a5ae10241b2a48bbdf201830d83283f5ca804e9339c4"
+      },
+      "semantic_change": "none; Byte-exact frozen source; no change."
+    },
+    "Q810ModularWeight": {
+      "frozen_source": {
+        "name": "Q810ModularWeight.lean",
+        "bytes": 3158,
+        "sha256": "7d16d034561ef75e2c94fdfbcdb107548cdf40b00b748785ce4ce4258f0e23eb"
+      },
+      "accepted_source": {
+        "name": "Q810ModularWeight.lean",
+        "bytes": 3158,
+        "sha256": "7d16d034561ef75e2c94fdfbcdb107548cdf40b00b748785ce4ce4258f0e23eb"
+      },
+      "objects": [
+        {
+          "name": "Q810ModularWeight.olean",
+          "bytes": 134392,
+          "sha256": "c45973b06f34375a2e6723c4b1cc2694e96ff0c31ab13d8498595d9acfa4bc31"
+        },
+        {
+          "name": "Q810ModularWeight.ilean",
+          "bytes": 11007,
+          "sha256": "f4fc3e8d50542ef322dd8c9abb6f502d043ffcf44864fc7366e7d7c6e0911cfb"
+        }
+      ],
+      "diff": [],
+      "actual_ticket": {
+        "state": "exited",
+        "id": "ad9aeed5e13342f1877d3ddefdf40342",
+        "launched": true,
+        "reason": "",
+        "code": 0
+      },
+      "attempts": [
+        {
+          "ticket": {
+            "state": "exited",
+            "id": "ad9aeed5e13342f1877d3ddefdf40342",
+            "launched": true,
+            "reason": "",
+            "code": 0
+          },
+          "log": {
+            "name": "Q810ModularWeight.attempt1.log",
+            "bytes": 2291,
+            "sha256": "0072590beafb24a4d3385966b003be059d34f5a4d75afa9a3b0195587a18ca41"
+          }
+        }
+      ],
+      "log": {
+        "name": "Q810ModularWeight.attempt1.log",
+        "bytes": 2291,
+        "sha256": "0072590beafb24a4d3385966b003be059d34f5a4d75afa9a3b0195587a18ca41"
+      },
+      "semantic_change": "none; Byte-exact frozen source; no change."
+    },
+    "Q810ModularOccupancy": {
+      "frozen_source": {
+        "name": "Q810ModularOccupancy.lean",
+        "bytes": 6960,
+        "sha256": "630e21b3dca2767a4495d14ab1daf19753bdf36b38635a20dd19af2759896018"
+      },
+      "accepted_source": {
+        "name": "Q810ModularOccupancy.lean",
+        "bytes": 6950,
+        "sha256": "2bb838e5bcc56aab5a8e918aa5c7b3f1c3f6589aceec521b8085003515a7f160"
+      },
+      "objects": [
+        {
+          "name": "Q810ModularOccupancy.olean",
+          "bytes": 185328,
+          "sha256": "fb4a605543c4413253d4905afabd8587c20121ef4035d72770d98d5e9b4a7176"
+        },
+        {
+          "name": "Q810ModularOccupancy.ilean",
+          "bytes": 25203,
+          "sha256": "6cae5c9cc596f383a12646c52170c9fb42f510452f879b228b516327d67297e6"
+        }
+      ],
+      "diff": [
+        "--- frozen",
+        "+++ accepted",
+        "@@ -21,7 +21,6 @@",
+        "     by_cases he : f a.val = f b.val",
+        "     · have he' : occupiedLabel f T a = occupiedLabel f T b := Subtype.ext he",
+        "       rw [he']",
+        "-      exact SimpleGraph.Reachable.refl _",
+        "     · have hb : (Q.induce (T.image f : Set I)).Adj (occupiedLabel f T a) (occupiedLabel f T b) :=",
+        "         (hG a.val b.val he).mp ha'",
+        "       exact hb.reachable",
+        "@@ -51,7 +50,7 @@",
+        "       simp [r,occupiedLabel]",
+        "     · by_cases hy : i = occupiedLabel f T y",
+        "       · subst i",
+        "-        simp [r,hx,occupiedLabel]",
+        "+        simp [r,hx,occupiedLabel,hne.symm]",
+        "       · simp only [r,if_neg hx,if_neg hy]",
+        "         exact Classical.choose_spec (hex i)",
+        "   let hom : (Q.induce (T.image f : Set I)) →g (G.induce (T : Set V)) :=",
+        "@@ -145,12 +144,12 @@",
+        "         SimpleGraph.Walk.reachable_of_mem_support (w := p) p.start_mem_support hx",
+        "       exact (mem_blockSet f i x.val).mpr",
+        "         ((retained_reachable_same f Q G hG i T hn he).mp ((mem_blockSet f i q.left).mp hl))",
+        "-    let hom : (J.induce Z) →g G.induce ((T ∩ A) : Set V) :=",
+        "+    let hom : (J.induce Z) →g G.induce ((T ∩ A : Finset V) : Set V) :=",
+        "       { toFun := fun z => ⟨z.val.val,Finset.mem_inter.mpr ⟨z.val.property,z.property⟩⟩",
+        "         map_rel' := fun e => e }",
+        "     exact ⟨(p.induce Z hall).map hom⟩",
+        "   · intro hc",
+        "-    let hom : G.induce ((T ∩ A) : Set V) →g J :=",
+        "+    let hom : G.induce ((T ∩ A : Finset V) : Set V) →g J :=",
+        "       { toFun := fun z => ⟨z.val,(Finset.mem_inter.mp z.property).1⟩",
+        "         map_rel' := fun e => e }",
+        "     exact SimpleGraph.Reachable.map hom hc"
+      ],
+      "actual_ticket": {
+        "state": "exited",
+        "id": "f9fde8a9f5e049a3ae6c83c4951d974d",
+        "launched": true,
+        "reason": "",
+        "code": 0
+      },
+      "attempts": [
+        {
+          "ticket": {
+            "state": "exited",
+            "id": "271b9f792196499a805494d58ce6a0a7",
+            "launched": true,
+            "reason": "",
+            "code": 1
+          },
+          "log": {
+            "name": "Q810ModularOccupancy.attempt1.log",
+            "bytes": 5205,
+            "sha256": "fca658ceef26bf51863691ca63b7089251d703b3280a8490c30aebb0f1cf0492"
+          }
+        },
+        {
+          "ticket": {
+            "state": "exited",
+            "id": "f9fde8a9f5e049a3ae6c83c4951d974d",
+            "launched": true,
+            "reason": "",
+            "code": 0
+          },
+          "log": {
+            "name": "Q810ModularOccupancy.attempt2.log",
+            "bytes": 4262,
+            "sha256": "fdc39b50b2dd6aec787610d7e4b8dd208c70888137084ea2b4d6ad547effe8dd"
+          }
+        }
+      ],
+      "log": {
+        "name": "Q810ModularOccupancy.attempt2.log",
+        "bytes": 4262,
+        "sha256": "fdc39b50b2dd6aec787610d7e4b8dd208c70888137084ea2b4d6ad547effe8dd"
+      },
+      "semantic_change": "none; Proof-only: remove redundant reflexivity tactic after closing rewrite, add hne.symm simp, explicitly cast both Finset intersections to Set in graph hom domains; all statements unchanged."
+    },
+    "Q810ModularTransport": {
+      "frozen_source": {
+        "name": "Q810ModularTransport.lean",
+        "bytes": 7476,
+        "sha256": "6719367e197a11af80d853f0c53a4e07cbdf1970054f47e33973dcf13c7d81f0"
+      },
+      "accepted_source": {
+        "name": "Q810ModularTransport.lean",
+        "bytes": 7476,
+        "sha256": "6719367e197a11af80d853f0c53a4e07cbdf1970054f47e33973dcf13c7d81f0"
+      },
+      "objects": [
+        {
+          "name": "Q810ModularTransport.olean",
+          "bytes": 228360,
+          "sha256": "8d746842ac59bfafd5517e924897bf96eac5cd6a15de8b435b9c525d3e709338"
+        },
+        {
+          "name": "Q810ModularTransport.ilean",
+          "bytes": 26294,
+          "sha256": "3ccfcc853abc4760ea70f96d5cb209be14ebd8caa8dd0ad593b99de42fec88be"
+        }
+      ],
+      "diff": [],
+      "actual_ticket": {
+        "state": "exited",
+        "id": "566e63dfed9c49db93fbeda0dc1e21ab",
+        "launched": true,
+        "reason": "",
+        "code": 0
+      },
+      "attempts": [
+        {
+          "ticket": {
+            "state": "exited",
+            "id": "566e63dfed9c49db93fbeda0dc1e21ab",
+            "launched": true,
+            "reason": "",
+            "code": 0
+          },
+          "log": {
+            "name": "Q810ModularTransport.attempt1.log",
+            "bytes": 835,
+            "sha256": "7219b7423f9241a39805ee88447af286c4647d11eb6998501b1ed8572b787c30"
+          }
+        }
+      ],
+      "log": {
+        "name": "Q810ModularTransport.attempt1.log",
+        "bytes": 835,
+        "sha256": "7219b7423f9241a39805ee88447af286c4647d11eb6998501b1ed8572b787c30"
+      },
+      "semantic_change": "none; Byte-exact frozen source; no change."
+    },
+    "Q810ModularBarrier": {
+      "frozen_source": {
+        "name": "Q810ModularBarrier.lean",
+        "bytes": 4764,
+        "sha256": "62f9869a908236044a90a12d18c9e130d577e3d94f159c5056443f8dd05fc744"
+      },
+      "accepted_source": {
+        "name": "Q810ModularBarrier.lean",
+        "bytes": 4764,
+        "sha256": "62f9869a908236044a90a12d18c9e130d577e3d94f159c5056443f8dd05fc744"
+      },
+      "objects": [
+        {
+          "name": "Q810ModularBarrier.olean",
+          "bytes": 256904,
+          "sha256": "579c6459ace37cc01c4f9e022edcc3824dc3dac84c3361774cae8adbae2d99cc"
+        },
+        {
+          "name": "Q810ModularBarrier.ilean",
+          "bytes": 15838,
+          "sha256": "6a13b42fb6af1c68a8f14293c74d86294d8e9f5e4fc20eb4f838891540e5e688"
+        }
+      ],
+      "diff": [],
+      "actual_ticket": {
+        "state": "exited",
+        "id": "ef985786e73e4d95ad15d476c4692391",
+        "launched": true,
+        "reason": "",
+        "code": 0
+      },
+      "attempts": [
+        {
+          "ticket": {
+            "state": "exited",
+            "id": "ef985786e73e4d95ad15d476c4692391",
+            "launched": true,
+            "reason": "",
+            "code": 0
+          },
+          "log": {
+            "name": "Q810ModularBarrier.attempt1.log",
+            "bytes": 826,
+            "sha256": "3569e5c0e6fbe92f477788bb26d714655aa381eaa6440be2ad0237a4da9a673a"
+          }
+        }
+      ],
+      "log": {
+        "name": "Q810ModularBarrier.attempt1.log",
+        "bytes": 826,
+        "sha256": "3569e5c0e6fbe92f477788bb26d714655aa381eaa6440be2ad0237a4da9a673a"
+      },
+      "semantic_change": "none; Byte-exact frozen source; no change."
+    },
+    "Q810ModularClosure": {
+      "frozen_source": {
+        "name": "Q810ModularClosure.lean",
+        "bytes": 6660,
+        "sha256": "c24964fbb7cac5f21c0666d953b335c4c708621c40b29da588574f62a024deac"
+      },
+      "accepted_source": {
+        "name": "Q810ModularClosure.lean",
+        "bytes": 6660,
+        "sha256": "c24964fbb7cac5f21c0666d953b335c4c708621c40b29da588574f62a024deac"
+      },
+      "objects": [
+        {
+          "name": "Q810ModularClosure.olean",
+          "bytes": 381952,
+          "sha256": "ac1289ee15b29dcda23c13b78321f4d1ddae91eb46ee751d56d1267720a67d5d"
+        },
+        {
+          "name": "Q810ModularClosure.ilean",
+          "bytes": 20950,
+          "sha256": "1bd82548748005366efa723732c291dacf326aa1f25118c285d2aa5b1e05736b"
+        }
+      ],
+      "diff": [],
+      "actual_ticket": {
+        "state": "exited",
+        "id": "472e10aef4494859b1947bafbeca657d",
+        "launched": true,
+        "reason": "",
+        "code": 0
+      },
+      "attempts": [
+        {
+          "ticket": {
+            "state": "exited",
+            "id": "472e10aef4494859b1947bafbeca657d",
+            "launched": true,
+            "reason": "",
+            "code": 0
+          },
+          "log": {
+            "name": "Q810ModularClosure.attempt1.log",
+            "bytes": 1678,
+            "sha256": "195f77b21ab5cb556eeed920d9169fde244fcde89c299621e79c5d651a368ac1"
+          }
+        }
+      ],
+      "log": {
+        "name": "Q810ModularClosure.attempt1.log",
+        "bytes": 1678,
+        "sha256": "195f77b21ab5cb556eeed920d9169fde244fcde89c299621e79c5d651a368ac1"
+      },
+      "semantic_change": "none; Byte-exact frozen source; no change."
+    },
+    "Q810ModularOriginal": {
+      "frozen_source": {
+        "name": "Q810ModularOriginal.lean",
+        "bytes": 2250,
+        "sha256": "12ac78274afd6cdea4bc2c8d6200c1e742b2495ddf1a73287afb31114642920d"
+      },
+      "accepted_source": {
+        "name": "Q810ModularOriginal.lean",
+        "bytes": 2250,
+        "sha256": "12ac78274afd6cdea4bc2c8d6200c1e742b2495ddf1a73287afb31114642920d"
+      },
+      "objects": [
+        {
+          "name": "Q810ModularOriginal.olean",
+          "bytes": 159120,
+          "sha256": "55004514bf51e837c5b822956d7478d7ab08793c324dd065dbe2e7f772ecc65d"
+        },
+        {
+          "name": "Q810ModularOriginal.ilean",
+          "bytes": 5570,
+          "sha256": "502250e128e8c54579b936fd7c617fbbb023af1684494b7e3f69208344d8cdb5"
+        }
+      ],
+      "diff": [],
+      "actual_ticket": {
+        "state": "exited",
+        "id": "bcdb4633fb3c47c2a9de1768d353406f",
+        "launched": true,
+        "reason": "",
+        "code": 0
+      },
+      "attempts": [
+        {
+          "ticket": {
+            "state": "exited",
+            "id": "bcdb4633fb3c47c2a9de1768d353406f",
+            "launched": true,
+            "reason": "",
+            "code": 0
+          },
+          "log": {
+            "name": "Q810ModularOriginal.attempt1.log",
+            "bytes": 831,
+            "sha256": "7cd3dd7b43bd509146ba99227f3328b4f764495347a2c4172faec1617b9fe73b"
+          }
+        }
+      ],
+      "log": {
+        "name": "Q810ModularOriginal.attempt1.log",
+        "bytes": 831,
+        "sha256": "7cd3dd7b43bd509146ba99227f3328b4f764495347a2c4172faec1617b9fe73b"
+      },
+      "semantic_change": "none; Byte-exact frozen source; no change."
+    },
+    "Q810ModularAudit": {
+      "frozen_source": {
+        "name": "Q810ModularAudit.lean",
+        "bytes": 5090,
+        "sha256": "b7c518a349aabff624efb9cf72e39782b80a527e186e014ba897dfa35ef6226d"
+      },
+      "accepted_source": {
+        "name": "Q810ModularAudit.lean",
+        "bytes": 5097,
+        "sha256": "2db3aa7a7e2cfbeacfd999eed2c94146778c35e9fa21da754619d63ce1fb40d2"
+      },
+      "objects": [
+        {
+          "name": "Q810ModularAudit.olean",
+          "bytes": 263416,
+          "sha256": "c9b87636a0577fb95ff82dcf44b3153aacdec6450775fe2a7860bd016b912b4e"
+        },
+        {
+          "name": "Q810ModularAudit.ilean",
+          "bytes": 21625,
+          "sha256": "3372fa926ecabacc1ef284e961582a524761e1d95aec9d1079de6fcb6a22709b"
+        }
+      ],
+      "diff": [
+        "--- frozen",
+        "+++ accepted",
+        "@@ -117,7 +117,7 @@",
+        "       ((⊥ : SimpleGraph (Fin 2)).induce (blockSet (id : Fin 2 → Fin 2) i : Set (Fin 2))) = ∅ := by",
+        "     ext q",
+        "     simp",
+        "-  simp [Q810.distance,hz]",
+        "+  rw [Q810.distance,hz] <;> simp",
+        " ",
+        " theorem guard_sameQuotient :",
+        "     SameQuotient (id : Fin 2 → Fin 2) (⊥ : SimpleGraph (Fin 2))"
+      ],
+      "actual_ticket": {
+        "state": "exited",
+        "id": "9081db44747749cba8255ca69ca207cb",
+        "launched": true,
+        "reason": "",
+        "code": 0
+      },
+      "attempts": [
+        {
+          "ticket": {
+            "state": "exited",
+            "id": "6ba975a8b91644379256a3c0c8f7f49d",
+            "launched": true,
+            "reason": "",
+            "code": 1
+          },
+          "log": {
+            "name": "Q810ModularAudit.attempt1.log",
+            "bytes": 1593,
+            "sha256": "8cc042484040583069dc5afb45faa1e941378d6f00e92ee0254658aa4f6eb171"
+          }
+        },
+        {
+          "ticket": {
+            "state": "exited",
+            "id": "9081db44747749cba8255ca69ca207cb",
+            "launched": true,
+            "reason": "",
+            "code": 0
+          },
+          "log": {
+            "name": "Q810ModularAudit.attempt2.log",
+            "bytes": 1558,
+            "sha256": "763d230a7cff5b62a90d4d49dcbabdb266891a59823674334070edf4b2b743f4"
+          }
+        }
+      ],
+      "log": {
+        "name": "Q810ModularAudit.attempt2.log",
+        "bytes": 1558,
+        "sha256": "763d230a7cff5b62a90d4d49dcbabdb266891a59823674334070edf4b2b743f4"
+      },
+      "semantic_change": "none; Proof-only: rewrite exact Q810.distance and mismatches-empty identity prior to simp in guard_weighted_zero; all statements unchanged."
+    }
+  },
+  "audit": {
+    "count": 87,
+    "targets": [
+      {
+        "name": "Q810.ModularChallenge.blockSet",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 12,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.neighboringVertices",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 15,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.freeVertices",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 19,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.weight",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 23,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.neighborSum",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 26,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.SameQuotient",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 30,
+        "axioms": []
+      },
+      {
+        "name": "Q810.ModularChallenge.NoCrossAdd",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 33,
+        "axioms": []
+      },
+      {
+        "name": "Q810.ModularChallenge.Threshold",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 36,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.weightedDistance",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 39,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.childrenGood",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 45,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.qualifyingBlock",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 48,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.WeightGoal",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 52,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.WeightedGoal",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 57,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.NoCrossAddLowerGoal",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 62,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.CrossAddLowerGoal",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 69,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.EnhancedCapGoal",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 76,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.GoodGoal",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 83,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.AllNontrivialGoal",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 87,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.OriginalGoal",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 92,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.SingleUnorderedChange",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 103,
+        "axioms": []
+      },
+      {
+        "name": "Q810.ModularChallenge.SourceNearest",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 108,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.OriginalBridgeGoal",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 113,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.WrongGuardGoal",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 118,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.p4Quotient",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 123,
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.p4Block",
+        "defining_module": "Q810ModularChallenge",
+        "source": "Q810ModularChallenge.lean",
+        "line": 126,
+        "axioms": [
+          "propext"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.mem_blockSet",
+        "defining_module": "Q810ModularWeight",
+        "source": "Q810ModularWeight.lean",
+        "line": 9,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.mem_neighboringVertices",
+        "defining_module": "Q810ModularWeight",
+        "source": "Q810ModularWeight.lean",
+        "line": 13,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.mem_freeVertices",
+        "defining_module": "Q810ModularWeight",
+        "source": "Q810ModularWeight.lean",
+        "line": 18,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.free_subset_opposite",
+        "defining_module": "Q810ModularWeight",
+        "source": "Q810ModularWeight.lean",
+        "line": 23,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.block_neighbor_disjoint",
+        "defining_module": "Q810ModularWeight",
+        "source": "Q810ModularWeight.lean",
+        "line": 29,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.free_eq_complement",
+        "defining_module": "Q810ModularWeight",
+        "source": "Q810ModularWeight.lean",
+        "line": 38,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.block_weight_le",
+        "defining_module": "Q810ModularWeight",
+        "source": "Q810ModularWeight.lean",
+        "line": 44,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.weight_eq_neighborSum",
+        "defining_module": "Q810ModularWeight",
+        "source": "Q810ModularWeight.lean",
+        "line": 51,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.free_card",
+        "defining_module": "Q810ModularWeight",
+        "source": "Q810ModularWeight.lean",
+        "line": 69,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.weightGoal",
+        "defining_module": "Q810ModularWeight",
+        "source": "Q810ModularWeight.lean",
+        "line": 77,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.occupiedLabel",
+        "defining_module": "Q810ModularOccupancy",
+        "source": "Q810ModularOccupancy.lean",
+        "line": 9,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.reachable_to_occupied",
+        "defining_module": "Q810ModularOccupancy",
+        "source": "Q810ModularOccupancy.lean",
+        "line": 13,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.reachable_from_occupied",
+        "defining_module": "Q810ModularOccupancy",
+        "source": "Q810ModularOccupancy.lean",
+        "line": 32,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.cross_query_iff_occupied",
+        "defining_module": "Q810ModularOccupancy",
+        "source": "Q810ModularOccupancy.lean",
+        "line": 71,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.connected_of_occupied_neighbor",
+        "defining_module": "Q810ModularOccupancy",
+        "source": "Q810ModularOccupancy.lean",
+        "line": 80,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.retained_adj_same",
+        "defining_module": "Q810ModularOccupancy",
+        "source": "Q810ModularOccupancy.lean",
+        "line": 95,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.retained_reachable_same",
+        "defining_module": "Q810ModularOccupancy",
+        "source": "Q810ModularOccupancy.lean",
+        "line": 113,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.sameQuotient_noCrossAdd",
+        "defining_module": "Q810ModularOccupancy",
+        "source": "Q810ModularOccupancy.lean",
+        "line": 122,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.connected_retain_block",
+        "defining_module": "Q810ModularOccupancy",
+        "source": "Q810ModularOccupancy.lean",
+        "line": 126,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.pad_free_no_neighbor",
+        "defining_module": "Q810ModularTransport",
+        "source": "Q810ModularTransport.lean",
+        "line": 10,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.pad_free_connect",
+        "defining_module": "Q810ModularTransport",
+        "source": "Q810ModularTransport.lean",
+        "line": 21,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.mismatch_same_label",
+        "defining_module": "Q810ModularTransport",
+        "source": "Q810ModularTransport.lean",
+        "line": 38,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.mismatch_no_neighbor",
+        "defining_module": "Q810ModularTransport",
+        "source": "Q810ModularTransport.lean",
+        "line": 47,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.pad_free_injOn",
+        "defining_module": "Q810ModularTransport",
+        "source": "Q810ModularTransport.lean",
+        "line": 57,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.pad_free_mismatch_subset",
+        "defining_module": "Q810ModularTransport",
+        "source": "Q810ModularTransport.lean",
+        "line": 72,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.pad_free_mismatch_eq",
+        "defining_module": "Q810ModularTransport",
+        "source": "Q810ModularTransport.lean",
+        "line": 86,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.pad_free_card",
+        "defining_module": "Q810ModularTransport",
+        "source": "Q810ModularTransport.lean",
+        "line": 113,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.mismatch_fiber_card",
+        "defining_module": "Q810ModularTransport",
+        "source": "Q810ModularTransport.lean",
+        "line": 124,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.weightedGoal",
+        "defining_module": "Q810ModularTransport",
+        "source": "Q810ModularTransport.lean",
+        "line": 131,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.noCrossAddLowerGoal",
+        "defining_module": "Q810ModularTransport",
+        "source": "Q810ModularTransport.lean",
+        "line": 143,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.cross_add_bound_ordered",
+        "defining_module": "Q810ModularBarrier",
+        "source": "Q810ModularBarrier.lean",
+        "line": 9,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.cross_add_bound_side",
+        "defining_module": "Q810ModularBarrier",
+        "source": "Q810ModularBarrier.lean",
+        "line": 84,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.crossAddLowerGoal",
+        "defining_module": "Q810ModularBarrier",
+        "source": "Q810ModularBarrier.lean",
+        "line": 95,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.toggle_sameQuotient",
+        "defining_module": "Q810ModularClosure",
+        "source": "Q810ModularClosure.lean",
+        "line": 10,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.toggle_other_block",
+        "defining_module": "Q810ModularClosure",
+        "source": "Q810ModularClosure.lean",
+        "line": 22,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.toggle_weighted_distance",
+        "defining_module": "Q810ModularClosure",
+        "source": "Q810ModularClosure.lean",
+        "line": 35,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.enhancedCapGoal",
+        "defining_module": "Q810ModularClosure",
+        "source": "Q810ModularClosure.lean",
+        "line": 55,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.child_cap_of_nontrivial",
+        "defining_module": "Q810ModularClosure",
+        "source": "Q810ModularClosure.lean",
+        "line": 72,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.noCrossAdd_equal_children_le",
+        "defining_module": "Q810ModularClosure",
+        "source": "Q810ModularClosure.lean",
+        "line": 82,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.noCrossAdd_dominates",
+        "defining_module": "Q810ModularClosure",
+        "source": "Q810ModularClosure.lean",
+        "line": 95,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.goodGoal",
+        "defining_module": "Q810ModularClosure",
+        "source": "Q810ModularClosure.lean",
+        "line": 112,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.allNontrivialGoal",
+        "defining_module": "Q810ModularClosure",
+        "source": "Q810ModularClosure.lean",
+        "line": 140,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.originalGoal",
+        "defining_module": "Q810ModularOriginal",
+        "source": "Q810ModularOriginal.lean",
+        "line": 9,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.singleChange_eq_toggle",
+        "defining_module": "Q810ModularOriginal",
+        "source": "Q810ModularOriginal.lean",
+        "line": 19,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.originalBridgeGoal",
+        "defining_module": "Q810ModularOriginal",
+        "source": "Q810ModularOriginal.lean",
+        "line": 33,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.modular_source_nearest",
+        "defining_module": "Q810ModularOriginal",
+        "source": "Q810ModularOriginal.lean",
+        "line": 47,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.good_bot_card_two",
+        "defining_module": "Q810ModularAudit",
+        "source": "Q810ModularAudit.lean",
+        "line": 9,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.p4Graph",
+        "defining_module": "Q810ModularAudit",
+        "source": "Q810ModularAudit.lean",
+        "line": 32,
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.p4_surjective",
+        "defining_module": "Q810ModularAudit",
+        "source": "Q810ModularAudit.lean",
+        "line": 34,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.p4_block_card",
+        "defining_module": "Q810ModularAudit",
+        "source": "Q810ModularAudit.lean",
+        "line": 36,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.p4_sameQuotient",
+        "defining_module": "Q810ModularAudit",
+        "source": "Q810ModularAudit.lean",
+        "line": 38,
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.p4_child_bot",
+        "defining_module": "Q810ModularAudit",
+        "source": "Q810ModularAudit.lean",
+        "line": 42,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.p4_childrenGood",
+        "defining_module": "Q810ModularAudit",
+        "source": "Q810ModularAudit.lean",
+        "line": 50,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.p4_good",
+        "defining_module": "Q810ModularAudit",
+        "source": "Q810ModularAudit.lean",
+        "line": 56,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.p4_closest",
+        "defining_module": "Q810ModularAudit",
+        "source": "Q810ModularAudit.lean",
+        "line": 60,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.p4_sourceNearest",
+        "defining_module": "Q810ModularAudit",
+        "source": "Q810ModularAudit.lean",
+        "line": 63,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.p4_induced_path",
+        "defining_module": "Q810ModularAudit",
+        "source": "Q810ModularAudit.lean",
+        "line": 66,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.guard_edge_top",
+        "defining_module": "Q810ModularAudit",
+        "source": "Q810ModularAudit.lean",
+        "line": 71,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.guard_distance",
+        "defining_module": "Q810ModularAudit",
+        "source": "Q810ModularAudit.lean",
+        "line": 87,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.guard_weighted_zero",
+        "defining_module": "Q810ModularAudit",
+        "source": "Q810ModularAudit.lean",
+        "line": 97,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.guard_sameQuotient",
+        "defining_module": "Q810ModularAudit",
+        "source": "Q810ModularAudit.lean",
+        "line": 122,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.ModularChallenge.guard_false",
+        "defining_module": "Q810ModularAudit",
+        "source": "Q810ModularAudit.lean",
+        "line": 128,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ],
+    "batches": [
+      {
+        "id": "first",
+        "directory": "work/audits",
+        "count": 35,
+        "targets": [
+          {
+            "name": "Q810.ModularChallenge.blockSet",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 12,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.neighboringVertices",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 15,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.freeVertices",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 19,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.weight",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 23,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.neighborSum",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 26,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.SameQuotient",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 30,
+            "axioms": []
+          },
+          {
+            "name": "Q810.ModularChallenge.NoCrossAdd",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 33,
+            "axioms": []
+          },
+          {
+            "name": "Q810.ModularChallenge.Threshold",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 36,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.weightedDistance",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 39,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.childrenGood",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 45,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.qualifyingBlock",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 48,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.WeightGoal",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 52,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.WeightedGoal",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 57,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.NoCrossAddLowerGoal",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 62,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.CrossAddLowerGoal",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 69,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.EnhancedCapGoal",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 76,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.GoodGoal",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 83,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.AllNontrivialGoal",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 87,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.OriginalGoal",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 92,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.SingleUnorderedChange",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 103,
+            "axioms": []
+          },
+          {
+            "name": "Q810.ModularChallenge.SourceNearest",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 108,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.OriginalBridgeGoal",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 113,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.WrongGuardGoal",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 118,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.p4Quotient",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 123,
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.p4Block",
+            "defining_module": "Q810ModularChallenge",
+            "source": "Q810ModularChallenge.lean",
+            "line": 126,
+            "axioms": [
+              "propext"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.mem_blockSet",
+            "defining_module": "Q810ModularWeight",
+            "source": "Q810ModularWeight.lean",
+            "line": 9,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.mem_neighboringVertices",
+            "defining_module": "Q810ModularWeight",
+            "source": "Q810ModularWeight.lean",
+            "line": 13,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.mem_freeVertices",
+            "defining_module": "Q810ModularWeight",
+            "source": "Q810ModularWeight.lean",
+            "line": 18,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.free_subset_opposite",
+            "defining_module": "Q810ModularWeight",
+            "source": "Q810ModularWeight.lean",
+            "line": 23,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.block_neighbor_disjoint",
+            "defining_module": "Q810ModularWeight",
+            "source": "Q810ModularWeight.lean",
+            "line": 29,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.free_eq_complement",
+            "defining_module": "Q810ModularWeight",
+            "source": "Q810ModularWeight.lean",
+            "line": 38,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.block_weight_le",
+            "defining_module": "Q810ModularWeight",
+            "source": "Q810ModularWeight.lean",
+            "line": 44,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.weight_eq_neighborSum",
+            "defining_module": "Q810ModularWeight",
+            "source": "Q810ModularWeight.lean",
+            "line": 51,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.free_card",
+            "defining_module": "Q810ModularWeight",
+            "source": "Q810ModularWeight.lean",
+            "line": 69,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.weightGoal",
+            "defining_module": "Q810ModularWeight",
+            "source": "Q810ModularWeight.lean",
+            "line": 77,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        ],
+        "existence": {
+          "ticket": {
+            "state": "exited",
+            "id": "859bbbb4dfce4a1fa01cc99e17063a74",
+            "launched": true,
+            "reason": "",
+            "code": 0
+          },
+          "log": {
+            "name": "targets-check.native.log",
+            "bytes": 6772,
+            "sha256": "9bf7ba60d1222739065aec4e4a63ebb51c7fe9d0f42515a1017eb2226da0fa22"
+          },
+          "source": {
+            "name": "TargetsCheck.lean",
+            "bytes": 1566,
+            "sha256": "c884c554415553672c4f3246f31836a91e5a9ed33bdd212260136ef6630da827"
+          }
+        },
+        "collector": {
+          "ticket": {
+            "state": "exited",
+            "id": "72af1c59419b4d34a22f036c4eb732b5",
+            "launched": true,
+            "reason": "",
+            "code": 0
+          },
+          "log": {
+            "name": "targets-collector.native.log",
+            "bytes": 3074,
+            "sha256": "8470b568d8e913fd13dce719431a66fddd304f0e70d19b236892f1647564e6a4"
+          },
+          "request": {
+            "name": "targets.request.json",
+            "bytes": 2229,
+            "sha256": "379a7b92bc904e93b93dd7f3bc9ac3068622cef2f7b81cb6a1bef6ec7ff072e7"
+          },
+          "response": {
+            "name": "targets.response.json",
+            "bytes": 1368,
+            "sha256": "67e279ce78751fc1379c36308212a7e64e61ad579b4b9e0678f74a48fc6a3166"
+          },
+          "stderr": {
+            "name": "targets.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      {
+        "id": "second",
+        "directory": "work/audits/second",
+        "count": 52,
+        "targets": [
+          {
+            "name": "Q810.ModularChallenge.occupiedLabel",
+            "defining_module": "Q810ModularOccupancy",
+            "source": "Q810ModularOccupancy.lean",
+            "line": 9,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.reachable_to_occupied",
+            "defining_module": "Q810ModularOccupancy",
+            "source": "Q810ModularOccupancy.lean",
+            "line": 13,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.reachable_from_occupied",
+            "defining_module": "Q810ModularOccupancy",
+            "source": "Q810ModularOccupancy.lean",
+            "line": 32,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.cross_query_iff_occupied",
+            "defining_module": "Q810ModularOccupancy",
+            "source": "Q810ModularOccupancy.lean",
+            "line": 71,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.connected_of_occupied_neighbor",
+            "defining_module": "Q810ModularOccupancy",
+            "source": "Q810ModularOccupancy.lean",
+            "line": 80,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.retained_adj_same",
+            "defining_module": "Q810ModularOccupancy",
+            "source": "Q810ModularOccupancy.lean",
+            "line": 95,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.retained_reachable_same",
+            "defining_module": "Q810ModularOccupancy",
+            "source": "Q810ModularOccupancy.lean",
+            "line": 113,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.sameQuotient_noCrossAdd",
+            "defining_module": "Q810ModularOccupancy",
+            "source": "Q810ModularOccupancy.lean",
+            "line": 122,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.connected_retain_block",
+            "defining_module": "Q810ModularOccupancy",
+            "source": "Q810ModularOccupancy.lean",
+            "line": 126,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.pad_free_no_neighbor",
+            "defining_module": "Q810ModularTransport",
+            "source": "Q810ModularTransport.lean",
+            "line": 10,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.pad_free_connect",
+            "defining_module": "Q810ModularTransport",
+            "source": "Q810ModularTransport.lean",
+            "line": 21,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.mismatch_same_label",
+            "defining_module": "Q810ModularTransport",
+            "source": "Q810ModularTransport.lean",
+            "line": 38,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.mismatch_no_neighbor",
+            "defining_module": "Q810ModularTransport",
+            "source": "Q810ModularTransport.lean",
+            "line": 47,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.pad_free_injOn",
+            "defining_module": "Q810ModularTransport",
+            "source": "Q810ModularTransport.lean",
+            "line": 57,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.pad_free_mismatch_subset",
+            "defining_module": "Q810ModularTransport",
+            "source": "Q810ModularTransport.lean",
+            "line": 72,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.pad_free_mismatch_eq",
+            "defining_module": "Q810ModularTransport",
+            "source": "Q810ModularTransport.lean",
+            "line": 86,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.pad_free_card",
+            "defining_module": "Q810ModularTransport",
+            "source": "Q810ModularTransport.lean",
+            "line": 113,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.mismatch_fiber_card",
+            "defining_module": "Q810ModularTransport",
+            "source": "Q810ModularTransport.lean",
+            "line": 124,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.weightedGoal",
+            "defining_module": "Q810ModularTransport",
+            "source": "Q810ModularTransport.lean",
+            "line": 131,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.noCrossAddLowerGoal",
+            "defining_module": "Q810ModularTransport",
+            "source": "Q810ModularTransport.lean",
+            "line": 143,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.cross_add_bound_ordered",
+            "defining_module": "Q810ModularBarrier",
+            "source": "Q810ModularBarrier.lean",
+            "line": 9,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.cross_add_bound_side",
+            "defining_module": "Q810ModularBarrier",
+            "source": "Q810ModularBarrier.lean",
+            "line": 84,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.crossAddLowerGoal",
+            "defining_module": "Q810ModularBarrier",
+            "source": "Q810ModularBarrier.lean",
+            "line": 95,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.toggle_sameQuotient",
+            "defining_module": "Q810ModularClosure",
+            "source": "Q810ModularClosure.lean",
+            "line": 10,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.toggle_other_block",
+            "defining_module": "Q810ModularClosure",
+            "source": "Q810ModularClosure.lean",
+            "line": 22,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.toggle_weighted_distance",
+            "defining_module": "Q810ModularClosure",
+            "source": "Q810ModularClosure.lean",
+            "line": 35,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.enhancedCapGoal",
+            "defining_module": "Q810ModularClosure",
+            "source": "Q810ModularClosure.lean",
+            "line": 55,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.child_cap_of_nontrivial",
+            "defining_module": "Q810ModularClosure",
+            "source": "Q810ModularClosure.lean",
+            "line": 72,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.noCrossAdd_equal_children_le",
+            "defining_module": "Q810ModularClosure",
+            "source": "Q810ModularClosure.lean",
+            "line": 82,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.noCrossAdd_dominates",
+            "defining_module": "Q810ModularClosure",
+            "source": "Q810ModularClosure.lean",
+            "line": 95,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.goodGoal",
+            "defining_module": "Q810ModularClosure",
+            "source": "Q810ModularClosure.lean",
+            "line": 112,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.allNontrivialGoal",
+            "defining_module": "Q810ModularClosure",
+            "source": "Q810ModularClosure.lean",
+            "line": 140,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.originalGoal",
+            "defining_module": "Q810ModularOriginal",
+            "source": "Q810ModularOriginal.lean",
+            "line": 9,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.singleChange_eq_toggle",
+            "defining_module": "Q810ModularOriginal",
+            "source": "Q810ModularOriginal.lean",
+            "line": 19,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.originalBridgeGoal",
+            "defining_module": "Q810ModularOriginal",
+            "source": "Q810ModularOriginal.lean",
+            "line": 33,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.modular_source_nearest",
+            "defining_module": "Q810ModularOriginal",
+            "source": "Q810ModularOriginal.lean",
+            "line": 47,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.good_bot_card_two",
+            "defining_module": "Q810ModularAudit",
+            "source": "Q810ModularAudit.lean",
+            "line": 9,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.p4Graph",
+            "defining_module": "Q810ModularAudit",
+            "source": "Q810ModularAudit.lean",
+            "line": 32,
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.p4_surjective",
+            "defining_module": "Q810ModularAudit",
+            "source": "Q810ModularAudit.lean",
+            "line": 34,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.p4_block_card",
+            "defining_module": "Q810ModularAudit",
+            "source": "Q810ModularAudit.lean",
+            "line": 36,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.p4_sameQuotient",
+            "defining_module": "Q810ModularAudit",
+            "source": "Q810ModularAudit.lean",
+            "line": 38,
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.p4_child_bot",
+            "defining_module": "Q810ModularAudit",
+            "source": "Q810ModularAudit.lean",
+            "line": 42,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.p4_childrenGood",
+            "defining_module": "Q810ModularAudit",
+            "source": "Q810ModularAudit.lean",
+            "line": 50,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.p4_good",
+            "defining_module": "Q810ModularAudit",
+            "source": "Q810ModularAudit.lean",
+            "line": 56,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.p4_closest",
+            "defining_module": "Q810ModularAudit",
+            "source": "Q810ModularAudit.lean",
+            "line": 60,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.p4_sourceNearest",
+            "defining_module": "Q810ModularAudit",
+            "source": "Q810ModularAudit.lean",
+            "line": 63,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.p4_induced_path",
+            "defining_module": "Q810ModularAudit",
+            "source": "Q810ModularAudit.lean",
+            "line": 66,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.guard_edge_top",
+            "defining_module": "Q810ModularAudit",
+            "source": "Q810ModularAudit.lean",
+            "line": 71,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.guard_distance",
+            "defining_module": "Q810ModularAudit",
+            "source": "Q810ModularAudit.lean",
+            "line": 87,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.guard_weighted_zero",
+            "defining_module": "Q810ModularAudit",
+            "source": "Q810ModularAudit.lean",
+            "line": 97,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.guard_sameQuotient",
+            "defining_module": "Q810ModularAudit",
+            "source": "Q810ModularAudit.lean",
+            "line": 122,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "name": "Q810.ModularChallenge.guard_false",
+            "defining_module": "Q810ModularAudit",
+            "source": "Q810ModularAudit.lean",
+            "line": 128,
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        ],
+        "existence": {
+          "ticket": {
+            "state": "exited",
+            "id": "d88d711e326040ecba4d1358674618f2",
+            "launched": true,
+            "reason": "",
+            "code": 0
+          },
+          "log": {
+            "name": "targets-check.native.log",
+            "bytes": 17125,
+            "sha256": "748296351b4539f6d5afda91b2c32e6022768d2c45b925d58aea5032a24cecc2"
+          },
+          "source": {
+            "name": "TargetsCheck.lean",
+            "bytes": 2499,
+            "sha256": "de613dd2313b0e1612f941cadba01846ab9ba4df044ff63168e1f3ba19a40c6e"
+          }
+        },
+        "collector": {
+          "ticket": {
+            "state": "exited",
+            "id": "343ae5c25a76450ea36757f867c429c7",
+            "launched": true,
+            "reason": "",
+            "code": 0
+          },
+          "log": {
+            "name": "targets-collector.native.log",
+            "bytes": 4832,
+            "sha256": "b07e96fcea39933070f62294f481618456479e4e3b7a624f2044cf7f7e151b06"
+          },
+          "request": {
+            "name": "targets.request.json",
+            "bytes": 3077,
+            "sha256": "e0bfe45353d299e21861e39f39de72cf793a2dcd2cdb07fac9fc4df60b1291dd"
+          },
+          "response": {
+            "name": "targets.response.json",
+            "bytes": 2252,
+            "sha256": "90285363966bf7e44e1f55704615af4558e69dfb69dcbbba74ad317db755b253"
+          },
+          "stderr": {
+            "name": "targets.stderr.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    ],
+    "ownership": "Source-backed actual fully qualified declaration and exact accepted source line; not a separate kernel owner query.",
+    "proof_goal_bindings": {
+      "WeightGoal": "Q810ModularWeight.weightGoal",
+      "WeightedGoal": "Q810ModularTransport.weightedGoal",
+      "NoCrossAddLowerGoal": "Q810ModularTransport.noCrossAddLowerGoal",
+      "CrossAddLowerGoal": "Q810ModularBarrier.crossAddLowerGoal",
+      "EnhancedCapGoal": "Q810ModularClosure.enhancedCapGoal",
+      "GoodGoal": "Q810ModularClosure.goodGoal",
+      "AllNontrivialGoal": "Q810ModularClosure.allNontrivialGoal",
+      "OriginalGoal": "Q810ModularOriginal.originalGoal",
+      "OriginalBridgeGoal": "Q810ModularOriginal.originalBridgeGoal"
+    },
+    "distribution": {
+      "Classical.choice+Quot.sound+propext": 80,
+      "none": 3,
+      "Quot.sound+propext": 3,
+      "propext": 1
+    }
+  },
+  "negative": {
+    "source": {
+      "name": "Q810ModularWrong.lean",
+      "bytes": 404,
+      "sha256": "332f1fe02caadd10d1f46190ded2a336d2a713db2333dea4d72156bd230369ef"
+    },
+    "ticket": {
+      "state": "exited",
+      "id": "b70a50cd29b644fd8e3941cd010656d9",
+      "launched": true,
+      "reason": "",
+      "code": 1
+    },
+    "log": {
+      "name": "Q810ModularWrong.native.log",
+      "bytes": 816,
+      "sha256": "833e04e4075094d860778946b9de94836b67a8de53ff56e203f6d2bd274eb325"
+    },
+    "actual_math_errors": [
+      {
+        "line": 9,
+        "column": 2,
+        "proposition_after_rewrite": "1 = 0",
+        "message": "Tactic decide proved that the proposition is false"
+      }
+    ],
+    "no_object": true,
+    "count": 1
+  },
+  "comparator": "not requested/executed; statement-track case; no external matched verdict",
+  "private_receipt_sha256": "68ff0989113ec2e029e4922caf8b28483cfe48aac1db0cb963e08dd9b565e8eb",
+  "source_package_scope": "8 accepted new sources (trusted statement definitions plus 7 proof modules), 17 exact inherited prerequisite sources, two disjoint official audit batches and text-only true negative. No Windows binaries/raw logs."
+}

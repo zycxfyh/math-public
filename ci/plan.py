@@ -1134,6 +1134,26 @@ def qualify_generic_policy_transition(statuses, base, inventory, env=None):
     return qualify_exact_policy_transition(statuses,base,inventory,env,GENERIC_TRANSITION_ANCHOR,GENERIC_TRANSITION_PLAN_FILES,GENERIC_TRANSITION)
 
 
+# One-shot separately approved lineage-policy delta. The existing exact
+# transition consumer binds every byte of its base and successor.
+LINEAGE_TRANSITION_ANCHOR = '04fbaa9669d7fd82d7b8784d4548ca3c2d0f8330bad2eecc7e46a4db6d4349bb'
+LINEAGE_TRANSITION_PLAN_FILES = frozenset({"ci/plan.py","ci/test_policy_transition_lineage.py"})
+LINEAGE_TRANSITION = {'ci/publication_verified_append.py': ('M',
+                                       ('100644',
+                                        'a35b3ee5f51e17a13dbf33f8f20a2c9c3062794ee9cf14f1cb3cc0752465f59d'),
+                                       ('100644',
+                                        '4b43a28a1da120b681fe4bb8e16b07fed80cea107c53fec2c5e8604176270278')),
+ 'ci/test_publication_verified_append.py': ('M',
+                                            ('100644',
+                                             '32faeb13d4f3b3125381edf4fb42d02289768d9a6a03b63638d391840584ed3f'),
+                                            ('100644',
+                                             'c66c88ea61fdd6f14b3db0ed64d9b905c59fb437299e437e55e7e62dc45ca30a'))}
+
+
+def qualify_lineage_policy_transition(statuses, base, inventory, env=None):
+    return qualify_exact_policy_transition(statuses,base,inventory,env,LINEAGE_TRANSITION_ANCHOR,LINEAGE_TRANSITION_PLAN_FILES,LINEAGE_TRANSITION)
+
+
 def plan(groups):
     # One consistent metadata contract for all modes, including ordinary
     # doc-only planning and later base-admitted incremental publications.
@@ -1192,6 +1212,9 @@ def plan(groups):
             chosen = set()
         elif qualify_p036_policy_transition(statuses, base, inventory):
             print("Exact previously approved P036 policy transition; no proof input changed; prior evidence remains historical")
+            chosen = set()
+        elif qualify_lineage_policy_transition(statuses, base, inventory):
+            print("Exact previously approved append lineage policy transition; no proof input changed")
             chosen = set()
         elif qualify_generic_policy_transition(statuses, base, inventory):
             print("Exact previously approved generic append policy transition; no proof input changed; prior evidence remains historical")

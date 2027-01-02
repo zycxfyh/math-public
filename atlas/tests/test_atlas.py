@@ -292,6 +292,9 @@ class PublishedCatalogue(unittest.TestCase):
             [r["path"] for r in modules],
             [p.relative_to(data.ROOT).as_posix() for g in tree.values() for p in g.files.values()],
         )
+        formal = yaml.safe_load(data.read("lean/formalization.yaml"))
+        generated = data.generated_instances(formal["status"]["main_results"])
+        generated_seen = set()
         chunks = {}
         seen = 0
         for idx, record in enumerate(modules):
@@ -311,9 +314,20 @@ class PublishedCatalogue(unittest.TestCase):
                 self.assertTrue(1 <= line <= len(lines))
                 self.assertEqual(data.direct_imports(lines[line - 1]), [modules[dep]["module"]])
             for line, name, key in record["declarations"]:
-                self.assertIn(name.rsplit(".", 1)[-1], raw.decode("utf8").splitlines()[line - 1])
+                origin = (name, record["path"])
+                if origin in generated:
+                    # Anonymous instances have native kernel names, not source tokens.
+                    # The pinned native projection validates the unique name/file/range
+                    # and source digest; check the rendered line against that origin.
+                    self.assertNotIn(origin, generated_seen)
+                    self.assertEqual(line, generated[origin] + 1)
+                    self.assertRegex(lines[line - 1], data.ANONYMOUS_INSTANCE)
+                    generated_seen.add(origin)
+                else:
+                    self.assertIn(name.rsplit(".", 1)[-1], raw.decode("utf8").splitlines()[line - 1])
                 self.assertIn('id="' + key + '"', self.files["r/" + record["family"] + ".html"])
                 seen += 1
+        self.assertEqual(generated_seen, set(generated))
         self.assertEqual(seen, self.snapshot["totals"]["declarations"])
         for family in self.families:
             for doc in family["documents"]:

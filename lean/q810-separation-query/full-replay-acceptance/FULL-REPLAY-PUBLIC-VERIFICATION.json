@@ -1,0 +1,46 @@
+{
+  "context_sha256": "12d3b320a216a5873dfcd2a8e3d004a53cd497c7beb70e5dd02e55b9d790388c",
+  "full": {
+    "compiled": 23,
+    "export_bytes": 27992169,
+    "modules": 23,
+    "names": 168,
+    "reused": 0,
+    "status": "success"
+  },
+  "group": "q810-separation-query",
+  "origin": {
+    "attempt": 1,
+    "checkout": "3cbc8dd5f091f0de603896475ec6f80883d50fb3",
+    "event": "pull_request",
+    "job": 164957645325,
+    "job_name": "Replay q810-separation-query",
+    "log_sha256": "570670bee7480e0b25cca6df94135a04fb8c5bf481bfe17cd1cc2371c19bece3",
+    "pr": 56,
+    "pr_base": "6e9e57dec96eb2acc1a4bb707c46a11b83e646d4",
+    "pr_head": "8048dccb2deaf1071472e93a0dc0cf6b1dc892d3",
+    "published": "f2611e11d7e3df3cbb8a40c105eb77f164774076",
+    "run": 53266633319,
+    "tree": "b1a30e6fc81e74fd63692b90d02e079d85f59350",
+    "workflow": ".github/workflows/lean.yml"
+  },
+  "owner_sha256": "08285f1b141d00c92160edf425f3122551698000c1a4de30d0ecd524721d840c",
+  "pin": [
+    "4.38.0-rc2",
+    "b812fbdacc61221f732a61f451e5a67a334e271a634272d4fca2f537a2e4f84a",
+    "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+  ],
+  "policy_sha256": "ea15c6878edd57c28b4f6a61a9a386dc67aec21568452f9d557ed499a7fde2cf",
+  "repo": "zycxfyh/math-public",
+  "repo_id": 1515083157,
+  "roots": [
+    "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+    "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+    "Mathlib.Data.Fintype.Powerset",
+    "Mathlib.Data.Fintype.Prod",
+    "Mathlib.Data.Nat.Find"
+  ],
+  "rows_sha256": "6a110c9d1991e507f01d68d818c980ff5fae75e0f59ea480eb1e301ffa957753",
+  "schema": "full-owner-replay-v1"
+}

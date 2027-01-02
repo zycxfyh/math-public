@@ -1,13 +1,16 @@
 # A Taylor obstruction to strict Koszul presentations
 
-[Original question](https://arxiv.org/html/2612.39843v1#S5.SS3.Thmtheorem9) · [Definition 5.1.3](https://arxiv.org/html/2612.39843v1#S5.SS1.Thmtheorem3) · [Replay scope](P032-TAYLOR-PUBLIC-VERIFICATION.json) · [Checksums](SHA256SUMS)
+[Original question](https://arxiv.org/html/2612.39843v1#S5.SS3.Thmtheorem9) · [Definition 5.1.3](https://arxiv.org/html/2612.39843v1#S5.SS1.Thmtheorem3) · [Native source-facing verification](P032-ORIGINAL-SOURCE-PUBLIC-VERIFICATION.json) · [Earlier replay scope](P032-TAYLOR-PUBLIC-VERIFICATION.json) · [Checksums](SHA256SUMS)
 
-This source-only project gives a proposed negative answer to Question 5.3.9
-of Kalir, Pollicove and Watson. The argument below is a mathematical proof
-for review. Lean checks the displayed resolution, algebraic identities, exact
-weight strands and a universal obstruction for arbitrary minimal resolution
-beginnings. The interpretation of the published definitions is explained
-below and remains a written step.
+This source-only project answers Question 5.3.9 of Kalir, Pollicove and Watson
+negatively by a concrete characteristic-zero example. The final Lean theorem
+[P032Taylor.original_rational_Koszul_and_no_globalStrict](P032OriginalSourceCounterexample.lean#L19)
+combines an explicit Koszul derived-fibre witness with exclusion of a broader
+class of global strict-presentation necessary conditions for the identical
+local quotient. The source-facing bridge uses actual differential, binary and
+unary data, not independently supplied low-degree projections. The mathematical
+relation to their definition is stated below; we do not formalize the entire
+higher A∞ theory or claim priority.
 
 ## The quotient
 
@@ -183,12 +186,52 @@ two binary operations is in [P032Witness.lean](P032Witness.lean).
 | [P032Witness.lean](P032Witness.lean) | Explicit word data before unary closure is imposed |
 | [P032Rational.lean](P032Rational.lean) | Rational nonexistence theorem and non-vacuity test |
 
-The general derived-fibre interpretation, the identification of the
-linear strands with the Koszul resolution and the dictionary from the
-published definitions to **LowPresentation** above are written arguments.
-The code does not define the full theory of $A_\infty$ algebras.
-The [earlier group](../p032-radical-matrix-signed-words/README.md) has
-separate scope and supplies no lemma to this proof.
+## Source-facing closure
+
+The original eleven modules are unchanged. The added positive modules build
+the actual native projective resolution, Taylor DG algebra, base-changed
+algebra, zero differential and bigraded minimal free resolution.
+[actual_BCLPSourceKoszul](P032OriginalSourceKoszul.lean) assembles a specialized
+source-facing witness for the actual quotient, using the sufficient
+criterion in Briggs, Cameron, Letz and Pollitz, Definitions 2.1, 2.4, 2.6,
+Remark 2.7, Proposition 3.22 and Theorem 7.1(ii).
+
+On the strict-presentation side,
+[P032OriginalGlobalStrict.lean](P032OriginalGlobalStrict.lean) constructs the
+actual arity-two restrictions and minimal resolution prefix from one global
+differential and binary operation. The residue-field comparison is induced by
+actual grade retractions; the scalar augmentation normalization is derived.
+[P032OriginalUnaryRestriction.lean](P032OriginalUnaryRestriction.lean)
+projects an arbitrary output of the source unary condition
+$m_1(V_{\geq2})\subseteq V$ into the correct homogeneous generator summand.
+The final universal exclusion therefore requires only conditions necessary for
+the original definition, and does not assume the low-coordinate obstruction as
+an input.
+
+The final theorem is tied to this concrete rational quotient. It excludes even
+the weaker relevant global presentation data and hence excludes every original
+strict presentation satisfying those necessary conditions. It is not a generic
+formalization of full higher A∞ objects, nor a generic DGA
+model-category-independence theorem. Earlier characteristic-two examples and
+the dominant monomial criterion are prior work; no priority or endorsement is
+asserted.
+
+The active group has eleven inherited and thirty-one newly verified successful
+Lean modules, with 104 registered declarations (nine inherited and ninety-five
+new). The local native verification records 96 new audited declarations in
+total, including a superseded intermediate conjunction not included in the
+active group. The two [negative-control sources](controls/) contain four
+literal false statements and are stored as text, outside successful builds.
+Exact native evidence and source hashes are given in the
+[verification record](P032-ORIGINAL-SOURCE-PUBLIC-VERIFICATION.json) and
+[negative-control record](P032-NEGATIVE-VERIFICATION.json). Historical candidate
+headers in the byte-exact verified sources are retained for provenance; the
+verification record is authoritative for native status. GitHub Linux replay
+is separate from Windows native verification; no Windows proof object is
+published or treated as a Linux cache.
+
+The [retired earlier group](https://github.com/zycxfyh/math-public/tree/e0478feb4e53861f33d950fd609c61d75974980e/lean/p032-radical-matrix-signed-words)
+has separate historical scope and supplies no lemma to this proof.
 
 ## Attribution notice
 

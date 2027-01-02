@@ -1,0 +1,30 @@
+{
+  "scope": "Each of these two independent Lean sources is expected to fail on its two literal false mathematical statements. No negative file is an active compiled module.",
+  "files": [
+    {
+      "file": "controls/P032StrictBridgeWrong.lean.txt",
+      "sha256": "c2a477e0045479920f0b481145e453d8cc53c160c7fb250907875e9542973347",
+      "native_job": "50b2cac7ffbf49818c6364d42507518c",
+      "exit_code": 1,
+      "true_false_diagnostics": 2,
+      "observed_messages": [
+        "P032StrictBridgeWrong.lean:11:57: error: Tactic `decide` proved that the proposition\n  wordDegree (fun x => 2) (Additive.ofMul (FreeMonoid.of 0)) = 1\nis false",
+        "P032StrictBridgeWrong.lean:13:57: error: Tactic `decide` proved that the proposition\n  wordDegree (fun x => 0) (Additive.ofMul (FreeMonoid.of 0)) = 1\nis false"
+      ],
+      "remaining_observed_message": null,
+      "raw_log_sha256": "9d85365ec48c138f79bc00c5871ededb0e9ee25be9defe28ba674e2ff2e7c9ce"
+    },
+    {
+      "file": "controls/P032KoszulWrong.lean.txt",
+      "sha256": "654c6349bee75fcb5e818c09ccbb55d34d0690a8ad71c23344cc17d70a5cb720",
+      "native_job": "7707a325c9a44cff96e71309db3cf742",
+      "exit_code": 1,
+      "true_false_diagnostics": 2,
+      "observed_messages": [
+        "P032KoszulWrong.lean:15:2: error: Tactic `decide` proved that the proposition\n  1 = 0\nis false"
+      ],
+      "remaining_observed_message": "P032KoszulWrong.lean:19:2: error: Tactic `decide` proved that the proposition; is false (omitted one terminal-codepage-garbled mathematical line; exact proposition is present in the accompanying source).",
+      "raw_log_sha256": "2cc7116b0f1cccd533a5266d6cc52484f6df6fe35a78f27cbd6d1f76fd8d9caf"
+    }
+  ]
+}

@@ -1,0 +1,1266 @@
+{
+  "schema": 1,
+  "scope": "KPW Question 5.3.9, concrete rational quotient source-facing witness and exclusion of global necessary strict-presentation data; not a formalization of all higher A-infinity structure or a general model-category theorem",
+  "terminal": "P032Taylor.original_rational_Koszul_and_no_globalStrict",
+  "lean": {
+    "version": "4.38.0-rc2",
+    "commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b"
+  },
+  "mathlib": "b7808c32e98265187e4a9da8ff7380cebbf94efc",
+  "platform": "native Windows; source replay on GitHub Linux remains separate; platform-specific objects not included",
+  "existing_dependency_sources": 11,
+  "new_positive_modules": 31,
+  "negative_control_files": 2,
+  "true_negative_controls": 4,
+  "new_axiom_audits": 95,
+  "sources": [
+    {
+      "file": "P032ActualQuotient.lean",
+      "sha256": "e08f777d68e4fb556f12e16bc4fa7c482d70a9da61212da3e34c6d225fc37019",
+      "bytes": 5427,
+      "kind": "positive",
+      "windows_proof_object_sha256": "02980ad4d825a9cb05b10e6393d1e6fdd75e1ef8622cca25ceb3852120e009c8"
+    },
+    {
+      "file": "P032AlphabetPositive.lean",
+      "sha256": "fe8852f81b10264f4f15ad57620f9625b3807b04111f7f2d62bb3ba991f05345",
+      "bytes": 4873,
+      "kind": "positive",
+      "windows_proof_object_sha256": "92c114f5887af5b4e3413f8916d397f19e768c248207c4759db547c6d9e341a0"
+    },
+    {
+      "file": "P032ArityProjection.lean",
+      "sha256": "e078fa41d1e69c910427c4336442f8e3684158a55d10d08f56e8afa0207e423a",
+      "bytes": 5440,
+      "kind": "positive",
+      "windows_proof_object_sha256": "211c12ba02239a2d204dcb81c7c9b7b737f4ac81440289f131e64ca64c65a16d"
+    },
+    {
+      "file": "P032DerivedNative.lean",
+      "sha256": "18ad3d9f9a5e27d167fbc545c2a4845ce09f6b66fe8a22e511a4937818335ae2",
+      "bytes": 8742,
+      "kind": "positive",
+      "windows_proof_object_sha256": "63e414e41c13407f927bb3f297606746a0768459b0f26f9dfd814ead61b65f5b"
+    },
+    {
+      "file": "P032FibreAlgebra.lean",
+      "sha256": "d10b39b729cc435543be03b1a25504d3c49d5ec92ff336700bcc005123c38e65",
+      "bytes": 7788,
+      "kind": "positive",
+      "windows_proof_object_sha256": "c3272952bf9d97ba4cb4cfabce45888a1858d35e3f48adc357d74a1e53a0f49c"
+    },
+    {
+      "file": "P032FibreBigrading.lean",
+      "sha256": "fd54bfedacedbd1fbd79fc742fe287100cf6f9572ecb4bf17ec83b763e93b56b",
+      "bytes": 13598,
+      "kind": "positive",
+      "windows_proof_object_sha256": "26c65b2ff45c5654034d97b92a8ab731507e1eb8c18fc9ab9169fc7937ee7d1d"
+    },
+    {
+      "file": "P032FibreDGTotal.lean",
+      "sha256": "c73ec9718bce6881dd329ee4161b3c248fa478ea6bd385122dcf5e80ae60ebaf",
+      "bytes": 7895,
+      "kind": "positive",
+      "windows_proof_object_sha256": "a949539425cf944c9f1e3271d20ccdf54373f972ddf1e7b3fd3e647a09a3e47b"
+    },
+    {
+      "file": "P032FibreLinearResolution.lean",
+      "sha256": "84d87ad834f15c0ea414920a51af6da4bcac182dcfdc8dbe5ef03068c7a1d3be",
+      "bytes": 11607,
+      "kind": "positive",
+      "windows_proof_object_sha256": "45ed9d7d5c12a9f648b8eee01f28bbf95156eba072cfa2b6a0872cd8ccb50756"
+    },
+    {
+      "file": "P032FibreTensor.lean",
+      "sha256": "d18a1bb9732c8aedac76b1f1d8312d504f89fc357e09943224c4a7cf296e80e0",
+      "bytes": 1418,
+      "kind": "positive",
+      "windows_proof_object_sha256": "d6a7326562d25030367e4d85e941b881de1f2d2d2eb98cc698806f798f8f87be"
+    },
+    {
+      "file": "P032GradeIso.lean",
+      "sha256": "8877787d5b47351702e293e4e046cabf41bc841651531b6f9b56e1bdc8c33905",
+      "bytes": 6461,
+      "kind": "positive",
+      "windows_proof_object_sha256": "8e16d401f36de2d22dc37841d5d8860eedeb1eef4811b6e11c022b87807bc875"
+    },
+    {
+      "file": "P032GradedQuotient.lean",
+      "sha256": "6b973e746c3dfe83d4fdaff7c16026e2fd66b546a8a3e9ef45adc630dfcc4218",
+      "bytes": 4373,
+      "kind": "positive",
+      "windows_proof_object_sha256": "7e9e5259e38c3ae422de8dea2b2b4f59eaa6bd74cac0fc50ee311402b23219f6"
+    },
+    {
+      "file": "P032KoszulAudit.lean",
+      "sha256": "75918034a1f96b9b4e3c9a21663f357773c9104afa6951282a12bae5a6b36edd",
+      "bytes": 1270,
+      "kind": "positive",
+      "windows_proof_object_sha256": "8db81521bc39b21f5bc0e27f3a2075a6c38444ecb9f6f655caabd5c2659f455d"
+    },
+    {
+      "file": "P032KoszulGradeAdapters.lean",
+      "sha256": "148e9ae2c18bd86b37f1370a81d3c49e6ba728a80f0c92869c8fb44cdd6d41ce",
+      "bytes": 14807,
+      "kind": "positive",
+      "windows_proof_object_sha256": "71952ac19705e395894f158bab8f0b221b251973d38e0ae0530e1facd0989e94"
+    },
+    {
+      "file": "P032KoszulModel.lean",
+      "sha256": "7e13c35ef17942e4795af74446f6bef8b5ed2e2b80b2998615ee2061eef41c5d",
+      "bytes": 14606,
+      "kind": "positive",
+      "windows_proof_object_sha256": "0369b06ee761b3dddacdb4e44318aa17cd0a236f8545591d3487179063417fba"
+    },
+    {
+      "file": "controls/P032KoszulWrong.lean.txt",
+      "sha256": "654c6349bee75fcb5e818c09ccbb55d34d0690a8ad71c23344cc17d70a5cb720",
+      "bytes": 547,
+      "kind": "negative_control"
+    },
+    {
+      "file": "P032LengthIdeal.lean",
+      "sha256": "2a7380cadb712a80b691540cbf2ec176749316497a6e225172e17ce786fddbff",
+      "bytes": 4518,
+      "kind": "positive",
+      "windows_proof_object_sha256": "5631b8eb127cd5aa67ed20d839966d1f1049b53ec53f733a938cfde9af318ff7"
+    },
+    {
+      "file": "P032Letter.lean",
+      "sha256": "598db3db06b70b86ba080e8a5d5b7e20701c55fb8f4ec1eb72644185d5b27f99",
+      "bytes": 3870,
+      "kind": "positive",
+      "windows_proof_object_sha256": "47c517cb4fa3524ff58f615e815a9eeeb7c4e857a70b852ce32af999fa3f5001"
+    },
+    {
+      "file": "P032NoZeroLetters.lean",
+      "sha256": "35c13fbadff66c54bcadddfc577ad20ebbe6d6dcf2c5551ee9e5174312620210",
+      "bytes": 1758,
+      "kind": "positive",
+      "windows_proof_object_sha256": "cd98c47d7dc038987e6474f926e11495e618a9c2440e7b368d3a368f6765a0e4"
+    },
+    {
+      "file": "P032OriginalGlobalStrict.lean",
+      "sha256": "ca4941f734628fe274d2175322ff68524283059aaf5d3261c56eba318b5f4228",
+      "bytes": 13062,
+      "kind": "positive",
+      "windows_proof_object_sha256": "10cd82f1964eb8c41977c219942bec27e40a7227b75c296097372e16060c7de0"
+    },
+    {
+      "file": "P032OriginalSourceCounterexample.lean",
+      "sha256": "32849c3674f7cb564befc7202369be14f21c0dea87783fb53f19e6956f19f61a",
+      "bytes": 1839,
+      "kind": "positive",
+      "windows_proof_object_sha256": "faa42515bdb95cb1456720a678d4b70a7c578a2c59987a38d340918b2abf1838"
+    },
+    {
+      "file": "P032OriginalSourceKoszul.lean",
+      "sha256": "70cb1feadb7a0b720e47b975d4b20805642c48c5f033f5c60f723f26af21c31b",
+      "bytes": 9132,
+      "kind": "positive",
+      "windows_proof_object_sha256": "9039c57a9dca971c418d45eb8d47ae26892c074d3dd43178277fcd49fb7fb5e3"
+    },
+    {
+      "file": "P032OriginalUnaryRestriction.lean",
+      "sha256": "560cd25b690516b1a25c4e5bd7cb1af997fa06a2ba014454b0b2a0126f266966",
+      "bytes": 9164,
+      "kind": "positive",
+      "windows_proof_object_sha256": "8caa786d1419b1bcb568bd861b202257d326bc556637157226df24034960aa09"
+    },
+    {
+      "file": "P032PositiveWords.lean",
+      "sha256": "cae117d4d9ef0d1b045c3c3598d4274b7123363cd517693240c7fd8bde786354",
+      "bytes": 11548,
+      "kind": "positive",
+      "windows_proof_object_sha256": "633f64d0aaa2724fddc49a5b2e0f79a2c8a88c32aa7f995e50e0a4bd98f27598"
+    },
+    {
+      "file": "P032StrictBridgeAudit.lean",
+      "sha256": "a025ff911cdc18a517f5f95645a4173cf99336bab81612450abda26f093bcf16",
+      "bytes": 528,
+      "kind": "positive",
+      "windows_proof_object_sha256": "974f46f760601d4310b361a09a12829ba5bc936cd9cde3d2eb59060bab4f0efa"
+    },
+    {
+      "file": "controls/P032StrictBridgeWrong.lean.txt",
+      "sha256": "c2a477e0045479920f0b481145e453d8cc53c160c7fb250907875e9542973347",
+      "bytes": 460,
+      "kind": "negative_control"
+    },
+    {
+      "file": "P032StrictProjection.lean",
+      "sha256": "97778c8212c025572500182ae443b75a2b451b4fe43edae0eafb78ea8c39f96a",
+      "bytes": 6903,
+      "kind": "positive",
+      "windows_proof_object_sha256": "88a88464d7d2d4c21d30bbf0f9d21a0f288775e044193cd12491d28e59f6d64e"
+    },
+    {
+      "file": "P032StrictRational.lean",
+      "sha256": "86bffe4813e37d918834d7524dc912113f74fee66ab9fa1a54b090bf9f3f4eae",
+      "bytes": 4452,
+      "kind": "positive",
+      "windows_proof_object_sha256": "8a9aa12328c997b4e0f8c9ac929eb51ac0765c0ee18ef97c036b1c2ce7605d73"
+    },
+    {
+      "file": "P032StrictTerminal.lean",
+      "sha256": "917357f18a61fd4e80d158b343841e87188aa510ddc11e93deda0e7f46937aeb",
+      "bytes": 7340,
+      "kind": "positive",
+      "windows_proof_object_sha256": "4cb1eaa69e48404f410411a45b197b8fd92b82adb9a7bb1d820a9b5a9fe103d4"
+    },
+    {
+      "file": "P032TaylorDGA.lean",
+      "sha256": "cd338c46b7a5a49e3fdc3feb416e8c0e9ed359cd6507df0078f2ea62141309ac",
+      "bytes": 8294,
+      "kind": "positive",
+      "windows_proof_object_sha256": "b72efbe81268145f201b6405d8f4d79a93438c3b3a4b733155f16de8f580610b"
+    },
+    {
+      "file": "P032TensorDGA.lean",
+      "sha256": "f2d0426a7d3f938c925b5488cf1c763855734816db2718de5944c02e47d0507a",
+      "bytes": 10576,
+      "kind": "positive",
+      "windows_proof_object_sha256": "4bcc010599aa4444cca31650aad011d3d84c0829d452f677ae6be08715aa8491"
+    },
+    {
+      "file": "P032TensorTransport.lean",
+      "sha256": "1bd52eec5a5a67dcb2fb07809d8e2af8299ac1edc666dc37146697daeaa5cd8e",
+      "bytes": 9005,
+      "kind": "positive",
+      "windows_proof_object_sha256": "461c5983f217a00d234c03dcc64d22aa948a83733608704d6b2a2bc556409c3e"
+    },
+    {
+      "file": "P032WordConcat.lean",
+      "sha256": "cceb666d58b08a52d77256431c978186bb74935ae917baefa8b98317304d3f59",
+      "bytes": 5271,
+      "kind": "positive",
+      "windows_proof_object_sha256": "fe451f4b040e44699520b283a817d07e68638371abf0caa3d20a7dc928a2eea1"
+    },
+    {
+      "file": "P032WordLength.lean",
+      "sha256": "313a72b66516f41e1905a2ec99373e24441c2f0dfc914f2e450013fea9616241",
+      "bytes": 3943,
+      "kind": "positive",
+      "windows_proof_object_sha256": "cd20e36853cb2e9feac13603e2890210aad7c6c1728bcab4b4bb52312d00e736"
+    }
+  ],
+  "declaration_audits": [
+    {
+      "name": "P032Taylor.QuotientPieces.gen₂",
+      "file": "P032StrictProjection.lean",
+      "line": 62,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.QuotientPieces.gen₃",
+      "file": "P032StrictProjection.lean",
+      "line": 66,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.QuotientPieces.relations",
+      "file": "P032StrictProjection.lean",
+      "line": 75,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.BinaryFragment.opposite",
+      "file": "P032StrictProjection.lean",
+      "line": 121,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.fibre_difference",
+      "file": "P032StrictProjection.lean",
+      "line": 144,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.project_pieces",
+      "file": "P032StrictProjection.lean",
+      "line": 157,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.quadratic_ideal_length_one",
+      "file": "P032LengthIdeal.lean",
+      "line": 92,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.quadratic_ideal_length_two",
+      "file": "P032LengthIdeal.lean",
+      "line": 97,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.degreeTwo_kernel_from_span",
+      "file": "P032ActualQuotient.lean",
+      "line": 29,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.project_actual_quotient",
+      "file": "P032ActualQuotient.lean",
+      "line": 100,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.lengthZero_vanish_ideal",
+      "file": "P032AlphabetPositive.lean",
+      "line": 24,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.alphabet_positive",
+      "file": "P032AlphabetPositive.lean",
+      "line": 95,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.MinimalPrefix.beginning",
+      "file": "P032ArityProjection.lean",
+      "line": 32,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.ArityTwoData.fragment",
+      "file": "P032ArityProjection.lean",
+      "line": 85,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.ArityTwoData.fibre",
+      "file": "P032ArityProjection.lean",
+      "line": 115,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.residue_tmul_iff_fibre",
+      "file": "P032FibreTensor.lean",
+      "line": 19,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.residue_tmul_difference",
+      "file": "P032FibreTensor.lean",
+      "line": 33,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.GradedQuotient.onGrade_surjective",
+      "file": "P032GradedQuotient.lean",
+      "line": 52,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.actualHomogeneousMaps",
+      "file": "P032GradedQuotient.lean",
+      "line": 89,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.gradeCoeffs",
+      "file": "P032GradeIso.lean",
+      "line": 26,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.gradeOneIso",
+      "file": "P032GradeIso.lean",
+      "line": 55,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.gradeTwoIso",
+      "file": "P032GradeIso.lean",
+      "line": 61,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.gradeThreeIso",
+      "file": "P032GradeIso.lean",
+      "line": 69,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.wordEmbedOne_basis",
+      "file": "P032GradeIso.lean",
+      "line": 108,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.wordEmbedTwo_basis",
+      "file": "P032GradeIso.lean",
+      "line": 117,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.wordEmbedThree_basis",
+      "file": "P032GradeIso.lean",
+      "line": 128,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.letterTwo_eq",
+      "file": "P032Letter.lean",
+      "line": 69,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.letterThree_eq",
+      "file": "P032Letter.lean",
+      "line": 79,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.rank_one_no_letter",
+      "file": "P032NoZeroLetters.lean",
+      "line": 39,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.tensorWordIso",
+      "file": "P032PositiveWords.lean",
+      "line": 43,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.word_length_le_degree",
+      "file": "P032PositiveWords.lean",
+      "line": 62,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.degree_one_shape",
+      "file": "P032PositiveWords.lean",
+      "line": 67,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.degree_two_shape",
+      "file": "P032PositiveWords.lean",
+      "line": 80,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.degree_three_shape",
+      "file": "P032PositiveWords.lean",
+      "line": 99,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.degreeTwoKey_bijective",
+      "file": "P032PositiveWords.lean",
+      "line": 142,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.degreeThreeKey_bijective",
+      "file": "P032PositiveWords.lean",
+      "line": 190,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.no_rational_strict_presentation",
+      "file": "P032StrictRational.lean",
+      "line": 25,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.no_rational_tensor_presentation",
+      "file": "P032StrictRational.lean",
+      "line": 49,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.strict_projection",
+      "file": "P032StrictTerminal.lean",
+      "line": 57,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.span_transport",
+      "file": "P032TensorTransport.lean",
+      "line": 18,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.relationInWords_length",
+      "file": "P032TensorTransport.lean",
+      "line": 75,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.transportTensorQuotient",
+      "file": "P032TensorTransport.lean",
+      "line": 93,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.tensorWordIso_ι_letter",
+      "file": "P032TensorTransport.lean",
+      "line": 115,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.tensor_unary_transport",
+      "file": "P032TensorTransport.lean",
+      "line": 176,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.word_concat₂",
+      "file": "P032WordConcat.lean",
+      "line": 40,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.word_concat₁₂_map",
+      "file": "P032WordConcat.lean",
+      "line": 55,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.word_concat₂₁_map",
+      "file": "P032WordConcat.lean",
+      "line": 76,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.lengthGrade_zero_scalar",
+      "file": "P032WordLength.lean",
+      "line": 24,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.wordEmbedOne_length",
+      "file": "P032WordLength.lean",
+      "line": 45,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.wordEmbedTwo_letter_length",
+      "file": "P032WordLength.lean",
+      "line": 60,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.wordEmbedTwo_tensor_length",
+      "file": "P032WordLength.lean",
+      "line": 79,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.H.homogeneous_mul",
+      "file": "P032FibreAlgebra.lean",
+      "line": 118,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.reduce_product",
+      "file": "P032FibreAlgebra.lean",
+      "line": 203,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.weight_product",
+      "file": "P032FibreAlgebra.lean",
+      "line": 183,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.Rep.coordEquiv",
+      "file": "P032FibreLinearResolution.lean",
+      "line": 68,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.boundary_exact",
+      "file": "P032FibreLinearResolution.lean",
+      "line": 175,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.augmentation_exact",
+      "file": "P032FibreLinearResolution.lean",
+      "line": 232,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.linear_resolution",
+      "file": "P032FibreLinearResolution.lean",
+      "line": 287,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.DerivedNative.resolution",
+      "file": "P032DerivedNative.lean",
+      "line": 153,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.DerivedNative.fibre_d_zero",
+      "file": "P032DerivedNative.lean",
+      "line": 217,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.DerivedNative.actualTor",
+      "file": "P032DerivedNative.lean",
+      "line": 232,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.TaylorAlg.differential_square",
+      "file": "P032TaylorDGA.lean",
+      "line": 95,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.TaylorAlg.graded_leibniz",
+      "file": "P032TaylorDGA.lean",
+      "line": 104,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.TaylorAlg.degree_product",
+      "file": "P032TaylorDGA.lean",
+      "line": 123,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.TaylorAlg.homogeneous_sign",
+      "file": "P032TaylorDGA.lean",
+      "line": 142,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.fibreAlgEquiv",
+      "file": "P032TensorDGA.lean",
+      "line": 115,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.fibre_total_d_zero",
+      "file": "P032TensorDGA.lean",
+      "line": 126,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.insert_d",
+      "file": "P032TensorDGA.lean",
+      "line": 195,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.splitInternal",
+      "file": "P032FibreBigrading.lean",
+      "line": 87,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.grade_projections_commute",
+      "file": "P032FibreBigrading.lean",
+      "line": 165,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.gradedFreeBasis_homogeneous",
+      "file": "P032FibreBigrading.lean",
+      "line": 335,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.internal_action",
+      "file": "P032FibreBigrading.lean",
+      "line": 229,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.weight_action",
+      "file": "P032FibreBigrading.lean",
+      "line": 276,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.dgBoundary_exact",
+      "file": "P032FibreDGTotal.lean",
+      "line": 104,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.dgBoundary_signed",
+      "file": "P032FibreDGTotal.lean",
+      "line": 213,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.actualCommonResidue",
+      "file": "P032KoszulModel.lean",
+      "line": 55,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.rationalAugAlg",
+      "file": "P032KoszulGradeAdapters.lean",
+      "line": 19,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.termGradeEquiv",
+      "file": "P032KoszulGradeAdapters.lean",
+      "line": 63,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.fibre_insert_homogeneous",
+      "file": "P032KoszulGradeAdapters.lean",
+      "line": 151,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.residueAug_bidegree",
+      "file": "P032KoszulGradeAdapters.lean",
+      "line": 162,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.fBiproj_sum",
+      "file": "P032KoszulGradeAdapters.lean",
+      "line": 356,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.fBiproj_fixed",
+      "file": "P032KoszulGradeAdapters.lean",
+      "line": 273,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.fBiproj_orthogonal",
+      "file": "P032KoszulGradeAdapters.lean",
+      "line": 313,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.resolutionAug_bidegree",
+      "file": "P032KoszulGradeAdapters.lean",
+      "line": 372,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.actual_koszul_model",
+      "file": "P032KoszulModel.lean",
+      "line": 266,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.native_model_consumer",
+      "file": "P032KoszulAudit.lean",
+      "line": 36,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.FibreKoszul.SourceFacing.actual_BCLPSourceKoszul",
+      "file": "P032OriginalSourceKoszul.lean",
+      "line": 136,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.SourceStrict.GlobalData.arityTwo",
+      "file": "P032OriginalGlobalStrict.lean",
+      "line": 143,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.SourceStrict.GlobalData.augmentation_kernel",
+      "file": "P032OriginalGlobalStrict.lean",
+      "line": 194,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.SourceStrict.GlobalData.residue_bideg",
+      "file": "P032OriginalGlobalStrict.lean",
+      "line": 95,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.SourceStrict.no_global_strict_presentation",
+      "file": "P032OriginalGlobalStrict.lean",
+      "line": 238,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.SourceStrict.globalUnarySource_restrict",
+      "file": "P032OriginalUnaryRestriction.lean",
+      "line": 109,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.SourceStrict.sigmaHomogeneousBasis_inclusion",
+      "file": "P032OriginalUnaryRestriction.lean",
+      "line": 187,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.SourceStrict.no_original_global_strict_presentation",
+      "file": "P032OriginalUnaryRestriction.lean",
+      "line": 150,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "P032Taylor.original_rational_Koszul_and_no_globalStrict",
+      "file": "P032OriginalSourceCounterexample.lean",
+      "line": 18,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "native_verified_new_positive_modules": 32,
+  "native_verified_new_axiom_audits": 96,
+  "inherited_catalogue_targets": 9,
+  "active_group_catalogue_targets": 104,
+  "inherited_sources": [
+    {
+      "file": "P032Bridge.lean",
+      "sha256": "ebe501d3be19eb5d5b6ce8d86571b20499b73653c2c6b434152b6bfb6bc7ada1"
+    },
+    {
+      "file": "P032Coordinates.lean",
+      "sha256": "d8e765d167235012fb20786891db542ce7c6734550f6894b0851f83e3dc88c40"
+    },
+    {
+      "file": "P032Covers.lean",
+      "sha256": "68a53a1ff83d37a24dcaaa0aebdd1247fb2d4d47838f5fef04b900d3b85c1b37"
+    },
+    {
+      "file": "P032Fibre.lean",
+      "sha256": "6c7d40dc7eb1e5e9094cf9ce995cdb31636edcd3b4876f972cf1fd41d2c7ee72"
+    },
+    {
+      "file": "P032Products.lean",
+      "sha256": "696e1f5a31f29f78a069c388127173fd814d80d2a2ff60c510e7238c2ebdf266"
+    },
+    {
+      "file": "P032Rational.lean",
+      "sha256": "d09ead1e422c5c5a87b1df26a5ee097893d01142d0ffdafe3852b0ee0b929456"
+    },
+    {
+      "file": "P032Taylor.lean",
+      "sha256": "386f2e8a0dd1d0d55dd63239517105e58101baf5f2f170cf612f2847d0400234"
+    },
+    {
+      "file": "P032TaylorCore.lean",
+      "sha256": "57e6b9d50eb0a96dc49c66d46723ece02682900dd1ef79a909f1f4bb082fb880"
+    },
+    {
+      "file": "P032Transfer.lean",
+      "sha256": "5180a9d097d032b8133cd56870ad42c0ac4ef83f212c96285f3ee1ce4d42b091"
+    },
+    {
+      "file": "P032Witness.lean",
+      "sha256": "4b2469ff043b29add66458095309e47aee5f201da187c116b4ffafeec3c825ea"
+    },
+    {
+      "file": "P032Words.lean",
+      "sha256": "cf719ff1fb1220f9dc42faa3c3e620d9225e6af1aa19b711df3c1a3fbaf8bd86"
+    }
+  ],
+  "superseded_native_intermediate": {
+    "note": "No active consumer. The older finite-projection conjunction is independently native-verified but omitted from this active source roster; the stronger source-facing terminal supersedes it. Its single audit is counted only in the historical total 96.",
+    "source": {
+      "file": "P032OriginalCounterexample.lean",
+      "sha256": "8a03820496e61276e763c376ce856ec1425703f3bd32ad150f449d284ed8bcb8",
+      "bytes": 3652,
+      "kind": "positive",
+      "windows_proof_object_sha256": "bf178fabd5876f90b275f0fb286e0a89111c164bc889bf5d5f233fbb3f62115a"
+    },
+    "audit": {
+      "name": "P032Taylor.actual_rational_koszul_and_no_strict_tensor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "negative_controls_receipt": "P032-NEGATIVE-VERIFICATION.json",
+  "prior_source_receipt": "P032-TAYLOR-PUBLIC-VERIFICATION.json",
+  "active_scope": "One negative answer to KPW Question 5.3.9: the concrete rational surjective Koszul local homomorphism has a native source-facing sufficient witness and fails even the weaker relevant global strict-presentation conditions. No general higher-A∞ library, model-category independence or priority claim."
+}

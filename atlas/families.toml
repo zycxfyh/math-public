@@ -590,9 +590,9 @@ sources = ["https://problems.talksofrecord.com/problem/asymptotic-growth-of-1324
 
 [p032-taylor-obstruction]
 zh = "严格 Koszul 表示的 Taylor 分解障碍"
-summary = "The localized quotient by (x²,y²,xyz) has a Koszul fibre. Its top Taylor differential rules out compatible length-one projections, even after varying the binary chain products."
-summary_zh = "对有理数上的局部商环 (x²,y²,xyz)，导出纤维是 Koszul 的。即使改变二元链乘法，最高微分仍排除相容的长度一投影。"
-limit = "The passage from the published definitions to the coordinate conditions is a written argument. The Lean statements concern the explicit resolution, weight strands and projection obstruction."
-limit_zh = "原文定义与坐标条件之间的推导为书面论证。Lean 声明限于显式分解、各权次正合性与投影障碍。"
-lead = "P032Taylor.no_rational_split"
+summary = "The rational localization quotient by (x²,y²,xyz) has an explicit Koszul derived-fibre witness. Its top Taylor differential rules out even the global necessary strict-presentation data."
+summary_zh = "有理数上的局部商环 (x²,y²,xyz) 具有显式 Koszul 导出纤维见证；最高 Taylor 微分排除更弱的全局严格呈示必要条件。"
+limit = "One explicit counterexample to KPW Question 5.3.9. The terminal excludes a broader global class by restriction of actual differential, binary identities and source unary closure; no generic higher-A∞ library or priority claim."
+limit_zh = "对 KPW 问题 5.3.9 的一个明确反例。终端通过实际微分、二元恒等式与原始一元闭包的限制排除更广泛的全局表示类；不主张完整通用高阶 A∞ 理论或优先权。"
+lead = "P032Taylor.original_rational_Koszul_and_no_globalStrict"
 sources = ["https://arxiv.org/html/2612.39843v1#S5.SS3.Thmtheorem9", "https://doi.org/10.1017/fms.2025.21"]

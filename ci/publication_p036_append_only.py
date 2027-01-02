@@ -272,10 +272,10 @@ def classify_p036(gate,before,after,authorized):
 EXPECTED_CONTEXT="0031fcbb69f21dcefc6b6597700dee44a3146f40308457c10e85c910652f8eb1"
 HISTORICAL_LOG_SHA="09a55e67c1846826beda015e69e862dd530c51f85d7b92fc597947b26882d847"
 
-def governed_checkout(root):
+def governed_checkout(root, *, hosted=True, historical_refs=(HISTORICAL[2],PUBLISHED)):
     e=os.environ
     require(sys.platform=="linux" and e.get("GITHUB_ACTIONS")=="true"
-            and e.get("HOST_KIND")=="github-hosted"
+            and (not hosted or e.get("HOST_KIND")=="github-hosted")
             and e.get("GITHUB_EVENT_NAME")=="pull_request"
             and e.get("GITHUB_REPOSITORY")==historical_authority.REPO
             and e.get("GITHUB_REPOSITORY_ID")==str(historical_authority.REPO_ID)
@@ -302,7 +302,7 @@ def governed_checkout(root):
     require(len(parents)==2 and parents[0]!=parents[1] and parents[1]==pr["head"]["sha"]
             and all(re.fullmatch("[0-9a-f]{40}",x) for x in parents),"ordinary P036 merge parents mismatch")
     base=parents[0]
-    for rev in (base,HISTORICAL[2],PUBLISHED):fetch_exact_if_missing(root,rev)
+    for rev in (base,*historical_refs):fetch_exact_if_missing(root,rev)
     require(git(root,"rev-parse",base+"^{commit}").decode().strip()==base,"actual base is not commit")
     return base,merge
 

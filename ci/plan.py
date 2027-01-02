@@ -1118,7 +1118,7 @@ GENERIC_TRANSITION_PLAN_FILES = frozenset({"ci/plan.py","ci/test_policy_transiti
                                            "ci/test_documentation_projection.py","ci/test_readme_manifest_selection.py"})
 GENERIC_TRANSITION = {'ci/ordinary_publication.py': ('M',
                                 ('100644', '95ea375c207026507c9e0539a419cab093da76a0480b6dabb4bff99c05bd657a'),
-                                ('100644', '15fe9a2174e364b0c815aa0d65af2abac5c52024ec10d4df0994e2f6b8a1ea2b')),
+                                ('100644', '472c56bf60882269d247a192ce4b0a7baafd03c763c3b4d94a0b96ac77f38e0c')),
  'ci/publication_p036_append_only.py': ('M',
                                         ('100644', 'eb546fed86de307d57f876f6f5ec7d82a3eb43b247324edbee4718f240096765'),
                                         ('100644', '49a8311a8448d135dfee1f18d5fb041d3b693ffb8156a4a09e07d623a18d9da2')),
@@ -1128,7 +1128,7 @@ GENERIC_TRANSITION = {'ci/ordinary_publication.py': ('M',
  'ci/test_publication_verified_append.py': ('A',
                                             None,
                                             ('100644',
-                                             'ba62a4982d0de4e628422dca73a4d2d6a78a89ec9d583ad26aae8d19855fc6e6'))}
+                                             '32faeb13d4f3b3125381edf4fb42d02289768d9a6a03b63638d391840584ed3f'))}
 
 def qualify_generic_policy_transition(statuses, base, inventory, env=None):
     return qualify_exact_policy_transition(statuses,base,inventory,env,GENERIC_TRANSITION_ANCHOR,GENERIC_TRANSITION_PLAN_FILES,GENERIC_TRANSITION)

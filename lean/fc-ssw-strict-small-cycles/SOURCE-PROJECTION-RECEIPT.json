@@ -1,0 +1,222 @@
+{
+  "archive": "SSW438-PUBLIC-SOURCE-PROJECTION.zip",
+  "bytes": 60848,
+  "sha256": "1e773496a402d7cf44325f7faa0729088e7350de891b84609f181d076c508b87",
+  "members": 41,
+  "source_count": 33,
+  "source_bytes": 133508,
+  "audit_count": 57,
+  "group": "fc-ssw-strict-small-cycles",
+  "exact_materialized_input_sha256": [
+    "5592ae90e915a264f3f4f70ec0c72852a0f130a665595facfbf991cdff549ff1",
+    "e273ce651631c39ad9c265d6ea7344eaeb13080be180c7ed80ad26d5feb4341f",
+    "c598b64eb98a15219f8b8fb4e1bd264f46f0431c200d66049fb8850e906c6352"
+  ],
+  "rows": [
+    {
+      "path": "FORMALIZATION-FRAGMENT.json",
+      "bytes": 14241,
+      "sha256": "fe3326fed768cf53f55410312a1405446ea287f9d33bac3f74dbc86d1758600d"
+    },
+    {
+      "path": "INTEGRATION.md",
+      "bytes": 957,
+      "sha256": "af5f02853cc472c7bd81d2fdf8a07ea69290dae9cf3e2aa778a70f9bcd4e1601"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWFiveAudit.lean",
+      "bytes": 3908,
+      "sha256": "67d7d49b242158fe2578e112fe5066f29edcf9c45fb3f6d4a2553070997c5de5"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWFiveChecks.lean",
+      "bytes": 7952,
+      "sha256": "bd4e85898a888aa38d84c4f683ce9913a0973d1bc29673b7b119a8d7ab4ba71e"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWFiveForward.lean",
+      "bytes": 3720,
+      "sha256": "9e785cad2b2959e56a80ddd22a24066b3bc9c5a1acbd41a6646e745d891099ca"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWFiveGraph.lean",
+      "bytes": 7664,
+      "sha256": "83079348e6902ce580027feda3bdec27b6c90f9555076c12eecd1612c80f0c14"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSevenArc.lean",
+      "bytes": 3914,
+      "sha256": "f7acaff68589517a93119ec521ff3a762816e6ce55c5c00a93b34304a4139b7e"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSevenCut.lean",
+      "bytes": 2454,
+      "sha256": "2814edabdbaaf9ca086c4b697a691a42d4da1be180b5bf3326bce32d81bc0298"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSevenInit.lean",
+      "bytes": 3235,
+      "sha256": "0730c82cc552920249117510619fd3dfa01ae177195a8cbaeb253d0dd7398b77"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSevenInterval.lean",
+      "bytes": 7728,
+      "sha256": "1c3c5ab7174beaedb766483d273883a16756b59a72ef3857842a95159ecc77d9"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSevenMigrationAudit.lean",
+      "bytes": 1752,
+      "sha256": "288f3e03a2752f1ff81a261da23ee465110075fe8cc2995aef2ef37ca63ae47d"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSevenNormCore.lean",
+      "bytes": 6609,
+      "sha256": "aea0c3fb4370f0533a012fb5e8e50c71abc268fbca3b48b1c2a81e0d3d00aa7c"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSevenSource.lean",
+      "bytes": 7022,
+      "sha256": "03b3b8f775bf6726a0a4d96db6984a26b9f42d7a64a45f59b0f1cda5e21e89d5"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSevenState.lean",
+      "bytes": 5857,
+      "sha256": "31b53e986b07c860fef1e012265b75667592d5e8eee2f94080a053619d3b9224"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSevenStateJoin.lean",
+      "bytes": 1926,
+      "sha256": "27863ba291b58e2db931f053836fcedef9b030d9ca926a2602c47332e3436b05"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSevenTree.lean",
+      "bytes": 4802,
+      "sha256": "4f7153ac752e62b3b956a9a66a912e7d950da9e171ca5ce28167f1fb2a6022fd"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSevenTreePilot.lean",
+      "bytes": 2031,
+      "sha256": "cd7452b7c8630257c6da558ed5165bf1038eabea77e609860a249e54fa69de09"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSevenWord08Audit.lean",
+      "bytes": 1223,
+      "sha256": "6800aca0c2bc0e9e16a025633366abe649fdc86f67cc3ba0ac71f16fbe252209"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSevenWord08Join5.lean",
+      "bytes": 1384,
+      "sha256": "f2c954ebef00e116d664be800f11f82d2980a0be9842e932f6e027f813053749"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSevenWord08JoinRoot.lean",
+      "bytes": 1408,
+      "sha256": "6d824e8cfa0108af3e4b2fde23d09ffefe66f7a0e475eb10518c8cd1a5d1ea18"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSevenWord08Leaf4.lean",
+      "bytes": 3529,
+      "sha256": "aa28eca10fa9b7ef5488befd37d00b585e3b7255b2ae63a5aac8f6490f42a49b"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSevenWord08Leaf54.lean",
+      "bytes": 2882,
+      "sha256": "9fa3f2a69c525100da3712adfdbb379750107f0843fca82a54d8d5dbe46150cb"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSevenWord08Leaf55.lean",
+      "bytes": 2882,
+      "sha256": "88558152f35ee64c35b2dc038e8349aa2af7f1837be8244543536a4d3aeda4da"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSevenWordGroup04.lean",
+      "bytes": 483,
+      "sha256": "d96d912c832c3bbabd4b7db3f35d18bd53df2fd311eba4b6897b66e464599d13"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSixCatalog.lean",
+      "bytes": 1350,
+      "sha256": "9cd16af1756e57afe3764d26b99df4a6ccb3a7c502fdc93ecc3d08cdd35e09b9"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSixCertGroup0.lean",
+      "bytes": 6936,
+      "sha256": "4ba805ed20a6a99d8e69775b2f07ade3873c0a72cdbbdc0e646d35d0e46e2ca3"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSixCertGroup1.lean",
+      "bytes": 5461,
+      "sha256": "3e07d40e509942f1f63becf0de88bb9a6d3e1ddd4f975f7a571c57e5cb20d341"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSixCertGroup2.lean",
+      "bytes": 4875,
+      "sha256": "4ebce837d32eb4a15e945604befee56e1d095b5a859bd02fc597fb885d3bf1ba"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSixChecker.lean",
+      "bytes": 6723,
+      "sha256": "7749941f75a520b433c5d1c0c3cea1595a11947df12eb3d7486fcf9b7512a4e8"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSixGraph.lean",
+      "bytes": 8245,
+      "sha256": "53be0fe33259c2e88b52e093875a76be3912c59ecf3baaf58ca21c334383a9ec"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSixNormalize.lean",
+      "bytes": 2899,
+      "sha256": "44b56ff6acbce9a12ea651159589c21fa515c0d01202a71360defe822d39ae5d"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSixNormCore.lean",
+      "bytes": 2610,
+      "sha256": "c3f5f7a7426bbcd2f017c94ea051313b2e4d0af30fa66b66b4e26dbfb67c84e5"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSixNormGroup0.lean",
+      "bytes": 1668,
+      "sha256": "11001034d27641245f6877ab90e582aa5f71ab3f567b9cb5ae172dbe06a65a97"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWSixNormGroup1.lean",
+      "bytes": 1671,
+      "sha256": "3c15fa0cbc014ee8706f1d41b46c61ff3f93c8473a094b247e2e812842a827c4"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/FCSSWStrictCycle.lean",
+      "bytes": 6705,
+      "sha256": "adf968aa5824ad03afe02dd97bcf853a0c7f100912747d9dc89f3dc42c1d687b"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/LICENSE-FC-Apache-2.0.txt",
+      "bytes": 11357,
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/NATIVE-PUBLIC-VERIFICATION.json",
+      "bytes": 44622,
+      "sha256": "51ab82de8c6eb1ba83ac24814f3281850c3ecfb5f9dc0987b17a266c13663949"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/PIN.txt",
+      "bytes": 107,
+      "sha256": "8ef54097c0cbd77ed83d6289dacbd81febe97e1b2ca1d3eca9bb189edd48748b"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/README.md",
+      "bytes": 4155,
+      "sha256": "7a9f7a90c56d772b5e14b33aa74fc4d00695f4c1f5184e1e42f8735c7a8010ba"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/SHA256SUMS",
+      "bytes": 3380,
+      "sha256": "ea9b6c9094e17fe57020954707fd395f641994715353e4d4002c0fa6054b7a41"
+    },
+    {
+      "path": "lean/fc-ssw-strict-small-cycles/THIRD-PARTY-NOTICE.md",
+      "bytes": 744,
+      "sha256": "b5cd6c9de427c5b268d2ac1cde4994410a4574049f3381dc0e7afa7111998f2f"
+    }
+  ]
+}

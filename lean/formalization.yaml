@@ -755,6 +755,16 @@ sources:
   location: Introduction, structural definition of Chernikov groups; Lemma 2, prior centrality in periodic nilpotent groups.
   relationship: background
   author_endorsement: not-contacted
+- title: Sands–Sauer–Woodrow three-colour monochromatic reachability — exact original-statement specification
+  id: https://raw.githubusercontent.com/google-deepmind/formal-conjectures/b6fe7d859c0423d83266ac31f855021101e0bb55/FormalConjectures/Other/SandsSauerWoodrow.lean
+  location: First question only. Strict asymmetric cycles of length three and four impossible; length five requires five distinct diagonal colours, attained by a five-colour witness; length six impossible with at most three colours in arbitrary ambient tournaments. Full original statement for nonempty finite order at most six; two exact seven-vertex colour words only. Not general conjecture, not DeVos second question, no priority.
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Tournaments with kernels by monochromatic paths
+  id: https://www.matem.unam.mx/~eugenia/papers/NucTrayMono.pdf
+  location: Theorem 2 proof gives prior asymmetric-closure three-cycle exclusion. Prior reasoning credited; no priority claim.
+  relationship: builds-on
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -20708,6 +20718,63 @@ status:
   - {"declaration":"P022.rational_center_infinite","file":"p022-heisenberg-finite-generation/P022MinimaxAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
   - {"declaration":"P022.rational_center_no_minimax_presentation","file":"p022-heisenberg-finite-generation/P022MinimaxAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
   - {"declaration":"P022.cyclic3_nontrivial_unit_order","file":"p022-heisenberg-finite-generation/P022MinimaxAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWStrictCycle.asymmetric_iff_strict","file":"fc-ssw-strict-small-cycles/FCSSWStrictCycle.lean","axioms":[],"sorry_count":0}
+  - {"declaration":"FCSSWStrictCycle.no_asym_three_cycle","file":"fc-ssw-strict-small-cycles/FCSSWStrictCycle.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWStrictCycle.no_asym_four_cycle","file":"fc-ssw-strict-small-cycles/FCSSWStrictCycle.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWFiveChecks.mask_normalize","file":"fc-ssw-strict-small-cycles/FCSSWFiveChecks.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWFiveChecks.no_mask_1","file":"fc-ssw-strict-small-cycles/FCSSWFiveChecks.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWFiveChecks.no_mask_3","file":"fc-ssw-strict-small-cycles/FCSSWFiveChecks.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWFiveChecks.no_mask_5","file":"fc-ssw-strict-small-cycles/FCSSWFiveChecks.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWFiveChecks.no_mask_7","file":"fc-ssw-strict-small-cycles/FCSSWFiveChecks.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWFiveChecks.no_mask_11","file":"fc-ssw-strict-small-cycles/FCSSWFiveChecks.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWFiveChecks.no_mask_15","file":"fc-ssw-strict-small-cycles/FCSSWFiveChecks.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWFiveChecks.no_mask_31","file":"fc-ssw-strict-small-cycles/FCSSWFiveChecks.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWFiveChecks.forward_five_colours","file":"fc-ssw-strict-small-cycles/FCSSWFiveForward.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWStrictCycle.actual_five_checks","file":"fc-ssw-strict-small-cycles/FCSSWFiveGraph.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWStrictCycle.strict_five_colour_embedding","file":"fc-ssw-strict-small-cycles/FCSSWFiveGraph.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWStrictCycle.asym_five_needs_five_colours","file":"fc-ssw-strict-small-cycles/FCSSWFiveGraph.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWStrictCycle.no_asym_five_of_at_most_four","file":"fc-ssw-strict-small-cycles/FCSSWFiveGraph.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWStrictCycle.no_asym_five_fin_three","file":"fc-ssw-strict-small-cycles/FCSSWFiveGraph.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWFiveAudit.fixture_tournament","file":"fc-ssw-strict-small-cycles/FCSSWFiveAudit.lean","axioms":["propext"],"sorry_count":0}
+  - {"declaration":"FCSSWFiveAudit.fixture_no_rainbow","file":"fc-ssw-strict-small-cycles/FCSSWFiveAudit.lean","axioms":["propext"],"sorry_count":0}
+  - {"declaration":"FCSSWFiveAudit.fixture_asym_five","file":"fc-ssw-strict-small-cycles/FCSSWFiveAudit.lean","axioms":["propext"],"sorry_count":0}
+  - {"declaration":"FCSSWFiveAudit.fixture_no_monosource","file":"fc-ssw-strict-small-cycles/FCSSWFiveAudit.lean","axioms":["propext"],"sorry_count":0}
+  - {"declaration":"FCSSWFiveAudit.literal_three_colour_local","file":"fc-ssw-strict-small-cycles/FCSSWFiveAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSix.no_strict_six_of_at_most_three","file":"fc-ssw-strict-small-cycles/FCSSWSixGraph.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSix.no_asymmetric_six_of_at_most_three","file":"fc-ssw-strict-small-cycles/FCSSWSixGraph.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSeven.no_short_strict_cycle","file":"fc-ssw-strict-small-cycles/FCSSWSevenSource.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSeven.small_tournament_source","file":"fc-ssw-strict-small-cycles/FCSSWSevenSource.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSeven.forward_mono_of_not_prev","file":"fc-ssw-strict-small-cycles/FCSSWSevenInterval.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSeven.forced_third_step_two","file":"fc-ssw-strict-small-cycles/FCSSWSevenInterval.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.empty_valid","file":"fc-ssw-strict-small-cycles/FCSSWSevenState.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.try_reach_actual","file":"fc-ssw-strict-small-cycles/FCSSWSevenState.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.try_arc_actual","file":"fc-ssw-strict-small-cycles/FCSSWSevenArc.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.interval_cut_contradiction","file":"fc-ssw-strict-small-cycles/FCSSWSevenCut.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.init_word_actual","file":"fc-ssw-strict-small-cycles/FCSSWSevenInit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.check_tree_sound","file":"fc-ssw-strict-small-cycles/FCSSWSevenTree.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.word_refuted","file":"fc-ssw-strict-small-cycles/FCSSWSevenTree.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.pilot_checked","file":"fc-ssw-strict-small-cycles/FCSSWSevenTreePilot.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.checked_child_none_intro","file":"fc-ssw-strict-small-cycles/FCSSWSevenStateJoin.lean","axioms":["propext"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.checked_child_some_intro","file":"fc-ssw-strict-small-cycles/FCSSWSevenStateJoin.lean","axioms":[],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.arc_join_check","file":"fc-ssw-strict-small-cycles/FCSSWSevenStateJoin.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.reach_join_check","file":"fc-ssw-strict-small-cycles/FCSSWSevenStateJoin.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.word_join_check","file":"fc-ssw-strict-small-cycles/FCSSWSevenStateJoin.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.digit_encode","file":"fc-ssw-strict-small-cycles/FCSSWSevenNormCore.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.norm_group_covers","file":"fc-ssw-strict-small-cycles/FCSSWSevenNormCore.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.norm_word_of_digits","file":"fc-ssw-strict-small-cycles/FCSSWSevenNormCore.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.literal_migrated_pilot","file":"fc-ssw-strict-small-cycles/FCSSWSevenMigrationAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.word08_block4_checked","file":"fc-ssw-strict-small-cycles/FCSSWSevenWord08Leaf4.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.word08_block54_checked","file":"fc-ssw-strict-small-cycles/FCSSWSevenWord08Leaf54.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.word08_block55_checked","file":"fc-ssw-strict-small-cycles/FCSSWSevenWord08Leaf55.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.word08_edge5_4","file":"fc-ssw-strict-small-cycles/FCSSWSevenWord08Join5.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.word08_edge5_5","file":"fc-ssw-strict-small-cycles/FCSSWSevenWord08Join5.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.word08_block5_checked","file":"fc-ssw-strict-small-cycles/FCSSWSevenWord08Join5.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.word08_edgeRoot_4","file":"fc-ssw-strict-small-cycles/FCSSWSevenWord08JoinRoot.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.word08_edgeRoot_5","file":"fc-ssw-strict-small-cycles/FCSSWSevenWord08JoinRoot.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.word08_blockRoot_checked","file":"fc-ssw-strict-small-cycles/FCSSWSevenWord08JoinRoot.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.word08_init_exact","file":"fc-ssw-strict-small-cycles/FCSSWSevenWordGroup04.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.word_rep08_checked","file":"fc-ssw-strict-small-cycles/FCSSWSevenWordGroup04.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"FCSSWSevenCert.literal_split_word08","file":"fc-ssw-strict-small-cycles/FCSSWSevenWord08Audit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

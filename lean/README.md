@@ -30,6 +30,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`wang-wu-ore-trees`](wang-wu-ore-trees/) | 4.37.0-rc1 | [Prescribed odd-degree spanning trees](../preprints/wang-wu-ore-trees/README.md) |
 | [`p076-connected-isolation`](p076-connected-isolation/) | 4.38.0-rc2 | [Higher-connectivity clique isolation](../preprints/p076-connected-isolation/README.md) |
 | [`p073-ulam-n5`](p073-ulam-n5/) | 4.38.0-rc2 | [Five- and six-symbol Ulam anticodes](../preprints/p073-ulam-n5/README.md) |
+| [`p062-independent-feedback-438`](p062-independent-feedback-438/) | 4.38.0-rc2 | [Wild-matching Ramsey stability](../preprints/p062-wild-matching-stability/README.md) |
 | [`p062-wild-matching-stability`](p062-wild-matching-stability/) | 4.35.0 | [Wild-matching Ramsey stability](../preprints/p062-wild-matching-stability/README.md) |
 | [`p059-abelian-cayley`](p059-abelian-cayley/) | 4.38.0-rc2 | [Strict oriented diameter of Abelian Cayley graphs](../preprints/p059-abelian-cayley/README.md) |
 | [`p070-connected-six`](p070-connected-six/) | 4.35.0 | [Connected six-edge partitions of inflated bipartite cubic skeletons](../preprints/p070-connected-six/README.md) |

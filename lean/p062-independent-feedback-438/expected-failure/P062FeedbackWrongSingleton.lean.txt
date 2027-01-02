@@ -1,0 +1,10 @@
+import P062FeedbackControls
+open Classical WildRamseyIndependentFeedbackSpec
+noncomputable section
+
+-- Literal false target: the unique chosen vertex of a loopless
+-- singleton graph cannot be in its common neighborhood.
+example : (common (⊥ : SimpleGraph (Fin 1)) Finset.univ ({0} : Finset (Fin 1))).card = 1 := by
+  rw [singleton_common_zero]
+  decide
+end

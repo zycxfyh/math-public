@@ -50,6 +50,7 @@ lead = "UlamSix.original_nonlifted_maximum"
 sources = ["2612.40620v1", "2403.02276"]
 
 [p062-wild-matching-stability]
+roots = ["p062-wild-matching-stability", "p062-independent-feedback-438"]
 zh = "野匹配 Ramsey 数的稳定性"
 summary = "For nonbipartite graphs that stay connected after deleting any matching, the log ratio of wild and ordinary Ramsey numbers tends to one in natural density."
 summary_zh = "对删去任意匹配后仍连通的非二分图，野匹配与普通 Ramsey 数的对数之比按自然密度收敛到 1。"

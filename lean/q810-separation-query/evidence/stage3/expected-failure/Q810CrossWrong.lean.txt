@@ -1,0 +1,15 @@
+import Q810CrossAudit
+
+namespace Q810
+
+-- An actual disconnected retained pair need not be the two deleted-edge endpoints.
+example : path3Query ∉ mismatches star3 (star3 \ SimpleGraph.edge 0 2) := by
+  rw [iff_true_intro star3_cut_mismatch]
+  decide
+
+-- With a retained vertex on each remaining shore, the deleted edge has a bypass.
+example : squareQuery ∈ mismatches Top4 (Top4 \ SimpleGraph.edge 0 2) := by
+  rw [iff_false_intro square4_not_mismatch]
+  decide
+
+end Q810

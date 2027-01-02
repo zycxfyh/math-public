@@ -1,0 +1,16 @@
+Q810.mem_opposite
+Q810.cross_opposite
+Q810.adj_after_other
+Q810.adj_after_left
+Q810.induced_delete_eq_absent
+Q810.mismatch_retains_deleted
+Q810.reach_pivot
+Q810.side_miss_of_all_extra
+Q810.side_miss_not_connected
+Q810.cross_delete_mismatch_iff
+Q810.star3_nonadj01
+Q810.star3_cut_side
+Q810.star3_cut_mismatch
+Q810.top4_cross
+Q810.square4_not_mismatch
+Q810.triangle3_not_mismatch

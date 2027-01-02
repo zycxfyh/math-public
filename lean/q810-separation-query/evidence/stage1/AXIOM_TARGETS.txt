@@ -1,0 +1,12 @@
+Q810.connected_mono
+Q810.connected_lift
+Q810.adjacent_connected
+Q810.connected_iff_adj_of_two
+Q810.connected_pair
+Q810.distance_mono_middle
+Q810.distance_pos_of_ne
+Q810.deletion_lower
+Q810.cross_add_lower
+Q810.pair_top_control
+Q810.pair_bot_control
+Q810.add_edge4_lower_control

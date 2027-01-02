@@ -1,0 +1,178 @@
+[
+  {
+    "name": "Q810.Query.ext_data",
+    "source": "Q810Restriction.lean",
+    "defining_module": "Q810Restriction",
+    "line": 14,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.Query.raise_injective",
+    "source": "Q810Restriction.lean",
+    "defining_module": "Q810Restriction",
+    "line": 31,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.Query.raise_subset",
+    "source": "Q810Restriction.lean",
+    "defining_module": "Q810Restriction",
+    "line": 40,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.Query.raise_exists",
+    "source": "Q810Restriction.lean",
+    "defining_module": "Q810Restriction",
+    "line": 46,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.connected_raise",
+    "source": "Q810Restriction.lean",
+    "defining_module": "Q810Restriction",
+    "line": 78,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.mismatches_restrict",
+    "source": "Q810Restriction.lean",
+    "defining_module": "Q810Restriction",
+    "line": 85,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.distance_restrict_count",
+    "source": "Q810Restriction.lean",
+    "defining_module": "Q810Restriction",
+    "line": 103,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.distance_restrict_le",
+    "source": "Q810Restriction.lean",
+    "defining_module": "Q810Restriction",
+    "line": 113,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.connected_of_cross_retained",
+    "source": "Q810JoinInternal.lean",
+    "defining_module": "Q810JoinInternal",
+    "line": 11,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.join_mismatch_subset",
+    "source": "Q810JoinInternal.lean",
+    "defining_module": "Q810JoinInternal",
+    "line": 36,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.join_internal_exact",
+    "source": "Q810JoinInternal.lean",
+    "defining_module": "Q810JoinInternal",
+    "line": 57,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.top3_cross",
+    "source": "Q810JoinAudit.lean",
+    "defining_module": "Q810JoinAudit",
+    "line": 13,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.star3_cross",
+    "source": "Q810JoinAudit.lean",
+    "defining_module": "Q810JoinAudit",
+    "line": 17,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.join3_control",
+    "source": "Q810JoinAudit.lean",
+    "defining_module": "Q810JoinAudit",
+    "line": 26,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.outside3_not_raised",
+    "source": "Q810JoinAudit.lean",
+    "defining_module": "Q810JoinAudit",
+    "line": 51,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.outside3_missing_cross_mismatch",
+    "source": "Q810JoinAudit.lean",
+    "defining_module": "Q810JoinAudit",
+    "line": 58,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+]

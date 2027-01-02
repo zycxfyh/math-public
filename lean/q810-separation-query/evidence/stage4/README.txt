@@ -1,0 +1,9 @@
+# Q810 Stage 4: exact cross-edge-deletion separation distance
+
+The terminal Q810.cross_delete_distance proves that deleting an actual cross edge uv from an arbitrary finite native SimpleGraph with a cross-complete labelled split A, u in A, v outside A, gives separation distance F(k_A)+F(k_B)-1, where F(k)=2^k+k*2^(k-1) on natural numbers and each k counts the internal nonneighbors of its pivot excluding the pivot itself. The native ordered query and graph-induced reachability are unchanged. The isolation classes have exact counts and intersect at exactly the single two-pivot query.
+
+This is the exact pure one-cross-edge deletion distance, not the nearest arbitrary competitor recurrence of Stage 5, not a result for simultaneous internal edits, not the disjoint union/closure/DAG problem, and not a full answer to Q810 Conjecture 1. Seven concrete positive controls and two deliberately false controls are included.
+
+Exact native Lean 4.38.0-rc2 f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Mathlib b7808c32e98265187e4a9da8ff7380cebbf94efc. Eight prior exact sources and sixteen .olean/.ilean objects reused, no old recompilation. Five new positive modules compiled successfully on first attempt, and all 39 named declarations checked for existence and collected with the official single-process Lake collector, exactly the standard three axioms. The only newly explicit direct Mathlib root, Sigma, was already in the physically verified prior closure; no new downloads. The negative control has two actual decide-false diagnostics and no object. Only the 39 inline print axioms in the audit source were commented to delegate to the separate collector; all other source bytes unchanged. Eight inherited sources are separately identified in inherited/ and not counted as new mathematics. Native qualification only, not public CI.
+
+Original context: https://arxiv.org/html/2603.09563v1 .

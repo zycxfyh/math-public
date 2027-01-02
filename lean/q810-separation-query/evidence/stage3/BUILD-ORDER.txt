@@ -1,0 +1,10 @@
+# Exact inherited prerequisites (not new proof or recompiled here):
+Q810Query
+Q810Restriction
+Q810JoinInternal
+Q810JoinAudit
+# New positive modules:
+Q810CrossBase
+Q810CrossReach
+Q810CrossClassify
+Q810CrossAudit

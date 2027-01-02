@@ -54,6 +54,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`opl362-geodetic-clique-separator`](opl362-geodetic-clique-separator/) | 4.38.0-rc2 | [Geodetic graph clique separator implications](../lean/opl362-geodetic-clique-separator/README.md) |
 | [`fc-devos-rainbow-cycle-counterexample`](fc-devos-rainbow-cycle-counterexample/) | 4.35.0 | [Arbitrary-colour monochromatic reachability versus rainbow cycles](../lean/fc-devos-rainbow-cycle-counterexample/README.md) |
 | [`fc-ssw-strict-small-cycles`](fc-ssw-strict-small-cycles/) | 4.38.0-rc2 | [Sands–Sauer–Woodrow small strict cycles and seven-vertex words](../lean/fc-ssw-strict-small-cycles/README.md) |
+| [`q810-separation-query`](q810-separation-query/) | 4.38.0-rc2 | [One-edge nearest neighbor in recursive separation-query graphs](../lean/q810-separation-query/README.md) |
 | [`opl168-ideal-width-integer-certificates`](opl168-ideal-width-integer-certificates/) | 4.35.0 | [Exact finite arithmetic certificates for ideal-width tree drawing](../lean/opl168-ideal-width-integer-certificates/README.md) |
 | [`iar-chung-matrix-free-conditional-template`](iar-chung-matrix-free-conditional-template/) | 4.35.0 | [Matrix-free conditional one-edge extension obstruction](../lean/iar-chung-matrix-free-conditional-template/README.md) |
 | [`fc-adam-tournament-local-reversal`](fc-adam-tournament-local-reversal/) | 4.35.0 | [Local tournament arc reversal and directed simple cycles](../lean/fc-adam-tournament-local-reversal/README.md) |
@@ -175,6 +176,12 @@ Explicit six-vertex four-colour tournament with no rainbow directed cycle of any
 No strict asymmetric reachability three- or four-cycle with any colours; a strict five-cycle requires five distinct forward step-two diagonal colours, attained by a five-colour witness; no strict six-cycle with at most three colours in arbitrary ambient tournaments. Every nonempty finite tournament on at most six vertices with three colours and no rainbow directed triangle has a monochromatic source. For the complete seven-vertex tournament only the exact labelled cycle words 0000011 and 0000121 are refuted. The normalization interface remains conditional; no concrete coverage, full seven-cycle exclusion or general SSW conjecture. The prior asymmetric-closure three-cycle observation is credited; historical ABI migration is not new mathematics, no priority claim. This is the first question, distinct from DeVos's second arbitrary-colour question.
 
 [`FCSSWSeven.small_tournament_source`](../lean/fc-ssw-strict-small-cycles/FCSSWSevenSource.lean#L164)
+
+### [One-edge nearest neighbor in recursive separation-query graphs](../lean/q810-separation-query/README.md)
+
+For finite labelled graphs admitting a supplied recursive split certificate with subsingleton leaves and nonempty complete-join or no-cross-union shores, and at least two labels, a nearest distinct graph among all distinct comparison graphs is attained by one unordered edge toggle. Actual native separation-query metric, restriction, internal join, cross-deletion geometry/count and union metric transport. Scoped positive result for Harviainen–Parviainen–Sharma Conjecture 1. Prior chain Theorem 2, classical decomposition, and the 5 October 2026 endpoint criterion, complete-multipartite overlap and reported n=2–7 checks credited (not independently reproduced). No all-minimizer characterization, general cograph/P4-free equivalence, full Conjecture 1, Bayesian DAG Conjecture 2 or exact numerical nearest-distance recurrence; no first-priority claim.
+
+[`Q810.original_closest_on_recursive_family`](../lean/q810-separation-query/Q810Recursive.lean#L58)
 
 ### [Exact finite arithmetic certificates for ideal-width tree drawing](../lean/opl168-ideal-width-integer-certificates/README.md)
 

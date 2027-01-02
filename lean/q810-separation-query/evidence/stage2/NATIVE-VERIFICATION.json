@@ -1,0 +1,95 @@
+{
+  "status": "Sanitized projection of actual native Windows receipt, not a new run",
+  "scope": "Q810 exact induced restriction query embedding, graph iso, mismatch image/filter equality, cardinal and lower bound; exact ambient distance for internal one-shore edit under both complete cross and identical outside adjacency. No cross deletion formula, disjoint-union recurrence, cograph closure or general original conjecture.",
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+  },
+  "source_archive": {
+    "name": "q810-join438-source.zip",
+    "bytes": 16806,
+    "sha256": "f9e9a7d71865edad9c3ce9531e885f659eec0ffdd721c3020f2535a21892d9d7"
+  },
+  "raw_native_receipt": {
+    "bytes": 18393,
+    "sha256": "d606cd22abb7d81310bf33f57ecaef862340866286c21952abc5d435d256adea"
+  },
+  "jobs": [
+    {
+      "name": "Q810Restriction",
+      "exit": 0,
+      "expected_negative": false,
+      "observed_expected_exit_shape": true,
+      "source_sha256": "eb68bb6e98db27f7249e81bfdf9e04021e8a3731f1e1bfccee53079f1dfde290",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "objects": [
+        {
+          "name": "Q810Restriction.ilean",
+          "bytes": 14484,
+          "sha256": "478ecb9f0e403b87705c54c874f2e561a2a40fa4fe4ae7ddb3c083770948fe07"
+        },
+        {
+          "name": "Q810Restriction.olean",
+          "bytes": 182112,
+          "sha256": "13c1b1aba7a7cc4bb8b34b3bd04dc9b985d607127ec0384fa988de21d65516f7"
+        }
+      ]
+    },
+    {
+      "name": "Q810JoinInternal",
+      "exit": 0,
+      "expected_negative": false,
+      "observed_expected_exit_shape": true,
+      "source_sha256": "b43a1aa3fe6dd76b2ba6c708498c0728ff1995326d4049756129d43f84f71360",
+      "log_sha256": "8c83130ac9831333b33727f5bee23ac85eaa72989f02225f21a5f4bd505d5277",
+      "objects": [
+        {
+          "name": "Q810JoinInternal.ilean",
+          "bytes": 7524,
+          "sha256": "9504acff79bc1837e2774bb40fb97c9ca0b1fba1d7a888598571d9dce706ebd3"
+        },
+        {
+          "name": "Q810JoinInternal.olean",
+          "bytes": 66800,
+          "sha256": "a8106c780df65e50c32d8bc8a8d3993737646baf20c987b326031e04e8a73015"
+        }
+      ]
+    },
+    {
+      "name": "Q810JoinAudit",
+      "exit": 0,
+      "expected_negative": false,
+      "observed_expected_exit_shape": true,
+      "source_sha256": "83ade53e95300a2fed31f7ed8bb135f123de0823493803303b0b95022bdb95ab",
+      "log_sha256": "74c22b23ca27c817276a34c16342f2bd5f62f3f1fe36d5c09e819fad2e31cce6",
+      "objects": [
+        {
+          "name": "Q810JoinAudit.ilean",
+          "bytes": 8468,
+          "sha256": "5238baa2ac020a321a9abb47676c52afdc91023305ab172f02a067d61e6a619a"
+        },
+        {
+          "name": "Q810JoinAudit.olean",
+          "bytes": 122912,
+          "sha256": "71b5b9fad9e3392f82f74dd41443fd98c4db0f376f3c867b9c36dfb6330ae939"
+        }
+      ]
+    },
+    {
+      "name": "Q810JoinWrong",
+      "exit": 1,
+      "expected_negative": true,
+      "observed_expected_exit_shape": true,
+      "source_sha256": "2a083547c17d4aa6aa265fa353f7c7d89c4069b3ae93dec48185b88ce504838a",
+      "log_sha256": "bb4bc46ca74800ffe73e03a67535ee1112ab5474c572e2cc0eecc0a36f69b3e2",
+      "objects": []
+    }
+  ],
+  "source_owner_evidence": "Actual native audit output reconciled with named declaration source lines; independent kernel owner query not asserted.",
+  "actual_audit_count": 16,
+  "actual_negative_propositions": 2,
+  "actual_negative_job_exit": 1,
+  "negative_object_count": 0,
+  "proof_body_delta": "Rejected Q810JoinAudit-v1 used unavailable fin_cases; accepted final Q810JoinAudit replaces sole tactic proof of u=v with both equal 2 via Fin.ext/omega, no statement change. Exclude v1 and diagnostic logs."
+}

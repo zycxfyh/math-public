@@ -1,0 +1,16 @@
+Q810.Query.ext_data
+Q810.Query.raise_injective
+Q810.Query.raise_subset
+Q810.Query.raise_exists
+Q810.connected_raise
+Q810.mismatches_restrict
+Q810.distance_restrict_count
+Q810.distance_restrict_le
+Q810.connected_of_cross_retained
+Q810.join_mismatch_subset
+Q810.join_internal_exact
+Q810.top3_cross
+Q810.star3_cross
+Q810.join3_control
+Q810.outside3_not_raised
+Q810.outside3_missing_cross_mismatch

@@ -272,3 +272,42 @@ class OrdinaryRoute(TestCase):
             with self.assertRaisesRegex(RuntimeError,"new marker rejects"):
                 ordinary.try_qualified_ordinary(None,incomplete,ordinary.GROUP,catalog,replay,V,toolchain.PINS)
             probe.assert_called_once()
+
+
+class ExactQ810Roots(TestCase):
+    def test_exact_root_admission_and_mutants(self):
+        old=tuple("Mathlib."+x for x in (
+            "Algebra.BigOperators.Group.Finset.Sigma",
+            "Combinatorics.SimpleGraph.Connectivity.Connected",
+            "Data.Fintype.Powerset","Data.Fintype.Prod","Data.Nat.Find"))
+        added=frozenset("Mathlib."+x for x in (
+            "Algebra.BigOperators.Field","Algebra.BigOperators.Fin",
+            "Algebra.BigOperators.Group.Finset.Basic","Algebra.BigOperators.Group.Finset.Defs",
+            "Algebra.BigOperators.Group.Finset.Piecewise","Algebra.BigOperators.Ring.Finset",
+            "Algebra.Order.BigOperators.Group.Finset","Combinatorics.SimpleGraph.Connectivity.Finite",
+            "Combinatorics.SimpleGraph.Paths","Combinatorics.SimpleGraph.Walk.Decomp",
+            "Data.Finset.Powerset","Data.Fintype.EquivFin","Data.Fintype.Option",
+            "Data.Fintype.Pi","Data.List.Basic","Data.List.Chain","Data.Rat.Defs",
+            "Logic.Equiv.Basic","Tactic.FieldSimp","Tactic.FinCases","Tactic.Linarith",
+            "Tactic.NormNum","Tactic.Positivity","Tactic.Ring","Tactic.Tauto"))
+        args=dict(owner="q810-separation-query",
+                  marker="lean/q810-separation-query/APPEND-ONLY-ORIGINAL-COUNTEREXAMPLE-SHA256SUMS",
+                  marker_sha="7eec1cdb79ba059b17eb635ba545a2b041f084c2835c3274a821984d46cdcfa3",
+                  receipt_sha="b0aa9aa91d0b7a68335fb86f098dbdab711363ae58c9d19543d8291421f220e8",
+                  pin=("4.38.0-rc2","b812fbdacc61221f732a61f451e5a67a334e271a634272d4fca2f537a2e4f84a",
+                       "f0762daa887268d43a6198ba4c4eed7f8e3ad59b","b7808c32e98265187e4a9da8ff7380cebbf94efc"),
+                  before_sha="b9a1070dc21f8170c1257faa32c2b4dd48a831257bcaa19c8799f2ebd2c9ee5d",
+                  after_sha="31ae7bff51344f8cd2e07db130f31b4590043ce9e64c7343d7bdc85ff1febea7",
+                  old_roots=old,new_roots=tuple(sorted(set(old)|added)))
+        self.assertEqual(p.admitted_new_roots(**args),added)
+        for key,value in (
+            ("owner","other"),("marker","lean/q810-separation-query/APPEND-ONLY-STAGE8-SHA256SUMS"),
+            ("marker_sha","f"*64),("marker_sha","8c8c13224975837440bb8431acecad109c4d0327bea5d1faa2ce6eb342453f30"),
+            ("receipt_sha","f"*64),("before_sha","f"*64),("after_sha","f"*64),
+            ("pin",args["pin"][:-1]+("f"*40,)),("old_roots",old[:-1]),
+            ("old_roots",old+old[:1]),("new_roots",tuple(sorted(added))),
+            ("new_roots",args["new_roots"][:-1]),
+            ("new_roots",tuple(sorted(set(args["new_roots"])|{"Mathlib.Data.Nat.Basic"}))),
+            ("new_roots",args["new_roots"]+args["new_roots"][:1])):
+            with self.subTest(key=key,value=value):
+                self.assertEqual(p.admitted_new_roots(**dict(args,**{key:value})),frozenset())

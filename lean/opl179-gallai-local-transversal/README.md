@@ -8,4 +8,4 @@ For a nonisolated vertex with independent non-neighborhood, the native `SimpleGr
 
 ## Attribution notice
 
-Independently authored Lean proofs using pinned Mathlib APIs. Original OPL-000179, [Cerioli–Lima](https://doi.org/10.1016/j.dam.2019.03.022), [Lima–Nikabadi](https://arxiv.org/abs/2409.07366) and [de Lima–Nikabadi–Rzążewski](https://arxiv.org/abs/2510.17312v2) are credited as prior work; no third-party source, paper text or dataset is reproduced. No priority claim.
+Independently authored Lean proofs using pinned Mathlib APIs. Original OPL-000179, [Cerioli–Lima](https://doi.org/10.1016/j.dam.2019.03.022), [Lima–Nikabadi](https://arxiv.org/abs/2409.07366) and [de Lima–Nikabadi–Rzążewski](https://arxiv.org/abs/2510.17312v2) are credited as prior work; no third-party source, paper text or dataset is reproduced.

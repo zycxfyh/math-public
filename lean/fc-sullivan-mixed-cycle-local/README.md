@@ -16,7 +16,7 @@ Under specified shortest positive cycle, missing-neighbour caps and local hypoth
 
 ## Capped feedback extension
 
-For m >= 6, OriginalFree finite digraphs with at most m-1 non-neighbours per vertex satisfy the original Sullivan directed-deletion feedback inequality, with the exact gamma count and coefficient. Earlier local, strongly connected and middle-cut scopes are retained. Conditional capped subclass only, not unrestricted Sullivan or priority. Formal Conjectures Authors Apache-2.0 predicate attribution remains. Liang–Xu arXiv:1204.4516, Kai Lum high-girth small-order result, and CFZ arXiv:2612.38920 (distinct second-neighbourhood scope) are prior context.
+For m >= 6, OriginalFree finite digraphs with at most m-1 non-neighbours per vertex satisfy the original Sullivan directed-deletion feedback inequality, with the exact gamma count and coefficient. Earlier local, strongly connected and middle-cut scopes are retained. Conditional capped subclass only, not unrestricted Sullivan. Formal Conjectures Authors Apache-2.0 predicate attribution remains. Liang–Xu arXiv:1204.4516, Kai Lum high-girth small-order result, and CFZ arXiv:2612.38920 (distinct second-neighbourhood scope) are prior context.
 
 [Exact terminal](FCSullivanGraphFeedback.lean) | [Combined qualification](NATIVE-PUBLIC-VERIFICATION.json). 10 additional accepted modules and 45 distinct audited declarations.
 

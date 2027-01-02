@@ -66,6 +66,12 @@ For k ≥ 3, m ≥ 2 and every finite real p ≥ 1, at most k candidate smaller 
 
 Manuscript · 05C35 · [All versions](p065-bipartite-profile/) · [Lean source](../lean/p065-bipartite-profile/ProfileRowArgmax.lean)
 
+### [One-edge nearest neighbor in recursive separation-query graphs](q810-separation-query/README.md)
+
+For finite labelled graphs admitting a supplied recursive split certificate with subsingleton leaves and nonempty complete-join or no-cross-union shores, and at least two labels, a nearest distinct graph among all distinct comparison graphs is attained by one unordered edge toggle. Actual native separation-query metric, restriction, internal join, cross-deletion geometry/count and union metric transport. Scoped positive result for Harviainen–Parviainen–Sharma Conjecture 1. Prior chain Theorem 2, classical decomposition, and the 5 October 2026 endpoint criterion, complete-multipartite overlap and reported n=2–7 checks credited (not independently reproduced). No all-minimizer characterization, general cograph/P4-free equivalence, full Conjecture 1, Bayesian DAG Conjecture 2 or exact numerical nearest-distance recurrence; no first-priority claim.
+
+Manuscript · 05C75 · [All versions](q810-separation-query/) · [Lean source](../lean/q810-separation-query/Q810Recursive.lean)
+
 ## Order, lattices and ordered structures
 
 ### [Non-cancelling intersections height boundary](nci-height-boundary/README.md)

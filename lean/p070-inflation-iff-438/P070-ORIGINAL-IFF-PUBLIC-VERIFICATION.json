@@ -1,0 +1,362 @@
+{
+  "qualification_original_sha256": "9b0f24bd1eae418784b3feaaacfb2716bee87ab5c42c5f4c6c12fc506b88be54",
+  "source_package_sha256": "e0564269ef9f7836f5588c3f547e95849e868f1adcc26dc5575a2a0002a53201",
+  "published_path": "lean/p070-inflation-iff-438",
+  "scope": "ConnectedSix.raw_cubic_partition_iff for arbitrary finite cubic native skeleton and endpoint order; prior necessity attributed to original paper, not whole conjecture or first priority claim",
+  "native_only": true,
+  "targets": [
+    {
+      "declaration": "ConnectedSix.rawEdgeEquiv",
+      "file": "ConnectedSixRawInflation.lean",
+      "source_line": 95,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "2633b0cecfabf06f962d5869c718e7200124e7a0afadcfb4b15283ef2915893a"
+    },
+    {
+      "declaration": "ConnectedSix.rawOrientationIso",
+      "file": "ConnectedSixRawInflation.lean",
+      "source_line": 177,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "2633b0cecfabf06f962d5869c718e7200124e7a0afadcfb4b15283ef2915893a"
+    },
+    {
+      "declaration": "ConnectedSix.colorInflationIso",
+      "file": "ConnectedSixRawInflation.lean",
+      "source_line": 214,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "2633b0cecfabf06f962d5869c718e7200124e7a0afadcfb4b15283ef2915893a"
+    },
+    {
+      "declaration": "ConnectedSix.partition_iso",
+      "file": "ConnectedSixRawInflation.lean",
+      "source_line": 241,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "2633b0cecfabf06f962d5869c718e7200124e7a0afadcfb4b15283ef2915893a"
+    },
+    {
+      "declaration": "ConnectedSix.raw_cubic_bipartite_sufficient",
+      "file": "ConnectedSixRawInflation.lean",
+      "source_line": 257,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "2633b0cecfabf06f962d5869c718e7200124e7a0afadcfb4b15283ef2915893a"
+    },
+    {
+      "declaration": "ConnectedSix.localHeight_touch",
+      "file": "ConnectedSixLabelPotential.lean",
+      "source_line": 16,
+      "axioms": [
+        "propext"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "f49dfb910e3637b61adeb83f963d868f900176bfd01b72d13a1a8620e673e058"
+    },
+    {
+      "declaration": "ConnectedSix.cross_branch_touch",
+      "file": "ConnectedSixLabelPotential.lean",
+      "source_line": 30,
+      "axioms": [
+        "propext"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "f49dfb910e3637b61adeb83f963d868f900176bfd01b72d13a1a8620e673e058"
+    },
+    {
+      "declaration": "ConnectedSix.profile_charge",
+      "file": "ConnectedSixLabelPotential.lean",
+      "source_line": 54,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "f49dfb910e3637b61adeb83f963d868f900176bfd01b72d13a1a8620e673e058"
+    },
+    {
+      "declaration": "ConnectedSix.mod_pair_cases",
+      "file": "ConnectedSixLabelPotential.lean",
+      "source_line": 63,
+      "axioms": [
+        "propext"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "f49dfb910e3637b61adeb83f963d868f900176bfd01b72d13a1a8620e673e058"
+    },
+    {
+      "declaration": "ConnectedSix.label_system_bipartite",
+      "file": "ConnectedSixLabelPotential.lean",
+      "source_line": 78,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "f49dfb910e3637b61adeb83f963d868f900176bfd01b72d13a1a8620e673e058"
+    },
+    {
+      "declaration": "ConnectedSix.RawPartition.same_key_anchor",
+      "file": "ConnectedSixRawFibres.lean",
+      "source_line": 174,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "94b5543031951a102b990f90c7d9663278767aae21474d506ae27c3cbe70ca2c"
+    },
+    {
+      "declaration": "ConnectedSix.RawPartition.local_anchor_of_anchored",
+      "file": "ConnectedSixRawFibres.lean",
+      "source_line": 225,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "94b5543031951a102b990f90c7d9663278767aae21474d506ae27c3cbe70ca2c"
+    },
+    {
+      "declaration": "ConnectedSix.RawPartition.closed_card_dvd",
+      "file": "ConnectedSixRawFragments.lean",
+      "source_line": 87,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "4ef7e2d5ff70da8ede672dbbd09c0304cad8e0a29406ef36c63af2167437c553"
+    },
+    {
+      "declaration": "ConnectedSix.RawPartition.fragment_mod",
+      "file": "ConnectedSixRawFragments.lean",
+      "source_line": 183,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "4ef7e2d5ff70da8ede672dbbd09c0304cad8e0a29406ef36c63af2167437c553"
+    },
+    {
+      "declaration": "ConnectedSix.RawPartition.not_both_unit_fragments",
+      "file": "ConnectedSixRawFragments.lean",
+      "source_line": 295,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "4ef7e2d5ff70da8ede672dbbd09c0304cad8e0a29406ef36c63af2167437c553"
+    },
+    {
+      "declaration": "ConnectedSix.RawPartition.actual_group_sum",
+      "file": "ConnectedSixRawExtraction.lean",
+      "source_line": 170,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "a50f88b5199de8defe5489de995cfb6f3a0f8d5b4fd17bbd47cf266cf86fdb87"
+    },
+    {
+      "declaration": "ConnectedSix.group_weights",
+      "file": "ConnectedSixRawExtraction.lean",
+      "source_line": 247,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "a50f88b5199de8defe5489de995cfb6f3a0f8d5b4fd17bbd47cf266cf86fdb87"
+    },
+    {
+      "declaration": "ConnectedSix.grouped_weights_profile",
+      "file": "ConnectedSixRawExtraction.lean",
+      "source_line": 275,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "a50f88b5199de8defe5489de995cfb6f3a0f8d5b4fd17bbd47cf266cf86fdb87"
+    },
+    {
+      "declaration": "ConnectedSix.group_profile",
+      "file": "ConnectedSixRawExtraction.lean",
+      "source_line": 286,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "a50f88b5199de8defe5489de995cfb6f3a0f8d5b4fd17bbd47cf266cf86fdb87"
+    },
+    {
+      "declaration": "ConnectedSix.RawPartition.extracted_vertex_profiles",
+      "file": "ConnectedSixRawExtraction.lean",
+      "source_line": 296,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "a50f88b5199de8defe5489de995cfb6f3a0f8d5b4fd17bbd47cf266cf86fdb87"
+    },
+    {
+      "declaration": "ConnectedSix.raw_cubic_partition_necessary",
+      "file": "ConnectedSixRawExtraction.lean",
+      "source_line": 325,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "a50f88b5199de8defe5489de995cfb6f3a0f8d5b4fd17bbd47cf266cf86fdb87"
+    },
+    {
+      "declaration": "ConnectedSix.raw_cubic_partition_iff",
+      "file": "ConnectedSixRawExtraction.lean",
+      "source_line": 334,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "a50f88b5199de8defe5489de995cfb6f3a0f8d5b4fd17bbd47cf266cf86fdb87"
+    },
+    {
+      "declaration": "ConnectedSix.raw_k33_partition",
+      "file": "ConnectedSixRawExtractionAudit.lean",
+      "source_line": 15,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "6eeba82bd226b9ae761325f7e8f8e9ed8f4faead4860d47b6000efb7015a7ad1"
+    },
+    {
+      "declaration": "ConnectedSix.raw_k4_no_partition",
+      "file": "ConnectedSixRawExtractionAudit.lean",
+      "source_line": 21,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "6eeba82bd226b9ae761325f7e8f8e9ed8f4faead4860d47b6000efb7015a7ad1"
+    },
+    {
+      "declaration": "ConnectedSix.raw_k2_no_partition",
+      "file": "ConnectedSixRawExtractionAudit.lean",
+      "source_line": 31,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "6eeba82bd226b9ae761325f7e8f8e9ed8f4faead4860d47b6000efb7015a7ad1"
+    },
+    {
+      "declaration": "ConnectedSix.orientation_partition_iff",
+      "file": "ConnectedSixRawExtractionAudit.lean",
+      "source_line": 47,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "6eeba82bd226b9ae761325f7e8f8e9ed8f4faead4860d47b6000efb7015a7ad1"
+    }
+  ],
+  "original_zip_path_mapping": {
+    "ConnectedSixLocal.lean": "ConnectedSixLocal.lean",
+    "ConnectedSixGrouping.lean": "ConnectedSixGrouping.lean",
+    "ConnectedSixNative.lean": "ConnectedSixNative.lean",
+    "ConnectedSixChain.lean": "ConnectedSixChain.lean",
+    "ConnectedSixPartition.lean": "ConnectedSixPartition.lean",
+    "ConnectedSixHall.lean": "ConnectedSixHall.lean",
+    "ConnectedSixOriginal.lean": "ConnectedSixOriginal.lean",
+    "ConnectedSixAudit.lean": "ConnectedSixAudit.lean",
+    "ConnectedSixFinal.lean": "ConnectedSixFinal.lean",
+    "ConnectedSixRawInflation.lean": "ConnectedSixRawInflation.lean",
+    "ConnectedSixLabelPotential.lean": "ConnectedSixLabelPotential.lean",
+    "ConnectedSixRawFibres.lean": "ConnectedSixRawFibres.lean",
+    "ConnectedSixRawFragments.lean": "ConnectedSixRawFragments.lean",
+    "ConnectedSixRawExtraction.lean": "ConnectedSixRawExtraction.lean",
+    "ConnectedSixRawExtractionAudit.lean": "ConnectedSixRawExtractionAudit.lean",
+    "AXIOM-AUDIT.json": "AXIOM-AUDIT.json",
+    "AXIOM_TARGETS.txt": "AXIOM_TARGETS.txt",
+    "BUILD-ORDER.txt": "BUILD-ORDER.txt",
+    "NATIVE-QUALIFICATION.json": "NATIVE-QUALIFICATION.json",
+    "lakefile.toml": "NATIVE-lakefile.toml.txt",
+    "lean-toolchain": "NATIVE-lean-toolchain.txt",
+    "ConnectedSixRawExtractionWrong.lean": "expected-failure/ConnectedSixRawExtractionWrong.lean.txt",
+    "TargetsCheck.lean": "native-audit/TargetsCheck.lean.txt",
+    "README.md": "NATIVE-PACKAGE-README.txt",
+    "SHA256SUMS.txt": "NATIVE-PACKAGE-MANIFEST.txt"
+  },
+  "native_wrong_source": {
+    "path": "expected-failure/ConnectedSixRawExtractionWrong.lean.txt",
+    "exit": 1,
+    "objects": [],
+    "rejected": [
+      "localHeight 21 = 5",
+      "AllowedPair 1 1",
+      "typeCharge 1 = 0"
+    ],
+    "native_log_sha256": "09bb5d23b7f566507d09ddc7948e4207550f98396c3b622f8d110f44f7b13656"
+  },
+  "historical_lean_4_35": {
+    "previous_source_preserved": true,
+    "prior_nine_modules_compiled_only_for_new_abi": true
+  },
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+  }
+}

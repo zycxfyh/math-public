@@ -1,0 +1,126 @@
+{
+  "ConnectedSix.rawEdgeEquiv": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.rawOrientationIso": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.colorInflationIso": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.partition_iso": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.raw_cubic_bipartite_sufficient": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.localHeight_touch": [
+    "propext"
+  ],
+  "ConnectedSix.cross_branch_touch": [
+    "propext"
+  ],
+  "ConnectedSix.profile_charge": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.mod_pair_cases": [
+    "propext"
+  ],
+  "ConnectedSix.label_system_bipartite": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.RawPartition.same_key_anchor": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.RawPartition.local_anchor_of_anchored": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.RawPartition.closed_card_dvd": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.RawPartition.fragment_mod": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.RawPartition.not_both_unit_fragments": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.RawPartition.actual_group_sum": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.group_weights": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.grouped_weights_profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.group_profile": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.RawPartition.extracted_vertex_profiles": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.raw_cubic_partition_necessary": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.raw_cubic_partition_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.raw_k33_partition": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.raw_k4_no_partition": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.raw_k2_no_partition": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "ConnectedSix.orientation_partition_iff": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

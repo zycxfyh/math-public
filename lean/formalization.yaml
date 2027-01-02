@@ -783,6 +783,11 @@ sources:
   location: Classical recursive graph decomposition; independent formalized certificate supplied here, not a proof of equivalence to the general cograph or P4-free predicates.
   relationship: background
   author_endorsement: not-contacted
+- title: A focused research portfolio for the Bayesian knowledge system (5 October 2026 research packet)
+  id: https://github.com/10m-u/open-problems-catalog/blob/8967f4f70776856b3dfc0b2494ed73167b15ee0c/solutions/packet-2026-10-05/bks_research_results.md
+  location: Sections 4.1–4.3 report a sufficient endpoint criterion, a complete-multipartite proof overlapping the recursive family, and exhaustive computations for orders 2–7. Immutable file blob 1a0761879fb0a28c0ccb7068ebe9dcfe7d129aa9. Not independently peer-reviewed, proof-assistant verified or reproduced here; no priority claim.
+  relationship: background
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on

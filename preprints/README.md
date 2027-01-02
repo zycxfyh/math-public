@@ -38,7 +38,7 @@ Manuscript · 05C69 · [All versions](p076-connected-isolation/) · [Lean source
 
 ### [Five- and six-symbol Ulam anticodes](p073-ulam-n5/README.md)
 
-At diameter two the largest non-lifted-ball families have 18 permutations on five symbols and 24 on six. Each size has four extremal orbits. Only the indicated sizes and diameter are classified. The unrestricted conjecture remains open.
+Independent finite Lean certification at diameter two outside both lifted-ball types: maxima 18 on five symbols and 24 on six, each with four extremal symbol-relabeling orbits. Jung's earlier computation (DOI 10.5281/zenodo.25737799) reports outside-cylinder 18 at n=5 and the (n−1)²+1 bound for n≥6; Sun, Zhao and Ge give a prior 18-member witness. Our result excludes both lifted-ball types. No general n,d, unrestricted 20/30, or priority claim.
 
 Manuscript · 05D05 · [All versions](p073-ulam-n5/) · [Lean source](../lean/p073-ulam-n5/n6/UlamSixValidity.lean)
 
@@ -56,7 +56,7 @@ Manuscript · 05C12 · [All versions](p059-abelian-cayley/) · [Lean source](../
 
 ### [Connected six-edge partitions of inflated bipartite cubic skeletons](p070-connected-six/README.md)
 
-One paper treats connected six-edge partitions. A companion construction gives cubic counterexamples with 153s edges for every s ≥ 537. 537 is a sufficient threshold. Earlier counterexamples and the prior formalization are credited in the notes.
+Published sufficiency for connected six-edge partitions of the specified inflated bipartite cubic skeleton; prior necessity (Lemma 6.2) remains external to the public Lean proof. A separate threshold construction strengthens earlier counterexamples to 153s edges for every s ≥ 537. 537 is a sufficient threshold, not optimality or the first counterexample. The separate two-terminal inflation has two-edge cuts and is not the general 3-edge-connected conjecture. Earlier counterexamples and their formalization are credited.
 
 Manuscripts · 05C70 · [All versions](p070-connected-six/) · [Lean source](../lean/p070-connected-six/threshold537/ThresholdAudit.lean)
 
@@ -130,7 +130,7 @@ Manuscript · 17D92 · [All versions](p033-positive-quadratic/) · [Lean source]
 
 ### [Monogenic rank-five square-zero ideal subclass](p036-rank5-squarezero/README.md)
 
-In the codimension-one square-zero setting, a canonical basis exists over the algebraic closure. A companion paper treats plenary recurrences. The canonical basis theorem assumes the stated stability conditions and characteristic other than two or three. Recurrence index and polynomial degree are distinct.
+Restricted original Q5.13 canonical-basis and structural-obstruction results. Separate related plenary recurrence/index and polynomial-coordinate-degree studies address different questions. The canonical basis theorem assumes the stated stability conditions and characteristic other than two or three; the original unrestricted Q5.13 remains open. Characteristic-three studies lie outside the original characteristic assumption. Recurrence index neither implies geneticity nor equals polynomial-coordinate degree.
 
 Manuscripts · 17D92 · [All versions](p036-rank5-squarezero/) · [Lean source](../lean/p036-rank5-squarezero/RankFiveCanonical.lean)
 

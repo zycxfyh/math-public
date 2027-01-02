@@ -439,6 +439,17 @@ try {
   await see('.citation[open] pre', 'SHA-256');
   await open('index.zh.html?q=' + encodeURIComponent('四维立方体'));
   assert.equal(await count('article.item:visible'), 1);
+  const auxiliary = built.families.filter(f => f.contributions.includes('auxiliary formalization')).map(f => f.id).sort();
+  for (const id of ['p045-conditional-honeycomb-factors','p112-adaptive-linear-range-parity',
+    'pc3531-near-saturated-periodic-rows','pc691-finite-outer-billiard-repeat']) assert.ok(auxiliary.includes(id));
+  for (const [file, label] of [['index.html','Auxiliary formalization'],['index.zh.html','辅助形式化']]) {
+    await open(file);
+    await see('#contributions option[value="auxiliary formalization"]',label);
+    await el('#contributions').selectOption('auxiliary formalization');
+    assert.deepEqual((await el('article.item:visible').evaluateAll(items=>items.map(item=>item.id))).sort(),auxiliary);
+    await el('#reset-all').click();
+    assert.equal(await count('article.item:visible'),built.families.length);
+  }
   console.log('Catalogue, grouped declarations, language links, filters and citation passed.');
 
   if (built.archive.payload_verified) {

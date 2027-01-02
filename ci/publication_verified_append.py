@@ -351,6 +351,39 @@ def context(groups,catalogue,replay,owner,records,policy,header):
     rs=tuple(ResultRow(x["declaration"],g.owners[x["declaration"]],canonical(x)) for x in records)
     return PublicationContext(owner,policy,obs,tuple(sorted(roots)),rs)
 
+
+# Independently admitted original Q810 counterexample append. The marker
+# identifies the exact phase, including its reviewed Atlas sidecar; the native
+# receipt and both canonical contexts bind the proof sources and registry.
+Q810_ORIGINAL_MARKER="lean/q810-separation-query/APPEND-ONLY-ORIGINAL-COUNTEREXAMPLE-SHA256SUMS"
+
+def admitted_new_roots(*,owner,marker,marker_sha,receipt_sha,pin,before_sha,after_sha,old_roots,new_roots):
+    if (owner,marker,marker_sha,receipt_sha,pin,before_sha,after_sha)!=(
+        "q810-separation-query",Q810_ORIGINAL_MARKER,
+        "7eec1cdb79ba059b17eb635ba545a2b041f084c2835c3274a821984d46cdcfa3",
+        "b0aa9aa91d0b7a68335fb86f098dbdab711363ae58c9d19543d8291421f220e8",
+        ("4.38.0-rc2","b812fbdacc61221f732a61f451e5a67a334e271a634272d4fca2f537a2e4f84a",
+         "f0762daa887268d43a6198ba4c4eed7f8e3ad59b","b7808c32e98265187e4a9da8ff7380cebbf94efc"),
+        "b9a1070dc21f8170c1257faa32c2b4dd48a831257bcaa19c8799f2ebd2c9ee5d",
+        "31ae7bff51344f8cd2e07db130f31b4590043ce9e64c7343d7bdc85ff1febea7"):
+        return frozenset()
+    old=tuple("Mathlib."+x for x in (
+        "Algebra.BigOperators.Group.Finset.Sigma",
+        "Combinatorics.SimpleGraph.Connectivity.Connected",
+        "Data.Fintype.Powerset","Data.Fintype.Prod","Data.Nat.Find"))
+    added=frozenset("Mathlib."+x for x in (
+        "Algebra.BigOperators.Field","Algebra.BigOperators.Fin",
+        "Algebra.BigOperators.Group.Finset.Basic","Algebra.BigOperators.Group.Finset.Defs",
+        "Algebra.BigOperators.Group.Finset.Piecewise","Algebra.BigOperators.Ring.Finset",
+        "Algebra.Order.BigOperators.Group.Finset","Combinatorics.SimpleGraph.Connectivity.Finite",
+        "Combinatorics.SimpleGraph.Paths","Combinatorics.SimpleGraph.Walk.Decomp",
+        "Data.Finset.Powerset","Data.Fintype.EquivFin","Data.Fintype.Option",
+        "Data.Fintype.Pi","Data.List.Basic","Data.List.Chain","Data.Rat.Defs",
+        "Logic.Equiv.Basic","Tactic.FieldSimp","Tactic.FinCases","Tactic.Linarith",
+        "Tactic.NormNum","Tactic.Positivity","Tactic.Ring","Tactic.Tauto"))
+    return added if old_roots==old and new_roots==tuple(sorted(set(old)|added)) else frozenset()
+
+
 def try_verified_append(work,groups,name,catalogue,replay,v,pins):
     if os.environ.get("GITHUB_EVENT_NAME")!="pull_request":return None
     root=catalogue.ROOT
@@ -385,7 +418,17 @@ def try_verified_append(work,groups,name,catalogue,replay,v,pins):
         origin=tuple(r["origin"][x] for x in ("run","attempt","job","checkout","tree","published"))
         def authorized(ctx,obs):
             return obs==origin and authority.context_identity(ctx)==r["context_sha256"] and list(ctx.external_roots)==r["roots"]
-        delta=classify_append_only(before,before,after,origin,authorized,group=name,historical=origin)
+        marker=next(p for p in markers if changes.get(p)=="A")
+        roots=frozenset()
+        if marker==Q810_ORIGINAL_MARKER:
+            native=prefix(owner)+"append-only-original-counterexample/NATIVE-PROOF-RECEIPT.json"
+            roots=admitted_new_roots(owner=owner,marker=marker,marker_sha=digest(blob(root,head,marker)),
+                receipt_sha=digest(blob(root,head,native)),
+                pin=tuple(r["pin"]),before_sha=authority.context_identity(before),
+                after_sha=authority.context_identity(after),old_roots=before.external_roots,
+                new_roots=after.external_roots)
+            require(bool(roots),"unadmitted exact Q810 original native context/roots")
+        delta=classify_append_only(before,before,after,origin,authorized,group=name,historical=origin,new_roots=roots)
         require(delta is not None and set(delta.new_modules)==newly,"historical native context/roots mismatch")
         fresh_names={x.name for x in delta.fresh}
         seeds={g.owners[n] for n in fresh_names}

@@ -1,0 +1,76 @@
+{
+  "status": "FINAL_VERSION_0.1_PREPRINT_ARTIFACT; NOT_SUBMITTED; pending GitHub documentation publication",
+  "proof_revision": "f2611e11d7e3df3cbb8a40c105eb77f164774076",
+  "pull_request": 56,
+  "linux_replay_job": "https://github.com/zycxfyh/math-public/actions/runs/53266633319/job/164957645325",
+  "linux_replay": {
+    "modules_compiled": 23,
+    "project_modules_reused": 0,
+    "names_audited": 168,
+    "result": "success"
+  },
+  "files": {
+    "paper.tex": {
+      "bytes": 15386,
+      "sha256": "365745ac47bb1b280a9109497b85160184324f16dc53c8144f3bf32fedc09990"
+    },
+    "references.bib": {
+      "bytes": 1654,
+      "sha256": "a41b513aa8a8343cb609229625a354a300abc895e62b93d19762a8a2a3b71dc3"
+    },
+    "paper.pdf": {
+      "bytes": 225749,
+      "sha256": "573b42790a4a2661f15c6af45fb843ed21c42522a95f0b9387c84ce0a9badcc1"
+    }
+  },
+  "render": {
+    "engine": "pdfTeX 1.40.26 (TeX Live 2025/dev/Debian)",
+    "bibliography": "BibTeX 0.99d",
+    "successful_final_passes": 3,
+    "bibtex_success": true,
+    "pages": 6,
+    "page_size": "US Letter (612 x 792 pt)",
+    "pdf_text_controls": "PASS: title, existential scope, verified 168 names, CI proof link, prior credit and AI disclosure; no pending publication links or unresolved references",
+    "citation_count": 3,
+    "unresolved_references": 0,
+    "overfull_boxes": 0,
+    "minor_underfull_boxes": 1,
+    "minor_underfull_note": "Abstract paragraph badness 1210; inspected and readable, no clipping.",
+    "embedded_fonts": 16,
+    "type1_fonts_with_unicode": 16,
+    "uri_links": [
+      "https://arxiv.org/abs/2603.09563v1",
+      "https://doi.org/10.1016/0166-218X(81)90013-5",
+      "https://github.com/10m-u/open-problems-catalog/blob/8967f4f70776856b3dfc0b2494ed73167b15ee0c/solutions/packet-2026-10-05/bks_research_results.md",
+      "https://github.com/zycxfyh/math-public/actions/runs/53266633319/job/164957645325",
+      "https://github.com/zycxfyh/math-public/blob/f2611e11d7e3df3cbb8a40c105eb77f164774076/lean/q810-separation-query/NATIVE-PUBLIC-VERIFICATION.json",
+      "https://github.com/zycxfyh/math-public/blob/f2611e11d7e3df3cbb8a40c105eb77f164774076/lean/q810-separation-query/Q810Recursive.lean",
+      "https://github.com/zycxfyh/math-public/tree/f2611e11d7e3df3cbb8a40c105eb77f164774076/lean/q810-separation-query"
+    ],
+    "visual_review": "Final six pages rendered at 110 dpi. Pages 2 through 6 byte-identical to independently inspected candidate page renders; page 1 changed only the date label box and was visually inspected again. No clipping, overlaps, unreadable math, or missing citations."
+  },
+  "version_label_change": {
+    "previous_review_bundle_sha256": "1198d0e7587925ad5c1a1cc5145b589118038fd576f2de217725ce28e3ce8b3c",
+    "date": "2 January 2027",
+    "old_label": "source draft",
+    "new_label": "version 0.1",
+    "source_diff_only": true,
+    "pdf_extracted_text_diff_only_approved_label": true,
+    "bibtex_output_byte_identical": true,
+    "page_difference_pixel_bounding_boxes_at_110dpi": [
+      [
+        353,
+        1005,
+        429,
+        1016
+      ],
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "fonts_identical": true,
+    "uri_targets_identical": true
+  }
+}

@@ -23,6 +23,7 @@ class ActualGit(TestCase):
         for mod,key,value in ((catalog,"ROOT",self.root),(catalog,"LEAN",self.lean),(replay,"LEAN",self.lean),(toolchain,"LEAN",self.lean)):
             t=patch.object(mod,key,value);t.start();self.addCleanup(t.stop)
         self.git("init")
+        self.git("config","core.autocrlf","false")
         self.write("ci/replay.py",b"# existing proof core\n")
         self.write(".github/workflows/lean.yml",b"name: Lean proof replay\n")
         self.commit("origin base")
@@ -30,6 +31,7 @@ class ActualGit(TestCase):
         files={"A.lean":b"theorem a : True := True.intro\n",
                "B.lean":b"import A\ntheorem b : True := a\n",
                "C.lean":b"theorem c : True := True.intro\n",
+               "README.md":b"Original guide\n",
                "PIN.txt":f"Lean v{V} {toolchain.PINS[V][1]}\nMathlib {toolchain.PINS[V][2]}\n".encode()}
         for n,b in files.items():self.write(p.prefix(OWNER)+n,b)
         self.write(p.prefix(OWNER)+"SHA256SUMS",self.manifest(files))
@@ -96,6 +98,105 @@ class ActualGit(TestCase):
         with patch.object(p,"governed_checkout",return_value=(base,head)),patch.object(replay,"native_imports",replay.navigation_imports),patch.dict(os.environ,{"GITHUB_EVENT_NAME":"pull_request","FRESH":"true"}):
             delta,g,files,graph,roots=p.try_verified_append(None,groups,OWNER,catalog,replay,V,toolchain.PINS)
         self.assertEqual(set(files),{"A","B","D","E"});self.assertEqual(set(g.results),{"e"});self.assertEqual(len(delta.inherited),3)
+    def accepted_append(self):
+        base=self.admit(); head=self.append(); published=self.synthetic_merge(base,head)
+        tree=self.git("rev-parse",published+"^{tree}")
+        checkout=self.git("commit-tree",tree,"-p",base,"-p",head,input=b"accepted CI merge\n")
+        groups=catalog.catalog(); _,records=p.rows(self.root,published); old=p.owner_rows(records,OWNER)
+        policy=(V,tuple(toolchain.PINS[V]),p.policy_snapshot(self.root,self.origin))
+        ctx=p.context(groups,catalog,replay,OWNER,old,policy,replay.navigation_imports)
+        marker=p.prefix(OWNER)+"APPEND-ONLY-TEST-SHA256SUMS"
+        origin=dict(self.receipt["origin"],run=10,job=20,pr=30,checkout=checkout,published=published,
+                    tree=tree,pr_base=base,pr_head=head,log_sha256="b"*64)
+        entry={"schema":"accepted-owner-append-v1","origin":origin,
+               "previous":self.origin,"previous_receipt_sha256":p.digest(p.blob(self.root,base,p.prefix(OWNER)+p.RECORD)),
+               "owner_sha256":p.roster_identity(p.git_roster(self.root,published,p.prefix(OWNER))),
+               "rows_sha256":p.digest(p.canonical(old)),"context_sha256":a.context_identity(ctx),
+               "marker":marker,"marker_sha256":p.digest(p.blob(self.root,published,marker)),
+               "historical_names":3,"fresh_names":1,"modules":5,"compiled":0,"reused":4,"export_bytes":100}
+        return published,entry
+
+    def second_append(self):
+        pre=p.prefix(OWNER); phase="append-only-second/"
+        files={"F.lean":b"import E\ntheorem f : True := e\n"}
+        files[phase+"NATIVE-PROOF-RECEIPT.json"]=b'{"fixture":true}'
+        projection={"native_receipt_sha256":p.digest(files[phase+"NATIVE-PROOF-RECEIPT.json"]),
+                    "new_results":[{"declaration":"f","file":"F.lean","source_sha256":p.digest(files["F.lean"]),"axioms":[],"sorry_count":0}]}
+        files[phase+"SECOND-PUBLIC-VERIFICATION.json"]=json.dumps(projection).encode()
+        for n,b in files.items():self.write(pre+n,b)
+        self.write(pre+"APPEND-ONLY-SECOND-SHA256SUMS",self.manifest(files))
+        self.registry(self.old+[self.row("e","E.lean"),self.row("f","F.lean")]);return self.commit("second increment")
+
+    def test_admitted_accepted_lineage_selects_only_second_fresh_request(self):
+        base,entry=self.accepted_append();head=self.second_append();groups=catalog.catalog()
+        with patch.object(p,"APPEND_LINEAGE",{OWNER:(entry,)},create=True),patch.object(p,"governed_checkout",return_value=(base,head)),patch.object(replay,"native_imports",replay.navigation_imports),patch.dict(os.environ,{"GITHUB_EVENT_NAME":"pull_request"}):
+            delta,g,files,graph,roots=p.try_verified_append(None,groups,OWNER,catalog,replay,V,toolchain.PINS)
+        self.assertEqual(len(delta.inherited),4);self.assertEqual(set(g.results),{"f"});self.assertEqual(set(files),{"A","B","D","E","F"})
+
+    def test_multiple_admitted_appends_chain_predecessor_receipts(self):
+        base,first=self.accepted_append();head=self.second_append();published=self.synthetic_merge(base,head)
+        tree=self.git("rev-parse",published+"^{tree}")
+        checkout=self.git("commit-tree",tree,"-p",base,"-p",head,input=b"accepted second CI merge\n")
+        groups=catalog.catalog();_,all_rows=p.rows(self.root,published);old=p.owner_rows(all_rows,OWNER)
+        policy=(V,tuple(toolchain.PINS[V]),p.policy_snapshot(self.root,self.origin))
+        ctx=p.context(groups,catalog,replay,OWNER,old,policy,replay.navigation_imports)
+        marker=p.prefix(OWNER)+"APPEND-ONLY-SECOND-SHA256SUMS"
+        second=dict(first,previous=base,previous_receipt_sha256=p.digest(p.canonical(first)),
+                    origin=dict(first["origin"],run=11,job=21,pr=31,checkout=checkout,published=published,tree=tree,pr_base=base,pr_head=head),
+                    owner_sha256=p.roster_identity(p.git_roster(self.root,published,p.prefix(OWNER))),
+                    rows_sha256=p.digest(p.canonical(old)),context_sha256=a.context_identity(ctx),marker=marker,
+                    marker_sha256=p.digest(p.blob(self.root,published,marker)),historical_names=4,modules=6,reused=5)
+        with patch.object(p,"APPEND_LINEAGE",{OWNER:(first,second)}):
+            receipt,_,names,mods,_=p.historical(self.root,groups,catalog,OWNER,published,published,published)
+            self.assertEqual((len(names),len(mods),receipt["origin"]["published"]),(5,6,published))
+        with patch.object(p,"APPEND_LINEAGE",{OWNER:(first,dict(second,previous_receipt_sha256=first["previous_receipt_sha256"]))}):
+            with self.assertRaisesRegex(ValueError,"stale/forged"):p.historical(self.root,groups,catalog,OWNER,published,published,published)
+
+    def test_lineage_mutants_fail_closed(self):
+        base,entry=self.accepted_append();head=self.second_append();groups=catalog.catalog()
+        for key,value in (("previous","0"*40),("previous_receipt_sha256","0"*64),("owner_sha256","0"*64),
+                          ("rows_sha256","0"*64),("marker_sha256","0"*64),("fresh_names",2),
+                          ("modules",6),("historical_names",4)):
+            with self.subTest(key=key),patch.object(p,"APPEND_LINEAGE",{OWNER:(dict(entry,**{key:value}),)},create=True):
+                with self.assertRaises(ValueError):p.validate_append(self.root,groups,catalog,self.statuses(base,head),base,head)
+        with patch.object(p,"APPEND_LINEAGE",{OWNER:(dict(entry,origin=dict(entry["origin"],pr_base=self.origin)),)},create=True):
+            with self.assertRaises(ValueError):p.validate_append(self.root,groups,catalog,self.statuses(base,head),base,head)
+
+    def test_forged_accepted_context_cannot_authorize_replay(self):
+        base,entry=self.accepted_append();head=self.second_append();groups=catalog.catalog()
+        with patch.object(p,"APPEND_LINEAGE",{OWNER:(dict(entry,context_sha256="0"*64),)}),patch.object(p,"governed_checkout",return_value=(base,head)),patch.object(replay,"native_imports",replay.navigation_imports),patch.dict(os.environ,{"GITHUB_EVENT_NAME":"pull_request"}):
+            with self.assertRaisesRegex(RuntimeError,"no historical full replay"):
+                p.try_verified_append(None,groups,OWNER,catalog,replay,V,toolchain.PINS)
+
+    def test_lineage_owner_guide_requires_exact_accepted_commit(self):
+        base,entry=self.accepted_append()
+        pre=p.prefix(OWNER); readme=pre+"README.md"; sums=pre+"SHA256SUMS"
+        old_readme=p.blob(self.root,base,readme); old_sums=p.blob(self.root,base,sums)
+        text=b"Reviewed historical guide\n"
+        self.write(readme,text);self.write(sums,old_sums.replace(p.digest(old_readme).encode(),p.digest(text).encode()))
+        guide_head=self.commit("guide head"); guide_merge=self.synthetic_merge(base,guide_head)
+        tree=self.git("rev-parse",guide_merge+"^{tree}")
+        guide=(guide_merge,tree,base,guide_head); groups=catalog.catalog()
+        with patch.object(p,"APPEND_LINEAGE",{OWNER:(entry,)},create=True):
+            with self.assertRaises(ValueError):p.historical(self.root,catalog.catalog(),catalog,OWNER,guide_merge,guide_merge,guide_merge)
+            with patch.object(p,"NAVIGATION_LINEAGE",{OWNER:(guide,)},create=True):
+                r,_,old,mods,_=p.historical(self.root,catalog.catalog(),catalog,OWNER,guide_merge,guide_merge,guide_merge)
+                self.assertEqual((len(old),len(mods)),(4,5))
+                self.write(sums,(self.root/sums).read_bytes()+b"bad manifest\n");bad=self.commit("manifest injection")
+                with self.assertRaises(ValueError):p.historical(self.root,groups,catalog,OWNER,bad,bad,bad)
+
+    def test_lineage_base_mutations_and_unadmitted_increment_rejected(self):
+        base,entry=self.accepted_append();groups=catalog.catalog()
+        for path,content in ((p.prefix(OWNER)+"A.lean",b"theorem a : True := by trivial\n"),
+                             (p.prefix(OWNER)+p.RECORD,b'{}'),
+                             (p.prefix(OWNER)+"APPEND-ONLY-TEST-SHA256SUMS",b"forged")):
+            self.git("checkout","--detach","-f",base);self.write(path,content);bad=self.commit("base mutation")
+            with patch.object(p,"APPEND_LINEAGE",{OWNER:(entry,)},create=True):
+                with self.assertRaises(ValueError):p.historical(self.root,groups,catalog,OWNER,bad,bad,bad)
+        self.git("checkout","--detach","-f",base);bad=self.second_append()
+        with patch.object(p,"APPEND_LINEAGE",{OWNER:(entry,)},create=True):
+            with self.assertRaises(ValueError):p.historical(self.root,groups,catalog,OWNER,bad,bad,bad)
+
     def test_existing_full_origin_does_not_authorize_second_increment(self):
         base=self.admit();head=self.append()
         self.assertRaisesRegex(ValueError,"later lineage",p.historical,self.root,catalog.catalog(),catalog,OWNER,head,head,head)

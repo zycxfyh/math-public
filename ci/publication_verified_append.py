@@ -98,31 +98,160 @@ def parse_receipt(raw,owner):
             and r["roots"]==sorted(set(r["roots"])),"invalid historical roots")
     return r
 
+# Independently reviewed successful ordinary append runs. Entries are part of
+# the approved base policy, never accepted from data PR files. Each transition
+# binds its predecessor receipt, official merge/checkout, and exact new scope.
+APPEND_LINEAGE={"q810-separation-query":({
+    "schema":"accepted-owner-append-v1",
+    "origin":{"run":53292204380,"attempt":1,"job":165039181518,"pr":70,
+              "checkout":"b0a75f87afe929dec931a1330be0dd7edfc12054",
+              "published":"4922a6da5d30caa0597bb2cb550dd7fe3ce64496",
+              "tree":"5428580b8a9d96c8febf75ab2fbae2d74ad8e45d",
+              "pr_base":"69c151f9af62c4f697da07b005176054adba673a",
+              "pr_head":"7eee3b53a77e3b70fa06ec76f912b9f070cf5edc",
+              "log_sha256":"a76eb60dd5b7432835b5c8ceba28553ba80589d2a13af977d55e53438a0ae89f",
+              "job_name":"Replay q810-separation-query","workflow":authority.WORKFLOW,"event":"pull_request"},
+    "previous":"f2611e11d7e3df3cbb8a40c105eb77f164774076",
+    "previous_receipt_sha256":"2ee63370345d2da29071144b6a7990e515dd5421f2eb1407893fa5b18252d679",
+    "owner_sha256":"7edfed4e5461e2e6e4bfa3bec9da51729718831c94d5d573ac335083dbb065ff",
+    "rows_sha256":"f79c81c9a0be340ebf765f93624f9dc1c7a5c06158184e8806a8184b33e52536",
+    "context_sha256":"b9a1070dc21f8170c1257faa32c2b4dd48a831257bcaa19c8799f2ebd2c9ee5d",
+    "marker":"lean/q810-separation-query/APPEND-ONLY-STAGE7-SHA256SUMS",
+    "marker_sha256":"b912e588a152f156f314127bbbecc1488d67d2f96c9fd6298b52182cc84e969d",
+    "historical_names":168,"fresh_names":87,"modules":31,"compiled":0,"reused":25,"export_bytes":33082981,
+},)}
+# Exact accepted documentation-only PR71. An arbitrary later guide revision
+# does not become proof authority just because it has a matching checksum.
+NAVIGATION_LINEAGE={"q810-separation-query":((
+    "d23b99ac4e3fb3153188781600da1c7575267aef",
+    "35768100760fc09462cec2b944c354fba245f71f",
+    "4922a6da5d30caa0597bb2cb550dd7fe3ce64496",
+    "29bd75ef649ec16a412051e7466ed508007a81f3"),)}
+
+
+def commit_parents(root,rev):
+    fetch_exact_if_missing(root,rev)
+    hdr=git(root,"cat-file","commit",rev).split(b"\n\n",1)[0]
+    parents=[l.split(b" ",1)[1].decode() for l in hdr.splitlines() if l.startswith(b"parent ")]
+    require(all(hexsha(x,40) for x in parents),"invalid historical commit parent")
+    return parents
+
+
+def first_parent(root,ancestor,tip):
+    # A GitHub depth-one checkout cannot trust merge-base across shallow
+    # boundaries. Walk exact immutable first parents, fetching only if absent.
+    seen=set()
+    while tip!=ancestor:
+        require(tip not in seen and len(seen)<256,"historical first-parent ancestry unavailable")
+        seen.add(tip);parents=commit_parents(root,tip)
+        require(bool(parents),"historical first-parent ancestry mismatch")
+        tip=parents[0]
+    fetch_exact_if_missing(root,ancestor)
+
+
+def origin_git(root,o):
+    for rev in (o["checkout"],o["published"]):
+        require(commit_parents(root,rev)==[o["pr_base"],o["pr_head"]] and o["pr_base"]!=o["pr_head"],"historical checkout/merge parents mismatch")
+        require(git(root,"rev-parse",rev+"^{tree}").decode().strip()==o["tree"],"historical accepted tree mismatch")
+    fetch_exact_if_missing(root,o["pr_base"])
+
+
+def navigation_equal(root,owner,rev_a,rev_b,old,new):
+    # A separately merged owner guide may change only README and its exact
+    # checksum line. Every proof/receipt/marker/other metadata byte stays fixed.
+    if old==new:return True
+    p=prefix(owner);readme=p+"README.md";sums=p+"SHA256SUMS"
+    if set(old)!=set(new) or any(old[x]!=new[x] for x in old if x not in {readme,sums}):return False
+    if any(x not in old or old[x][0]!="100644" or new[x][0]!="100644" for x in (readme,sums)):return False
+    eligible=[]
+    for published,tree,base,head in NAVIGATION_LINEAGE.get(owner,()):
+        if base!=rev_a:continue
+        require(commit_parents(root,published)==[base,head] and git(root,"rev-parse",published+"^{tree}").decode().strip()==tree,
+                "accepted navigation commit/tree mismatch")
+        if git_roster(root,published,p)==new:eligible.append(published)
+    require(len(eligible)==1,"unadmitted owner guide revision")
+    first_parent(root,eligible[0],rev_b)
+    a,b=blob(root,rev_a,sums),blob(root,rev_b,sums)
+    before=(digest(blob(root,rev_a,readme))+"  README.md\n").encode()
+    after=(digest(blob(root,rev_b,readme))+"  README.md\n").encode()
+    return a.splitlines(keepends=True).count(before)==1 and b==a.replace(before,after)
+
+
+def accepted_lineage(root,groups,catalogue,owner,base,receipt_rev,r,raw,prior,old,old_modules,policy):
+    p=prefix(owner);o=r["origin"];previous=o["published"];previous_hash=digest(raw)
+    cold_checkout=o["checkout"];last_rev=cold_checkout;evidence={p+RECORD,p+SUMS}
+    # The full-origin admission adds only these two files. They are immutable
+    # across all following phases, and excluded only at this first boundary.
+    first=True
+    for entry in APPEND_LINEAGE.get(owner,()):
+        keys(entry,{"schema","origin","previous","previous_receipt_sha256","owner_sha256","rows_sha256","context_sha256","marker","marker_sha256","historical_names","fresh_names","modules","compiled","reused","export_bytes"})
+        require(entry["schema"]=="accepted-owner-append-v1" and entry["previous"]==previous and entry["previous_receipt_sha256"]==previous_hash,
+                "stale/forged append lineage pointer")
+        # Reuse strict cold-origin schema validation for the official identity.
+        parse_receipt(canonical(dict(r,origin=entry["origin"])),owner)
+        require(all(hexsha(entry[x],64) for x in ("owner_sha256","rows_sha256","context_sha256","marker_sha256"))
+                and all(positive(entry[x]) for x in ("historical_names","fresh_names","modules","export_bytes"))
+                and all(type(entry[x]) is int and entry[x]>=0 for x in ("compiled","reused"))
+                and 0<entry["compiled"]+entry["reused"]<=entry["modules"],"malformed accepted append receipt")
+        o=entry["origin"];origin_git(root,o);first_parent(root,previous,o["pr_base"])
+        proof_policy(root,cold_checkout,o["pr_base"],o["published"],r)
+        before=git_roster(root,o["pr_base"],p);after=git_roster(root,o["published"],p)
+        require(all(blob(root,o["pr_base"],path)==blob(root,receipt_rev,path) for path in evidence),"prior full receipt changed")
+        compare={x:y for x,y in before.items() if not first or x not in evidence}
+        require(navigation_equal(root,owner,last_rev,o["pr_base"],prior,compare),"prior append roster changed")
+        require(all(after.get(x)==y for x,y in before.items()) and roster_identity(after)==entry["owner_sha256"],"accepted append owner roster mismatch")
+        added=set(after)-set(before);mark=entry["marker"]
+        require(mark in added and marker_path(mark) and len(PurePosixPath(mark).parts)==3 and MARKER.fullmatch(PurePosixPath(mark).name)
+                and digest(blob(root,o["published"],mark))==entry["marker_sha256"],"accepted append marker mismatch")
+        phase_manifest(root,o["published"],owner,mark,added)
+        _,brows=rows(root,o["pr_base"]);_,arows=rows(root,o["published"])
+        fresh=arows[len(brows):]
+        require(arows[:len(brows)]==brows and owner_rows(brows,owner)==old and len(old)==entry["historical_names"]
+                and len(fresh)==entry["fresh_names"] and len({x["declaration"] for x in fresh})==len(fresh)
+                and not {x["declaration"] for x in fresh}.intersection(x["declaration"] for x in brows),"accepted append registry mismatch")
+        source_paths={x for x in added if x.endswith(".lean")};newly={PurePosixPath(x).stem for x in source_paths}
+        require(source_paths and source_paths=={p+m+".lean" for m in newly} and not old_modules&newly
+                and all("lean/"+x["file"] in source_paths and type(x["sorry_count"]) is int and x["sorry_count"]==0
+                        and type(x["axioms"]) is list and len(set(x["axioms"]))==len(x["axioms"]) and set(x["axioms"])<=catalogue.AXIOMS for x in fresh),"accepted append source/axiom mismatch")
+        phase="append-only-"+MARKER.fullmatch(PurePosixPath(mark).name)[1].lower()+"/"
+        require(all(after[x][0]=="100644" and (x in source_paths or x==mark or (x.startswith(p+phase) and x.endswith((".json",".txt",".md")))) for x in added),"accepted append metadata/layout mismatch")
+        verify_projection(root,o["published"],p,phase,added,source_paths,fresh)
+        old=old+fresh;old_modules=old_modules|newly
+        require(len(old_modules)==entry["modules"] and digest(canonical(old))==entry["rows_sha256"],"accepted append declaration/module identity mismatch")
+        previous=o["published"];last_rev=previous;prior=after;previous_hash=digest(canonical(entry));first=False
+        r=dict(r,origin=o,context_sha256=entry["context_sha256"])
+    require(not first,"empty accepted append lineage")
+    first_parent(root,previous,base)
+    current=git_roster(root,base,p)
+    require(navigation_equal(root,owner,last_rev,base,prior,current),"base accepted append roster mismatch")
+    _,brows=rows(root,base)
+    require(owner_rows(brows,owner)==old,"base accepted append registry mismatch")
+    return r,prior,old,old_modules,policy
+
 def historical(root,groups,catalogue,owner,base,head,receipt_rev):
     g=flat_group(groups,catalogue,owner)
     p=prefix(owner)
     raw=blob(root,receipt_rev,p+RECORD);r=parse_receipt(raw,owner)
     require(blob(root,receipt_rev,p+SUMS)==(digest(raw)+"  "+PurePosixPath(RECORD).name+"\n").encode(),"history receipt manifest mismatch")
     o=r["origin"]
-    for rev in (o["checkout"],o["published"]):fetch_exact_if_missing(root,rev)
-    require(git(root,"rev-parse",o["checkout"]+"^{tree}").decode().strip()==o["tree"] and git(root,"rev-parse",o["published"]+"^{tree}").decode().strip()==o["tree"],"historical accepted tree mismatch")
-    for rev in (o["checkout"],o["published"]):
-        hdr=git(root,"cat-file","commit",rev).split(b"\n\n",1)[0]
-        parents=[l.split(b" ",1)[1].decode() for l in hdr.splitlines() if l.startswith(b"parent ")]
-        require(parents==[o["pr_base"],o["pr_head"]] and parents[0]!=parents[1],"historical checkout/merge parents mismatch")
+    origin_git(root,o)
     approved_policy=proof_policy(root,o["checkout"],base,head,r)
     prior=git_roster(root,o["checkout"],p)
     current=git_roster(root,base,p)
     evidence={p+RECORD,p+SUMS}
-    require(not evidence.intersection(prior) and {x:y for x,y in current.items() if x not in evidence}==prior and roster_identity(prior)==r["owner_sha256"],
+    require(not evidence.intersection(prior) and roster_identity(prior)==r["owner_sha256"],
             "base historical full-origin owner mismatch; later lineage unsupported")
     _,historic_rows=rows(root,o["checkout"]);_,base_rows=rows(root,base)
     old=owner_rows(historic_rows,owner)
-    require(old==owner_rows(base_rows,owner) and digest(canonical(old))==r["rows_sha256"] and len(old)==r["full"]["names"],"historical owner registry mismatch")
+    require(digest(canonical(old))==r["rows_sha256"] and len(old)==r["full"]["names"],"historical owner registry mismatch")
     source_paths={x for x in prior if x.endswith(".lean")}
     old_modules={PurePosixPath(x).stem for x in source_paths}
     require(len(old_modules)==r["full"]["modules"] and source_paths=={p+m+".lean" for m in old_modules}
             and all(m in g.files for m in old_modules) and version(owner)==r["pin"][0],"historical flat module/pin mismatch")
+    if APPEND_LINEAGE.get(owner):
+        return accepted_lineage(root,groups,catalogue,owner,base,receipt_rev,r,raw,prior,old,old_modules,approved_policy)
+    require({x:y for x,y in current.items() if x not in evidence}==prior,"base historical full-origin owner mismatch; later lineage unsupported")
+    require(old==owner_rows(base_rows,owner),"historical owner registry mismatch")
     return r,prior,old,old_modules,approved_policy
 
 def phase_manifest(root,head,owner,path,added):
@@ -147,6 +276,25 @@ def validate_admission(root,groups,catalogue,statuses,base,head):
     require(set(flat_group(groups,catalogue,owner).files)==modules and set(groups[owner].results)=={x["declaration"] for x in old},"historical admission scope mismatch")
     regular_current(root,head,{p+m+".lean" for m in modules})
 
+def verify_projection(root,head,p,phase,added,source_paths,fresh):
+    # Source projection uses the existing public new_results interface.
+    # It is binding material, not historical Linux authority or kernel proof.
+    projections=[x for x in added if x.startswith(p+phase) and x.endswith("-PUBLIC-VERIFICATION.json")]
+    require(len(projections)==1,"missing/ambiguous new phase public source projection")
+    projection=exact_json(blob(root,head,projections[0]))
+    native=p+phase+"NATIVE-PROOF-RECEIPT.json"
+    require(native in added and projection["native_receipt_sha256"]==digest(blob(root,head,native)),"native proof receipt projection mismatch")
+    expected={x["declaration"]:(x["file"],set(x["axioms"]),x["sorry_count"]) for x in fresh}
+    observed={}
+    require(type(projection["new_results"]) is list,"invalid new source projection roster")
+    for row in projection["new_results"]:
+        n=row["declaration"];path=p+row["file"]
+        require(n not in observed and path in source_paths and row["source_sha256"]==digest(blob(root,head,path))
+                and type(row["sorry_count"]) is int and type(row["axioms"]) is list and len(set(row["axioms"]))==len(row["axioms"]),"new source projection mismatch")
+        observed[n]=(path.removeprefix("lean/"),set(row["axioms"]),row["sorry_count"])
+    require(observed==expected,"new source projection/registry mismatch")
+
+
 def validate_append(root,groups,catalogue,statuses,base,head):
     marked=[path for s,path in statuses if s=="A" and marker_path(path)]
     require(len(marked)==1,"missing/multiple append markers")
@@ -161,8 +309,6 @@ def validate_append(root,groups,catalogue,statuses,base,head):
     require(source_paths and all(re.fullmatch(re.escape(p)+r"[A-Za-z_][A-Za-z0-9_]*\.lean",x) for x in source_paths)
             and all(x in source_paths or x==mark or (x.startswith(p+phase) and x.endswith((".json",".txt",".md"))) for x in added)
             and all(catalogue.tree(root/x)==owner for x in added),"invalid additive source/metadata")
-    projections=[x for x in added if x.startswith(p+phase) and x.endswith("-PUBLIC-VERIFICATION.json")]
-    require(len(projections)==1,"missing/ambiguous new phase public source projection")
     changes=dict((path,st) for st,path in statuses)
     require(len(changes)==len(statuses) and changes==status_delta(root,base,head)
             and changes.get(CATALOG)=="M" and all(changes.get(x)=="A" for x in added)
@@ -178,20 +324,7 @@ def validate_append(root,groups,catalogue,statuses,base,head):
     require(all("lean/"+x["file"] in source_paths and type(x["sorry_count"]) is int and x["sorry_count"]==0 and
                 type(x["axioms"]) is list and len(set(x["axioms"]))==len(x["axioms"]) and set(x["axioms"])<=catalogue.AXIOMS for x in fresh),
             "fresh row not newly owned or standard axiom")
-    # Source projection uses the existing public new_results interface.
-    # It is binding material, not historical Linux authority or kernel proof.
-    projection=exact_json(blob(root,head,projections[0]))
-    native=p+phase+"NATIVE-PROOF-RECEIPT.json"
-    require(native in added and projection["native_receipt_sha256"]==digest(blob(root,head,native)),"native proof receipt projection mismatch")
-    expected={x["declaration"]:(x["file"],set(x["axioms"]),x["sorry_count"]) for x in fresh}
-    observed={}
-    require(type(projection["new_results"]) is list,"invalid new source projection roster")
-    for row in projection["new_results"]:
-        n=row["declaration"];path=p+row["file"]
-        require(n not in observed and path in source_paths and row["source_sha256"]==digest(blob(root,head,path))
-                and type(row["sorry_count"]) is int and type(row["axioms"]) is list and len(set(row["axioms"]))==len(row["axioms"]),"new source projection mismatch")
-        observed[n]=(path.removeprefix("lean/"),set(row["axioms"]),row["sorry_count"])
-    require(observed==expected,"new source projection/registry mismatch")
+    verify_projection(root,head,p,phase,added,source_paths,fresh)
     g=flat_group(groups,catalogue,owner)
     newly={PurePosixPath(x).stem for x in source_paths}
     require(set(g.files)==old_modules|newly and not old_modules&newly
@@ -266,7 +399,7 @@ def try_verified_append(work,groups,name,catalogue,replay,v,pins):
         graph,roots=replay.dependencies(files,None,header=header,groups=groups,group=name,origins=dict.fromkeys(files,name))
         require(set(graph)==set(files)==closure and all(tuple(graph[m])==graph_all[m] for m in graph),"append native closure drift")
         scoped=replace(g,files=files,results={n:g.results[n] for n in fresh_names},owners={n:g.owners[n] for n in fresh_names})
-        print("Qualified base-admitted full-origin source acceptance:",origin,"external reviewed log SHA",r["origin"]["log_sha256"])
+        print("Qualified base-admitted source acceptance (full origin and admitted append lineage):",origin,"external reviewed log SHA",r["origin"]["log_sha256"])
         print("Current ordinary append merge/base:",head,base)
         return delta,scoped,files,graph,roots
     except (ValueError,KeyError,TypeError,OSError,UnicodeError,subprocess.SubprocessError) as exc:

@@ -1,0 +1,6 @@
+import Q810CounterexampleCavityTail
+namespace Q810.Counterexample
+-- Expected rejection: exact frozen tail coefficient is strictly below this threshold.
+theorem invalid_tail_threshold : 3 * 2 ^ 20 <= (2978196 : Nat) := by
+  norm_num
+end Q810.Counterexample

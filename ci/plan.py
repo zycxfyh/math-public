@@ -773,6 +773,89 @@ def resolve_pr_base(root, env):
     return parents[0]
 
 
+# One-shot, externally reviewed P036 policy transition. The existing
+# planner-only rule admits this plan/test change independently. Its successor
+# is intentionally an exact frozen four-file diff, not a general policy skip.
+P036_TRANSITION_ANCHOR = '97eb3800a9baa4d6814e31df8c9a7f44926bf4f643efcabb9e489bc40f5f4948'
+P036_TRANSITION_PLAN_FILES = frozenset({"ci/plan.py","ci/test_policy_transition_p036.py"})
+P036_TRANSITION = {'ci/ordinary_publication.py': ('M',
+                                ('100644', 'b88e2f288cd027f1878205efd0b37ca055ce8cd2dfb768e6fea0366894002f73'),
+                                ('100644', '95ea375c207026507c9e0539a419cab093da76a0480b6dabb4bff99c05bd657a')),
+ 'ci/publication_append_only.py': ('M',
+                                   ('100644', '999a4bf2c55826d325618be4cd18052a7416d9f273205d96df358f8168ec2aff'),
+                                   ('100644', 'ac3b89c20a8525f5aabc40199f9efe4f7b8480c4011d70f5edbca82ec09080be')),
+ 'ci/publication_p036_append_only.py': ('A',
+                                        None,
+                                        ('100644', 'eb546fed86de307d57f876f6f5ec7d82a3eb43b247324edbee4718f240096765')),
+ 'ci/test_publication_p036_append_only.py': ('A',
+                                             None,
+                                             ('100644',
+                                              '711eeabe7e73dc4c6cc0691269fae49c48f992438148d7203f411b61ab29cc3a'))}
+
+def qualify_p036_policy_transition(statuses, base, inventory, env=None):
+    """Consume only the preauthorized exact prospective policy diff.
+
+    No proof sources, registry, compiler, checker or workflow changes.
+    The transition cannot approve itself: its planner and tests must already
+    be in the exact actual first parent and remain byte-identical. The
+    external independent review/expected-head merge is still the authority;
+    this repository's pull_request workflow executes the checked-out head.
+    """
+    from hashlib import sha256
+    env = os.environ if env is None else env
+    def git(*args):
+        return subprocess.check_output(["git",*args],cwd=inventory.ROOT)
+    def digest(data): return sha256(data).hexdigest()
+    def roster(rev):
+        raw=git("ls-tree","-r","-z",rev).split(b"\0")
+        if raw[-1]!=b"":raise ValueError("tree termination")
+        out={}
+        for rec in raw[:-1]:
+            hdr,name=rec.split(b"\t",1)
+            mode,kind,oid=hdr.split(); path=name.decode("utf8")
+            if path in out or not safe_path(path):raise ValueError("tree path")
+            out[path]=(mode,kind,oid,rec)
+        return out
+    def entry(tree,path):
+        rec=tree.get(path)
+        if rec is None:return None
+        mode,kind,oid,_=rec
+        if mode!=b"100644" or kind!=b"blob":raise ValueError("not a regular transition blob")
+        return (mode.decode(),digest(git("cat-file","blob",oid.decode())))
+    try:
+        if env.get("GITHUB_ACTIONS")!="true" or env.get("GITHUB_EVENT_NAME")!="pull_request":return False
+        if env.get("GITHUB_REPOSITORY")!="zycxfyh/math-public" or env.get("GITHUB_REPOSITORY_ID")!="1515083157" or env.get("GITHUB_ACTOR_ID")!="235796628":return False
+        if resolve_pr_base(inventory.ROOT,env)!=base:return False
+        merge=env["GITHUB_SHA"]
+        event=json.loads(Path(env["GITHUB_EVENT_PATH"]).read_bytes())
+        pr=event["pull_request"];n=event["number"]
+        if (type(n) is not int or n<=0 or type(pr["number"]) is not int or pr["number"]!=n
+                or pr["user"]["id"]!=235796628 or event["repository"]["id"]!=1515083157
+                or pr["base"]["ref"]!="main"
+                or pr["base"]["repo"]["id"]!=1515083157 or pr["head"]["repo"]["id"]!=1515083157
+                or env.get("GITHUB_WORKFLOW_REF")!=f"zycxfyh/math-public/.github/workflows/lean.yml@refs/pull/{n}/merge"
+                or env.get("GITHUB_WORKFLOW_SHA")!=merge):return False
+        if len(statuses)!=len(P036_TRANSITION) or dict((p,s) for s,p in statuses)!={p:v[0] for p,v in P036_TRANSITION.items()}:return False
+        actual=git("diff","--name-status","-z","--no-renames",base,"HEAD").decode("utf8").split("\0")
+        if actual[-1]!="" or list(zip(actual[0:-1:2],actual[1:-1:2]))!=statuses or len(actual[:-1])!=2*len(statuses):return False
+        if git("status","--porcelain","-z","--untracked-files=all","--ignored"):return False
+        old,new=roster(base),roster("HEAD")
+        # Base must match the entire frozen anchor except its prior
+        # externally reviewed planner/test admission. No unrelated changes
+        # or future reuse even if all four transition blobs happen to match.
+        if digest(b"".join(r[3]+b"\0" for path,r in old.items() if path not in P036_TRANSITION_PLAN_FILES))!=P036_TRANSITION_ANCHOR:return False
+        for path in P036_TRANSITION_PLAN_FILES:
+            if entry(old,path) is None or old[path]!=new.get(path):return False
+        for path,(status,before,after) in P036_TRANSITION.items():
+            if (entry(old,path),entry(new,path))!=(before,after):return False
+        for path in set(P036_TRANSITION)|P036_TRANSITION_PLAN_FILES:
+            phys=inventory.ROOT/path
+            if not phys.is_file() or phys.is_symlink() or phys.resolve()!=phys.absolute():return False
+            if phys.read_bytes()!=git("cat-file","blob",new[path][2].decode()):return False
+        return True
+    except (OSError,ValueError,TypeError,KeyError,UnicodeError,subprocess.SubprocessError):
+        return False
+
 def plan(groups):
     inventory.validate_foreign(groups)
     if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
@@ -814,6 +897,9 @@ def plan(groups):
             chosen = set()
         elif qualify_planner_only(statuses, base, inventory):
             print("Planner/test policy-only delta: no changed proof input; prior proof evidence is historical")
+            chosen = set()
+        elif qualify_p036_policy_transition(statuses, base, inventory):
+            print("Exact previously approved P036 policy transition; no proof input changed; prior evidence remains historical")
             chosen = set()
         else:
             qualified_docs = qualify_existing_readmes(groups, statuses, base, inventory)

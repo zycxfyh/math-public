@@ -1,0 +1,78 @@
+{
+  "pdf_sha256": "0a704edce1b087b98f6cb3ea4f1138e57578a5880b50f3806a6028c404764dd6",
+  "pdf_bytes": 354106,
+  "pages": 11,
+  "dpi": 105,
+  "visual_review": "Individual final-page review; pages 1–8 pixel-byte identical to visually reviewed predecessor; final 9–11 viewed directly",
+  "overfull_boxes": 0,
+  "underfull_vertical_boxes": 1,
+  "unresolved_references": 0,
+  "page_review": [
+    {
+      "page": 1,
+      "sha256": "e43b97bec2e111bc79f638b6d939f0c9a1e8e522aaac0eec5121380ec9f0e00e",
+      "finding": "Title, abstract, and contribution scope",
+      "status": "PASS"
+    },
+    {
+      "page": 2,
+      "sha256": "719440686b60b40b82b9c93d17d5a8c71de85ecc80fd7a1e0e49d04e7268a5e7",
+      "finding": "Original metric, Theorem 1 and equations 1–4",
+      "status": "PASS"
+    },
+    {
+      "page": 3,
+      "sha256": "16fed0857b4f23c3d0ffba9eb30ca864d3bfa944d757c760fda1d5de25465542",
+      "finding": "Base graph, coefficients and cavity estimate",
+      "status": "PASS"
+    },
+    {
+      "page": 4,
+      "sha256": "614b3e6806d47489bf09a3c1b7ff832af17b173adef8e7c8f50c885d46d9ebb5",
+      "finding": "Finite expectation bound and explicit cover",
+      "status": "PASS"
+    },
+    {
+      "page": 5,
+      "sha256": "5e45d200b58772333aef5eedc37296786145c156f26200a7ce444fb96e5f4d0a",
+      "finding": "Local geometry and two-copy construction",
+      "status": "PASS"
+    },
+    {
+      "page": 6,
+      "sha256": "86013ca24b849283cb899f610275a74abf01e9268f5eccef782ba7bf114d32a1",
+      "finding": "Weighted lifting and noncore deletion",
+      "status": "PASS"
+    },
+    {
+      "page": 7,
+      "sha256": "152b5eb19c2accac9d7fc618243e8299bcadb03096018a16f1814fdc9ee95341",
+      "finding": "All noncore edit cases; bullets legible",
+      "status": "PASS"
+    },
+    {
+      "page": 8,
+      "sha256": "40a0d5284541221118cbca8227588866a29e0fd0382db1d4e20a92b11034864f",
+      "finding": "Discussion and table A",
+      "status": "PASS"
+    },
+    {
+      "page": 9,
+      "sha256": "e7bb63cafe9518252e3cac092ea4176fcf70c918767e0993cafdffd183cffca2",
+      "finding": "Table B and terminal names; ragged-right code",
+      "status": "PASS"
+    },
+    {
+      "page": 10,
+      "sha256": "fa5bc5ae8eb796503727fc993be292ea106bae99710b692d9e5ed72a70ca9725",
+      "finding": "Exact public provenance and attribution; reference links",
+      "status": "PASS"
+    },
+    {
+      "page": 11,
+      "sha256": "f23ab808ca29a6ac50e044665982f33d657fa6c21efe52e6ebee0ab821a650f4",
+      "finding": "All remaining references and link labels",
+      "status": "PASS"
+    }
+  ]
+}

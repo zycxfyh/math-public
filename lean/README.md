@@ -75,7 +75,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 | [`p031-faithful-trace`](p031-faithful-trace/) | 4.38.0-rc2 | [Weaver Q5.1 and one-dimensional Q5.2](../preprints/p031-faithful-trace/README.md) |
 | [`p028-imm-localization`](p028-imm-localization/) | 4.35.0 | [IMM localization, Problem 9.2](../preprints/p028-imm-localization/README.md) |
 | [`p029-imm-split3`](p029-imm-split3/) | 4.35.0 | [Faithful IMM modules over a split ring](../preprints/p029-imm-split3/README.md) |
-| [`p032-taylor-obstruction`](p032-taylor-obstruction/) | 4.38.0-rc2 | [A Taylor obstruction to strict Koszul presentations](../lean/p032-taylor-obstruction/README.md) |
+| [`p032-taylor-obstruction`](p032-taylor-obstruction/) | 4.38.0-rc2 | [A rational Taylor counterexample to strict Koszul presentations](../preprints/p032-taylor-obstruction/README.md) |
 | [`p033-positive-quadratic`](p033-positive-quadratic/) | 4.38.0-rc2 | [Nonnegative quadratic plenary maps](../preprints/p033-positive-quadratic/README.md) |
 | [`p036-rank5-squarezero`](p036-rank5-squarezero/) | 4.38.0-rc2 | [Monogenic rank-five square-zero ideal subclass](../preprints/p036-rank5-squarezero/README.md) |
 | [`p036-rank5-squarezero/q0-native-435`](p036-rank5-squarezero/q0-native-435/) | 4.35.0 | [Monogenic rank-five square-zero ideal subclass](../preprints/p036-rank5-squarezero/README.md) |
@@ -257,12 +257,6 @@ For k ≤ tri n, 2 ≤ m, m−1 ≤ n ≤ tri m and m*(tri n−k+1) ≤ n+1, the
 Under literal prime-power and window guards, exact central-binomial valuation split and descending-factorial valuation formula yield necessary prime-power demand inequalities for a proposed witness. Local necessary conditions only; original existential divisibility remains open. Pomerance and previous ordinary carry/barrier results credited.
 
 [`FCErdos396Blocks.supply_prime_power_split`](../lean/fc-erdos396-prime-power-factorial-window/FCErdos396Blocks.lean#L54)
-
-### [A Taylor obstruction to strict Koszul presentations](../lean/p032-taylor-obstruction/README.md)
-
-The rational localization quotient by (x²,y²,xyz) has an explicit Koszul derived-fibre witness. Its top Taylor differential rules out even the global necessary strict-presentation data. One explicit counterexample to KPW Question 5.3.9. The terminal excludes a broader global class by restriction of actual differential, binary identities and source unary closure; no generic higher-A∞ library or priority claim.
-
-[`P032Taylor.original_rational_Koszul_and_no_globalStrict`](../lean/p032-taylor-obstruction/P032OriginalSourceCounterexample.lean#L18)
 
 ### [Projective orbit termination in the F15 algebra](../lean/p037-projective-orbit-termination/README.md)
 

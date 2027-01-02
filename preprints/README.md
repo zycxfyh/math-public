@@ -114,6 +114,12 @@ Over any field, the fixed split ring with a three-dimensional square-zero radica
 
 Manuscript · 13C05 · [All versions](p029-imm-split3/) · [Lean source](../lean/p029-imm-split3/FieldCatalog.lean)
 
+### [A rational Taylor counterexample to strict Koszul presentations](p032-taylor-obstruction/README.md)
+
+The rational localization quotient by (x²,y²,xyz) has an explicit Koszul derived-fibre witness. Its top Taylor differential rules out even the global necessary strict-presentation data. One explicit counterexample to KPW Question 5.3.9. The terminal excludes a broader global class by restriction of actual differential, binary identities and source unary closure; no generic higher-A∞ library or priority claim.
+
+Manuscript · 13D02 · [All versions](p032-taylor-obstruction/) · [Lean source](../lean/p032-taylor-obstruction/P032OriginalSourceCounterexample.lean)
+
 ## Nonassociative algebra
 
 ### [Nonnegative quadratic plenary maps](p033-positive-quadratic/README.md)

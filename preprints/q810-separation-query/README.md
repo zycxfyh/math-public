@@ -1,4 +1,16 @@
-# A one-edge nearest neighbour in separation distance for recursively decomposable graphs
+# Separation-query nearest neighbors: original counterexample and recursive-family theorem
+
+## Full-original counterexample manuscript v0.1
+
+**A finite counterexample to the single-edge nearest-neighbor conjecture for Markov networks**
+
+[PDF](full-original/v0.1/paper.pdf) · [Editable LaTeX](full-original/v0.1/paper.tex) · [Version record](full-original/v0.1/VERSION.md) · [Proof and render record](full-original/v0.1/ARTIFACT.md) · [Public provenance](full-original/v0.1/PROVENANCE.json). [Immutable proof terminal](https://github.com/zycxfyh/math-public/blob/2b24d8f3286e3196605d037811de827fa369fed6/lean/q810-separation-query/Q810CounterexampleTerminal.lean).
+
+The ordinary unweighted finite labelled separation-query distance admits a graph with a distinct competitor strictly closer than every single edge toggle. This refutes undirected Conjecture 1. It does not assert a minimal order, connectedness, actual global minimum, forced tolerance change, algorithm failure or the directed conjecture. The historical positive recursive-family paper below remains a distinct scoped result.
+
+# Historical recursive-family manuscript
+
+**A one-edge nearest neighbour in separation distance for recursively decomposable graphs**
 
 ## Current editorial edition v0.2
 

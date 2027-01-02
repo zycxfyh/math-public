@@ -66,11 +66,11 @@ For k ≥ 3, m ≥ 2 and every finite real p ≥ 1, at most k candidate smaller 
 
 Manuscript · 05C35 · [All versions](p065-bipartite-profile/) · [Lean source](../lean/p065-bipartite-profile/ProfileRowArgmax.lean)
 
-### [One-edge nearest neighbor in recursive separation-query graphs](q810-separation-query/README.md)
+### [Separation-query nearest neighbors: counterexample and recursive theorem](q810-separation-query/README.md)
 
 The universal one-edge nearest-neighbor assertion of Conjecture 1 is refuted: a distinct labelled native simple graph is strictly closer than every single unordered edge toggle in the actual separation-query metric. The historical recursive-split and modular positive theorems retain their scoped statements. A single-edge scan may miss the exact nearest distance. No claim about learning algorithm failure, necessary integer-tolerance changes, DAG Conjecture 2, minimal counterexample order, or all graph classes. Prior chain, classical decomposition and reported October 2026 endpoint/multipartite overlap credited for scoped positive results; reported finite checks not independently reproduced.
 
-Manuscript · 05C75 · [All versions](q810-separation-query/) · [Lean source](../lean/q810-separation-query/Q810CounterexampleTerminal.lean)
+Manuscripts · 05C75 · [All versions](q810-separation-query/) · [Lean source](../lean/q810-separation-query/Q810CounterexampleTerminal.lean)
 
 ## Order, lattices and ordered structures
 

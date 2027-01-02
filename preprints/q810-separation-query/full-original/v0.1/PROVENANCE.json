@@ -1,0 +1,92 @@
+{
+  "schema": "q810-original-counterexample-public-provenance-v1",
+  "repository": "zycxfyh/math-public",
+  "pr": 74,
+  "scope": "Original Conjecture 1, Harviainen–Parviainen–Sharma arXiv:2603.09563v1 §3.2, strict finite labelled simple graph counterexample under native separation-query metric; no claim concerning DAG Conjecture 2, learning failure, minimal order, or altered integer tolerance.",
+  "terminal": [
+    "Q810.Counterexample.strict_counterexample",
+    "Q810.Counterexample.original_conjecture_one_false"
+  ],
+  "published": {
+    "commit": "2b24d8f3286e3196605d037811de827fa369fed6",
+    "tree": "9fefae7cb850ab9983e2e7204664acd144caac0c",
+    "parents": [
+      "1119a878ce7070abec7cd81372a68af87f2cb7e1",
+      "68b00ae11f20d7ed513232229daf5668dba7b394"
+    ],
+    "synthetic": "5ec1adfa06138b528ece6e1439657e1e7f7f3dfa",
+    "owner_tree": "4ef4f41319c90f0b9599e4f74145eac5e9ab1075"
+  },
+  "native": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc",
+    "fresh_modules": 39,
+    "native_audit": 473,
+    "ordinary_fresh": 457,
+    "private_internal": 16,
+    "private_internal_scope": "Native kernel evidence, separate from direct Linux public replay",
+    "marker_sha256": "7eec1cdb79ba059b17eb635ba545a2b041f084c2835c3274a821984d46cdcfa3",
+    "native_receipt_sha256": "b0aa9aa91d0b7a68335fb86f098dbdab711363ae58c9d19543d8291421f220e8",
+    "internal_receipt_sha256": "19c8d3d16fcf95b96b0cfcd876e2d2e716e0f455033a9850683b7e1d327bdf6f",
+    "atlas_generated_origins_sha256": "add24073099b9a6594de2efa38d8aabfe499ddc441e015784a4815c6fda96aef"
+  },
+  "historical": [
+    {
+      "run": 53266633319,
+      "job": 164957645325,
+      "reviewed_log_sha256": "570670bee7480e0b25cca6df94135a04fb8c5bf481bfe17cd1cc2371c19bece3",
+      "current_view_sha256": "d2ba4257612d425b1ffb9371221d100c1b481abe478a4cf4f4701268d02236e0",
+      "status": "Previously accepted official cold replay; current viewer uses UNKNOWN STEP labels and does not reproduce reviewed log digest; no replacement or reconstruction."
+    },
+    {
+      "run": 53292204380,
+      "job": 165039181518,
+      "reviewed_log_sha256": "a76eb60dd5b7432835b5c8ceba28553ba80589d2a13af977d55e53438a0ae89f",
+      "current_view_sha256": "a76eb60dd5b7432835b5c8ceba28553ba80589d2a13af977d55e53438a0ae89f",
+      "status": "Previously accepted stage 7; current log digest matches reviewed digest."
+    }
+  ],
+  "cold_new_scope": {
+    "run": 53304576814,
+    "job": 165078039635,
+    "log_sha256": "c30d8a338c423bcd9bdf7c696dfb0e87d69e9ce66d73840529fa83c34b257136",
+    "synthetic": "ddd853fcde74d416619236b61849e2de2408faa8",
+    "compiled": 63,
+    "reused": 0,
+    "ordinary_fresh": 457,
+    "historical_unchanged": 255,
+    "export_bytes": 64634863,
+    "kernel": "accepts"
+  },
+  "final_replay": {
+    "run": 53305907438,
+    "job": 165082326024,
+    "log_sha256": "795f5d66e7e9be041262e4937622d2b3996b97c5d239b645a20dc3b587d13f62",
+    "cache_input": "proof-v2-Linux-X64-q810-separation-query-ddd853fcde74d416619236b61849e2de2408faa8",
+    "compiled": 0,
+    "reused": 63,
+    "ordinary_fresh": 457,
+    "historical_unchanged": 255,
+    "export_bytes": 64634863,
+    "kernel": "accepts"
+  },
+  "final_plan": {
+    "run": 53305907438,
+    "job": 165081968976,
+    "log_sha256": "05c773afb75047673ec50a0b73fa6b5c9bc42e3857d37cf92af77ca73d380620",
+    "scope": "q810-separation-query only",
+    "result": "success"
+  },
+  "final_atlas": {
+    "run": 53305907395,
+    "job": 165081968938,
+    "log_sha256": "5fa2b208e65468673e22459f6f4505c7992814c32a78ad84201f7c5e4dd75824",
+    "owner_catalogue_rows": 712,
+    "owner_generated_instance_origins": 8,
+    "global_declarations": 4020,
+    "global_sources": 4444,
+    "families": 67,
+    "result": "success"
+  }
+}

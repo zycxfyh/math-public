@@ -58,3 +58,11 @@ The copy inequalities and positivity of the original logs imply (B_H/A_H)*(A_H/A
 [Logarithmic sandwich](../../lean/p062-wild-matching-stability/WildRamseySandwich.lean), [fixed-degree polynomial scale](../../lean/p062-wild-matching-stability/WildRamseyPolySandwich.lean), [actual nine-vertex mixed graph and negatives](../../lean/p062-wild-matching-stability/WildRamseySandwichAudit.lean), [composition and mixed supergraph audit](../../lean/p062-wild-matching-stability/WildRamseySandwichFinalAudit.lean). Subsequent verified increment to v0.2.
 
 - [Wild-matching Ramsey stability: density, feedback vertices and rooted extensions, v0.3 (PDF)](v0.3/paper.pdf); [version and sources](v0.3/VERSION.md).
+
+## Independent feedback sets (v0.4)
+
+For a finite nonbipartite matching-immune graph G with nonempty independent S of size s and a forest complement of size f>=2, the new common-neighbourhood argument establishes R_G(q)<= (4q)^s(f-1)(R_G(q-1)-1)+4sq+2 for q>=2. With C=4^s(f-1)+4s+1 it follows that R_G(q)<=C q^s W_G(q) and the relative log defect is at most (log C+s log q)/((q-1) log 2). The original pointwise limit holds, including K_{s,2,1} for every s>=2 whose deletion of any one vertex leaves a cycle. The K4 guard excludes it from this theorem; the unrestricted Conjecture 2.2 remains open.
+
+[Exact public source and evidence](https://github.com/zycxfyh/math-public/tree/63a7f7f6e2fe233bd13643ca59fa9fa2e33d2ef9/lean/p062-independent-feedback-438), [public replay](https://github.com/zycxfyh/math-public/actions/runs/53308514331/job/165090379186): eight new mathematical modules, 16 necessary ABI dependency snapshots, 76 audited declarations, no old 4.35 object reuse. Prior 37-source owner remains unchanged.
+
+- [Wild-matching Ramsey stability: density, feedback vertices and rooted extensions, v0.4 (PDF)](v0.4/paper.pdf); [version and sources](v0.4/VERSION.md).

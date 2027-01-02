@@ -1,0 +1,367 @@
+{
+  "WildRamseyIndependentFeedbackSpec.degreeOn": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.degreeSum": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.common": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.independentOn": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.degree_sum_erase_goal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.dense_induced_goal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.common_disjoint_goal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.degreeOn_erase": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.degreeOn_erase_self": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.degreeOn_eq_sum": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.degree_sum_erase": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.dense_induced": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.common_disjoint": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.common_step_goal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.common_power_goal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.common_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.common_empty": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.common_insert": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.degreeOn_le_card_erase": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.degreeOn_sdiff_bound": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.degreeOn_sum_swap": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.common_step": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.common_power": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.density_floor_bounds": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.dense_graph_common": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.colour_degree_sum_goal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.dense_colour_common_goal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.colour_degree_sum": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.dense_colour_common": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.recurrenceN": [
+    "propext"
+  ],
+  "WildRamseyIndependentFeedbackSpec.comparisonC": [
+    "propext"
+  ],
+  "WildRamseyIndependentFeedbackSpec.extend_embedding_goal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.ramsey_step_goal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.ordinary_recurrence_goal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.extend_embedding": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.ramsey_step": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.ordinary_recurrence": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.polynomial_comparison_goal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.polynomial_defect_goal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.original_pointwise_goal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.recurrenceN_le": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.polynomial_comparison": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.polynomial_defect": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.original_pointwise": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.part": [
+    "propext"
+  ],
+  "WildRamseyIndependentFeedbackSpec.tripartite": [
+    "propext"
+  ],
+  "WildRamseyIndependentFeedbackSpec.firstPart": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.tripartite_structure_goal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.root": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.second0": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.second1": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.mem_firstPart": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.part_root": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.part_second0": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.part_second1": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.part_first": [
+    "propext"
+  ],
+  "WildRamseyIndependentFeedbackSpec.part_middle": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.part_of_nonroot": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.tripartite_first_card": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.tripartite_complement_card": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.tripartite_complement_acyclic": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.tripartite_root_adj": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.tripartite_other_neighbour": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.matching_adj_unique": [],
+  "WildRamseyIndependentFeedbackSpec.universal_with_other_neighbour_immune": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.tripartite_immune": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.tripartite_nonbipartite": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.tripartite_structure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.tripartite_no_apex_goal": [
+    "propext",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.tripartite_pointwise_goal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.complete_four_guard_goal": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.tripartite_three_neighbours": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.tripartite_no_apex": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.tripartite_pointwise": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.complete_four_guard": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "WildRamseyIndependentFeedbackSpec.singleton_common_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,174 @@
+import WildRamseyForestIndependent
+import WildRamseyRecurrenceLimit
+
+/-!
+P062 next original pointwise scope: independent feedback set.
+STATEMENT-ONLY specification; no theorem proofs and no compilation claimed.
+Old RamseyAt, Embeds, MatchingImmune, Nonbipartite, R, W used unchanged.
+The first native target uses the integer 4q greedy bound, not the sharper
+2q binomial bound of the paper proof.
+-/
+
+namespace WildRamseyIndependentFeedbackSpec
+open Classical
+open scoped BigOperators
+open Filter Topology
+open WildRamseyOrderedBlocks WildRamseySameColour WildRamseyTwoLayer
+open WildRamseyOriginalDensity
+noncomputable section
+universe u v
+
+def degreeOn {X : Type u} (A : SimpleGraph X) (U : Finset X) (x : X) : ℕ :=
+  (U.filter (A.Adj x)).card
+
+def degreeSum {X : Type u} (A : SimpleGraph X) (U : Finset X) : ℕ :=
+  ∑ x ∈ U, degreeOn A U x
+
+def common {X : Type u} (A : SimpleGraph X) (U P : Finset X) : Finset X :=
+  U.filter (fun v => ∀ x ∈ P, A.Adj x v)
+
+def independentOn {X : Type u} (A : SimpleGraph X) (P : Finset X) : Prop :=
+  ∀ x ∈ P, ∀ y ∈ P, ¬ A.Adj x y
+
+def recurrenceN (q s f r : ℕ) : ℕ :=
+  (4*q)^s*(f-1)*(r-1)+4*s*q+2
+
+def comparisonC (s f : ℕ) : ℕ := 4^s*(f-1)+4*s+1
+
+variable {X : Type u} [Fintype X] [DecidableEq X]
+variable {Y : Type v} [Fintype Y] [DecidableEq Y]
+
+-- Core finite combinatorial goals (can import narrow Mathlib independently).
+def degree_sum_erase_goal : Prop :=
+  ∀ (A : SimpleGraph X) (U : Finset X) (x : X), x ∈ U →
+    degreeSum A U = degreeSum A (U.erase x) + 2*degreeOn A U x
+
+def dense_induced_goal : Prop :=
+  ∀ (A : SimpleGraph X) (U : Finset X) (D : ℕ),
+    U.Nonempty → 0 < D → 2*D*U.card ≤ degreeSum A U →
+    ∃ H : Finset X, H ⊆ U ∧ H.Nonempty ∧
+      ∀ x ∈ H, D ≤ degreeOn A H x
+
+def common_disjoint_goal : Prop :=
+  ∀ (A : SimpleGraph X) (H P : Finset X), Disjoint P (common A H P)
+
+def common_step_goal : Prop :=
+  ∀ (A : SimpleGraph X) (H P : Finset X) (D s : ℕ),
+    H.Nonempty → P ⊆ H → P.card < s → s ≤ D →
+    (∀ x ∈ H, D ≤ degreeOn A H x) →
+    ∃ x ∈ H, x ∉ P ∧
+      (D-s+1)*(common A H P).card ≤ H.card*(common A H (insert x P)).card
+
+def common_power_goal : Prop :=
+  ∀ (A : SimpleGraph X) (H : Finset X) (D s : ℕ),
+    H.Nonempty → 0 < s → s ≤ D →
+    (∀ x ∈ H, D ≤ degreeOn A H x) →
+    ∃ P : Finset X, P ⊆ H ∧ P.card = s ∧
+      (D-s+1)^s ≤ H.card^(s-1)*(common A H P).card
+
+-- Genuine simple color graph, not a proxy relation.
+def colour_degree_sum_goal : Prop :=
+  ∀ (q N : ℕ) (c : Fin N → Fin N → Fin q)
+    (hc : ∀ x y, c x y = c y x),
+    (∑ i : Fin q, degreeSum (colourGraph c hc i) Finset.univ) = N*(N-1)
+
+def dense_colour_common_goal : Prop :=
+  ∀ (q N s : ℕ) (c : Fin N → Fin N → Fin q)
+    (hc : ∀ x y, c x y = c y x),
+    2 ≤ q → 0 < s → 4*s*q+2 ≤ N →
+    ∃ (i : Fin q) (P : Finset (Fin N)), P.card = s ∧
+      N ≤ (4*q)^s*(common (colourGraph c hc i) Finset.univ P).card
+
+-- Genuine non-induced graph embedding: exact complement and common set.
+def extend_embedding_goal : Prop :=
+  ∀ (G : SimpleGraph Y) (A : SimpleGraph X)
+    (S : Finset Y) (P : Finset X), independentOn G S → S.card = P.card →
+    Embeds (G.induce {y : Y | y ∉ S})
+      (A.induce (common A Finset.univ P : Set X)) → Embeds G A
+
+def ramsey_step_goal : Prop :=
+  ∀ (G : SimpleGraph Y) (S : Finset Y) (k r : ℕ),
+    S.Nonempty → independentOn G S →
+    (G.induce {y : Y | y ∉ S}).IsAcyclic →
+    2 ≤ Fintype.card {y : Y // y ∉ S} →
+    0 < k → 2 ≤ r → RamseyAt G k r →
+    RamseyAt G (k+1) (recurrenceN (k+1) S.card
+      (Fintype.card {y : Y // y ∉ S}) r)
+
+def ordinary_recurrence_goal : Prop :=
+  ∀ (G : SimpleGraph Y) (S : Finset Y),
+    S.Nonempty → independentOn G S →
+    (G.induce {y : Y | y ∉ S}).IsAcyclic →
+    2 ≤ Fintype.card {y : Y // y ∉ S} → Nonbipartite G →
+    ∀ n, R G (n+1) ≤ recurrenceN (n+2) S.card
+      (Fintype.card {y : Y // y ∉ S}) (R G n)
+
+-- Fixed power, original actual minima; no substitute sequence.
+def polynomial_comparison_goal : Prop :=
+  ∀ (G : SimpleGraph Y) (S : Finset Y),
+    S.Nonempty → independentOn G S →
+    (G.induce {y : Y | y ∉ S}).IsAcyclic →
+    2 ≤ Fintype.card {y : Y // y ∉ S} →
+    Nonbipartite G → MatchingImmune G →
+    ∀ n, R G (n+1) ≤
+      comparisonC S.card (Fintype.card {y : Y // y ∉ S}) *
+      (n+2)^S.card * W G (n+1)
+
+def polynomial_defect_goal : Prop :=
+  ∀ (G : SimpleGraph Y) (S : Finset Y),
+    S.Nonempty → independentOn G S →
+    (G.induce {y : Y | y ∉ S}).IsAcyclic →
+    2 ≤ Fintype.card {y : Y // y ∉ S} →
+    Nonbipartite G → MatchingImmune G →
+    ∀ n, 0 ≤ 1-B G (n+1)/A G (n+1) ∧
+      1-B G (n+1)/A G (n+1) ≤
+        (Real.log (comparisonC S.card (Fintype.card {y : Y // y ∉ S}) : ℝ) +
+          (S.card : ℝ)*Real.log ((n+2 : ℕ) : ℝ)) /
+        (((n+1 : ℕ) : ℝ)*Real.log 2)
+
+def original_pointwise_goal : Prop :=
+  ∀ (G : SimpleGraph Y) (S : Finset Y),
+    S.Nonempty → independentOn G S →
+    (G.induce {y : Y | y ∉ S}).IsAcyclic →
+    2 ≤ Fintype.card {y : Y // y ∉ S} →
+    Nonbipartite G → MatchingImmune G →
+    Tendsto (fun n => Real.log (W G (n+1) : ℝ) /
+      Real.log (R G (n+1) : ℝ)) atTop (𝓝 1)
+
+-- Entire explicit infinite tripartite family, all s>=2.
+def part (s : ℕ) (x : Fin (s+3)) : Fin 3 :=
+  if x.val < s then 0 else if x.val < s+2 then 1 else 2
+
+def tripartite (s : ℕ) : SimpleGraph (Fin (s+3)) where
+  Adj x y := part s x ≠ part s y
+  symm := ⟨fun _ _ h => h.symm⟩
+  loopless := ⟨fun _ h => h rfl⟩
+
+def firstPart (s : ℕ) : Finset (Fin (s+3)) :=
+  Finset.univ.filter (fun x => x.val < s)
+
+def tripartite_structure_goal : Prop :=
+  ∀ s : ℕ, 2 ≤ s →
+    (firstPart s).card = s ∧ (firstPart s).Nonempty ∧
+    independentOn (tripartite s) (firstPart s) ∧
+    ((tripartite s).induce {y : Fin (s+3) | y ∉ firstPart s}).IsAcyclic ∧
+    Fintype.card {y : Fin (s+3) // y ∉ firstPart s} = 3 ∧
+    Nonbipartite (tripartite s) ∧ MatchingImmune (tripartite s)
+
+def tripartite_no_apex_goal : Prop :=
+  ∀ s : ℕ, 2 ≤ s → ∀ a : Fin (s+3),
+    ¬ ((tripartite s).induce {y : Fin (s+3) | y ≠ a}).IsAcyclic
+
+def tripartite_pointwise_goal : Prop :=
+  ∀ s : ℕ, 2 ≤ s →
+    Tendsto (fun n => Real.log (W (tripartite s) (n+1) : ℝ) /
+      Real.log (R (tripartite s) (n+1) : ℝ)) atTop (𝓝 1)
+
+-- Negative guard: K4 cannot have independent feedback vertex set.
+def complete_four_guard_goal : Prop :=
+  ¬ ∃ S : Finset (Fin 4), independentOn (SimpleGraph.completeGraph (Fin 4)) S ∧
+    ((SimpleGraph.completeGraph (Fin 4)).induce
+      {y : Fin 4 | y ∉ S}).IsAcyclic
+
+end
+end WildRamseyIndependentFeedbackSpec

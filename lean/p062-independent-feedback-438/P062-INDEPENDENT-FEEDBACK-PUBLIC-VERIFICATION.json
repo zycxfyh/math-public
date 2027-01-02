@@ -1,0 +1,1163 @@
+{
+  "schema": "p062-independent-feedback-source-publication-v1",
+  "native_only": true,
+  "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+  "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc",
+  "native_qualification_sha256": "c5e6dff6fb3ab7a34a9fe2f562f90a04582b09a33d0ad87ca1e8dcd31461e941",
+  "source_archive_sha256": "ba14dbfa13ebd33f6bd0a74a6e7834c4f88bab00ddb69e5c3ed412784308f02b",
+  "full_archive_sha256": "b222b5ec1cd916ea7913b6fc382cbc3d307462fc0a8ba669e4048ed24b79de84",
+  "scope": "Finite nonbipartite matching-immune graph with nonempty independent feedback set and an acyclic complement of cardinality at least two; pointwise log W/log R limit for the original maximum-matching parameters; explicit K_{s,2,1} for s>=2 lacks a single vertex forest deletion. Not unrestricted Conjecture 2.2.",
+  "historical_owner": "lean/p062-wild-matching-stability",
+  "historical_owner_tree": "69ed393b2016f2d3e22696ea99811ee0316b1d6c",
+  "sources": {
+    "P062FeedbackAnalysis.lean": {
+      "role": "new",
+      "original_source_sha256": "97660443260a10a3a8ef29c63d6d743e9d42074b5345db2dea4e1d3a23ea6eb8",
+      "source_sha256": "ddb80975a5ced5fe4e6602b49b9d6e3c5745758ab94717be36165fd94c1fc608",
+      "native_olean_sha256": "55a62f952d223355860e351b0e303b3edff6f48668377af7b548db14edd9a65d",
+      "native_ilean_sha256": "ea40f7141d088404221be3cf0f9f0f7348647519828af19240d2739255378d07",
+      "native_log_sha256": "cd49ff064c22a5706c494542103e99d4651e92019cfbf1c4828153d02455c367",
+      "rc": 0
+    },
+    "P062FeedbackColour.lean": {
+      "role": "new",
+      "original_source_sha256": "89456e9d9a3e0080419d0cb5ad472965e1fd796963d398920c91d700d3b6028e",
+      "source_sha256": "89456e9d9a3e0080419d0cb5ad472965e1fd796963d398920c91d700d3b6028e",
+      "native_olean_sha256": "7fb8de3a58067c791b0bd2a8ea189296d7bdedffa37e2775bf25f8ac3da4c638",
+      "native_ilean_sha256": "c7ca54c0f800f0768dc5bb3c62d460bf776dff4b2a825813a7997fb132ba867a",
+      "native_log_sha256": "16ab46c39aa0d6bd6ec931b6a3122205a759316e394c866b86c511e83e6e0a8a",
+      "rc": 0
+    },
+    "P062FeedbackCommon.lean": {
+      "role": "new",
+      "original_source_sha256": "fa4b9f40644f2eaa337414180776c62fb3e3ce509fd410c4bfea8876e4a7092f",
+      "source_sha256": "775c1a9fb2b58cdd8f04ff72d204d4c58d41178116027ddbabfdfd9f5ff0b484",
+      "native_olean_sha256": "9204f3b555fd04469618f2b3e10da197354060b82d3296a4390a06818329dddb",
+      "native_ilean_sha256": "2b11fb38645a9df1fb4147b14e5336386bbd26d34637e4b41a3a23d8159acec5",
+      "native_log_sha256": "877eaad5598f73feb3ec5ee37cb85d1e256465b302afd97ded693a200226063b",
+      "rc": 0
+    },
+    "P062FeedbackControls.lean": {
+      "role": "new",
+      "original_source_sha256": "2ec75e3aca2ae5e214bb99f8c4cf8b43d1e0deba5a66b57edeedf75de4e7b95f",
+      "source_sha256": "2ec75e3aca2ae5e214bb99f8c4cf8b43d1e0deba5a66b57edeedf75de4e7b95f",
+      "native_olean_sha256": "06195d5d927574150593bb2267e4c49b40639e1918618cf045e7ff2d7499061d",
+      "native_ilean_sha256": "7385085436c85d672dd670ef4da903cfbbe0cb58ea90b07469501be5cf9d408b",
+      "native_log_sha256": "92dac74dbb7bfa0fab04b341db00af6727cc4009887c077c2aa5ecbf2b43b84f",
+      "rc": 0
+    },
+    "P062FeedbackDegree.lean": {
+      "role": "new",
+      "original_source_sha256": "c93bfd2d60416bec9799dc5fea6e0eb0c1d1e9a3efecdaf4aff3058d2511a8e6",
+      "source_sha256": "b92eac13b244ba7bda7c6851d35c3c759366356eaed1915a9083614e18c9ae96",
+      "native_olean_sha256": "9e1dd1deb00dbcfc710b31582f6d6d1739562b8a2173cd7a6444b29a2487e512",
+      "native_ilean_sha256": "4abb0bf9344a6c06e238344367bac26ef1ecd50e7848d90fd1ad5cff3f73ed2b",
+      "native_log_sha256": "c80c2ec05ab0e132636bf849ee36b77f490d9baaa6da7f41f4f248676d075c7c",
+      "rc": 0
+    },
+    "P062FeedbackDensity.lean": {
+      "role": "new",
+      "original_source_sha256": "87246d76001a99594499b95f949fdc8b39bb5ae0c5d8ec484ee4ffb72c13297f",
+      "source_sha256": "c9cb402fa7e7caf9ac062ed97ed65e0e464e3a4e00cb80d2817776fc3fca1dfe",
+      "native_olean_sha256": "040d8dd5eabab4cd9d2055862e8ebd6834ff5982b7044354d788c4b99d5191df",
+      "native_ilean_sha256": "f02d7938cb088c29787e40d387384041b143e9b9ba180c53336349423eb43bc1",
+      "native_log_sha256": "9f71a4868d6271d90d8ba03a29327053eae6619165f72668876e513780baa490",
+      "rc": 0
+    },
+    "P062FeedbackRamsey.lean": {
+      "role": "new",
+      "original_source_sha256": "15f548b36b2591d0e4c5176202dbbec2fdd21ba3c8f34e2e254e2d6ccf91695f",
+      "source_sha256": "63f60e8800e027bd98a13d44c4e603f5a6b1967edf1b72ecfba289c79cbe0e5b",
+      "native_olean_sha256": "2d854a165129a4ea4a927f1a045904623a0dd9941c1f62cb04848fc30d81b1e0",
+      "native_ilean_sha256": "c57b95e427249416aafc47bc43ca85b9135eeb8ae1d2b88f81c2f6802ddeca83",
+      "native_log_sha256": "62c03e065def161a974e3ca9499f8b2e60da48ad852f34598d6c648c9a8891e6",
+      "rc": 0
+    },
+    "P062FeedbackTripartite.lean": {
+      "role": "new",
+      "original_source_sha256": "9916497d539e08fb54e3c7309f409a4ca00d8ac23f082434d6cbad1421c2d89b",
+      "source_sha256": "b5dfc78c020728c4466c89cb72fec12eb435a50233ef1c4715075e9a4c3bb1cd",
+      "native_olean_sha256": "eaafe0b44efc75f99e04f88e29eb67fe876eb3b2b751c15195d9eeb8e7af4f8a",
+      "native_ilean_sha256": "4a530b9af2bce38727a4bebe91dd3ff42fb248659dca7490d3e8ab9b7331d989",
+      "native_log_sha256": "e5b5a9507f2fd8933d358a27966320f61f75e5e77bab4da1faa694162002a5f4",
+      "rc": 0
+    },
+    "ForestPeel.lean": {
+      "role": "old ABI dependency",
+      "original_source_sha256": "df0a7016f2c73c4a16885f7e998cfab2dd08fd7da94504afb5f45fad91d7bf6f",
+      "source_sha256": "23f57f325009c0d15203600b85b6f8b192d716992446498a39e0578d7ce92899",
+      "native_olean_sha256": "ef24ec044f2985182f1590545be2457057f05eb8d6d871d89718f3e8d6fb1809",
+      "native_ilean_sha256": "36e7e99b7dab4dbcf7fe0816e06b4e4cf60e648afcffa46c43207adf765f1329",
+      "native_log_sha256": "1f7b1fcc5048c68e4889569794f3932312d56efb375482d7e080ef61a7b0f5e5",
+      "rc": 0
+    },
+    "WildRamseyApexNeighbour.lean": {
+      "role": "old ABI dependency",
+      "original_source_sha256": "9dee94d1f2c4e4f4eff316f239f1ed71d3ca6840af79e06034df72f2378dd09c",
+      "source_sha256": "9dee94d1f2c4e4f4eff316f239f1ed71d3ca6840af79e06034df72f2378dd09c",
+      "native_olean_sha256": "cedaf0756e85fbdfa84ec41895d5d7a6ccbf24ed64ccdc785a6f5ecc1d9d9884",
+      "native_ilean_sha256": "1bef0a447a9eda2ca2d35f40297371b71dfe616af724ac13c693e2a64342800d",
+      "native_log_sha256": "c78bb692220298810f54af8713e5c573d6c8d2c9dbdf842767b076b362c0b5ef",
+      "rc": 0
+    },
+    "WildRamseyCanonicalPrefix.lean": {
+      "role": "old ABI dependency",
+      "original_source_sha256": "0c49659f60aa50f63297259f21a9b996f052d9bba384c9c31f5f142c5878b87f",
+      "source_sha256": "0c49659f60aa50f63297259f21a9b996f052d9bba384c9c31f5f142c5878b87f",
+      "native_olean_sha256": "e44d2a3e5402900669a2fc9d0bb677de08b3a2d8dcd4f0aaf9d0a5d1ed52e926",
+      "native_ilean_sha256": "85d7201181e536530eff6a186822f25ab7c1c90998ee635adecc62079e29265c",
+      "native_log_sha256": "ac9367bd79cd8ef38cd4684ca8149bcce7f1f0136982843f9490bb96ab3b7ef0",
+      "rc": 0
+    },
+    "WildRamseyForestIndependent.lean": {
+      "role": "old ABI dependency",
+      "original_source_sha256": "6f42e4637dd59b0bf6805e034ef5af68cc1de80d530c20e07c8de009daf60073",
+      "source_sha256": "12ef59d8946b7cc9b7f6adf7c2608de7c5405998a47c24b1494bae875d6904a6",
+      "native_olean_sha256": "b93713dc3763d88afae31917c66900c1e26efc32207f03d4a82ca3ae58a4b645",
+      "native_ilean_sha256": "f5b9197b6e5415898dd36c80ae9375f83bbf082452e76fd59b61e5186ade7659",
+      "native_log_sha256": "16a18acc3a253dd75f1278af21df31563e1be4eb5f281125ffc124a631559539",
+      "rc": 0
+    },
+    "WildRamseyLogDensity.lean": {
+      "role": "old ABI dependency",
+      "original_source_sha256": "99e982dd66031eb0148e8998f779d878ed9d3e5f1cb922cb66161efd6c9e083a",
+      "source_sha256": "99e982dd66031eb0148e8998f779d878ed9d3e5f1cb922cb66161efd6c9e083a",
+      "native_olean_sha256": "7b48fc9a78d18cdd76223e8d0ef4937de52b95c11b53eda4ea6b705dbfb002a9",
+      "native_ilean_sha256": "d2559e8f4865162b0bafefce57e526fd5210c790809331e8593caf67962b912a",
+      "native_log_sha256": "fe3443ed51fd426bfd23053b9ee9904f809bcd71f7186a31af5e12c5930645fb",
+      "rc": 0
+    },
+    "WildRamseyMaximumBridge.lean": {
+      "role": "old ABI dependency",
+      "original_source_sha256": "3bfbd6908241af9a690303a05b9c43f598fc652c3a74fa10e0ef56aa25c6c658",
+      "source_sha256": "3bfbd6908241af9a690303a05b9c43f598fc652c3a74fa10e0ef56aa25c6c658",
+      "native_olean_sha256": "63ccca776d6d00d7bb9e1a03ce229149bf08d52da70a218d9743838b1e43c7e3",
+      "native_ilean_sha256": "ddca5756de9cbedce950df5c20f13c448163fb62c12173ea72b52c241c89d928",
+      "native_log_sha256": "bad784f74cec8065b3103e311fa0dfe01a3237653795b49b8271140b814b3653",
+      "rc": 0
+    },
+    "WildRamseyOrderedBlocks.lean": {
+      "role": "old ABI dependency",
+      "original_source_sha256": "7cedd7defaddb3e332e3a3e9ee614c0d4d6fcc528c46051d1326e469f822d68c",
+      "source_sha256": "7cedd7defaddb3e332e3a3e9ee614c0d4d6fcc528c46051d1326e469f822d68c",
+      "native_olean_sha256": "6571937dd823c11432146282dd8299c4c29e85286036da65db68c2928f9768db",
+      "native_ilean_sha256": "c068b2b203d59e18ac78b6bdd4ad9f3f887742dc5b510092112d8e7738287bf0",
+      "native_log_sha256": "96c8a5a05db2cfaf5936051e82f802af6b57cf99ca1d147a2a3e2b4ec4d45072",
+      "rc": 0
+    },
+    "WildRamseyOriginalDensity.lean": {
+      "role": "old ABI dependency",
+      "original_source_sha256": "32f9c9c37818f0e4aab599d57f63f4a48c765d7fd944f2f00744eb93f68b9415",
+      "source_sha256": "32f9c9c37818f0e4aab599d57f63f4a48c765d7fd944f2f00744eb93f68b9415",
+      "native_olean_sha256": "fc45264abaf42e66f042b446bcf28f5c403c7ef95c5526e3fb0bda1695aa3ce0",
+      "native_ilean_sha256": "05bb4628361c0068f8d207132314ab55639a45bbc8f4f49a0d558cf947f0c8d8",
+      "native_log_sha256": "414039bdcae2853c4002394777e30bbf641bfbd720b75dc6c9060194996f73eb",
+      "rc": 0
+    },
+    "WildRamseyPacking.lean": {
+      "role": "old ABI dependency",
+      "original_source_sha256": "a4aa4981e22e09ed4e2efcb56818cbf4679d33f5aee29c0c12fd1cb92c618a6d",
+      "source_sha256": "a4aa4981e22e09ed4e2efcb56818cbf4679d33f5aee29c0c12fd1cb92c618a6d",
+      "native_olean_sha256": "8dd93fe4d6dfe297538df404c6b61fc3cd6fb3478f6ff9f142a48894f5f540d9",
+      "native_ilean_sha256": "06e6ebfd9f3df680072744be5ceafbf5d3719bcdc498a326ef8925d8d8ab4049",
+      "native_log_sha256": "b20996f6bc73c11750f00e842a1cd50dbecbf185cb315fc98ae0edb13ee8c88e",
+      "rc": 0
+    },
+    "WildRamseyRecurrenceLimit.lean": {
+      "role": "old ABI dependency",
+      "original_source_sha256": "9bd42624f0b999598b5e893a2bb5fabbd680e43b11e762cadb991a63b169aea7",
+      "source_sha256": "9bd42624f0b999598b5e893a2bb5fabbd680e43b11e762cadb991a63b169aea7",
+      "native_olean_sha256": "e48027d2179a81ab4638225cf7a6f88f7caa86b12b3491de99cbaef13e390bee",
+      "native_ilean_sha256": "264179a40735ff5eeeeae6dfc9b63b443a64729c54b346a28eb43cf9cc9fe60c",
+      "native_log_sha256": "5a29089e4e21b4f14a7685b44252641b9cd15ad680023f847b375fd6497d2918",
+      "rc": 0
+    },
+    "WildRamseyRichExtension.lean": {
+      "role": "old ABI dependency",
+      "original_source_sha256": "527ab307f247d6f14bada921e8518d1c931bbf6c3f6b3516f6457ba5ce0a36db",
+      "source_sha256": "527ab307f247d6f14bada921e8518d1c931bbf6c3f6b3516f6457ba5ce0a36db",
+      "native_olean_sha256": "563be805267988579b288e6ad99c2b8d26ebbd8c40f7d2a1f4bdbbadc3b5b0ae",
+      "native_ilean_sha256": "be7e368df6142e1c4a62f9a50a9723fa35c016429899641efb890000e941ddf8",
+      "native_log_sha256": "90833f443d51b3f26f2898f5899b58b7165c3a006971a3e6f9a54f6f565e4da0",
+      "rc": 0
+    },
+    "WildRamseyRootedStrip.lean": {
+      "role": "old ABI dependency",
+      "original_source_sha256": "9a5b181ac018c5a11698597316eaf8c585932e400046006f85e0c0caea1ccdd6",
+      "source_sha256": "591641e6054a1f35d6d56fee1bcf59971719a0afbdfd2310f5c04816bb451bc1",
+      "native_olean_sha256": "8785a6b5bef9d3992df16fd9b9762705f85280c481ac20acb9ce00ca97a0ad9f",
+      "native_ilean_sha256": "8b0128a12a3d968b114aba83b03c246de723f4973f6447f9160907f5788de730",
+      "native_log_sha256": "3c904a5db35f357cc09f8a26666fc928d9e84387711988fa208a39c8f295ae1e",
+      "rc": 0
+    },
+    "WildRamseySameColour.lean": {
+      "role": "old ABI dependency",
+      "original_source_sha256": "f8155a4c673f41f339b59e267a14c9ec912b37bc27a37d18c21a67e994d58c3c",
+      "source_sha256": "f8155a4c673f41f339b59e267a14c9ec912b37bc27a37d18c21a67e994d58c3c",
+      "native_olean_sha256": "3d7c7059c08fd74e18e50f006fac2a58d2206f0afc1bcefcc4bab083ddcc82f9",
+      "native_ilean_sha256": "47a1843b74699222bbb602a3fce2b9179c06f9ca46042ea2264d0e67cd20bb1e",
+      "native_log_sha256": "ba7d8384e8438616c6b1cb1fe68ec54f654e60a4ffb34878f98a8f7ac99a97e7",
+      "rc": 0
+    },
+    "WildRamseySparseCore.lean": {
+      "role": "old ABI dependency",
+      "original_source_sha256": "024cfa9c44580636416795987e0e8560ecdbbcc97582ffa867702e705379e709",
+      "source_sha256": "954f0acae5b918f91b53586a0246f801a1d955bf0949174584c923da999ab6b2",
+      "native_olean_sha256": "bcc10ab13d1df37dc476906728379207129d5a4aac36c9dc13a7eff77e6da741",
+      "native_ilean_sha256": "5e27c74b0255e5eb43a372287a9378c6bca7d4c772db97990c5a8a8b6cd1e0a3",
+      "native_log_sha256": "1c041925a9fda86b2dbebe9d109499ba20a7617c955bba638c4ee98bba72e6ad",
+      "rc": 0
+    },
+    "WildRamseyThreshold.lean": {
+      "role": "old ABI dependency",
+      "original_source_sha256": "29f8d0ffe4b0faeeb2ed0eff872c25a7918206107b8fade78aa105ebfb3c4faa",
+      "source_sha256": "29f8d0ffe4b0faeeb2ed0eff872c25a7918206107b8fade78aa105ebfb3c4faa",
+      "native_olean_sha256": "859a9e82198bf1c170ff9cec26b225e4986d00d55844177e826786484b0935b1",
+      "native_ilean_sha256": "3ea7898b199e3e80bca3a1c4a03a596e0ca1c4ffbbb0c9efe029e6a8ca9a7c82",
+      "native_log_sha256": "8ced76df6cfb3aa1a0a695a5d540c5eac20c91a5c7bb2dde1c39c3a0f9fe15ab",
+      "rc": 0
+    },
+    "WildRamseyTwoLayer.lean": {
+      "role": "old ABI dependency",
+      "original_source_sha256": "c4b53baa31b6d873ebb679cf9858175087e967861253cb04a6e2adf0e2b0b476",
+      "source_sha256": "c4b53baa31b6d873ebb679cf9858175087e967861253cb04a6e2adf0e2b0b476",
+      "native_olean_sha256": "361921b5f3f1959c4a65a28a179d7069ff94b7d0bedc3dc13a750ca5e491f409",
+      "native_ilean_sha256": "107fd25b497f20ea4071a68653e56d87b87e460210a7019343168b70035dfd46",
+      "native_log_sha256": "ef087f1b2d8aefb20308ff9f54f0eece91148d5225dff577348d9a5ce123108f",
+      "rc": 0
+    }
+  },
+  "new_math_modules": 8,
+  "old_abi_dependency_modules": 16,
+  "old_abi_objects_reused": 0,
+  "old_migration_emitted_axiom_rows": 85,
+  "targets": [
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.degreeOn",
+      "kind": "def",
+      "defining_module": "P062FeedbackDegree",
+      "source": "P062FeedbackDegree.lean",
+      "line": 18,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.degreeSum",
+      "kind": "def",
+      "defining_module": "P062FeedbackDegree",
+      "source": "P062FeedbackDegree.lean",
+      "line": 21,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.common",
+      "kind": "def",
+      "defining_module": "P062FeedbackDegree",
+      "source": "P062FeedbackDegree.lean",
+      "line": 24,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.independentOn",
+      "kind": "def",
+      "defining_module": "P062FeedbackDegree",
+      "source": "P062FeedbackDegree.lean",
+      "line": 27,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.degree_sum_erase_goal",
+      "kind": "def",
+      "defining_module": "P062FeedbackDegree",
+      "source": "P062FeedbackDegree.lean",
+      "line": 32,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.dense_induced_goal",
+      "kind": "def",
+      "defining_module": "P062FeedbackDegree",
+      "source": "P062FeedbackDegree.lean",
+      "line": 36,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.common_disjoint_goal",
+      "kind": "def",
+      "defining_module": "P062FeedbackDegree",
+      "source": "P062FeedbackDegree.lean",
+      "line": 42,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.degreeOn_erase",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackDegree",
+      "source": "P062FeedbackDegree.lean",
+      "line": 45,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.degreeOn_erase_self",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackDegree",
+      "source": "P062FeedbackDegree.lean",
+      "line": 63,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.degreeOn_eq_sum",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackDegree",
+      "source": "P062FeedbackDegree.lean",
+      "line": 69,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.degree_sum_erase",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackDegree",
+      "source": "P062FeedbackDegree.lean",
+      "line": 76,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.dense_induced",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackDegree",
+      "source": "P062FeedbackDegree.lean",
+      "line": 105,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.common_disjoint",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackDegree",
+      "source": "P062FeedbackDegree.lean",
+      "line": 143,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.common_step_goal",
+      "kind": "def",
+      "defining_module": "P062FeedbackCommon",
+      "source": "P062FeedbackCommon.lean",
+      "line": 14,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.common_power_goal",
+      "kind": "def",
+      "defining_module": "P062FeedbackCommon",
+      "source": "P062FeedbackCommon.lean",
+      "line": 21,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.common_subset",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackCommon",
+      "source": "P062FeedbackCommon.lean",
+      "line": 28,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.common_empty",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackCommon",
+      "source": "P062FeedbackCommon.lean",
+      "line": 31,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.common_insert",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackCommon",
+      "source": "P062FeedbackCommon.lean",
+      "line": 37,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.degreeOn_le_card_erase",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackCommon",
+      "source": "P062FeedbackCommon.lean",
+      "line": 53,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.degreeOn_sdiff_bound",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackCommon",
+      "source": "P062FeedbackCommon.lean",
+      "line": 61,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.degreeOn_sum_swap",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackCommon",
+      "source": "P062FeedbackCommon.lean",
+      "line": 77,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.common_step",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackCommon",
+      "source": "P062FeedbackCommon.lean",
+      "line": 91,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.common_power",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackCommon",
+      "source": "P062FeedbackCommon.lean",
+      "line": 125,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.density_floor_bounds",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackDensity",
+      "source": "P062FeedbackDensity.lean",
+      "line": 10,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.dense_graph_common",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackDensity",
+      "source": "P062FeedbackDensity.lean",
+      "line": 38,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.colour_degree_sum_goal",
+      "kind": "def",
+      "defining_module": "P062FeedbackColour",
+      "source": "P062FeedbackColour.lean",
+      "line": 12,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.dense_colour_common_goal",
+      "kind": "def",
+      "defining_module": "P062FeedbackColour",
+      "source": "P062FeedbackColour.lean",
+      "line": 17,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.colour_degree_sum",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackColour",
+      "source": "P062FeedbackColour.lean",
+      "line": 24,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.dense_colour_common",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackColour",
+      "source": "P062FeedbackColour.lean",
+      "line": 61,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.recurrenceN",
+      "kind": "def",
+      "defining_module": "P062FeedbackRamsey",
+      "source": "P062FeedbackRamsey.lean",
+      "line": 14,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.comparisonC",
+      "kind": "def",
+      "defining_module": "P062FeedbackRamsey",
+      "source": "P062FeedbackRamsey.lean",
+      "line": 17,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.extend_embedding_goal",
+      "kind": "def",
+      "defining_module": "P062FeedbackRamsey",
+      "source": "P062FeedbackRamsey.lean",
+      "line": 22,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.ramsey_step_goal",
+      "kind": "def",
+      "defining_module": "P062FeedbackRamsey",
+      "source": "P062FeedbackRamsey.lean",
+      "line": 28,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.ordinary_recurrence_goal",
+      "kind": "def",
+      "defining_module": "P062FeedbackRamsey",
+      "source": "P062FeedbackRamsey.lean",
+      "line": 37,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.extend_embedding",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackRamsey",
+      "source": "P062FeedbackRamsey.lean",
+      "line": 45,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.ramsey_step",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackRamsey",
+      "source": "P062FeedbackRamsey.lean",
+      "line": 93,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.ordinary_recurrence",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackRamsey",
+      "source": "P062FeedbackRamsey.lean",
+      "line": 154,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.polynomial_comparison_goal",
+      "kind": "def",
+      "defining_module": "P062FeedbackAnalysis",
+      "source": "P062FeedbackAnalysis.lean",
+      "line": 13,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.polynomial_defect_goal",
+      "kind": "def",
+      "defining_module": "P062FeedbackAnalysis",
+      "source": "P062FeedbackAnalysis.lean",
+      "line": 23,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.original_pointwise_goal",
+      "kind": "def",
+      "defining_module": "P062FeedbackAnalysis",
+      "source": "P062FeedbackAnalysis.lean",
+      "line": 35,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.recurrenceN_le",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackAnalysis",
+      "source": "P062FeedbackAnalysis.lean",
+      "line": 44,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.polynomial_comparison",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackAnalysis",
+      "source": "P062FeedbackAnalysis.lean",
+      "line": 72,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.polynomial_defect",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackAnalysis",
+      "source": "P062FeedbackAnalysis.lean",
+      "line": 83,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.original_pointwise",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackAnalysis",
+      "source": "P062FeedbackAnalysis.lean",
+      "line": 137,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.part",
+      "kind": "def",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 11,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.tripartite",
+      "kind": "def",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 14,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.firstPart",
+      "kind": "def",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 19,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.tripartite_structure_goal",
+      "kind": "def",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 22,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.root",
+      "kind": "def",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 30,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.second0",
+      "kind": "def",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 31,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.second1",
+      "kind": "def",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 32,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.mem_firstPart",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 34,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.part_root",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 37,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.part_second0",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 40,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.part_second1",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 43,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.part_first",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 46,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.part_middle",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 49,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.part_of_nonroot",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 53,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.tripartite_first_card",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 59,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.tripartite_complement_card",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 68,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.tripartite_complement_acyclic",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 85,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.tripartite_root_adj",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 108,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.tripartite_other_neighbour",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 118,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.matching_adj_unique",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 141,
+      "axioms": []
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.universal_with_other_neighbour_immune",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 145,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.tripartite_immune",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 172,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.tripartite_nonbipartite",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 176,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.tripartite_structure",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackTripartite",
+      "source": "P062FeedbackTripartite.lean",
+      "line": 201,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.tripartite_no_apex_goal",
+      "kind": "def",
+      "defining_module": "P062FeedbackControls",
+      "source": "P062FeedbackControls.lean",
+      "line": 10,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.tripartite_pointwise_goal",
+      "kind": "def",
+      "defining_module": "P062FeedbackControls",
+      "source": "P062FeedbackControls.lean",
+      "line": 14,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.complete_four_guard_goal",
+      "kind": "def",
+      "defining_module": "P062FeedbackControls",
+      "source": "P062FeedbackControls.lean",
+      "line": 19,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.tripartite_three_neighbours",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackControls",
+      "source": "P062FeedbackControls.lean",
+      "line": 24,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.tripartite_no_apex",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackControls",
+      "source": "P062FeedbackControls.lean",
+      "line": 99,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.tripartite_pointwise",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackControls",
+      "source": "P062FeedbackControls.lean",
+      "line": 127,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.complete_four_guard",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackControls",
+      "source": "P062FeedbackControls.lean",
+      "line": 134,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "WildRamseyIndependentFeedbackSpec.singleton_common_zero",
+      "kind": "theorem",
+      "defining_module": "P062FeedbackControls",
+      "source": "P062FeedbackControls.lean",
+      "line": 164,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "terminal_declarations": [
+    "WildRamseyIndependentFeedbackSpec.degree_sum_erase",
+    "WildRamseyIndependentFeedbackSpec.dense_induced",
+    "WildRamseyIndependentFeedbackSpec.common_disjoint",
+    "WildRamseyIndependentFeedbackSpec.common_step",
+    "WildRamseyIndependentFeedbackSpec.common_power",
+    "WildRamseyIndependentFeedbackSpec.colour_degree_sum",
+    "WildRamseyIndependentFeedbackSpec.dense_colour_common",
+    "WildRamseyIndependentFeedbackSpec.extend_embedding",
+    "WildRamseyIndependentFeedbackSpec.ramsey_step",
+    "WildRamseyIndependentFeedbackSpec.ordinary_recurrence",
+    "WildRamseyIndependentFeedbackSpec.polynomial_comparison",
+    "WildRamseyIndependentFeedbackSpec.polynomial_defect",
+    "WildRamseyIndependentFeedbackSpec.original_pointwise",
+    "WildRamseyIndependentFeedbackSpec.tripartite_structure",
+    "WildRamseyIndependentFeedbackSpec.tripartite_no_apex",
+    "WildRamseyIndependentFeedbackSpec.tripartite_pointwise",
+    "WildRamseyIndependentFeedbackSpec.complete_four_guard"
+  ],
+  "locked_spec_sha256": "6ae63bba23807c7e76d0e65ac9d25617a4c61b5791f0d32f0ecb71a4dfd4f69c",
+  "direct_bridge_sha256": "7ab527559bc4aefacfa0101373249f6fb5161963b1bed33c6b8c38a487b4313e",
+  "direct_prop_binding_count": 17,
+  "negative_control": {
+    "source_sha256": "67ebce6634a710890e4c7d39034e58e1a097fb8297436f68aca88529454e0c4c",
+    "native_log_sha256": "d8e84eecc920cd72332d5ae992759209d354926709178ed1f83d354d9c000a97",
+    "rc": 1,
+    "literal_false": "0 = 1",
+    "no_object": true
+  },
+  "public_ci_replay": "Required separately; not asserted by this native receipt."
+}

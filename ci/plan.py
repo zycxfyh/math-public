@@ -1154,6 +1154,23 @@ def qualify_lineage_policy_transition(statuses, base, inventory, env=None):
     return qualify_exact_policy_transition(statuses,base,inventory,env,LINEAGE_TRANSITION_ANCHOR,LINEAGE_TRANSITION_PLAN_FILES,LINEAGE_TRANSITION)
 
 
+
+# One-shot admission of the independently reviewed exact Q810 root policy.
+Q810_ROOTS_TRANSITION_ANCHOR = 'bc2a51f9bc863dc16d2c2a36739a537b166bf372d6454368759229a3ef6b2f91'
+Q810_ROOTS_TRANSITION_PLAN_FILES = frozenset({"ci/plan.py","ci/test_policy_transition_q810_roots.py"})
+Q810_ROOTS_TRANSITION = {
+    'ci/publication_verified_append.py': ('M',
+        ('100644','4b43a28a1da120b681fe4bb8e16b07fed80cea107c53fec2c5e8604176270278'),
+        ('100644','3ed469d8139e16d5064bb34492a83671eeb65cacf0a20898a3adea6bac52bce6')),
+    'ci/test_publication_verified_append.py': ('M',
+        ('100644','c66c88ea61fdd6f14b3db0ed64d9b905c59fb437299e437e55e7e62dc45ca30a'),
+        ('100644','ecf7c237909f61eb5d2622902bd99b895da92f34e6eaf8189dd2c1111e9fdf05'))}
+
+
+def qualify_q810_roots_policy_transition(statuses, base, inventory, env=None):
+    return qualify_exact_policy_transition(statuses,base,inventory,env,Q810_ROOTS_TRANSITION_ANCHOR,Q810_ROOTS_TRANSITION_PLAN_FILES,Q810_ROOTS_TRANSITION)
+
+
 def plan(groups):
     # One consistent metadata contract for all modes, including ordinary
     # doc-only planning and later base-admitted incremental publications.
@@ -1215,6 +1232,9 @@ def plan(groups):
             chosen = set()
         elif qualify_lineage_policy_transition(statuses, base, inventory):
             print("Exact previously approved append lineage policy transition; no proof input changed")
+            chosen = set()
+        elif qualify_q810_roots_policy_transition(statuses, base, inventory):
+            print("Exact previously approved Q810 native root policy transition; no proof input changed")
             chosen = set()
         elif qualify_generic_policy_transition(statuses, base, inventory):
             print("Exact previously approved generic append policy transition; no proof input changed; prior evidence remains historical")

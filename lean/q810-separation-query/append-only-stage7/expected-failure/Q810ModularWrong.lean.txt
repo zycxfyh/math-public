@@ -1,0 +1,9 @@
+import Q810ModularAudit
+
+open Q810.ModularChallenge
+/-! Actual false instance of the formula after dropping H's quotient guard. -/
+example : Q810.distance (⊥ : SimpleGraph (Fin 2)) (⊤ : SimpleGraph (Fin 2)) =
+    weightedDistance (id : Fin 2 → Fin 2) (⊥ : SimpleGraph (Fin 2))
+      (⊥ : SimpleGraph (Fin 2)) (⊤ : SimpleGraph (Fin 2)) := by
+  rw [guard_distance,guard_weighted_zero]
+  decide

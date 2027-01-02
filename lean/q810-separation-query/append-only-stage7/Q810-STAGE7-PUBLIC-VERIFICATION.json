@@ -1,0 +1,947 @@
+{
+  "native_qualification_only": true,
+  "native_receipt_sha256": "2f7724f4cd12549fc0d00b9aea55795fc0f57c22ca8101085bd5624ad8385b3e",
+  "native_source_zip_sha256": "73a767e6df3d6e4957809f36280e8d2462d90fc79e6f8c39ea18bf63c34bebdf",
+  "new_results": [
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.blockSet",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.neighboringVertices",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.freeVertices",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.weight",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.neighborSum",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [],
+      "declaration": "Q810.ModularChallenge.SameQuotient",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [],
+      "declaration": "Q810.ModularChallenge.NoCrossAdd",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.Threshold",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.weightedDistance",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.childrenGood",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.qualifyingBlock",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.WeightGoal",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.WeightedGoal",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.NoCrossAddLowerGoal",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.CrossAddLowerGoal",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.EnhancedCapGoal",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.GoodGoal",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.AllNontrivialGoal",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.OriginalGoal",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [],
+      "declaration": "Q810.ModularChallenge.SingleUnorderedChange",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.SourceNearest",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.OriginalBridgeGoal",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.WrongGuardGoal",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.p4Quotient",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "declaration": "Q810.ModularChallenge.p4Block",
+      "file": "Q810ModularChallenge.lean",
+      "sorry_count": 0,
+      "source_sha256": "cf294f9bb0d14b5d48087dd9ab9fd4feb195042f8eff2d0f668386354f4dc9f9"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.mem_blockSet",
+      "file": "Q810ModularWeight.lean",
+      "sorry_count": 0,
+      "source_sha256": "7d16d034561ef75e2c94fdfbcdb107548cdf40b00b748785ce4ce4258f0e23eb"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.mem_neighboringVertices",
+      "file": "Q810ModularWeight.lean",
+      "sorry_count": 0,
+      "source_sha256": "7d16d034561ef75e2c94fdfbcdb107548cdf40b00b748785ce4ce4258f0e23eb"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.mem_freeVertices",
+      "file": "Q810ModularWeight.lean",
+      "sorry_count": 0,
+      "source_sha256": "7d16d034561ef75e2c94fdfbcdb107548cdf40b00b748785ce4ce4258f0e23eb"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.free_subset_opposite",
+      "file": "Q810ModularWeight.lean",
+      "sorry_count": 0,
+      "source_sha256": "7d16d034561ef75e2c94fdfbcdb107548cdf40b00b748785ce4ce4258f0e23eb"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.block_neighbor_disjoint",
+      "file": "Q810ModularWeight.lean",
+      "sorry_count": 0,
+      "source_sha256": "7d16d034561ef75e2c94fdfbcdb107548cdf40b00b748785ce4ce4258f0e23eb"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.free_eq_complement",
+      "file": "Q810ModularWeight.lean",
+      "sorry_count": 0,
+      "source_sha256": "7d16d034561ef75e2c94fdfbcdb107548cdf40b00b748785ce4ce4258f0e23eb"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.block_weight_le",
+      "file": "Q810ModularWeight.lean",
+      "sorry_count": 0,
+      "source_sha256": "7d16d034561ef75e2c94fdfbcdb107548cdf40b00b748785ce4ce4258f0e23eb"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.weight_eq_neighborSum",
+      "file": "Q810ModularWeight.lean",
+      "sorry_count": 0,
+      "source_sha256": "7d16d034561ef75e2c94fdfbcdb107548cdf40b00b748785ce4ce4258f0e23eb"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.free_card",
+      "file": "Q810ModularWeight.lean",
+      "sorry_count": 0,
+      "source_sha256": "7d16d034561ef75e2c94fdfbcdb107548cdf40b00b748785ce4ce4258f0e23eb"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.weightGoal",
+      "file": "Q810ModularWeight.lean",
+      "sorry_count": 0,
+      "source_sha256": "7d16d034561ef75e2c94fdfbcdb107548cdf40b00b748785ce4ce4258f0e23eb"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.occupiedLabel",
+      "file": "Q810ModularOccupancy.lean",
+      "sorry_count": 0,
+      "source_sha256": "2bb838e5bcc56aab5a8e918aa5c7b3f1c3f6589aceec521b8085003515a7f160"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.reachable_to_occupied",
+      "file": "Q810ModularOccupancy.lean",
+      "sorry_count": 0,
+      "source_sha256": "2bb838e5bcc56aab5a8e918aa5c7b3f1c3f6589aceec521b8085003515a7f160"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.reachable_from_occupied",
+      "file": "Q810ModularOccupancy.lean",
+      "sorry_count": 0,
+      "source_sha256": "2bb838e5bcc56aab5a8e918aa5c7b3f1c3f6589aceec521b8085003515a7f160"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.cross_query_iff_occupied",
+      "file": "Q810ModularOccupancy.lean",
+      "sorry_count": 0,
+      "source_sha256": "2bb838e5bcc56aab5a8e918aa5c7b3f1c3f6589aceec521b8085003515a7f160"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.connected_of_occupied_neighbor",
+      "file": "Q810ModularOccupancy.lean",
+      "sorry_count": 0,
+      "source_sha256": "2bb838e5bcc56aab5a8e918aa5c7b3f1c3f6589aceec521b8085003515a7f160"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.retained_adj_same",
+      "file": "Q810ModularOccupancy.lean",
+      "sorry_count": 0,
+      "source_sha256": "2bb838e5bcc56aab5a8e918aa5c7b3f1c3f6589aceec521b8085003515a7f160"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.retained_reachable_same",
+      "file": "Q810ModularOccupancy.lean",
+      "sorry_count": 0,
+      "source_sha256": "2bb838e5bcc56aab5a8e918aa5c7b3f1c3f6589aceec521b8085003515a7f160"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.sameQuotient_noCrossAdd",
+      "file": "Q810ModularOccupancy.lean",
+      "sorry_count": 0,
+      "source_sha256": "2bb838e5bcc56aab5a8e918aa5c7b3f1c3f6589aceec521b8085003515a7f160"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.connected_retain_block",
+      "file": "Q810ModularOccupancy.lean",
+      "sorry_count": 0,
+      "source_sha256": "2bb838e5bcc56aab5a8e918aa5c7b3f1c3f6589aceec521b8085003515a7f160"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.pad_free_no_neighbor",
+      "file": "Q810ModularTransport.lean",
+      "sorry_count": 0,
+      "source_sha256": "6719367e197a11af80d853f0c53a4e07cbdf1970054f47e33973dcf13c7d81f0"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.pad_free_connect",
+      "file": "Q810ModularTransport.lean",
+      "sorry_count": 0,
+      "source_sha256": "6719367e197a11af80d853f0c53a4e07cbdf1970054f47e33973dcf13c7d81f0"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.mismatch_same_label",
+      "file": "Q810ModularTransport.lean",
+      "sorry_count": 0,
+      "source_sha256": "6719367e197a11af80d853f0c53a4e07cbdf1970054f47e33973dcf13c7d81f0"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.mismatch_no_neighbor",
+      "file": "Q810ModularTransport.lean",
+      "sorry_count": 0,
+      "source_sha256": "6719367e197a11af80d853f0c53a4e07cbdf1970054f47e33973dcf13c7d81f0"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.pad_free_injOn",
+      "file": "Q810ModularTransport.lean",
+      "sorry_count": 0,
+      "source_sha256": "6719367e197a11af80d853f0c53a4e07cbdf1970054f47e33973dcf13c7d81f0"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.pad_free_mismatch_subset",
+      "file": "Q810ModularTransport.lean",
+      "sorry_count": 0,
+      "source_sha256": "6719367e197a11af80d853f0c53a4e07cbdf1970054f47e33973dcf13c7d81f0"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.pad_free_mismatch_eq",
+      "file": "Q810ModularTransport.lean",
+      "sorry_count": 0,
+      "source_sha256": "6719367e197a11af80d853f0c53a4e07cbdf1970054f47e33973dcf13c7d81f0"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.pad_free_card",
+      "file": "Q810ModularTransport.lean",
+      "sorry_count": 0,
+      "source_sha256": "6719367e197a11af80d853f0c53a4e07cbdf1970054f47e33973dcf13c7d81f0"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.mismatch_fiber_card",
+      "file": "Q810ModularTransport.lean",
+      "sorry_count": 0,
+      "source_sha256": "6719367e197a11af80d853f0c53a4e07cbdf1970054f47e33973dcf13c7d81f0"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.weightedGoal",
+      "file": "Q810ModularTransport.lean",
+      "sorry_count": 0,
+      "source_sha256": "6719367e197a11af80d853f0c53a4e07cbdf1970054f47e33973dcf13c7d81f0"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.noCrossAddLowerGoal",
+      "file": "Q810ModularTransport.lean",
+      "sorry_count": 0,
+      "source_sha256": "6719367e197a11af80d853f0c53a4e07cbdf1970054f47e33973dcf13c7d81f0"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.cross_add_bound_ordered",
+      "file": "Q810ModularBarrier.lean",
+      "sorry_count": 0,
+      "source_sha256": "62f9869a908236044a90a12d18c9e130d577e3d94f159c5056443f8dd05fc744"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.cross_add_bound_side",
+      "file": "Q810ModularBarrier.lean",
+      "sorry_count": 0,
+      "source_sha256": "62f9869a908236044a90a12d18c9e130d577e3d94f159c5056443f8dd05fc744"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.crossAddLowerGoal",
+      "file": "Q810ModularBarrier.lean",
+      "sorry_count": 0,
+      "source_sha256": "62f9869a908236044a90a12d18c9e130d577e3d94f159c5056443f8dd05fc744"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.toggle_sameQuotient",
+      "file": "Q810ModularClosure.lean",
+      "sorry_count": 0,
+      "source_sha256": "c24964fbb7cac5f21c0666d953b335c4c708621c40b29da588574f62a024deac"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.toggle_other_block",
+      "file": "Q810ModularClosure.lean",
+      "sorry_count": 0,
+      "source_sha256": "c24964fbb7cac5f21c0666d953b335c4c708621c40b29da588574f62a024deac"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.toggle_weighted_distance",
+      "file": "Q810ModularClosure.lean",
+      "sorry_count": 0,
+      "source_sha256": "c24964fbb7cac5f21c0666d953b335c4c708621c40b29da588574f62a024deac"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.enhancedCapGoal",
+      "file": "Q810ModularClosure.lean",
+      "sorry_count": 0,
+      "source_sha256": "c24964fbb7cac5f21c0666d953b335c4c708621c40b29da588574f62a024deac"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.child_cap_of_nontrivial",
+      "file": "Q810ModularClosure.lean",
+      "sorry_count": 0,
+      "source_sha256": "c24964fbb7cac5f21c0666d953b335c4c708621c40b29da588574f62a024deac"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.noCrossAdd_equal_children_le",
+      "file": "Q810ModularClosure.lean",
+      "sorry_count": 0,
+      "source_sha256": "c24964fbb7cac5f21c0666d953b335c4c708621c40b29da588574f62a024deac"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.noCrossAdd_dominates",
+      "file": "Q810ModularClosure.lean",
+      "sorry_count": 0,
+      "source_sha256": "c24964fbb7cac5f21c0666d953b335c4c708621c40b29da588574f62a024deac"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.goodGoal",
+      "file": "Q810ModularClosure.lean",
+      "sorry_count": 0,
+      "source_sha256": "c24964fbb7cac5f21c0666d953b335c4c708621c40b29da588574f62a024deac"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.allNontrivialGoal",
+      "file": "Q810ModularClosure.lean",
+      "sorry_count": 0,
+      "source_sha256": "c24964fbb7cac5f21c0666d953b335c4c708621c40b29da588574f62a024deac"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.originalGoal",
+      "file": "Q810ModularOriginal.lean",
+      "sorry_count": 0,
+      "source_sha256": "12ac78274afd6cdea4bc2c8d6200c1e742b2495ddf1a73287afb31114642920d"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.singleChange_eq_toggle",
+      "file": "Q810ModularOriginal.lean",
+      "sorry_count": 0,
+      "source_sha256": "12ac78274afd6cdea4bc2c8d6200c1e742b2495ddf1a73287afb31114642920d"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.originalBridgeGoal",
+      "file": "Q810ModularOriginal.lean",
+      "sorry_count": 0,
+      "source_sha256": "12ac78274afd6cdea4bc2c8d6200c1e742b2495ddf1a73287afb31114642920d"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.modular_source_nearest",
+      "file": "Q810ModularOriginal.lean",
+      "sorry_count": 0,
+      "source_sha256": "12ac78274afd6cdea4bc2c8d6200c1e742b2495ddf1a73287afb31114642920d"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.good_bot_card_two",
+      "file": "Q810ModularAudit.lean",
+      "sorry_count": 0,
+      "source_sha256": "2db3aa7a7e2cfbeacfd999eed2c94146778c35e9fa21da754619d63ce1fb40d2"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.p4Graph",
+      "file": "Q810ModularAudit.lean",
+      "sorry_count": 0,
+      "source_sha256": "2db3aa7a7e2cfbeacfd999eed2c94146778c35e9fa21da754619d63ce1fb40d2"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.p4_surjective",
+      "file": "Q810ModularAudit.lean",
+      "sorry_count": 0,
+      "source_sha256": "2db3aa7a7e2cfbeacfd999eed2c94146778c35e9fa21da754619d63ce1fb40d2"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.p4_block_card",
+      "file": "Q810ModularAudit.lean",
+      "sorry_count": 0,
+      "source_sha256": "2db3aa7a7e2cfbeacfd999eed2c94146778c35e9fa21da754619d63ce1fb40d2"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.p4_sameQuotient",
+      "file": "Q810ModularAudit.lean",
+      "sorry_count": 0,
+      "source_sha256": "2db3aa7a7e2cfbeacfd999eed2c94146778c35e9fa21da754619d63ce1fb40d2"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.p4_child_bot",
+      "file": "Q810ModularAudit.lean",
+      "sorry_count": 0,
+      "source_sha256": "2db3aa7a7e2cfbeacfd999eed2c94146778c35e9fa21da754619d63ce1fb40d2"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.p4_childrenGood",
+      "file": "Q810ModularAudit.lean",
+      "sorry_count": 0,
+      "source_sha256": "2db3aa7a7e2cfbeacfd999eed2c94146778c35e9fa21da754619d63ce1fb40d2"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.p4_good",
+      "file": "Q810ModularAudit.lean",
+      "sorry_count": 0,
+      "source_sha256": "2db3aa7a7e2cfbeacfd999eed2c94146778c35e9fa21da754619d63ce1fb40d2"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.p4_closest",
+      "file": "Q810ModularAudit.lean",
+      "sorry_count": 0,
+      "source_sha256": "2db3aa7a7e2cfbeacfd999eed2c94146778c35e9fa21da754619d63ce1fb40d2"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.p4_sourceNearest",
+      "file": "Q810ModularAudit.lean",
+      "sorry_count": 0,
+      "source_sha256": "2db3aa7a7e2cfbeacfd999eed2c94146778c35e9fa21da754619d63ce1fb40d2"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.p4_induced_path",
+      "file": "Q810ModularAudit.lean",
+      "sorry_count": 0,
+      "source_sha256": "2db3aa7a7e2cfbeacfd999eed2c94146778c35e9fa21da754619d63ce1fb40d2"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.guard_edge_top",
+      "file": "Q810ModularAudit.lean",
+      "sorry_count": 0,
+      "source_sha256": "2db3aa7a7e2cfbeacfd999eed2c94146778c35e9fa21da754619d63ce1fb40d2"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.guard_distance",
+      "file": "Q810ModularAudit.lean",
+      "sorry_count": 0,
+      "source_sha256": "2db3aa7a7e2cfbeacfd999eed2c94146778c35e9fa21da754619d63ce1fb40d2"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.guard_weighted_zero",
+      "file": "Q810ModularAudit.lean",
+      "sorry_count": 0,
+      "source_sha256": "2db3aa7a7e2cfbeacfd999eed2c94146778c35e9fa21da754619d63ce1fb40d2"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.guard_sameQuotient",
+      "file": "Q810ModularAudit.lean",
+      "sorry_count": 0,
+      "source_sha256": "2db3aa7a7e2cfbeacfd999eed2c94146778c35e9fa21da754619d63ce1fb40d2"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declaration": "Q810.ModularChallenge.guard_false",
+      "file": "Q810ModularAudit.lean",
+      "sorry_count": 0,
+      "source_sha256": "2db3aa7a7e2cfbeacfd999eed2c94146778c35e9fa21da754619d63ce1fb40d2"
+    }
+  ]
+}

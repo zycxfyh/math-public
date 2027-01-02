@@ -1,0 +1,27 @@
+# Exact inherited prerequisites, not new proof or compiled again:
+Q810Query
+Q810Endpoint
+Q810Restriction
+Q810JoinInternal
+Q810CrossBase
+Q810CrossReach
+Q810CrossClassify
+Q810ChoiceCount
+Q810ChoiceQuery
+Q810SideCount
+Q810CrossCount
+Q810UnionReach
+Q810UnionTransport
+Q810Toggle
+Q810Dominance
+Q810Caps
+Q810Recursive
+# New positive modules:
+Q810ModularChallenge
+Q810ModularWeight
+Q810ModularOccupancy
+Q810ModularTransport
+Q810ModularBarrier
+Q810ModularClosure
+Q810ModularOriginal
+Q810ModularAudit

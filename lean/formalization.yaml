@@ -287,6 +287,15 @@ sources:
   location: "Section 1 literal P-free definition; Section 4 Open Problem 4.1; independently verified general semantic theorem with paper bridge to ordinary forms without integers."
   relationship: other
   note: "Uses the literal P-free definition. The connection to the original game library is a mathematical argument."
+- title: "On sums of P-free forms under misère play"
+  authors:
+  - Alfie Davies
+  - Sarah Miller
+  - Rebecca Milley
+  id: https://arxiv.org/abs/2506.05257v1
+  location: "Section 5: the only strict P-free dicot is zero; the P-free subgroup of a universe is trivial iff 1 is absent. The present independent generic Lean formalization uses explicit ordinary-form predicates and comparison reduction."
+  relationship: background
+  author_endorsement: not-contacted
   author_endorsement: not-contacted
 - title: "The maximum oriented diameter of bridgeless cubic graphs"
   authors:
@@ -501,7 +510,7 @@ sources:
 - title: Petersen is not recognizable by ordinary adjacency spectrum — original question
   id: https://iar.center/p/Math.OpenConj.BarrancaRS.Petersen/agent.txt
   location: Explicit simple 11-vertex integer-cospectral host pair, induced canonical Petersen in A but none in B. Complete
-    concrete IAR Petersen case; no general Barranca characterization, minimum, priority or IAR submission.
+    concrete IAR Petersen case; no general Barranca characterization, minimum or IAR submission.
   relationship: adapts
   author_endorsement: not-contacted
 - title: Fixed Rosin QDM seventh-column obstruction — original question
@@ -535,14 +544,14 @@ sources:
   id: https://problems.talksofrecord.com/problem/characterization-of-geodetic-graphs/
   location: 'Native geodetic graphs: two separated multi-attached exterior regions impossible; preconnected single-vertex
     complements imply preconnected clique complements, connected if nonempty. Classical related separator implication, not
-    general Ore characterization, named 2-connectivity equivalence or priority claim.'
+    general Ore characterization, named 2-connectivity equivalence.'
   relationship: adapts
   author_endorsement: not-contacted
 - title: Arbitrary-colour monochromatic reachability versus rainbow cycles — original question
   id: https://www.openproblemgarden.org/op/monochromatic_reachability_vs_rainbow_triangles
   location: Explicit six-vertex four-colour tournament with no rainbow directed cycle of any length and no monochromatic source;
     extends to every order n at least six. Refutes the second arbitrary-colour question, not the three-colour Sands–Sauer–Woodrow
-    conjecture; no priority, minimality or upstream acceptance.
+    conjecture; no minimality or upstream acceptance.
   relationship: adapts
   author_endorsement: not-contacted
 - title: Conditional integer certificates and width-two compression for tree-drawing questions — original question
@@ -557,15 +566,14 @@ sources:
   id: https://openproblemgarden.org/op/inequality_of_complex_numbers
   location: Best constant 1/2 for every positive finite length uniformly on the complex unit disk, least constant also individually
     for every n at least two; n=1 all real constants, n=2 exact identity, n at least three equality only for constant tuples.
-    Original existence already solved; prior local quadratic observation credited. No first-discovery claim or unproved cosine
+    Original existence already solved; prior local quadratic observation credited. No unproved cosine
     characterization.
   relationship: adapts
   author_endorsement: not-contacted
 - title: Exact reset threshold in a 13-state circular one-point idempotent subfamily — original question
   id: https://iar.center/p/Community.Formal.ErnConjectureFor13
   location: For ZMod13 with a(q)=q+1 and b changing only 0 to d, nonzero d has shortest reset word length 12+11(13-d.val);
-    d=0 is nonsynchronizing. Specific family only; general binary 13-state conjecture remains open and no IAR submission or
-    priority.
+    d=0 is nonsynchronizing. Specific family only; general binary 13-state conjecture remains open and no IAR submission.
   relationship: adapts
   author_endorsement: not-contacted
 - title: Matrix-free conditional one-edge extension obstruction — original question
@@ -579,7 +587,7 @@ sources:
   id: https://mathoverflow.net/questions/508648/maximal-sets-of-strings-with-no-prefix-suffix-overlap
   location: For every finite alphabet size q, length-two avoiding families with sizes a,b exist exactly when an integer x
     satisfies the stated finite inequalities, including the full-word overlap. Exact finite length-two profile only; general
-    original solved by Zakharov, no first-discovery or general-length claim.
+    original solved by Zakharov, no general-length claim.
   relationship: adapts
   author_endorsement: not-contacted
 - title: Finite supported repetition and kite itinerary bounds — original question
@@ -592,7 +600,7 @@ sources:
   id: https://raw.githubusercontent.com/google-deepmind/formal-conjectures/b6fe7d859c0423d83266ac31f855021101e0bb55/FormalConjectures/Other/AdamConjecture.lean
   location: Under the stated out-/in-neighbourhood inclusion conditions, reversing the given arc in a finite tournament does
     not increase cyclic triangles, and strictly decreases them when the specified triangle exists. Local transfer only, no
-    existence of such an arc or full Adam tournament conjecture. Prior directed-graph counterexamples credited; no priority.
+    existence of such an arc or full Adam tournament conjecture. Prior directed-graph counterexamples credited.
   relationship: adapts
   author_endorsement: not-contacted
 - title: Complete multipartite connectivity, path removal and edge toughness — original source 1
@@ -601,7 +609,7 @@ sources:
     for the stated induced-path removal property (k≥2); for a dominating edge, deletion preserves t-toughness exactly under
     the stated separator condition, specialized to the precise complete multipartite threshold. Lovász threshold only complete
     multipartite graphs, not arbitrary graphs. MO210811/Kriesell general conjecture not solved; original t-toughness remains
-    prerequisite. No priority or independent first-discovery claim.'
+    prerequisite. '
   relationship: adapts
   author_endorsement: not-contacted
 - title: Complete multipartite connectivity, path removal and edge toughness — original source 2
@@ -610,7 +618,7 @@ sources:
     for the stated induced-path removal property (k≥2); for a dominating edge, deletion preserves t-toughness exactly under
     the stated separator condition, specialized to the precise complete multipartite threshold. Lovász threshold only complete
     multipartite graphs, not arbitrary graphs. MO210811/Kriesell general conjecture not solved; original t-toughness remains
-    prerequisite. No priority or independent first-discovery claim.'
+    prerequisite. '
   relationship: adapts
   author_endorsement: not-contacted
 - title: Erdős 396 prime-power carry and factorial-window demands — original source 1
@@ -639,7 +647,7 @@ sources:
   id: https://openrsi.foundation/openrsi-physics/commons/p/PC-001540/
   location: For arbitrary finite symmetric relation and all proper Bool×Bool color maps, exact 4 times same-colour count minus
     total equals 3 times the difference of connected equal/connected opposite counts. One-edge signed versus unsigned witness.
-    Actual finite count even when sample empty, not infinite-volume, torus, exponent, score or priority. Normalization only
+    Actual finite count even when sample empty, not infinite-volume, torus, exponent or score. Normalization only
     when sample nonempty.
   relationship: adapts
   author_endorsement: not-contacted
@@ -725,25 +733,25 @@ sources:
   - Alessandro Neri
   - Ferdinando Zullo
   id: https://arxiv.org/abs/2408.00630v3
-  location: "Prior sufficiently large field constructions and specific sufficient cases; no priority claim."
+  location: "Prior sufficiently large field constructions and specific sufficient cases."
   relationship: background
   author_endorsement: not-contacted
 - {"title":"Common vertex among k longest paths in connected graphs (OPL-000181)","id":"https://problems.talksofrecord.com/problem/common-vertex-among-k-longest-paths/","location":"Question for k in {3,4,5,6}; this concrete graph refutes k=6 only.","relationship":"adapts","author_endorsement":"not-contacted"}
-- {"title":"Six longest paths with empty intersection","authors":["Ivan Agarsky"],"id":"https://arxiv.org/abs/2612.39454v1","location":"Credit Agarsky v1 Section2, Theorem4 uniform edge subdivision and Appendix B earlier192/25 and length inequalities; Jung v1.0.1 uniform shortening on fixed original weights. Formal symbolic equal extension from separately derived 192-vertex weights, V=192+3t, E=200+3t, maximum path length138+2t, sharp μ6. No novelty, minimum order or k3–5.","relationship":"adapts","author_endorsement":"not-contacted"}
+- {"title":"Six longest paths with empty intersection","authors":["Ivan Agarsky"],"id":"https://arxiv.org/abs/2612.39454v1","location":"Credit Agarsky v1 Section2, Theorem4 uniform edge subdivision and Appendix B earlier192/25 and length inequalities; Jung v1.0.1 uniform shortening on fixed original weights. Formal symbolic equal extension from separately derived 192-vertex weights, V=192+3t, E=200+3t, maximum path length138+2t, sharp μ6. No minimum order or k3–5 claim.","relationship":"adapts","author_endorsement":"not-contacted"}
 - {"title":"A Smaller Graph with μ = 6 on Agarsky's Core","authors":["Henry Chan Jung"],"id":"https://www.transoperability.com/research/1290/","location":"25 December 2026, v1.0.1, DOI 10.5281/zenodo.25628243; public abstract reports 282/279-vertex μ=6 examples from uniform arm-shortening with the fixed original 342-vertex Agarsky core weights.","relationship":"background","author_endorsement":"not-contacted"}
 - {"title":"Written on the Wall II, Graph Conjecture 40","id":"https://raw.githubusercontent.com/google-deepmind/formal-conjectures/86db5cb427001427c05557c9bfb2d099974337a5/FormalConjectures/WrittenOnTheWallII/GraphConjecture40.lean","location":"Original graph inequality and literal quantities p, b and f, restricted here to the verified subclasses and defect-one condition.","relationship":"adapts","author_endorsement":"not-contacted"}
 - {"title":"Formal Conjectures: path cover definitions","id":"https://raw.githubusercontent.com/google-deepmind/formal-conjectures/86db5cb427001427c05557c9bfb2d099974337a5/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/PathCover.lean","location":"Original path-cover semantics; literal derived definition, upstream Apache-2.0 notice retained.","relationship":"adapts","author_endorsement":"not-contacted"}
 - {"title":"Formal Conjectures: induced subgraph definitions","id":"https://raw.githubusercontent.com/google-deepmind/formal-conjectures/86db5cb427001427c05557c9bfb2d099974337a5/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Induced.lean","location":"Original induced subgraph semantics; upstream Apache-2.0 notice retained.","relationship":"adapts","author_endorsement":"not-contacted"}
 - {"title":"Mathlib: graph acyclicity","id":"https://raw.githubusercontent.com/leanprover-community/mathlib4/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/SimpleGraph/Acyclic.lean","authors":["Kyle Miller"],"location":"Exact prior literal acyclicity predicate and graph semantics under pinned Mathlib, Apache-2.0.","relationship":"adapts","author_endorsement":"not-contacted"}
-- {"title":"Prior WOW40 formalization and special cases","authors":["Ying Chen"],"id":"https://raw.githubusercontent.com/yingchen066/lhd-extremal-graphs-lean/c5d87a43eda6/LHDExtremalGraphs/WOW40.lean","location":"Prior tree, unicyclic and bipartite cases and endpoint/forest bounds discussed in the prior source. Citation only; no external proof code copied or priority claimed.","relationship":"background","author_endorsement":"not-contacted"}
-- {"title":"PALOMAR-2026-12-04-000016","id":"https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016","location":"Prior related public research record, not an endorsement or priority claim.","relationship":"background","author_endorsement":"not-contacted"}
+- {"title":"Prior WOW40 formalization and special cases","authors":["Ying Chen"],"id":"https://raw.githubusercontent.com/yingchen066/lhd-extremal-graphs-lean/c5d87a43eda6/LHDExtremalGraphs/WOW40.lean","location":"Prior tree, unicyclic and bipartite cases and endpoint/forest bounds discussed in the prior source. Citation only; no external proof code was copied.","relationship":"background","author_endorsement":"not-contacted"}
+- {"title":"PALOMAR-2026-12-04-000016","id":"https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016","location":"Prior related public research record, not an endorsement.","relationship":"background","author_endorsement":"not-contacted"}
 - {"title":"Gallai family status of P5-free graphs (OPL-000179)","id":"https://problems.talksofrecord.com/problem/gallai-family-status-of-p5-free-graphs/","location":"Original connected P5-free Gallai problem; this work proves guarded local sufficient conditions and a transversal bound, not general P5-free.","relationship":"background","author_endorsement":"not-contacted"}
 - {"title":"Cerioli–Lima (Discrete Applied Mathematics, DOI 10.1016/j.dam.2019.03.022)","id":"https://doi.org/10.1016/j.dam.2019.03.022","location":"Cerioli–Lima, opposite-shore universal-vertex case; related prior work.","relationship":"background","author_endorsement":"not-contacted"}
 - {"title":"Non-empty intersection of longest paths in P5-free and claw-free graphs","authors":["Paloma T. Lima","Amir Nikabadi"],"id":"https://arxiv.org/abs/2409.07366","location":"Known (P5,H)-free Gallai results for triangle, paw, diamond; constructive classification.","relationship":"background","author_endorsement":"not-contacted"}
 - {"title":"Hitting all longest paths in H-free graphs and H-graphs","id":"https://arxiv.org/abs/2510.17312v2","location":"Prior longest-path hitting work by de Lima, Nikabadi and Rzążewski.","relationship":"background","author_endorsement":"not-contacted"}
 - {"title":"Asymptotic growth of 1324-avoiding permutations (OPL-000295)","id":"https://problems.talksofrecord.com/problem/asymptotic-growth-of-1324-avoiding-permutations/","location":"Original growth problem; here a guarded fixed-inversion high-strip cardinal inequality.","relationship":"background","author_endorsement":"not-contacted"}
 - {"title":"Enumerating 1324-avoiders with few inversions","authors":["Svante Linusson","Emil Verkama"],"id":"https://arxiv.org/abs/2408.15075v2","location":"Prior exact low-inversion enumeration and partial inversion monotonicity.","relationship":"background","author_endorsement":"not-contacted"}
-- {"title":"Residual structure and growing inversion-monotonicity regions for 1324-avoiding permutations","authors":["Lingsen Meng"],"id":"https://arxiv.org/abs/2609.06717v2","location":"Prior low-frontier and growing-region inversion monotonicity; no priority or novelty claim.","relationship":"background","author_endorsement":"not-contacted"}
+- {"title":"Residual structure and growing inversion-monotonicity regions for 1324-avoiding permutations","authors":["Lingsen Meng"],"id":"https://arxiv.org/abs/2609.06717v2","location":"Prior low-frontier and growing-region inversion monotonicity.","relationship":"background","author_endorsement":"not-contacted"}
 - {"title":"Systems of higher homotopies and Koszul homomorphisms","authors":["Dorian Kalir","Kory Pollicove","Ryan Watson"],"id":"https://arxiv.org/html/2612.39843v1#S5.SS3.Thmtheorem9","location":"Definitions 5.1.1–3 and Question 5.3.9. Concrete rational Taylor quotient with explicit Koszul derived-fibre witness and exclusion of the weaker global strict-presentation necessary conditions. No generic higher-A-infinity formalization.","relationship":"adapts","author_endorsement":"not-contacted"}
 - {"title":"Koszul homomorphisms and universal resolutions in local algebra","authors":["Benjamin Briggs","James C. Cameron","Janina C. Letz","Josh Pollitz"],"id":"https://doi.org/10.1017/fms.2025.21","location":"Proposition 3.22, Theorem 7.1 and Definition 7.3. Dominant monomial quotients, Taylor products and presentation conditions.","relationship":"background","author_endorsement":"not-contacted"}
 - title: On Chernikov-by-nilpotent groups
@@ -757,12 +765,12 @@ sources:
   author_endorsement: not-contacted
 - title: Sands–Sauer–Woodrow three-colour monochromatic reachability — exact original-statement specification
   id: https://raw.githubusercontent.com/google-deepmind/formal-conjectures/b6fe7d859c0423d83266ac31f855021101e0bb55/FormalConjectures/Other/SandsSauerWoodrow.lean
-  location: First question only. Strict asymmetric cycles of length three and four impossible; length five requires five distinct diagonal colours, attained by a five-colour witness; length six impossible with at most three colours in arbitrary ambient tournaments. Full original statement for nonempty finite order at most six; two exact seven-vertex colour words only. Not general conjecture, not DeVos second question, no priority.
+  location: First question only. Strict asymmetric cycles of length three and four impossible; length five requires five distinct diagonal colours, attained by a five-colour witness; length six impossible with at most three colours in arbitrary ambient tournaments. Full original statement for nonempty finite order at most six; two exact seven-vertex colour words only. Not general conjecture, not DeVos second question.
   relationship: adapts
   author_endorsement: not-contacted
 - title: Tournaments with kernels by monochromatic paths
   id: https://www.matem.unam.mx/~eugenia/papers/NucTrayMono.pdf
-  location: Theorem 2 proof gives prior asymmetric-closure three-cycle exclusion. Prior reasoning credited; no priority claim.
+  location: Theorem 2 proof gives prior asymmetric-closure three-cycle exclusion. Prior reasoning credited.
   relationship: background
   author_endorsement: not-contacted
 - title: Learning Bayesian and Markov Networks with an Unreliable Oracle
@@ -785,7 +793,7 @@ sources:
   author_endorsement: not-contacted
 - title: A focused research portfolio for the Bayesian knowledge system (5 October 2026 research packet)
   id: https://github.com/10m-u/open-problems-catalog/blob/8967f4f70776856b3dfc0b2494ed73167b15ee0c/solutions/packet-2026-10-05/bks_research_results.md
-  location: Sections 4.1–4.3 report a sufficient endpoint criterion, a complete-multipartite proof overlapping the recursive family, and exhaustive computations for orders 2–7. Immutable file blob 1a0761879fb0a28c0ccb7068ebe9dcfe7d129aa9. Not independently peer-reviewed, proof-assistant verified or reproduced here; no priority claim.
+  location: Sections 4.1–4.3 report a sufficient endpoint criterion, a complete-multipartite proof overlapping the recursive family, and exhaustive computations for orders 2–7. Immutable file blob 1a0761879fb0a28c0ccb7068ebe9dcfe7d129aa9. Not independently peer-reviewed, proof-assistant verified or reproduced here.
   relationship: background
   author_endorsement: not-contacted
 related_formalizations:

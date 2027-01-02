@@ -5,7 +5,7 @@
 This is a **supplemental computation** for the four-cube experiment. The
 Lean theorem classifies the targets requiring four hyperplanes. The
 minimum counts and multiplicities below come from two separate finite
-calculations. They have no claim of Lean verification or priority.
+calculations. They have no claim of Lean verification.
 
 [Play The Seventh Light](lights/PLAY.md) · [Try the other 17 puzzles](https://zycxfyh.github.io/math-public/lights.html#levels) · [Why the final pair is unique](lights/README.md)
 

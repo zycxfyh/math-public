@@ -107,7 +107,7 @@ Open a project below or pass its exact directory name to the [Lean proof replay 
 
 ### [Heisenberg rational group finite, finitely generated, Chernikov and minimax-center ultraproduct obstructions](../lean/p022-heisenberg-finite-ultraproduct/README.md)
 
-Specific progress on Q6.1: H(Q) is not elementarily equivalent to ultraproducts of finite groups, finitely generated groups, arbitrary mixtures of finitely generated and periodic-radicable-finite-quotient factors (including Chernikov groups), or factors with an explicit minimax-center presentation. Every Chernikov group and soluble minimax group supplies the respective native structural data by the cited external structure results (for minimax, subgroup inheritance and original §2.4); no Lean equivalence with a general named class is asserted. The finite scalar-operation, class-two and witness sentences transfer by Łoś in the minimax proof. These results exclude the polycyclic, Chernikov and soluble minimax branches for H(Q), not all H(K), arbitrary mixtures of all three presentations, a classification of all soluble groups, a full Q6.1 solution or priority. The earlier sources and evidence are unchanged. Prior structural definitions, Malcev and Alvir et al. are credited.
+Specific progress on Q6.1: H(Q) is not elementarily equivalent to ultraproducts of finite groups, finitely generated groups, arbitrary mixtures of finitely generated and periodic-radicable-finite-quotient factors (including Chernikov groups), or factors with an explicit minimax-center presentation. Every Chernikov group and soluble minimax group supplies the respective native structural data by the cited external structure results (for minimax, subgroup inheritance and original §2.4); no Lean equivalence with a general named class is asserted. The finite scalar-operation, class-two and witness sentences transfer by Łoś in the minimax proof. These results exclude the polycyclic, Chernikov and soluble minimax branches for H(Q), not all H(K), arbitrary mixtures of all three presentations, a classification of all soluble groups, a full Q6.1 solution. The earlier sources and evidence are unchanged. Prior structural definitions, Malcev and Alvir et al. are credited.
 
 [`P022.not_ultraproduct_minimax_center`](../lean/p022-heisenberg-finite-generation/P022MinimaxSentence.lean#L127)
 
@@ -149,7 +149,7 @@ Every Schur-free six-coloring of 1 through 546 differs from the fixed known Eser
 
 ### [Petersen is not recognizable by ordinary adjacency spectrum](../lean/iar-petersen-rs/README.md)
 
-Explicit simple 11-vertex integer-cospectral host pair, induced canonical Petersen in A but none in B. Complete concrete IAR Petersen case; no general Barranca characterization, minimum, priority or IAR submission.
+Explicit simple 11-vertex integer-cospectral host pair, induced canonical Petersen in A but none in B. Complete concrete IAR Petersen case; no general Barranca characterization, minimum or IAR submission.
 
 [`IARPetersen.petersen_not_RS`](../lean/iar-petersen-rs/IARPetersenTerminal.lean#L12)
 
@@ -161,19 +161,19 @@ The published fixed 23×6 quasi-difference matrix over Z/21 admits no seventh co
 
 ### [Geodetic graph clique separator implications](../lean/opl362-geodetic-clique-separator/README.md)
 
-Native geodetic graphs: two separated multi-attached exterior regions impossible; preconnected single-vertex complements imply preconnected clique complements, connected if nonempty. Classical related separator implication, not general Ore characterization, named 2-connectivity equivalence or priority claim.
+Native geodetic graphs: two separated multi-attached exterior regions impossible; preconnected single-vertex complements imply preconnected clique complements, connected if nonempty. Classical related separator implication, not a general Ore characterization or a 2-connectivity equivalence.
 
 [`GeodeticClique.no_clique_separator_of_delete_vertex_preconnected`](../lean/opl362-geodetic-clique-separator/OPL362NoCliqueSeparator.lean#L97)
 
 ### [Arbitrary-colour monochromatic reachability versus rainbow cycles](../lean/fc-devos-rainbow-cycle-counterexample/README.md)
 
-Explicit six-vertex four-colour tournament with no rainbow directed cycle of any length and no monochromatic source; extends to every order n at least six. Refutes the second arbitrary-colour question, not the three-colour Sands–Sauer–Woodrow conjecture; no priority, minimality or upstream acceptance.
+Explicit six-vertex four-colour tournament with no rainbow directed cycle of any length and no monochromatic source; extends to every order n at least six. Refutes the second arbitrary-colour question, not the three-colour Sands–Sauer–Woodrow conjecture; no minimality or upstream acceptance.
 
 [`FCDeVos.refute_original_question`](../lean/fc-devos-rainbow-cycle-counterexample/FCDeVosOriginal.lean#L23)
 
 ### [Sands–Sauer–Woodrow small strict cycles and seven-vertex words](../lean/fc-ssw-strict-small-cycles/README.md)
 
-No strict asymmetric reachability three- or four-cycle with any colours; a strict five-cycle requires five distinct forward step-two diagonal colours, attained by a five-colour witness; no strict six-cycle with at most three colours in arbitrary ambient tournaments. Every nonempty finite tournament on at most six vertices with three colours and no rainbow directed triangle has a monochromatic source. For the complete seven-vertex tournament only the exact labelled cycle words 0000011 and 0000121 are refuted. The normalization interface remains conditional; no concrete coverage, full seven-cycle exclusion or general SSW conjecture. The prior asymmetric-closure three-cycle observation is credited; historical ABI migration is not new mathematics, no priority claim. This is the first question, distinct from DeVos's second arbitrary-colour question.
+No strict asymmetric reachability three- or four-cycle with any colours; a strict five-cycle requires five distinct forward step-two diagonal colours, attained by a five-colour witness; no strict six-cycle with at most three colours in arbitrary ambient tournaments. Every nonempty finite tournament on at most six vertices with three colours and no rainbow directed triangle has a monochromatic source. For the complete seven-vertex tournament only the exact labelled cycle words 0000011 and 0000121 are refuted. The normalization interface remains conditional; no concrete coverage, full seven-cycle exclusion or general SSW conjecture. The prior asymmetric-closure three-cycle observation is credited; historical ABI migration is not new mathematics. This is the first question, distinct from DeVos's second arbitrary-colour question.
 
 [`FCSSWSeven.small_tournament_source`](../lean/fc-ssw-strict-small-cycles/FCSSWSevenSource.lean#L164)
 
@@ -191,19 +191,19 @@ An arbitrary Fin50 reference satisfying explicit arms, satellite-pair and bridge
 
 ### [Local tournament arc reversal and directed simple cycles](../lean/fc-adam-tournament-local-reversal/README.md)
 
-Under the stated out-/in-neighbourhood inclusion conditions, reversing the given arc in a finite tournament does not increase the total number of directed simple cycles over all lengths, and strictly decreases that total when the specified directed triangle exists. Local transfer only, no existence of such an arc or full Adam tournament conjecture. Prior directed-graph counterexamples credited; no priority.
+Under the stated out-/in-neighbourhood inclusion conditions, reversing the given arc in a finite tournament does not increase the total number of directed simple cycles over all lengths, and strictly decreases that total when the specified directed triangle exists. Local transfer only, no existence of such an arc or full Adam tournament conjecture. Prior directed-graph counterexamples credited.
 
 [`FCAdamLocal.local_cycle_nonincrease`](../lean/fc-adam-tournament-local-reversal/FCAdamLocalCount.lean#L65)
 
 ### [Complete multipartite connectivity, path removal and edge toughness](../lean/fc-multipartite-path-removal-toughness/README.md)
 
-Two original questions share one dependency development: complete multipartite graphs have exact k+3 threshold for the stated induced-path removal property (k≥2); for a dominating edge, deletion preserves t-toughness exactly under the stated separator condition, specialized to the precise complete multipartite threshold. Lovász threshold only complete multipartite graphs, not arbitrary graphs. MO210811/Kriesell general conjecture not solved; original t-toughness remains prerequisite. No priority or independent first-discovery claim.
+Two original questions share one dependency development: complete multipartite graphs have exact k+3 threshold for the stated induced-path removal property (k≥2); for a dominating edge, deletion preserves t-toughness exactly under the stated separator condition, specialized to the precise complete multipartite threshold. Lovász threshold only complete multipartite graphs, not arbitrary graphs. MO210811/Kriesell general conjecture not solved; original t-toughness remains prerequisite.
 
 [`FCLovaszMultipartite.multipartite_threshold_isLeast`](../lean/fc-multipartite-path-removal-toughness/FCLovaszMultipartiteSharp.lean#L115)
 
 ### [Capped Sullivan feedback bound for finite digraphs](../lean/fc-sullivan-mixed-cycle-local/README.md)
 
-For m >= 6, OriginalFree finite digraphs with at most m-1 non-neighbours per vertex satisfy the original Sullivan directed-deletion feedback inequality, with the exact gamma count and coefficient. Earlier local, strongly connected and middle-cut scopes are retained. Conditional capped subclass only, not unrestricted Sullivan or priority.
+For m >= 6, OriginalFree finite digraphs with at most m-1 non-neighbours per vertex satisfy the original Sullivan directed-deletion feedback inequality, with the exact gamma count and coefficient. Earlier local, strongly connected and middle-cut scopes are retained. Conditional capped subclass only, not unrestricted Sullivan.
 
 [`FCSullivanGraph.original_sullivan_capped_variant`](../lean/fc-sullivan-mixed-cycle-local/FCSullivanGraphFeedback.lean#L63)
 
@@ -239,25 +239,25 @@ Native degree-11 and degree-13 quotient fields, rank minimum and actual 2×8 mat
 
 ### [Six longest paths with empty intersection in a parametric graph family](../lean/opl181-longest-path-intersection/README.md)
 
-For each nonnegative integer t, a connected native SimpleGraph with 192+3t vertices and 200+3t edges has longest paths of length 138+2t, and minimum empty-intersection obstruction size six. Kernel verification of an independently reweighted Agarsky construction, extending its three pendant tips. Prior k=6 refutation, earlier 192-vertex case, prior infinite subdivision family and related fixed-core arm variation credited. No minimality/priority, exact total count or k=3,4,5 claim.
+For each nonnegative integer t, a connected native SimpleGraph with 192+3t vertices and 200+3t edges has longest paths of length 138+2t, and minimum empty-intersection obstruction size six. Kernel verification of an independently reweighted Agarsky construction, extending its three pendant tips. Prior k=6 refutation, earlier 192-vertex case, prior infinite subdivision family and related fixed-core arm variation credited. No minimality, exact total count or k=3,4,5 claim.
 
 [`OPL181.pendant_native_counterexample`](../lean/opl181-longest-path-intersection/OPL181PendantTerminal.lean#L85)
 
 ### [WOWII40 path-cover and induced-forest bounds in restricted graph classes](../lean/fc-wow40-path-cover-forest/README.md)
 
-The literal p+b+1≤2f and ceiling inequality hold for finite connected nontrivial conventional cacti and even-hole-free graphs, and more generally whenever b≤f+1, including graphs whose one-vertex deletion is even-hole-free. The connected endpoint strengthening gives f≥p+2 when p≥2. Exact original quantities and restricted graph hypotheses only; no unrestricted WOWII40, priority or first-discovery claim. Prior source and Apache-2.0 notices retained.
+The literal p+b+1≤2f and ceiling inequality hold for finite connected nontrivial conventional cacti and even-hole-free graphs, and more generally whenever b≤f+1, including graphs whose one-vertex deletion is even-hole-free. The connected endpoint strengthening gives f≥p+2 when p≥2. Exact original quantities and restricted graph hypotheses only; no unrestricted WOWII40. Prior source and Apache-2.0 notices retained.
 
 [`FCWOW40ApexEvenHole.apex_even_hole_free_original_ceiling`](../lean/fc-wow40-path-cover-forest/FCWOW40ApexEvenHole.lean#L78)
 
 ### [Local Gallai conditions and longest-path transversals](../lean/opl179-gallai-local-transversal/README.md)
 
-For a finite graph, a deletion set retaining a nonisolated vertex and hitting every edge between its non-neighbors yields a transversal of all native longest paths of size at most the deletion-set cardinality plus one. Guarded sufficient conditions and deletion bound; no solution of the general connected P5-free Gallai question, optimality, or historical priority.
+For a finite graph, a deletion set retaining a nonisolated vertex and hitting every edge between its non-neighbors yields a transversal of all native longest paths of size at most the deletion-set cardinality plus one. Guarded sufficient conditions and deletion bound; no solution of the general connected P5-free Gallai question or claim of optimality.
 
 [`OPL179.antiNeighborhood_cover_transversal`](../lean/opl179-gallai-local-transversal/OPL179Deletion.lean#L74)
 
 ### [Fixed-inversion monotonicity in a guarded high-inversion strip](../lean/opl295-high-inversion-strip-count/README.md)
 
-For k ≤ tri n, 2 ≤ m, m−1 ≤ n ≤ tri m and m*(tri n−k+1) ≤ n+1, the finite number of length-n 1324-avoiding permutations with k inversions is at most the corresponding number for n+1. Exact guarded high-inversion strip only; no unrestricted monotonicity, asymptotic growth-rate bound or priority claim.
+For k ≤ tri n, 2 ≤ m, m−1 ≤ n ≤ tri m and m*(tri n−k+1) ≤ n+1, the finite number of length-n 1324-avoiding permutations with k inversions is at most the corresponding number for n+1. Exact guarded high-inversion strip only; no unrestricted monotonicity or asymptotic growth-rate bound.
 
 [`OPL295.fixed_inversion_strip_card_le`](../lean/opl295-high-inversion-strip-count/OPL295StripCard.lean#L42)
 
@@ -323,13 +323,13 @@ Auxiliary finite adaptive linear-read affine-fibre ambiguity proof and fixed-sit
 
 ### [Exact reset threshold in a 13-state circular one-point idempotent subfamily](../lean/iar-cerny13-simple-idempotent/README.md)
 
-For ZMod13 with a(q)=q+1 and b changing only 0 to d, nonzero d has shortest reset word length 12+11(13-d.val); d=0 is nonsynchronizing. Specific family only; general binary 13-state conjecture remains open and no IAR submission or priority.
+For ZMod13 with a(q)=q+1 and b changing only 0 to d, nonzero d has shortest reset word length 12+11(13-d.val); d=0 is nonsynchronizing. Specific family only; general binary 13-state conjecture remains open and no IAR submission.
 
 [`IARCerny13Simple.exact_reset_threshold`](../lean/iar-cerny13-simple-idempotent/IARCerny13SimpleTerminal.lean#L24)
 
 ### [Exact finite suffix–prefix avoiding profile at word length two](../lean/fc-suffix-prefix-length2-exact/README.md)
 
-For every finite alphabet size q, length-two avoiding families with sizes a,b exist exactly when an integer x satisfies the stated finite inequalities, including the full-word overlap. Exact finite length-two profile only; general original solved by Zakharov, no first-discovery or general-length claim.
+For every finite alphabet size q, length-two avoiding families with sizes a,b exist exactly when an integer x satisfies the stated finite inequalities, including the full-word overlap. Exact finite length-two profile only; general original solved by Zakharov, no general-length claim.
 
 [`FCSuffixPrefixTwo.exact_pair_profile`](../lean/fc-suffix-prefix-length2-exact/FCSuffixPrefixTwoAttainment.lean#L105)
 
@@ -341,7 +341,7 @@ Supplied saturated and near-saturated finite winding lifts; exact row defect, pa
 
 ### [Finite signed Kempe connectivity cardinal identity](../lean/pc1540-finite-signed-kempe-cardinality/README.md)
 
-For arbitrary finite symmetric relation and all proper Bool×Bool color maps, exact 4 times same-colour count minus total equals 3 times the difference of connected equal/connected opposite counts. One-edge signed versus unsigned witness. Actual finite count even when sample empty, not infinite-volume, torus, exponent, score or priority. Normalization only when sample nonempty.
+For arbitrary finite symmetric relation and all proper Bool×Bool color maps, exact 4 times same-colour count minus total equals 3 times the difference of connected equal/connected opposite counts. One-edge signed versus unsigned witness. Actual finite count even when sample empty, not infinite-volume, torus, exponent or score. Normalization only when sample nonempty.
 
 [`PC1540.finite_count_identity`](../lean/pc1540-finite-signed-kempe-cardinality/PC1540Correlation.lean#L217)
 

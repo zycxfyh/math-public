@@ -160,7 +160,7 @@ uncompiled interface to an original library.
 Zihan Xi maintains this collection. ChatGPT contributed to mathematical
 research, proof development, checking and manuscript preparation.
 Recorded Lean acceptance is specific to the stated hypotheses and pins.
-Independent human review, mathematical priority and a fresh public replay
+Independent human review and a fresh public replay
 are separate questions.
 
 ## Citation and rights

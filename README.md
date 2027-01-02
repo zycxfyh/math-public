@@ -19,6 +19,8 @@ The current catalogue contains **67 research families, 24 distinct research manu
 
 Zihan Xi initiated and directed the research program, established its formal-verification methodology, prioritized research problems, coordinated agent-based investigations, and managed dissemination. ChatGPT agents contributed to literature research, mathematical exploration, proof construction, Lean formalization, computational verification, and manuscript preparation.
 
+If readers know of related prior work or equivalent results that we may have overlooked, we welcome correspondence.
+
 ## Verification
 
 Original sources and prior results are credited by family. Lean acceptance applies to specific statements, hypotheses and pins, not to every original problem or an unrecorded fresh replay or independent human review. See the [replay guide](ci/README.md).

@@ -3,8 +3,7 @@ message: 'Please cite this artifact version and the exact manuscript/proof commi
   while crediting original problem authors. Zihan Xi is the creator and maintainer
   of this research collection. ChatGPT contributed to mathematical research, formal
   proof development, verification and manuscript preparation; this is an explicit
-  AI acknowledgment, not a claim of natural-person authorship, independent human review
-  or mathematical priority. The complete collection has no blanket open redistribution
+  AI acknowledgment, not a claim of natural-person authorship or independent human review. The complete collection has no blanket open redistribution
   license. The aggregate rights designation Other (Not Open) does not impose restrictions
   on or replace existing upstream MIT, Apache-2.0 and other applicable individual
   license terms; no additional blanket license is granted. The publicly accessible
@@ -30,8 +29,8 @@ abstract: 'An incremental collection of scoped mathematical results, source and 
   is not independent human review or fresh public checkout replay. Zihan Xi is the
   creator and maintainer of this research collection. ChatGPT contributed to mathematical
   research, formal proof development, verification and manuscript preparation; this
-  is an explicit AI acknowledgment, not a claim of natural-person authorship, independent
-  human review or mathematical priority. The complete collection has no blanket open
+  is an explicit AI acknowledgment, not a claim of natural-person authorship or independent
+  human review. The complete collection has no blanket open
   redistribution license. The aggregate rights designation Other (Not Open) does not
   impose restrictions on or replace existing upstream MIT, Apache-2.0 and other applicable
   individual license terms; no additional blanket license is granted. The publicly

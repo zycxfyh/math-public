@@ -718,8 +718,8 @@ python -B -m atlas check</code></pre>
 <h3>03 · {t("Mathematical review", "数学审阅")}</h3>
 <p>{
             t(
-                "ChatGPT contributed to research, formal proofs, checking and manuscript preparation. Human review, priority, fidelity to a paper, and any uncompiled interface are separate questions. Read the research notes for attribution and scope.",
-                "ChatGPT 参与了研究、形式化证明、检查与论文准备。人工审阅、优先权、与论文的对应性及未编译接口仍需单独确认。署名与结论范围见各项研究说明。",
+                "ChatGPT contributed to research, formal proofs, checking and manuscript preparation. Human review, fidelity to a paper, and any uncompiled interface are separate questions. Read the research notes for attribution and scope.",
+                "ChatGPT 参与了研究、形式化证明、检查与论文准备。人工审阅、与论文的对应性及未编译接口仍需单独确认。署名与结论范围见各项研究说明。",
             )
         }</p>
 <p>{

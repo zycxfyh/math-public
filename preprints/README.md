@@ -38,7 +38,7 @@ Manuscript · 05C69 · [All versions](p076-connected-isolation/) · [Lean source
 
 ### [Five- and six-symbol Ulam anticodes](p073-ulam-n5/README.md)
 
-Independent finite Lean certification at diameter two outside both lifted-ball types: maxima 18 on five symbols and 24 on six, each with four extremal symbol-relabeling orbits. Jung's earlier computation (DOI 10.5281/zenodo.25737799) reports outside-cylinder 18 at n=5 and the (n−1)²+1 bound for n≥6; Sun, Zhao and Ge give a prior 18-member witness. Our result excludes both lifted-ball types. No general n,d, unrestricted 20/30, or priority claim.
+Independent finite Lean certification at diameter two outside both lifted-ball types: maxima 18 on five symbols and 24 on six, each with four extremal symbol-relabeling orbits. Jung's earlier computation (DOI 10.5281/zenodo.25737799) reports outside-cylinder 18 at n=5 and the (n−1)²+1 bound for n≥6; Sun, Zhao and Ge give a prior 18-member witness. Our result excludes both lifted-ball types. This does not resolve general n,d or the unrestricted 20/30 cases.
 
 Manuscript · 05D05 · [All versions](p073-ulam-n5/) · [Lean source](../lean/p073-ulam-n5/n6/UlamSixValidity.lean)
 
@@ -56,7 +56,7 @@ Manuscript · 05C12 · [All versions](p059-abelian-cayley/) · [Lean source](../
 
 ### [Connected six-edge partitions of inflated bipartite cubic skeletons](p070-connected-six/README.md)
 
-For the specified two-terminal inflation of an arbitrary finite simple cubic skeleton, connected six-edge partitionability is equivalent to bipartiteness, for any endpoint ordering. Both directions are formally checked. A separate refinement gives general counterexamples with 153s edges for every s ≥ 537. The prior necessity on the original 2-edge-connected class is Lemma 6.2. The inflation has two-edge cuts; the iff is not the general three-edge-connected conjecture. The separate threshold 537 is sufficient, not optimality or the first refutation.
+For the specified two-terminal inflation of an arbitrary finite simple cubic skeleton, connected six-edge partitionability is equivalent to bipartiteness, for any endpoint ordering. Both directions are formally checked. A separate refinement gives general counterexamples with 153s edges for every s ≥ 537. The prior necessity on the original 2-edge-connected class is Lemma 6.2. The inflation has two-edge cuts; the iff is not the general three-edge-connected conjecture. The separate threshold 537 is sufficient, not an established optimum.
 
 Manuscripts · 05C70 · [All versions](p070-connected-six/) · [Lean source](../lean/p070-inflation-iff-438/ConnectedSixRawExtraction.lean)
 
@@ -68,7 +68,7 @@ Manuscript · 05C35 · [All versions](p065-bipartite-profile/) · [Lean source](
 
 ### [One-edge nearest neighbor in recursive separation-query graphs](q810-separation-query/README.md)
 
-For finite labelled graphs admitting a supplied recursive split certificate with subsingleton leaves and nonempty complete-join or no-cross-union shores, and at least two labels, a nearest distinct graph among all distinct comparison graphs is attained by one unordered edge toggle. Actual native separation-query metric, restriction, internal join, cross-deletion geometry/count and union metric transport. Scoped positive result for Harviainen–Parviainen–Sharma Conjecture 1. Prior chain Theorem 2, classical decomposition, and the 5 October 2026 endpoint criterion, complete-multipartite overlap and reported n=2–7 checks credited (not independently reproduced). No all-minimizer characterization, general cograph/P4-free equivalence, full Conjecture 1, Bayesian DAG Conjecture 2 or exact numerical nearest-distance recurrence; no first-priority claim.
+For finite labelled graphs admitting a supplied recursive split certificate with subsingleton leaves and nonempty complete-join or no-cross-union shores, and at least two labels, a nearest distinct graph among all distinct comparison graphs is attained by one unordered edge toggle. Actual native separation-query metric, restriction, internal join, cross-deletion geometry/count and union metric transport. Scoped positive result for Harviainen–Parviainen–Sharma Conjecture 1. Prior chain Theorem 2, classical decomposition, and the 5 October 2026 endpoint criterion, complete-multipartite overlap and reported n=2–7 checks credited (not independently reproduced). No all-minimizer characterization, general cograph/P4-free equivalence, full Conjecture 1, Bayesian DAG Conjecture 2 or exact numerical nearest-distance recurrence.
 
 Manuscript · 05C75 · [All versions](q810-separation-query/) · [Lean source](../lean/q810-separation-query/Q810Recursive.lean)
 
@@ -76,7 +76,7 @@ Manuscript · 05C75 · [All versions](q810-separation-query/) · [Lean source](.
 
 ### [Non-cancelling intersections height boundary](nci-height-boundary/README.md)
 
-The dated 28 December 2026 version gives left-linear existence at height at most three. Wilhelm v3 (31 December 2026, Theorem 36) proves the stronger exact Möbius-occurrence statement; the height-four counterexample was previously known. Height counts strict edges. The positive proof is an earlier dated independent concurrent formalization without the exact-occurrence strengthening. Height four independently formalizes a known refutation; no exclusive priority claim.
+The dated 28 December 2026 version gives left-linear existence at height at most three. Wilhelm v3 (31 December 2026, Theorem 36) proves the stronger exact Möbius-occurrence statement; the height-four counterexample was previously known. Height counts strict edges. The positive proof is an earlier dated independent concurrent formalization without the exact-occurrence strengthening. Height four independently formalizes a known refutation.
 
 Manuscript · 06A07 · [All versions](nci-height-boundary/) · [Lean source](../lean/nci-height3/Height3RawSubfamilies.lean)
 
@@ -122,7 +122,7 @@ Manuscript · 13C05 · [All versions](p029-imm-split3/) · [Lean source](../lean
 
 ### [A rational Taylor counterexample to strict Koszul presentations](p032-taylor-obstruction/README.md)
 
-The rational localization quotient by (x²,y²,xyz) has an explicit Koszul derived-fibre witness. Its top Taylor differential rules out even the global necessary strict-presentation data. One explicit counterexample to KPW Question 5.3.9. The terminal excludes a broader global class by restriction of actual differential, binary identities and source unary closure; no generic higher-A∞ library or priority claim.
+The rational localization quotient by (x²,y²,xyz) has an explicit Koszul derived-fibre witness. Its top Taylor differential rules out even the global necessary strict-presentation data. One explicit counterexample to KPW Question 5.3.9. The terminal excludes a broader global class by restriction of actual differential, binary identities and source unary closure; no generic higher-A∞ library.
 
 Manuscript · 13D02 · [All versions](p032-taylor-obstruction/) · [Lean source](../lean/p032-taylor-obstruction/P032OriginalSourceCounterexample.lean)
 
@@ -144,7 +144,7 @@ Manuscripts · 17D92 · [All versions](p036-rank5-squarezero/) · [Lean source](
 
 ### [Sharp complex product–mean inequality and equality cases](opg-complex-product-sharp-half/README.md)
 
-Best constant 1/2 for every positive finite length uniformly on the complex unit disk, least constant also individually for every n at least two; n=1 all real constants, n=2 exact identity, n at least three equality only for constant tuples. Original existence already solved; prior local quadratic observation credited. No first-discovery claim or unproved cosine characterization.
+Best constant 1/2 for every positive finite length uniformly on the complex unit disk, least constant also individually for every n at least two; n=1 all real constants, n=2 exact identity, n at least three equality only for constant tuples. Original existence already solved; prior local quadratic observation credited. No unproved cosine characterization.
 
 Technical note · 26D15 · [All versions](opg-complex-product-sharp-half/) · [Lean source](../lean/opg-complex-product-sharp-half/OPGComplexProductOriginal.lean)
 
@@ -182,6 +182,6 @@ Manuscript · 91A46 · [All versions](hughes-normal65-onset/) · [Lean source](.
 
 ### [Literal P-free comparison without integers](p077-pfree-without-integers/README.md)
 
-Under the literal hereditary hypotheses the only eligible tester is zero, so comparison reduces to the two outcome predicates. Lean checks the generic ordinary-form theorem. The manuscript’s application to the original library has no compiled API bridge.
+Under the literal hereditary hypotheses the only eligible tester is zero, so comparison reduces to the two outcome predicates. Davies–Miller–Milley (2025), arXiv:2506.05257v1 §5, already identify zero as the only strict P-free dicot and the trivial P-free subgroup criterion when 1 is absent. Lean independently formalizes the explicit generic ordinary-form predicates and comparison reduction. The manuscript’s application to the original library has no compiled API bridge.
 
 Manuscript · 91A46 · [All versions](p077-pfree-without-integers/) · [Lean source](../lean/p077-pfree-without-integers/PFreeSemantic.lean)

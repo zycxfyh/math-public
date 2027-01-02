@@ -50,8 +50,7 @@ trees with a residual argument. It does not enumerate an explicit
 marking. Hence the positive height-three theorem cannot be extended
 to all height-four intersection lattices. The counterexample is
 a different independently machine-checked proof development of a
-mathematical refutation already known from Wilhelm (2026); it is not
-a first discovery of the refutation.
+mathematical refutation already known from Wilhelm (2026).
 
 ## Prior research
 

@@ -59,8 +59,7 @@ give a median r=0 upper bound of 2m−1 and an information-based
 heuristic. Ordinary deterministic selection has its own prior
 comparison-bound literature. The finite exact announced-count
 table and proofs of both upper and lower bounds are the scope
-here; they do not settle the asymptotic conjecture or assert
-priority.
+here; they do not settle the asymptotic conjecture.
 
 ## Formal proof
 
@@ -100,7 +99,7 @@ not determine the worst feasible announcement (r=0 or 1), solve
 general deterministic selection or Conjecture 7.3, or imply an
 asymptotic saving. Qin and Sun's prior discussion of two-pair
 examples and pair comparisons, Proposition 7.4 and the original
-question are credited. No priority claim is made.
+question are credited.
 
 - [Exact actual feasible-path theorem](../../lean/p020-matchcount/MatchRankTwoLower.lean)
 - [Matched-pair promise and moves](../../lean/p020-matchcount/MatchRankTwoPromise.lean)

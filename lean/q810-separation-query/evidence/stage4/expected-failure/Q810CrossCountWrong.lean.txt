@@ -1,0 +1,15 @@
+import Q810CrossCountAudit
+
+namespace Q810
+
+-- The external-sentinel hypothesis cannot be removed.
+example : (choiceSet ({0} : Finset (Fin 3)) 0).card = 3 := by
+  rw [choice_inside_control]
+  decide
+
+-- The exact P3 distance counts all changed queries, not only the deleted edge endpoints.
+example : distance star3 (star3 \ SimpleGraph.edge 0 2) = 2 := by
+  rw [star3_cross_distance_three]
+  decide
+
+end Q810

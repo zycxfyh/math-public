@@ -1,0 +1,19 @@
+import Q810UnionAudit
+
+namespace Q810
+
+-- Outside retention doubles the one internal two-point discrepancy.
+example : distance Edge01 Bot3 = 1 := by
+  rw [union3_distance_two]
+  decide
+
+-- If a cross edge is added, the two unchanged shore distances do not determine the total.
+example : distance Bot3 Edge02 =
+    distance (Bot3.induce (part3 : Set (Fin 3))) (Edge02.induce (part3 : Set (Fin 3))) *
+        2 ^ (opposite part3).card +
+      distance (Bot3.induce (opposite part3 : Set (Fin 3))) (Edge02.induce (opposite part3 : Set (Fin 3))) *
+        2 ^ part3.card := by
+  rw [cross_added_formula_zero,iff_false_intro (Nat.ne_of_gt cross_added_pos)]
+  decide
+
+end Q810

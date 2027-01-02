@@ -1,0 +1,431 @@
+[
+  {
+    "name": "Q810.mem_choiceSet",
+    "defining_module": "Q810ChoiceCount",
+    "source": "Q810ChoiceCount.lean",
+    "line": 12,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.markPoint_injOn",
+    "defining_module": "Q810ChoiceCount",
+    "source": "Q810ChoiceCount.lean",
+    "line": 27,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.choiceSet_union",
+    "defining_module": "Q810ChoiceCount",
+    "source": "Q810ChoiceCount.lean",
+    "line": 42,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.sentinel_marked_disjoint",
+    "defining_module": "Q810ChoiceCount",
+    "source": "Q810ChoiceCount.lean",
+    "line": 86,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.sentinel_card",
+    "defining_module": "Q810ChoiceCount",
+    "source": "Q810ChoiceCount.lean",
+    "line": 95,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.marked_card",
+    "defining_module": "Q810ChoiceCount",
+    "source": "Q810ChoiceCount.lean",
+    "line": 103,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.choiceSet_card",
+    "defining_module": "Q810ChoiceCount",
+    "source": "Q810ChoiceCount.lean",
+    "line": 118,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.choiceSet_singleton_inside",
+    "defining_module": "Q810ChoiceCount",
+    "source": "Q810ChoiceCount.lean",
+    "line": 124,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.queryWithOther_data",
+    "defining_module": "Q810ChoiceQuery",
+    "source": "Q810ChoiceQuery.lean",
+    "line": 13,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.otherEnd_spec",
+    "defining_module": "Q810ChoiceQuery",
+    "source": "Q810ChoiceQuery.lean",
+    "line": 23,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.query_eq_of_pair",
+    "defining_module": "Q810ChoiceQuery",
+    "source": "Q810ChoiceQuery.lean",
+    "line": 37,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.queryWithOther_other",
+    "defining_module": "Q810ChoiceQuery",
+    "source": "Q810ChoiceQuery.lean",
+    "line": 51,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.chosen_other_ne",
+    "defining_module": "Q810ChoiceQuery",
+    "source": "Q810ChoiceQuery.lean",
+    "line": 58,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.chosenQuery_kept",
+    "defining_module": "Q810ChoiceQuery",
+    "source": "Q810ChoiceQuery.lean",
+    "line": 72,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.chosenQuery_pair",
+    "defining_module": "Q810ChoiceQuery",
+    "source": "Q810ChoiceQuery.lean",
+    "line": 78,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.chosenQuery_other",
+    "defining_module": "Q810ChoiceQuery",
+    "source": "Q810ChoiceQuery.lean",
+    "line": 85,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.chosenQuery_injective",
+    "defining_module": "Q810ChoiceQuery",
+    "source": "Q810ChoiceQuery.lean",
+    "line": 90,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.mem_nonneighborRest",
+    "defining_module": "Q810SideCount",
+    "source": "Q810SideCount.lean",
+    "line": 12,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.nonneighbor_not_self",
+    "defining_module": "Q810SideCount",
+    "source": "Q810SideCount.lean",
+    "line": 17,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.nonneighbor_not_outside",
+    "defining_module": "Q810SideCount",
+    "source": "Q810SideCount.lean",
+    "line": 21,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.mem_sideClass",
+    "defining_module": "Q810SideCount",
+    "source": "Q810SideCount.lean",
+    "line": 30,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.sideLift_mem",
+    "defining_module": "Q810SideCount",
+    "source": "Q810SideCount.lean",
+    "line": 39,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.sideLift_surj",
+    "defining_module": "Q810SideCount",
+    "source": "Q810SideCount.lean",
+    "line": 64,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.sideClass_image",
+    "defining_module": "Q810SideCount",
+    "source": "Q810SideCount.lean",
+    "line": 91,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.sideClass_card",
+    "defining_module": "Q810SideCount",
+    "source": "Q810SideCount.lean",
+    "line": 104,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.pivotQuery_data",
+    "defining_module": "Q810CrossCount",
+    "source": "Q810CrossCount.lean",
+    "line": 10,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.side_of_pair",
+    "defining_module": "Q810CrossCount",
+    "source": "Q810CrossCount.lean",
+    "line": 16,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.sideClass_inter",
+    "defining_module": "Q810CrossCount",
+    "source": "Q810CrossCount.lean",
+    "line": 29,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.cross_mismatches_union",
+    "defining_module": "Q810CrossCount",
+    "source": "Q810CrossCount.lean",
+    "line": 74,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.cross_delete_distance",
+    "defining_module": "Q810CrossCount",
+    "source": "Q810CrossCount.lean",
+    "line": 83,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.top_nonneighbor_empty",
+    "defining_module": "Q810CrossCount",
+    "source": "Q810CrossCount.lean",
+    "line": 96,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.top_cross_delete_one",
+    "defining_module": "Q810CrossCount",
+    "source": "Q810CrossCount.lean",
+    "line": 103,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.choice_empty_control",
+    "defining_module": "Q810CrossCountAudit",
+    "source": "Q810CrossCountAudit.lean",
+    "line": 7,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.choice_two_control",
+    "defining_module": "Q810CrossCountAudit",
+    "source": "Q810CrossCountAudit.lean",
+    "line": 11,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.choice_inside_control",
+    "defining_module": "Q810CrossCountAudit",
+    "source": "Q810CrossCountAudit.lean",
+    "line": 15,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.star3_left_rest",
+    "defining_module": "Q810CrossCountAudit",
+    "source": "Q810CrossCountAudit.lean",
+    "line": 19,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.star3_right_rest",
+    "defining_module": "Q810CrossCountAudit",
+    "source": "Q810CrossCountAudit.lean",
+    "line": 30,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.star3_cross_distance_three",
+    "defining_module": "Q810CrossCountAudit",
+    "source": "Q810CrossCountAudit.lean",
+    "line": 50,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.top4_cross_distance_one",
+    "defining_module": "Q810CrossCountAudit",
+    "source": "Q810CrossCountAudit.lean",
+    "line": 55,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+]

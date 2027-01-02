@@ -1,0 +1,702 @@
+{
+  "status": "SCOPED_NATIVE_WINDOWS_PASS",
+  "scope": "Q810 cross-deletion geometry exact mismatch iff two isolation classes on native retained induced graph. Not cardinal/powerset count, join recurrence, union or full conjecture.",
+  "geometry": "With both deleted endpoints retained, every vertex reaches a pivot. If pivots reach each other no mismatch. Otherwise cross bypass forbids any extras on both shores. One-shore extras all adjacent to opposite pivot and cannot neighbor isolated endpoint. Distinct ordered query pair must include isolated endpoint. Conversely no adjacency of that endpoint in retained induced graph, so any distinct reachable vertex contradicts nonempty neighborSet. Both predicates overlap exactly at T={u,v}, not exclusive disjunction; overlap count belongs Stage4.",
+  "terminal": "Q810.cross_delete_mismatch_iff",
+  "pin": "4.38.0-rc2 f0762daa887268d43a6198ba4c4eed7f8e3ad59b / b7808c32e98265187e4a9da8ff7380cebbf94efc",
+  "admission": {
+    "pin": "4.38.0-rc2 f0762daa887268d43a6198ba4c4eed7f8e3ad59b / b7808c32e98265187e4a9da8ff7380cebbf94efc",
+    "lean_version": "Lean (version 4.38.0-rc2, x86_64-w64-windows-gnu, commit f0762daa887268d43a6198ba4c4eed7f8e3ad59b, Release)",
+    "old4": [
+      {
+        "module": "Q810Query",
+        "actualPriorSourceSha256": "72442c0f365e1b2f67ea5efb4a0f7e27ded6860471efe93199710cab8342eeaf",
+        "priorObjects": [
+          {
+            "name": "Q810Query.ilean",
+            "bytes": 15578,
+            "sha256": "dfa8d0c6fa4d90bd523c3391e92b12e113868789a730db55f7bd2a91fe2635e8"
+          },
+          {
+            "name": "Q810Query.olean",
+            "bytes": 179184,
+            "sha256": "c0b63686e0c6b5109d1b7b608d28ed4567908cf77f36201545e969e2378fd189"
+          }
+        ],
+        "acceptedExit": 0,
+        "priorLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "imports": [
+          "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+          "Mathlib.Data.Fintype.Powerset",
+          "Mathlib.Data.Fintype.Prod"
+        ]
+      },
+      {
+        "module": "Q810Restriction",
+        "actualPriorSourceSha256": "eb68bb6e98db27f7249e81bfdf9e04021e8a3731f1e1bfccee53079f1dfde290",
+        "priorObjects": [
+          {
+            "name": "Q810Restriction.ilean",
+            "bytes": 14484,
+            "sha256": "478ecb9f0e403b87705c54c874f2e561a2a40fa4fe4ae7ddb3c083770948fe07"
+          },
+          {
+            "name": "Q810Restriction.olean",
+            "bytes": 182112,
+            "sha256": "13c1b1aba7a7cc4bb8b34b3bd04dc9b985d607127ec0384fa988de21d65516f7"
+          }
+        ],
+        "acceptedExit": 0,
+        "priorLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "imports": [
+          "Q810Query"
+        ]
+      },
+      {
+        "module": "Q810JoinInternal",
+        "actualPriorSourceSha256": "b43a1aa3fe6dd76b2ba6c708498c0728ff1995326d4049756129d43f84f71360",
+        "priorObjects": [
+          {
+            "name": "Q810JoinInternal.ilean",
+            "bytes": 7524,
+            "sha256": "9504acff79bc1837e2774bb40fb97c9ca0b1fba1d7a888598571d9dce706ebd3"
+          },
+          {
+            "name": "Q810JoinInternal.olean",
+            "bytes": 66800,
+            "sha256": "a8106c780df65e50c32d8bc8a8d3993737646baf20c987b326031e04e8a73015"
+          }
+        ],
+        "acceptedExit": 0,
+        "priorLogSha256": "8c83130ac9831333b33727f5bee23ac85eaa72989f02225f21a5f4bd505d5277",
+        "imports": [
+          "Q810Restriction"
+        ]
+      },
+      {
+        "module": "Q810JoinAudit",
+        "actualPriorSourceSha256": "83ade53e95300a2fed31f7ed8bb135f123de0823493803303b0b95022bdb95ab",
+        "priorObjects": [
+          {
+            "name": "Q810JoinAudit.ilean",
+            "bytes": 8468,
+            "sha256": "5238baa2ac020a321a9abb47676c52afdc91023305ab172f02a067d61e6a619a"
+          },
+          {
+            "name": "Q810JoinAudit.olean",
+            "bytes": 122912,
+            "sha256": "71b5b9fad9e3392f82f74dd41443fd98c4db0f376f3c867b9c36dfb6330ae939"
+          }
+        ],
+        "acceptedExit": 0,
+        "priorLogSha256": "74c22b23ca27c817276a34c16342f2bd5f62f3f1fe36d5c09e819fad2e31cce6",
+        "imports": [
+          "Q810JoinInternal"
+        ]
+      }
+    ],
+    "new_mathlib_roots": 0,
+    "cached_root_parts": {
+      "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected": [
+        {
+          "name": "Connected.lean",
+          "bytes": 46881,
+          "sha256": "b4224d937d7ee62b65c81c4d572afa565660b12f53f1ca34c47c437c2bfe2821"
+        },
+        {
+          "name": "Connected.olean",
+          "bytes": 363648,
+          "sha256": "df8d6fbc8746ba989688ac799d4bdb9e89969f46197337b7cbb657888cecdb20"
+        },
+        {
+          "name": "Connected.olean.private",
+          "bytes": 1325896,
+          "sha256": "eb24df7c9ffd93c19f952d4ec194b06a61bff15a38d050cdf5e7b3dd25cb6ed0"
+        },
+        {
+          "name": "Connected.olean.server",
+          "bytes": 65768,
+          "sha256": "21684bfb7e6908a7a8e51c7becf8c3078937f607c5cd72a5d88a0f58ee462c3b"
+        },
+        {
+          "name": "Connected.ir",
+          "bytes": 29600,
+          "sha256": "5373052aef23f8a52dd7c26d1ad7e67a8df19056f37c8b190bea4a2a85d362af"
+        },
+        {
+          "name": "Connected.ir.sig",
+          "bytes": 248,
+          "sha256": "9348d94909ff8b58c5e83113b50545fa3c13863955a06fda54312e212d123d26"
+        },
+        {
+          "name": "Connected.ilean",
+          "bytes": 152561,
+          "sha256": "8f300e903405570a0db3a67c87d4515938a09bdefb3713ba9a72754d5995bb5a"
+        }
+      ],
+      "Mathlib.Data.Fintype.Powerset": [
+        {
+          "name": "Powerset.lean",
+          "bytes": 2114,
+          "sha256": "45416d59d8c120514919f5072584cf28f51afa71b1ccdb8f1aef5bd64cf54587"
+        },
+        {
+          "name": "Powerset.olean",
+          "bytes": 34976,
+          "sha256": "f50b13170578e2f5ae2d82b16d704c00636b2bdafc5e4210740f02f8713f4ab9"
+        },
+        {
+          "name": "Powerset.olean.private",
+          "bytes": 40312,
+          "sha256": "a7c686446128e6e1a591f427da567f1478a46d0413c699f323141bd34dae5b32"
+        },
+        {
+          "name": "Powerset.olean.server",
+          "bytes": 4128,
+          "sha256": "3c023c330486fde434d74b892b2395a35bdef00e27c516720160caad56c7805e"
+        },
+        {
+          "name": "Powerset.ir",
+          "bytes": 4664,
+          "sha256": "47a507c5e6dde522bf899932fb296056272d6c5ff9016c525ac8bcd747f0f527"
+        },
+        {
+          "name": "Powerset.ir.sig",
+          "bytes": 248,
+          "sha256": "df11e9995da95888e671051f6ef153edf8db01b8b40d4c50f018dfae7ad59d05"
+        },
+        {
+          "name": "Powerset.ilean",
+          "bytes": 6974,
+          "sha256": "a23d804974c142ae1941a2ce0e61d32401e95aee97c08159181762397d73600d"
+        }
+      ],
+      "Mathlib.Data.Fintype.Prod": [
+        {
+          "name": "Prod.lean",
+          "bytes": 3625,
+          "sha256": "2c91b32e3073d946d060f8e4b1497fc716a6e6f49002b42cecdca1cba550775d"
+        },
+        {
+          "name": "Prod.olean",
+          "bytes": 47432,
+          "sha256": "66c90f3e48072ad208f3cc17e5c513232522e22d0b14eb0bde0919612d84876c"
+        },
+        {
+          "name": "Prod.olean.private",
+          "bytes": 70472,
+          "sha256": "fb5cc5efde717134821ff2e56c03fdf077a4669139639ca610518dfe37181b78"
+        },
+        {
+          "name": "Prod.olean.server",
+          "bytes": 6504,
+          "sha256": "3d779219c3cd61a7df407b7208fe8158fe37240dfb690dbdf41036acdc47ce92"
+        },
+        {
+          "name": "Prod.ir",
+          "bytes": 3240,
+          "sha256": "2256dc7d4e9630bee3e9148fbf9b92dc24d9ddd23276e4b9d9bfd08427e465f7"
+        },
+        {
+          "name": "Prod.ir.sig",
+          "bytes": 248,
+          "sha256": "5267b4086ff96db296773c05ed6f147eb426d3498fee1e7f2f681710ac8d0111"
+        },
+        {
+          "name": "Prod.ilean",
+          "bytes": 8836,
+          "sha256": "c849dc5d729eb5a3b1bc854ab483d534e0f9742a18ee86070f735f70c59ae285"
+        }
+      ]
+    },
+    "package_pins": {
+      "LeanSearchClient": "a80446b3b976e4057d01185d727bfe095cdd2ee5",
+      "Qq": "8fd9207ab2d145907fc9e34d772fe56a188c195f",
+      "aesop": "f87ccd51e281863b9c2122609584fed4e6146ead",
+      "batteries": "00039a73925e2518a9ad449e39f3f84d8805f8d8",
+      "importGraph": "f056aa77bfb9d33973444dc50bde42e58afbdc39",
+      "mathlib": "b7808c32e98265187e4a9da8ff7380cebbf94efc",
+      "plausible": "727982a6e4429c9700b7922891dc1cc912858e55",
+      "proofwidgets": "1e899575261fdacba2dfae571817964af264aee9"
+    },
+    "prior_physical_manifest_sha256": "450ee0743ff027edf1ef472bad26ccaacd2274ba92db342507ba9e85f4929fdf",
+    "prior_archive_sha256": [
+      {
+        "scope": "Stage1",
+        "receipt_sha256": "d1d5f3e21fcd52a28c2b569ba5925b164c9af036d4c510b4f666eecb3fdb0283",
+        "archive_sha256": "a644f0f35a5c6248632f9e9c7c531fead9c1f844107a012f02b5830f0e031577"
+      },
+      {
+        "scope": "Stage2",
+        "receipt_sha256": "d606cd22abb7d81310bf33f57ecaef862340866286c21952abc5d435d256adea",
+        "archive_sha256": "2730cfb39aeab36eafb03c7bf2fdb99c20372062561eb060076f7721ac5278dd"
+      }
+    ]
+  },
+  "frozen_manifest": {
+    "name": "STATIC-MANIFEST.json",
+    "bytes": 10465,
+    "sha256": "391ea3e99985f29f68adf4cae6b658323cf681d577432a85f4f947f38341ff4e"
+  },
+  "old_reused_count": 4,
+  "new_positive_count": 4,
+  "new": {
+    "Q810CrossBase": {
+      "frozen_source": {
+        "name": "Q810CrossBase.lean",
+        "bytes": 3649,
+        "sha256": "028a72d15d91afec3e571a3e70492fb546ca5f6ad08f0dc3457534c7c7a404a5"
+      },
+      "accepted_source": {
+        "name": "Q810CrossBase.lean",
+        "bytes": 3649,
+        "sha256": "028a72d15d91afec3e571a3e70492fb546ca5f6ad08f0dc3457534c7c7a404a5"
+      },
+      "objects": [
+        {
+          "name": "Q810CrossBase.olean",
+          "bytes": 101424,
+          "sha256": "282bdb18ebf7d6279fa8bda3077ac5ba1c6c5b1fc78d418d6f73072e4fd4494b"
+        },
+        {
+          "name": "Q810CrossBase.ilean",
+          "bytes": 8298,
+          "sha256": "cae6a2b395ba9839851f374e37ad269573c67f6e833ab53158e6b1556da59482"
+        }
+      ],
+      "diff": [],
+      "actual_ticket": {
+        "state": "exited",
+        "id": "065d7a474f664c038a91ebefeccc2f2f",
+        "launched": true,
+        "reason": "",
+        "code": 0
+      },
+      "log": {
+        "name": "Q810CrossBase.attempt1.log",
+        "bytes": 2456,
+        "sha256": "828a0db1944b1fadc713f0d182ab2cfe29394952b95f9fadcffb334ca8c7d0e9"
+      },
+      "semantic_change": "none; frozen source byte-identical"
+    },
+    "Q810CrossReach": {
+      "frozen_source": {
+        "name": "Q810CrossReach.lean",
+        "bytes": 3063,
+        "sha256": "a5efdb0e9acff41ddec6ace3948bcddf5312cd6cc65b3af5c599cc9d05fb4142"
+      },
+      "accepted_source": {
+        "name": "Q810CrossReach.lean",
+        "bytes": 3063,
+        "sha256": "a5efdb0e9acff41ddec6ace3948bcddf5312cd6cc65b3af5c599cc9d05fb4142"
+      },
+      "objects": [
+        {
+          "name": "Q810CrossReach.olean",
+          "bytes": 79536,
+          "sha256": "b2479b84338985064b06bde24e14905e46372543b5e6a2db7ff59c559019023f"
+        },
+        {
+          "name": "Q810CrossReach.ilean",
+          "bytes": 8979,
+          "sha256": "3c851785b972cdd94759e9c5a2e69d9239cfafd3b2215071e0b8d6ca799669e0"
+        }
+      ],
+      "diff": [],
+      "actual_ticket": {
+        "state": "exited",
+        "id": "8ecdfab5c5a54b638237767df614e158",
+        "launched": true,
+        "reason": "",
+        "code": 0
+      },
+      "log": {
+        "name": "Q810CrossReach.attempt1.log",
+        "bytes": 2174,
+        "sha256": "b02ef213acdaea7d7d83961c5f138d1e5077d35b97b9ca2ddcd462b361961b84"
+      },
+      "semantic_change": "none; frozen source byte-identical"
+    },
+    "Q810CrossClassify": {
+      "frozen_source": {
+        "name": "Q810CrossClassify.lean",
+        "bytes": 3255,
+        "sha256": "2554b421f4c2eb27b9a674701004e384c9f031892123f765a3cd2a2db1b02b1e"
+      },
+      "accepted_source": {
+        "name": "Q810CrossClassify.lean",
+        "bytes": 3255,
+        "sha256": "2554b421f4c2eb27b9a674701004e384c9f031892123f765a3cd2a2db1b02b1e"
+      },
+      "objects": [
+        {
+          "name": "Q810CrossClassify.olean",
+          "bytes": 80408,
+          "sha256": "36be17a6e690ec05bce43c5f9bcd6e57428586bdbe01a7731ef8bcc2eeaeefae"
+        },
+        {
+          "name": "Q810CrossClassify.ilean",
+          "bytes": 8180,
+          "sha256": "ca5f3d580dcebcea476d5a1d0ef00b42cab7b82de02593e97e18c4c65458db4d"
+        }
+      ],
+      "diff": [],
+      "actual_ticket": {
+        "state": "exited",
+        "id": "ec6446e65d644a4caa3fc77436ccba2c",
+        "launched": true,
+        "reason": "",
+        "code": 0
+      },
+      "log": {
+        "name": "Q810CrossClassify.attempt1.log",
+        "bytes": 739,
+        "sha256": "6fccb06ab214d09aa0f23611985b318228389caf315c9464775d1b59d22ea992"
+      },
+      "semantic_change": "none; frozen source byte-identical"
+    },
+    "Q810CrossAudit": {
+      "frozen_source": {
+        "name": "Q810CrossAudit.lean",
+        "bytes": 2837,
+        "sha256": "b6a0d0df1f1e09f03984eb5f8bd580eb66468ee7ad31b6b1d30efaef486c326a"
+      },
+      "accepted_source": {
+        "name": "Q810CrossAudit.lean",
+        "bytes": 2885,
+        "sha256": "2b8a00b4e1abe56f96471d9e1a7dc2ca8a3662383c113c5f4b5eaef426f8f84a"
+      },
+      "objects": [
+        {
+          "name": "Q810CrossAudit.olean",
+          "bytes": 137008,
+          "sha256": "aadd943f8177a6d5929a791307e1158ce9ecff7b40c1244114074961b94c51d9"
+        },
+        {
+          "name": "Q810CrossAudit.ilean",
+          "bytes": 7523,
+          "sha256": "9578c3ea9316703b2efecca3b807cf27ecea013e3880e7fe1e47075eafd7e214"
+        }
+      ],
+      "diff": [
+        "--- frozen",
+        "+++ accepted",
+        "@@ -63,19 +63,19 @@",
+        " ",
+        " end Q810",
+        " ",
+        "-#print axioms Q810.mem_opposite",
+        "-#print axioms Q810.cross_opposite",
+        "-#print axioms Q810.adj_after_other",
+        "-#print axioms Q810.adj_after_left",
+        "-#print axioms Q810.induced_delete_eq_absent",
+        "-#print axioms Q810.mismatch_retains_deleted",
+        "-#print axioms Q810.reach_pivot",
+        "-#print axioms Q810.side_miss_of_all_extra",
+        "-#print axioms Q810.side_miss_not_connected",
+        "-#print axioms Q810.cross_delete_mismatch_iff",
+        "-#print axioms Q810.star3_nonadj01",
+        "-#print axioms Q810.star3_cut_side",
+        "-#print axioms Q810.star3_cut_mismatch",
+        "-#print axioms Q810.top4_cross",
+        "-#print axioms Q810.square4_not_mismatch",
+        "-#print axioms Q810.triangle3_not_mismatch",
+        "+-- #print axioms Q810.mem_opposite",
+        "+-- #print axioms Q810.cross_opposite",
+        "+-- #print axioms Q810.adj_after_other",
+        "+-- #print axioms Q810.adj_after_left",
+        "+-- #print axioms Q810.induced_delete_eq_absent",
+        "+-- #print axioms Q810.mismatch_retains_deleted",
+        "+-- #print axioms Q810.reach_pivot",
+        "+-- #print axioms Q810.side_miss_of_all_extra",
+        "+-- #print axioms Q810.side_miss_not_connected",
+        "+-- #print axioms Q810.cross_delete_mismatch_iff",
+        "+-- #print axioms Q810.star3_nonadj01",
+        "+-- #print axioms Q810.star3_cut_side",
+        "+-- #print axioms Q810.star3_cut_mismatch",
+        "+-- #print axioms Q810.top4_cross",
+        "+-- #print axioms Q810.square4_not_mismatch",
+        "+-- #print axioms Q810.triangle3_not_mismatch"
+      ],
+      "actual_ticket": {
+        "state": "exited",
+        "id": "f96654ed51ac4bdabfbda6d451464fd9",
+        "launched": true,
+        "reason": "",
+        "code": 0
+      },
+      "log": {
+        "name": "Q810CrossAudit.attempt1.log",
+        "bytes": 726,
+        "sha256": "e8c6efa93b34e650150affffb5a5f8815bc5b3c56b38f2d40daee06d2c146bc8"
+      },
+      "semantic_change": "none; deferred 16 inline print directives to an official separate single-process audit"
+    }
+  },
+  "audit": {
+    "count": 16,
+    "targets": [
+      {
+        "name": "Q810.mem_opposite",
+        "defining_module": "Q810CrossBase",
+        "source": "Q810CrossBase.lean",
+        "line": 10,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.cross_opposite",
+        "defining_module": "Q810CrossBase",
+        "source": "Q810CrossBase.lean",
+        "line": 13,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.adj_after_other",
+        "defining_module": "Q810CrossBase",
+        "source": "Q810CrossBase.lean",
+        "line": 26,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.adj_after_left",
+        "defining_module": "Q810CrossBase",
+        "source": "Q810CrossBase.lean",
+        "line": 32,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.induced_delete_eq_absent",
+        "defining_module": "Q810CrossBase",
+        "source": "Q810CrossBase.lean",
+        "line": 40,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.mismatch_retains_deleted",
+        "defining_module": "Q810CrossBase",
+        "source": "Q810CrossBase.lean",
+        "line": 54,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.reach_pivot",
+        "defining_module": "Q810CrossBase",
+        "source": "Q810CrossBase.lean",
+        "line": 69,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.side_miss_of_all_extra",
+        "defining_module": "Q810CrossReach",
+        "source": "Q810CrossReach.lean",
+        "line": 7,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.side_miss_not_connected",
+        "defining_module": "Q810CrossReach",
+        "source": "Q810CrossReach.lean",
+        "line": 38,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.cross_delete_mismatch_iff",
+        "defining_module": "Q810CrossClassify",
+        "source": "Q810CrossClassify.lean",
+        "line": 7,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.star3_nonadj01",
+        "defining_module": "Q810CrossAudit",
+        "source": "Q810CrossAudit.lean",
+        "line": 9,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.star3_cut_side",
+        "defining_module": "Q810CrossAudit",
+        "source": "Q810CrossAudit.lean",
+        "line": 14,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.star3_cut_mismatch",
+        "defining_module": "Q810CrossAudit",
+        "source": "Q810CrossAudit.lean",
+        "line": 27,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.top4_cross",
+        "defining_module": "Q810CrossAudit",
+        "source": "Q810CrossAudit.lean",
+        "line": 38,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.square4_not_mismatch",
+        "defining_module": "Q810CrossAudit",
+        "source": "Q810CrossAudit.lean",
+        "line": 42,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "name": "Q810.triangle3_not_mismatch",
+        "defining_module": "Q810CrossAudit",
+        "source": "Q810CrossAudit.lean",
+        "line": 54,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ],
+    "existence": {
+      "ticket": {
+        "state": "exited",
+        "id": "c87a542a8101470b9d3a56169736cf05",
+        "launched": true,
+        "reason": "",
+        "code": 0
+      },
+      "log": {
+        "name": "targets-check.native.log",
+        "bytes": 3801,
+        "sha256": "9f062651d1a42de451b504a2f35871f9fdbc9ec492ff4b1af34c2963c48bfd86"
+      },
+      "source": {
+        "name": "TargetsCheck.lean",
+        "bytes": 513,
+        "sha256": "0fa0ee6615df3274e3a19a50f620ec3b4d4b62e470c4c2e34ebc6b4e0213c210"
+      }
+    },
+    "collector": {
+      "ticket": {
+        "state": "exited",
+        "id": "bd8a3b7ee2aa43fc804e345585f6c1a7",
+        "launched": true,
+        "reason": "",
+        "code": 0
+      },
+      "log": {
+        "name": "targets-collector.native.log",
+        "bytes": 1439,
+        "sha256": "6e1c525543d4450833273776549f6f9bb9a56695b443b67de9361c16a198bd11"
+      },
+      "request": {
+        "name": "targets.request.json",
+        "bytes": 1267,
+        "sha256": "d59b6d277967835ee643328abe02aa51c911adaca1f0906897e9fe73ffeb983e"
+      },
+      "response": {
+        "name": "targets.response.json",
+        "bytes": 706,
+        "sha256": "b426bd672430dd45797dea8b678492f51aa82d8a51b93f90239c0625cf98a202"
+      },
+      "stderr": {
+        "name": "targets.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "negative": {
+    "source": {
+      "name": "Q810CrossWrong.lean",
+      "bytes": 476,
+      "sha256": "c00770529737f7803d2d75c2e0c6fc2585957d15491f292ff30138f497de8b0a"
+    },
+    "ticket": {
+      "state": "exited",
+      "id": "8042edf199a34f02804eecefa63b6e6c",
+      "launched": true,
+      "reason": "",
+      "code": 1
+    },
+    "log": {
+      "name": "Q810CrossWrong.native.log",
+      "bytes": 863,
+      "sha256": "e26aac70f2ed17627fb54d3ec66737390692274216764fd1cf6e3411c37318ad"
+    },
+    "actual_math_errors": [
+      {
+        "line": 8,
+        "column": 2,
+        "proposition_after_rewrite": "¬True",
+        "message": "Tactic decide proved that the proposition is false"
+      },
+      {
+        "line": 13,
+        "column": 2,
+        "proposition_after_rewrite": "False",
+        "message": "Tactic decide proved that the proposition is false"
+      }
+    ],
+    "no_object": true,
+    "count": 2
+  },
+  "private_receipt_sha256": "842d61b5d9d4cbc932a252d181da3e630a1e5381851c55591a17d4c2a9564460",
+  "source_package_scope": "Four new accepted sources and four byte-exact inherited sources separately classified, with sanitized receipt and text-only controls. No Windows binaries or raw logs included."
+}

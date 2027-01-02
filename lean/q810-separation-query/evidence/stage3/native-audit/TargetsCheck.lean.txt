@@ -1,0 +1,18 @@
+import Q810CrossAudit
+
+#check Q810.mem_opposite
+#check Q810.cross_opposite
+#check Q810.adj_after_other
+#check Q810.adj_after_left
+#check Q810.induced_delete_eq_absent
+#check Q810.mismatch_retains_deleted
+#check Q810.reach_pivot
+#check Q810.side_miss_of_all_extra
+#check Q810.side_miss_not_connected
+#check Q810.cross_delete_mismatch_iff
+#check Q810.star3_nonadj01
+#check Q810.star3_cut_side
+#check Q810.star3_cut_mismatch
+#check Q810.top4_cross
+#check Q810.square4_not_mismatch
+#check Q810.triangle3_not_mismatch

@@ -1,0 +1,271 @@
+{
+  "status": "SCOPED_NATIVE_WINDOWS_PASS; public Linux replay pending",
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+  },
+  "original": "https://arxiv.org/html/2603.09563v1#S3.SS2",
+  "terminal": "Q810.original_closest_on_recursive_family",
+  "terminal_source_sha256": "a13a2c1390507bd05e216072f2b49ab2aa12621a3cb71dc712dfa1b748ce5df0",
+  "scope": "For finite labelled native simple graphs admitting a supplied finite-depth recursive SplitCertificate with subsingleton leaves and nonempty complete-join or no-cross-union shores, with two distinct vertices, a single unordered-edge toggle attains the minimum separation-query distance among all distinct comparison graphs, with no changes to any other pair. Not all minimizers, full cograph/P4-free equivalence, general Conjecture 1, DAG Conjecture 2 or numeric recurrence.",
+  "source_count": 23,
+  "distinct_actual_audit_count": 168,
+  "axiom_distribution": {
+    "standard_three": 166,
+    "propext_Quot.sound": 2
+  },
+  "negative_propositions": 11,
+  "negative_jobs": 6,
+  "source_roster": [
+    {
+      "file": "Q810Caps.lean",
+      "bytes": 6717,
+      "sha256": "8708bd1ed9b667cfabb369c7ff7b83d176b4490aef3bafc84b3a05fa35685c71"
+    },
+    {
+      "file": "Q810ChoiceCount.lean",
+      "bytes": 5823,
+      "sha256": "a6c2772ba11a2ed2d12cfaf4e333e55b2a7b304b84a4515b7cf49de182fae4af"
+    },
+    {
+      "file": "Q810ChoiceQuery.lean",
+      "bytes": 5328,
+      "sha256": "6046f2b5589e9899676e78b6c8cfdb6bc06ab1c08f177b59e3776143ec4b03d5"
+    },
+    {
+      "file": "Q810CrossAudit.lean",
+      "bytes": 2885,
+      "sha256": "2b8a00b4e1abe56f96471d9e1a7dc2ca8a3662383c113c5f4b5eaef426f8f84a"
+    },
+    {
+      "file": "Q810CrossBase.lean",
+      "bytes": 3649,
+      "sha256": "028a72d15d91afec3e571a3e70492fb546ca5f6ad08f0dc3457534c7c7a404a5"
+    },
+    {
+      "file": "Q810CrossClassify.lean",
+      "bytes": 3255,
+      "sha256": "2554b421f4c2eb27b9a674701004e384c9f031892123f765a3cd2a2db1b02b1e"
+    },
+    {
+      "file": "Q810CrossCount.lean",
+      "bytes": 4349,
+      "sha256": "8b0ed85b800f608f90f5bf8bbf98f50fd444e1e5d5598ad6aead30514d69d649"
+    },
+    {
+      "file": "Q810CrossCountAudit.lean",
+      "bytes": 3443,
+      "sha256": "606528213cff360fc76923bb21c9960815150b9c1bcbd92b3ac2972cb7c317fd"
+    },
+    {
+      "file": "Q810CrossReach.lean",
+      "bytes": 3063,
+      "sha256": "a5efdb0e9acff41ddec6ace3948bcddf5312cd6cc65b3af5c599cc9d05fb4142"
+    },
+    {
+      "file": "Q810Dominance.lean",
+      "bytes": 5490,
+      "sha256": "dd44f7171fca4de3bbc7e5bed8eebc39dcc538b616cf10266efb1d3b26836aa9"
+    },
+    {
+      "file": "Q810Endpoint.lean",
+      "bytes": 2549,
+      "sha256": "7105033552f039f3347b1c828caf746dda8c7d584df216c75b1c3d34976e1494"
+    },
+    {
+      "file": "Q810JoinAudit.lean",
+      "bytes": 2844,
+      "sha256": "83ade53e95300a2fed31f7ed8bb135f123de0823493803303b0b95022bdb95ab"
+    },
+    {
+      "file": "Q810JoinInternal.lean",
+      "bytes": 2817,
+      "sha256": "b43a1aa3fe6dd76b2ba6c708498c0728ff1995326d4049756129d43f84f71360"
+    },
+    {
+      "file": "Q810Query.lean",
+      "bytes": 5832,
+      "sha256": "72442c0f365e1b2f67ea5efb4a0f7e27ded6860471efe93199710cab8342eeaf"
+    },
+    {
+      "file": "Q810QueryAudit.lean",
+      "bytes": 1299,
+      "sha256": "f03f86eb94d30a7b4faf9b6aef69b6f2d1d5862bccf8a4d2da2534059ec1a663"
+    },
+    {
+      "file": "Q810Recursive.lean",
+      "bytes": 3820,
+      "sha256": "a13a2c1390507bd05e216072f2b49ab2aa12621a3cb71dc712dfa1b748ce5df0"
+    },
+    {
+      "file": "Q810RecursiveAudit.lean",
+      "bytes": 2197,
+      "sha256": "79136f51707099bd235790e1cec1175d2a13e105fae417ab87c73b0ff8aa401e"
+    },
+    {
+      "file": "Q810Restriction.lean",
+      "bytes": 4570,
+      "sha256": "eb68bb6e98db27f7249e81bfdf9e04021e8a3731f1e1bfccee53079f1dfde290"
+    },
+    {
+      "file": "Q810SideCount.lean",
+      "bytes": 5171,
+      "sha256": "ddcab5b5ca84773aba5f2d09480cf877ccb2a6ae80a2e8a2b3642f922d50ac2c"
+    },
+    {
+      "file": "Q810Toggle.lean",
+      "bytes": 4900,
+      "sha256": "d427a8be82d8998109e98bd25cd4a8fa01c3cb46ab082a4a0c9cc4d054e7deb2"
+    },
+    {
+      "file": "Q810UnionAudit.lean",
+      "bytes": 6698,
+      "sha256": "a282a4b301fa3d211ecf168c5c36b5af457dc6b55d95d602cdbc08568cc754e7"
+    },
+    {
+      "file": "Q810UnionReach.lean",
+      "bytes": 3585,
+      "sha256": "babd20756e3f1c45d498fb118fd393b8edb5d2f4c7d20172d8ea9646098e5a30"
+    },
+    {
+      "file": "Q810UnionTransport.lean",
+      "bytes": 7189,
+      "sha256": "aafb8c487f9dc538ecdc4f2282de6081fc3f770ca37605fbaf1ff07198ab7028"
+    }
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "source_archive": {
+        "name": "q810-query438-source.zip",
+        "bytes": 1096424,
+        "sha256": "31db4562082f578257a4c9a90bed94c72607a6f9501de46eb960bfc42b1cfd3f",
+        "members": 14
+      },
+      "native_receipt_sha256": "d1d5f3e21fcd52a28c2b569ba5925b164c9af036d4c510b4f666eecb3fdb0283",
+      "public_receipt": {
+        "file": "evidence/stage1/NATIVE-VERIFICATION.json",
+        "sha256": "b0fb37481aadca7ea8c747270b90816fe78ce01231b0b5ebff6f7f0948ef72f8"
+      },
+      "new_positive_sources": [
+        "Q810Query.lean",
+        "Q810Endpoint.lean",
+        "Q810QueryAudit.lean"
+      ],
+      "actual_audit_names": 12,
+      "actual_false_propositions": 2
+    },
+    {
+      "stage": 2,
+      "source_archive": {
+        "name": "q810-join438-source.zip",
+        "bytes": 16806,
+        "sha256": "f9e9a7d71865edad9c3ce9531e885f659eec0ffdd721c3020f2535a21892d9d7",
+        "members": 20
+      },
+      "native_receipt_sha256": "d606cd22abb7d81310bf33f57ecaef862340866286c21952abc5d435d256adea",
+      "public_receipt": {
+        "file": "evidence/stage2/NATIVE-VERIFICATION.json",
+        "sha256": "b76fce55b7596135d73ee96bbc628c23705acfc4fdabdf5ff3496c8737b87fa7"
+      },
+      "new_positive_sources": [
+        "Q810Restriction.lean",
+        "Q810JoinInternal.lean",
+        "Q810JoinAudit.lean"
+      ],
+      "actual_audit_names": 16,
+      "actual_false_propositions": 2
+    },
+    {
+      "stage": 3,
+      "source_archive": {
+        "name": "q810-stage3-cross-delete-native438-source.zip",
+        "bytes": 21041,
+        "sha256": "f2a0375bf94b60294a83ec8462380340ddd0c16e259b23c320355c4338e74549",
+        "members": 17
+      },
+      "native_receipt_sha256": "55237f5680408fc26942619481c017b934765541b70e163a4737a71a1b6ca73a",
+      "public_receipt": {
+        "file": "evidence/stage3/Q810-STAGE3-PUBLIC-VERIFICATION.json",
+        "sha256": "55237f5680408fc26942619481c017b934765541b70e163a4737a71a1b6ca73a"
+      },
+      "new_positive_sources": [
+        "Q810CrossBase.lean",
+        "Q810CrossReach.lean",
+        "Q810CrossClassify.lean",
+        "Q810CrossAudit.lean"
+      ],
+      "actual_audit_names": 16,
+      "actual_false_propositions": 2
+    },
+    {
+      "stage": 4,
+      "source_archive": {
+        "name": "q810-stage4-cross-count-native438-source.zip",
+        "bytes": 31378,
+        "sha256": "56d04685c8f41ec1c48be6ab615bbda9e345fac7a55b268ffa7e1015abe29816",
+        "members": 22
+      },
+      "native_receipt_sha256": "0acb8adb1c376667cdf2257d95d3d3505b1624c5789b9e337731c4623c2d5cff",
+      "public_receipt": {
+        "file": "evidence/stage4/Q810-STAGE4-PUBLIC-VERIFICATION.json",
+        "sha256": "0acb8adb1c376667cdf2257d95d3d3505b1624c5789b9e337731c4623c2d5cff"
+      },
+      "new_positive_sources": [
+        "Q810ChoiceCount.lean",
+        "Q810ChoiceQuery.lean",
+        "Q810SideCount.lean",
+        "Q810CrossCount.lean",
+        "Q810CrossCountAudit.lean"
+      ],
+      "actual_audit_names": 39,
+      "actual_false_propositions": 2
+    },
+    {
+      "stage": 5,
+      "source_archive": {
+        "name": "q810-stage5-union-native438-source.zip",
+        "bytes": 38198,
+        "sha256": "283def0951dc7cd66a7df432c2fa7597ad01dd5e69c40adc74959ee68435e97d",
+        "members": 25
+      },
+      "native_receipt_sha256": "6010f68bc137025b630f135448982f434849e3e5c40254593c5fe171f3b287e6",
+      "public_receipt": {
+        "file": "evidence/stage5/Q810-STAGE5-PUBLIC-VERIFICATION.json",
+        "sha256": "6010f68bc137025b630f135448982f434849e3e5c40254593c5fe171f3b287e6"
+      },
+      "new_positive_sources": [
+        "Q810UnionReach.lean",
+        "Q810UnionTransport.lean",
+        "Q810UnionAudit.lean"
+      ],
+      "actual_audit_names": 30,
+      "actual_false_propositions": 2
+    },
+    {
+      "stage": 6,
+      "source_archive": {
+        "name": "q810-stage6-recursive-native438-source.zip",
+        "bytes": 43050,
+        "sha256": "d8b7c15e92df61186659faa028ddf3cdc434f65ba3b1d68ef8ec5435554fd495",
+        "members": 27
+      },
+      "native_receipt_sha256": "5a2aed2c7febbafaba6ca21884422356209ff0e9ec68671e718d019f9955844d",
+      "public_receipt": {
+        "file": "evidence/stage6/Q810-STAGE6-PUBLIC-VERIFICATION.json",
+        "sha256": "5a2aed2c7febbafaba6ca21884422356209ff0e9ec68671e718d019f9955844d"
+      },
+      "new_positive_sources": [
+        "Q810Toggle.lean",
+        "Q810Dominance.lean",
+        "Q810Caps.lean",
+        "Q810Recursive.lean",
+        "Q810RecursiveAudit.lean"
+      ],
+      "actual_audit_names": 55,
+      "actual_false_propositions": 1
+    }
+  ],
+  "source_binding": "Canonical accepted source appears once at owner root; stage inherited/ members map to same canonical source, historical rejected files and raw logs/objects omitted. Stage 1 and 2 public receipt is a sanitized projection; later receipts copied byte-for-byte."
+}

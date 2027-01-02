@@ -1,0 +1,5 @@
+import Q810RecursiveAudit
+
+/-! True negative: removing distinct-vertex availability falsely asserts that a singleton graph
+can supply endpoints of an actual one-edge toggle. This is a literal finite proposition. -/
+example : ∃ u v : Fin 1, u ≠ v := by decide

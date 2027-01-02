@@ -1,0 +1,178 @@
+[
+  {
+    "name": "Q810.mem_opposite",
+    "defining_module": "Q810CrossBase",
+    "source": "Q810CrossBase.lean",
+    "line": 10,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.cross_opposite",
+    "defining_module": "Q810CrossBase",
+    "source": "Q810CrossBase.lean",
+    "line": 13,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.adj_after_other",
+    "defining_module": "Q810CrossBase",
+    "source": "Q810CrossBase.lean",
+    "line": 26,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.adj_after_left",
+    "defining_module": "Q810CrossBase",
+    "source": "Q810CrossBase.lean",
+    "line": 32,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.induced_delete_eq_absent",
+    "defining_module": "Q810CrossBase",
+    "source": "Q810CrossBase.lean",
+    "line": 40,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.mismatch_retains_deleted",
+    "defining_module": "Q810CrossBase",
+    "source": "Q810CrossBase.lean",
+    "line": 54,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.reach_pivot",
+    "defining_module": "Q810CrossBase",
+    "source": "Q810CrossBase.lean",
+    "line": 69,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.side_miss_of_all_extra",
+    "defining_module": "Q810CrossReach",
+    "source": "Q810CrossReach.lean",
+    "line": 7,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.side_miss_not_connected",
+    "defining_module": "Q810CrossReach",
+    "source": "Q810CrossReach.lean",
+    "line": 38,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.cross_delete_mismatch_iff",
+    "defining_module": "Q810CrossClassify",
+    "source": "Q810CrossClassify.lean",
+    "line": 7,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.star3_nonadj01",
+    "defining_module": "Q810CrossAudit",
+    "source": "Q810CrossAudit.lean",
+    "line": 9,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.star3_cut_side",
+    "defining_module": "Q810CrossAudit",
+    "source": "Q810CrossAudit.lean",
+    "line": 14,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.star3_cut_mismatch",
+    "defining_module": "Q810CrossAudit",
+    "source": "Q810CrossAudit.lean",
+    "line": 27,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.top4_cross",
+    "defining_module": "Q810CrossAudit",
+    "source": "Q810CrossAudit.lean",
+    "line": 38,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.square4_not_mismatch",
+    "defining_module": "Q810CrossAudit",
+    "source": "Q810CrossAudit.lean",
+    "line": 42,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.triangle3_not_mismatch",
+    "defining_module": "Q810CrossAudit",
+    "source": "Q810CrossAudit.lean",
+    "line": 54,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+]

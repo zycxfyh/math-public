@@ -410,6 +410,15 @@ limit_zh = "七点竞赛图仅实际排除两个精确标号环颜色词 0000011
 lead = "FCSSWSeven.small_tournament_source"
 sources = ["SandsSauerWoodrow.lean", "NucTrayMono.pdf"]
 
+[q810-separation-query]
+zh = "递归 join/union 图的分离查询距离单边最近邻"
+summary = "For finite labelled graphs admitting a supplied recursive split certificate with subsingleton leaves and nonempty complete-join or no-cross-union shores, and at least two labels, a nearest distinct graph among all distinct comparison graphs is attained by one unordered edge toggle. Actual native separation-query metric, restriction, internal join, cross-deletion geometry/count and union metric transport."
+summary_zh = "对于至少两点、具有所给有限递归分解证书的标号图（叶为空或单点、内部为两个非空岸的完全 join 或无跨边 union），在所有不同比较图中存在仅翻转一条无向边的最近邻。使用实际分离查询距离，并给出限制、内部 join、跨边删除精确几何与计数、union 距离传输。"
+limit = "Scoped positive result for Harviainen–Parviainen–Sharma Conjecture 1. Prior chain Theorem 2 and classical complement-reducible graph decomposition credited. No all-minimizer characterization, general cograph/P4-free equivalence, full Conjecture 1, Bayesian DAG Conjecture 2 or exact numerical nearest-distance recurrence; no first-priority claim."
+limit_zh = "原文猜想1的有条件正面结果；已归因原文链式图定理2和经典余可约图分解。不证明所有极小者均单边、不证明一般 cograph/P4-free 等价、完整猜想1、贝叶斯 DAG 猜想2或精确最近距离数值递推，不主张首创。"
+lead = "Q810.original_closest_on_recursive_family"
+sources = ["2603.09563v1", "90013-5"]
+
 [opl168-ideal-width-integer-certificates]
 zh = "理想宽度树绘图的有限算术证书"
 summary = "For supplied finite parent/order relations and fixed integer x in a positive width interval, a rational ideal geometry exists iff a bounded integer-height grid exists, with factorial bound n! max(1,W−1)^(n−1); exact six geometric constraints and finite decidable verification. Earlier algebraic, width-two rank and all closed intersection scopes retained."

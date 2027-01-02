@@ -765,6 +765,24 @@ sources:
   location: Theorem 2 proof gives prior asymmetric-closure three-cycle exclusion. Prior reasoning credited; no priority claim.
   relationship: background
   author_endorsement: not-contacted
+- title: Learning Bayesian and Markov Networks with an Unreliable Oracle
+  authors:
+  - Juha Harviainen
+  - Pekka Parviainen
+  - Vidya Sagar Sharma
+  id: https://arxiv.org/abs/2603.09563v1
+  location: Section 2 separation metric and Section 3.2 Conjecture 1; one-toggle nearest distinct graph among all comparison graphs for supplied recursive join/union split certificates, with at least two labels. Prior Theorem 2 chain result credited. No general conjecture, DAG case, all minimizer or numeric recurrence claim.
+  relationship: adapts
+  author_endorsement: not-contacted
+- title: Complement reducible graphs
+  authors:
+  - D. G. Corneil
+  - H. Lerchs
+  - L. Stewart Burlingham
+  id: https://doi.org/10.1016/0166-218X(81)90013-5
+  location: Classical recursive graph decomposition; independent formalized certificate supplied here, not a proof of equivalence to the general cograph or P4-free predicates.
+  relationship: background
+  author_endorsement: not-contacted
 related_formalizations:
 - id: https://github.com/mathdiscoveries/run-game-on-the-integers/tree/6a5ced7edf8e6040d5bdf36c3a82533d00639279
   relationship: builds-on
@@ -20775,6 +20793,174 @@ status:
   - {"declaration":"FCSSWSevenCert.word08_init_exact","file":"fc-ssw-strict-small-cycles/FCSSWSevenWordGroup04.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
   - {"declaration":"FCSSWSevenCert.word_rep08_checked","file":"fc-ssw-strict-small-cycles/FCSSWSevenWordGroup04.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
   - {"declaration":"FCSSWSevenCert.literal_split_word08","file":"fc-ssw-strict-small-cycles/FCSSWSevenWord08Audit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.connected_mono","file":"q810-separation-query/Q810Query.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.connected_lift","file":"q810-separation-query/Q810Query.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.adjacent_connected","file":"q810-separation-query/Q810Query.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.connected_iff_adj_of_two","file":"q810-separation-query/Q810Query.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.connected_pair","file":"q810-separation-query/Q810Query.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.distance_mono_middle","file":"q810-separation-query/Q810Query.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.distance_pos_of_ne","file":"q810-separation-query/Q810Query.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.deletion_lower","file":"q810-separation-query/Q810Query.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.cross_add_lower","file":"q810-separation-query/Q810Endpoint.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.pair_top_control","file":"q810-separation-query/Q810QueryAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.pair_bot_control","file":"q810-separation-query/Q810QueryAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.add_edge4_lower_control","file":"q810-separation-query/Q810QueryAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.Query.ext_data","file":"q810-separation-query/Q810Restriction.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.Query.raise_injective","file":"q810-separation-query/Q810Restriction.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.Query.raise_subset","file":"q810-separation-query/Q810Restriction.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.Query.raise_exists","file":"q810-separation-query/Q810Restriction.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.connected_raise","file":"q810-separation-query/Q810Restriction.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.mismatches_restrict","file":"q810-separation-query/Q810Restriction.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.distance_restrict_count","file":"q810-separation-query/Q810Restriction.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.distance_restrict_le","file":"q810-separation-query/Q810Restriction.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.connected_of_cross_retained","file":"q810-separation-query/Q810JoinInternal.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.join_mismatch_subset","file":"q810-separation-query/Q810JoinInternal.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.join_internal_exact","file":"q810-separation-query/Q810JoinInternal.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.top3_cross","file":"q810-separation-query/Q810JoinAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.star3_cross","file":"q810-separation-query/Q810JoinAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.join3_control","file":"q810-separation-query/Q810JoinAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.outside3_not_raised","file":"q810-separation-query/Q810JoinAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.outside3_missing_cross_mismatch","file":"q810-separation-query/Q810JoinAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.mem_opposite","file":"q810-separation-query/Q810CrossBase.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.cross_opposite","file":"q810-separation-query/Q810CrossBase.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.adj_after_other","file":"q810-separation-query/Q810CrossBase.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.adj_after_left","file":"q810-separation-query/Q810CrossBase.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.induced_delete_eq_absent","file":"q810-separation-query/Q810CrossBase.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.mismatch_retains_deleted","file":"q810-separation-query/Q810CrossBase.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.reach_pivot","file":"q810-separation-query/Q810CrossBase.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.side_miss_of_all_extra","file":"q810-separation-query/Q810CrossReach.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.side_miss_not_connected","file":"q810-separation-query/Q810CrossReach.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.cross_delete_mismatch_iff","file":"q810-separation-query/Q810CrossClassify.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.star3_nonadj01","file":"q810-separation-query/Q810CrossAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.star3_cut_side","file":"q810-separation-query/Q810CrossAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.star3_cut_mismatch","file":"q810-separation-query/Q810CrossAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.top4_cross","file":"q810-separation-query/Q810CrossAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.square4_not_mismatch","file":"q810-separation-query/Q810CrossAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.triangle3_not_mismatch","file":"q810-separation-query/Q810CrossAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.mem_choiceSet","file":"q810-separation-query/Q810ChoiceCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.markPoint_injOn","file":"q810-separation-query/Q810ChoiceCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.choiceSet_union","file":"q810-separation-query/Q810ChoiceCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.sentinel_marked_disjoint","file":"q810-separation-query/Q810ChoiceCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.sentinel_card","file":"q810-separation-query/Q810ChoiceCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.marked_card","file":"q810-separation-query/Q810ChoiceCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.choiceSet_card","file":"q810-separation-query/Q810ChoiceCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.choiceSet_singleton_inside","file":"q810-separation-query/Q810ChoiceCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.queryWithOther_data","file":"q810-separation-query/Q810ChoiceQuery.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.otherEnd_spec","file":"q810-separation-query/Q810ChoiceQuery.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.query_eq_of_pair","file":"q810-separation-query/Q810ChoiceQuery.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.queryWithOther_other","file":"q810-separation-query/Q810ChoiceQuery.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.chosen_other_ne","file":"q810-separation-query/Q810ChoiceQuery.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.chosenQuery_kept","file":"q810-separation-query/Q810ChoiceQuery.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.chosenQuery_pair","file":"q810-separation-query/Q810ChoiceQuery.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.chosenQuery_other","file":"q810-separation-query/Q810ChoiceQuery.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.chosenQuery_injective","file":"q810-separation-query/Q810ChoiceQuery.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.mem_nonneighborRest","file":"q810-separation-query/Q810SideCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.nonneighbor_not_self","file":"q810-separation-query/Q810SideCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.nonneighbor_not_outside","file":"q810-separation-query/Q810SideCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.mem_sideClass","file":"q810-separation-query/Q810SideCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.sideLift_mem","file":"q810-separation-query/Q810SideCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.sideLift_surj","file":"q810-separation-query/Q810SideCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.sideClass_image","file":"q810-separation-query/Q810SideCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.sideClass_card","file":"q810-separation-query/Q810SideCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.pivotQuery_data","file":"q810-separation-query/Q810CrossCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.side_of_pair","file":"q810-separation-query/Q810CrossCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.sideClass_inter","file":"q810-separation-query/Q810CrossCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.cross_mismatches_union","file":"q810-separation-query/Q810CrossCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.cross_delete_distance","file":"q810-separation-query/Q810CrossCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.top_nonneighbor_empty","file":"q810-separation-query/Q810CrossCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.top_cross_delete_one","file":"q810-separation-query/Q810CrossCount.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.choice_empty_control","file":"q810-separation-query/Q810CrossCountAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.choice_two_control","file":"q810-separation-query/Q810CrossCountAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.choice_inside_control","file":"q810-separation-query/Q810CrossCountAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.star3_left_rest","file":"q810-separation-query/Q810CrossCountAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.star3_right_rest","file":"q810-separation-query/Q810CrossCountAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.star3_cross_distance_three","file":"q810-separation-query/Q810CrossCountAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.top4_cross_distance_one","file":"q810-separation-query/Q810CrossCountAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.noCross_opposite","file":"q810-separation-query/Q810UnionReach.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.adj_noCross_same","file":"q810-separation-query/Q810UnionReach.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.reachable_noCross_same","file":"q810-separation-query/Q810UnionReach.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.connected_noCross_retain","file":"q810-separation-query/Q810UnionReach.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.mismatch_noCross_same","file":"q810-separation-query/Q810UnionReach.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.padRaised_left_in","file":"q810-separation-query/Q810UnionTransport.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.padRaised_right_in","file":"q810-separation-query/Q810UnionTransport.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.padRaised_inside","file":"q810-separation-query/Q810UnionTransport.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.padRaised_outside","file":"q810-separation-query/Q810UnionTransport.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.padRaised_connect","file":"q810-separation-query/Q810UnionTransport.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.padRaised_injOn","file":"q810-separation-query/Q810UnionTransport.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.padRaised_exists","file":"q810-separation-query/Q810UnionTransport.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.mismatch_left_product","file":"q810-separation-query/Q810UnionTransport.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.mismatch_left_count","file":"q810-separation-query/Q810UnionTransport.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.opposite_opposite","file":"q810-separation-query/Q810UnionTransport.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.union_distance_exact","file":"q810-separation-query/Q810UnionTransport.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.distance_self","file":"q810-separation-query/Q810UnionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.edge01_noCross","file":"q810-separation-query/Q810UnionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.bot3_noCross","file":"q810-separation-query/Q810UnionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.shore_two","file":"q810-separation-query/Q810UnionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.shore_ne","file":"q810-separation-query/Q810UnionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.edge01_inside_top","file":"q810-separation-query/Q810UnionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.bot3_inside_deleted_top","file":"q810-separation-query/Q810UnionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.edge01_outside_same","file":"q810-separation-query/Q810UnionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.opposite_part3_card","file":"q810-separation-query/Q810UnionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.union3_distance_two","file":"q810-separation-query/Q810UnionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.edge02_inside_same","file":"q810-separation-query/Q810UnionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.edge02_outside_same","file":"q810-separation-query/Q810UnionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.cross_added_pos","file":"q810-separation-query/Q810UnionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.cross_added_formula_zero","file":"q810-separation-query/Q810UnionAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.edgeToggle","file":"q810-separation-query/Q810Toggle.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.toggle_adj","file":"q810-separation-query/Q810Toggle.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.toggle_ne","file":"q810-separation-query/Q810Toggle.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.toggle_other","file":"q810-separation-query/Q810Toggle.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.toggle_induce","file":"q810-separation-query/Q810Toggle.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.toggle_outside","file":"q810-separation-query/Q810Toggle.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.toggle_crossComplete","file":"q810-separation-query/Q810Toggle.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.toggle_noCross","file":"q810-separation-query/Q810Toggle.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.toggle_complement","file":"q810-separation-query/Q810Toggle.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.toggle_join_distance","file":"q810-separation-query/Q810Toggle.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.toggle_union_distance","file":"q810-separation-query/Q810Toggle.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.dominance_distance_symm","file":"q810-separation-query/Q810Toggle.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.D","file":"q810-separation-query/Q810Dominance.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.B","file":"q810-separation-query/Q810Dominance.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.Good","file":"q810-separation-query/Q810Dominance.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.graph_eq_subsingleton","file":"q810-separation-query/Q810Dominance.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.good_subsingleton","file":"q810-separation-query/Q810Dominance.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.child_ne_parent_ne","file":"q810-separation-query/Q810Dominance.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.join_child_dominates","file":"q810-separation-query/Q810Dominance.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.join_competitor_le","file":"q810-separation-query/Q810Dominance.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.D_join","file":"q810-separation-query/Q810Dominance.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.union_same_restrictions","file":"q810-separation-query/Q810Dominance.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.union_child_dominates","file":"q810-separation-query/Q810Dominance.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.union_cross_competitor_lower","file":"q810-separation-query/Q810Dominance.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.D_union_of_cap","file":"q810-separation-query/Q810Dominance.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.part_card","file":"q810-separation-query/Q810Caps.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.shore_card_split","file":"q810-separation-query/Q810Caps.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.two_le_part_card","file":"q810-separation-query/Q810Caps.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.B_join_child","file":"q810-separation-query/Q810Caps.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.B_union_child","file":"q810-separation-query/Q810Caps.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.distinct_cross_of_subsingleton_shores","file":"q810-separation-query/Q810Caps.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.top_of_complete_subsingleton_shores","file":"q810-separation-query/Q810Caps.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.bot_of_noCross_subsingleton_shores","file":"q810-separation-query/Q810Caps.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.edge_top_of_subsingleton_shores","file":"q810-separation-query/Q810Caps.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.B_join_two_shores","file":"q810-separation-query/Q810Caps.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.B_union_two_shores","file":"q810-separation-query/Q810Caps.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.good_join","file":"q810-separation-query/Q810Caps.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.good_union","file":"q810-separation-query/Q810Caps.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.ClosestOneToggle","file":"q810-separation-query/Q810Recursive.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.closest_of_D","file":"q810-separation-query/Q810Recursive.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.SplitCertificate","file":"q810-separation-query/Q810Recursive.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.good_of_split","file":"q810-separation-query/Q810Recursive.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.original_closest_on_recursive_family","file":"q810-separation-query/Q810Recursive.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.no_closest_subsingleton","file":"q810-separation-query/Q810Recursive.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.no_closest_including_self","file":"q810-separation-query/Q810Recursive.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.pairShore","file":"q810-separation-query/Q810RecursiveAudit.lean","axioms":["propext","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.pairShore_subsingleton","file":"q810-separation-query/Q810RecursiveAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.pairOpposite_subsingleton","file":"q810-separation-query/Q810RecursiveAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.pair_top_split","file":"q810-separation-query/Q810RecursiveAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.pair_bot_split","file":"q810-separation-query/Q810RecursiveAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.pair_top_closest","file":"q810-separation-query/Q810RecursiveAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.pair_bot_closest","file":"q810-separation-query/Q810RecursiveAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.singleton_no_toggle_endpoints","file":"q810-separation-query/Q810RecursiveAudit.lean","axioms":["propext","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.singleton_no_original_competitor","file":"q810-separation-query/Q810RecursiveAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
+  - {"declaration":"Q810.pair_bot_no_self_competitor","file":"q810-separation-query/Q810RecursiveAudit.lean","axioms":["propext","Classical.choice","Quot.sound"],"sorry_count":0}
 review:
   status: agent-reviewed
   notes: Native kernel and prior independent direct-statement imports; NCI3, selected three-root basis and OreTrees external verification.

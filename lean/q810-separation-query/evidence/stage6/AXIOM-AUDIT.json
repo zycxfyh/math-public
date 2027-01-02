@@ -1,0 +1,605 @@
+[
+  {
+    "name": "Q810.edgeToggle",
+    "defining_module": "Q810Toggle",
+    "source": "Q810Toggle.lean",
+    "line": 11,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.toggle_adj",
+    "defining_module": "Q810Toggle",
+    "source": "Q810Toggle.lean",
+    "line": 15,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.toggle_ne",
+    "defining_module": "Q810Toggle",
+    "source": "Q810Toggle.lean",
+    "line": 24,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.toggle_other",
+    "defining_module": "Q810Toggle",
+    "source": "Q810Toggle.lean",
+    "line": 33,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.toggle_induce",
+    "defining_module": "Q810Toggle",
+    "source": "Q810Toggle.lean",
+    "line": 42,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.toggle_outside",
+    "defining_module": "Q810Toggle",
+    "source": "Q810Toggle.lean",
+    "line": 71,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.toggle_crossComplete",
+    "defining_module": "Q810Toggle",
+    "source": "Q810Toggle.lean",
+    "line": 79,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.toggle_noCross",
+    "defining_module": "Q810Toggle",
+    "source": "Q810Toggle.lean",
+    "line": 84,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.toggle_complement",
+    "defining_module": "Q810Toggle",
+    "source": "Q810Toggle.lean",
+    "line": 89,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.toggle_join_distance",
+    "defining_module": "Q810Toggle",
+    "source": "Q810Toggle.lean",
+    "line": 95,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.toggle_union_distance",
+    "defining_module": "Q810Toggle",
+    "source": "Q810Toggle.lean",
+    "line": 102,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.dominance_distance_symm",
+    "defining_module": "Q810Toggle",
+    "source": "Q810Toggle.lean",
+    "line": 114,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.D",
+    "defining_module": "Q810Dominance",
+    "source": "Q810Dominance.lean",
+    "line": 8,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.B",
+    "defining_module": "Q810Dominance",
+    "source": "Q810Dominance.lean",
+    "line": 12,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.Good",
+    "defining_module": "Q810Dominance",
+    "source": "Q810Dominance.lean",
+    "line": 15,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.graph_eq_subsingleton",
+    "defining_module": "Q810Dominance",
+    "source": "Q810Dominance.lean",
+    "line": 17,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.good_subsingleton",
+    "defining_module": "Q810Dominance",
+    "source": "Q810Dominance.lean",
+    "line": 23,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.child_ne_parent_ne",
+    "defining_module": "Q810Dominance",
+    "source": "Q810Dominance.lean",
+    "line": 28,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.join_child_dominates",
+    "defining_module": "Q810Dominance",
+    "source": "Q810Dominance.lean",
+    "line": 31,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.join_competitor_le",
+    "defining_module": "Q810Dominance",
+    "source": "Q810Dominance.lean",
+    "line": 40,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.D_join",
+    "defining_module": "Q810Dominance",
+    "source": "Q810Dominance.lean",
+    "line": 57,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.union_same_restrictions",
+    "defining_module": "Q810Dominance",
+    "source": "Q810Dominance.lean",
+    "line": 70,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.union_child_dominates",
+    "defining_module": "Q810Dominance",
+    "source": "Q810Dominance.lean",
+    "line": 89,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.union_cross_competitor_lower",
+    "defining_module": "Q810Dominance",
+    "source": "Q810Dominance.lean",
+    "line": 99,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.D_union_of_cap",
+    "defining_module": "Q810Dominance",
+    "source": "Q810Dominance.lean",
+    "line": 109,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.part_card",
+    "defining_module": "Q810Caps",
+    "source": "Q810Caps.lean",
+    "line": 8,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.shore_card_split",
+    "defining_module": "Q810Caps",
+    "source": "Q810Caps.lean",
+    "line": 11,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.two_le_part_card",
+    "defining_module": "Q810Caps",
+    "source": "Q810Caps.lean",
+    "line": 19,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.B_join_child",
+    "defining_module": "Q810Caps",
+    "source": "Q810Caps.lean",
+    "line": 32,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.B_union_child",
+    "defining_module": "Q810Caps",
+    "source": "Q810Caps.lean",
+    "line": 42,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.distinct_cross_of_subsingleton_shores",
+    "defining_module": "Q810Caps",
+    "source": "Q810Caps.lean",
+    "line": 55,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.top_of_complete_subsingleton_shores",
+    "defining_module": "Q810Caps",
+    "source": "Q810Caps.lean",
+    "line": 66,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.bot_of_noCross_subsingleton_shores",
+    "defining_module": "Q810Caps",
+    "source": "Q810Caps.lean",
+    "line": 77,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.edge_top_of_subsingleton_shores",
+    "defining_module": "Q810Caps",
+    "source": "Q810Caps.lean",
+    "line": 88,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.B_join_two_shores",
+    "defining_module": "Q810Caps",
+    "source": "Q810Caps.lean",
+    "line": 106,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.B_union_two_shores",
+    "defining_module": "Q810Caps",
+    "source": "Q810Caps.lean",
+    "line": 120,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.good_join",
+    "defining_module": "Q810Caps",
+    "source": "Q810Caps.lean",
+    "line": 141,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.good_union",
+    "defining_module": "Q810Caps",
+    "source": "Q810Caps.lean",
+    "line": 152,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.ClosestOneToggle",
+    "defining_module": "Q810Recursive",
+    "source": "Q810Recursive.lean",
+    "line": 12,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.closest_of_D",
+    "defining_module": "Q810Recursive",
+    "source": "Q810Recursive.lean",
+    "line": 17,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.SplitCertificate",
+    "defining_module": "Q810Recursive",
+    "source": "Q810Recursive.lean",
+    "line": 36,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.good_of_split",
+    "defining_module": "Q810Recursive",
+    "source": "Q810Recursive.lean",
+    "line": 45,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.original_closest_on_recursive_family",
+    "defining_module": "Q810Recursive",
+    "source": "Q810Recursive.lean",
+    "line": 58,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.no_closest_subsingleton",
+    "defining_module": "Q810Recursive",
+    "source": "Q810Recursive.lean",
+    "line": 70,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.no_closest_including_self",
+    "defining_module": "Q810Recursive",
+    "source": "Q810Recursive.lean",
+    "line": 77,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.pairShore",
+    "defining_module": "Q810RecursiveAudit",
+    "source": "Q810RecursiveAudit.lean",
+    "line": 6,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.pairShore_subsingleton",
+    "defining_module": "Q810RecursiveAudit",
+    "source": "Q810RecursiveAudit.lean",
+    "line": 8,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.pairOpposite_subsingleton",
+    "defining_module": "Q810RecursiveAudit",
+    "source": "Q810RecursiveAudit.lean",
+    "line": 16,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.pair_top_split",
+    "defining_module": "Q810RecursiveAudit",
+    "source": "Q810RecursiveAudit.lean",
+    "line": 34,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.pair_bot_split",
+    "defining_module": "Q810RecursiveAudit",
+    "source": "Q810RecursiveAudit.lean",
+    "line": 41,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.pair_top_closest",
+    "defining_module": "Q810RecursiveAudit",
+    "source": "Q810RecursiveAudit.lean",
+    "line": 48,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.pair_bot_closest",
+    "defining_module": "Q810RecursiveAudit",
+    "source": "Q810RecursiveAudit.lean",
+    "line": 51,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.singleton_no_toggle_endpoints",
+    "defining_module": "Q810RecursiveAudit",
+    "source": "Q810RecursiveAudit.lean",
+    "line": 54,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.singleton_no_original_competitor",
+    "defining_module": "Q810RecursiveAudit",
+    "source": "Q810RecursiveAudit.lean",
+    "line": 56,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "name": "Q810.pair_bot_no_self_competitor",
+    "defining_module": "Q810RecursiveAudit",
+    "source": "Q810RecursiveAudit.lean",
+    "line": 59,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+]

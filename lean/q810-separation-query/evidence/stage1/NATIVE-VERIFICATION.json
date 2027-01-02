@@ -1,0 +1,95 @@
+{
+  "status": "Sanitized projection of actual native Windows receipt, not a new run",
+  "scope": "Q810 native separation query distance foundations: induced reachable mono/lift, adjacency/two-point and retained endpoint query, positive distance for unequal labelled graphs, pure monotone deletion lower bound, cross-added edge lower 2^(n-2). Does not establish join/union recurrence, cographs, or full conjecture.",
+  "pin": {
+    "lean": "4.38.0-rc2",
+    "lean_commit": "f0762daa887268d43a6198ba4c4eed7f8e3ad59b",
+    "mathlib_commit": "b7808c32e98265187e4a9da8ff7380cebbf94efc"
+  },
+  "source_archive": {
+    "name": "q810-query438-source.zip",
+    "bytes": 1096424,
+    "sha256": "31db4562082f578257a4c9a90bed94c72607a6f9501de46eb960bfc42b1cfd3f"
+  },
+  "raw_native_receipt": {
+    "bytes": 12732,
+    "sha256": "d1d5f3e21fcd52a28c2b569ba5925b164c9af036d4c510b4f666eecb3fdb0283"
+  },
+  "jobs": [
+    {
+      "name": "Q810Query",
+      "exit": 0,
+      "expected_negative": false,
+      "observed_expected_exit_shape": true,
+      "source_sha256": "72442c0f365e1b2f67ea5efb4a0f7e27ded6860471efe93199710cab8342eeaf",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "objects": [
+        {
+          "name": "Q810Query.ilean",
+          "bytes": 15578,
+          "sha256": "dfa8d0c6fa4d90bd523c3391e92b12e113868789a730db55f7bd2a91fe2635e8"
+        },
+        {
+          "name": "Q810Query.olean",
+          "bytes": 179184,
+          "sha256": "c0b63686e0c6b5109d1b7b608d28ed4567908cf77f36201545e969e2378fd189"
+        }
+      ]
+    },
+    {
+      "name": "Q810Endpoint",
+      "exit": 0,
+      "expected_negative": false,
+      "observed_expected_exit_shape": true,
+      "source_sha256": "7105033552f039f3347b1c828caf746dda8c7d584df216c75b1c3d34976e1494",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "objects": [
+        {
+          "name": "Q810Endpoint.ilean",
+          "bytes": 6670,
+          "sha256": "2a701fcd9512ba112718423c3736574c95df3db0497c6ddb4a8ccbdbfb86ec3a"
+        },
+        {
+          "name": "Q810Endpoint.olean",
+          "bytes": 129872,
+          "sha256": "c9516fef85f97278b82cbd12eaf77c441f8050a8a8cff5d9da31745b1a73f18c"
+        }
+      ]
+    },
+    {
+      "name": "Q810QueryAudit",
+      "exit": 0,
+      "expected_negative": false,
+      "observed_expected_exit_shape": true,
+      "source_sha256": "f03f86eb94d30a7b4faf9b6aef69b6f2d1d5862bccf8a4d2da2534059ec1a663",
+      "log_sha256": "a92821651ee70766445d114cdb244793ca9de2dfeb4078c1f0b80f610fe3a8c2",
+      "objects": [
+        {
+          "name": "Q810QueryAudit.ilean",
+          "bytes": 3604,
+          "sha256": "74cd357730cd1140c9f736696474a0800d5ea560a3761cf26d60daf8fd260717"
+        },
+        {
+          "name": "Q810QueryAudit.olean",
+          "bytes": 28496,
+          "sha256": "f9891832724cbaac036680ebe8c80f6c26b5aaa785a5bbe88e9055aaf57e633d"
+        }
+      ]
+    },
+    {
+      "name": "Q810QueryWrong",
+      "exit": 1,
+      "expected_negative": true,
+      "observed_expected_exit_shape": true,
+      "source_sha256": "75afb32a1ce7296ef6a36813142efed71c58d81cb7830de4d2c85c1e8307ffb1",
+      "log_sha256": "5e0306c590756a09d5e6127362938d8a08d3469eaa62a65887fb4484410505ac",
+      "objects": []
+    }
+  ],
+  "source_owner_evidence": "Actual native audit output reconciled with named declaration source lines; independent kernel owner query not asserted.",
+  "actual_audit_count": 12,
+  "actual_negative_propositions": 2,
+  "actual_negative_job_exit": 1,
+  "negative_object_count": 0,
+  "proof_body_delta": "Accepted source bytes, no other candidate selected."
+}

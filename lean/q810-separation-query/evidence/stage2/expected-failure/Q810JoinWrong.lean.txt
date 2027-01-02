@@ -1,0 +1,15 @@
+import Q810JoinAudit
+
+namespace Q810
+
+-- Missing containment is not an invertible restricted-query transport.
+example : ∃ q : Query (Part part3), Query.raise part3 q = outside3 := by
+  rw [iff_false_intro outside3_not_raised]
+  decide
+
+-- Dropping complete cross adjacency can create discrepancies in an outside query.
+example : outside3 ∉ mismatches Top3 Bot3 := by
+  rw [iff_true_intro outside3_missing_cross_mismatch]
+  decide
+
+end Q810

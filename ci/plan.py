@@ -344,8 +344,99 @@ def qualify_existing_pin_migrations(groups, statuses, base, inventory):
         return set()
 
 
+def qualified_readme_checksum_pair(base, readme, manifest, inventory):
+    """Narrow flat-owner contract: one complete manifest, one historical receipt.
+
+    Accept only an exact README checksum substitution, not a new source,
+    evidence binding or proof identity. All other owner blobs are unchanged.
+    """
+    from hashlib import sha256
+
+    owner = PurePosixPath(readme).parent.as_posix()
+
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=inventory.ROOT)
+
+    def snapshot(rev):
+        raw = git("ls-tree", "-r", "-z", rev, "--", owner).split(b"\0")
+        if raw[-1] != b"":
+            raise ValueError("Malformed owner tree")
+        blobs = {}
+        for rec in raw[:-1]:
+            hdr, rel = rec.split(b"\t", 1)
+            mode, kind, oid = hdr.split()
+            path = PurePosixPath(rel.decode("utf8"))
+            if (mode != b"100644" or kind != b"blob" or
+                    path.parent.as_posix() != owner or path.name in blobs):
+                raise ValueError("Non-regular or non-flat owner")
+            blobs[path.name] = oid.decode("ascii")
+        return blobs, git("rev-parse", f"{rev}:{owner}").decode("ascii").strip()
+
+    old, old_tree = snapshot(base)
+    new, new_tree = snapshot("HEAD")
+    allowed = {"README.md", "SHA256SUMS"}
+    if (set(old) != set(new) or not allowed <= old.keys() or
+            {name for name in old if old[name] != new[name]} != allowed or
+            {name for name in old if inventory.is_manifest(name)} != {"SHA256SUMS"}):
+        return False
+
+    old_doc = git("cat-file", "blob", old["README.md"])
+    old_sums = git("cat-file", "blob", old["SHA256SUMS"])
+    new_doc = (inventory.ROOT / readme).read_bytes()
+    new_sums = (inventory.ROOT / manifest).read_bytes()
+    entries = {}
+    for line in old_sums.splitlines(keepends=True):
+        match = re.fullmatch(rb"([0-9a-f]{64})  ([^\r\n]+)\n", line)
+        if not match:
+            return False
+        name = match[2].decode("utf8")
+        if not safe_path(name) or PurePosixPath(name).parts != (name,) or name in entries:
+            return False
+        entries[name] = match[1]
+    if set(entries) != set(old) - {"SHA256SUMS"}:
+        return False
+    before, after = map(lambda data: sha256(data).hexdigest().encode(), (old_doc, new_doc))
+    if before == after or entries["README.md"] != before:
+        return False
+    if new_sums != old_sums.replace(before + b"  README.md\n", after + b"  README.md\n", 1):
+        return False
+
+    # The native replay inputs are the accepted sources, pin and declaration
+    # catalogue, not explanatory prose. Nevertheless do not grant this
+    # exception for an unknown receipt shape or a receipt bound to the actual
+    # README, manifest or complete owner tree. A historical archive checksum
+    # is not relabelled as current evidence.
+    records = [name for name in old if name.endswith(".json")]
+    if len(records) != 1 or not records[0].endswith("-PUBLIC-VERIFICATION.json"):
+        return False
+    record = records[0]
+    raw = git("cat-file", "blob", old[record])
+    if entries[record] != sha256(raw).hexdigest().encode():
+        return False
+
+    def unique_object(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError("Duplicate receipt key")
+            obj[key] = value
+        return obj
+
+    def invalid_constant(value):
+        raise ValueError("Invalid JSON constant")
+
+    document = json.loads(raw, object_pairs_hook=unique_object, parse_constant=invalid_constant)
+    if not isinstance(document, dict):
+        return False
+    receipt = json.dumps(document, ensure_ascii=False).casefold()
+    bindings = {"readme.md", "sha256sums", old_tree, new_tree,
+                *(old[name] for name in allowed), *(new[name] for name in allowed),
+                *(sha256(data).hexdigest() for data in (old_doc, new_doc, old_sums, new_sums))}
+    return not any(value.casefold() in receipt for value in bindings)
+
+
 def qualify_existing_readmes(groups, statuses, base, inventory):
-    """Only existing, regular top-level owner README changes in a pure doc diff.
+    """Existing regular owner README changes, including exact checksum updates.
 
     The plan still validates the complete catalogue, source manifests and
     foreign bindings before selection; Atlas checks documentation separately.
@@ -357,20 +448,22 @@ def qualify_existing_readmes(groups, statuses, base, inventory):
                 or any(s != "M" or not safe_path(p) for p, s in changes.items())):
             return set()
         docs = set()
+        manifests = set()
         for p in changes:
             if p == GUIDE or p in NAV:
                 continue
             parts = PurePosixPath(p).parts
-            if (len(parts) != 3 or parts[0] != "lean" or parts[2] != "README.md"
+            if (len(parts) != 3 or parts[0] != "lean" or
+                    parts[2] not in {"README.md", "SHA256SUMS"}
                     or parts[1] not in groups
                     or inventory.tree(inventory.ROOT / p) != parts[1]):
                 return set()
-            docs.add(p)
+            (docs if parts[2] == "README.md" else manifests).add(p)
         if not docs or exact_changed_head_paths(statuses, groups, inventory) != set(changes):
             return set()
-        # A modified README must have been an ordinary tracked blob at base.
+        # Both changed files must have been ordinary tracked blobs at base.
         raw = subprocess.check_output(["git", "ls-tree", "-r", "-z", base, "--",
-                                        *sorted(docs)], cwd=inventory.ROOT)
+                                        *sorted(docs | manifests)], cwd=inventory.ROOT)
         records = raw.split(b"\0")
         if records[-1] != b"":
             return set()
@@ -382,7 +475,13 @@ def qualify_existing_readmes(groups, statuses, base, inventory):
             if mode != b"100644" or kind != b"blob" or path in old:
                 return set()
             old.add(path)
-        return docs if old == docs else set()
+        if old != docs | manifests:
+            return set()
+        for manifest in manifests:
+            readme = str(PurePosixPath(manifest).with_name("README.md"))
+            if readme not in docs or not qualified_readme_checksum_pair(base, readme, manifest, inventory):
+                return set()
+        return docs | manifests
     except (OSError, ValueError, TypeError, KeyError, UnicodeError, subprocess.SubprocessError):
         return set()
 

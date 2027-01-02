@@ -1,0 +1,232 @@
+{
+  "schema": "Q810-native-kernel-internal-audit-v1",
+  "scope": "Private Lean environment names; not ordinary public catalogue or presumed command-level replay names",
+  "pin": "4.38.0-rc2 f0762daa887268d43a6198ba4c4eed7f8e3ad59b / b7808c32e98265187e4a9da8ff7380cebbf94efc",
+  "native_receipt_sha256": "b0aa9aa91d0b7a68335fb86f098dbdab711363ae58c9d19543d8291421f220e8",
+  "source_bound_targets": [
+    {
+      "declaration": "_private.Q810CounterexamplePrivateInternal.0.Q810.Counterexample.internal_neighbor",
+      "file": "Q810CounterexamplePrivateInternal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "db771f403ea12b1505555a73271d674c2dc8c412ef6fe2a0754cae6556fae9ba",
+      "kind": "lean_kernel_internal_name",
+      "source_line": 8,
+      "defining_module": "Q810CounterexamplePrivateInternal"
+    },
+    {
+      "declaration": "_private.Q810CounterexamplePrivateInternal.0.Q810.Counterexample.internal_image_valid",
+      "file": "Q810CounterexamplePrivateInternal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "db771f403ea12b1505555a73271d674c2dc8c412ef6fe2a0754cae6556fae9ba",
+      "kind": "lean_kernel_internal_name",
+      "source_line": 15,
+      "defining_module": "Q810CounterexamplePrivateInternal"
+    },
+    {
+      "declaration": "_private.Q810CounterexamplePrivateInternal.0.Q810.Counterexample.internal_image_avoids_path",
+      "file": "Q810CounterexamplePrivateInternal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "db771f403ea12b1505555a73271d674c2dc8c412ef6fe2a0754cae6556fae9ba",
+      "kind": "lean_kernel_internal_name",
+      "source_line": 24,
+      "defining_module": "Q810CounterexamplePrivateInternal"
+    },
+    {
+      "declaration": "_private.Q810CounterexamplePrivateInternal.0.Q810.Counterexample.internal_short_disjoint",
+      "file": "Q810CounterexamplePrivateInternal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "db771f403ea12b1505555a73271d674c2dc8c412ef6fe2a0754cae6556fae9ba",
+      "kind": "lean_kernel_internal_name",
+      "source_line": 33,
+      "defining_module": "Q810CounterexamplePrivateInternal"
+    },
+    {
+      "declaration": "_private.Q810CounterexamplePrivateInternal.0.Q810.Counterexample.internal_far_disjoint",
+      "file": "Q810CounterexamplePrivateInternal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "db771f403ea12b1505555a73271d674c2dc8c412ef6fe2a0754cae6556fae9ba",
+      "kind": "lean_kernel_internal_name",
+      "source_line": 47,
+      "defining_module": "Q810CounterexamplePrivateInternal"
+    },
+    {
+      "declaration": "_private.Q810CounterexamplePrivateInternal.0.Q810.Counterexample.internal_far_exclude",
+      "file": "Q810CounterexamplePrivateInternal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "db771f403ea12b1505555a73271d674c2dc8c412ef6fe2a0754cae6556fae9ba",
+      "kind": "lean_kernel_internal_name",
+      "source_line": 58,
+      "defining_module": "Q810CounterexamplePrivateInternal"
+    },
+    {
+      "declaration": "_private.Q810CounterexamplePrivateInternal.0.Q810.Counterexample.internal_good_pull",
+      "file": "Q810CounterexamplePrivateInternal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "db771f403ea12b1505555a73271d674c2dc8c412ef6fe2a0754cae6556fae9ba",
+      "kind": "lean_kernel_internal_name",
+      "source_line": 76,
+      "defining_module": "Q810CounterexamplePrivateInternal"
+    },
+    {
+      "declaration": "_private.Q810CounterexamplePrivateInternal.0.Q810.Counterexample.internal_certificate_lower",
+      "file": "Q810CounterexamplePrivateInternal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "db771f403ea12b1505555a73271d674c2dc8c412ef6fe2a0754cae6556fae9ba",
+      "kind": "lean_kernel_internal_name",
+      "source_line": 94,
+      "defining_module": "Q810CounterexamplePrivateInternal"
+    },
+    {
+      "declaration": "_private.Q810CounterexamplePrivateInternal.0.Q810.Counterexample.internal_delete",
+      "file": "Q810CounterexamplePrivateInternal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "db771f403ea12b1505555a73271d674c2dc8c412ef6fe2a0754cae6556fae9ba",
+      "kind": "lean_kernel_internal_name",
+      "source_line": 197,
+      "defining_module": "Q810CounterexamplePrivateInternal"
+    },
+    {
+      "declaration": "_private.Q810CounterexamplePrivateInternal.0.Q810.Counterexample.internal_add",
+      "file": "Q810CounterexamplePrivateInternal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "db771f403ea12b1505555a73271d674c2dc8c412ef6fe2a0754cae6556fae9ba",
+      "kind": "lean_kernel_internal_name",
+      "source_line": 220,
+      "defining_module": "Q810CounterexamplePrivateInternal"
+    },
+    {
+      "declaration": "_private.Q810CounterexampleAttachmentRestriction.0.Q810.Counterexample.retained_map_stutter",
+      "file": "Q810CounterexampleAttachmentRestriction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "4a9df85dbdf1bc09f042b9da672418812ce0de2d1e7ddfff76fedfb7c5de403b",
+      "kind": "lean_kernel_internal_name",
+      "source_line": 21,
+      "defining_module": "Q810CounterexampleAttachmentRestriction"
+    },
+    {
+      "declaration": "_private.Q810CounterexampleAttachmentRestriction.0.Q810.Counterexample.retained_restriction",
+      "file": "Q810CounterexampleAttachmentRestriction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "4a9df85dbdf1bc09f042b9da672418812ce0de2d1e7ddfff76fedfb7c5de403b",
+      "kind": "lean_kernel_internal_name",
+      "source_line": 45,
+      "defining_module": "Q810CounterexampleAttachmentRestriction"
+    },
+    {
+      "declaration": "_private.Q810CounterexampleAttachmentRestriction.0.Q810.Counterexample.mapped_edge_adj",
+      "file": "Q810CounterexampleAttachmentRestriction.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "4a9df85dbdf1bc09f042b9da672418812ce0de2d1e7ddfff76fedfb7c5de403b",
+      "kind": "lean_kernel_internal_name",
+      "source_line": 108,
+      "defining_module": "Q810CounterexampleAttachmentRestriction"
+    },
+    {
+      "declaration": "_private.Q810CounterexampleAttachmentRestriction.0.Q810.Counterexample.retained_component_card",
+      "file": "Q810CounterexampleAttachmentRestriction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "4a9df85dbdf1bc09f042b9da672418812ce0de2d1e7ddfff76fedfb7c5de403b",
+      "kind": "lean_kernel_internal_name",
+      "source_line": 115,
+      "defining_module": "Q810CounterexampleAttachmentRestriction"
+    },
+    {
+      "declaration": "_private.Q810CounterexampleAttachmentRestriction.0.Q810.Counterexample.left_cross_index",
+      "file": "Q810CounterexampleAttachmentRestriction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "4a9df85dbdf1bc09f042b9da672418812ce0de2d1e7ddfff76fedfb7c5de403b",
+      "kind": "lean_kernel_internal_name",
+      "source_line": 137,
+      "defining_module": "Q810CounterexampleAttachmentRestriction"
+    },
+    {
+      "declaration": "_private.Q810CounterexampleAttachmentRestriction.0.Q810.Counterexample.right_cross_index",
+      "file": "Q810CounterexampleAttachmentRestriction.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "sorry_count": 0,
+      "source_sha256": "4a9df85dbdf1bc09f042b9da672418812ce0de2d1e7ddfff76fedfb7c5de403b",
+      "kind": "lean_kernel_internal_name",
+      "source_line": 179,
+      "defining_module": "Q810CounterexampleAttachmentRestriction"
+    }
+  ],
+  "public_linux_direct_replay": "unqualified; existing replay uses #check @name and #print axioms name; native direct collector and existence receipt retained"
+}

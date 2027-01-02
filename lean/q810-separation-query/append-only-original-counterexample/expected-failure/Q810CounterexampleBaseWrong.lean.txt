@@ -1,0 +1,8 @@
+import Q810CounterexampleBaseTable
+namespace Q810.Counterexample
+-- Expected rejection: this directed arc has cavityA exactly 26.
+theorem invalid_base_arc_lower : (26 : Rat) < cavityA (show Arc from ⟨(16,0),by decide⟩) := by
+  have h : twiceA (show Arc from ⟨(16,0),by decide⟩) = 52 := by decide
+  rw [cavityA,h]
+  norm_num
+end Q810.Counterexample

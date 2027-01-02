@@ -411,12 +411,12 @@ lead = "FCSSWSeven.small_tournament_source"
 sources = ["SandsSauerWoodrow.lean", "NucTrayMono.pdf"]
 
 [q810-separation-query]
-zh = "递归 join/union 图的分离查询距离单边最近邻"
-summary = "For finite labelled graphs admitting a supplied recursive split certificate with subsingleton leaves and nonempty complete-join or no-cross-union shores, and at least two labels, a nearest distinct graph among all distinct comparison graphs is attained by one unordered edge toggle. Actual native separation-query metric, restriction, internal join, cross-deletion geometry/count and union metric transport."
-summary_zh = "对于至少两点、具有所给有限递归分解证书的标号图（叶为空或单点、内部为两个非空岸的完全 join 或无跨边 union），在所有不同比较图中存在仅翻转一条无向边的最近邻。使用实际分离查询距离，并给出限制、内部 join、跨边删除精确几何与计数、union 距离传输。"
-limit = "Scoped positive result for Harviainen–Parviainen–Sharma Conjecture 1. Prior chain Theorem 2, classical decomposition, and the 5 October 2026 endpoint criterion, complete-multipartite overlap and reported n=2–7 checks credited (not independently reproduced). No all-minimizer characterization, general cograph/P4-free equivalence, full Conjecture 1, Bayesian DAG Conjecture 2 or exact numerical nearest-distance recurrence."
-limit_zh = "原文猜想1的有条件正面结果；已归因原文链式图定理2、经典余可约图分解及 2026 年 10 月 5 日研究包的端点证书、完全多部图重叠与所报告的 2–7 点计算（本工作未独立复现）。不证明所有极小者均单边、不证明一般 cograph/P4-free 等价、完整猜想1、贝叶斯 DAG 猜想2或精确最近距离数值递推。"
-lead = "Q810.original_closest_on_recursive_family"
+zh = "分离查询距离单边最近邻：原猜想严格反例"
+summary = "The universal one-edge nearest-neighbor assertion of Conjecture 1 is refuted: a distinct labelled native simple graph is strictly closer than every single unordered edge toggle in the actual separation-query metric. The historical recursive-split and modular positive theorems retain their scoped statements."
+summary_zh = "原猜想1的普遍单边最近邻断言被严格反例证伪：在实际分离查询距离下，存在不同的标号原生简单图，比任何单边翻转都严格更近。历史递归分解及模块化正面定理保持原有范围。"
+limit = "A single-edge scan may miss the exact nearest distance. No claim about learning algorithm failure, necessary integer-tolerance changes, DAG Conjecture 2, minimal counterexample order, or all graph classes. Prior chain, classical decomposition and reported October 2026 endpoint/multipartite overlap credited for scoped positive results; reported finite checks not independently reproduced."
+limit_zh = "单边扫描可能错过准确的最近距离；不主张学习算法失败、整数容差必然改变、DAG 猜想2、最小反例阶数或所有图类。历史正面结果的先行工作归因保持不变；未独立复现报告的有限检查。"
+lead = "Q810.Counterexample.original_conjecture_one_false"
 sources = ["2603.09563v1", "90013-5", "bks_research_results.md"]
 
 [opl168-ideal-width-integer-certificates]

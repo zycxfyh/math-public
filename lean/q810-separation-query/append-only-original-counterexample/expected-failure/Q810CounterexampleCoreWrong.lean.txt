@@ -1,0 +1,14 @@
+import Q810CounterexampleCoreCoefficients
+
+namespace Q810.Counterexample
+
+/-- EXPECTED REJECTION: actual four-core retained-query count at μ=7 is
+56 for H and 63 for toggling 0–2, not the displayed backwards inequality. -/
+theorem invalid_weighted_core_at_seven :
+    weightedCore pathCoreG pathCoreH 7 ≥ weightedCore pathCoreG (pathCoreToggle 0 2) 7 := by
+  rw [weightedCore_H,weightedCore_coeff]
+  simp_rw [core_coeff_02]
+  rw [row_weighted]
+  norm_num
+
+end Q810.Counterexample
